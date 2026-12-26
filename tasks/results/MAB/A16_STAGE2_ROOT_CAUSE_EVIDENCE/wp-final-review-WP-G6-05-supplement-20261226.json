@@ -1,0 +1,116 @@
+{
+  "schema": "mohen.a16.wp-supplement-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "1b392199449c6f4a540c14785bd7a7f26b1c6340",
+  "scope": {
+    "wp": "WP-G6-05",
+    "supplement_to": "A16 V1.170 §10.6.297",
+    "reason": "Additional current-main source and production aggregate inspection after the terminal review; no new WP scope."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-05-20261226.json",
+      "blob_sha": "ab244600842569a6c720d8a50d4f62b98c2a60cc"
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+    },
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/route.ts",
+      "blob_sha": "29b1c22f0b56497839ab54d65eb2f2b5bac30e78"
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/[journeyId]/commands/route.ts",
+      "blob_sha": "136671f8ee495b237d51e5f04048f9f97e542c4d"
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/[journeyId]/route.ts",
+      "blob_sha": "344dda7943f2a99b47dc899115e1bc6f4c52dea4"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+      "blob_sha": "50ba5cd13d68251280cef5e5ad378dff568747f3"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G6-05-E4",
+      "type": "E2 client idempotency/recovery gap",
+      "severity": "material",
+      "finding": "The production QA run proves server replay when the same Idempotency-Key is resubmitted. The live client does not preserve that key per user intent: createJourney, command and remove actions call newKey() for each attempt. If a POST committed but the response was lost, a user retry uses a new key and can create a duplicate Journey. If a command committed but the response was lost, a retry uses a new key with stale expected_version and returns VERSION_CONFLICT instead of replaying the original success. The live UI has no reconciliation-by-original-key path. This is not contradicted by the Batch-11 harness's same-key replay test; that test validates the server, not the UI retry lifecycle."
+    },
+    {
+      "id": "G6-05-E5",
+      "type": "E3 production aggregate integrity",
+      "severity": "material",
+      "finding": "Fresh read-only aggregate comparison found 8 distinct JOURNEY event aggregate IDs but only 5 rows in personal.journeys; 3 event aggregate IDs and 3 write_receipts resource IDs have no current Journey row. There are 78 JOURNEY domain_events and 74 Journey write_receipts (8 create, 60 command, 2 patch, 4 delete). domain_events has no receipt_id/idempotency_key, and neither domain_events nor write_receipts has a foreign key to journeys, so the four-event difference cannot be correlated/reconciled from the current schema. Current app runtime has no DELETE on journeys and API DELETE is soft-delete only; missing aggregate cause remains UNKNOWN and must not be attributed to current app code."
+    },
+    {
+      "id": "G6-05-E6",
+      "type": "E2 user-operability gap",
+      "severity": "material",
+      "finding": "LiveJourneyPanel displays unresolved_questions and the Repository ADD_NODE handler accepts an unresolved_question payload, but the live form does not expose an add/edit/resolve interaction and no resolve command exists. Production currently has zero unresolved questions; the state field is therefore not a complete user-operable workflow."
+    }
+  ],
+  "verified_positive": [
+    "Batch-11 QA same-key replay remains valid server evidence; this supplement does not revoke it.",
+    "Existing G6-05 findings E1—E3 remain unchanged: generic Checkpoint JSON, archived non-status mutations, and branch creation without required fork origin.",
+    "The production Journey aggregate count remains 5 rows, all ARCHIVED and soft-deleted; 78 events; no active listable Journey.",
+    "The three orphan event/receipt aggregate references are not caused by current moh en_app_runtime DELETE because that role has no DELETE privilege on personal.journeys and current API DELETE only soft-deletes."
+  ],
+  "production_read_only": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "journeys": 5,
+    "journeys_archived_and_soft_deleted": 5,
+    "active_listable": 0,
+    "domain_events": 78,
+    "distinct_event_aggregate_ids": 8,
+    "event_aggregate_ids_missing_rows": 3,
+    "write_receipts": 74,
+    "receipt_resource_ids_missing_rows": 3,
+    "events_minus_receipts": 4,
+    "receipts_by_endpoint": {
+      "create": 8,
+      "commands": 60,
+      "patch": 2,
+      "delete": 4
+    },
+    "journey_state": {
+      "confirmed_nodes": 6,
+      "candidate_nodes": 0,
+      "edges": 1,
+      "branches": 2,
+      "stages": 1,
+      "checkpoint_refs": 1,
+      "unresolved_questions": 0
+    },
+    "branches_with_from_node_id": 0,
+    "nodes_with_parent_node_id": 0,
+    "checkpoint_refs_with_source_typed_fields": 0,
+    "event_actor_counts": {
+      "USER": 78,
+      "AGENT": 0
+    },
+    "constraints": "domain_events and write_receipts have no FK to journeys; domain_events has no receipt_id/idempotency_key.",
+    "privileges": "mohen_app_runtime has no DELETE on journeys and no UPDATE/DELETE on domain_events.",
+    "note": "Aggregate-only, read-only inspection; no IDs or user content read/exported; no production writes."
+  },
+  "verification_limits": {
+    "browser": "Reuse Batch-11 QA evidence; this supplement did not run browser E2E.",
+    "client_retry": "Source-proven only; no simulated lost-response production request.",
+    "orphan_cause": "UNKNOWN.",
+    "production_mutation": "NONE"
+  },
+  "verdict": {
+    "wp_status": "PARTIAL_WITH_FINDINGS",
+    "owner_decision_required": false,
+    "wp_count_delta": 0
+  },
+  "next": "WP-G6-07 (Batch-12 first card); keep WP-G6-05 PARTIAL_WITH_FINDINGS and carry all findings to final root-cause merge."
+}
