@@ -2900,3 +2900,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.166（2026-12-26，main同步完成）：** WP-G7-02独立终核PARTIAL_WITH_FINDINGS。生产READY部署与当前main的关键授权代码blob一致；全局operator跨Owner旁路实际部署，operator/reviewer邀请与撤权缺少GrantIssuer范围约束；Owner-only decide_access_request是合法审批路径。生产无Membership/Grant/Invite/Request，4/11账户有verified Principal，44项目中4个Owner未映射；机器Credential唯一当前记录绑定过期ReviewerBinding，Session撤销开关未证实。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G7-02-20261226.json`；唯一报告§10.6.293；WP独立终核22/40，产品完整PASS 0/40；下一WP-G6-02。状态文件已回读，SYNC_PENDING已解除；未修改代码、DB、权限或部署。
+
+
+- **A16 V1.167（2026-12-26，WP-G6-02独立终核）：** 当前结论PARTIAL_WITH_FINDINGS；PER-003 Live概览九面板与R4六块基线漂移；PER-017支持展开已加载札记但全量历史可达未验证；PER-018已有精确修订关联CRUD/CAS但本轮未做真实浏览器回归；PER-021无独立PersonalProfile；MOH-005账号级偏好已持久化（旧结论过时），但音频/Live主动提示消费者未接通；PER-019/020维持Class 7 trace-only/HOLD。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-02-20261226.json`；唯一综合报告§10.6.294；WP独立终核23/40，产品完整PASS 0/40；下一WP-G6-03。未修改代码、DB、权限、生产数据或部署；本轮未运行测试/浏览器，未执行新生产查询。
