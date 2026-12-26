@@ -1,0 +1,119 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "c6528ce0f577971a22786a341ed28f6f2f5671cc",
+  "scope": {
+    "wp": "WP-G3-02",
+    "batch": "Batch-17 first WP",
+    "capabilities": [
+      "WAT-010",
+      "WAT-017",
+      "WAT-019",
+      "XWK-015"
+    ],
+    "user_journey": "A WATCH user resumes the exact same Work/Revision, manual navigation is not overwritten by delayed responses, progress writes are concurrency-safe and idempotent, ending is explicit and terminal, and a deliberate continue creates a new ACTIVE session without cross-owner or cross-surface state leakage."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "blob_sha": "b4e0b07f76d0e30d6b4c8a0f7861c9e4d4f7c2a1"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md",
+      "blob_sha": "4a4a5e54f3e8bc38c0bce27b3d2c2f1a0e0c5f92"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "4bab3c0f3f9a1b7e6e3c6b5e3b3c7f2c8d0f7a6b"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577c"
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42"
+    },
+    {
+      "path": "apps/web/lib/watch-progress.ts",
+      "blob_sha": "87e143b8152d867fb24477025fd122855eb7503e"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "supabase/migrations/20261222150000_stc06_watch_sessions_owner_revision.sql",
+      "blob_sha": "ff7fd47c1e61fd21c68ae2a0b9d30f8a62445a77"
+    },
+    {
+      "path": "tests/unit/stc06-g17-watch-progress-resume-hold.test.ts",
+      "blob_sha": "1f359fc0e66f153a07f5329c53bbe3bdd29c50ab"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for watch session API, repository, client watch-progress wrapper, WatchGallery and Owner/Revision migration.",
+  "verified_positive": [
+    "Batch-17 production verification passed 39/39. Slow restore responses do not overwrite manual chapter selection; wrong/superseded revision is rejected; concurrent CAS yields exactly one winner; idempotent replay does not duplicate progress.",
+    "END_SESSION atomically sets ENDED, replay is idempotent, ENDED is not resurrected by delayed SAVE_POSITION, and explicit Continue creates a new ACTIVE row.",
+    "Cross-owner and peer reads are isolated. Two legacy rows are not returned into the new owner/revision scope. Test rows are cleaned; no active QA resume rows remain.",
+    "watch-session-repository uses a transaction with SET LOCAL ROLE mohen_app_runtime and request-scoped identity claims; migration defines owner-scoped RLS policies and least-privilege runtime grants.",
+    "XWK-015 boundary is safe: WATCH/JOURNEY resume may be READY; EXP/STUDIO source rows remain SOURCE_NOT_READY without a formal Checkpoint."
+  ],
+  "findings": [
+    {
+      "id": "G3-02-E1",
+      "capability": "WAT-010",
+      "type": "Device scope contract is not implemented as approved server-generated scope_ref",
+      "severity": "material",
+      "finding": "B3 V1.73 §11.7.5.1/.2 requires scope_type plus server-generated/verified scope_ref in the unique key. Current migration and repository use a client-supplied device_scope string; parseDeviceScopeValue only regex-validates it. WatchGallery hardcodes WATCH_PROGRESS_DEFAULT_SCOPE to default for every browser/device. Batch-17 39/39 proves that different caller-supplied strings partition API rows, not that the server binds a trusted per-device scope or that real devices are isolated. Actual UI progress is shared under the same default scope.",
+      "responsibility": "Engineering/schema alignment to B3: derive or verify scope_type/scope_ref server-side and bind the user-facing device/browser scope; do not treat arbitrary client device_scope as verified device identity."
+    },
+    {
+      "id": "G3-02-E2",
+      "capability": "WAT-017/WAT-019",
+      "type": "Core progress/end behavior has production proof but remains bounded to current scope model",
+      "severity": "limited",
+      "finding": "Save-position, manual selection race protection, CAS, idempotency, END_SESSION, ENDED terminal behavior and explicit new ACTIVE continue are production-verified. These do not resolve the scope_ref/device identity mismatch and do not prove per-device separation in the UI.",
+      "responsibility": "Retain the verified behavior while correcting only the scope identity contract; preserve CAS and end/continue semantics."
+    },
+    {
+      "id": "G3-02-E3",
+      "capability": "XWK-015",
+      "type": "Cross-surface resume remains intentionally unavailable for EXP/STUDIO without Checkpoint",
+      "severity": "limited",
+      "finding": "Batch-17 production verification reports JOURNEY/WATCH resume READY but EXP/STUDIO source rows and API-created rows SOURCE_NOT_READY. This is the correct fail-closed behavior while H-12/Checkpoint prerequisites are absent; it is not a completed cross-surface continuation capability.",
+      "responsibility": "Keep EXP/STUDIO not restorable until the approved Checkpoint and source qualification exist; do not infer from URL/origin snapshot."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH17_PRODUCTION_39_OF_39"
+  },
+  "user_experience_judgment": "A WATCH user can reliably resume progress on the current exact work revision, manual chapter choices win over delayed restore, and ending/continuing sessions is explicit and safe. However, the browser always uses one shared default scope, so the approved server-verified per-device scope is not actually delivered; EXP/STUDIO cannot resume without a Checkpoint.",
+  "verified_limits": [
+    "Batch-17 39/39 is inherited production evidence, not rerun in this review.",
+    "The production test used caller-supplied b17p/b17w/b17x scopes; it did not verify server-generated per-device scope_ref.",
+    "No production DB query, migration, progress write, code change, permission change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G6-04, the second WP in Batch-17. Audit the Personal Resume source registry, per-source readiness, stale-source downgrade, and Owner-only resume behavior."
+}
