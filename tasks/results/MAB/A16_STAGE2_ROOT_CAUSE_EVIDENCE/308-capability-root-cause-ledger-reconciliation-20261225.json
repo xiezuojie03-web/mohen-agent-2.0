@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+  "source_head": "b87373e8ec7b77bec2b90799d70d8e35b49ff57b",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -44,7 +44,12 @@
         "STD-B05",
         "STD-B06",
         "STD-R03"
-      ]
+      ],
+      "reconciliation": {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "section": "V1.153 §10.6.280",
+        "reconciled_count": 9
+      }
     },
     "historical_54_retrace": {
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-54-capability-retrace-20261225.json",
@@ -56,8 +61,8 @@
   "reconciliation": {
     "total_capabilities": 308,
     "prior_adjudication_ids_reconciled": 118,
-    "prior_adjudication_ids_with_full_prior_report_sections": 109,
-    "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
+    "prior_adjudication_ids_with_full_prior_report_sections": 118,
+    "prior_adjudication_ids_requiring_narrative_reconciliation": 0,
     "remaining_capabilities": 2,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
@@ -89,11 +94,11 @@
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
     "a16_new_root_cause_adjudications": 188,
     "total_adjudicated_count_reported": 306,
-    "total_adjudicated_with_retrievable_detailed_decision": 297,
-    "next_capability_id": "ADM-013",
+    "total_adjudicated_with_retrievable_detailed_decision": 306,
+    "next_capability_id": "RELATION_SCOPE_19",
     "deferred_unresolved_capabilities": 2,
     "all_308_capability_ids_reviewed": true,
-    "next_executable_work": "Reconcile 9 historical missing root-cause narratives; then 19 relation scope/40 WPs/40 Mapping final trace and cross-group dedup; ADM-013/015 evidence explicitly retained; do not replay same search without new authority."
+    "next_executable_work": "Resolve 19 current V1.73 relation scope entries with explicit retained boundaries; finalize 40 WP and 40 Mapping, dedup and real journey."
   },
   "rows": [
     {
@@ -5327,20 +5332,44 @@
       "order": 182,
       "capability_id": "STD-006",
       "capability_name": "唯一全局墨痕对话",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-006",
+          "root_cause_type": "E",
+          "root_cause": "唯一Host真实M5入口已接，22秒中止等待、第二次约35秒完成；重载pending丢失、进度与恢复指引不足。",
+          "chain_ids": [
+            "C01",
+            "C02",
+            "C06"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-04"
+        ],
+        "context_or_dependency_ids": [
+          "G-05",
+          "M5-02",
+          "S-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 183,
@@ -5462,115 +5491,241 @@
       "order": 186,
       "capability_id": "STD-B01",
       "capability_name": "结构化委托",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-B01",
+          "root_cause_type": "E",
+          "root_cause": "Brief v2八字段四约束保存not_specified/system_default；Host确认前未形成可读结构化呈现，U0投影矛盾。",
+          "chain_ids": [
+            "C04",
+            "C05"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-01"
+        ],
+        "context_or_dependency_ids": [
+          "S-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 187,
       "capability_id": "STD-B02",
       "capability_name": "委托澄清",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-B02",
+          "root_cause_type": "E",
+          "root_cause": "decision.clarifyQuestion非空但界面未显示；后端理解与用户答复链未闭合。",
+          "chain_ids": [
+            "C03"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-01"
+        ],
+        "context_or_dependency_ids": [
+          "M5-02",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 188,
       "capability_id": "STD-B03",
       "capability_name": "来源与材料指定",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-B03",
+          "root_cause_type": "E_WITH_RETAINED_DESIGN_BOUNDARY",
+          "root_cause": "阶段1仅诚实空态，不判未实现。阶段2真实选择LOC但没有受支持获取入口；来源选择仅写checkpoint，LOC/Wikisource无适配器且普通上传缺注册绑定；已确认部分接线缺陷。形式化D00交接的施工级设计完整性保留，不强定D/E。",
+          "chain_ids": [
+            "C07"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-01"
+        ],
+        "context_or_dependency_ids": [
+          "S-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 189,
       "capability_id": "STD-B04",
       "capability_name": "成本与范围约束",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-B04",
+          "root_cause_type": "E",
+          "root_cause": "默认预算16与external_processing=allowed未在确认前明示；实际后续外发资格为false，区分默认约束与当前授权。",
+          "chain_ids": [
+            "C04"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-01"
+        ],
+        "context_or_dependency_ids": [
+          "S-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 190,
       "capability_id": "STD-B05",
       "capability_name": "委托保存与修订",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-B05",
+          "root_cause_type": "E",
+          "root_cause": "不可变research_brief首版保存真源成立；用户修订/确认新版本缺闭环；重载后再次提交形成两个项目/任务，不能据同文一概判所有新项目非法。",
+          "chain_ids": [
+            "C04",
+            "C05"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-01"
+        ],
+        "context_or_dependency_ids": [
+          "S-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 191,
       "capability_id": "STD-B06",
       "capability_name": "委托确认与启动",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-B06",
+          "root_cause_type": "E",
+          "root_cause": "两任务真实U0持久化先于research_started，Studio同页却待确认；重载后重复项目/任务各14回执10事件。",
+          "chain_ids": [
+            "C02",
+            "C05",
+            "C06"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-01"
+        ],
+        "context_or_dependency_ids": [
+          "S-02",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 192,
@@ -5652,20 +5807,43 @@
       "order": 194,
       "capability_id": "STD-R03",
       "capability_name": "外部来源发现",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "STD-R03",
+          "root_cause_type": "E_WITH_RETAINED_DESIGN_BOUNDARY",
+          "root_cause": "两任务分别5和3条RESEARCH_LEAD；第一任务3条当代视觉线索有限相关、2条无关，第二任务全3条不支持题目。LOC无条件题名、Wikisource宽泛词、Commons违规发现、固定评分、负例缺失已确认E；独立相关性施工级合同缺口保留待核。",
+          "chain_ids": [
+            "C03",
+            "C04",
+            "C07"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [
+          "M5-01",
+          "M5-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 195,
@@ -7873,20 +8051,41 @@
       "order": 253,
       "capability_id": "MOH-010",
       "capability_name": "用户意图理解",
-      "prior_root_cause_status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+      "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
       "prior_root_cause_source": {
         "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
         "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
         "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
         "source_section": "§10.3.1",
-        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。"
+        "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+        "reconciliation": {
+          "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+          "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+          "capability_id": "MOH-010",
+          "root_cause_type": "E",
+          "root_cause": "真实LLM理解持久化；结构化理解含噪声、澄清标志与decision矛盾，澄清问题未呈现；已有M5理解不替代用户纠错。",
+          "chain_ids": [
+            "C03",
+            "C06"
+          ]
+        }
       },
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "M5-02"
+        ],
+        "context_or_dependency_ids": [
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 254,

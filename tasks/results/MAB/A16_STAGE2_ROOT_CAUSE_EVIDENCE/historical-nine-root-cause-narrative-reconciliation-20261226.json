@@ -1,0 +1,415 @@
+{
+  "schema": "mohen.a16.historical-nine-root-cause-narrative-reconciliation.v1",
+  "date": "2026-12-26",
+  "source_head": "b87373e8ec7b77bec2b90799d70d8e35b49ff57b",
+  "scope": "恢复已报告九项的原始独立裁定叙述；非新增九项数量。阶段2对B03/R03补充分段证据。",
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/A16_STAGE1_EVIDENCE_CHAIN.json",
+      "blob_sha": "379e35f85e3e40eea0c4354f04b5bd056aa967b2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage1-recover-evidence.json",
+      "blob_sha": "77c871bae0ea633ebb468d045522abade6b8c802"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage1-ui-evidence.json",
+      "blob_sha": "578e2f605666aafef3cdcc2b5d83995eeb40c600"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage1-verify.json",
+      "blob_sha": "63ea412e1b7d0380c1ba9338c69cc43253a7eee4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage2-drawer-evidence.json",
+      "blob_sha": "d81a5b3b3aa5444dd7c0280d04c3f7a354848ed9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage2-ui-evidence.json",
+      "blob_sha": "a287ffe1f33dd602e7a0901ac612b0c45e69e5e1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308-capability-locator-scan-20261225.json",
+      "blob_sha": "a8f54433770ba9dc2d07e1e2bb64655323ad7d22"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/production-source-leads-20261225.json",
+      "blob_sha": "60ff0888afe07e862dfc2a7ee67ff7acbc4608b8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    }
+  ],
+  "source_code_sha_match": [
+    {
+      "path": "apps/web/lib/mohen-agent/source-discovery.ts",
+      "blob_sha": "da6547e77e128eddcbd7f3295748bf7c4d531aa3",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve-loc.ts",
+      "blob_sha": "65ad20a44ddf3c149f7755094863c8762d465d24",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve-wikisource.ts",
+      "blob_sha": "027f438de43702338de2c0006da801bfbfb467b1",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "data/fixtures/source-providers.json",
+      "blob_sha": "ffa885bb08d5c3ecb920cd3f24402b56988e02dc",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "tests/unit/source-discovery.test.ts",
+      "blob_sha": "979bb790f820c857350b610e3b0d10dcdef163ab",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "pipelines/data-production/workers/source-candidate-verification.mjs",
+      "blob_sha": "5f8ba9a056eed253615862139e8c417904972a1d",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "pipelines/data-production/workers/source-priority-assessment.mjs",
+      "blob_sha": "ef5e47d783696faaf66bb2e6a259004886f882d9",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/source-acquisition/route.ts",
+      "blob_sha": "90e94d2fd76f710405320df3777cde20e2d91e6c",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/studio-commons-acquisition.ts",
+      "blob_sha": "755b7a2df885d80b387729ebef80d25ed15d1105",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/studio-shl-acquisition.ts",
+      "blob_sha": "732acbc38599a82a6f5c72973cf1888d55d15863",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "packages/data-access/src/source-discovery-repository.mjs",
+      "blob_sha": "6da5e5414b278e865c9e00f5ce954071eb877705",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "data/fixtures/source-providers.json",
+      "blob_sha": "ffa885bb08d5c3ecb920cd3f24402b56988e02dc",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "specs/SOURCE_REGISTRY.md",
+      "blob_sha": "4f40b00f749ae6b885f0769745714094de858aaf",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "specs/data-production/production-registry.json",
+      "blob_sha": "eca1c511148a8bfbb5787c727e8b515a4c8cabf6",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/studio-production.ts",
+      "blob_sha": "fd3eafdac4deb78e1604b0c8114a6b29b74a7aa4",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/studio-d00-authorization.ts",
+      "blob_sha": "e16c6b35664626f75273d99aef99c9359ee2b57c",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/app/api/studio/attachments/route.ts",
+      "blob_sha": "61b3f4f8f557c3f78e5bdea9e030f6d059c759bc",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "packages/data-access/src/private-source-registration-repository.mjs",
+      "blob_sha": "537a42a356d3756d5842aa0bd067f8ddf1b12a9e",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "pipelines/data-production/workers/private-evidence-stage.mjs",
+      "blob_sha": "e2ef35a2e713ba790a1079bf31fc92432dd7508a",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+      "blob_sha": "cf2a375cece64384c9418766e077ff891cc058be",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "matched_original_main_tree": true
+    },
+    {
+      "path": "apps/web/lib/studio-commons-acquisition.ts",
+      "blob_sha": "755b7a2df885d80b387729ebef80d25ed15d1105",
+      "matched_original_main_tree": true
+    }
+  ],
+  "rows": [
+    {
+      "capability_id": "MOH-010",
+      "chain_ids": [
+        "C03",
+        "C06"
+      ],
+      "findings": [
+        "A16-S1-F01",
+        "A16-S1-F02",
+        "A16-S1-F08"
+      ],
+      "wp_scope": "WP-G4-04",
+      "root_type": "E",
+      "root": "真实LLM理解持久化；结构化理解含噪声、澄清标志与decision矛盾，澄清问题未呈现；已有M5理解不替代用户纠错。",
+      "acceptance": "在唯一Host呈现理解/澄清，绑定真实任务和Receipt，用户能纠正并回读；不把模型焦点当事实。",
+      "current_direct_edges": [
+        "M5-02"
+      ],
+      "current_context_edges": [
+        "G-05"
+      ],
+      "relation_basis": "M5-02 owns Agent intent understanding; G-05 supplies minimal authorized context and task Receipt. Agent proposal is not user confirmation.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-006",
+      "chain_ids": [
+        "C01",
+        "C02",
+        "C06"
+      ],
+      "findings": [
+        "A16-S1-F08",
+        "A16-S1-F01"
+      ],
+      "wp_scope": "WP-G1-03；全局Host共享WP-G4-04",
+      "root_type": "E",
+      "root": "唯一Host真实M5入口已接，22秒中止等待、第二次约35秒完成；重载pending丢失、进度与恢复指引不足。",
+      "acceptance": "同一委托在等待/刷新后可安全查询原任务并显示真实状态，不重复启动。",
+      "current_direct_edges": [
+        "G-04"
+      ],
+      "current_context_edges": [
+        "G-05",
+        "M5-02",
+        "S-01"
+      ],
+      "relation_basis": "G-04 owns the one global Host; G-05 owns ContextEnvelope/Receipt and M5-02 Agent+Provider; S-01 is the Studio stage context. No second Studio Agent/dialogue truth.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-B01",
+      "chain_ids": [
+        "C04",
+        "C05"
+      ],
+      "findings": [
+        "A16-S1-F03",
+        "A16-S1-F06"
+      ],
+      "wp_scope": "WP-G1-03",
+      "root_type": "E",
+      "root": "Brief v2八字段四约束保存not_specified/system_default；Host确认前未形成可读结构化呈现，U0投影矛盾。",
+      "acceptance": "用户可查看与修改字段，未指定不代填，以精确确认修订验证。",
+      "current_direct_edges": [
+        "S-01"
+      ],
+      "current_context_edges": [
+        "S-02"
+      ],
+      "relation_basis": "S-01 owns the Studio commission stage and U0 entry; S-02 supplies Project/Owner scope.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-B02",
+      "chain_ids": [
+        "C03"
+      ],
+      "findings": [
+        "A16-S1-F01",
+        "A16-S1-F02"
+      ],
+      "wp_scope": "WP-G1-03",
+      "root_type": "E",
+      "root": "decision.clarifyQuestion非空但界面未显示；后端理解与用户答复链未闭合。",
+      "acceptance": "从同一任务答复/纠正并持久化，追问与确认回执可回读。",
+      "current_direct_edges": [
+        "S-01"
+      ],
+      "current_context_edges": [
+        "M5-02",
+        "G-05"
+      ],
+      "relation_basis": "S-01 owns the commission clarification stage; M5-02 provides Agent proposal and G-05 carries context/confirmation Receipt. Creator remains decision owner.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-B03",
+      "chain_ids": [
+        "C07"
+      ],
+      "findings": [
+        "A16-S1-F04"
+      ],
+      "wp_scope": "WP-G1-05（来源与Original；S-01委托阶段共享WP-G1-03）",
+      "root_type": "E_WITH_RETAINED_DESIGN_BOUNDARY",
+      "root": "阶段1仅诚实空态，不判未实现。阶段2真实选择LOC但没有受支持获取入口；来源选择仅写checkpoint，LOC/Wikisource无适配器且普通上传缺注册绑定；已确认部分接线缺陷。形式化D00交接的施工级设计完整性保留，不强定D/E。",
+      "acceptance": "明确合法材料指定、候选/原件/权利分离；支持渠道才可获取，非法或未知保持HOLD；同一项目见真实接收。",
+      "current_direct_edges": [
+        "S-01"
+      ],
+      "current_context_edges": [
+        "S-03"
+      ],
+      "relation_basis": "S-01 owns commission source/material constraints; S-03 owns formal source/original/rights intake and asset registration.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [
+        "§10.6.21",
+        "§10.6.22"
+      ],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-B04",
+      "chain_ids": [
+        "C04"
+      ],
+      "findings": [
+        "A16-S1-F03"
+      ],
+      "wp_scope": "WP-G1-03",
+      "root_type": "E",
+      "root": "默认预算16与external_processing=allowed未在确认前明示；实际后续外发资格为false，区分默认约束与当前授权。",
+      "acceptance": "用户可看/确认预算、范围、外发约束并验证精确Brief版本；默认不冒充用户授权。",
+      "current_direct_edges": [
+        "S-01"
+      ],
+      "current_context_edges": [
+        "S-02"
+      ],
+      "relation_basis": "S-01 owns commission scope/cost constraints; S-02 owns Project/Owner context. No budget approval authority is inferred.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-B05",
+      "chain_ids": [
+        "C04",
+        "C05"
+      ],
+      "findings": [
+        "A16-S1-F05"
+      ],
+      "wp_scope": "WP-G1-03",
+      "root_type": "E",
+      "root": "不可变research_brief首版保存真源成立；用户修订/确认新版本缺闭环；重载后再次提交形成两个项目/任务，不能据同文一概判所有新项目非法。",
+      "acceptance": "修订与确认绑定、恢复/重复提交按既定幂等语义对账，不误阻合法新委托。",
+      "current_direct_edges": [
+        "S-01"
+      ],
+      "current_context_edges": [
+        "S-04"
+      ],
+      "relation_basis": "S-01 owns commission-stage save/continue; S-04 provides immutable DirectorPlan/WorkRevision version semantics where applicable.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-B06",
+      "chain_ids": [
+        "C02",
+        "C05",
+        "C06"
+      ],
+      "findings": [
+        "A16-S1-F05",
+        "A16-S1-F06"
+      ],
+      "wp_scope": "WP-G1-03",
+      "root_type": "E",
+      "root": "两任务真实U0持久化先于research_started，Studio同页却待确认；重载后重复项目/任务各14回执10事件。",
+      "acceptance": "全局Host、Studio同一精确U0回执投影一致；重复请求恢复原任务，未确认不得启动。",
+      "current_direct_edges": [
+        "S-01"
+      ],
+      "current_context_edges": [
+        "S-02",
+        "G-05"
+      ],
+      "relation_basis": "S-01 owns Creator confirmation/start in the five-stage journey; S-02 validates Project/Owner scope and G-05 records action Receipt.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    },
+    {
+      "capability_id": "STD-R03",
+      "chain_ids": [
+        "C03",
+        "C04",
+        "C07"
+      ],
+      "findings": [
+        "A16-S1-F04"
+      ],
+      "wp_scope": "WP-G1-05（来源）；WP-G1-06历史研究链候选",
+      "root_type": "E_WITH_RETAINED_DESIGN_BOUNDARY",
+      "root": "两任务分别5和3条RESEARCH_LEAD；第一任务3条当代视觉线索有限相关、2条无关，第二任务全3条不支持题目。LOC无条件题名、Wikisource宽泛词、Commons违规发现、固定评分、负例缺失已确认E；独立相关性施工级合同缺口保留待核。",
+      "acceptance": "按来源政策、主题/时空/题名适用性筛选与解释，负例排除；线索不冒充事实，D00接收另验。",
+      "current_direct_edges": [
+        "S-03"
+      ],
+      "current_context_edges": [
+        "M5-01",
+        "M5-02"
+      ],
+      "relation_basis": "S-03 owns source discovery/acquisition/registration workflow; M5-01 is the D00-D05 chain and M5-02 Agent research assistance. Provider registry policy remains separate.",
+      "original_stage1_report_section": "§10.6.20第5节",
+      "additional_stage2_sections": [
+        "§10.6.21",
+        "§10.6.22"
+      ],
+      "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+      "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+    }
+  ]
+}

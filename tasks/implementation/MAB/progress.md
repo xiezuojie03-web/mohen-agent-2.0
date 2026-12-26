@@ -2846,3 +2846,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - **A16 ADM-015延后复核（2026-12-26，main d39cdcb3f651ea545f02a562556b3c15268765a8）：** 7 证据不足，待核实；RETAIN_CLASS7_SCOPE_UNVERIFIED_RELATION_VIEW_PARTIAL；报告V1.152 §10.6.278；证据tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json#a16_v1152_re_review；KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。。累计305/308。
 
 - **A16 ADM-016延后复核（2026-12-26，main d39cdcb3f651ea545f02a562556b3c15268765a8）：** 4 设计依据部分覆盖；MINIMUM_RIGHTS_MATRIX_SCREEN_CONTRACT_EXPLICIT_FULL_MATRIX_CONTRACT_PARTIAL；报告V1.152 §10.6.279；证据tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-016-20261226.json#a16_v1152_re_review；KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。。累计306/308。
+
+
+- **A16 V1.153（2026-12-26，main b87373e8ec7b77bec2b90799d70d8e35b49ff57b）：** 原九项裁定叙述恢复、B03/R03阶段2边界校准；证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json`；308/308已逐项触达；306/308根因裁定全部有可回读叙述，ADM-013/015两项第7类明确保留；V1.73关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一：19关系范围、40WP/40 Mapping独立终核、跨组去重及真实旅程。
