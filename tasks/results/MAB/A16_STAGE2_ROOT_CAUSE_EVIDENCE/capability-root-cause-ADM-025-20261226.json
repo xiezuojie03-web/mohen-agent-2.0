@@ -1,0 +1,69 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "50d6ac36203e2ead56f275ec10172027d1398835",
+  "capability": {
+    "id": "ADM-025",
+    "name": "治理记录"
+  },
+  "verdict": "PARTIAL_IMPLEMENTATION_WITH_DETAIL_QUERY_GAP",
+  "root_cause_type": [
+    "NO_CONFIRMED_DESIGN_GAP",
+    "E1_FE_AUDIT_FILTER_AND_EVENT_DETAIL_DRILLDOWN_NOT_CONNECTED",
+    "E3_BE_AUDIT_QUERY_FILTER_AND_SOURCE_DETAIL_RETRIEVAL_NOT_CONNECTED",
+    "DOMAIN_EVENT_SOURCES_RETAINED_WITH_PARTIAL_LIVE_POPULATION",
+    "NO_SECOND_AUDIT_TRUTH_SOURCE_REQUIRED"
+  ],
+  "design": {
+    "b3": "V1.73 §3.5 A-02; §11.6.3; §11.6.5—§11.6.6; §11.6.13—§11.6.14",
+    "admin_screen": "Admin治理对象权限与审核发布技术规范 V1.5 §9.1 工作区07、§9.3路径7、§9.4",
+    "api": "API_TOOL_CONTRACT §10.5—§10.5.1",
+    "finding": "Governance records are a cross-domain read-only index over original business truth sources, not a new persisted truth table. Users must search by object/user/action/time/project, read exact version and event detail, see requester/grantor/approver/executor/accountable human and before/after state, and follow related actions. Original approval chains and skipped nodes/reasons remain auditable."
+  },
+  "implementation": {
+    "frontend": {
+      "path": "apps/web/app/admin/GovernanceRecordsIndex.tsx",
+      "blob_sha": "23e7206402eb7fbca46e6136cb018f634bb0c472",
+      "finding": "Shows append-only governance action ledger, a cross-domain timeline table, grouped quality report counts and migration index. Timeline rows show time/domain/event/actor/object type+short ID/domain state only. No user-visible filters by object/user/action/time/project, no event-detail drilldown, no click-through to original source, and no full before/after/authority/Revision display."
+    },
+    "backend": {
+      "service": "apps/web/lib/admin-governance-records.ts",
+      "blob_sha": "554d83eadebf986d21168e6e1309dd66389d067e",
+      "route": "apps/web/app/api/admin/governance/records/route.ts",
+      "route_blob_sha": "ddc10d696c96b010320b275084406e970b4e806e",
+      "finding": "getCrossDomainAuditIndex unions gate_audits, invalidation_events, identity.access_events and governance_actions into a latest-N projection with ref IDs; no object/user/action/time/project filters or source-specific event-detail retrieval. Route supports only index=audit|quality|migration, not per-object/event detail. The implementation correctly preserves each domain's decision and does not create a second truth source."
+    },
+    "data": {
+      "finding": "Original append-only source tables exist; no separate GovernanceRecord table is required by the read-only projection design. The current projection contains only a compact subset of fields and the service does not retrieve full source records for detail."
+    },
+    "security": {
+      "route_guard": "GET requires an authenticated Operator or Reviewer; database reads use a server-derived session token; response is private/no-store.",
+      "boundary": "Index aggregation does not merge decision authority or create/modify original business decisions."
+    }
+  },
+  "production_snapshot": {
+    "queried_at": "2026-12-26",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "counts": {
+      "control.gate_audits": 832,
+      "control.invalidation_events": 22,
+      "identity.access_events": 0,
+      "control.governance_actions": 0
+    },
+    "interpretation": "Production has real gate and invalidation audit rows; access-event and governance-action sources are currently empty. Empty sources are not evidence that the index is missing or broken; the current data does not exercise those two domains."
+  },
+  "mapping": {
+    "direct": [
+      "A-02"
+    ],
+    "context": [
+      "A-03"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "mapping_audit": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+    "relation": "A-02 direct and A-03 context edges are present in the current V1.73 crosswalk. A-02 audit does not verify exact WP-to-subresponsibility ownership for its nine direct capabilities; no WP owner is inferred for ADM-025."
+  },
+  "formal_ruling": "The capability is partially implemented. The design is sufficiently explicit and intentionally calls for a read-only projection over original event sources; a separate GovernanceRecord table or second audit truth source would be incorrect. The current frontend/backend provide a compact latest-N cross-domain timeline, grouped quality counts and migration index, but omit the designed object/user/action/time/project filters and event-detail/source drill-through with full actor/authority/object-revision/before-after context. This is a confirmed E1/E3 implementation gap. Production has 832 gate audit rows and 22 invalidation events; access_events and governance_actions are real but empty at this snapshot. No production write, migration, permission change, or E2E user journey was run. Exact WP subresponsibility ownership remains unverified."
+}
