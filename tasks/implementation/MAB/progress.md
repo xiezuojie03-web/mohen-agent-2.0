@@ -2677,3 +2677,12 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - **A16 ADM-019（2026-12-26，起始main 9379c1957aa7c58c0430ba62809723886c967cb0）：** V1.113 §10.6.204；233/308（224详细、9待补叙述、75待裁定）；关系决定289/308、19待核；下一ADM-020. 设计依据：B3-CL-ACC-001、STC-03 Admin屏幕级施工补充§3.5及SECURITY_ACCESS_CONTRACT身份/授权分层明确要求选中用户详情。当前Admin只有Account列表/筛选/启停；Principal明确NOT_CONNECTED；AccessGovernance虽有Membership/Grant/Invite/Request全局表，但未形成单用户详情。/api/admin/users只返回public.users账号字段，/api/admin/access-governance为全局快照；底层identity真源存在。裁定E1用户详情UI缺失+E3按用户身份/权限聚合读模型缺失。A-04直接Mapping，AUTH-01/A-02上下文；当前WP主责未分配，不新建WP。测试/生产/Owner E2E未执行。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-019-20261226.json。
 
 - **A16 ADM-020（2026-12-26，起始main 09b288134861399cb60778eb2e98e58218b537d5）：** V1.114 §10.6.205；234/308（225详细、9待补叙述、74待裁定）；关系决定289/308、19待核；下一ADM-024. 重新核对B3 V1.73、API_TOOL_CONTRACT §10.2、SECURITY_ACCESS_CONTRACT §12/§14及准入报告：ProductLevel枚举/展示/level_status和申请审核回执语义已有；缺少ProductLevelApplication独立对象/状态机、申请条件证据、审批岗位矩阵、批准/拒绝理由、有效期/撤回/到期/降级及Receipt/API合同。当前Admin仅读取已有等级，无等级申请入口；AccessGovernance的Membership/Grant/Invite不能替代等级申请。准入报告只允许A线设计补充，B线FE/BE/DATA/Schema/生产操作HOLD，因此裁定D2设计缺口，不判工程遗漏。A-04直接Mapping，A-03/AUTH-01上下文。Owner PD-01已批准，不重复提交方向决策。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-020-20261226.json。
+
+
+## 2026-12-26｜A16 ADM-004作品治理入口根因裁定
+- 起始HEAD：`a83cd3dee773c9647525db0f4375226eadb3540f`；本轮读取AGENTS/CURRENT/CAPABILITY_STATUS/PLAN/AUTHORITY_INDEX/TASK_EXECUTION_PROTOCOL及B3 V1.73、策略表、308底表、40×308 Crosswalk和相关Admin/Publication/SECURITY/API/KALC合同。
+- 按真实用户任务核验作品提交、Reviewer裁决、正式发布/撤回及条件性Owner保留责任。确认设计依据完整；OwnerReleaseConfirmation独立服务/交互/持久化回执未接通。Owner确认不是所有作品发布的普遍前置条件。
+- Supabase生产只读观察：works 22、revisions 52、editorial_decisions 11、withdrawals 6、published_pointers 7、owner_reviews 0、work_publication_decisions 8（均为历史approved，不能冒充Owner确认）。未写生产数据。
+- Crosswalk：直接A-03/C-04，依赖A-01/A-04；A-03精确WP子责任尚未完成分配，保留NOT_VERIFIED。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json`；综合报告§10.6.210；308底表同步。未修改代码、设计、Schema、Migration、RLS/GRANT、生产数据或部署。
+- 本轮收尾状态：239/308（230详细、9待补叙述、69待裁定）；关系289/308（19待核）；Mapping首轮40/40、最终PASS 0/40；40WP及完整真实用户旅程未完成。下一断点ADM-009。
