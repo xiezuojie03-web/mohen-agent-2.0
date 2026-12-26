@@ -445,5 +445,52 @@
       }
     ],
     "prior_mapping_verdict_retained": true
+  },
+  "a16_v191_capability_followon": {
+    "source_head": "86607f384fd740ffa31b9f779c4eefdd8d1c2e93",
+    "crosswalk_blob_sha": "600e2f85e479ffc30b6d99dd7841a1e00bfdf300",
+    "capabilities": [
+      {
+        "id": "EXP-012",
+        "verdict": "RELATED_G5_EVIDENCE_READ_CONTRACT_AND_UI_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "direct": [],
+        "context": [
+          "X-01",
+          "S-03"
+        ]
+      },
+      {
+        "id": "EXP-014",
+        "verdict": "LOCAL_ON_DEMAND_DRAWER_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_EVIDENCE_BOUND_FOCUS_NOT_VERIFIED",
+        "direct": [],
+        "context": [
+          "X-01",
+          "G-04",
+          "X-02"
+        ]
+      },
+      {
+        "id": "EXP-031",
+        "verdict": "SAFE_DEFAULT_DENIAL_VERIFIED; TARGETED_INVALIDATION_PROPAGATION_AND_REMAINING_VALID_RESULTS_NOT_VERIFIED",
+        "direct": [
+          "X-01",
+          "X-02"
+        ],
+        "context": [
+          "H-01",
+          "H-02"
+        ]
+      },
+      {
+        "id": "EXP-005",
+        "verdict": "SINGLE_STAGE_SHELL_AND_READONLY_LIVE_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "direct": [],
+        "context": [
+          "X-01",
+          "G-04"
+        ]
+      }
+    ],
+    "prior_mapping_verdict_retained": true
   }
 }
