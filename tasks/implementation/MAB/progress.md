@@ -2852,3 +2852,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.154（2026-12-26，main 1d3f3397f7b809751360f3560d6b117f335efe26）：** 308×40双向结构与19项未证范围保留核查，证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json`。308/308能力已逐项核验；306/308根因裁定可回读，另2项明确保留。308×40结构双向一致（364直接边、426依赖边；281能力有直接边、8明确无直接边、19未证直接边保留，289证实关系决定）；40Mapping均有直接能力边但最终PASS 0/40；40WP及真实旅程未完成。下一：40WP/40 Mapping独立终核。
+
+
+- **A16 V1.155（2026-12-26，main 4272c3cd65e8bf1c6bb2bdb80cd1e10bee277afd）：** Batch-01三WP终核；证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch01-20261226.json`；308能力已核验（306有可回读裁定、2保留）；308×40双向结构通过（289证实关系、19明确保留）；WP独立终核3/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G7-01。

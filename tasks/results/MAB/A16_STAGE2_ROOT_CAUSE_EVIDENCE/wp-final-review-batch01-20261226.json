@@ -1,0 +1,324 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "source_head": "4272c3cd65e8bf1c6bb2bdb80cd1e10bee277afd",
+  "date": "2026-12-26",
+  "scope": "First three WP current independent audit verdicts, not product PASS; 3/40 reviewed",
+  "sources": [
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "870daf588f769f5c10fadb78b15edf41ab68f2c9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "0e3de9ca8768e55355b896d3e2e3baa1bbd04694"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "3125ab6738e4121296ebd096d78a9bf2cf6c0f63"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-01本阶段必做事项复核与第一批闭环报告_20261220_V0.1.md",
+      "blob_sha": "85980ccb554fa5862ea5ec4da50c3e46021b511b"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "cea5e8d4b07f5cc45c777df48eb0dc2d8505a50c"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04本阶段必做事项复核与第四批闭环报告_20261220_V0.1.md",
+      "blob_sha": "963cb840fbf7ffbc954746d1f75eaccb5b5292f3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Sources.md",
+      "blob_sha": "885d55d184c9d8c608ef7e9ae10d6801bda44446"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json",
+      "blob_sha": "9629f11eb8682859359d3748c2ad4d04ebea7181"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json",
+      "blob_sha": "f9b992500f9c66f9a950929d1aed4eed3cf207a3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json",
+      "blob_sha": "475c35352dce3447aca3300b425c456cbfe5818a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-01-20261225.json",
+      "blob_sha": "7a50c107c1b8c49acd920aac0740c63efb9d52cf"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-02-20261225.json",
+      "blob_sha": "314714bdf09b06a0dcf69cea195008bb56129b5e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+      "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-04-20261225.json",
+      "blob_sha": "0dc8588c9658f5c1026f93487f2fb662e2b2a05f"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/pause/route.ts",
+      "blob_sha": "251230b5a3f61d000e8f085909f07385bf05efb8"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/production/route.ts",
+      "blob_sha": "cb60f34bab99aae016b338c2992c1290f75e3cd4"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/resume/route.ts",
+      "blob_sha": "de7e84dde9df5d2c2e5c309960c172f3d4027926"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/stop/route.ts",
+      "blob_sha": "f9e47a08aebf2d835896b8a8a170a89ab6b4ab0e"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/beat-order/route.ts",
+      "blob_sha": "b1c46638fa08368ba1a07b9fc42b750936ead5c9"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/submissions/route.ts",
+      "blob_sha": "5156883d1d4bec5c5ea26c4349c1b51805c67244"
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/lib/session.ts",
+      "blob_sha": "abecfa1bef76245add5c7f6d3721de6f92a04e73"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    }
+  ],
+  "rows": [
+    {
+      "wp": "WP-G7-02",
+      "revisions": "REV-G7-02-01—06",
+      "primary": [
+        "GL-014",
+        "XWK-014",
+        "XWK-016"
+      ],
+      "support": [
+        "ADM-018",
+        "ADM-021",
+        "ADM-030"
+      ],
+      "card_mapping_refs": [
+        "AUTH-01"
+      ],
+      "actual_mapping_scope": [
+        "AUTH-01",
+        "AUTH-02"
+      ],
+      "context": [
+        "S-02"
+      ],
+      "original_disposition": "6类仅核生产证据，无施工准入；原PASS_WITH_LIMITATIONS不是工程PASS",
+      "design": "平台身份分离、可信主体、动作/对象授权和撤权有正式合同；不把平台一般合同当6项能力级设计完整。",
+      "engineering": "当前guard默认ownerOnly=false、canAccess仍owner||isOperator，Session聚合roles；G1-01/G1-04五入口已单独收紧，不能扩大为平台隔离完整。",
+      "production": "2026-12-22只读4 Principal/4账户链接、0 Membership/0 Grant、14凭证/56 ReviewerBinding；未重新查生产，不宣称当前全量；没有真实岗位切换或Grant正向。",
+      "verdict": "HOLD_PRODUCTION_IDENTITY_AND_CROSS_FACE_AUTHORIZATION_EVIDENCE",
+      "remaining": "平台通用授权消费者、Membership/Grant正反生命周期、请求级岗位和跨面撤权，实际连接身份分别按既有责任；不新增工程准入。",
+      "capability_bridge": [
+        {
+          "id": "GL-014",
+          "direct": [
+            "AUTH-01"
+          ],
+          "dependency": [
+            "S-02"
+          ]
+        },
+        {
+          "id": "XWK-014",
+          "direct": [
+            "AUTH-01",
+            "AUTH-02"
+          ],
+          "dependency": [
+            "S-02"
+          ]
+        },
+        {
+          "id": "XWK-016",
+          "direct": [
+            "AUTH-01",
+            "AUTH-02"
+          ],
+          "dependency": [
+            "S-02"
+          ]
+        },
+        {
+          "id": "ADM-018",
+          "direct": [
+            "AUTH-01",
+            "A-04"
+          ],
+          "dependency": [
+            "S-02"
+          ]
+        },
+        {
+          "id": "ADM-021",
+          "direct": [
+            "AUTH-01",
+            "A-04"
+          ],
+          "dependency": [
+            "S-02"
+          ]
+        },
+        {
+          "id": "ADM-030",
+          "direct": [
+            "A-03",
+            "A-04"
+          ],
+          "dependency": [
+            "AUTH-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wp": "WP-G1-01",
+      "revisions": "REV-G1-01-01",
+      "primary": [],
+      "support": [
+        "STD-C07",
+        "STD-D01"
+      ],
+      "card_mapping_refs": [
+        "S-02",
+        "S-04"
+      ],
+      "actual_mapping_scope": [
+        "S-02",
+        "S-04"
+      ],
+      "context": [
+        "M5-01",
+        "W-01"
+      ],
+      "original_disposition": "共享工程保障，无主核ID；旧HOLD仅受影响的写入动作。",
+      "design": "S-02对象授权与S-04精确修订/CAS；真实资格和权利独立，不能将拒绝当交付完成。",
+      "engineering": "beat-order/submissions调用guardRoute(...,true)，传可信session.uid给reorderBeats/submitOwnedWork；同主ACTIVE Project与精确修订边界。",
+      "production": "Batch-01真实HTTP匿名/跨主Operator拒绝零写；合法全序仅追加一次不可变修订，非法/旧版本拒绝；正确修订因资格不足而拒绝，ARCHIVED拒绝、恢复后可读。未证明合法合格投稿正向；仅向WP-G1-08交对象授权证据。",
+      "verdict": "NARROW_SHARED_OWNER_ONLY_AUTHORIZATION_DELIVERED_REMAINDER_NOT_VERIFIED",
+      "remaining": "保留已修五入口，正向合格投稿归WP-G1-08/S-04，Membership/Grant正向未证，不能扩范围或宣称工作面整链通过。",
+      "capability_bridge": [
+        {
+          "id": "STD-C07",
+          "direct": [
+            "S-04"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "STD-D01",
+          "direct": [
+            "S-04"
+          ],
+          "dependency": [
+            "M5-01",
+            "W-01"
+          ]
+        }
+      ]
+    },
+    {
+      "wp": "WP-G1-04",
+      "revisions": "REV-G1-04-01",
+      "primary": [
+        "DLG-008",
+        "STD-008"
+      ],
+      "support": [
+        "STD-R15"
+      ],
+      "card_mapping_refs": [
+        "S-03"
+      ],
+      "actual_mapping_scope": [
+        "S-03"
+      ],
+      "context": [
+        "S-02",
+        "M5-01",
+        "M5-03",
+        "G-05"
+      ],
+      "original_disposition": "旧HOLD为status/events/resume三动作，定点整改已有设计。",
+      "design": "S-03与B3 §13.6.1任务、失败责任、HOLD、暂停/停止、回执对账及Owner绑定。",
+      "engineering": "events/resume ownerOnly=true，status canAccess(...,false)，服务层重核Task→ACTIVE Project→owner；pause/stop、私有缓存、预算未知先对账。",
+      "production": "初次29/30（resume计数口径失败保留）；独立R2 10/10明确resumed+research_done计数；对账6/6。生产真实Owner PAUSE/STOP/恢复一次/幂等/STOP不可复活、异主拒绝和撤权已证。未证同一Root D00—D05每阶段失败返回及真实全程UI恢复。",
+      "verdict": "PARTIAL_SHARED_TASK_RECOVERY_VERIFIED_DLG_STAGE_RETURN_NOT_VERIFIED",
+      "remaining": "DLG-008逐阶段责任回退/补证/同Root恢复，非Owner正式Grant正例和跨面Host完整恢复仍留；不重做已验证的暂停停止接口。",
+      "capability_bridge": [
+        {
+          "id": "DLG-008",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-03"
+          ]
+        },
+        {
+          "id": "STD-008",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "S-02"
+          ]
+        },
+        {
+          "id": "STD-R15",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "S-02",
+            "G-05"
+          ]
+        }
+      ]
+    }
+  ],
+  "production_evidence_boundary": "Previous real HTTP/isolated evidence, current source re-read, not new production/browser execution; no product changes."
+}

@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "1d3f3397f7b809751360f3560d6b117f335efe26",
+  "source_head": "4272c3cd65e8bf1c6bb2bdb80cd1e10bee277afd",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -95,12 +95,15 @@
     "a16_new_root_cause_adjudications": 188,
     "total_adjudicated_count_reported": 306,
     "total_adjudicated_with_retrievable_detailed_decision": 306,
-    "next_capability_id": "WP_FINAL_INDEPENDENT_REVIEW",
+    "next_capability_id": "WP-G7-01",
     "deferred_unresolved_capabilities": 2,
     "all_308_capability_ids_reviewed": true,
-    "next_executable_work": "40 WP and 40 Mapping independent final review, cross-group dedup, real user journey; retained 19 direct edge limits remain unless authority changes.",
+    "next_executable_work": "WP-G7-01, WP-G7-05, WP-G7-03 (Batch-02); continue WP independent review then Mapping final review and journey.",
     "relation_scope_reviewed_count": 308,
-    "relation_scope_retained_unverified_count": 19
+    "relation_scope_retained_unverified_count": 19,
+    "wp_final_independent_audit_reviewed": 3,
+    "wp_final_independent_audit_total": 40,
+    "wp_final_independent_audit_full_product_pass": 0
   },
   "rows": [
     {
