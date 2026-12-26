@@ -1,0 +1,1003 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "865cb32693b9f3559af3160f01d50a56105b6633",
+  "mapping": {
+    "id": "S-03",
+    "title": "Studio研究任务与L0—L5证据生产链、G0—G5资格关口",
+    "authoritative_design": "B3 V1.73 §6.1 S-03; DATA_CONTRACT; MoHen_Data_Production_Protocol; method-binding-contract; gate-contracts.v3; production-registry.json"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+      "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "specs/data-production/production-registry.json",
+      "blob_sha": "eca1c511148a8bfbb5787c727e8b515a4c8cabf6"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/production/route.ts",
+      "blob_sha": "cb60f34bab99aae016b338c2992c1290f75e3cd4"
+    },
+    {
+      "path": "pipelines/data-production/orchestrator/orchestrator.mjs",
+      "blob_sha": "f8b1edd9738d368ec30b898e2055bfc4a44b5119"
+    },
+    {
+      "path": "pipelines/data-production/orchestrator/independent-gate-service.mjs",
+      "blob_sha": "cc2f63d4cfee92fd3ddd7605a50f89b23d4040e3"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-02.md",
+      "blob_sha": "40e5727d5fba11ede27470bb182585fa387d38e5"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-03.md",
+      "blob_sha": "15c7715c12e3c449c5a2bd78c0d7fb250b2fd6da"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-05.md",
+      "blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-06.md",
+      "blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "DLG-001",
+      "DLG-002",
+      "DLG-003",
+      "DLG-007",
+      "DLG-008",
+      "DLG-004",
+      "DLG-005",
+      "DLG-006",
+      "KNO-001",
+      "KNO-002",
+      "KNO-003",
+      "KNO-006",
+      "KNO-007",
+      "KNO-025",
+      "KNO-019",
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10",
+      "STD-C14",
+      "STD-C01",
+      "STD-C11",
+      "STD-D04",
+      "STD-D07",
+      "STD-005",
+      "STD-007",
+      "STD-R01",
+      "STD-R03",
+      "STD-R04",
+      "STD-R06",
+      "STD-R07",
+      "STD-R08",
+      "STD-R09",
+      "STD-R10",
+      "STD-R11",
+      "STD-R12",
+      "STD-R13",
+      "STD-R14",
+      "STD-I09",
+      "STD-C06",
+      "STD-D08",
+      "STD-R15",
+      "STD-R16",
+      "GAT-001",
+      "GAT-002",
+      "AST-002",
+      "AST-003",
+      "AST-004",
+      "AST-005",
+      "AST-006",
+      "AST-007",
+      "AST-008",
+      "AST-010",
+      "AST-012",
+      "AST-015",
+      "AST-001",
+      "AST-013",
+      "AST-014"
+    ],
+    "direct_count": 64,
+    "context_or_dependency_ids": [
+      "EXP-023",
+      "EXP-012",
+      "KNO-008",
+      "KNO-009",
+      "KNO-012",
+      "KNO-013",
+      "KNO-014",
+      "KNO-015",
+      "KNO-016",
+      "KNO-017",
+      "KNO-018",
+      "KNO-020",
+      "KNO-010",
+      "KNO-011",
+      "KNO-021",
+      "KNO-022",
+      "KNO-004",
+      "KNO-005",
+      "KNO-023",
+      "PER-011",
+      "PER-019",
+      "PER-020",
+      "STD-C02",
+      "STD-D05",
+      "STD-R05",
+      "STD-009",
+      "STD-010",
+      "STD-B03",
+      "ADM-013",
+      "ADM-014",
+      "ADM-015",
+      "ADM-016",
+      "ADM-017",
+      "ADM-011",
+      "ADM-010",
+      "MOH-009",
+      "GAT-003",
+      "GAT-004",
+      "XWK-007",
+      "XWK-018",
+      "XWK-020"
+    ],
+    "context_or_dependency_count": 41,
+    "direct_capability_to_wp_assignments": [
+      {
+        "capability_id": "DLG-008",
+        "primary_wp": "WP-G1-04",
+        "child_responsibility_class": "定点整改",
+        "batch": 1,
+        "source_path": "tasks/results/MAB/STC-06/Batch-01.md",
+        "source_blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+      },
+      {
+        "capability_id": "STD-008",
+        "primary_wp": "WP-G1-04",
+        "child_responsibility_class": "定点整改",
+        "batch": 1,
+        "source_path": "tasks/results/MAB/STC-06/Batch-01.md",
+        "source_blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+      },
+      {
+        "capability_id": "DLG-007",
+        "primary_wp": "WP-G7-05",
+        "child_responsibility_class": "核补充范围",
+        "batch": 2,
+        "source_path": "tasks/results/MAB/STC-06/Batch-02.md",
+        "source_blob_sha": "40e5727d5fba11ede27470bb182585fa387d38e5"
+      },
+      {
+        "capability_id": "KNO-001",
+        "primary_wp": "WP-G7-04",
+        "child_responsibility_class": "继承核差",
+        "batch": 3,
+        "source_path": "tasks/results/MAB/STC-06/Batch-03.md",
+        "source_blob_sha": "15c7715c12e3c449c5a2bd78c0d7fb250b2fd6da"
+      },
+      {
+        "capability_id": "KNO-019",
+        "primary_wp": "WP-G7-04",
+        "child_responsibility_class": "继承核差",
+        "batch": 3,
+        "source_path": "tasks/results/MAB/STC-06/Batch-03.md",
+        "source_blob_sha": "15c7715c12e3c449c5a2bd78c0d7fb250b2fd6da"
+      },
+      {
+        "capability_id": "KNO-007",
+        "primary_wp": "WP-G4-04",
+        "child_responsibility_class": "先核设计",
+        "batch": 4,
+        "source_path": "tasks/results/MAB/STC-06/Batch-04.md",
+        "source_blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+      },
+      {
+        "capability_id": "AST-013",
+        "primary_wp": "WP-G4-04",
+        "child_responsibility_class": "定点整改",
+        "batch": 4,
+        "source_path": "tasks/results/MAB/STC-06/Batch-04.md",
+        "source_blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+      },
+      {
+        "capability_id": "STD-007",
+        "primary_wp": "WP-G1-03",
+        "child_responsibility_class": "核补充范围",
+        "batch": 5,
+        "source_path": "tasks/results/MAB/STC-06/Batch-05.md",
+        "source_blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+      },
+      {
+        "capability_id": "AST-001",
+        "primary_wp": "WP-G1-03",
+        "child_responsibility_class": "定点整改",
+        "batch": 5,
+        "source_path": "tasks/results/MAB/STC-06/Batch-05.md",
+        "source_blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+      },
+      {
+        "capability_id": "STD-R01",
+        "primary_wp": "WP-G1-06",
+        "child_responsibility_class": "定点整改",
+        "batch": 5,
+        "source_path": "tasks/results/MAB/STC-06/Batch-05.md",
+        "source_blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+      },
+      {
+        "capability_id": "STD-R04",
+        "primary_wp": "WP-G1-06",
+        "child_responsibility_class": "定点整改",
+        "batch": 5,
+        "source_path": "tasks/results/MAB/STC-06/Batch-05.md",
+        "source_blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+      },
+      {
+        "capability_id": "STD-R06",
+        "primary_wp": "WP-G1-06",
+        "child_responsibility_class": "定点整改",
+        "batch": 5,
+        "source_path": "tasks/results/MAB/STC-06/Batch-05.md",
+        "source_blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+      },
+      {
+        "capability_id": "STD-R14",
+        "primary_wp": "WP-G1-06",
+        "child_responsibility_class": "定点整改",
+        "batch": 5,
+        "source_path": "tasks/results/MAB/STC-06/Batch-05.md",
+        "source_blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+      },
+      {
+        "capability_id": "KNO-002",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "继承核差",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "KNO-003",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "继承核差",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "DLG-001",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "核补充范围",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "DLG-002",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "核补充范围",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "DLG-003",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "核补充范围",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R03",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R07",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R08",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R13",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "AST-002",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "追溯不增项",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "GAT-001",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "追溯不增项",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "GAT-002",
+        "primary_wp": "WP-G1-05",
+        "child_responsibility_class": "追溯不增项",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "AST-003",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "AST-008",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "AST-014",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R09",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R10",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R11",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R12",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R15",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-R16",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "定点整改",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "AST-004",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "追溯不增项",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "STD-005",
+        "primary_wp": "WP-G1-07",
+        "child_responsibility_class": "追溯不增项",
+        "batch": 6,
+        "source_path": "tasks/results/MAB/STC-06/Batch-06.md",
+        "source_blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+      },
+      {
+        "capability_id": "DLG-004",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "核补充范围",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "DLG-005",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "核补充范围",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "AST-005",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "AST-006",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "AST-007",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I01",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I02",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I03",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I04",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I05",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I06",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I07",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I08",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I09",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-I10",
+        "primary_wp": "WP-G1-09",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-C01",
+        "primary_wp": "WP-G1-02",
+        "child_responsibility_class": "定点整改",
+        "batch": 7,
+        "source_path": "tasks/results/MAB/STC-06/Batch-07.md",
+        "source_blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+      },
+      {
+        "capability_id": "STD-D08",
+        "primary_wp": "WP-G1-08",
+        "child_responsibility_class": "核补充范围",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "AST-015",
+        "primary_wp": "WP-G1-08",
+        "child_responsibility_class": "定点整改",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "STD-C11",
+        "primary_wp": "WP-G1-08",
+        "child_responsibility_class": "定点整改",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "STD-C14",
+        "primary_wp": "WP-G1-08",
+        "child_responsibility_class": "定点整改",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "STD-D04",
+        "primary_wp": "WP-G1-08",
+        "child_responsibility_class": "定点整改",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "AST-012",
+        "primary_wp": "WP-G1-08",
+        "child_responsibility_class": "追溯不增项",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "AST-010",
+        "primary_wp": "WP-G1-10",
+        "child_responsibility_class": "定点整改",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "STD-C06",
+        "primary_wp": "WP-G1-10",
+        "child_responsibility_class": "定点整改",
+        "batch": 8,
+        "source_path": "tasks/results/MAB/STC-06/Batch-08.md",
+        "source_blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+      },
+      {
+        "capability_id": "KNO-006",
+        "primary_wp": "WP-G1G2-02",
+        "child_responsibility_class": "先核设计",
+        "batch": 9,
+        "source_path": "tasks/results/MAB/STC-06/Batch-09.md",
+        "source_blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+      },
+      {
+        "capability_id": "KNO-025",
+        "primary_wp": "WP-G1G2-02",
+        "child_responsibility_class": "先核设计",
+        "batch": 9,
+        "source_path": "tasks/results/MAB/STC-06/Batch-09.md",
+        "source_blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+      },
+      {
+        "capability_id": "DLG-006",
+        "primary_wp": "WP-G1G2-02",
+        "child_responsibility_class": "核补充范围",
+        "batch": 9,
+        "source_path": "tasks/results/MAB/STC-06/Batch-09.md",
+        "source_blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+      },
+      {
+        "capability_id": "STD-D07",
+        "primary_wp": "WP-G1G2-02",
+        "child_responsibility_class": "定点整改",
+        "batch": 9,
+        "source_path": "tasks/results/MAB/STC-06/Batch-09.md",
+        "source_blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+      }
+    ],
+    "assignment_summary": {
+      "unique_capabilities": 64,
+      "unique_primary_wps": [
+        "WP-G1-04",
+        "WP-G7-05",
+        "WP-G7-04",
+        "WP-G4-04",
+        "WP-G1-03",
+        "WP-G1-06",
+        "WP-G1-05",
+        "WP-G1-07",
+        "WP-G1-09",
+        "WP-G1-02",
+        "WP-G1-08",
+        "WP-G1-10",
+        "WP-G1G2-02"
+      ],
+      "unique_primary_wp_count": 13,
+      "duplicate_capability_assignments": []
+    },
+    "finding": "S-03原子责任审计没有WP映射字段；本轮逐读Batch-01—09当前主责分类行，64/64直接能力各命中且只命中一个WP及一个施工子责任类别，无未匹配、无重复。"
+  },
+  "production_registry": {
+    "status": "ACTIVE_AUTHORIZED",
+    "activation_scope": "M5 isolated local activation only",
+    "production_deployment_authorized": false,
+    "interpretation": "当前production-registry.json明确说明ACTIVE_AUTHORIZED仅授权本地隔离数据库D00-D05；不得将其解释为生产部署/生产Provider调度授权。历史生产回执可继承，但本轮不触发新生产任务。"
+  },
+  "current_production_sql_snapshot": {
+    "project_name": "mohen-cloud",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "checked_date": "2026-12-26",
+    "audit_connection": {
+      "session_user": "postgres",
+      "current_user": "postgres",
+      "note": "只读Supabase管理审计连接，不代表Vercel应用连接身份。"
+    },
+    "source_and_evidence": {
+      "sources_total": 58,
+      "provenance": {
+        "verified_original": 11,
+        "verified": 1,
+        "candidate": 46
+      },
+      "rights_by_action_present": 58,
+      "rights_evidence_present": 58,
+      "source_versions_total": 135,
+      "source_versions_with_checksum": 135,
+      "private_originals_total": 101,
+      "private_originals_stored_verified": 95,
+      "private_originals_pending": 6,
+      "material_evidence_total": 179,
+      "material_evidence_candidate": 179,
+      "material_evidence_non_candidate": 0,
+      "material_evidence_spatial_tagged": 0
+    },
+    "qualification": {
+      "total": 76,
+      "by_gate_and_purpose": [
+        {
+          "gate": "G0",
+          "purpose": "m5-remediation",
+          "consumer": "producer",
+          "count": 11
+        },
+        {
+          "gate": "G1",
+          "purpose": "m5-remediation",
+          "consumer": "producer",
+          "count": 10
+        },
+        {
+          "gate": "G2",
+          "purpose": "m5-remediation",
+          "consumer": "producer",
+          "count": 8
+        },
+        {
+          "gate": "G3",
+          "purpose": "m5-remediation",
+          "consumer": "producer",
+          "count": 2
+        },
+        {
+          "gate": "G3",
+          "purpose": "explain_bounded",
+          "consumer": "producer",
+          "count": 6
+        },
+        {
+          "gate": "G4",
+          "purpose": "BE",
+          "consumer": "producer",
+          "count": 6
+        },
+        {
+          "gate": "G4",
+          "purpose": "m5-remediation",
+          "consumer": "producer",
+          "count": 2
+        },
+        {
+          "gate": "G5",
+          "purpose": "m5-remediation",
+          "consumer": "producer",
+          "count": 29
+        },
+        {
+          "gate": "G5",
+          "purpose": "display",
+          "consumer": "watch",
+          "count": 2
+        }
+      ],
+      "interpretation": "76条当前资格中74条为producer/BE或m5-remediation用途，仅2条为watch display；不得把Producer资格当普通用户研究/阅读/公开发布资格。"
+    },
+    "runs": {
+      "production_runs_total": 154,
+      "status": {
+        "PASS": 15,
+        "HOLD": 55,
+        "FAILED": 16,
+        "RUNNING": 68
+      },
+      "running_started_range_utc": [
+        "2026-11-07T08:01:46.964Z",
+        "2026-11-13T06:58:56.770Z"
+      ],
+      "running_with_finished_at": 0,
+      "interpretation": "68条RUNNING均无finished_at，最晚启动时间仍为2026-11-13；截至2026-12-26已是陈旧运行状态，必须对账而不能当作当前正在正常执行。"
+    },
+    "project_root_continuity": {
+      "distinct_project_root_pairs": 7,
+      "project_found": 7,
+      "root_task_found": 7,
+      "same_owner": 7,
+      "owner_mismatch": 0,
+      "root_task_statuses": {
+        "done": 7
+      },
+      "stage_coverage": [
+        {
+          "stages": [
+            "D00",
+            "D01"
+          ],
+          "pairs": 1,
+          "runs": 3,
+          "holds": 3,
+          "failures": 0
+        },
+        {
+          "stages": [
+            "D00",
+            "D05"
+          ],
+          "pairs": 3,
+          "runs": 13,
+          "holds": 11,
+          "failures": 0
+        },
+        {
+          "stages": [
+            "D02"
+          ],
+          "pairs": 1,
+          "runs": 1,
+          "holds": 1,
+          "failures": 0
+        },
+        {
+          "stages": [
+            "D00"
+          ],
+          "pairs": 2,
+          "runs": 2,
+          "holds": 2,
+          "failures": 0
+        }
+      ],
+      "pairs_with_all_D00_D05": 0,
+      "pairs_with_all_D00_D05_and_no_open_runs": 0
+    },
+    "tasks_and_events": {
+      "research_tasks": {
+        "done": 62,
+        "hold": 13
+      },
+      "research_events": {
+        "u0_confirmed": 5,
+        "task_created_studio": 52,
+        "brief_asset_saved": 52,
+        "research_started_D04": 52,
+        "research_done_D04": 62,
+        "production_cloud_dispatch_requested_D00": 70,
+        "production_cloud_dispatch_uncertain_D00": 23,
+        "production_cloud_result_D00": 16,
+        "production_cloud_unclaimed_hold_D00": 4,
+        "production_no_material_D00": 1,
+        "production_d00_authorization_unavailable_D00": 1,
+        "production_failed_D05": 17
+      },
+      "gate_audits_total": 832,
+      "gate_audits_by_stage_result": {
+        "D00_PASS": 130,
+        "D01_PASS": 25,
+        "D02_PASS": 21,
+        "D03_PASS": 21,
+        "D04_PASS": 21,
+        "D05_PASS": 614
+      },
+      "execution_receipts": {
+        "ACCEPT_AS_CANDIDATE": 48,
+        "HOLD": 3
+      }
+    },
+    "limitations": [
+      "Current production-registry does not authorize production deployment; the historical production rows are not new authorization.",
+      "Counts are aggregate and do not establish same Work/Revision or same original source across D00-D05.",
+      "Gate audit PASS rows are individual gate decisions, not full journey PASS.",
+      "Rights fields being present does not establish that every source is eligible for the specific consumer/purpose."
+    ]
+  },
+  "findings": [
+    {
+      "id": "S03-FINAL-01",
+      "type": "MAPPING_WP_TRACEABILITY",
+      "status": "RECONCILED_64_OF_64",
+      "detail": "All 64 direct capability edges now map to exactly one WP and one existing child responsibility category from current Batch-01—09; no duplicate or unmatched direct capability."
+    },
+    {
+      "id": "S03-FINAL-02",
+      "type": "PRODUCTION_REGISTRY_AUTHORITY",
+      "status": "LOCAL_ONLY_NOT_PRODUCTION_AUTHORIZED",
+      "detail": "ACTIVE_AUTHORIZED applies only to local isolated database; production dispatch is not authorized by current registry."
+    },
+    {
+      "id": "S03-FINAL-03",
+      "type": "SAME_PROJECT_ROOT_D00_D05",
+      "status": "NOT_VERIFIED_NO_COMPLETE_PAIR",
+      "detail": "Seven Project/Root pairs all match the same Owner and root task status done, but none covers all six D00-D05 stages; observed stage sets are D00+D01, D00+D05, D02-only, D00-only."
+    },
+    {
+      "id": "S03-FINAL-04",
+      "type": "STALE_PRODUCTION_RUNS",
+      "status": "CONFIRMED_PRODUCTION_STATE_ANOMALY",
+      "detail": "68 production_runs remain RUNNING without finished_at; oldest start 2026-11-07, newest 2026-11-13. Do not treat as active execution; requires exact run-level reconciliation."
+    },
+    {
+      "id": "S03-FINAL-05",
+      "type": "SOURCE_AND_ORIGINAL_CHAIN",
+      "status": "PARTIAL",
+      "detail": "58 Sources/135 checksummed versions/101 private originals exist; only 12 Sources are verified or verified_original, 46 remain candidate; 6 private originals pending; 179 material_evidence rows are all candidate."
+    },
+    {
+      "id": "S03-FINAL-06",
+      "type": "QUALIFICATION_CONSUMER_SCOPE",
+      "status": "PRODUCER_HEAVY",
+      "detail": "76 qualification_current rows include 74 producer/BE or remediation purpose and only 2 watch display; Producer qualification cannot be reused as ordinary user research/read/publication permission."
+    },
+    {
+      "id": "S03-FINAL-07",
+      "type": "TASK_STATUS_VS_PIPELINE",
+      "status": "PARTIAL",
+      "detail": "62 research_tasks are done and 13 hold, but task done does not establish D00-D05 same-root completion; 55 production runs HOLD and 16 FAILED remain."
+    },
+    {
+      "id": "S03-FINAL-08",
+      "type": "GATE_AUDIT_INTERPRETATION",
+      "status": "NOT_PRODUCT_PASS",
+      "detail": "832 gate_audits are PASS at individual stages, but they do not establish a same-Project/Root six-stage journey or final public qualification."
+    },
+    {
+      "id": "S03-FINAL-09",
+      "type": "CONTEXT_EDGES",
+      "status": "PRESERVED",
+      "detail": "41 context/dependency capability edges remain separate; ADM-013/015 and EXP-023 are not promoted to direct S-03 edges."
+    }
+  ],
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "No new design gap adjudicated in this Mapping pass; existing per-ID D1-D3/E1-E5 root-cause decisions remain authoritative.",
+    "engineering": "64 direct capability/WP/child-responsibility assignments are now explicit. Production chain still lacks any same-Project/Root D00-D05 complete pair; stale RUNNING records and producer-heavy qualification scope require later exact remediation.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "READ_ONLY_SQL_ONLY",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue S-04 Mapping independent terminal review. Preserve the 64/64 WP trace and 41 context edges; do not start production dispatch or Batch-20."
+}
