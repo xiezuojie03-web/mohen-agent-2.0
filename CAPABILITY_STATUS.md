@@ -156,3 +156,6 @@
 
 
 - **A16 ADM-009（2026-12-26，main `59226aa4`）：** V1.120 §10.6.211；240/308（231详细、9待补叙述、68待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。Admin公开目录列表与Operator发布/撤回API存在，但定时发布/下架历史视图未接数据源；Admin仍对`never_qualified`作品显示WATCH入口。Studio WATCH目录SQL未强制`consumer='watch'`，生产唯一Studio指针只有producer G5，却可能通过该路径进入WATCH；6条legacy指针均无WATCH G5。相关生产部署与当前main核对的五个文件Blob一致。直接Mapping A-01，依赖A-02/W-01；精确WP主责NOT_VERIFIED；真实Operator生产浏览器旅程HOLD。下一ADM-011。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-009-20261226.json`。
+
+
+- **A16 ADM-011（2026-12-26，main `7e660360`）：** V1.121 §10.6.212；241/308（232详细、9待补叙述、67待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。Admin知识资产列表UI、Operator-only API、20类表注册表、搜索/分页/详情/资格审计读取均存在；生产20类对象表共1,664行（KALC 13类1,320行＋7类支撑对象344行），另有7条独立公共图片资产。未发现ADM-011列表范围明确设计缺口或工程遗漏；真实Operator生产浏览器/HTTP E2E仍未验证，不PASS。20张表RLS均启用、anon/authenticated无直接SELECT；Vercel运行时身份仍待真实请求核验。直接Mapping A-01，依赖A-02/S-03；精确WP主责NOT_VERIFIED。下一ADM-012。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-011-20261226.json`。
