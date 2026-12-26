@@ -724,3 +724,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **Mapping关系：** A-01直接；A-02/S-03上下文依赖。精确WP主责仍NOT_VERIFIED。ADM-011只裁定列表，不代表权利矩阵、影响分析、AssetReviewDecision/存档等更大知识资产治理能力完成。
 - **当前唯一断点：ADM-012｜知识资产详情。** 不重复ADM-004/009/011；继续按当前main、B3 V1.73、Admin屏幕级补充、KALC、308项母表、Mapping/WP/代码/数据/权限/生产证据及运营者实际任务纵向核验。
 - **进度：** 241/308已有根因裁定，其中232项有可回读详细裁定、9项待补叙述、67项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
+
+
+## A16当前最新根因裁定（V1.122）
+
+- **ADM-012｜知识资产详情：已完成根因裁定。** 结论`DESIGN_PARTIALLY_COVERED_AND_ENGINEERING_DETAIL_AGGREGATION_GAP_WITH_PRODUCTION_E2E_HOLD`。B3 A-02/C-04及Admin屏幕补充只有基本对象/权限/来源边界和屏幕层级，缺字段级AssetDetail聚合合同；当前API只返回单行原始字段与简化GateAudit，UI显示raw JSON；Studio私有AssetRevision Inspector不能替代正式D/L/G知识对象详情。生产源/版本/原件/ReadUnit/Evidence/Claim/Relation数据存在但关联覆盖不均，必须显式呈现未绑定/未知。A线详情合同补充及独立复核通过前不得进入B线。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-012-20261226.json`；详见综合报告V1.122 §10.6.213。
+- **Mapping关系：** A-02直接；C-04上下文依赖。精确WP主责NOT_VERIFIED。ADM-014/015/016/017仍是详情页应导航的独立能力，不能由ADM-012重复实现。
+- **当前唯一断点：ADM-026｜平台运行观察。** 不重复ADM-004/009/011/012；按当前main、B3 V1.73、Admin屏幕补充§3.8、API_TOOL §10.5、运行状态三层（配置就绪/服务健康/ProductionRun-Runner-Receipt）以及生产运行/Runtime证据纵向核验。
+- **进度：** 242/308已有根因裁定，其中233项有可回读详细裁定、9项待补叙述、66项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
