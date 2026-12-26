@@ -1,0 +1,151 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "b6aee5352ee58995ee2f11d7b224e7643364ac8a",
+  "scope": {
+    "wp": "WP-G6-03",
+    "capabilities": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "KNO-008"
+    ],
+    "shared_dependencies": [
+      "WP-G6-02 Personal主体/偏好基础",
+      "WP-G7-02 XWK-014身份与权限",
+      "G2 Agent消费资格链"
+    ]
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "blob_sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-03_Personal兴趣脉络候选证据与用户确认定点审查报告_20261220_V0.1.md",
+      "blob_sha": "af45f6c42e5af29d8fea9e610116be9132508000"
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+    },
+    {
+      "path": "apps/web/lib/personal-behavior-contract.ts",
+      "blob_sha": "675789bfacd21c338a8c6a5e435b5181da50893f"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/route.ts",
+      "blob_sha": "b8623f960c04a8a5155e2ff293bc692588f4abd1"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/[interestId]/route.ts",
+      "blob_sha": "a6a583e9b43b63aaf6969a401983948041859b4f"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/relations/route.ts",
+      "blob_sha": "5921f9e867e7dc602f65abec40e13f6211f99a09"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/candidates/[candidateId]/decision/route.ts",
+      "blob_sha": "c6e9e7e3807f7cedc393c62cf415359d687d11a9"
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/route.ts",
+      "blob_sha": "29b1c22f0b56497839ab54d65eb2f2b5bac30e78"
+    },
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+    },
+    {
+      "path": "tests/unit/stc04-personal-behavior-contract.test.ts",
+      "blob_sha": "8dff1a6c226d6f53e121242809b3163950ee7c88"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_EXPERIENCE_P03_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "90e3f8e47a279f9f59222c68d717df73bdd0e7dd"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-01-20261225.json",
+      "blob_sha": "53aa6a9b1c16226e54ef1a1e02769ffae14e3261"
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "browser_e2e": "NOT_RUN",
+    "fresh_production_query": "NOT_RUN",
+    "production_mutation": "NONE"
+  },
+  "findings": [
+    {
+      "id": "G6-03-E1",
+      "capability": "PER-004",
+      "type": "E5 user journey evidence",
+      "severity": "material",
+      "finding": "Current LiveInterestPanel is connected to P-03 reads and explicit user-created topics/expressions. It offers relation-map and timeline views; topic hide/remove controls exist. The source and API paths are present, but no authenticated browser journey was executed in this review to prove create→reload→edit/hide/remove persistence for a real account.",
+      "responsibility": "Engineering verification gap; preserve explicit user action and principal isolation."
+    },
+    {
+      "id": "G6-03-E2",
+      "capability": "PER-005",
+      "type": "E5 relation lifecycle",
+      "severity": "limited",
+      "finding": "The current UI/API permits the user to create/remove RELATED_TO relations only between two of the user's ACTIVE topics. API contract prohibits owner override; repository contract states same-owner endpoints, no self-loop/duplicate active edge, idempotent create and soft-delete removal. Existing 2026-12-22 isolated verification reports these checks passing, but current production positive/negative journey was not rerun.",
+      "responsibility": "Engineering verification gap; no evidence of cross-owner production test in this review."
+    },
+    {
+      "id": "G6-03-E3",
+      "capability": "PER-006",
+      "type": "D/E candidate evidence presentation",
+      "severity": "material",
+      "finding": "Agent candidate generation is explicitly closed until the G2 consumption chain passes; repository says this service does not auto-generate candidates and only reads candidates produced by an authorized external/evidence process. The UI currently displays candidate title, explanation, evidence-reference count and decision buttons, but does not expose an inspectable evidence/source detail path before ACCEPT/REJECT/HIDE/WITHDRAW. This falls short of the package requirement that a candidate carry viewable evidence and exact provenance for user review. Existing production aggregate snapshot has 2 candidates, but does not establish their source, validity or user visibility.",
+      "responsibility": "D/E: evidence presentation and qualification traceability gap; do not open Agent generation or fabricate candidates."
+    },
+    {
+      "id": "G6-03-E4",
+      "capability": "PER-007",
+      "type": "E lifecycle and E5 verification",
+      "severity": "material",
+      "finding": "Decision endpoint requires authenticated session, rejects client owner override, accepts expected_version and idempotency, and delegates to decideCandidate; only PENDING candidates are decidable, and only ACCEPT creates/reuses a formal interest in the same transaction. UI exposes ACCEPT/REJECT/HIDE/WITHDRAW and reflects decision history. However no current browser or production receipt verifies these paths, conflict/replay behavior, post-decision reload, or that a rejected candidate never reappears as pending.",
+      "responsibility": "Engineering positive/negative lifecycle verification gap; do not infer PASS from route and repository source alone."
+    },
+    {
+      "id": "G6-03-E5",
+      "capability": "KNO-008",
+      "type": "D/E participation boundary",
+      "severity": "material",
+      "finding": "The contract and UI keep explicit user statement/organization separate from qualified evidence and Agent candidates; click, exposure, dwell and viewing do not independently create formal interest. Agent candidate generation remains closed until G2 consumption eligibility is verified. This protects the boundary but leaves automatic candidate production deliberately NOT_CONNECTED.",
+      "responsibility": "Correct safe HOLD; no new Agent or personal-data consumption authorization."
+    }
+  ],
+  "verified_positive": [
+    "Interest topics and expressions are read from authenticated P-03 services; explicit user-created topics can be hidden or soft-removed.",
+    "Interest relations are explicit user-created same-owner ACTIVE-topic edges and can be removed without deleting either topic.",
+    "Candidate decisions are restricted to PENDING state and use expected_version; ACCEPT is the only decision that promotes to formal interest, in the same transaction.",
+    "Agent candidate generation is closed until G2 consumption chain is verified; clicks/views/dwell are not treated as formal interest.",
+    "Existing isolated verification from 2026-12-22 reports 9/9 checks, including candidate decision, same-owner relation rules, CAS/idempotency, RLS and session denial. This is inherited isolated evidence, not current production browser PASS."
+  ],
+  "production_evidence_reused": {
+    "source": "mapping-subresponsibility-audit-P-01-20261225.json",
+    "queried_date": "2026-12-25",
+    "aggregate_only": {
+      "interest_topics": 4,
+      "interest_relations": 2,
+      "interest_candidates": 2,
+      "journeys": 5
+    },
+    "limits": "Aggregate counts only; no personal content or per-user records read. Counts do not establish that candidates are qualified, visible to a given user or correctly sourced."
+  },
+  "restrictions": [
+    "No new production query, browser run, tests or production mutation in this review.",
+    "No synthetic candidate or interest records created.",
+    "No Agent candidate generation enabled; G2 HOLD preserved.",
+    "No Mapping PASS or product complete PASS."
+  ],
+  "next": "WP-G6-05 (Batch-11 second WP); audit Personal Journey branch/checkpoint/state lifecycle, then continue Batch-12 and remaining WP sequence."
+}
