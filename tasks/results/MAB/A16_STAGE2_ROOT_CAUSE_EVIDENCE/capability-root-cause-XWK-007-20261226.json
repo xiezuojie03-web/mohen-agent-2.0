@@ -1,0 +1,81 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-007",
+  "capability_name": "Studio→Personal Space",
+  "master_order": 295,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "PD06_A_LINE_CLOSED_REFERENCE_LIVE_POSITIVE_COPY_RIGHTS_HOLD",
+  "root_cause_type": [
+    "E3_REFERENCE_COPY_AND_SOURCE_RIGHTS_REVOCATION_LIFECYCLE_PARTIAL",
+    "E5_PRODUCTION_POSITIVE_COPY_RETURN_WITHDRAWAL_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "WP-G6-07/B3 §11.7.14 PD-06已补Reference默认与Copy显式、权限、删除；原第4类设计缺口已闭合。当前Crosswalk C-06直接为全局连接，原WP没有新增专属Mapping；关系责任冲突留最终复核。"
+  },
+  "implementation": {
+    "FE": "Studio资产drawer真实Reference/Copy，Personal列表真实引用，Copy权限unknown时明确拒绝。",
+    "BE": "studio-personal-repository独立Personal Reference/Copy，校验精确源/Owner/retain；禁止自动复制。",
+    "DATA": "Batch12真实Reference只存最小标签与精确ref，删除软删未改变源；生产Copy 0，合法正向仅隔离。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch12 31/31真实Reference、拒绝Unknown、错版异主、幂等与源不变；正向Copy生产未证，不能解除限制。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-06"
+    ],
+    "context_or_dependency": [
+      "C-05",
+      "S-03",
+      "P-02",
+      "P-03"
+    ],
+    "wp_responsibility": "WP-G6-07（2项分母明确）",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "保持已证Reference，不制造许可；合法retain条件下验证正向Copy与源撤权、成员变化、精确来源返回及删除隔离；不修改原准入。",
+  "holds": "ALINE_ADMIT_STUDIO_TO_PERSONAL_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-07_Studio至Personal连接合同与PersonalWorld真源隔离定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c08036e38397d64073bc8bbc3bbf4347b5a66c88"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json",
+      "blob_sha": "eafe2b4cd4c5fd98cb480b2ba4fb9430dbab5cf0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "packages/data-access/src/studio-personal-repository.mjs",
+      "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    }
+  ],
+  "prior_classification": "4 设计依据部分覆盖"
+}

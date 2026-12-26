@@ -1,0 +1,81 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-002",
+  "capability_name": "HOME→WATCH",
+  "master_order": 290,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "HOME_WATCH_EXACT_REVISION_POSITIVE_VERIFIED_MISSING_REVISION_FALLBACK_REMAINS",
+  "root_cause_type": [
+    "E3_WATCH_ENTRY_MISSING_REVISION_CAN_SELECT_CURRENT_INSTEAD_OF_EXACT",
+    "E3_G05_ENVELOPE_RECEIPT_NOT_CONNECTED",
+    "E5_NEGATIVE_MISSING_REVISION_AND_END_TO_END_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "C-02及§11.9.1/§14精确WorkRevision和安全返回，WP-G4-03源端、W-01/WP-G3-01目标端。"
+  },
+  "implementation": {
+    "FE": "HOME PublishedWork独立卡、精确链接、WATCH返回原卡已运行；parseWatchEntry允许revision缺省，WatchGallery按work当前匹配。",
+    "BE": "目标以listWatchEligible重新查当前公开资格，撤权阻断；缺revision应拒绝而非选新版本。",
+    "DATA": "精确公开版本及指针已有真源；回程URL不等于G-05统一Envelope持久化。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch13 26/26：7指针1合法、撤display旧链拒绝、恢复；Batch18 C02往返继承，未检漏revision及统一Envelope。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-02"
+    ],
+    "context_or_dependency": [],
+    "wp_responsibility": "WP-G4-03源端；WP-G3-01目标端",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "保留已验证当前卡；目标对HOME来源强制精确Revision、站内HOME返回、不静默相似对象/新版本，真实异常与Envelope。",
+  "holds": "BLINE_ADMIT_C02_HOME_WATCH_ADAPTER_REQUIREMENTS_ONLY_HOLD_G02_D02；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-02-20261225.json",
+      "blob_sha": "6ed21ba060900b51e282ff5b5aa4823201f9f28e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-012-20261226.json",
+      "blob_sha": "a02af1b3224f73ca09232e2ef9fe95014c8741bb"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-015-20261226.json",
+      "blob_sha": "6585c38b8459b902fbac07db2d43ae6faceb305d"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

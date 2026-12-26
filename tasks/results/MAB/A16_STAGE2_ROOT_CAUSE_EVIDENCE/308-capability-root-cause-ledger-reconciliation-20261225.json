@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "source_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 21,
+    "remaining_capabilities": 13,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 169,
-    "total_adjudicated_count_reported": 287,
-    "total_adjudicated_with_retrievable_detailed_decision": 278,
-    "next_capability_id": "XWK-001",
+    "a16_new_root_cause_adjudications": 177,
+    "total_adjudicated_count_reported": 295,
+    "total_adjudicated_with_retrievable_detailed_decision": 286,
+    "next_capability_id": "XWK-015",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -9060,119 +9060,334 @@
       "order": 289,
       "capability_id": "XWK-001",
       "capability_name": "HOME→EXP",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "C-01",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "HOME→EXP明确传递perspectiveKey/cardId/typed objectRef/revision/sourceRefs/evidenceRefs及ReturnAnchor；目标端重新核权，失效/返回规则明确。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 C-01/§11.3/§14定义精确对象版本、来源证据、目标重验与返回。WP-G4-03 HOME源端、WP-G5-04 EXP目标端；不重做HOM-011/014。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; HOME_EXP_LIVE_QUALIFIED_OBJECT_HANDOFF_MISSING",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HOME_EXP_LIVE_QUALIFIED_OBJECT_HANDOFF_MISSING",
+        "root_cause_type": [
+          "E3_HOME_LIVE_KNOWLEDGE_CARD_TO_EXP_NOT_CONNECTED",
+          "E3_LIVE_ENVELOPE_AND_TARGET_OBJECT_REVALIDATION_MISSING",
+          "E5_REAL_QUALIFIED_SOURCE_ROUND_TRIP_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-001-20261226.json",
+        "wp_responsibility": "WP-G4-03源端；WP-G5-04目标端",
+        "direct_mapping_edges": [
+          "C-01"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-01"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 290,
       "capability_id": "XWK-002",
       "capability_name": "HOME→WATCH",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "C-02",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "HOME→WATCH以work+revision+published pointer逻辑ref、cardId/perspectiveKey/轨道位置为锚点；WATCH重读PublishedPointer并重核G5/rights。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "C-02及§11.9.1/§14精确WorkRevision和安全返回，WP-G4-03源端、W-01/WP-G3-01目标端。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; HOME_WATCH_EXACT_REVISION_POSITIVE_VERIFIED_MISSING_REVISION_FALLBACK_REMAINS",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HOME_WATCH_EXACT_REVISION_POSITIVE_VERIFIED_MISSING_REVISION_FALLBACK_REMAINS",
+        "root_cause_type": [
+          "E3_WATCH_ENTRY_MISSING_REVISION_CAN_SELECT_CURRENT_INSTEAD_OF_EXACT",
+          "E3_G05_ENVELOPE_RECEIPT_NOT_CONNECTED",
+          "E5_NEGATIVE_MISSING_REVISION_AND_END_TO_END_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-002-20261226.json",
+        "wp_responsibility": "WP-G4-03源端；WP-G3-01目标端",
+        "direct_mapping_edges": [
+          "C-02"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-02"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 291,
       "capability_id": "XWK-003",
       "capability_name": "HOME→Studio",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "部分覆盖：Studio U0定义委托/研究入口，通用ContextEnvelope定义typed refs与ReturnAnchor；但B3跨工作面连接表没有HOME→Studio专属边，未定义HOME来源对象/意图到Studio Project/Brief的映射、接收回执和返回锚点。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE",
+      "current_strategy_design_gap": "C-07 §3.7/11.3.7及PD-05/WP-G4-03已补合同，仍缺GL-013 ProductLevel施工级权威与C-07在唯一40登记的承接。与HOM-013同根因，不另造Mapping、不拿C-06冒充。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; C07_DESIGN_SUPPLEMENT_EXISTS_SHARED_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP_LIVE_HOLD",
       "current_relation_reconciled_by_crosswalk": {
         "verified": true,
         "direct_mapping_ids": [],
-        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
-        "crosswalk_blob_sha": "38e9654b80c8015ce889a24a34b74fd3dbb91bf1",
-        "external_normative_connection": "C-07",
-        "context_edges": [
+        "context_or_dependency_ids": [
           "S-01",
           "H-01",
           "C-06",
           "G-05"
         ],
-        "correction": "Relationship-only correction; no new root cause adjudication counted."
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      },
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "C07_DESIGN_SUPPLEMENT_EXISTS_SHARED_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP_LIVE_HOLD",
+        "root_cause_type": [
+          "D_SHARED_GL013_PRODUCT_LEVEL_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP",
+          "E3_C07_SOURCE_AND_U0_ORIGIN_CONTEXT_UNCONNECTED_UNDER_HOLD",
+          "E5_LIVE_C07_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-003-20261226.json",
+        "wp_responsibility": "WP-G4-03源端；Studio U0目标端责任待最终定界",
+        "direct_mapping_edges": [],
+        "supporting_mapping_edges": [
+          "S-01",
+          "H-01",
+          "C-06",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
       }
     },
     {
       "order": 292,
       "capability_id": "XWK-004",
       "capability_name": "EXP→Studio",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "部分覆盖：B3 §11.4.10直接规定EXP→Studio最小上下文（确认的问题、对象/Revision、Claim/Source/Evidence refs、用户保存的理解、未解决问题）、用户明确动作、不得自动创建Project/正式工作、目标端重新鉴权；§11.4.12明确连接尚未实现并归STC-03。缺失：专属稳定连接映射/ID、EXP Focus/Session到Studio U0 Brief/Project/ResearchTask的对象字段映射、用户确认/修改/拒绝流程、权限/资格与来源撤回处理、最小持久化/ReturnAnchor/Receipt、失败恢复及验收。故为第4类而非第7类。",
-      "current_strategy_code_locator": "B3_DIRECT_EXP_TO_STUDIO_CLAUSE_FOUND; DEDICATED_CONNECTION_MAPPING_AND_ACCEPTANCE_INCOMPLETE; NO_LIVE_CODE_PATH"
+      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
+      "current_strategy_design_gap": "WP-G5-04及B3 V1.62+ C-08 §11.4.10/11.9已完成A线专属连接合同，原第4类逻辑缺口已补；C-08是连接ID不是新增Mapping，不借C-07/PD-05。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; C08_A_LINE_DESIGN_SUPPLEMENT_COMPLETE_LIVE_UNCONNECTED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "C08_A_LINE_DESIGN_SUPPLEMENT_COMPLETE_LIVE_UNCONNECTED",
+        "root_cause_type": [
+          "E3_C08_LIVE_ENVELOPE_AND_U0_EDITABLE_DRAFT_NOT_CONNECTED",
+          "E3_C08_ORIGIN_REVISION_LINEAGE_NOT_PERSISTED",
+          "E5_C08_FULL_LIVE_AND_CANCEL_ZERO_WRITE_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-004-20261226.json",
+        "wp_responsibility": "WP-G5-04 EXP源端；Studio U0目标端责任待最终定界",
+        "direct_mapping_edges": [
+          "C-06",
+          "X-03"
+        ],
+        "supporting_mapping_edges": [
+          "S-01",
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-06",
+          "X-03"
+        ],
+        "context_or_dependency_ids": [
+          "S-01",
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 293,
       "capability_id": "XWK-005",
       "capability_name": "EXP→WATCH",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "C-03; G-05; W-01",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整：C-03明确EXP↔WATCH双向用户触发、session/focus/evidence/work/revision/chapter/timecode输入、目标端资格核验、双方接收回执、ReturnAnchor、失败恢复、责任分工、依赖与验收；当前缺口是Live实现接线和精确对象→Published WorkRevision映射/交接记录，不是设计缺项。",
-      "current_strategy_code_locator": "NOT_LOCATED_IN_STEP1_2; XWK-005未列入原121项路径定位集合，当前策略行仅有模块/接口摘要，无FE/BE/DATA精确文件及代码段定位。"
+      "current_strategy_design_gap": "C-03及§11.9双向，EXP源端提供合法精确WorkRevision/章节/证据/返回，WATCH目标重新核验；不混同反向XWK-008。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; EXP_WATCH_LIVE_SOURCE_ACTION_DEMO_ONLY",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "EXP_WATCH_LIVE_SOURCE_ACTION_DEMO_ONLY",
+        "root_cause_type": [
+          "E3_EXP_LIVE_EXACT_WORKREVISION_HANDOFF_MISSING",
+          "E3_G05_FOCUS_EVIDENCE_RETURN_LINEAGE_INCOMPLETE",
+          "E5_LIVE_EXP_WATCH_AND_BACK_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-005-20261226.json",
+        "wp_responsibility": "WP-G5-04 EXP源端；WATCH目标端WP唯一责任待最终核定",
+        "direct_mapping_edges": [
+          "C-03"
+        ],
+        "supporting_mapping_edges": [
+          "G-05",
+          "W-01"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-03"
+        ],
+        "context_or_dependency_ids": [
+          "G-05",
+          "W-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 294,
       "capability_id": "XWK-006",
       "capability_name": "Studio→WATCH",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "C-04",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整：Studio提交后由Admin治理/正式发布；仅Admin发布结果可显式打开WATCH；目标端只消费当前PublishedPointer指向的精确WorkRevision并重验G5/rights；Studio草稿/SubmissionSnapshot不得直接观看；失败/撤回/资格失效回到Admin安全页。工程缺口为Studio通用/watch目录入口未形成C-04 Admin中介旅程，Admin入口追踪字段/ReturnAnchor及端到端衔接需按现有真源补齐。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "C-04规定精确WorkRevision→独立Reviewer→Operator→合法公开WATCH；资格/发布审批分离完整，Studio回读Admin状态细节缺口已在C-04/相关STD能力登记D，不重复。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; STUDIO_ADMIN_WATCH_LOCAL_FORMAL_CHAIN_PROVEN_NOT_SAME_USER_FULL_JOURNEY",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "STUDIO_ADMIN_WATCH_LOCAL_FORMAL_CHAIN_PROVEN_NOT_SAME_USER_FULL_JOURNEY",
+        "root_cause_type": [
+          "E3_STUDIO_TO_ADMIN_PUBLICATION_STATE_AND_EXACT_RESULT_FEEDBACK_NOT_CONNECTED",
+          "E3_FULL_PROJECT_ROOT_AND_CONTEXT_LINEAGE_INCOMPLETE",
+          "E5_SAME_PROJECT_U0_U4_APPROVAL_PUBLIC_WATCH_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-006-20261226.json",
+        "wp_responsibility": "C-04专业分工明确，能力级主WP待最终独立核定",
+        "direct_mapping_edges": [
+          "C-04"
+        ],
+        "supporting_mapping_edges": [
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-04"
+        ],
+        "context_or_dependency_ids": [
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 295,
       "capability_id": "XWK-007",
       "capability_name": "Studio→Personal Space",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "C-05",
-      "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "部分覆盖：Personal唯一服务、PersonalSave/Collection/ActionNote对象及WATCH↔Personal连接已定义；缺Studio→Personal专属连接边/Studio Adapter、可引用Studio对象类型与精确Revision映射、引用/复制/私有收藏的分离规则、返回锚点、Receipt及撤权恢复。Owner PD-06已明确引用为默认、复制需明确操作、私有收藏独立；须与B3中Personal对象只存引用、Studio research_collection/reading_note仍属Project资产的边界协调。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED_FOR_EXISTING_FE_BE_DATA; STUDIO_TO_PERSONAL_HANDOFF_PATH_ABSENT"
+      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
+      "current_strategy_design_gap": "WP-G6-07/B3 §11.7.14 PD-06已补Reference默认与Copy显式、权限、删除；原第4类设计缺口已闭合。当前Crosswalk C-06直接为全局连接，原WP没有新增专属Mapping；关系责任冲突留最终复核。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; PD06_A_LINE_CLOSED_REFERENCE_LIVE_POSITIVE_COPY_RIGHTS_HOLD",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "PD06_A_LINE_CLOSED_REFERENCE_LIVE_POSITIVE_COPY_RIGHTS_HOLD",
+        "root_cause_type": [
+          "E3_REFERENCE_COPY_AND_SOURCE_RIGHTS_REVOCATION_LIFECYCLE_PARTIAL",
+          "E5_PRODUCTION_POSITIVE_COPY_RETURN_WITHDRAWAL_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-007-20261226.json",
+        "wp_responsibility": "WP-G6-07（2项分母明确）",
+        "direct_mapping_edges": [
+          "C-06"
+        ],
+        "supporting_mapping_edges": [
+          "C-05",
+          "S-03",
+          "P-02",
+          "P-03"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-06"
+        ],
+        "context_or_dependency_ids": [
+          "C-05",
+          "S-03",
+          "P-02",
+          "P-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 296,
       "capability_id": "XWK-010",
       "capability_name": "Personal Space→来源工作面",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "P-03; C-05",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整：personal.resume_items含source_surface/source_type/source_id/source_revision/checkpoint_ref/focus_ref/recovery_summary/next_step/return_anchor/status；API定义GET/POST/PATCH/DELETE与recover；Repository、personal-experience-api、personal-resume-source-registry目标路径；源模块负责Checkpoint与业务状态；逐次重验Owner/Principal/Project/Membership/Grant/consumer/purpose/scope/Revision/rights/qualification/撤权；READY/BLOCKED/错误码/幂等Receipt/CAS/失败恢复/验收均有定义。",
-      "current_strategy_code_locator": "FE_CURRENT_HOLD_PATH_LOCATED; EXISTING_G1_G3_BE_DATA_PATHS_LOCATED; P03_RESUME_TARGET_PATHS_DEFINED_IN_B3_BUT_NOT_PRESENT"
+      "current_strategy_design_gap": "P-03及§11.7.4—14规定来源域保存Checkpoint、Personal只引用，跨面重新验Owner/精确Revision/资格；C-05共享WATCH。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; PERSONAL_RETURN_JOURNEY_WATCH_ADAPTERS_PRESENT_EXP_STUDIO_DISABLED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "PERSONAL_RETURN_JOURNEY_WATCH_ADAPTERS_PRESENT_EXP_STUDIO_DISABLED",
+        "root_cause_type": [
+          "E3_SOURCE_SURFACE_RESUME_ADAPTER_COVERAGE_INCOMPLETE",
+          "E3_PERSONAL_TARGET_SOURCE_EXACT_RESUME_UI_CHAIN_INCOMPLETE",
+          "E5_SAME_USER_PERSONAL_TO_WATCH_EXP_STUDIO_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-010-20261226.json",
+        "wp_responsibility": "WP-G6-04 Resume共享责任；源端专业责任待最终核定",
+        "direct_mapping_edges": [
+          "P-03"
+        ],
+        "supporting_mapping_edges": [
+          "C-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "P-03"
+        ],
+        "context_or_dependency_ids": [
+          "C-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 297,
@@ -9350,14 +9565,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "XWK-001",
-    "XWK-002",
-    "XWK-003",
-    "XWK-004",
-    "XWK-005",
-    "XWK-006",
-    "XWK-007",
-    "XWK-010",
     "XWK-015",
     "XWK-017",
     "XWK-018",

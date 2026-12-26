@@ -1,0 +1,88 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-005",
+  "capability_name": "EXP→WATCH",
+  "master_order": 293,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "EXP_WATCH_LIVE_SOURCE_ACTION_DEMO_ONLY",
+  "root_cause_type": [
+    "E3_EXP_LIVE_EXACT_WORKREVISION_HANDOFF_MISSING",
+    "E3_G05_FOCUS_EVIDENCE_RETURN_LINEAGE_INCOMPLETE",
+    "E5_LIVE_EXP_WATCH_AND_BACK_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "C-03及§11.9双向，EXP源端提供合法精确WorkRevision/章节/证据/返回，WATCH目标重新核验；不混同反向XWK-008。"
+  },
+  "implementation": {
+    "FE": "ExploreWorkbench watchLink非DEMO返回null；Demo可以完整走EXP→WATCH→EXP→HOME。",
+    "BE": "WATCH exact入口和公开资格Guard已有，EXP Live无合格Work关联来源及请求Envelope。",
+    "DATA": "当前真实EXP metadata不代表Focus、Branch、Evidence或合法Work关系，G-05统一Envelope未落。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch18 D5完整Demo往返；Batch19反向真实WATCH→EXP并不是Live正向。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-03"
+    ],
+    "context_or_dependency": [
+      "G-05",
+      "W-01"
+    ],
+    "wp_responsibility": "WP-G5-04 EXP源端；WATCH目标端WP唯一责任待最终核定",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "按C-03重用WATCH目标，合法真实EXP对象→work@revision→显式选择、目标重核、错版撤权拒绝、回同Focus。",
+  "holds": "HOLD_DIRECT_CODE_PATH_LOCATION_REQUIRED；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+      "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-026-20261226.json",
+      "blob_sha": "6a6502e1d7c6e6e94f7c27dff736282620e4a492"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-027-20261226.json",
+      "blob_sha": "c4018d0d4cc209f187f3b500b94a70122ea754fa"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

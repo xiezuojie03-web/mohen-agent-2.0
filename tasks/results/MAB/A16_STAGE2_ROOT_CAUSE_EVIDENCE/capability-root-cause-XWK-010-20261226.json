@@ -1,0 +1,83 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-010",
+  "capability_name": "Personal Space→来源工作面",
+  "master_order": 296,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "PERSONAL_RETURN_JOURNEY_WATCH_ADAPTERS_PRESENT_EXP_STUDIO_DISABLED",
+  "root_cause_type": [
+    "E3_SOURCE_SURFACE_RESUME_ADAPTER_COVERAGE_INCOMPLETE",
+    "E3_PERSONAL_TARGET_SOURCE_EXACT_RESUME_UI_CHAIN_INCOMPLETE",
+    "E5_SAME_USER_PERSONAL_TO_WATCH_EXP_STUDIO_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "P-03及§11.7.4—14规定来源域保存Checkpoint、Personal只引用，跨面重新验Owner/精确Revision/资格；C-05共享WATCH。"
+  },
+  "implementation": {
+    "FE": "Personal有Resume/Journey UI，源适配JOURNEY/WATCH可用；EXP/STUDIO明确HOLD，WATCH个人动作仍disabled。",
+    "BE": "registry启用WATCH/JOURNEY，watch-resume-source逐请求查Owner/work/rev/deviceScope与当前资格，ENDED不恢复；EXP/STUDIO无正式适配器。",
+    "DATA": "原域WatchSession独立进度，Personal Resume保存引用，不复制进度正文。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch17 WATCH真实进度及隔离/END；Batch11 Journey局部实证，未证明Personal→各来源面连续同对象返回。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "P-03"
+    ],
+    "context_or_dependency": [
+      "C-05"
+    ],
+    "wp_responsibility": "WP-G6-04 Resume共享责任；源端专业责任待最终核定",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "在合法来源适配器条件下验证同一用户从Personal回到原对象/精确版本/位置、恢复/错版撤权/ENDED拒绝；不复活历史。",
+  "holds": "BLINE_ADMIT_PERSONAL_RESUME_SERVICE_AND_CHECKPOINT_ADAPTER_REQUIREMENTS_ONLY；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json",
+      "blob_sha": "eafe2b4cd4c5fd98cb480b2ba4fb9430dbab5cf0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json",
+      "blob_sha": "410e5dd099e50629bbbd9ab918c8cee5ddf61f38"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+      "blob_sha": "50ba5cd13d68251280cef5e5ad378dff568747f3"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

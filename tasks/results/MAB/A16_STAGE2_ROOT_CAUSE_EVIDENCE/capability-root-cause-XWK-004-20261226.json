@@ -1,0 +1,85 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-004",
+  "capability_name": "EXP→Studio",
+  "master_order": 292,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "C08_A_LINE_DESIGN_SUPPLEMENT_COMPLETE_LIVE_UNCONNECTED",
+  "root_cause_type": [
+    "E3_C08_LIVE_ENVELOPE_AND_U0_EDITABLE_DRAFT_NOT_CONNECTED",
+    "E3_C08_ORIGIN_REVISION_LINEAGE_NOT_PERSISTED",
+    "E5_C08_FULL_LIVE_AND_CANCEL_ZERO_WRITE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "WP-G5-04及B3 V1.62+ C-08 §11.4.10/11.9已完成A线专属连接合同，原第4类逻辑缺口已补；C-08是连接ID不是新增Mapping，不借C-07/PD-05。"
+  },
+  "implementation": {
+    "FE": "EXP Live无进入Studio链接；Studio现有U0但不消费EXP来源。",
+    "BE": "G-05类型已定义，Live requestHandoff未接；既有ResearchTask无精确来源Envelope承接，目标需重新权限核验。",
+    "DATA": "未见C08同一origin@Revision/return→Brief/Task谱系；现有ExploreSession metadata非完整Focus/Trail。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch18 H1零Live入口、零Project/Task新增守门；Batch19 WATCH→EXP独立实证非C08。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-06",
+      "X-03"
+    ],
+    "context_or_dependency": [
+      "S-01",
+      "X-02"
+    ],
+    "wp_responsibility": "WP-G5-04 EXP源端；Studio U0目标端责任待最终定界",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "保持既有准入；合法选择来源→明确草稿确认→目标重核→同Project/Root回执；取消/失效/撤权不创建；不另立Envelope。",
+  "holds": "A_LINE_ADMIT_EXP_STUDIO_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json",
+      "blob_sha": "625a3f17441ca161c41644ea731dd12a36d8cfb2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    }
+  ],
+  "prior_classification": "4 设计依据部分覆盖"
+}

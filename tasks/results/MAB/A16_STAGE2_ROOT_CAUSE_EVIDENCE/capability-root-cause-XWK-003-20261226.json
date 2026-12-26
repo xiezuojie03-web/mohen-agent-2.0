@@ -1,0 +1,80 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-003",
+  "capability_name": "HOME→Studio",
+  "master_order": 291,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "59de576203e7850f24232b2aa8389cf2f9923b80",
+  "classification": "4 设计依据部分覆盖",
+  "verdict": "C07_DESIGN_SUPPLEMENT_EXISTS_SHARED_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP_LIVE_HOLD",
+  "root_cause_type": [
+    "D_SHARED_GL013_PRODUCT_LEVEL_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP",
+    "E3_C07_SOURCE_AND_U0_ORIGIN_CONTEXT_UNCONNECTED_UNDER_HOLD",
+    "E5_LIVE_C07_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "PARTIAL",
+    "conclusion": "C-07 §3.7/11.3.7及PD-05/WP-G4-03已补合同，仍缺GL-013 ProductLevel施工级权威与C-07在唯一40登记的承接。与HOM-013同根因，不另造Mapping、不拿C-06冒充。"
+  },
+  "implementation": {
+    "FE": "Live HOME知识卡无进入Studio入口，Studio U0不接收来源预填；无自动建Project。",
+    "BE": "当前Task route不接origin_context；既有U0独立正确，缺精确来源重核及确认幂等绑定。",
+    "DATA": "无同一HOME源Revision→Brief→Project/Root持久化谱系；历史权限边界保持。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch18 H1 Live入口0、Z项目/任务计数42/73不变，守门通过不证明正向C07。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [],
+    "context_or_dependency": [
+      "S-01",
+      "H-01",
+      "C-06",
+      "G-05"
+    ],
+    "wp_responsibility": "WP-G4-03源端；Studio U0目标端责任待最终定界",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "先解决已登记GL-013权威及正式关系索引，保持PD-05/HOLD；批准后合法来源进入可编辑草稿，用户确认才建任务；取消零写。",
+  "holds": "A_LINE_ADMIT_PD05_HOME_STUDIO_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-013-20261226.json",
+      "blob_sha": "8322bb1a004ac91f5b28c19103caf20911c98efa"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    }
+  ],
+  "prior_classification": "4 设计依据部分覆盖"
+}
