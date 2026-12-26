@@ -1,0 +1,172 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "8796220bba3b0e5096d795eb588f3b7e6aaa7582",
+  "scope": {
+    "wp": "WP-G6-02",
+    "capabilities": [
+      "PER-003",
+      "PER-017",
+      "PER-018",
+      "PER-021",
+      "MOH-005",
+      "PER-019",
+      "PER-020"
+    ],
+    "note": "PER-019/PER-020 are trace-only/class-7; no new implementation task or Mapping is authorized.",
+    "shared_dependencies": [
+      "WP-G6-01 PersonalDataGrant boundary",
+      "WP-G7-02 XWK-014 identity/session/role evidence",
+      "WP-G6-03 P-03 interest/journey"
+    ]
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md",
+      "blob_sha": "8e0688ef77f47d069138ecd99277938e1b10e1ee"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/api/personal/preferences/route.ts",
+      "note": "Current main source read; GET/PUT handlers inspected."
+    },
+    {
+      "path": "apps/web/app/api/personal/preferences/restore/route.ts",
+      "note": "Current main source read; POST restore handler inspected."
+    },
+    {
+      "path": "packages/data-access/src/personal-preferences-repository.mjs",
+      "blob_sha": "d0c1077f38004738905acfdf75771546b5d770e8"
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/route.ts",
+      "blob_sha": "1bf1edbda422e071bbbcda9b95e45d9e236e9d91"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-01-20261225.json",
+      "blob_sha": "53aa6a9b1c16226e54ef1a1e02769ffae14e3261"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json",
+      "blob_sha": "9235cf8e6c6f8c7e15b33ce82114ff7335aa3d0b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-01-20261226.json",
+      "note": "Prior package review; XWK-014 boundary is owned by WP-G7-02."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "implementation_or_production_mutation": "NONE",
+    "tests_executed_in_this_review": false,
+    "browser_e2e": "NOT_RUN",
+    "fresh_production_http_or_database_query": "NOT_RUN"
+  },
+  "findings": [
+    {
+      "id": "G6-02-E1",
+      "capability": "PER-003",
+      "type": "D/E overview composition drift",
+      "severity": "material",
+      "finding": "Live Personal Overview is connected to real Personal and P-03 read services and correctly distinguishes service failure from empty data, but its Live composition is not the approved R4 composition. The current Live view adds tags, notes, saves, copies and collections as additional data panels; the independent P-01 evidence records nine Live panels versus the six-block R4 baseline and a mismatched E2E expectation. Demo and Live are not merely the same layout with different data sources.",
+      "responsibility": "D/E: current design-to-live composition drift; no Owner decision is required to report the mismatch. Any redesign beyond restoring the approved baseline needs the proper design authority."
+    },
+    {
+      "id": "G6-02-E2",
+      "capability": "PER-017",
+      "type": "E user access and list completeness",
+      "severity": "limited",
+      "finding": "LiveNotesManager can expand beyond the first five notes among rows already returned by /api/personal/action-notes; it displays note title/body preview, status, timestamp and exact target revision reference. This closes the old static five-item-only presentation claim for the loaded result set. This review did not establish API pagination/total-account completeness or execute a real user journey; do not claim all historical notes are always retrievable.",
+      "responsibility": "Engineering evidence boundary; preserve the existing repository/API and verify the complete result window in an authenticated browser journey."
+    },
+    {
+      "id": "G6-02-E3",
+      "capability": "PER-018",
+      "type": "E interaction integration",
+      "severity": "limited",
+      "finding": "Live Personal has create/edit/delete controls wired to existing ActionNote endpoints. Creation requires a selected own WorkRevision and nonblank body; edit uses expected_version CAS and rejects blank body rather than silently retaining old text; deletion is single-note soft delete and explicitly does not delete the source object. Source code and contract are present, but this review did not execute authenticated positive, conflict, replay, cross-owner denial or persistence-after-reload browser cases.",
+      "responsibility": "Engineering validation gap; do not create a second note store/API or treat a source reference as permission to read its contents."
+    },
+    {
+      "id": "G6-02-E4",
+      "capability": "PER-021",
+      "type": "D profile model / E implementation",
+      "severity": "material",
+      "finding": "Personal Control shows Account/Principal authentication identity and account preferences, and explicitly does not represent username/email/roles as an independent PersonalProfile. No independent PersonalProfile service or user-editable self-description profile was evidenced in the current review. Account identity is not a substitute for PersonalProfile.",
+      "responsibility": "Design baseline defines the boundary; the independent profile capability remains absent/partial. No new Profile table or service is authorized by this WP."
+    },
+    {
+      "id": "G6-02-E5",
+      "capability": "MOH-005",
+      "type": "E consumer integration",
+      "severity": "material",
+      "finding": "PD-03 is OWNER_ACCEPTED. The existing account-level Preference domain is now persisted via personal.account_preferences, with explicit user writes, expected_version CAS, change events, restore as a new version, idempotency support and Principal derived from the trusted session. Existing aggregate production evidence records 2 account_preferences rows and 11 change events. This supersedes the historical 'not persisted' finding. However the current independent MOH-005 root-cause evidence still identifies audio-mute output and Live proactive-hint consumers as not connected; firing a browser custom event after save does not itself prove a consuming Host/Agent path. Cross-device/full Live consumer behavior is not PASS.",
+      "responsibility": "Engineering consumer wiring/validation; no new Preference store, table or route. Keep mandatory task/approval/security/governance notifications outside user-disableable prompt types."
+    },
+    {
+      "id": "G6-02-E6",
+      "capability": "PER-019",
+      "type": "Class 7 trace-only",
+      "severity": "held",
+      "finding": "WP-G6-02 includes PER-019 only for traceability. Current note target_ref is a single exact source revision pointer; it does not establish multi-object relation lifecycle, source qualification or reading rights. The A16 capability root-cause audit classifies the direct scope as unverified and withdraws inferred P-03 direct responsibility. No new relation table/API/Mapping is authorized.",
+      "responsibility": "UNASSIGNED_CLASS7_NO_TASK; preserve HOLD."
+    },
+    {
+      "id": "G6-02-E7",
+      "capability": "PER-020",
+      "type": "Class 7 trace-only",
+      "severity": "held",
+      "finding": "WP-G6-02 includes PER-020 only for traceability. Displaying target_ref/source revision is not evidence-content access. No independently authorized source evidence reader with current rights/qualification recheck was established. Do not infer direct P-03 responsibility or allow source-content reads from note references.",
+      "responsibility": "UNASSIGNED_CLASS7_NO_TASK; preserve HOLD."
+    },
+    {
+      "id": "G6-02-E8",
+      "capability": "WP-G6-02",
+      "type": "E5 end-to-end evidence",
+      "severity": "material",
+      "finding": "This review is source-level plus inherited production aggregate evidence. No authenticated browser run, preference update/restore, note CRUD, multi-account isolation, full overview journey, or live Host consumer behavior was executed. Existing Batch-17 39/39 Resume/WATCH evidence is not a Personal five-zone or WP-G6-02 acceptance run.",
+      "responsibility": "Evidence remains NOT_RUN/NOT_VERIFIED; no production writes were performed."
+    }
+  ],
+  "verified_positive": [
+    "Personal Overview reads real Principal, saves, copies, collections, notes, tags, grants, works, preferences, interests, Resume, WATCH sources and journeys; sequential reads retry once and represent failures separately from empty data.",
+    "ActionNote list UI supports expanding beyond five returned rows; create/edit/delete actions are connected to existing routes.",
+    "Preference GET/PUT and restore POST are connected to the existing repository; user changes are explicit, CAS-versioned and event-recorded; restore creates a new version.",
+    "Personal preference scope is ACCOUNT and principal identity comes from the trusted session, not a client-supplied owner override.",
+    "The historical WP-G6-02 preference-persistence finding is superseded by PD-03 acceptance and current persisted production evidence."
+  ],
+  "production_evidence_reused": {
+    "source": "mapping-subresponsibility-audit-P-01-20261225.json",
+    "queried_date": "2026-12-25",
+    "aggregate_only": {
+      "account_preferences": 2,
+      "preference_change_events": 11,
+      "action_notes": 9,
+      "tags": 8,
+      "saves": 15,
+      "collections": 8,
+      "copies": 0,
+      "journeys": 5,
+      "resume_items": 17
+    },
+    "limits": "Aggregate counts only; no individual personal rows/content read. These counts do not prove any particular user's data visibility or a complete UI journey."
+  },
+  "restrictions": [
+    "No production Personal data content was read in this WP review.",
+    "No user preference, note, grant, export, deletion or other personal record was written or changed.",
+    "No code, schema, migration, RLS, GRANT, deployment or runtime change.",
+    "PER-019/PER-020 remain Class 7 trace-only; no Mapping PASS.",
+    "WP-G6-02 is PARTIAL_WITH_FINDINGS, not product complete PASS."
+  ],
+  "next": "WP-G6-03 (Batch-11 first WP). Continue P-03 interest evidence and user-confirmed candidate lifecycle; do not re-audit G6-02 except when new relevant code/production evidence changes."
+}
