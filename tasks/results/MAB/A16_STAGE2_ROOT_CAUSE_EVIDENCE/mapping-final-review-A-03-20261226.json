@@ -1,0 +1,297 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "source_head": "e27466d6e1785bdb34d55c55674c075a9ffd3c27",
+  "mapping": "A-03",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "source_files": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-03-20261225.json",
+      "sha": "1c1384644f96e16477f7a05dc76b0a6dc5ee9d6a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1G2-02-20261226.json",
+      "sha": "4a6b540376fe87db677ff5820175c8018a284752"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/gate-review.ts",
+      "sha": "01f4afcc9dafdbef3ab59f58851a79c8ba5025e6"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/decisions/route.ts",
+      "sha": "7f7a09f3a2d093610a462a9e5bae4df47d821b29"
+    },
+    {
+      "path": "apps/web/app/api/admin/submissions/[id]/decision/route.ts",
+      "sha": "92990033134d2f11bf3a1c88493a103a41ee890d"
+    },
+    {
+      "path": "apps/web/app/api/internal/gate-review/route.ts",
+      "sha": "ce2626032433ad0b9def7c1b7e898dba7719da5b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json",
+      "sha": "ff1cc8c409fd3297181fa409eabae70019ee2a16"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-022-20261226.json",
+      "sha": "de9d8fe11b17fa72aa4542b370b7ee5376f3b455"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-023-20261226.json",
+      "sha": "dba9912a7de687bf7a313dd5c393ad13318f013f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-028-20261226.json",
+      "sha": "f830d97e7cd5f943be4d667ff4c9cc6639bd56f9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-031-20261226.json",
+      "sha": "931a4c279d5241af9278c7ea679a437ee146684e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-032-20261226.json",
+      "sha": "c7d3a9f76b2a14d8277b52704e80eea3f4125f11"
+    }
+  ],
+  "relations": {
+    "mapping_id": "A-03",
+    "title": "Owner责任、独立Reviewer与Gate分离",
+    "direct_capability_ids": [
+      "ADM-007",
+      "ADM-028",
+      "ADM-004",
+      "ADM-006",
+      "ADM-008",
+      "ADM-030",
+      "ADM-031",
+      "ADM-022",
+      "ADM-023",
+      "ADM-032",
+      "GAT-007"
+    ],
+    "context_or_dependency_capability_ids": [
+      "GL-013",
+      "STD-D06",
+      "ADM-020",
+      "ADM-024",
+      "ADM-025",
+      "ADM-029",
+      "ADM-001",
+      "ADM-002",
+      "GAT-008",
+      "XWK-011"
+    ],
+    "direct_count": 11,
+    "context_or_dependency_count": 10,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_matches": [
+    {
+      "id": "ADM-023",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "继承核差",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-007",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-028",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-004",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-006",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-031",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-022",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-032",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "GAT-007",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    }
+  ],
+  "unverified_wp": [
+    "ADM-008",
+    "ADM-030"
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "decide_func": "CREATE OR REPLACE FUNCTION publication.decide_editorial(p_decision_id uuid, p_work_id uuid, p_revision_id uuid, p_decision text, p_operator_id text, p_notes text, p_idempotency_key text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'studio', 'source', 'control', 'publication'\n SET jit TO 'off'\nAS $function$\ndeclare\n wr studio.work_revisions;\n ss studio.submission_snapshots;\n g5 record;\n existing publication.editorial_decisions;\n current_rev text;\n rights jsonb;\n gaps jsonb;\n act text;\nbegin\n if p_decision_id is null or p_work_id is null or p_revision_id is null\n    or coalesce(btrim(p_idempotency_key),'') = '' then\n  raise exception 'EDITORIAL_DECISION_INVALID';\n end if;\n if p_decision not in ('APPROVED','CHANGES_REQUESTED','REJECTED') then\n  raise exception 'EDITORIAL_DECISION_INVALID:unknown_decision';\n end if;\n\n -- 幂等：同一 idempotency_key 重放返回旧决策\n select * into existing from publication.editorial_decisions where idempotency_key = p_idempotency_key;\n if found then\n  return jsonb_build_object('decision_id', existing.decision_id, 'decision', existing.decision,\n   'revision_id', existing.revision_id, 'idempotent', true,\n   'rights_gaps', existing.rights_gaps,\n   'publishable', (existing.decision = 'APPROVED' and jsonb_array_length(\n     coalesce(existing.rights_gaps,'[]'::jsonb)) = 0));\n end if;\n\n select * into wr from studio.work_revisions\n  where revision_id = p_revision_id and work_id = p_work_id;\n if not found then raise exception 'EDITORIAL_REVISION_NOT_FOUND'; end if;\n\n -- 只有「已投稿冻结」的精确修订可被运营核签\n select * into ss from studio.submission_snapshots where revision_id = p_revision_id;\n if not found then raise exception 'EDITORIAL_SUBMISSION_REQUIRED'; end if;\n if ss.content_hash is distinct from wr.content_hash then\n  raise exception 'EDITORIAL_SUBMISSION_STALE:content_hash_mismatch';\n end if;\n\n -- 运营身份必须存在、且不得是作品创作者本人（不代签、不自审）\n if coalesce(btrim(p_operator_id),'') = '' then raise exception 'EDITORIAL_OPERATOR_REQUIRED'; end if;\n if p_operator_id = wr.creator_id then raise exception 'EDITORIAL_OPERATOR_CONFLICT:creator_self_review'; end if;\n\n -- 运营批准不能覆盖知识资格：决策当下必须仍有精确修订的当前 G5\n select ga.gate_audit_id, ga.artifact_revision into g5\n from control.gate_audits ga\n  where ga.object_type = 'work_revision' and ga.object_id = p_revision_id\n    and ga.gate_code = 'G5' and ga.result = 'PASS' and ga.current_valid\n    and control.current_qualification_is_valid(ga.gate_audit_id)\n  order by ga.signed_at desc limit 1;\n if not found then raise exception 'EDITORIAL_KNOWLEDGE_NOT_CURRENT:no_current_g5'; end if;\n\n current_rev := control.artifact_revision_for('work_revision', p_revision_id);\n if current_rev is null or current_rev is distinct from g5.artifact_revision then\n  raise exception 'EDITORIAL_KNOWLEDGE_NOT_CURRENT:artifact_revision_moved';\n end if;\n\n -- 逐动作媒体权利实时复核（不沿用投稿快照旧值）：只记录缺口，不代 G、不代权利\n rights := studio.private_work_rights_summary(p_revision_id, wr.project_id,\n  array['display','quote','download','adapt','redistribute','external_processing']);\n gaps := coalesce(rights->'gaps','[]'::jsonb);\n\n insert into publication.editorial_decisions(\n  decision_id, work_id, revision_id, project_id, submission_snapshot_id, decision,\n  operator_id, operator_role, content_hash, artifact_revision, knowledge_gate_audit_id,\n  rights_snapshot, rights_gaps, notes, idempotency_key\n ) values (\n  p_decision_id, p_work_id, p_revision_id, wr.project_id, ss.snapshot_id, p_decision,\n  p_operator_id, 'editorial_operator', wr.content_hash, current_rev, g5.gate_audit_id,\n  rights, gaps, coalesce(p_notes,''), p_idempotency_key\n );\n\n return jsonb_build_object(\n  'decision_id', p_decision_id,\n  'decision', p_decision,\n  'revision_id', p_revision_id,\n  'submission_snapshot_id', ss.snapshot_id,\n  'idempotent', false,\n  'rights_gaps', gaps,\n  'publishable', (p_decision = 'APPROVED' and jsonb_array_length(gaps) = 0)\n );\nend $function$\n",
+    "gate_audits": 832,
+    "grant_count": 0,
+    "publish_func": "CREATE OR REPLACE FUNCTION publication.publish_exact_revision(p_publication_id uuid, p_work_id uuid, p_revision_id uuid, p_operator_id text, p_idempotency_key text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'studio', 'source', 'control', 'publication'\n SET jit TO 'off'\nAS $function$\ndeclare\n wr studio.work_revisions;\n ss studio.submission_snapshots;\n dec publication.editorial_decisions;\n existing publication.publication_snapshots;\n g5 record;\n current_rev text;\n rights jsonb;\n gaps jsonb;\n display_blocked integer;\nbegin\n if p_publication_id is null or p_work_id is null or p_revision_id is null\n    or coalesce(btrim(p_idempotency_key),'') = '' then\n  raise exception 'PUBLISH_INVALID';\n end if;\n\n select * into existing from publication.publication_snapshots where idempotency_key = p_idempotency_key;\n if found then\n  return jsonb_build_object('publication_id', existing.publication_id,\n   'revision_id', existing.revision_id, 'scope', existing.scope, 'idempotent', true);\n end if;\n\n select * into wr from studio.work_revisions where revision_id = p_revision_id and work_id = p_work_id;\n if not found then raise exception 'PUBLISH_REVISION_NOT_FOUND'; end if;\n\n -- 必须已有投稿冻结与「当前最新」的运营通过决策\n select * into ss from studio.submission_snapshots where revision_id = p_revision_id;\n if not found then raise exception 'PUBLISH_SUBMISSION_REQUIRED'; end if;\n\n select * into dec from publication.editorial_decisions\n  where revision_id = p_revision_id\n  order by created_at desc limit 1;\n if not found or dec.decision <> 'APPROVED' then\n  raise exception 'PUBLISH_DECISION_REQUIRED';\n end if;\n if coalesce(btrim(p_operator_id),'') = '' or p_operator_id = wr.creator_id then\n  raise exception 'PUBLISH_OPERATOR_REQUIRED';\n end if;\n\n -- 发布当下重新校验知识资格（不允许用旧快照顶当前有效）\n select ga.gate_audit_id, ga.artifact_revision into g5\n from control.gate_audits ga\n  where ga.object_type = 'work_revision' and ga.object_id = p_revision_id\n    and ga.gate_code = 'G5' and ga.result = 'PASS' and ga.current_valid\n    and control.current_qualification_is_valid(ga.gate_audit_id)\n  order by ga.signed_at desc limit 1;\n if not found then raise exception 'PUBLISH_ELIGIBILITY_HOLD:knowledge_not_current'; end if;\n\n current_rev := control.artifact_revision_for('work_revision', p_revision_id);\n if current_rev is null or current_rev is distinct from g5.artifact_revision then\n  raise exception 'PUBLISH_ELIGIBILITY_HOLD:artifact_revision_moved';\n end if;\n\n -- 公开发布必须有显式公开展示许可；权利不明一律 HOLD，指针保持原样\n rights := studio.private_work_rights_summary(p_revision_id, wr.project_id,\n  array['display','quote','download','adapt','redistribute','external_processing']);\n gaps := coalesce(rights->'gaps','[]'::jsonb);\n select count(*) into display_blocked from jsonb_array_elements(gaps) g\n  where g->>'action' = 'display';\n if display_blocked > 0 then\n  raise exception 'PUBLISH_ELIGIBILITY_HOLD:rights_display_not_allowed';\n end if;\n\n -- 原子：先落发布快照，再切指针（同一事务，失败整体回滚 → 旧合法稿不受影响）\n insert into publication.publication_snapshots(\n  publication_id, work_id, revision_id, project_id, decision_id, submission_snapshot_id,\n  artifact_revision, scope, published_by, rights_snapshot, idempotency_key\n ) values (\n  p_publication_id, p_work_id, p_revision_id, wr.project_id, dec.decision_id, ss.snapshot_id,\n  current_rev, 'PUBLIC', p_operator_id, rights, p_idempotency_key\n );\n\n insert into publication.published_pointers(\n  work_id, source_schema, revision_id, studio_revision_id, publication_id, published_at, published_by\n ) values (\n  p_work_id, 'studio', null, p_revision_id, p_publication_id, now(), p_operator_id\n )\n on conflict (work_id) do update set\n  source_schema = 'studio',\n  revision_id = null,\n  studio_revision_id = excluded.studio_revision_id,\n  publication_id = excluded.publication_id,\n  published_at = excluded.published_at,\n  published_by = excluded.published_by;\n\n return jsonb_build_object(\n  'publication_id', p_publication_id,\n  'revision_id', p_revision_id,\n  'artifact_revision', current_rev,\n  'decision_id', dec.decision_id,\n  'scope', 'PUBLIC',\n  'idempotent', false\n );\nend $function$\n",
+    "decision_cols": [
+      "decision_id",
+      "work_id",
+      "revision_id",
+      "project_id",
+      "submission_snapshot_id",
+      "decision",
+      "operator_id",
+      "operator_role",
+      "content_hash",
+      "artifact_revision",
+      "knowledge_gate_audit_id",
+      "rights_snapshot",
+      "rights_gaps",
+      "notes",
+      "idempotency_key",
+      "created_at"
+    ],
+    "owner_reviews": 0,
+    "snapshot_cols": [
+      "publication_id",
+      "work_id",
+      "revision_id",
+      "project_id",
+      "decision_id",
+      "submission_snapshot_id",
+      "artifact_revision",
+      "scope",
+      "published_by",
+      "rights_snapshot",
+      "idempotency_key",
+      "created_at"
+    ],
+    "editorial_decisions": 11,
+    "publication_snapshots": 10,
+    "identity_join": {
+      "snapshots": 10,
+      "reviewer_publisher_same_resolved": 7,
+      "reviewer_or_publisher_unresolved": 3,
+      "creator_reviewer_same_resolved": 0,
+      "creator_publisher_same_resolved": 0,
+      "creator_unresolved": 0
+    },
+    "role_and_qualification": {
+      "function_acl": [
+        {
+          "anon": false,
+          "function": "publication.publish_exact_revision(uuid,uuid,uuid,text,text)",
+          "editorial": true,
+          "app_runtime": false,
+          "gate_signer": false,
+          "authenticated": false
+        },
+        {
+          "anon": false,
+          "function": "control.sign_gate_candidate(uuid,uuid,text,text,timestamp with time zone,jsonb,uuid)",
+          "editorial": false,
+          "app_runtime": false,
+          "gate_signer": true,
+          "authenticated": false
+        },
+        {
+          "anon": false,
+          "function": "publication.decide_editorial(uuid,uuid,uuid,text,text,text,text)",
+          "editorial": true,
+          "app_runtime": false,
+          "gate_signer": false,
+          "authenticated": false
+        }
+      ],
+      "independent_rows": 121,
+      "app_gate_membership": false,
+      "independent_current": 28,
+      "editorial_gate_membership": false
+    }
+  },
+  "findings": [
+    {
+      "type": "CORRECTION",
+      "finding": "SECURITY §14.3/14.3.1 expressly permits same non-creator reviewer and publisher for ordinary content if effective policy permits, separate actions/authorization/audit. Seven same resolved pairs are facts, not automatically seven breaches. Three unresolved remain; joined resolved creator collisions zero. Prior §10.6.64 A03-F02 blanket verdict superseded."
+    },
+    {
+      "type": "D3/E2",
+      "finding": "Formal DB functions do not resolve policy/Principal conflict, just text creator checks; legacy has blanket restriction plus global environment exception. Applicable policy and per-action Grant/credential not established; gap in policy expression/verification, not demand for second natural person. 0 governance grants; don't activate."
+    },
+    {
+      "type": "E2",
+      "finding": "DB editorial decision idempotency lookup precedes self-review and input payload/actor compare; application wrapper checks creator in normal path, direct DB access remains limited; cannot equate to proven abuse."
+    },
+    {
+      "type": "CONFIRMED_PARTIAL",
+      "finding": "Current SQL ACL disjoint editorial vs gate; app/anon/authenticated no execute; independent_gate 121, function-valid 28, raw flag not truth. Preview-only route doesn't establish active production signing."
+    }
+  ],
+  "limits": "No new write, sign, produce, deploy, browser or test. Historical Gate binding counts not refreshed. No blanket second-person requirement; effective policy per publication not verified.",
+  "next": "A-04"
+}

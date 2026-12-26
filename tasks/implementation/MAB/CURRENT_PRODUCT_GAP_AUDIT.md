@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.207
+状态版本：V1.208
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16持续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,13 +8,13 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.207](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.208](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-**当前有效摘要：** 308项能力已核验（306项有可回读根因裁定、ADM-013/ADM-015两项明确保留）；308×40双向结构364条直接边、426条上下文/依赖边，289项关系证实、19项未证直接关系保留；40个唯一WP独立终核40/40；40项Mapping首轮核验40/40，独立终核17/40（G-03/G-04/G-05/G-06/G-07/H-01/H-02/X-01/X-02/X-03/X-04/S-01/S-02/S-03/S-04/A-01/A-02），17项均为PARTIAL_WITH_FINDINGS，Mapping最终PASS 0/40；产品完整PASS 0/40；真实普通用户完整旅程未完成。最新实质审计§10.6.315—§10.6.332。S-03已将64项直接能力映射到13个唯一主责WP；当前生产7个Project/Root组合均无完整D00—D05链，68条Production Run仍为无finished_at的陈旧RUNNING；Production Registry当前激活仅限本地隔离环境。S-04为24直接/8依赖边、24/24唯一映射4WP；Root快照、restore/rewrite Owner校验、严格CAS、正文封套消费者及媒资HOLD未闭合；详见§10.6.330；G-01/G-02仍需回补。A-01 9直接/2依赖，7唯一WP、ADM-009/011待证；32过期/未知委托、68停滞Run仍入Agent源投影，详情/动作未闭合。A-02直接7/依赖15/候选2，7/7唯一WP；质检数据0、ImpactAssessment命名对象0、动作函数幂等/版本/任务绑定缺口及迁移来源保留。
+**当前有效摘要：** 308项能力已核验（306项有可回读根因裁定、ADM-013/ADM-015两项明确保留）；308×40双向结构364条直接边、426条上下文/依赖边，289项关系证实、19项未证直接关系保留；40个唯一WP独立终核40/40；40项Mapping首轮核验40/40，独立终核18/40（G-03/G-04/G-05/G-06/G-07/H-01/H-02/X-01/X-02/X-03/X-04/S-01/S-02/S-03/S-04/A-01/A-02/A-03），18项均为PARTIAL_WITH_FINDINGS，Mapping最终PASS 0/40；产品完整PASS 0/40；真实普通用户完整旅程未完成。最新实质审计§10.6.315—§10.6.333。S-03已将64项直接能力映射到13个唯一主责WP；当前生产7个Project/Root组合均无完整D00—D05链，68条Production Run仍为无finished_at的陈旧RUNNING；Production Registry当前激活仅限本地隔离环境。S-04为24直接/8依赖边、24/24唯一映射4WP；Root快照、restore/rewrite Owner校验、严格CAS、正文封套消费者及媒资HOLD未闭合；详见§10.6.330；G-01/G-02仍需回补。A-01 9直接/2依赖，7唯一WP、ADM-009/011待证；32过期/未知委托、68停滞Run仍入Agent源投影，详情/动作未闭合。A-02直接7/依赖15/候选2，7/7唯一WP；质检数据0、ImpactAssessment命名对象0、动作函数幂等/版本/任务绑定缺口及迁移来源保留。A-03 11直接/10依赖，9唯一WP/2待证；按SECURITY §14.3/14.3.1更正7条同人Reviewer/Publisher并非当然违规，逐件适用政策、授权和利益冲突待证；Gate独立ACL当前确认。
 
-**当前断点纪律：** 40个唯一WP已完成独立终核，但任何PARTIAL/HOLD/DEFER均未提升为产品PASS。按Owner最新A16授权，当前继续完成40项Mapping独立终核、跨组根因去重与真实普通用户旅程证据审计；不得将历史Batch-20施工线提前启动，也不得以历史作品拼接替代同一Project/Root/Work/Revision真实旅程。下一项唯一Mapping断点：A-03。A17/A18独立正式任务书尚未在当前main中找到；按Owner本轮授权准备衔接输入，A16不执行A18整改。
+**当前断点纪律：** 40个唯一WP已完成独立终核，但任何PARTIAL/HOLD/DEFER均未提升为产品PASS。按Owner最新A16授权，当前继续完成40项Mapping独立终核、跨组根因去重与真实普通用户旅程证据审计；不得将历史Batch-20施工线提前启动，也不得以历史作品拼接替代同一Project/Root/Work/Revision真实旅程。下一项唯一Mapping断点：A-04。A17/A18独立正式任务书尚未在当前main中找到；按Owner本轮授权准备衔接输入，A16不执行A18整改。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -40,7 +40,7 @@
 ## 后续顺序
 
 - A01—A15：既有审计已完成；本轮完成根因登记完整性校准。
-- A16：当前继续按方案C真实普通用户旅程与308/40/40纵向追溯。308/308能力已触达，306项根因裁定可回读、ADM-013/015保留；40个WP独立终核40/40；Mapping独立终核17/40，均为PARTIAL_WITH_FINDINGS，最终PASS 0/40。下一唯一Mapping断点A-03，同时继续跨组根因去重和真实用户旅程验证；不提前启动Batch-20。
+- A16：当前继续按方案C真实普通用户旅程与308/40/40纵向追溯。308/308能力已触达，306项根因裁定可回读、ADM-013/015保留；40个WP独立终核40/40；Mapping独立终核18/40，均为PARTIAL_WITH_FINDINGS，最终PASS 0/40。下一唯一Mapping断点A-04，同时继续跨组根因去重和真实用户旅程验证；不提前启动Batch-20。
 - A17：按Owner当前授权，在A16达到准出后独立复核审计完整性、证据真实性、根因与责任判断、真实普通用户旅程及A16准出结论；不重做已确认事项。当前main未找到独立A17正式任务书，旧§10.6.18表述与本轮授权存在差异，后续以Owner当前授权为准并在正式启动前补齐权威任务定义。
 - A18：在A17独立复核后，承接经复核的问题清单，分别完成施工级设计依据补齐、工程定点整改、依赖排序、实施与验收计划。当前main未找到独立A18正式任务书；A16只形成可执行交付依据，不提前执行A18整改或Batch-20施工。
 - 本次只调整审计报告、审计状态入口和审计证据快照；未修改产品架构、专业合同、代码、数据库、Storage、RLS、权限、部署或STC-06施工计划。
@@ -329,7 +329,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 ## A16当前Mapping子责任核验进度（V1.54）
 
-- 已完成G-01至G-07、H-01至H-02、X-01至X-04、S-01至S-04共17/40项Mapping首轮施工子责任核验；最终全量通过仍为0/40。
+- 已完成G-01至G-07、H-01至H-02、X-01至X-04、S-01至S-04共18/40项Mapping首轮施工子责任核验；最终全量通过仍为0/40。
 - S-01用户旅程核验见唯一综合报告V1.54 §10.6.58及证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-01-20261225.json`。
 - S-01结论：五阶段中心舞台静态实现；U0有真实生产切片；U2采纳、U3/U4有另一Project上的局部生产证据；U1 Live持久化未找到；当前无同一Project/Root U0→U4完整生产链；当前CI仅解析Playwright规格、不运行浏览器。WP-G1-03承接STD-B01/B04/B06，WP-G1-05承接STD-B03；STD-B02/B05专属WP及S-01全部子责任到WP逐项落点仍NOT_VERIFIED。
 - B3 V1.73 Mapping正式顺序为X-01—X-04后接S-01—S-04；不存在X-05。不得沿用V1.53 §10.6.57尾部的错误“下一项X-05”指引。
@@ -338,7 +338,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 ## A16当前用户旅程子责任核验进度（S-02）
 
-- 已完成S-02 Project/Owner/Membership首轮子责任核验；累计17/40项进入首轮子责任审计，0/40最终全量通过。
+- 已完成S-02 Project/Owner/Membership首轮子责任核验；累计18/40项进入首轮子责任审计，0/40最终全量通过。
 - Owner路径：服务端Session/签名DB会话、事务actor归属、Owner过滤及Owner改名边界均有当前main代码；隔离数据库测试覆盖跨Owner读取/写入拒绝、幂等和CAS。
 - Membership：WP-G7-02 V0.2历史生产快照记录ProjectMembership/GovernanceGrant均0行，非本轮新鲜生产查询；B3规定未激活时保留最小Owner路径，不得自行新增Schema。
 - ACTIVE项目状态：DirectorPlan专用路径存在ACTIVE检查；通用Project/Task/Asset路径的统一守卫尚待逐入口追踪，不提前扩大为全局工程根因。
@@ -349,7 +349,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 ## A16当前用户旅程子责任核验进度（S-03）
 
-- 已完成S-03唯一D/L/G生产链、Runner/Registry与13类资产首轮子责任核验；累计17/40项进入首轮核验，最终全量通过0/40。
+- 已完成S-03唯一D/L/G生产链、Runner/Registry与13类资产首轮子责任核验；累计18/40项进入首轮核验，最终全量通过0/40。
 - Registry/Runner代码有六阶段唯一Stage Owner与独立Gate资格复核；Registry的ACTIVE_AUTHORIZED/enabled仅指M5隔离本地数据库授权，明确不授权生产部署。
 - Studio生产入口要求同Project的STORED_VERIFIED原件、SourceRegistration哈希/版本/大小一致及取得回执，并核验D00授权；每次只推进一个D阶段，后续阶段须独立一次性授权。
 - Gate Service代码具备独立Signer/Reader、服务凭证、Reviewer身份/范围与事务边界；但gate-contracts.v3.json仍为DESIGN_TARGET_NOT_APPLIED，运行时可关闭，本轮无当前生产激活证据。
@@ -362,7 +362,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 ## A16当前用户旅程子责任核验进度（S-04）
 
-- 已完成S-04 DirectorPlan/研究Snapshot/WorkRevision/CAS/恢复首轮核验；累计17/40项进入首轮核验，最终全量通过0/40。
+- 已完成S-04 DirectorPlan/研究Snapshot/WorkRevision/CAS/恢复首轮核验；累计18/40项进入首轮核验，最终全量通过0/40。
 - DirectorPlan与Work已有Owner/ACTIVE Project、Delegation、Root ref、snapshot hash/source refs绑定；但服务端ResearchSnapshot按Project聚合且没有root_task_id/research_task_id，不能证明与Delegation Root同谱系。
 - WorkRevision正文当前使用publication.work_revisions；同Project Plan/Work绑定与原子CAS存在，expected_revision_no却可省略，接口未强制客户端观察版本。
 - restore与rewrite-beat使用默认guardRoute，Operator仍被canAccess放行；两条后续写服务未再校验Owner actor，确认存在跨Owner恢复/改写工程缺陷。
@@ -977,7 +977,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 ## A16历史断点（2026-12-26｜V1.160）
 
-308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核17/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-09。
+308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核18/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-09。
 
 
 ## A16最近完成与唯一当前断点（2026-12-26｜V1.161）

@@ -2975,3 +2975,5 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - **A16 V1.206（2026-12-26，A-01独立终核）：** 起点main `d22b6c39f1a99e4e5fde2a04be8e309485948eb2`；9直接2依赖，7唯一WP/2待证；32过期未知委托、68陈旧RUNNING进入Agent投影，45候选、22失效、13研究HOLD、0待决Owner及0治理动作；无详情/回返及真实动作闭环。历史Batch09局部回执继承。只读源码与生产SQL，无新浏览器/业务写入。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json`，报告§10.6.331，Mapping独立终核16/40，下一A-02。禁止提前Batch-20。
 
 - **A16 V1.207（2026-12-26，A-02独立终核）：** 起点main `038eac583db5480d692b46d76016e1a3f3378096`；7直接15依赖、2候选保留；7/7唯一WP，原C线限制不变；生产质检0、ImpactAssessment命名对象0、动作账0、Gate832/失效22、迁移版本20261211110000缺失；函数幂等/expected_version/task_ref未完整校验。只读SQL及源码，无新浏览器/生产修改。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json`；报告§10.6.332；Mapping独立终核17/40，下一A-03，不启动Batch-20。
+
+- **A16 V1.208（2026-12-26，A-03独立终核）：** 起点main `e27466d6e1785bdb34d55c55674c075a9ffd3c27`；11直接10依赖、9唯一WP/2待证；当前7/10同人审核发布、3解析未证，依SECURITY §14.3/14.3.1纠正历史一律违规结论，逐件政策/授权与利益冲突仍待证；专业Gate ACL独立，121独立资格28仍有效。只读SQL及源码，无新决定、发布或写入。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json`；报告§10.6.333；Mapping终核18/40，下一A-04，不启动Batch-20。
