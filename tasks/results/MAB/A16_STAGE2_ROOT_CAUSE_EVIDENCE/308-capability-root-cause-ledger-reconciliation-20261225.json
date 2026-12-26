@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "40ae8b3db85b9717f9bec7b3eba42c96455c4b3a",
+  "source_head": "40b194f849520e57ad1a851425ce0ae7867fe33e",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 53,
+    "remaining_capabilities": 52,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 137,
-    "total_adjudicated_count_reported": 255,
-    "total_adjudicated_with_retrievable_detailed_decision": 246,
-    "next_capability_id": "MOH-005",
+    "a16_new_root_cause_adjudications": 138,
+    "total_adjudicated_count_reported": 256,
+    "total_adjudicated_with_retrievable_detailed_decision": 247,
+    "next_capability_id": "MOH-007",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7577,11 +7577,47 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
       "current_strategy_design_gap": "部分覆盖：QUIET/HINT/静音/忽略提示等即时呈现状态和用户控制有定义；但uiPreferences仅定义mohen_mode/visible/size/position，未定义静音/声音/自动提示/轻提示的持久化偏好对象、粒度、默认值和跨设备同步。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "ACCOUNT_PREFERENCE_PERSISTENCE_AND_OWNER_ISOLATION_VERIFIED; AUDIO_MUTE_AND_LIVE_PROACTIVE_HINT_CONSUMERS_NOT_CONNECTED; CROSS_DEVICE_AND_IDENTITY_SWITCH_E2E_NOT_VERIFIED",
+        "root_cause_type": [
+          "D_DESIGN_BASIS_COMPLETE_FOR_OWNER_ACCEPTED_PD03_SCOPE",
+          "E_AUDIO_MUTE_PREFERENCE_HAS_NO_CONNECTED_AUDIO_OUTPUT_CONSUMER_IN_REVIEWED_LIVE_PATH",
+          "E_LIVE_PROACTIVE_HINT_GENERATION_IS_DEMO_ONLY_AND_NOT_GATED_IN_LIVE",
+          "E_PROMPT_TYPE_PREFERENCES_ARE_PERSISTED_BUT_NOT_CONSUMED_BY_LIVE_DELIVERY_PATH",
+          "PRODUCTION_ACCOUNT_PREFERENCE_PERSISTENCE_AND_PRINCIPAL_ISOLATION_VERIFIED",
+          "CROSS_DEVICE_AND_ACCOUNT_IDENTITY_SWITCH_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json",
+        "wp_owner": "WP-G6-02",
+        "direct_mapping_edges": [
+          "G-04"
+        ],
+        "supporting_mapping_edges": [
+          "G-07"
+        ],
+        "supporting_wp": [
+          "WP-G4-04",
+          "WP-G4-06"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-04"
+        ],
+        "context_or_dependency_ids": [
+          "G-07"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      }
     },
     {
       "order": 248,
@@ -8471,7 +8507,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-005",
     "MOH-007",
     "MOH-002",
     "MOH-006",

@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.135
+状态版本：V1.136
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.135](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.136](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.135是唯一持续更新的综合报告；§10.6.221完成ADM-022、§10.6.222完成ADM-023、§10.6.223完成ADM-032、§10.6.224完成MOH-001、§10.6.225完成MOH-003、§10.6.226完成MOH-004根因裁定；255/308（246详细、9待补叙述、53待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-005。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
+V1.136是唯一持续更新的综合报告；§10.6.221—§10.6.227已连续记录ADM-022、ADM-023、ADM-032、MOH-001、MOH-003、MOH-004、MOH-005；256/308（247详细、9待补叙述、52待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-007。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -859,3 +859,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-004-20261226.json；综合报告V1.135 §10.6.226；策略表、308逐ID底表与progress已同步。
 - 累计255/308（246详细、9待补、53待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实用户完整旅程未完成。
 - **下一唯一执行项：MOH-005｜静音与提示偏好**（308母表order 247）。不重复MOH-004。
+
+
+## A16唯一当前断点（2026-12-26｜V1.136）
+
+- **MOH-005｜静音与提示偏好：已完成能力级根因裁定。** 第5类“设计完整、工程有缺陷”。Owner PD-03与B3 V1.73 §11.7.12已完整定义账号默认、工作面/会话临时覆盖、声音/主动提示分离、可变与必须送达提示类型；不重开Owner决策、不新增Preference Store。
+- Personal Preference API/Repository/生产迁移、保存/恢复、Principal隔离已验证；本轮生产只读复核2条account_preferences、11条preference_change_events，RLS及Runtime权限符合本人隔离。
+- 当前工程缺口：audio_muted未连接审查范围内Live音频输出消费者；Live主动提示只在Demo生成；prompt_types未接入Live提示过滤。账号切换与跨设备E2E仍NOT_VERIFIED；既有生产Chromium局部保存/刷新/恢复成功，但整段脚本后续Tab定位超时并有401 console errors。
+- Mapping：G-04直接、G-07上下文；唯一能力级主责WP-G6-02；WP-G4-04/06仅为Host/通知上下文。G229 G_HOLD保持不变。
+- 独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json；综合报告V1.136 §10.6.227；策略表、308逐ID底表、progress及状态入口已同步。
+- 累计256/308（247详细、9待补叙述、52待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实用户完整旅程未完成。
+- **下一唯一执行项：MOH-007｜情境摘要（308正式母表order 248）。** 不重复MOH-005。

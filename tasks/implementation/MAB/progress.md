@@ -2731,3 +2731,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 MOH-004（2026-12-26，审计起点main HEAD 40ae8b3db85b9717f9bec7b3eba42c96455c4b3a）：** 按308母表order 246完成面板尺寸调整根因裁定。Dock默认400px、范围320—520px；setDockWidth clamp与同一CSS变量驱动Host宽度/舞台margin-right，浮动面板约410px且max-height 70vh；支持工作面与窄屏降级符合B3。未发现明确设计/工程实现缺陷，保留第1类、不新增施工任务。STC-01只验证初始几何、滑杆存在和min/max，未拖动滑杆验证动态几何；CI仅Playwright --list，真实浏览器未运行。跨会话尺寸偏好NOT_VERIFIED。Mapping G-04直接、G-06上下文；WP主责NOT_VERIFIED。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-004-20261226.json；综合报告V1.135 §10.6.226。累计255/308（246详细、9待补、53待裁定）；下一MOH-005（order247）。
+
+
+- **A16 MOH-005（2026-12-26，审计起点main HEAD 40b194f849520e57ad1a851425ce0ae7867fe33e）：** 综合报告V1.136 §10.6.227；256/308（247详细、9历史叙述待补、52待裁定）；V1.73关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。按308正式母表order 247完成根因裁定：第5类“设计完整、工程有缺陷”；PD-03/B3 V1.73 §11.7.12设计语义完整，账号级Preference读写/恢复/Principal隔离已有生产证据（2条Preference、11条事件；RLS/权限复核通过）；但audio_muted未连接当前Live音频消费者、Live主动提示仅Demo生成、prompt_types未接Live投递过滤；身份切换与跨设备E2E NOT_VERIFIED。V1.73关系：G-04直接、G-07上下文；唯一能力级主责WP-G6-02，WP-G4-04/06仅为Host/通知上下文。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json。本轮Supabase只读SELECT，无个人内容读取、无数据库/代码/Schema/RLS/GRANT/部署写入；未运行新浏览器/CI。下一项MOH-007（order 248）。

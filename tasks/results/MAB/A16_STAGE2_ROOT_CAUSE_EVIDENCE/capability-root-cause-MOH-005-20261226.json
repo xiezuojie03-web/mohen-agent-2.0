@@ -1,0 +1,241 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-005",
+  "capability_name": "静音与提示偏好",
+  "master_order": 247,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "40b194f849520e57ad1a851425ce0ae7867fe33e",
+  "classification": "5 设计完整、工程有缺陷",
+  "verdict": "ACCOUNT_PREFERENCE_PERSISTENCE_AND_OWNER_ISOLATION_VERIFIED; AUDIO_MUTE_AND_LIVE_PROACTIVE_HINT_CONSUMERS_NOT_CONNECTED; CROSS_DEVICE_AND_IDENTITY_SWITCH_E2E_NOT_VERIFIED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE_FOR_OWNER_ACCEPTED_PD03_SCOPE",
+    "E_AUDIO_MUTE_PREFERENCE_HAS_NO_CONNECTED_AUDIO_OUTPUT_CONSUMER_IN_REVIEWED_LIVE_PATH",
+    "E_LIVE_PROACTIVE_HINT_GENERATION_IS_DEMO_ONLY_AND_NOT_GATED_IN_LIVE",
+    "E_PROMPT_TYPE_PREFERENCES_ARE_PERSISTED_BUT_NOT_CONSUMED_BY_LIVE_DELIVERY_PATH",
+    "PRODUCTION_ACCOUNT_PREFERENCE_PERSISTENCE_AND_PRINCIPAL_ISOLATION_VERIFIED",
+    "CROSS_DEVICE_AND_ACCOUNT_IDENTITY_SWITCH_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "result": "COMPLETE_FOR_OWNER_ACCEPTED_PD03_PREFERENCE_SEMANTICS",
+    "sources": [
+      "B3 V1.73 §11.7.12",
+      "MAB-OWNER-PD-20261216-01 §PD-03",
+      "API_TOOL_CONTRACT §10.1",
+      "PERSISTENCE_BINDING_CONTRACT §6.1",
+      "EXPERIENCE_CONTRACT §2.2/§10.2",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.2/§2.4"
+    ],
+    "findings": [
+      "Owner accepted account defaults plus workface/session temporary overrides; temporary overrides must not silently rewrite account defaults.",
+      "audio_muted and proactive_hints_enabled are independent; muting must not hide visual hints, and disabling proactive hints must not block user-initiated dialogue or task responses.",
+      "research_suggestion/general_proactive are mutable; task_notification/approval_notification/security_governance are mandatory and cannot be disabled through ordinary preferences.",
+      "Preference changes must be explicit, inspectable, restorable and carry scope/source; default booleans are inherited product defaults, not fixed Owner decisions.",
+      "Existing Personal Preference is the only preference source; no second store, table or route is authorized. No new Owner decision is required."
+    ]
+  },
+  "implementation_review": [
+    {
+      "id": "I-MOH005-01",
+      "layer": "FE",
+      "status": "IMPLEMENTED_WITH_LIMITS",
+      "finding": "Personal control UI exposes account values, explicit save and versioned restore; save/restore dispatches mohen:account-preferences-changed and Host reloads the account source."
+    },
+    {
+      "id": "I-MOH005-02",
+      "layer": "BE",
+      "status": "IMPLEMENTED_AND_PRODUCTION_VERIFIED",
+      "finding": "GET/PUT /api/personal/preferences and POST /api/personal/preferences/restore use trusted Session-derived Principal; repository implements expected_version CAS, idempotency digest, USER_EXPLICIT/USER_RESTORE append-only events, no-change behavior and restore-to-new-version."
+    },
+    {
+      "id": "I-MOH005-03",
+      "layer": "DATA_SECURITY",
+      "status": "IMPLEMENTED_AND_PRODUCTION_VERIFIED",
+      "finding": "Migration 20261222110000 is in production. Both tables have RLS and principal self-policies. mohen_app_runtime is not superuser/BYPASSRLS; preference grants SELECT/INSERT/UPDATE, event grants SELECT/INSERT; anon/authenticated/service_role have no table privileges."
+    },
+    {
+      "id": "I-MOH005-04",
+      "layer": "HOST",
+      "status": "PARTIAL",
+      "finding": "MohenHost exposes temporary mute/hint overrides in root-provider memory and resets them on activeSurface change; explicit Personal save/restore triggers account-source reload."
+    },
+    {
+      "id": "I-MOH005-05",
+      "layer": "AUDIO",
+      "status": "NOT_CONNECTED",
+      "finding": "Reviewed Host path has no audio playback consumer; host-state.ts accepts muted but does not use it to control output. Current WatchGallery displays text/images and automatic chapter turning, not audio playback. No current Live output to mute was demonstrated."
+    },
+    {
+      "id": "I-MOH005-06",
+      "layer": "LIVE_HINTS",
+      "status": "NOT_CONNECTED",
+      "finding": "Host hint-generation effect runs only in DEMO; LIVE does not generate the corresponding proactive hints. prompt_types is persisted but no reviewed Live hint/delivery consumer reads it."
+    },
+    {
+      "id": "I-MOH005-07",
+      "layer": "NOTIFICATION",
+      "status": "INDEPENDENT_PATH",
+      "finding": "NotificationCenter uses its own notifications API/Repository and does not read ordinary preferences. API rejects attempts to store mandatory task/approval/security-governance types; this preserves separation but does not prove all mandatory delivery categories."
+    },
+    {
+      "id": "I-MOH005-08",
+      "layer": "IDENTITY",
+      "status": "NOT_VERIFIED",
+      "finding": "GlobalNav detects user_id changes and clears notification state, but Host preference loading depends on isDemoMode/preferenceReloadToken and has no observed identity-change subscription. An in-place account switch may retain previous Host preference until reload/save; source-level risk only, not browser-confirmed leakage."
+    }
+  ],
+  "data_and_security_review": {
+    "production_snapshot": {
+      "project": "mohen-cloud",
+      "project_ref": "fwrhxddcpkibsnmddcfl",
+      "account_preferences_rows": 2,
+      "preference_change_events_rows": 11,
+      "event_groups": [
+        {
+          "scope": "ACCOUNT",
+          "change_source": "USER_EXPLICIT",
+          "count": 9
+        },
+        {
+          "scope": "ACCOUNT",
+          "change_source": "USER_RESTORE",
+          "count": 2
+        }
+      ],
+      "rls_enabled": {
+        "account_preferences": true,
+        "preference_change_events": true
+      },
+      "force_rls": false,
+      "policies": "Both tables: mohen_app_runtime ALL with USING/WITH CHECK principal_id = identity.current_app_principal_id().",
+      "mohen_app_runtime": {
+        "superuser": false,
+        "bypassrls": false,
+        "account_preferences": [
+          "SELECT",
+          "INSERT",
+          "UPDATE"
+        ],
+        "preference_change_events": [
+          "SELECT",
+          "INSERT"
+        ]
+      },
+      "no_table_privileges": [
+        "anon",
+        "authenticated",
+        "service_role"
+      ],
+      "migration_applied": "20261222110000 stc06_personal_account_preferences",
+      "content_read": false,
+      "write": false
+    },
+    "interpretation": [
+      "2 Preference rows and 11 events prove persisted production state, not broad adoption.",
+      "9 events are USER_EXPLICIT and 2 USER_RESTORE, all ACCOUNT scope.",
+      "RLS and grants match Principal-owner contract; no preference content or user identifiers were read."
+    ]
+  },
+  "existing_runtime_evidence": {
+    "production_http": "tasks/results/MAB/STC06_PERSONAL_PREFERENCES_HTTP_VERIFY_20261222.json",
+    "production_browser": "tasks/results/MAB/STC06_PERSONAL_PREFERENCES_UI_VERIFY_20261222.json",
+    "production_browser_reload": "tasks/results/MAB/STC06_PERSONAL_PREFERENCES_UI_RELOAD_VERIFY_20261222.json",
+    "interpretation": [
+      "Historical HTTP checks cover anonymous 401, owner override 403, mandatory prompt disable 422, stale version 409, idempotent replay, save/restore and QA/PEER isolation.",
+      "Historical Chromium checks verified explicit save, reload restoration and restore-to-prior-version; the run later timed out waiting for the Personal profile/control tab and recorded two 401 console errors, so it is partial, not full journey PASS."
+    ]
+  },
+  "mapping_reconciliation": {
+    "status": "CURRENT_V173_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "G-04"
+    ],
+    "context_or_dependency_edges": [
+      "G-07"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "basis": "G-04 is direct global Host preference mapping; G-07 is notification-delivery context."
+  },
+  "wp_responsibility": {
+    "primary_wp": "WP-G6-02",
+    "primary_basis": "Formal WP-G6-02 capability denominator explicitly includes MOH-005 and the Personal Preference domain; WP-G4-04 denominator does not include MOH-005.",
+    "supporting_context": [
+      "WP-G4-04: Host temporary override/consumer integration context, not second primary owner.",
+      "WP-G4-06: G-07 NotificationCenter delivery context, not second primary owner."
+    ],
+    "status": "PRIMARY_OWNER_IDENTIFIED_FROM_FORMAL_WP_SCOPE; CURRENT_SUBRESPONSIBILITY_ACCEPTANCE_STILL_NOT_FINAL"
+  },
+  "source_evidence": {
+    "code_blob_shas": {
+      "preferences.ts": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+      "host-context.tsx": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+      "host-state.ts": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+      "MohenHost.tsx": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+      "GlobalNav.tsx": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+      "preferences-route.ts": "0139c6e8110c0d34c6989839eded69f0ec8c3812",
+      "preferences-restore-route.ts": "c0535845d033974ef01bd6add110d7256403096",
+      "personal-preferences-repository.mjs": "d0c1077f38004738905acfdf75771546b5d770e8",
+      "notification-repository.mjs": "86a57e800305db58e7854ec7d90bfc4b194967b5",
+      "WatchGallery.tsx": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    "design_blob_shas": {
+      "B3_V1_73": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "OWNER_PD03": "6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b",
+      "API_TOOL_CONTRACT": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+      "EXPERIENCE_CONTRACT": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+      "PERSISTENCE_BINDING_CONTRACT": "fcc33aacbb571e99e70afdfb83726e6b221a63ae",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT": "0db641a25048096aa31cf8e557489b5d3d06a536"
+    },
+    "test_evidence_blob_shas": {
+      "MOH005_unit_test": "a3fa711a04ddb218cd59fb9f1c0c0c60d320a29c",
+      "production_HTTP": "14bf39fa71985ee75671d64e8b1f96f52940c225",
+      "production_UI": "09793efd49e055305f31c1909d141c8b0807897b",
+      "production_UI_reload": "f600255ce017856e55696f5f5f429d226fbdee30"
+    },
+    "work_package_blob_shas": {
+      "WP_G6_02": "8e0688ef77f47d069138ecd99277938e1b10e1ee",
+      "WP_G6_02_independent_review": "b6b40679c3ce82ecc364bf78030d530d99480b3d",
+      "WP_G4_04": "78533583c44d6e65aa77964031e8ea8cf9fdcb93",
+      "WP_G4_04_independent_review": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+    }
+  },
+  "user_journey_impact": [
+    "User can explicitly save account-level preferences, reload Personal and recover values; restoring a prior version writes a new version and audit event.",
+    "Host reads account Preference and applies temporary per-workface overrides; leaving a workface resets the override without rewriting account defaults.",
+    "In reviewed Live Host path, mute has no connected audio output consumer and Live proactive hints are not generated; saved values do not yet deliver the full promised behavior.",
+    "Mandatory notification types are excluded from mutable preference storage and NotificationCenter remains independent; full mandatory delivery coverage is not established.",
+    "In-place identity switch may leave stale Host preference state until reload/save; NOT_VERIFIED pending real browser test."
+  ],
+  "disposition": {
+    "design": "INHERIT_COMPLETE_PD03_AND_B3_V1_73; no new Owner decision or second Preference store.",
+    "engineering": "Targeted integration work is required in the existing audio output path (if present), Live proactive-hint generation/dispatch and prompt-type filtering. Do not add parallel Preference store or route. Add Host invalidation on verified Principal identity change.",
+    "acceptance": [
+      "Account save/read/restore uses same Principal source, increments versions only on change, records USER_EXPLICIT/USER_RESTORE and rejects stale versions.",
+      "Actual Live audio output, if present, is muted when audio_muted=true; if no audio output exists, UI must not imply an active audio effect.",
+      "Live proactive hints require qualifying evidence/events and obey proactive_hints_enabled and mutable prompt_types.",
+      "User-initiated dialogue/task responses remain available when proactive hints are disabled.",
+      "Task, approval, security, permission and governance notifications remain delivered independently of ordinary preferences.",
+      "Temporary workface/session overrides do not rewrite account defaults and clear on workface exit.",
+      "Same-account two-device read-after-write, concurrent stale-version conflict and recovery are verified; A→B→A switching never retains A's effective preferences for B.",
+      "Read/write failure remains visibly DEFAULT_ONLY/ERROR and never claims successful save."
+    ],
+    "constraints": [
+      "No code/schema/migration/RLS/GRANT/production data/Runtime/deployment changes during A16.",
+      "No second Preference store/table/API/route.",
+      "Do not reopen Owner PD-03 or submit fixed default booleans as a new Owner decision.",
+      "Keep G229 G_HOLD unchanged."
+    ]
+  },
+  "limitations": [
+    "No new browser session was executed in this A16 read-only review; existing production Chromium artifact is partial with two 401 console errors and a later tab locator timeout.",
+    "No same-account multi-device test was obtained; production row counts/account scope do not prove cross-device UX.",
+    "No current Live audio playback consumer was located in reviewed Host/Watch path; do not infer all future media paths from this limited scope.",
+    "No Live proactive-hint producer/consumer was located in reviewed Host path; Demo hint behavior is not a Live PASS.",
+    "Account-switch invalidation risk is source-derived and not browser-confirmed.",
+    "No new unit tests or CI workflow were executed during this read-only audit."
+  ],
+  "next_capability": "MOH-007"
+}
