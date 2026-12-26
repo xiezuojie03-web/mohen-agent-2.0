@@ -1,0 +1,557 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "source_head": "519b64b45b7e49206480ed801191ec5ded3435a4",
+  "date": "2026-12-26",
+  "scope": "Batch-02 three WP independent audit; cumulative 6/40, no product-wide PASS",
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-02-20261225.json",
+      "blob_sha": "86236428688685f6b8811920859131a61d7ece06"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "ef410fe46c33ff761a85d116f5ab2b6f1f57de6e"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "c9d889df7397c9d6aec39c9fac3bbe28db956d2b"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "46f62b585188f45c0f2b1d07f8d5b4841420b6c1"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-01_Migration目录账本与生产Schema来源对账报告_20261220_V0.1.md",
+      "blob_sha": "cca331950cca366802fed045155dfc29c1ff927a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-03_RLS_GRANT_Policy与SECURITY_DEFINER函数ACL定点审查报告_20261220_V0.1.md",
+      "blob_sha": "acabcc882037d1feaaa9eaa69f3dd4920c8fed91"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-05_Runtime身份连接工厂与CloudExecutor生产核验报告_20261220_V0.1.md",
+      "blob_sha": "f5b6f694b09377ebef7b72d214c8925bf7676313"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-02.md",
+      "blob_sha": "40e5727d5fba11ede27470bb182585fa387d38e5"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH02_ISOLATED_VERIFY_20261223.json",
+      "blob_sha": "4421c97469af1885dd5b4c88b234844c679cf1ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH02_PROD_VERIFY_20261223.json",
+      "blob_sha": "85bd9c08f002f232f669f73cd6725706647d460c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH02_STUDIO_POLICY_ISOLATED_VERIFY_20261223.json",
+      "blob_sha": "1ff88de103486ca5254740c0fed7cfa4f94c0c36"
+    },
+    {
+      "path": "packages/data-access/src/cloud-control.mjs",
+      "blob_sha": "ebb2e8db4096a61dffe09e9acef332f409bcc011"
+    },
+    {
+      "path": "packages/data-access/src/gate-service-connection.mjs",
+      "blob_sha": "03ca316d0dcba5dbe9439f4a0ed56462f8bd00a8"
+    },
+    {
+      "path": "packages/data-access/src/node-pg-client.mjs",
+      "blob_sha": "1327e0a14baebc95587fc059f936d313c288ef77"
+    },
+    {
+      "path": "packages/data-access/src/private-worker-pool.mjs",
+      "blob_sha": "ad07f331332a1327a6a7cecf1cc78528d97b19f1"
+    },
+    {
+      "path": "packages/data-access/src/producer-identity.mjs",
+      "blob_sha": "623521feb2acf4921f70a9cd6cc380d858c0069a"
+    },
+    {
+      "path": "pipelines/data-production/orchestrator/cloud-execution-readiness.mjs",
+      "blob_sha": "6abc08bf9ebdf71e46d725a461727505c343daf6"
+    },
+    {
+      "path": "pipelines/data-production/orchestrator/cloud-production-runtime.mjs",
+      "blob_sha": "ac6c94ecd8fbf49e6e272f6a1de4fd5b08be671f"
+    },
+    {
+      "path": "pipelines/data-production/orchestrator/cloud-production-server.mjs",
+      "blob_sha": "e2838b946612e5530f4b339ddbb6c239f58a1f52"
+    },
+    {
+      "path": "supabase/migrations/20261223120000_stc06_cloud_control_write_boundary.sql",
+      "blob_sha": "9dc4b8c2232a0d988f47a88bd9e22e2ac866f17d"
+    },
+    {
+      "path": "supabase/migrations/20261223121000_stc06_studio_function_execute_least_privilege.sql",
+      "blob_sha": "f62a68883a14b9fd16280169ea4158a7525d0d71"
+    },
+    {
+      "path": "supabase/migrations/20261223122000_stc06_cloud_control_runtime_membership.sql",
+      "blob_sha": "f412a65049e6a618c9332552f6fdb4c3ce6f6b46"
+    },
+    {
+      "path": "supabase/migrations/20261223123000_stc06_studio_runtime_policy_least_privilege.sql",
+      "blob_sha": "a276397503c45251b34f5e5746c76e87e3b26fff"
+    },
+    {
+      "path": "tests/unit/stc06-batch02-cloud-control.test.mjs",
+      "blob_sha": "64f7443d79d15f6094c5d864212b14d89f4e99cf"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261223_PRE_BATCH02.json",
+      "blob_sha": "6e742ec08df743c7e02c8c34d6766da3b55d5058"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261223_PRE_BATCH02_R2.json",
+      "blob_sha": "513b73b82776e43fc3522dc49b093d4eb3fbd6d7"
+    }
+  ],
+  "fresh_production_readonly": {
+    "project": "fwrhxddcpkibsnmddcfl",
+    "operation": "SELECT only; no application or database writes",
+    "migration_query": "SELECT version,name FROM supabase_migrations.schema_migrations ORDER BY version;",
+    "migration_comparison": {
+      "db_rows": 65,
+      "local_file_count": 141,
+      "local_unique_versions": 141,
+      "matched": 34,
+      "db_only": 31,
+      "local_only": 107,
+      "ten": [
+        {
+          "version": "20261114120000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261114120000_mab_m5_director_plan.sql",
+            "version": "20261114120000",
+            "sha": "a012162b537c806a440b27587eac65dddfdcd7df"
+          }
+        },
+        {
+          "version": "20261114150000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261114150000_mab_m5_st07_work_revision.sql",
+            "version": "20261114150000",
+            "sha": "d269d95fe441d4c9652ad3a3b9ed3aaf59013540"
+          }
+        },
+        {
+          "version": "20261114180000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261114180000_mab_m5_st08_submission_snapshot.sql",
+            "version": "20261114180000",
+            "sha": "18bb2477bb0290c96b8940bf63455508d1328aea"
+          }
+        },
+        {
+          "version": "20261114190000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+            "version": "20261114190000",
+            "sha": "713820ed6b845d60d668ac2adc359c397f4ce8df"
+          }
+        },
+        {
+          "version": "20261123120000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261123120000_mab_m5_st05_st07_project_and_body_authority.sql",
+            "version": "20261123120000",
+            "sha": "1673db8ede4333e5990a5aab6ef9b857745baf5c"
+          }
+        },
+        {
+          "version": "20261123130000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261123130000_mab_m5_director_plan_formal_body_authority.sql",
+            "version": "20261123130000",
+            "sha": "e9ed9b8c7bda25fb4ab29ff990426281d4c58a71"
+          }
+        },
+        {
+          "version": "20261210150000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261210150000_grant_gate_authority_studio_work_revision_read.sql",
+            "version": "20261210150000",
+            "sha": "270eefd38c16a223c737ea344605a6c603e5a99e"
+          }
+        },
+        {
+          "version": "20261208120000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261208120000_personal_01_identity_principal_mapping.sql",
+            "version": "20261208120000",
+            "sha": "713fe193bf68f0d8e97a6c0895ff4c3200d716f7"
+          }
+        },
+        {
+          "version": "20261208121000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+            "version": "20261208121000",
+            "sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba"
+          }
+        },
+        {
+          "version": "20261208122000",
+          "in_ledger": false,
+          "source": {
+            "path": "supabase/migrations/20261208122000_personal_03_personal_objects.sql",
+            "version": "20261208122000",
+            "sha": "726f47421163edf363959e5bc9df0ef78dc84fbc"
+          }
+        }
+      ]
+    },
+    "table_query": "SELECT n.nspname AS schema_name,c.relname,c.relrowsecurity,c.relforcerowsecurity,(SELECT count(*) FROM pg_policies p WHERE p.schemaname=n.nspname AND p.tablename=c.relname) AS policy_count,has_table_privilege('mohen_app_runtime',c.oid,'SELECT') AS app_select,has_table_privilege('mohen_app_runtime',c.oid,'UPDATE') AS app_update FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE (n.nspname='studio' AND c.relname IN ('director_plans','work_revisions','submission_snapshots','execution_controls','execution_control_events')) OR (n.nspname='public' AND c.relname='explore_sessions') OR (n.nspname='control' AND c.relname='production_runs') ORDER BY 1,2;",
+    "table_rows": [
+      {
+        "schema_name": "control",
+        "relname": "production_runs",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 3,
+        "app_select": false,
+        "app_update": false
+      },
+      {
+        "schema_name": "public",
+        "relname": "explore_sessions",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 0,
+        "app_select": false,
+        "app_update": false
+      },
+      {
+        "schema_name": "studio",
+        "relname": "director_plans",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 2,
+        "app_select": true,
+        "app_update": true
+      },
+      {
+        "schema_name": "studio",
+        "relname": "execution_control_events",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 1,
+        "app_select": true,
+        "app_update": false
+      },
+      {
+        "schema_name": "studio",
+        "relname": "execution_controls",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 1,
+        "app_select": true,
+        "app_update": false
+      },
+      {
+        "schema_name": "studio",
+        "relname": "submission_snapshots",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 2,
+        "app_select": true,
+        "app_update": false
+      },
+      {
+        "schema_name": "studio",
+        "relname": "work_revisions",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "policy_count": 3,
+        "app_select": true,
+        "app_update": true
+      }
+    ],
+    "function_query": "SELECT n.nspname,p.proname,pg_get_userbyid(p.proowner) AS owner,p.prosecdef,p.proconfig,has_function_privilege('mohen_app_runtime',p.oid,'EXECUTE') AS app_execute,has_function_privilege('anon',p.oid,'EXECUTE') AS anon_execute,has_function_privilege('service_role',p.oid,'EXECUTE') AS service_execute FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='studio' AND p.proname IN ('apply_execution_control','persist_private_director_plan','persist_private_submission_snapshot','persist_private_work_revision','private_work_rights_summary') ORDER BY 2;",
+    "function_rows": [
+      {
+        "nspname": "studio",
+        "proname": "apply_execution_control",
+        "owner": "postgres",
+        "prosecdef": true,
+        "proconfig": [
+          "search_path=pg_catalog",
+          "jit=off"
+        ],
+        "app_execute": true,
+        "anon_execute": false,
+        "service_execute": false
+      },
+      {
+        "nspname": "studio",
+        "proname": "persist_private_director_plan",
+        "owner": "postgres",
+        "prosecdef": true,
+        "proconfig": [
+          "search_path=public, studio, read_model, meaning, world, control",
+          "jit=off"
+        ],
+        "app_execute": false,
+        "anon_execute": false,
+        "service_execute": false
+      },
+      {
+        "nspname": "studio",
+        "proname": "persist_private_submission_snapshot",
+        "owner": "postgres",
+        "prosecdef": true,
+        "proconfig": [
+          "search_path=public, studio, read_model, meaning, world, control",
+          "jit=off"
+        ],
+        "app_execute": false,
+        "anon_execute": false,
+        "service_execute": false
+      },
+      {
+        "nspname": "studio",
+        "proname": "persist_private_work_revision",
+        "owner": "postgres",
+        "prosecdef": true,
+        "proconfig": [
+          "search_path=public, studio, read_model, meaning, world, control",
+          "jit=off"
+        ],
+        "app_execute": false,
+        "anon_execute": false,
+        "service_execute": false
+      },
+      {
+        "nspname": "studio",
+        "proname": "private_work_rights_summary",
+        "owner": "postgres",
+        "prosecdef": true,
+        "proconfig": [
+          "search_path=public, studio, source, control",
+          "jit=off"
+        ],
+        "app_execute": false,
+        "anon_execute": false,
+        "service_execute": false
+      }
+    ]
+  },
+  "rows": [
+    {
+      "wp": "WP-G7-01",
+      "revisions": "REV-G7-01-01—05",
+      "primary": [],
+      "support": [
+        "STD-C01",
+        "STD-C11",
+        "STD-C06",
+        "XWK-018",
+        "STD-D04"
+      ],
+      "actual_mapping_scope": [
+        "AUTH-02"
+      ],
+      "context": [
+        "S-04",
+        "S-03",
+        "P-03"
+      ],
+      "original_disposition": "共享保障、仅核来源、禁止补造账本或执行未确认迁移",
+      "design": "B3 AUTH-02、§11.7.8、DB专业责任；来源与效果分别核验。",
+      "engineering": "当前main 141个唯一版本SQL；当前生产账本65，按版本精确34匹配、31仅生产、107仅仓库；十个卡列文件均存在，均无同版本生产账本。",
+      "production": "2026-12-26新鲜SELECT，仅迁移version/name。Batch-02四条权限迁移确有账本，24日新增1条。历史两次153表内容还原通过（不比较Owner/GRANT），不能代替迁移来源证明。",
+      "verdict": "SOURCE_COMPARISON_COMPLETE_10_PROVENANCE_UNRESOLVED",
+      "remaining": "纠正综合报告旧5份摘要：正式卡10份均无同版本登记，未找到将其5份解除的直接来源审计；没有证据证明其未曾执行，也不补登记/重放/回滚。旧31生产专有与107仓库专有不能推断全是漏迁移；逐对象需要DB Owner权威执行来源。",
+      "capability_bridge": [
+        {
+          "id": "STD-C01",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "STD-C11",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "STD-C06",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "XWK-018",
+          "direct": [
+            "P-02",
+            "M5-01"
+          ],
+          "dependency": [
+            "AUTH-02",
+            "S-03"
+          ]
+        },
+        {
+          "id": "STD-D04",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        }
+      ]
+    },
+    {
+      "wp": "WP-G7-05",
+      "revisions": "REV-G7-05-01—07",
+      "primary": [
+        "DLG-007"
+      ],
+      "support": [
+        "DLG-008",
+        "DLG-009",
+        "MOH-014"
+      ],
+      "actual_mapping_scope": [
+        "S-03"
+      ],
+      "context": [
+        "M5-01",
+        "M5-02",
+        "AUTH-02",
+        "G-05"
+      ],
+      "original_disposition": "Runtime/连接工厂/Cloud控制边界补充，独立专业Gate不共享签权。",
+      "design": "B3 §13.5、§13.6.1、§13.8：读写分离、专用执行身份、子进程权限、阶段责任与回执。",
+      "engineering": "CloudControl专用端口claim/hold/readTerminal已替代通用queryRows写production_runs；四条迁移之一独立写角色，SET仅特定成员。readiness仍固定runtime_verified=false/gate NOT_VERIFIED。",
+      "production": "Batch-02隔离10/10含幂等、最小写列、越权拒绝与回滚；生产261断言总包含角色真实查询及回滚、153 Run前后不变；本次新鲜SELECT证实production_runs RLS on三策略、app_runtime无表SELECT/UPDATE。无实时真实云Run或Producer/Worker/Gate连接身份验证；后续Batch-06真实局部D00执行不能扩展到同Root各阶段。",
+      "verdict": "CLOUD_CONTROL_WRITE_BOUNDARY_VERIFIED_FULL_RUNTIME_ROLE_AND_DLG_HANDOFF_HOLD",
+      "remaining": "独立实际运行身份、Gate授权、D00—D05各段真实回执与责任交接仍不完整；保护已实现端口隔离，不重建。",
+      "capability_bridge": [
+        {
+          "id": "DLG-007",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "G-04",
+            "G-05"
+          ]
+        },
+        {
+          "id": "DLG-008",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-03"
+          ]
+        },
+        {
+          "id": "DLG-009",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "MOH-014",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "C-06",
+            "G-04"
+          ]
+        }
+      ]
+    },
+    {
+      "wp": "WP-G7-03",
+      "revisions": "REV-G7-03-01—06",
+      "primary": [],
+      "support": [
+        "STD-C01",
+        "STD-C11",
+        "STD-C06",
+        "STD-D04"
+      ],
+      "actual_mapping_scope": [
+        "AUTH-02"
+      ],
+      "context": [
+        "S-04",
+        "S-03"
+      ],
+      "original_disposition": "共享安全保障，向业务包交角色/函数ACL正反证据，不代替业务资格。",
+      "design": "B3 §13.5.1 AUTH-02、SEC §12：RLS/Policy/GRANT/可信Actor、函数Owner与search_path/EXECUTE最小权限。",
+      "engineering": "本次四迁移源码复核；五Studio表RLS on（FORCE off），Owner/ACTIVE Project策略；五函数四个收敛属主、仅apply_execution_control允许app_runtime。",
+      "production": "Batch-02隔离10/10及Studio策略4/4，生产261断言总包。新鲜SELECT确证五函数SECURITY DEFINER、postgres owner、仅apply_execution_control app_execute=true、五项anon/service_role execute=false；五表均RLS on。explore_sessions RLS on但0 policy、app_runtime无SELECT/UPDATE，H-10继续，不能把默认隔离安全拒绝视为正向授权。",
+      "verdict": "NARROW_STUDIO_ACL_RLS_EVIDENCE_VERIFIED_GLOBAL_AUTH02_REMAINDER_HOLD",
+      "remaining": "四个属主独占函数如需重新授权须先完成可信Actor内部绑定；实际生产运行多身份与Explore H-10正负权限、源对象资格各归专业，不以RLS启用推断全库通过。",
+      "capability_bridge": [
+        {
+          "id": "STD-C01",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "STD-C11",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "STD-C06",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "STD-D04",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": []
+        }
+      ]
+    }
+  ],
+  "limits": "No production execution tests or browser newly run; former production role tests are historical; new SQL snapshots only. No product/DB changes."
+}
