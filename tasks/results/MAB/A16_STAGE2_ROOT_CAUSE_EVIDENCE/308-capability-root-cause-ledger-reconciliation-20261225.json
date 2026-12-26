@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "40b194f849520e57ad1a851425ce0ae7867fe33e",
+  "source_head": "7421b7a6d589e82de2470ae37208dccf27fe3ac7",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 52,
+    "remaining_capabilities": 51,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 138,
-    "total_adjudicated_count_reported": 256,
-    "total_adjudicated_with_retrievable_detailed_decision": 247,
-    "next_capability_id": "MOH-007",
+    "a16_new_root_cause_adjudications": 139,
+    "total_adjudicated_count_reported": 257,
+    "total_adjudicated_with_retrievable_detailed_decision": 248,
+    "next_capability_id": "MOH-002",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7623,14 +7623,46 @@
       "order": 248,
       "capability_id": "MOH-007",
       "capability_name": "情境摘要",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "部分覆盖：ContextSummary组件和ContextEnvelope最小typed refs/意图/范围/ReturnAnchor传输均有定义；但ContextEnvelope不是人类可读摘要，现有合同未定义总结字段/版本/来源证据、用户确认/纠正及纠正回执。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_design_gap": "Owner PD-04已接受Agent提出、用户确认、纠正可追溯政策；B3 V1.73/体验/API合同仍缺情境摘要专属字段、来源/可信状态、确认/修改/拒绝状态机、Session/Project/跨面作用范围、版本/审计回执、持久化和验收合同。现有ContextSummary仅机械展示工作面标签、对象引用与intent。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; D2_D3_DESIGN_TRANSLATION_GAP; PARTIAL_HOST_PROJECTION",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "OWNER_PD04_ACCEPTED_BUT_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_LEVEL_SUMMARY_CONTRACT; EXISTING_CONTEXTSUMMARY_IS_A_PARTIAL_MECHANICAL_PROJECTION; LIVE_AGENT_SUMMARY_CONFIRMATION_CORRECTION_AND_PERSISTENCE_NOT_CONNECTED_OR_NOT_AUTHORIZED",
+        "root_cause_type": [
+          "D2_SYSTEM_DESIGN_INCOMPLETE_PD04_NOT_TRANSLATED_INTO_VERSIONED_SUMMARY_OBJECT_AND_USER_WORKFLOW",
+          "D3_CONTRACT_INTERFACE_AND_PERSISTENCE_GAPS_FOR_PROVENANCE_CONFIDENCE_CONFIRMATION_CORRECTION_SCOPE_AND_AUDIT_RECEIPT",
+          "E3_PARTIAL_CONTEXT_PROJECTION_DROPS_AVAILABLE_SOURCE_EVIDENCE_AND_SCOPE_FIELDS_IN_USER_VISIBLE_SUMMARY",
+          "HOLD_LIVE_HOST_AGENT_RUNTIME_NOT_CONNECTED_PENDING_P1_02_E04_AUTHORIZATION",
+          "E5_SUMMARY_ACCURACY_CONFIRMATION_CORRECTION_AND_CROSS_SURFACE_JOURNEY_NOT_RUN"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-007-20261226.json",
+        "primary_wp": "WP-G4-04",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "M5-02",
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "M5-02",
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 249,
@@ -8507,7 +8539,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-007",
     "MOH-002",
     "MOH-006",
     "MOH-008",

@@ -1,0 +1,134 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-007",
+  "capability_name": "情境摘要",
+  "master_order": 248,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "7421b7a6d589e82de2470ae37208dccf27fe3ac7",
+  "classification": "4 设计依据部分覆盖",
+  "verdict": "OWNER_PD04_ACCEPTED_BUT_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_LEVEL_SUMMARY_CONTRACT; EXISTING_CONTEXTSUMMARY_IS_A_PARTIAL_MECHANICAL_PROJECTION; LIVE_AGENT_SUMMARY_CONFIRMATION_CORRECTION_AND_PERSISTENCE_NOT_CONNECTED_OR_NOT_AUTHORIZED",
+  "root_cause_type": [
+    "D2_SYSTEM_DESIGN_INCOMPLETE_PD04_NOT_TRANSLATED_INTO_VERSIONED_SUMMARY_OBJECT_AND_USER_WORKFLOW",
+    "D3_CONTRACT_INTERFACE_AND_PERSISTENCE_GAPS_FOR_PROVENANCE_CONFIDENCE_CONFIRMATION_CORRECTION_SCOPE_AND_AUDIT_RECEIPT",
+    "E3_PARTIAL_CONTEXT_PROJECTION_DROPS_AVAILABLE_SOURCE_EVIDENCE_AND_SCOPE_FIELDS_IN_USER_VISIBLE_SUMMARY",
+    "HOLD_LIVE_HOST_AGENT_RUNTIME_NOT_CONNECTED_PENDING_P1_02_E04_AUTHORIZATION",
+    "E5_SUMMARY_ACCURACY_CONFIRMATION_CORRECTION_AND_CROSS_SURFACE_JOURNEY_NOT_RUN"
+  ],
+  "design": {
+    "owner_decision": "MAB-OWNER-PD-20261216-01 §PD-04",
+    "accepted_policy": [
+      "摘要区分Agent推断、用户确认、用户纠正及来源/可信状态；Agent推断默认不是用户确认事实。",
+      "用户可确认、修改或拒绝；纠正仅更新授权范围内的后续上下文并保留来源与历史。",
+      "默认作用范围为当前会话和相关Project；跨工作面长期偏好须明确告知并取得确认。",
+      "一次性研究意图、临时主题或当前对象不得升级为长期兴趣/偏好。"
+    ],
+    "already_covered": [
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.2/§2.3定义ContextSummary组件与最小ContextEnvelope。",
+      "EXPERIENCE_CONTRACT §9.3定义ContextEnvelope/TaskReceipt/Agent Context Projection；§6列generic correction事件。",
+      "API_TOOL_CONTRACT §10.4定义Envelope传输与TaskReceipt回执。",
+      "B3 V1.73 C-06/B3-CL-ENV-001及WP-G4-04定义唯一Host和跨面上下文边界。"
+    ],
+    "missing": [
+      "摘要规范字段、版本及逐字段来源/证据/可信状态。",
+      "确认/修改/拒绝动作对象、状态机、版本冲突、幂等、撤回和回执。",
+      "Session/Project/跨面长期偏好作用范围、权限校验及明确告知。",
+      "摘要版本、来源证据、确认/纠正历史的唯一持久化真源和失效策略。",
+      "后续Agent Context Projection仅消费获准确认/纠正内容的规则。",
+      "来源冲突、过期、Revision变化、无权修改、并发冲突、Agent离线及用户拒绝的异常恢复。",
+      "普通用户跨工作面、刷新、重登录和范围负例验收。"
+    ],
+    "conclusion": "PD-04是已接受产品政策，但尚未转译为完整施工级对象/字段/状态/事件/权限/持久化/异常/验收设计。"
+  },
+  "implementation": [
+    {
+      "id": "I-MOH007-01",
+      "layer": "FE",
+      "status": "PARTIAL",
+      "finding": "ContextSummary仅展示工作面label、typedObjectRefs type/id/revision和intent。"
+    },
+    {
+      "id": "I-MOH007-02",
+      "layer": "FE_CONTEXT_PROJECTION",
+      "status": "E3_PARTIAL",
+      "finding": "WorkfaceContext含sourceRefs/evidenceRefs/projectRef/taskRef/purpose/scope/returnAnchor/updatedAt；MohenHost只传surface/label/typedObjectRefs/intent，UI未展示其余字段。"
+    },
+    {
+      "id": "I-MOH007-03",
+      "layer": "LIVE_AGENT",
+      "status": "NOT_CONNECTED_HOLD",
+      "finding": "WP-G4-04复核确认Live Host Runtime/Envelope/Receipt/消息NOT_CONNECTED，P1-02/E-04未授权；不判工程遗漏。"
+    },
+    {
+      "id": "I-MOH007-04",
+      "layer": "CONFIRM_CORRECT_REJECT",
+      "status": "NOT_IMPLEMENTED_IN_REVIEWED_SUMMARY_FLOW",
+      "finding": "ContextSummary无确认/修改/拒绝动作和summary-specific record/receipt；Experience generic correction event不等于摘要专属生命周期。"
+    },
+    {
+      "id": "I-MOH007-05",
+      "layer": "PERSISTENCE",
+      "status": "NOT_SPECIFIED_NOT_CONNECTED",
+      "finding": "未找到摘要版本、来源可信状态、用户确认/纠正历史的专属持久化对象或服务；先补设计，不新建Schema/API。"
+    },
+    {
+      "id": "I-MOH007-06",
+      "layer": "DEMO_HANDOFF",
+      "status": "PARTIAL",
+      "finding": "Demo requestHandoff将sourceRefs/evidenceRefs固定为空数组；不作为Live生产证据。"
+    }
+  ],
+  "user_journey": {
+    "observed": "用户看到静态工作面标签、对象引用及intent；不能查看摘要来源/证据/可信状态，也不能确认、纠正或拒绝Agent对情境的理解。",
+    "required": "Agent提出版本化摘要→展示逐字段来源/证据和推断/确认/纠正状态→用户确认/修改/拒绝→服务端校验Session/Principal/Project权限→记录版本及回执→仅更新获准范围内后续Agent Context Projection→目标工作面重新核权。",
+    "live": "NOT_CONNECTED/HOLD; 静态组件与Demo交接不是Live Agent摘要旅程。"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "M5-02",
+      "G-04"
+    ],
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+  },
+  "wp": {
+    "primary": "WP-G4-04",
+    "basis": "WP-G4-04 owns C-06 Global Host, Context/Envelope/Receipt user-visible projection and cross-workface continuity.",
+    "dependencies": [
+      {
+        "id": "M5-02 / STC-03-G1",
+        "role": "ResearchTask/ResearchEvent/Agent context source and persistent task state."
+      },
+      {
+        "id": "WP-G4-05",
+        "role": "Account/Session identity dependency."
+      }
+    ],
+    "status": "PRIMARY_HOST_SUMMARY_OWNER_IDENTIFIED; M5_AGENT_CONTEXT_SUBRESPONSIBILITY_TO_FINAL_40WP_CROSSCHECK"
+  },
+  "source_paths": [
+    "MAB-OWNER-PD-20261216-01 §PD-04",
+    "B3 V1.73 C-06/B3-CL-ENV-001",
+    "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.2-2.4",
+    "EXPERIENCE_CONTRACT §6/§9.3",
+    "API_TOOL_CONTRACT §10.4",
+    "MohenShared.tsx:110-142",
+    "MohenHost.tsx:192-203",
+    "types.ts:182-198",
+    "WP-G4-04 Stage2 report §4.1/§6",
+    "WP-G4-04 independent review §2.1-2.3"
+  ],
+  "limitations": [
+    "本轮未运行真实浏览器/CI；现有STC-01测试未验证摘要可信状态、确认纠正及跨面范围。",
+    "Live Agent Runtime/生产摘要记录未接通或未授权，P1-02/E-04保持HOLD。",
+    "本轮未执行生产数据库查询，未读取个人内容。",
+    "40WP/40Mapping最终纵向责任交叉复核仍未完成。",
+    "未修改代码、API、Schema、Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。"
+  ],
+  "next_capability": "MOH-002"
+}
