@@ -1,0 +1,321 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-029",
+  "capability_name": "四类治理队列分流",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "afeb410eef2532643251c242537f53f037795dbe",
+  "verdict": "DESIGN_COMPLETE_ENGINEERING_QUEUE_ROUTING_AND_TASK_PROJECTION_GAPS_WITH_PRODUCTION_E2E_HOLD",
+  "root_cause_type": "E_ENGINEERING_QUEUE_SOURCE_FILTER_AND_TASK_CONTRACT_GAPS",
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_or_dependency_edges": [
+      "G-04",
+      "G-05"
+    ],
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "design_basis": {
+    "status": "DESIGN_COMPLETE",
+    "sources": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "clauses": [
+          "§11.6.2—§11.6.4",
+          "§11.6.6",
+          "MAB-ADMIN-GOV-SUPPLEMENT-01 signed 2026-12-10"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "clauses": [
+          "§3.1—§3.3",
+          "§4",
+          "§5",
+          "§9 ADM-V03"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "note": "ADM-029 row: design complete; engineering FE/BE partial; no new GovernanceTask source or schema."
+      }
+    ],
+    "required_behavior": [
+      "Four primary queues: Agent, Independent, Owner, Risk; each active task has one primary queue and a traceable source/state transition.",
+      "Agent queue includes RUNNING ProductionRuns and valid in-window delegations; expired/revoked delegations must not appear as executable work.",
+      "Owner queue includes unresolved OwnerReview/work-publication decisions and HOLD research tasks per the signed MAB-ADMIN-GOV-SUPPLEMENT-01.",
+      "Independent queue uses Gate candidates and reviewer-binding context; tasks without an active matching binding must be visibly unassigned/HOLD, not presented as assigned.",
+      "Risk queue includes invalidation/blocked/withdrawn/failed items from their authoritative sources.",
+      "List/detail contract requires task/source identity, exact revision, project/work refs, state/version, owner/required role, permission/grant, evidence/rights/qualification refs, timestamps/deadline/latest event/reason/allowed actions.",
+      "Queue filters, priority/deadline and complete task inspection; actions must be version-bound, evidence-bound and idempotent."
+    ],
+    "conclusion": "The four-queue model and source/ownership boundaries are sufficiently defined. The later signed Owner supplement clarifies HOLD research tasks belong in Owner queue; this resolves the earlier source-table-only interpretation. No D-class design gap is needed for ADM-029."
+  },
+  "engineering_evidence": {
+    "projection": {
+      "path": "apps/web/lib/admin-governance-tasks.ts",
+      "blob_sha": "2aa6f680d31f068c4d495a4101b1e071475d7633",
+      "findings": [
+        "projectGovernanceTasks constructs queue projections from source tables; it does not create a second GovernanceTask source of truth.",
+        "Agent branch reads RUNNING control.production_runs and all studio.delegations; the delegations query has no expires_at > now() filter and does not join studio.execution_controls.",
+        "Delegations are labelled IN_WINDOW or EXPIRED_OR_UNKNOWN, but responsibility() describes every non-RUNNING delegation as '委托在有效期内等待执行', including expired rows.",
+        "Owner branch correctly includes HOLD public.research_tasks per MAB-ADMIN-GOV-SUPPLEMENT-01, in addition to unresolved owner_reviews.",
+        "Independent branch reads SUBMITTED/HOLD gate_candidates and gate-audit re-review tasks, but does not join gate_reviewer_bindings to expose an active matching reviewer.",
+        "Risk branch reads control.invalidation_events and FAILED production_runs; other blocked/withdrawn/rights sources are not fully projected.",
+        "TOP_PER_QUEUE is 8; only the newest eight tasks are returned. The UI has no task search/filter/pagination or full-list route."
+      ]
+    },
+    "queue_config": {
+      "path": "apps/web/lib/admin-workspaces.ts",
+      "blob_sha": "c211cbb27c9228dec4991d83d45f87d4bd103f7f",
+      "source_table_mismatch": {
+        "agent": "Configured sources include public.research_tasks and studio.execution_controls/events, but current query uses only production_runs and delegations.",
+        "owner": "Configured sources omit public.research_tasks although current Owner queue includes HOLD research_tasks; this source is authorized by the later Owner supplement.",
+        "independent": "Configured sources include gate_reviewer_bindings, but current projection does not query the bindings.",
+        "risk": "Configured sources list invalidation_events only, while current query also includes FAILED production_runs."
+      },
+      "conclusion": "The queue's displayed source-table metadata does not faithfully describe the actual SQL projection."
+    },
+    "task_contract": {
+      "current_interface_fields": [
+        "task_id",
+        "queue",
+        "title",
+        "object_type",
+        "object_id",
+        "object_revision",
+        "status",
+        "who",
+        "wait",
+        "risk",
+        "next",
+        "created_at",
+        "updated_at",
+        "stale_hours",
+        "stalled_days",
+        "overdue",
+        "source_table",
+        "action_target",
+        "review_type",
+        "allowed_decisions",
+        "forbidden",
+        "task_family"
+      ],
+      "missing_required_contract_fields": [
+        "primary_queue migration/latest_event_ref",
+        "task_type",
+        "source_revision_ref",
+        "project_ref/work_ref",
+        "state_version",
+        "actor_ref/owner_ref",
+        "required_role",
+        "grant/permission refs",
+        "evidence_refs",
+        "rights/qualification refs",
+        "due_at",
+        "reason_code",
+        "per-task allowed_actions"
+      ],
+      "conclusion": "The current task projection is a compact operational summary, not the complete B3 GovernanceTask read model."
+    },
+    "ui": {
+      "workbench": {
+        "path": "apps/web/app/admin/AdminWorkbench.tsx",
+        "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+      },
+      "actions": {
+        "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+        "blob_sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f"
+      },
+      "findings": [
+        "Four queue panels display actual totals and explicitly say only the latest eight tasks are listed; no search/filter/pagination or 'view all' path.",
+        "Queue source tables are displayed from static queue configuration, which differs from the actual SQL sources.",
+        "Responsible party is shown as a generic role label (e.g. Agent/Owner/Independent Reviewer), not a bound user/reviewer identity.",
+        "The Independent queue does not show whether a matching active reviewer binding exists.",
+        "GovernanceTaskActions sends action_kind/task_ref/source_table/source_id/object_revision/decision_code/reason/idempotency_key, but omits expected_version and evidence_refs.",
+        "The action UI records governance actions; it does not itself mutate source object state or prove a task was actually routed."
+      ]
+    },
+    "action_api": {
+      "route": {
+        "path": "apps/web/app/api/admin/governance/actions/route.ts",
+        "blob_sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4"
+      },
+      "database_function": "control.record_governance_action",
+      "finding": "The function accepts p_expected_version and p_evidence_refs but only stores them; it does not compare expected_version to current source state or enforce a version conflict. Current UI does not send either field."
+    },
+    "overview": {
+      "data_module": {
+        "path": "apps/web/lib/admin-overview.ts",
+        "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982"
+      },
+      "route": {
+        "path": "apps/web/app/api/admin/overview/route.ts",
+        "blob_sha": "962403cee69a6fb076912659c95889106dfd4b13"
+      },
+      "re_review_specs": {
+        "path": "apps/web/lib/admin-re-review-specs.ts",
+        "blob_sha": "b13035fc00950d08e017add630b983361549ca39"
+      },
+      "finding": "Operator-only overview route supplies the current queue projection; no separate full GovernanceTask detail/filter endpoint is present."
+    },
+    "production_deployment_parity": {
+      "production_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+      "deployed_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "checked_files_identical_to_main": [
+        {
+          "path": "apps/web/lib/admin-governance-tasks.ts",
+          "blob_sha": "2aa6f680d31f068c4d495a4101b1e071475d7633"
+        },
+        {
+          "path": "apps/web/lib/admin-workspaces.ts",
+          "blob_sha": "c211cbb27c9228dec4991d83d45f87d4bd103f7f"
+        },
+        {
+          "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+          "blob_sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f"
+        },
+        {
+          "path": "apps/web/lib/admin-overview.ts",
+          "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982"
+        },
+        {
+          "path": "apps/web/app/api/admin/overview/route.ts",
+          "blob_sha": "962403cee69a6fb076912659c95889106dfd4b13"
+        },
+        {
+          "path": "apps/web/lib/admin-re-review-specs.ts",
+          "blob_sha": "b13035fc00950d08e017add630b983361549ca39"
+        },
+        {
+          "path": "apps/web/app/api/admin/governance/actions/route.ts",
+          "blob_sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4"
+        },
+        {
+          "path": "apps/web/app/admin/AdminWorkbench.tsx",
+          "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+        }
+      ],
+      "conclusion": "The checked queue and action code is byte-identical between current main and the latest READY deployment; the gaps are present in the deployed implementation, not explained by deployment lag."
+    }
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_on": "2026-12-26; exact SQL execution timestamp not returned",
+    "raw_source_counts": {
+      "production_runs": {
+        "RUNNING": 68,
+        "FAILED": 16
+      },
+      "delegations": {
+        "total": 33,
+        "in_window": 1,
+        "expired": 32
+      },
+      "execution_controls": {
+        "REVOKED": 4
+      },
+      "owner_reviews": {
+        "total": 0
+      },
+      "work_publication_decisions": {
+        "approved": 8,
+        "pending_or_unresolved": 0
+      },
+      "research_tasks": {
+        "HOLD": 13,
+        "DONE": 62
+      },
+      "gate_candidates": {
+        "SUBMITTED": 35,
+        "HOLD": 10,
+        "total_active_queue_candidates": 45
+      },
+      "reviewer_bindings": {
+        "active": 36,
+        "inactive_or_expired": 20
+      },
+      "invalidation_events": {
+        "BLOCKED": 22
+      }
+    },
+    "derived_queue_totals_as_current_code_projects": {
+      "agent": {
+        "current": 101,
+        "components": {
+          "running_production_runs": 68,
+          "all_delegations": 33
+        },
+        "corrected_if_only_in_window_delegations": 69
+      },
+      "owner": {
+        "current": 13,
+        "components": {
+          "hold_research_tasks": 13,
+          "unresolved_owner_reviews": 0
+        }
+      },
+      "independent": {
+        "current": 92,
+        "components": {
+          "submitted_or_hold_gate_candidates": 45,
+          "content_changed_re_review_tasks": 47
+        }
+      },
+      "risk": {
+        "current": 38,
+        "components": {
+          "blocked_invalidation_events": 22,
+          "failed_production_runs": 16
+        }
+      },
+      "total": 244
+    },
+    "reviewer_binding_coverage": {
+      "active_candidates": 45,
+      "candidates_with_matching_active_binding": 12,
+      "candidates_without_matching_active_binding": 33,
+      "matching": "Exact gate_code/consumer/purpose_namespace/purpose_code/purpose_version plus active validity window and binding allowed_scope containing candidate allowed_scope."
+    },
+    "re_review_projection": {
+      "latest_gate_audits": 75,
+      "current_valid": 28,
+      "content_changed": 47,
+      "undetermined": 0
+    },
+    "governance_actions": {
+      "rows": 0
+    },
+    "conclusion": "The current Agent queue is inflated by 32 expired delegations (four also have revoked execution controls). The Independent queue lists 45 candidates but 33 have no matching active reviewer binding. Owner's 13 HOLD research tasks are correctly assigned under the signed Owner supplement, but the UI source-table list omits that source."
+  },
+  "runtime_observation": {
+    "vercel_runtime_logs_query": "/api/admin/overview",
+    "window_utc": "2026-12-26T03:13:09.180Z to 2026-12-26T03:43:09.180Z",
+    "result": "No logs found for the specified criteria.",
+    "limitation": "This does not prove no Operator usage; it only means no matching logs were returned in the queried 30-minute window."
+  },
+  "root_cause": {
+    "design": "No D-class design gap identified for the four queue model. The signed Owner supplement resolves HOLD research tasks into Owner queue. The latest B3 contract clearly defines primary queue, task fields, responsibility, filters, reviewer binding and action boundaries.",
+    "engineering": "E partial: expired/revoked delegations are included as Agent tasks; static sourceTables shown to operators do not match actual SQL sources; Independent queue omits active reviewer-binding context; task projection lacks required identity/version/permission/evidence/rights/latest-event/deadline/action fields; UI exposes only latest eight without filtering/pagination; action UI omits expected_version/evidence_refs and the DB function does not enforce expected_version.",
+    "data": "Production data confirms 32 expired delegations, four revoked execution controls, 33/45 independent candidates without a matching active binding, 13 Owner HOLD research tasks, 47 content-changed re-review tasks and 22 blocked invalidation events. No governance_actions rows exist, so no real dispatch/receipt evidence is available.",
+    "production": "Real Operator browser/HTTP E2E for all four queues, task selection, reviewer assignment, source/permission display, queue movement and version-bound action receipt remains NOT_VERIFIED. The relevant code is deployed."
+  },
+  "boundaries": [
+    "Do not move HOLD research tasks out of Owner queue; the later signed Owner supplement explicitly places them there.",
+    "Exclude expired/revoked delegations from executable Agent queue; do not relabel them as valid in-window work.",
+    "Do not call an Independent candidate assigned unless a matching active reviewer binding is verified.",
+    "Do not treat the latest-eight sample as a complete queue.",
+    "Do not treat a governance action ledger write as an actual business-state transition or successful dispatch.",
+    "Do not invent queue migration events or receipt links; use exact existing source events/IDs or mark UNKNOWN/HOLD.",
+    "No production code/data/schema/permission/runtime/deployment writes during A16."
+  ],
+  "changes_made": "Read-only audit evidence only; no product code, production data, Schema/Migration, RLS/GRANT, Runtime or deployment changes."
+}
