@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "fb57bed94abd4ce06d5681bcd7247169ada0cf33",
+  "source_head": "a83cd3dee773c9647525db0f4375226eadb3540f",
   "purpose": "将A16此前118/308根因裁定进度恢复为可逐ID核验的唯一底表，避免凭数字跳过或重复审计。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 70,
+    "remaining_capabilities": 69,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 120,
-    "total_adjudicated_count_reported": 238,
-    "total_adjudicated_with_retrievable_detailed_decision": 229,
-    "next_capability_id": "ADM-004",
+    "a16_new_root_cause_adjudications": 121,
+    "total_adjudicated_count_reported": 239,
+    "total_adjudicated_with_retrievable_detailed_decision": 230,
+    "next_capability_id": "ADM-009",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -6742,7 +6742,36 @@
       "historical_v142_mapping_refs": "A-01; A-04; C-04",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "来源核查确认：B3 §3.4及§11.6.2—§11.6.14已定义Admin八工作区/四队列、任务详情、作品治理P1/P2对象链、精确WorkRevision/SubmissionSnapshot、Owner Release Confirmation、ReviewerDecision、独立G0—G5、Operator发布/撤回、PublishedPointer和审计边界；Admin技术规范与屏幕级补充进一步定义作品治理工作区、决策身份、异常状态和验收。Owner Release Confirmation独立服务未证实、formalDecide编排缺口属于工程/服务接线差异，目标责任已在设计合同中定义；未发现明确的产品设计缺项。第三步86 PASS仅限原范围，79关系生产HOLD持续。",
-      "current_strategy_code_locator": "SUPPLEMENTAL_DIRECT_PATH_LOCATED_20261219; OWNER_RELEASE_CONFIRMATION_SERVICE_NOT_FOUND; KEEP_HOLD"
+      "current_strategy_code_locator": "SUPPLEMENTAL_DIRECT_PATH_LOCATED_20261219; OWNER_RELEASE_CONFIRMATION_SERVICE_NOT_FOUND; KEEP_HOLD",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "PARTIAL_IMPLEMENTATION_WITH_OWNER_RELEASE_CONFIRMATION_GAP",
+        "root_cause_type": "ENGINEERING_SERVICE_AND_PERSISTENCE_GAP",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "A-03",
+          "C-04"
+        ],
+        "context_or_dependency_edges": [
+          "A-01",
+          "A-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-03",
+          "C-04"
+        ],
+        "context_or_dependency_ids": [
+          "A-01",
+          "A-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      }
     },
     {
       "order": 225,
@@ -7968,7 +7997,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-004",
     "ADM-009",
     "ADM-011",
     "ADM-012",
