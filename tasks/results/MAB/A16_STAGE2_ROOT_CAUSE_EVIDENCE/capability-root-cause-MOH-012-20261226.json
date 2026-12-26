@@ -1,0 +1,103 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-012",
+  "capability_name": "受授权动作执行",
+  "master_order": 255,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "bf40cd1b4c906298fe37c2e2f649a7aabb52f516",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "SPECIALIST_OWNER_SCOPED_RESEARCH_CONTROLS_AND_RECEIPTS_VERIFIED; LIVE_HOST_CREATION_AND_READS_CONNECTED; SERVER_ALLOWED_ACTION_PROJECTION_EXCLUDES_EXISTING_MUTATIONS_AND_HOST_HAS_NO_AUTHORIZED_ACTION_DISPATCH",
+  "root_cause_type": [
+    "E3_EXISTING_DOMAIN_ACTIONS_NOT_PROJECTED_OR_DISPATCHED_THROUGH_SINGLE_LIVE_HOST",
+    "E3_LIVE_ACTION_SCOPE_AND_RECEIPT_CHAIN_NOT_CONNECTED",
+    "E5_HOST_INITIATED_AUTHORIZED_ACTION_JOURNEY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 V1.73 §13.6.1、G-05/AUTH-02及Experience/API/Agent/Security合同完整定义服务端动作许可、确认、Owner/对象/Revision/rights/scope重验、幂等及真实Receipt；不得绕过专业Gate。"
+  },
+  "implementation": {
+    "live_host": {
+      "status": "PARTIAL",
+      "facts": [
+        "MohenHost L217-273确认用户研究委托并显示真实TaskStatus/结果/检查点；不是后续Action执行入口。",
+        "live-task.ts L21-26仅projects/createResearchTask/status/events；L327-331过滤服务端action枚举，L450-459投影到TaskReceipt。LiveTaskStore仅提交研究委托、轮询任务，不派发pause/stop/resume/production。",
+        "Status route L25-39 Owner、ACTIVE project范围核验并由computeResearchNextAllowedActions生成列表；research-task-view.ts L33-57仅提供open_result/return_anchor（完成/hold），running/未知空；即便已有专业pause/stop/resume服务也未进入Host许可与执行链。空列表对于未接入动作合法，不应直接视为权限缺陷。"
+      ]
+    },
+    "specialist_actions": {
+      "status": "PARTIAL_PRODUCTION_VERIFIED_IN_STUDIO_SCOPE",
+      "facts": [
+        "pause/stop routes按guardRoute(...,true)和Session Owner，写入userState与研究事件；resume route仅hold任务，禁止额外预算请求自行授权。",
+        "STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222记录本人HOLD任务实际暂停、重复幂等、状态与事件、一次续跑，且status.next_allowed_actions=[return_anchor]；STC06_BATCH01_PROD_VERIFY_20261222记录匿名/异主拒绝等专业路径。不得重新判专业服务缺失。",
+        "production route L36-120绑定任务、项目、原件、授权与恢复Run；studio-production.ts L165-202已有受控Cloud Dispatch和Registry门；Delegation repository L35,85-159保存不可变/幂等Receipt，不自行dispatch。专业功能/权限和隔离证据不能外推为全局Host动作PASS。"
+      ]
+    },
+    "persistence": {
+      "status": "SPECIALIST_EXISTING_HOST_ACTION_TRACE_NOT_CONNECTED",
+      "facts": [
+        "研究任务checkpoint/ResearchEvent为既有用户控制真源；Delegation/ExecutionReceipt为专业执行真源。Host缺少授权动作级触发与确认、对象/版本核验及同源回执闭环；不建议新增平行数据库。"
+      ]
+    },
+    "test": {
+      "status": "NOT_RUN",
+      "facts": [
+        "继承原专业HTTP证据；本轮未新运行CI、浏览器、生产或DB；未验证Host发起授权动作、重复、跨Owner、撤权及失败对账全链。"
+      ]
+    }
+  },
+  "mapping": {
+    "status": "CURRENT_V173_EDGE_RECONFIRMED",
+    "direct": [
+      "G-05",
+      "AUTH-02"
+    ],
+    "context_or_dependency": [
+      "AUTH-01",
+      "M5-02"
+    ],
+    "basis": "既有V1.73 Crosswalk明确G-05每次调用的Session授权对象/Receipt；AUTH-02物理权限；AUTH-01主体验证；M5-02 Agent/Provider依赖。无需重复关系计数。"
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "WP-G4-04 Host接线；WP-G1-04已验证专业任务控制；AUTH-02权限边界。未见唯一WP分母承接完整跨面动作链，保留最终40WP复核。"
+  },
+  "constraints": {
+    "86": "NOT_VERIFIED_RETAINED",
+    "G229": "G_HOLD_RETAINED",
+    "A_G": "UNRESOLVED_RETAINED",
+    "no_code_change": true,
+    "no_runtime_or_production_change": true
+  },
+  "source_blobs": {
+    "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "specs/AGENT_CONTRACT.md": "55acae846b894bedd1337c51e7bf698f04bb3610",
+    "specs/API_TOOL_CONTRACT.md": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "specs/SECURITY_ACCESS_CONTRACT.md": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+    "specs/EXPERIENCE_CONTRACT.md": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+    "apps/web/app/components/MohenHost.tsx": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+    "apps/web/app/lib/mohen/live-task.ts": "f29db497f1fd02717ea19593bdb2f951e83d8573",
+    "apps/web/app/lib/mohen/live-task-store.ts": "86f33c57da92145fa778c8e575a94edf1e34c817",
+    "apps/web/app/lib/mohen/host-context.tsx": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+    "apps/web/lib/research-task-view.ts": "c962c156ffcf98cb3526716c9c2d05aa81f28248",
+    "apps/web/app/api/studio/research-tasks/[id]/status/route.ts": "5e600714231724d986e6c3aaffe1d5b615a2edd5",
+    "apps/web/app/api/studio/research-tasks/[id]/pause/route.ts": "251230b5a3f61d000e8f085909f07385bf05efb8",
+    "apps/web/app/api/studio/research-tasks/[id]/stop/route.ts": "f9e47a08aebf2d835896b8a8a170a89ab6b4ab0e",
+    "apps/web/app/api/studio/research-tasks/[id]/resume/route.ts": "de7e84dde9df5d2c2e5c309960c172f3d4027926",
+    "apps/web/app/api/studio/research-tasks/[id]/production/route.ts": "cb60f34bab99aae016b338c2992c1290f75e3cd4",
+    "apps/web/lib/studio-production.ts": "fd3eafdac4deb78e1604b0c8114a6b29b74a7aa4",
+    "packages/data-access/src/studio-delegation-repository.mjs": "bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671",
+    "tasks/results/MAB/STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json": "475c35352dce3447aca3300b425c456cbfe5818a",
+    "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json": "9629f11eb8682859359d3748c2ad4d04ebea7181",
+    "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+  },
+  "limitations": [
+    "已有领域授权动作不得重建，不允许从前端枚举推导许可；仅在服务实际支持且服务端授权时开放；无正向授权时安全拒绝。",
+    "MOH-011建议/确认与MOH-006 ContextEnvelope共享根因，跨组去重时合并共同接线原因，不重复立项。"
+  ],
+  "next_capability": "MOH-013"
+}
