@@ -2879,3 +2879,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.163多文件同步状态：SYNC_PENDING（2026-12-26，起始main 1a858efd2e71654bfcb53eace55c169cd6474935）：** 已形成WP-G1-10独立终核证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-10-20261226.json`；正在同步唯一报告、CURRENT与唯一状态入口。不得将中间状态视为最终同步完成。
+
+
+- **A16 V1.163（2026-12-26，main同步完成）：** WP-G1-10视觉叙事与MediaSelection独立终核，PARTIAL_WITH_FINDINGS；新增UI忽略REGISTERED_CANDIDATES/HOLD状态的E类发现。生产只读7条verified媒资、仅1条显式display allowed、media_selection资产0；固定503/HOLD为正确失败关闭。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-10-20261226.json`；唯一报告§10.6.290；WP独立终核19/40，产品完整PASS 0/40；下一DLG-009范围核定。所有状态文件已回读，SYNC_PENDING已解除；无代码/数据/权限/部署变更。
