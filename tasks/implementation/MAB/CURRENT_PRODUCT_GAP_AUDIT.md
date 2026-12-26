@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.131
+状态版本：V1.132
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.131](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.132](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.131是唯一持续更新的综合报告；§10.6.221完成ADM-022、§10.6.222完成ADM-023根因裁定；251/308（242详细、9待补叙述、57待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-032。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
+V1.132是唯一持续更新的综合报告；§10.6.221完成ADM-022、§10.6.222完成ADM-023、§10.6.223完成ADM-032根因裁定；252/308（243详细、9待补叙述、56待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-001。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -817,3 +817,13 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-023-20261226.json`；综合报告V1.131 §10.6.222；策略表、七类分类标准、308逐ID底表及progress已同步。
 - 累计251/308（242详细、9待补叙述、57待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实用户完整旅程未完成。
 - **下一唯一执行项：ADM-032｜风险阻断与复核入口**（308母表order 243）。不重复ADM-022/023。
+
+
+## A16唯一当前断点（2026-12-26｜V1.132）
+
+- **ADM-032｜风险阻断与复核入口：已完成能力级根因裁定。** 设计完整，第5类；当前main缺少风险详情投影、源业务服务路由、真实责任分派/Receipt、expectedVersion与幂等payload校验、停滞RUNNING转风险事件及Rights/Scope/Purpose/Policy复审源信号。
+- 连接Supabase mohen-cloud只读观察：invalidation_events 22条全部BLOCKED；production_runs FAILED16/HOLD55/PASS15/RUNNING68，其中68条RUNNING超过72小时；governance_actions 0。该项目生产映射未确认，以上不作为生产证据。
+- Mapping已确认：A-03直接；A-02/AUTH-02上下文依赖；WP唯一施工主责NOT_VERIFIED。85历史触发与229项G类HOLD不变。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-032-20261226.json`；综合报告V1.132 §10.6.223；正式策略表、308逐ID底表与progress已同步。
+- 累计252/308（243详细、9待补叙述、56待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实用户完整旅程未完成。
+- **下一唯一执行项：MOH-001｜全局在场**（308母表order 244）。不重复ADM-032。

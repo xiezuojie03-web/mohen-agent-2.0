@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "14afc635206dbd2f9adb36624622b833ecaea6fa",
+  "source_head": "a872d8077b07c48f93230b88fdef9df59ea304da",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 57,
+    "remaining_capabilities": 56,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 133,
-    "total_adjudicated_count_reported": 251,
-    "total_adjudicated_with_retrievable_detailed_decision": 242,
-    "next_capability_id": "ADM-032",
+    "a16_new_root_cause_adjudications": 134,
+    "total_adjudicated_count_reported": 252,
+    "total_adjudicated_with_retrievable_detailed_decision": 243,
+    "next_capability_id": "MOH-001",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7391,11 +7391,48 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "B3设计依据完整。ADM域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_classification": "5 设计完整、工程有缺陷",
+      "current_strategy_design_gap": "B3 V1.73与Admin规范V1.5完整定义风险入口、四类队列、对象/Revision/证据/权限/动作、源服务重验和不自动解阻；当前main未实现完整风险详情投影、源服务路由、责任分派、队列升级及多类复审触发。",
+      "current_strategy_code_locator": "REPO_PATH_LOCATED; RISK_DETAIL_PROJECTION_GAP_CONFIRMED; SOURCE_SERVICE_ROUTING_GAP_CONFIRMED; STALLED_RUN_ESCALATION_GAP_CONFIRMED",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-03"
+        ],
+        "candidate_mapping_ids": [],
+        "context_dependency_ids": [
+          "A-02",
+          "AUTH-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+        "reason": "V1.73 crosswalk explicitly confirms ADM-032 direct to A-03 and contextual to A-02/AUTH-02."
+      },
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DESIGN_COMPLETE_ENGINEERING_RISK_DETAIL_PROJECTION_SOURCE_ROUTING_AND_QUEUE_ESCALATION_GAPS; PRODUCTION_E2E_NOT_VERIFIED",
+        "root_cause_type": [
+          "D_DESIGN_BASIS_COMPLETE",
+          "E_RISK_DETAIL_PROJECTION_DROPS_SOURCE_EVIDENCE",
+          "E_GOVERNANCE_ACTION_LEDGER_NOT_SOURCE_SERVICE_ROUTING",
+          "E_STALLED_RUNNING_TASKS_NOT_ESCALATED_TO_RISK",
+          "E_REVIEW_CHANGE_CLASSIFICATION_INPUTS_INCOMPLETE",
+          "E_GOVERNANCE_ACTION_EXPECTED_VERSION_IDEMPOTENCY_AND_RECEIPT_GAPS",
+          "PRODUCTION_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-032-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "A-03"
+        ],
+        "context_edges": [
+          "A-02",
+          "AUTH-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      }
     },
     {
       "order": 244,
@@ -8337,7 +8374,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-032",
     "MOH-001",
     "MOH-003",
     "MOH-004",

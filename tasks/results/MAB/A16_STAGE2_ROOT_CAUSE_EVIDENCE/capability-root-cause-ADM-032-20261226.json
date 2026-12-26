@@ -1,0 +1,216 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-032",
+  "capability_name": "风险阻断与复核入口",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "a872d8077b07c48f93230b88fdef9df59ea304da",
+  "classification": "5 设计完整、工程有缺陷",
+  "verdict": "DESIGN_COMPLETE_ENGINEERING_RISK_DETAIL_PROJECTION_SOURCE_ROUTING_AND_QUEUE_ESCALATION_GAPS; PRODUCTION_E2E_NOT_VERIFIED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_RISK_DETAIL_PROJECTION_DROPS_SOURCE_EVIDENCE",
+    "E_GOVERNANCE_ACTION_LEDGER_NOT_SOURCE_SERVICE_ROUTING",
+    "E_STALLED_RUNNING_TASKS_NOT_ESCALATED_TO_RISK",
+    "E_REVIEW_CHANGE_CLASSIFICATION_INPUTS_INCOMPLETE",
+    "E_GOVERNANCE_ACTION_EXPECTED_VERSION_IDEMPOTENCY_AND_RECEIPT_GAPS",
+    "PRODUCTION_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "result": "COMPLETE_FOR_ADM-032_SCOPE",
+    "sources": [
+      "B3 V1.73 §11.6.2-§11.6.4 and §11.6.14",
+      "Admin governance specification V1.5 §9.2-§9.4",
+      "API_TOOL_CONTRACT §10.5",
+      "MHKA-02 §15.4"
+    ],
+    "findings": [
+      "The four primary queues, risk entry conditions, source-object/revision/evidence/permission/action detail, fail-closed behavior, source-service revalidation and no-auto-unblock rule are defined.",
+      "The target contract requires queue migration events, source references, evidence, expectedVersion, idempotencyKey, source decision/receipt references and server-side authority revalidation.",
+      "The design explicitly avoids a second RiskCase/Appeal/ReviewResolution truth source; existing domain services remain authoritative.",
+      "No design gap is asserted; current main implements only a narrow read-only projection and generic action ledger, not the designed risk detail and source-service workflow."
+    ]
+  },
+  "engineering_findings": [
+    {
+      "id": "E-ADM032-01",
+      "layer": "FE/BE",
+      "finding": "Admin overview risk panel shows only aggregate invalidation_events counts by disposition; the risk queue task card shows title/object_id/status/who/wait/risk/next/timestamps but not exact affected revisions, affected consumers, dependency paths, source event/evidence refs, permission basis or source-service entry link."
+    },
+    {
+      "id": "E-ADM032-02",
+      "layer": "BE/DATA",
+      "finding": "projectGovernanceTasks selects only invalidation_event reason/id/disposition/created_at and failed production_run research_intent/run_id/status/started_at/finished_at. It drops invalidation_events.changed_dependency_ref, affected_publication_revisions, affected_purpose_scope_consumers, dependency_paths, suspension_request, recheck_request, revoked_gate_audit_id and producer method; for production_runs it drops current_stage, scope and metadata."
+    },
+    {
+      "id": "E-ADM032-03",
+      "layer": "FE/BE",
+      "finding": "GovernanceTaskActions posts only to /api/admin/governance/actions. That API and record_governance_action append a governance_actions row only; they do not call the source-specific rights/Gate/publication/D00 authorization services. DISPATCH has no assignee/recipient input or assigned_to column; it records a note but does not create a task assignment or route to a service. effect_ref exists in the table but is not populated."
+    },
+    {
+      "id": "E-ADM032-04",
+      "layer": "BE/DATA",
+      "finding": "The governance action function stores expected_version but does not compare it with the source object. If an idempotency_key already exists it returns 'ok' without verifying actor/source/action/payload equivalence; the wrapper then reads the previous effect_state by key. The UI creates a fresh UUID per click and does not preserve the key across retries. Thus the action ledger is not a reliable source-result receipt or safe retry protocol."
+    },
+    {
+      "id": "E-ADM032-05",
+      "layer": "BE",
+      "finding": "The risk queue SQL routes invalidation_events and production_runs status='FAILED' only. Stale RUNNING tasks are marked stalled in the Agent queue after 72 hours, and the responsibility copy says transfer to risk, but no query or queue-migration event actually transfers them to risk."
+    },
+    {
+      "id": "E-ADM032-06",
+      "layer": "BE",
+      "finding": "projectReReviewTasks reads gate_audits and compares artifact_revision/current qualification. classifyReReview receives only contentMoved/current; only content_changed can be proven, while rights_or_scope_changed, purpose_or_consumer_changed and policy_version_changed cannot be distinguished from current query inputs and remain undetermined. Fail-closed routing is correct, but the intended five-category re-review coverage is incomplete."
+    }
+  ],
+  "source_services_not_wired": [
+    {
+      "route": "/api/admin/rights/invalidate",
+      "file": "apps/web/app/api/admin/rights/invalidate/route.ts",
+      "purpose": "calls revokeGate for targeted rights invalidation"
+    },
+    {
+      "route": "/api/governance/gates/revoke",
+      "file": "apps/web/app/api/governance/gates/revoke/route.ts",
+      "purpose": "calls revokeGate and returns invalidationEventId"
+    },
+    {
+      "route": "/api/admin/publications/[id]/unpublish",
+      "file": "apps/web/app/api/admin/publications/[id]/unpublish/route.ts",
+      "purpose": "calls unpublishWork"
+    },
+    {
+      "route": "/api/admin/d00-authorizations/[id]/revoke",
+      "file": "apps/web/app/api/admin/d00-authorizations/[id]/revoke/route.ts",
+      "purpose": "calls revokeD00Authorization"
+    }
+  ],
+  "scope_exclusions": [
+    "Do not create RiskCase/Appeal/ReviewResolution tables or a second risk engine; B3/PLAN require reuse of source-domain truths.",
+    "Do not automatically unblock, restore qualification, or republish when an invalidation event appears resolved; the original source service must revalidate.",
+    "The current project database is not mapped to production; its row counts are context only."
+  ],
+  "connected_database_observation": {
+    "project_name": "mohen-cloud",
+    "project_id": "fwrhxddcpkibsnmddcfl",
+    "region": "ap-southeast-1",
+    "project_status": "ACTIVE_HEALTHY",
+    "mode": "read_only",
+    "production_mapping": "NOT_VERIFIED; historical A16 authority record treats it as a candidate, not confirmed production.",
+    "invalidation_events": {
+      "total": 22,
+      "blocked": 22,
+      "unknown_dependency": 0,
+      "producer_methods": {
+        "independent_gate_control": 13,
+        "mab_m5_artifact_content_revision": 7,
+        "p08": 2
+      },
+      "with_affected_purpose_scope_consumers": 22,
+      "with_change_event_ref": 22,
+      "with_affected_publication_revisions": 2,
+      "with_dependency_paths": 2,
+      "with_suspension_request": 2,
+      "with_recheck_request": 2
+    },
+    "production_runs": {
+      "FAILED": 16,
+      "HOLD": 55,
+      "PASS": 15,
+      "RUNNING": 68,
+      "running_over_72h": 68,
+      "database_now": "2026-12-26T05:14:54.991203Z",
+      "columns_include": [
+        "run_id",
+        "research_intent",
+        "scope",
+        "execution_mode",
+        "status",
+        "current_stage",
+        "started_at",
+        "finished_at",
+        "metadata",
+        "architecture_generation"
+      ],
+      "no_updated_at_column": true
+    },
+    "governance_actions_rows": 0
+  },
+  "mapping_reconciliation": {
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "A-03"
+    ],
+    "context_or_dependency_edges": [
+      "A-02",
+      "AUTH-02"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "source_evidence": {
+    "code_locations": [
+      "apps/web/lib/admin-overview.ts:51-56,135-150,210-220",
+      "apps/web/lib/admin-governance-tasks.ts:117-157,161-245,304-365,375-405,407-460",
+      "apps/web/app/admin/AdminWorkbench.tsx:897-929,1260-1345",
+      "apps/web/app/admin/GovernanceTaskActions.tsx:1-190",
+      "apps/web/app/api/admin/governance/actions/route.ts:1-105",
+      "supabase/migrations/20261211110000_admin_13_quality_rules_and_actions.sql:333-435"
+    ],
+    "design_locations": [
+      "B3 V1.73 §11.6.2-§11.6.4",
+      "B3 V1.73 §11.6.14",
+      "Admin governance specification V1.5 §9.2-§9.4",
+      "API_TOOL_CONTRACT §10.5",
+      "MHKA-02 §15.4"
+    ],
+    "source_routes": [
+      "apps/web/app/api/admin/rights/invalidate/route.ts",
+      "apps/web/app/api/governance/gates/revoke/route.ts",
+      "apps/web/app/api/admin/publications/[id]/unpublish/route.ts",
+      "apps/web/app/api/admin/d00-authorizations/[id]/revoke/route.ts"
+    ],
+    "tests": [
+      "tests/unit/admin-governance-tasks.test.ts",
+      "tests/unit/admin-governance-actions.test.ts",
+      "tests/unit/governance-boundary.test.ts"
+    ],
+    "test_finding": "Unit tests verify queue labels/five re-review specifications and action-type/effect-state vocabularies. They also explicitly confirm only content_changed is detectable and other changes remain undetermined. They do not prove browser navigation, source-service routing, assignment, queue migration events or real source-state transitions."
+  },
+  "user_journey_impact": [
+    "A blocked invalidation event appears with only a short reason and object ID; the Owner/Operator cannot inspect affected revisions/consumers/dependency evidence from the risk card.",
+    "The user can record observe/dispatch/receipt, but the operation only appends a governance_actions row; no assignee is selected and no original domain service is called.",
+    "A failed run card lacks current_stage, metadata/external outcome and idempotency evidence, so the user cannot safely determine whether to retry.",
+    "A RUNNING task with no progress for over 72 hours is marked stalled in Agent queue but remains there rather than entering risk handling.",
+    "Rights/scope/purpose/policy changes that cannot be inferred from the content fingerprint remain undetermined; this is safe but leaves the intended five-category review incomplete."
+  ],
+  "disposition": {
+    "design": "INHERIT_COMPLETE; no new risk entity or product direction required.",
+    "engineering": "B-line targeted implementation: enrich the read-only risk projection from existing source fields; link each risk category to the correct existing source-domain service; persist source receipt/effect_ref and actual assignee where responsibility is dispatched; validate expectedVersion and idempotency payload; generate auditable queue migration for stalled/failed tasks; supply rights/scope/purpose/policy signals to the re-review classifier.",
+    "acceptance": [
+      "Risk cards show exact source object/Revision, change event, affected consumers, dependency paths, rights/qualification, current block, evidence and latest event.",
+      "Failed runs show current stage, scope, metadata/external result and idempotency/reconciliation evidence before retry.",
+      "Stalled RUNNING tasks crossing the agreed threshold enter risk queue with a real migration event; no duplicate primary_queue.",
+      "Each action routes only to the correct authorized source service; governance_actions remains audit-only and links to source receipt/effect_ref.",
+      "DISPATCH requires a real assignee/required-role target and stores it; generic ledger-only logging is not called a completed dispatch.",
+      "expectedVersion is checked against source version; same idempotency key/payload replays the original result; key reuse with different payload is rejected.",
+      "Rights/scope, purpose/consumer and policy-version changes are classified from real source evidence; unknown remains risk/hold and never auto-passes.",
+      "No automatic unblock/republication; source service revalidates and emits authoritative receipt."
+    ],
+    "constraints": [
+      "No new RiskCase/Appeal/ReviewResolution table or second risk engine.",
+      "No auto-unblock or qualification restoration.",
+      "No production write/migration during A16; browser E2E only after production mapping and explicit test authorization."
+    ]
+  },
+  "limitations": [
+    "Supabase project is not confirmed production; counts are not production evidence.",
+    "No authenticated Owner/Operator browser journey or source-service action was executed.",
+    "No WP unique owner is established; retain NOT_VERIFIED.",
+    "Historical 85-item trigger state remains NOT_VERIFIED and 229-item G-class HOLD remains retained."
+  ],
+  "next_capability": "MOH-001"
+}
