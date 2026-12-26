@@ -1,0 +1,92 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-014",
+  "capability_name": "上下文恢复",
+  "master_order": 257,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "9656eb972cb56fa95b334dcc0d094e5128ec0797",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "STUDIO_TASK_RELOAD_AND_PERSONAL_JOURNEY_WATCH_RECOVERY_NARROW_PATHS_VERIFIED; LIVE_GLOBAL_CONTEXT_RECOVERY_AND_EXACT_RETURN_ANCHOR_NOT_CONNECTED; EXP_STUDIO_PERSONAL_ADAPTERS_CORRECTLY_HOLD",
+  "root_cause_type": [
+    "E1_LIVE_GLOBAL_CONTEXT_ENVELOPE_RECOVERY_LINEAGE_NOT_PERSISTED",
+    "E3_HOST_EXACT_ORIGIN_CONTEXT_AND_SOURCE_CHECKPOINT_RECOVERY_NOT_CONNECTED",
+    "E5_GLOBAL_CROSS_WORKFACE_RECOVERY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 V1.73 §11.7.11.3—4、§11.9.2、§13.6.1、Experience/API §10.4明确Context/Checkpoint/ReturnAnchor、源域真源、逐次重验、READY/BLOCKED、失效及最小恢复摘要；按源适配器准入，不强行启用EXP/STUDIO。"
+  },
+  "implementation": {
+    "host": {
+      "status": "PARTIAL",
+      "facts": [
+        "host-context L319-343根据LIVE research_task ref adoptTask，online/visibility只refresh现有task；store L456-478仅无跟踪任务时接管引用、内存快照，不恢复跨面完整Envelope。Studio L809-813从合法持久任务恢复不自动重发。",
+        "host-context L450-454 Envelope来自DemoSession；returnToOrigin L574-580仅path导航；Live无原工作面view/focus/object@revision/来源证据/ReturnAnchor持久化恢复链。C-06/G-05首轮证据保留Studio正向重开与断网重连异常，非六面PASS。"
+      ]
+    },
+    "personal": {
+      "status": "LOCAL_PRODUCTION_VERIFIED_WITH_LIMITS",
+      "facts": [
+        "PersonalSpaceWorkbench实际GET /api/personal/resume与watch-sources；LiveRegionPanels L610-840创建并调用recover，显示READY/BLOCKED和锚点。旧策略表所称无Resume Route/HOLD已过时。",
+        "POST /api/personal/resume/[resumeItemId]/recover验证可信Session、拒绝Owner覆盖、解析幂等键、调用repository与registry；返回RecoveryContext/ReturnAnchor及真实receipt_id（存在时）。",
+        "Registry只有JOURNEY/WATCH ready，EXP/STUDIO disabled；repository resume_items/domain_events承载索引与事件，不复制源状态。Batch-17原始39/39验证C3-C7本人Journey恢复、错版/删除/异主，D1-D5 WATCH精确版本/权利/失效/非复活，E1-E3 EXP/STUDIO未就绪拒绝，F1-F2真实UI。该安全门按现行设计，不将未准入源判工程遗漏。",
+        "Batch-19 C-03 WATCH→EXP→WATCH精确原章节恢复16/16另有证据，仅专业窄路径。"
+      ]
+    },
+    "test": {
+      "status": "NOT_RUN",
+      "facts": [
+        "未知提交/重新登录/切换身份、六面从同一源恢复与完整锚点未在本轮重跑；仅继承局部已验证生产证据。"
+      ]
+    }
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "C-06",
+      "G-04"
+    ],
+    "status": "CURRENT_V173_EDGE_RECONFIRMED",
+    "basis": "G-05 owns Checkpoint/Receipt recovery, C-06 routing, G-04 Host; existing Crosswalk no count change."
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "WP-G4-04 Host continuity, WP-G1-04 Studio task recovery, WP-G6-04 Personal Resume source adaptation; no direct formal MOH-014 whole-chain unique WP verified."
+  },
+  "constraints": {
+    "86": "NOT_VERIFIED_RETAINED",
+    "G229": "G_HOLD_RETAINED",
+    "A_G": "UNRESOLVED_RETAINED",
+    "no_code_change": true,
+    "no_runtime_or_production_change": true
+  },
+  "source_blobs": {
+    "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "specs/EXPERIENCE_CONTRACT.md": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+    "specs/API_TOOL_CONTRACT.md": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "apps/web/app/lib/mohen/host-context.tsx": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+    "apps/web/app/lib/mohen/live-task-store.ts": "86f33c57da92145fa778c8e575a94edf1e34c817",
+    "apps/web/app/studio/StudioWorkbench.tsx": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+    "apps/web/app/personal/PersonalSpaceWorkbench.tsx": "539f37e8e5fd7145f18b7540eaffad3bc2164945",
+    "apps/web/app/personal/components/LiveRegionPanels.tsx": "aea2663d9ff0594eb57f305cdef6f2ac01c88150",
+    "apps/web/app/api/personal/resume/route.ts": "ad284c8c4e4e8458c6f0c7dca22a6adedd3955f2",
+    "apps/web/app/api/personal/resume/[resumeItemId]/recover/route.ts": "465700bc05b4a37bcd75eb36295f79d053b43614",
+    "apps/web/lib/personal-resume-source-registry.ts": "57e43e845c15a2436ab44059e29852edb4f58743",
+    "packages/data-access/src/personal-experience-repository.mjs": "c5304592a4adb67b6d7d6743f63db78eda30b311",
+    "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json": "77d8d0f05b1055685305829773c0e6b06462c1ed",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json": "c414198e7525216273cb75f2c6856e5bd39a6f7a",
+    "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json": "e0f293725de92872a5379710ca63f898e83fe697",
+    "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json": "1c0f84d6d5c5755e65e6c3094de67137acbe138c",
+    "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+  },
+  "limitations": [
+    "不要重复重建Personal Resume、WATCH已验证适配器、Studio研究任务恢复；EXP/STUDIO源条件未满足保持SOURCE_NOT_READY。",
+    "与MOH-013共享全局Envelope断点；跨组去重，不重复立项。"
+  ],
+  "next_capability": "MOH-015"
+}

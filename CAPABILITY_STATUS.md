@@ -203,3 +203,5 @@
 - **受授权动作执行（MOH-012）**：第5类“工程实现缺陷，但设计依据完整”。Studio专业pause/stop/resume及Owner隔离、事件/幂等已真实生产验证；全局Host仅研究委托创建与状态/事件读取，服务端next_allowed_actions未投影已有专业控制、Host无后续动作派发及同源回执链。E3/E5；G-05/AUTH-02直接，AUTH-01/M5-02依赖；WP主责NOT_VERIFIED。86、G229、A_G保留。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-012-20261226.json。
 
 - **跨面上下文交接（MOH-013）**：旧第7类调整第5类。全局Host requestHandoff仅Demo，Envelope来源为DemoSession；Live跨面共享内存任务状态不等于正式情境交接。WATCH→EXP→原WATCH 16/16局部生产已验，不能重做也不能外推C-06。 E1/E3/E5；C-06直接、G-05/G-04依赖，WP主责NOT_VERIFIED；86/G229/A_G保持；不自动准入施工。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json。
+
+- **上下文恢复（MOH-014）**：第5类。Studio本人历史研究任务可重读；Personal Resume的JOURNEY/WATCH已生产正负验证39/39，EXP/STUDIO保持SOURCE_NOT_READY；全局Host跨面完整上下文和精确返回恢复仍未接通。 E1/E3/E5；G-05直接、C-06/G-04依赖，WP主责NOT_VERIFIED；86/G229/A_G保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-014-20261226.json。
