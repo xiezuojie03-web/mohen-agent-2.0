@@ -1,0 +1,168 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "f5cdb1aadb5a03426f45d5383fc76b73e9a7e774",
+  "scope": {
+    "wp": "WP-G6-01",
+    "capabilities": [
+      "PER-001",
+      "PER-002",
+      "PER-024",
+      "GL-015"
+    ],
+    "shared_dependency": "XWK-014 platform identity/session/role/grant/revocation evidence is owned by WP-G7-02; this WP must not fabricate or duplicate it."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-01_PersonalDataGrant主体用途范围期限撤权与授权状态可见定点审查报告_20261220_V0.1.md",
+      "blob_sha": "7186c80062a194026325d6e7c38384928a5f2c6b"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G6-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "856ea0453cbeaade5d2de2a65ce2e1a52d59c2f2"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "apps/web/app/api/personal/principal/route.ts",
+      "blob_sha": "317166220e8a17d2881d8101b204cdb3421602d8"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/route.ts",
+      "blob_sha": "2d57976e3929be70a4979ea8d2e89e18166f2fed"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/approve/route.ts",
+      "blob_sha": "e3fbfec4a90be319dc744ce317c8c6b4bdc903ab"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/revoke/route.ts",
+      "blob_sha": "ce5149039899094bb961359a3dad87837288cfbc"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/events/route.ts",
+      "blob_sha": "918b2d1901919c5bb01c88fe47925087daf3e8e8"
+    },
+    {
+      "path": "packages/data-access/src/personal-grant-repository.mjs",
+      "blob_sha": "097fbd76c4820b97b46008f4e3c3cce9c57c7fab"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/personal/MyAccessPanel.tsx",
+      "blob_sha": "e14e15facc32a9fd159fbbc0444045756cb52a1a"
+    },
+    {
+      "path": "tests/unit/stc04-personal-grant.test.mjs",
+      "blob_sha": "d98eae8b3f1880f69e697a8b389eb313cbf4f3eb"
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "prior_mab_stage2_basis": "READY_WITH_LIMITATIONS",
+    "prior_ai_review": "PASS_WITH_LIMITATIONS (historical, superseded by this current-main recheck)",
+    "design_basis": "COMPLETE_FOR_SAFE_HOLD_SCOPE",
+    "engineering": "PARTIAL",
+    "product_complete_pass": false,
+    "owner_decision_required": false
+  },
+  "findings": [
+    {
+      "id": "G6-01-E1",
+      "type": "E1 consumer authorization",
+      "severity": "material",
+      "finding": "personal.current_grant_allows accepts only grant_id, purpose_code and action; it checks ACTIVE, expires_at, purpose, action and current owner Principal, but has no grantee or resource/data_scope input. It is therefore not sufficient as the sole per-request consumer authorization predicate required by the package. No PersonalDataGrant-backed Agent/service consumer path was evidenced in the reviewed surface; keep all consumers denied until scope/grantee checks are implemented and verified."
+    },
+    {
+      "id": "G6-01-E2",
+      "type": "E2 activation revalidation",
+      "severity": "material",
+      "finding": "activate_personal_data_grant checks owner Principal, REQUESTED status, expected version, consent/policy and a maximum 30-day expiry, but does not recheck that the purpose/grantee registry remains enabled or that the requested actions remain within the current purpose registry at activation time. Registries are currently empty and the approve route is 503, so this is a latent pre-activation gap, not a current data exposure."
+    },
+    {
+      "id": "G6-01-E3",
+      "type": "E3 request audit completeness",
+      "severity": "limited",
+      "finding": "create_personal_data_grant accepts requested_expires_at and echoes it as requestedExpiresAt, but the row insert omits expires_at and the REQUESTED event omits requested expiry; the table column defaults NULL and has no trigger. The actual expires_at is set only during activation. This distinction must be explicit; if requested expiry is intended to survive refresh/review, it needs an existing approved storage path before request UI is opened."
+    },
+    {
+      "id": "G6-01-E4",
+      "type": "E4 journey evidence",
+      "severity": "material",
+      "finding": "No production PersonalDataGrant or GrantEvent exists, purpose/grantee registries are empty, and XWK-014 remains HOLD under WP-G7-02. The current product correctly denies activation, but real request→owner activation→consumer read→revocation→post-revocation denial cannot be claimed as passed."
+    }
+  ],
+  "verified_positive": [
+    "PersonalSpaceWorkbench now displays all existing Grant fields: grantee, purpose, scope mode/detail, allowed actions, consent basis, issued/expiry/revoked time, revocation reason, policy/grant version and audit reference. This closes the historical GL-015 partial-projection finding.",
+    "MyAccessPanel is project/platform access and remains distinct from PersonalDataGrant.",
+    "POST /api/personal/grants creates only REQUESTED and validates grantee/purpose/action/scope shape; empty purpose/grantee registries produce default DENY.",
+    "Approve/activation API remains 503/GRANT_ACTIVATION_HOLD; no REQUESTED→ACTIVE UI path is exposed.",
+    "Revoke uses owner Principal, expected_version and reason, updates REVOKED and appends a GrantEvent; events endpoint returns minimal metadata, not personal content.",
+    "Identity/personal tables have RLS and policies; anon/authenticated have no schema usage/direct SELECT. mohen_app_runtime has SELECT only on grant/event tables and no direct table DML; writes are only through SECURITY DEFINER functions."
+  ],
+  "production_read_only": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "identity_principals": 4,
+    "identity_principal_accounts": 4,
+    "verified_principal_accounts": 4,
+    "identity_project_memberships": 0,
+    "identity_governance_grants": 0,
+    "personal_data_grants": 0,
+    "personal_data_grant_events": 0,
+    "grant_purpose_registry": 0,
+    "grant_grantee_registry": 0,
+    "typed_ref_registry": 3,
+    "runtime_direct_privileges": {
+      "grant_select": true,
+      "grant_event_select": true,
+      "grant_insert": false,
+      "grant_update": false,
+      "grant_delete": false,
+      "anon_select": false,
+      "authenticated_select": false
+    },
+    "function_privileges": {
+      "create_personal_data_grant": {
+        "security_definer": true,
+        "runtime_execute": true
+      },
+      "activate_personal_data_grant": {
+        "security_definer": true,
+        "runtime_execute": true,
+        "authenticated_execute": false,
+        "anon_execute": false
+      },
+      "revoke_personal_data_grant": {
+        "security_definer": true,
+        "runtime_execute": true
+      },
+      "current_grant_allows": {
+        "security_definer": true,
+        "runtime_execute": true
+      }
+    },
+    "rls": "identity/personal tables checked in the prior production query: enabled, one policy per table; no anon/authenticated schema USAGE or direct SELECT.",
+    "note": "Read-only aggregate/schema/function inspection only; no principal identifiers, personal records or content exported; no production mutations."
+  },
+  "verification_limits": {
+    "unit_tests": "Source reviewed; not executed in this audit.",
+    "browser_e2e": "NOT_RUN",
+    "production_http": "NOT_RUN",
+    "grant_request_activation_revocation": "NOT_RUN; no production grant exists.",
+    "agent_or_service_consumer_read": "NOT_RUN; no PersonalDataGrant-backed consumer evidenced.",
+    "production_mutation": "NONE",
+    "code_or_schema_change": "NONE",
+    "deployment_change": "NONE"
+  },
+  "next": "WP-G7-02 (Batch-10 second card), which owns XWK-014 platform identity/session/role/governance-grant and cross-surface revocation evidence. Do not create fake Principal/Grant/Session samples."
+}
