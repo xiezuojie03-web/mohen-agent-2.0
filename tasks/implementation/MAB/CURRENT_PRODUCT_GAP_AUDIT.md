@@ -748,3 +748,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **Mapping关系：** A-01直接；G-04/G-05上下文依赖。精确WP主责NOT_VERIFIED。
 - **当前唯一断点：ADM-031｜运营审核与知识Gate分离。** 不重复ADM-029；按当前main、B3 V1.73 A-03/C-04、Admin/SECURITY/API_TOOL合同、Owner/Reviewer/Operator/独立Gate角色边界、Gate候选/绑定/签发/资格消费链、Studio→Admin→WATCH同一Revision真实证据纵向核验。
 - **进度：** 244/308已有根因裁定，其中235项有可回读详细裁定、9项待补叙述、64项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
+
+
+## A16当前最新根因裁定（V1.125）
+
+- **ADM-031｜运营审核与知识Gate分离：已完成根因裁定。** 结论`DESIGN_COMPLETE_ENGINEERING_PROFESSIONAL_GATE_INDEPENDENCE_GUARD_GAP_WITH_NO_CURRENT_COLLISION_AND_PRODUCTION_E2E_HOLD`。Reviewer、专业Gate、Operator发布的设计分离完整；专业Gate签发函数要求独立GateCredential并阻止Producer自签，但正式Studio的`publication.decide_editorial`和`publish_exact_revision`没有检查Gate signer是否与Reviewer/Publisher为不同主体。当前生产10条历史snapshot及5条当前Studio指针均未发现Gate signer碰撞；这是代码缺少强制保护，不是已发现的当前发布事故。普通Reviewer与Publisher同人按SECURITY §14.3可在普通内容政策下分别执行、分别留痕，不计为违规。正式审核记录把Reviewer actor写入operator_id/editorial_operator，存在审计归属语义模糊。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-031-20261226.json`；详见综合报告V1.125 §10.6.216。
+- **Mapping关系：** A-03、C-04均直接。精确WP主责NOT_VERIFIED。
+- **当前唯一断点：ADM-001｜治理总览。** 不重复ADM-031；按当前main、B3 V1.73 Admin总览/八工作区/四队列、Admin屏幕补充、真实生产聚合数据、更新时间/来源/状态/权限/异常边界，核验总览是否真实反映当前治理对象、队列、风险和决策，是否把局部计数误呈为平台整体状态。
+- **进度：** 245/308已有根因裁定，其中236项有可回读详细裁定、9项待补叙述、63项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
