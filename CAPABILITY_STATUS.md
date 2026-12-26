@@ -205,3 +205,5 @@
 - **跨面上下文交接（MOH-013）**：旧第7类调整第5类。全局Host requestHandoff仅Demo，Envelope来源为DemoSession；Live跨面共享内存任务状态不等于正式情境交接。WATCH→EXP→原WATCH 16/16局部生产已验，不能重做也不能外推C-06。 E1/E3/E5；C-06直接、G-05/G-04依赖，WP主责NOT_VERIFIED；86/G229/A_G保持；不自动准入施工。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json。
 
 - **上下文恢复（MOH-014）**：第5类。Studio本人历史研究任务可重读；Personal Resume的JOURNEY/WATCH已生产正负验证39/39，EXP/STUDIO保持SOURCE_NOT_READY；全局Host跨面完整上下文和精确返回恢复仍未接通。 E1/E3/E5；G-05直接、C-06/G-04依赖，WP主责NOT_VERIFIED；86/G229/A_G保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-014-20261226.json。
+
+- **用户信号与Agent信号（MOH-015）**：第4类设计部分覆盖，D2/D3三类信号来源/显式确认与生命周期设计缺口；E3现有Live把系统ResearchEvent统一投影为mohen展示角色；Studio专业U0真实确认及幂等/权限证据保留，不等于全局信号闭环。G-05直接、M5-02/G-04依赖，WP主责NOT_VERIFIED；86/G229/A_G保持，B线未准入。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-015-20261226.json。

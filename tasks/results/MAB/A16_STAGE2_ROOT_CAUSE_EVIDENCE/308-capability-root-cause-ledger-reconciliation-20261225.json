@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "9656eb972cb56fa95b334dcc0d094e5128ec0797",
+  "source_head": "6cf91c84ba4ccd4fa1fb38448493c93beb9fb550",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 43,
+    "remaining_capabilities": 42,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 147,
-    "total_adjudicated_count_reported": 265,
-    "total_adjudicated_with_retrievable_detailed_decision": 256,
-    "next_capability_id": "MOH-015",
+    "a16_new_root_cause_adjudications": 148,
+    "total_adjudicated_count_reported": 266,
+    "total_adjudicated_with_retrievable_detailed_decision": 257,
+    "next_capability_id": "MOH-017",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -8036,14 +8036,45 @@
       "order": 258,
       "capability_id": "MOH-015",
       "capability_name": "用户信号与Agent信号",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "现有合同部分覆盖唯一Host、最小上下文投影、Agent输出、Proposal确认要求、TaskReceipt及专业ExecutionReceipt/Checkpoint分层；缺少统一SignalEnvelope与USER/AGENT/SYSTEM信号分类、Actor/Source/Provenance/Explicitness/Audit、显式确认事件和信号生命周期。B3-CL-UX-001及附录C.2并非信号语义依据；本项按B3-CL-HOST-001/RUNTIME-001/ENV-001定位。",
-      "current_strategy_code_locator": "SOURCE_TRACE_COMPLETE; DESIGN_BASIS_PARTIALLY_COVERED; A_LINE_DESIGN_SUPPLEMENT_ADMITTED"
+      "current_strategy_design_gap": "B3 V1.73 G-04/G-05、§11.2、§13.6.1及Agent §4/7/8、Experience §9.2/9.3/10.3、API §10.4已有唯一Host、Agent输出、真实任务事件、明确确认及权限分离；PD-07禁止历史消息升级为授权/事实/偏好。仍缺三类信号语义Owner、来源/可信Actor/显式性/因果与审计、精确确认关联、生命周期、API/持久化与异常验收。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; DESIGN_PARTIAL; SPECIALIST_U0_VERIFIED; LIVE_SIGNAL_SOURCE_COLLAPSED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DESIGN_PARTIAL_SIGNAL_TAXONOMY_PROVENANCE_CONFIRMATION_LIFECYCLE_NOT_SPECIFIED; LIVE_RESEARCH_TASK_EVENTS_RENDERED_AS_MOHEN; STUDIO_U0_EXPLICIT_CONFIRMATION_VERIFIED_NARROW_PATH",
+        "root_cause_type": [
+          "D2_GLOBAL_SIGNAL_TAXONOMY_AND_LIFECYCLE_CONSTRUCTION_DESIGN_INCOMPLETE",
+          "D3_SIGNAL_PROVENANCE_CONFIRMATION_BINDING_TRANSPORT_PERSISTENCE_AUDIT_CONTRACT_INCOMPLETE",
+          "E3_LIVE_SYSTEM_RESEARCH_EVENTS_COLLAPSED_INTO_MOHEN_DISPLAY_ROLE_WITHOUT_SOURCE_DISTINCTION",
+          "E5_GLOBAL_SIGNAL_SOURCE_CONFIRMATION_REVOCATION_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-015-20261226.json",
+        "primary_wp": "NOT_VERIFIED; A_LINE_DESIGN_SUPPLEMENT_ONLY",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "M5-02",
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "M5-02",
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 259,
@@ -8784,7 +8815,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-015",
     "MOH-017",
     "MOH-019",
     "MOH-016",
