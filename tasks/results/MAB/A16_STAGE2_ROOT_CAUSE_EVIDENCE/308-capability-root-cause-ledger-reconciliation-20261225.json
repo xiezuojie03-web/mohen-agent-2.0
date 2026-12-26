@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 168,
+    "remaining_capabilities": 167,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -70,10 +70,10 @@
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 22,
-    "total_adjudicated_count_reported": 140,
-    "total_adjudicated_with_retrievable_detailed_decision": 131,
-    "next_capability_id": "HOM-001"
+    "a16_new_root_cause_adjudications": 23,
+    "total_adjudicated_count_reported": 141,
+    "total_adjudicated_with_retrievable_detailed_decision": 132,
+    "next_capability_id": "HOM-002"
   },
   "rows": [
     {
@@ -884,7 +884,29 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "6 生产证据HOLD，暂不能完成判定",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "PRODUCTION_EVIDENCE_HOLD; 触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。"
+      "current_strategy_code_locator": "PRODUCTION_EVIDENCE_HOLD; 触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_WITH_HISTORICAL_PRODUCTION_HOLD_RETAINED",
+        "verdict": "VALUE_EXPRESSION_STATIC_BASELINE_IMPLEMENTED_REAL_KNOWLEDGE_EXPERIENCE_PARTIAL_SHARED_ENGINEERING_AND_DATA_GAP_HISTORICAL_PRODUCTION_HOLD_RETAINED",
+        "root_cause_type": "SHARED_ENGINEERING_LIVE_KNOWLEDGE_PROJECTION_AND_QUALIFIED_DATA_NOT_CONNECTED; HISTORICAL_TRIGGER_EVIDENCE_UNAVAILABLE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-001-20261226.json",
+        "wp_owner": null,
+        "hold_carrier": "WP-G4-01",
+        "direct_mapping_edges": [
+          "H-01",
+          "G-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "H-01",
+          "G-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646"
+      }
     },
     {
       "order": 27,
@@ -5247,7 +5269,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "HOM-001",
     "HOM-002",
     "HOM-007",
     "HOM-008",

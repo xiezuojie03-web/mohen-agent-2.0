@@ -1,0 +1,274 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-001",
+  "capability_name": "产品价值表达",
+  "audited_at": "2026-12-26",
+  "source_head": "5ae5c306da0758e48fdc4a4b18e0338e05931daa",
+  "verdict": "VALUE_EXPRESSION_STATIC_BASELINE_IMPLEMENTED_REAL_KNOWLEDGE_EXPERIENCE_PARTIAL_SHARED_ENGINEERING_AND_DATA_GAP_HISTORICAL_PRODUCTION_HOLD_RETAINED",
+  "root_cause_type": "SHARED_ENGINEERING_LIVE_KNOWLEDGE_PROJECTION_AND_QUALIFIED_DATA_NOT_CONNECTED; HISTORICAL_TRIGGER_EVIDENCE_UNAVAILABLE",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_HISTORICAL_PRODUCTION_EVIDENCE_HOLD",
+  "user_behavior": "普通用户首次打开HOME，不先面对工具入口墙或操作说明，而能从清晰的品牌、发现舞台主张及具体合法历史发现理解历史文化如何连接今天生活；真实内容缺失须坦诚降级，演示不冒充Live。HOM-001判断价值表达；HOM-002单独判断策展入口和操作组织；HOM-003/004/009判断逐卡供给、浏览及当下生活证据。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_SUFFICIENT_WITHIN_VALUE_EXPRESSION_SCOPE",
+    "requirements": [
+      "R4和V1.8.3首屏直接进入具体历史发现、全局品牌/页尾与舞台引导，禁止门户Hero/功能入口墙/双区舞台。",
+      "六视角和漫游全部、知识对象具有来源/修订/证据/G5/rights；合格Live内容从G-02已有真源获得。",
+      "无合格内容保留舞台和诚实空态；Demo明确标记且隔离；真实用户首屏DOM、多视口及合法内容验收。",
+      "对象、UI行为、状态、数据/接口、权限/限制及异常恢复由B3 §11.3.1—7、§13.3、H-01/G-02共同规定；静态品牌文案不需独立业务API/DB/Grant/Receipt，也不应新建。"
+    ],
+    "design_gap_found": false,
+    "limitation": "没有专属HOM-001稳定ID条款，历史策略未做能力级B3审查；本次凭现行可定位条款完成独立语义裁定，不把其他能力的施工限制改判为本项设计缺失。真实用户是否从具体内容理解产品价值尚未正向验证。",
+    "references": [
+      {
+        "path": "tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md",
+        "blob_sha": "5e9fc3d0cf07734751d689bb90d54283a62da588",
+        "scope": "§23.2—§24.6及§27.4; Owner签收效果与技术自检分开"
+      },
+      {
+        "path": "tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html",
+        "blob_sha": "77738a04b25a8364194adddf17a571eaefe88ce3",
+        "scope": "HOME V1.8.3继承校准V0.3"
+      },
+      {
+        "path": "tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html",
+        "blob_sha": "0102249b419409ee6696347db81ce9527b0e9435",
+        "scope": "R4全平台唯一基线；内嵌HOME V1.8.3及全局品牌/footer"
+      },
+      {
+        "path": "tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md",
+        "blob_sha": "cdd84256b4a5ad8c8bd71540f2e29d1be3d31251",
+        "scope": "PDW签收交付总索引"
+      },
+      {
+        "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md",
+        "blob_sha": "3b547f57952cb9bf028a15120a88713ace5f2e6e",
+        "scope": "§1—6、§9.1—9.6"
+      },
+      {
+        "path": "governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md",
+        "blob_sha": "277c2a1746f5e62bd973d3281f2189049f6fa3dc",
+        "scope": "§15.1"
+      },
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536",
+        "scope": "§3.1—3.3"
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "scope": "B3 V1.73 §11.3.1—7、§6.1 H-01/G-02、§13.3"
+      }
+    ]
+  },
+  "historical_hold": {
+    "status": "KEEP_HOLD_PRODUCTION_EVIDENCE_ONLY; NO_NEW_PRODUCTION_TRIGGER",
+    "original_reason": "第三步原始触发时间窗不可回读：当时Vercel日志最多1小时、无既有Log Drain、最近30分钟无运行日志；候选Supabase生产身份未映射、既存记录缺capability_id与请求/对象/终态链。85触发未核实，79跨阶段关系G-02已确认但生产身份/HTTP/Runtime/Receipt不足。旧来源路径失效，现行承接矩阵可回读。后来Batch13/20只证明各自时间窗当前状态，不能反证原触发。",
+    "references": [
+      {
+        "path": "tasks/results/MAB/MAB_第三步剩余问题最终处置矩阵_20261216_V0.1.csv",
+        "blob_sha": "962d474567b5123fa6746ed92c71dfd64f640776",
+        "scope": "HOM-001 85/79原始两行"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv",
+        "blob_sha": "16fc88c4fc282ce3c9bf72d5bf652626e725fbdf",
+        "scope": "HOM-001 CSV row27"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十七批1项施工准入核验报告_20261217_V0.1.md",
+        "blob_sha": "d1afd2488b9808e27a054a10b1b37decf8cd397b",
+        "scope": "§1—4原始HOLD与解除条件"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第四步全平台补充_第二批B_G5资格与Studio正式发布审查明细_20261214_V1.0.md",
+        "blob_sha": "252198e5692f1a06198bb2850cd02cb596e455c1",
+        "scope": "L109第四步原始分类"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+        "scope": "HOM-001策略行"
+      }
+    ]
+  },
+  "mapping": {
+    "primary": "H-01",
+    "subresponsibility": "H01-SR01 HOME根入口与产品价值表达",
+    "crosswalk_direct_edges": [
+      "H-01",
+      "G-02"
+    ],
+    "responsibility_boundary": "H-01仅负责HOME界面价值表达和入口；G-02是合法六视角内容/资格供给的直接共享承接，不等同另一个HOME页面主责。HOM-002由H01-SR01入口侧及SR02—04等独立裁定。",
+    "references": [
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+        "scope": "HOM-001 / reverse H-01 G-02"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+        "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+        "scope": "H01-SR01及WP范围"
+      }
+    ]
+  },
+  "wp_responsibility": {
+    "unique_wp": null,
+    "status": "NO_ACTIVE_UNIQUE_WP_FOR_HOM001_HISTORICAL_HOLD_ONLY",
+    "historical_hold_carrier": "WP-G4-01（仅登记HOM-001/002生产证据限制，不分派设计/代码）",
+    "shared_gap_wp": "WP-G4-01主责HOM-003/004/009/010/016；G-02上游资格与读模型独立责任；不得将HOM-001计入WP-G4-01正式主核",
+    "references": [
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+        "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+        "scope": "§1、2.1范围及排除"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97",
+        "scope": "历史PASS_WITH_LIMITATIONS仅依据复核"
+      }
+    ]
+  },
+  "engineering": {
+    "static_implementation": "根路由page.tsx渲染HomeDiscoveryStage；RootLayout唯一共享全局壳；GlobalNav品牌为历史文化·当下发现；GlobalFooter文案为在广阔历史知识中探寻当下生活的乐趣与意义；home-perspectives.ts固定默认总览文案及六视角；HomeDiscoveryStage L590—595首屏主标题/引导，L619—634诚实空态。没有门户Hero。",
+    "confirmed_shared_gap": "L193—202 live action收摘要与公开作品而setLiveCards([])，首屏真实知识卡始终空；HOM-003/004/009已分别裁定投影、呈现、当下联系缺口。安全空态正确，不能修复为Demo或摘要伪卡。HOM-001无新增独立FE遗漏，用户可见文本只部分兑现产品价值。",
+    "data_permissions": "静态价值文案无需业务持久化/Migration/RLS/GRANT。Live知识卡从G5 visual_stage合法读模型供应；当前Batch13/既有CAPABILITY_STATUS记录G5有效输入0，不能推定为当前实时数。未重查生产DB、不得新造触发。",
+    "references": [
+      {
+        "path": "apps/web/app/page.tsx",
+        "blob_sha": "1b561bc6159cfb93dd0c90d52fb0082cd4cca51d",
+        "scope": "root route and metadata"
+      },
+      {
+        "path": "apps/web/app/layout.tsx",
+        "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "scope": "global shell"
+      },
+      {
+        "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+        "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+        "scope": "L193—214、580—645"
+      },
+      {
+        "path": "apps/web/app/actions/home-feed.ts",
+        "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+        "scope": "six topic summaries and independent published works"
+      },
+      {
+        "path": "apps/web/lib/home-perspectives.ts",
+        "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43",
+        "scope": "roam-all and six perspective copy"
+      },
+      {
+        "path": "apps/web/app/components/GlobalNav.tsx",
+        "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+        "scope": "brand"
+      },
+      {
+        "path": "apps/web/app/components/GlobalFooter.tsx",
+        "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e",
+        "scope": "footer"
+      },
+      {
+        "path": "tests/e2e/stc02-home-discovery.spec.ts",
+        "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b",
+        "scope": "E2E definition not run anew"
+      }
+    ]
+  },
+  "production": {
+    "verification_date": "2026-12-26",
+    "alias": "mohen-agent-2-0.vercel.app",
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "deployment_ready": "READY",
+    "target": "production",
+    "deployment_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "deployment_metadata_from": "Vercel get_deployment(alias,withGitRepoInfo=true) read-only; no production application request",
+    "deployment_source_manifest": {
+      "path": "tasks/results/MAB/STC06_BATCH20_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "943f735659edc849288e5e8e8b4f26d0286bda98",
+      "scope": "DEPLOY_SOURCE_VERIFIED (938 source files,1345 deployment files, aliases bound)"
+    },
+    "matching_main_blobs": [
+      {
+        "path": "apps/web/app/page.tsx",
+        "deployment_blob": "1b561bc6159cfb93dd0c90d52fb0082cd4cca51d",
+        "main_blob": "1b561bc6159cfb93dd0c90d52fb0082cd4cca51d",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/layout.tsx",
+        "deployment_blob": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "main_blob": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+        "deployment_blob": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+        "main_blob": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/actions/home-feed.ts",
+        "deployment_blob": "f7ba676b94f16d320274b21158a315856a1cbee3",
+        "main_blob": "f7ba676b94f16d320274b21158a315856a1cbee3",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/lib/home-perspectives.ts",
+        "deployment_blob": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43",
+        "main_blob": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/components/GlobalNav.tsx",
+        "deployment_blob": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+        "main_blob": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/components/GlobalFooter.tsx",
+        "deployment_blob": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e",
+        "main_blob": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/five-ui.css",
+        "deployment_blob": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "main_blob": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "equal": true,
+        "error": false
+      },
+      {
+        "path": "apps/web/app/styles.css",
+        "deployment_blob": "14003f7a2fa177a4edf0c0ec9b649d50962a1ff6",
+        "main_blob": "14003f7a2fa177a4edf0c0ec9b649d50962a1ff6",
+        "equal": true,
+        "error": false
+      }
+    ],
+    "prior_browser_evidence": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "scope": "Batch13 26/26 actual production browser; 1 eligible public work, 0 Live knowledge cards, honest empty, 27 Demo cards, no Live reads in Demo"
+    },
+    "limitation": "当前Alias部署源码与九文件SHA一致；不等于当前浏览器首次打开/用户理解/真实Live知识卡的独立验收。本轮未发起业务请求，没有历史触发时间窗证据。"
+  },
+  "root_causes": {
+    "D": "未找到HOM-001自身施工级设计缺失；B3已明确首屏和真实内容/资格/空态验收，历史未评估不等于设计缺项。",
+    "E": "已确认共享工程缺口为G-02到HOME逐卡投影与UI Live接入；HOM-003/004/009已记录，避免为HOM-001重复登记相同根因。历史门户→连续舞台整改已落实（静态），公开作品独立卡已实证；真实知识主张仍未兑现。",
+    "evidence_limit": "历史HOLD原样保留；真实首次进入认知效果和当前Live正向未验证；既有历史正反证据不可替代。"
+  },
+  "closure": "以既有原始窗口归档证明或保留HOLD；共享知识投影与当前资格工程缺口由对应正式责任方在A18之后处理；按B3完成真实普通用户首次打开Live首屏和具体发现、无资格/错误/恢复、Demo隔离验证。无Owner新决策。",
+  "no_changes": "仅审计证据/状态/报告；不修改业务代码、API、DB/Migration/RLS/GRANT/Storage、数据、部署或HOLD授权。"
+}
