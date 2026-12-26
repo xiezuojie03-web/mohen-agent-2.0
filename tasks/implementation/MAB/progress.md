@@ -2906,3 +2906,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.168（2026-12-26，WP-G6-03独立终核）：** PARTIAL_WITH_FINDINGS。PER-004兴趣主线/关系与时间视图及用户主动写入已接通；PER-005同Owner ACTIVE主题关系CRUD具CAS/幂等约束；PER-006 Agent候选生成仍受G2 HOLD，候选界面仅显示证据引用数量，缺可核查依据详情；PER-007候选决定API限制PENDING且仅ACCEPT转正式兴趣，但真实生产浏览器回执未验证；KNO-008主动参与边界保持安全。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-03-20261226.json`；唯一报告§10.6.295；WP独立终核24/40，产品完整PASS 0/40；下一WP-G6-05。未运行测试/浏览器/新生产查询，未修改代码、DB、权限或部署。
+
+
+- **A16 V1.169状态同步：SYNC_PENDING（2026-12-26，起始main c4c757a9f6fdb9e6382b79f1c5eed672a43cd2e8）：** 补充WP-G6-02 no-op札记版本缺陷、标签语义与PER-021档案缺口；同时修复CURRENT_PRODUCT_GAP_AUDIT状态入口落后于CURRENT/唯一报告的问题。正在同步唯一报告、CURRENT与唯一状态入口。
