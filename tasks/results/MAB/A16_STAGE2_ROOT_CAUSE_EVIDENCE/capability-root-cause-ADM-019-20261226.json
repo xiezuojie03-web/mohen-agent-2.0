@@ -1,0 +1,117 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "9379c1957aa7c58c0430ba62809723886c967cb0",
+  "capability": {
+    "id": "ADM-019",
+    "name": "单个用户详情查看",
+    "user_outcome": "Operator从用户列表选择一个用户后，可在同一主体下查看Principal身份映射、Account/Session状态、UserLevel、Project Membership/Role、GovernanceGrant的对象/动作/purpose/scope/期限、Invite/AccessRequest及其发起/批准主体和事件；各层不混同，详情能回链同一身份/权限真源，并提供授权撤销入口。"
+  },
+  "verdict": "E1_ADMIN_SELECTED_USER_DETAIL_VIEW_MISSING_AND_E3_PER_USER_IDENTITY_PERMISSION_PROJECTION_MISSING",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E1_SELECTED_USER_DETAIL_UI_NOT_IMPLEMENTED",
+    "E3_PER_USER_PRINCIPAL_ACCOUNT_SESSION_MEMBERSHIP_GRANT_INVITE_PROJECTION_MISSING",
+    "WP_OWNERSHIP_NOT_ASSIGNED_IN_CURRENT_G2_PACKAGE"
+  ],
+  "design_review": {
+    "baseline": "B3-CL-ACC-001; B3 V1.73 §3.4 A-04/§11.6.5/§11.6.13; STC-03 Admin screen-level supplement §3.5; SECURITY_ACCESS_CONTRACT §12/§14",
+    "conclusion": "设计完整。屏幕级补充明确身份/权限分层和选中用户详情必须展示授权对象、动作、范围、期限、发起/批准主体、状态及撤销入口；列表/筛选/分页不能替代详情。不得把Account/平台角色冒充Principal/Membership/Grant。"
+  },
+  "mapping_trace": {
+    "direct": [
+      "A-04"
+    ],
+    "context": [
+      "AUTH-01",
+      "A-02"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "current_wp_owner": "NOT_ASSIGNED",
+    "finding": "WP-G1G2-02 scope excludes ADM-019; no existing MAB WP assignment found. Do not invent a WP or create a new task during A16; preserve for later implementation allocation."
+  },
+  "implementation": {
+    "admin_ui": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "finding": "用户管理只有Account列表、搜索/类别/状态筛选/分页和启停按钮；没有选中用户详情入口。Principal层明确NOT_CONNECTED，代码注明账号列表是Account而不是Principal。"
+    },
+    "access_governance_ui": {
+      "path": "apps/web/app/admin/AccessGovernance.tsx",
+      "blob_sha": "4bbb12ca157402149b35b4ffb5163ea9d5a04f18",
+      "finding": "Membership、Grant、Invite、AccessRequest按全局独立表格展示并可撤销；没有与所选Account/Principal汇合的用户详情视图。"
+    },
+    "users_api": {
+      "path": "apps/web/app/api/admin/users/route.ts",
+      "blob_sha": "4131fd45574a4e91d9c8c84fc8696cc11ab27d98",
+      "finding": "仅调用listAccounts返回账号列表，没有单用户详情路由。"
+    },
+    "access_api": {
+      "path": "apps/web/app/api/admin/access-governance/route.ts",
+      "blob_sha": "6554733091dda93908a6226344f96dd581950d22",
+      "finding": "返回全局Membership/Grant/Request/Invite/Event快照和管理动作；不是按选中用户聚合的详情读模型。"
+    },
+    "account_query": {
+      "path": "apps/web/lib/admin-overview.ts",
+      "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982",
+      "finding": "listAccounts只查询public.users的user_id/email/username/roles/status/created_at，不读取Principal映射或他人Session/Membership/Grant详情。"
+    },
+    "data_sources": {
+      "finding": "identity principals/accounts/memberships/governance_grants/access_requests/invites/access_events真源已存在；本项不需要新增Schema，只需安全的per-user read projection和UI。"
+    }
+  },
+  "verification_limits": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RECHECKED",
+    "owner_browser": "NOT_RUN",
+    "scope": "Read-only; no schema/permissions/production data changed."
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.4 A-04; §11.6.5; §11.6.13"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+      "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+      "locator": "§3.5 lines 124—134"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "locator": "§12.1—§12.3; §14.1—§14.4"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "locator": "§ user workspace; Principal NOT_CONNECTED; Account list"
+    },
+    {
+      "path": "apps/web/app/admin/AccessGovernance.tsx",
+      "blob_sha": "4bbb12ca157402149b35b4ffb5163ea9d5a04f18",
+      "locator": "global Membership/Grant/Invite/AccessRequest tables"
+    },
+    {
+      "path": "apps/web/app/api/admin/users/route.ts",
+      "blob_sha": "4131fd45574a4e91d9c8c84fc8696cc11ab27d98",
+      "locator": "listAccounts only"
+    },
+    {
+      "path": "apps/web/app/api/admin/access-governance/route.ts",
+      "blob_sha": "6554733091dda93908a6226344f96dd581950d22",
+      "locator": "global snapshot route"
+    },
+    {
+      "path": "apps/web/lib/admin-overview.ts",
+      "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982",
+      "locator": "listAccounts SQL"
+    }
+  ]
+}

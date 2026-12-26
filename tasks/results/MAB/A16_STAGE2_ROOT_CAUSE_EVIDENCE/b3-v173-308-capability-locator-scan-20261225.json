@@ -4374,7 +4374,7 @@
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "Principal/Account/Session/UserLevel/Membership/Grant/Invite分层，用户详情显示授权对象/动作/范围/期限/主体/状态有设计。",
       "current_strategy_code_locator": "REPO_PATH_LOCATED",
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED"
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED"
     },
     {
       "capability_id": "ADM-020",
