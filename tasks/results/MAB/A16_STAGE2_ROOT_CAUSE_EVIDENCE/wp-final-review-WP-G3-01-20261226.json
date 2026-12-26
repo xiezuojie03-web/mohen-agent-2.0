@@ -1,0 +1,168 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "11bddf3c88860fd5703aa9fe2b66cf3c06130099",
+  "scope": {
+    "wp": "WP-G3-01",
+    "batch": "Batch-16 first WP",
+    "capabilities": [
+      "WAT-001",
+      "WAT-002",
+      "WAT-003",
+      "WAT-004",
+      "WAT-005",
+      "WAT-006",
+      "WAT-007",
+      "WAT-008",
+      "WAT-009",
+      "WAT-011",
+      "WAT-020",
+      "WAT-021",
+      "XWK-006",
+      "XWK-017"
+    ],
+    "user_journey": "A public user opens WATCH, sees only a currently qualified exact published Work/Revision, reads chapters with source/evidence and distinct director timecode versus historical time, shares an exact revision link, and loses access immediately if source rights or publication qualification are withdrawn; progress resumes only for the same owner and exact revision."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "blob_sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md",
+      "blob_sha": "92277c4f90e0d6d40c96d2198e188a1fef824497"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "5c3e6d69cb96eaf233dc11697986bb72c2735990"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "49f25dd1046a91c8d76b35dbc538465471555423"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "apps/web/app/watch/page.tsx",
+      "blob_sha": "67a080089679d09e0ab78fcb378103b77810528a"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/components/WatchWorkCard.tsx",
+      "blob_sha": "e59bca81eda02a1365317dce0209df02d9374be6"
+    },
+    {
+      "path": "apps/web/app/watch/components/WatchWorld.tsx",
+      "blob_sha": "3438d219bae7a75d31b6c757310c706f1310a200"
+    },
+    {
+      "path": "apps/web/app/lib/watch/watch-view-model.ts",
+      "blob_sha": "826700564932bfa27fb961e0ca498e394e5ff455"
+    },
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1"
+    },
+    {
+      "path": "apps/web/lib/watch-progress.ts",
+      "blob_sha": "87e143b8152d867fb24477025fd122855eb7503e"
+    },
+    {
+      "path": "tests/e2e/mab-m5-watch-revalidation.spec.ts",
+      "blob_sha": "dae307e8816a4fa054c117d1f1e3ace33280de7f"
+    },
+    {
+      "path": "tests/unit/stc05-watch-view-model.test.ts",
+      "blob_sha": "e7a341c6d6cf0a6781c678e9a35acff9a43252ec"
+    },
+    {
+      "path": "tests/unit/stc06-g17-watch-progress-resume-hold.test.ts",
+      "blob_sha": "1f359fc0e66f153a07f5329c53bbe3bdd29c50ab"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production source Blob match for publication.ts, publication-watch-sql.mjs, WatchGallery, WatchWorkCard and the private media proxy route.",
+  "verified_positive": [
+    "Batch-16 production verification passed 34/34. The public works directory is no-store and returns exact Studio Work/Revision; top-level fields are explicitly allowlisted; internal read_unit/original filenames/private UUIDs are not exposed; six legacy pointers without current WATCH qualification are excluded.",
+    "Exact work+revision share link opens the exact revision/chapter; wrong-revision deep link fails closed; chapter directory and director timecode are separate from historical time.",
+    "listWatchEligible rechecks exact current published pointer, independent G5 PASS, qualification_allows, artifact_revision, P08 consumption blocks and source display rights on each request.",
+    "A source display-right restriction removes the affected work from directory and details without withdrawal; restoring exact rights restores it without republishing. Existing formal withdrawal/republish evidence is inherited.",
+    "Private media proxy fails closed for invalid/missing asset, unqualified work reference, non-verified asset/original, hash mismatch, unsupported type, owner mismatch and project mismatch; all responses are no-store/404 without storage details.",
+    "Batch-17 production progress verification passed 39/39: exact owner+work+revision+device scope, CAS concurrency, idempotent replay, END_SESSION, explicit continue creating a new ACTIVE row, ENDED non-resurrection, cross-account isolation and delayed restore not overriding manual chapter selection.",
+    "The current Watch page remains public; query parameters are navigation references, not authorization credentials; the current source and latest READY production match."
+  ],
+  "findings": [
+    {
+      "id": "G3-01-E1",
+      "capability": "WAT-004",
+      "type": "No positive legal private-media byte response",
+      "severity": "material",
+      "finding": "Batch-16 production had one eligible work with media=[]; the only display=allowed asset had no Bucket object and referenced works lacked current WATCH qualification; another work's media rights were unknown. Therefore no real legal media sample returned bytes with HTTP 200. The proxy's negative paths and isolated media tests pass, but positive private-media delivery, real original SHA/byte-size/content-type and browser rendering remain NOT_VERIFIED.",
+      "responsibility": "Evidence/sample limitation; obtain a genuinely legal, current, hash-verified private image sample under existing rights before positive 200 test. Do not use local-only bucket metadata or unauthorized legacy works."
+    },
+    {
+      "id": "G3-01-E2",
+      "capability": "WAT-011/WAT-021",
+      "type": "Mixed-set unaffected-work preservation not demonstrated",
+      "severity": "limited",
+      "finding": "The production rights-tightening test used one eligible main work; after its display right was restricted the directory count became 0, and after restore it became 1. Six legacy pointers were already ineligible. This proves immediate exclusion and restoration for the affected work, but not the acceptance condition that other independently eligible works remain visible while one work is restricted.",
+      "responsibility": "Acceptance evidence gap; test a mixed set containing one affected work and at least one unrelated eligible work, confirming only the affected result is removed."
+    },
+    {
+      "id": "G3-01-E3",
+      "capability": "WAT-005",
+      "type": "Complex audio/video/stream/subtitle support deferred",
+      "severity": "limited",
+      "finding": "D-01 keeps complex audio/video/streaming/subtitle tracks deferred. Current media proxy supports image/jpeg, image/png and image/webp only; no complex media track is implemented or claimed.",
+      "responsibility": "Explicit deferred scope; do not expand without the authorized media contract."
+    },
+    {
+      "id": "G3-01-E4",
+      "capability": "WAT-020/WAT-011/WAT-002/WAT-009",
+      "type": "A-line design-only boundaries remain",
+      "severity": "limited",
+      "finding": "Batch-16 card marks access_view metadata layering, full public evidence chain and independent category/chapter identifiers as A-line design supplements only; no B-line code/API is authorized. D-02 semantic recommendations remain deferred. These are not implementation PASS and must not be coded as part of this WP.",
+      "responsibility": "Preserve design-only and deferred boundaries; no Owner decision required for the current audit."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_LIMITATIONS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH16_PRODUCTION_34_OF_34_AND_BATCH17_PROGRESS_39_OF_39"
+  },
+  "user_experience_judgment": "The ordinary public user can open the current eligible work, read exact chapters and references, share an exact revision, and lose access when source display rights tighten; WATCH progress resumes safely for the same owner and revision. However the user cannot yet see a verified private media item because no valid production media sample has completed a positive byte read. The mixed-set condition that unrelated valid works remain visible during one item's rights restriction is also not yet demonstrated.",
+  "verified_limits": [
+    "Batch-16 34/34 and 206-file/1672-unit-test PASS are inherited, not rerun in this review.",
+    "Batch-17 progress 39/39 is reused for WAT-006; not rerun in this review.",
+    "Batch-16 positive private-media HTTP 200 was explicitly not run because no eligible legal media sample existed.",
+    "No production query, media request, rights change, data write, migration, code change, permission change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G3-03, the second WP in Batch-16. Do not repeat this card's publication eligibility, exact revision, source-rights and progress evidence; focus on its distinct scope."
+}
