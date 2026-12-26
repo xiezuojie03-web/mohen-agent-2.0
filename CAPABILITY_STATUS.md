@@ -171,3 +171,6 @@
 
 
 - **A16 ADM-031（2026-12-26，main `6f9f12ba`）：** V1.125 §10.6.216；245/308（236详细、9待补叙述、63待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。设计分离完整；正式Studio的ReviewerDecision与Operator发布虽分别执行且重验G5/rights，但数据库决策函数未强制G5 Gate signer与Reviewer/Publisher不同主体。当前10条历史snapshot和5条当前Studio指针未发现Gate signer碰撞；普通Reviewer/Publisher同人按SECURITY §14.3可允许并分别留痕，不计违规。正式审核记录将Reviewer actor存入operator_id/editorial_operator，审计角色语义不清。直接Mapping A-03、C-04；WP主责NOT_VERIFIED。下一ADM-001。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-031-20261226.json`。
+
+
+- **A16 ADM-001（2026-12-26，main `7bb8d0de`）：** V1.126 §10.6.217；246/308（237详细、9待补叙述、62待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。总览首屏、真实DB数据、失败/未知状态与未接入HOLD基本诚实；周度责任视图不符合体验合同§6.9：实际Agent/Independent(Gate候选)/Owner/Risk，缺工作级Reviewer组，Gate与Reviewer合并，遗漏有效委托、失败ProductionRun及OwnerReview来源。Gate关闭时间取首条审计而非终态。近期跨域AuditEvent与OwnerReleaseConfirmation明确HOLD。直接Mapping A-01，依赖A-02/A-03；WP主责NOT_VERIFIED。下一ADM-002。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-001-20261226.json`。
