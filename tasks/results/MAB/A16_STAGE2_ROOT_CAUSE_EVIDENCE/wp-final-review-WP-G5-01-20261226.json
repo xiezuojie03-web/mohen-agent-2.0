@@ -1,0 +1,184 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "c4ababe9bac04d64cfa8988dba0b9d4bd38e20e6",
+  "scope": {
+    "wp": "WP-G5-01",
+    "batch": "Batch-14 first WP",
+    "capabilities": [
+      "EXP-001",
+      "EXP-002",
+      "EXP-004",
+      "EXP-006",
+      "EXP-009",
+      "EXP-011",
+      "EXP-013",
+      "EXP-018",
+      "EXP-030"
+    ],
+    "mapping": "X-01",
+    "user_journey": "A normal user enters LIVE Explore from HOME/WATCH or directly, asks a historical question, receives only qualified materials, follows time/space/relationship evidence, sees uncertainty honestly, and can distinguish a true comparison from an unavailable projection."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-14.md",
+      "blob_sha": "d72b6c1a58f2817f181377ac12daa51239bd434f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "00ed7292bc9a35bf9e65d254fc36b7ebc62358f2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/app/api/explore/search/route.ts",
+      "blob_sha": "cc0773ed718b5e20750ceba93ed397a57296da19"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/public-context.ts",
+      "blob_sha": "560693a9df59a2ac1f54fca22ee02702df06e7e4"
+    },
+    {
+      "path": "packages/data-access/src/qualification-read-context.mjs",
+      "blob_sha": "5e66a539e7e8e9438740299e36c24a6c626033c9"
+    },
+    {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/compare/route.ts",
+      "blob_sha": "bb5802694c04d57f1051b5d7f6477749ccde34f5"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "apps/web/lib/spatial-evidence-view.ts",
+      "blob_sha": "28f23d834ecf88392e6a533e2304115097713c8c"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "tests/unit/stc06-g14-explore-qualification.test.ts",
+      "blob_sha": "50205d8a2367573e9f3a29bfa2b09eebc65dd539"
+    },
+    {
+      "path": "tests/unit/stc06-g14-relation-downgrade.test.ts",
+      "blob_sha": "a3dc98c65f6f9b50b25cb646a43b5ae42ef3c2bb"
+    },
+    {
+      "path": "tests/unit/stc02-relation-edge-evidence.test.ts",
+      "blob_sha": "218da3c438ce665785cbe25ea0de2c6502eb3882"
+    },
+    {
+      "path": "tests/unit/stc02-spatial-evidence-view.test.ts",
+      "blob_sha": "414ae9a14bd7959567769d92b732e2e0dcf7a463"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production source Blob match for search route, retrieve.ts, ExploreWorkbench, spatial route and relation-edge-evidence. The current code therefore reflects the deployed source, not just the Batch-14 snapshot.",
+  "verified_positive": [
+    "API-015 route now injects server-owned publicAgentContext() into retrieveMaterials; client query parameters cannot forge consumer/purpose/scope. Missing context returns degraded with zero materials, not an apparent successful search.",
+    "relation-edge-evidence classifier is now wired into retrieve.ts; bare string relation edges are forced to UNKNOWN even if the parent world_projection has G5 qualification. The earlier WP-G5-01 finding that relation strings were upgraded to FACT_EVIDENCED is resolved at code level.",
+    "API-018 accepts topic and reads the topic-specific summary and spatial evidence. A no-topic Free Explore path is explicitly labeled global; production verification tested the global label and honest empty result, so it is not a silent topic fallback.",
+    "API-014 entity/relation/event detail endpoints remain 423 until qualified projection exists; this is the required fail-closed boundary.",
+    "Batch-14 production QA passed 20/20; 87/87 isolated unit tests passed. No unqualified material, raw relation detail or unsupported geometry was exposed."
+  ],
+  "findings": [
+    {
+      "id": "G5-01-E1",
+      "capability": "EXP-001/002/004/013",
+      "type": "Production Live retrieval unavailable due missing trusted public Agent qualification context",
+      "severity": "material",
+      "finding": "Code-level context injection is now present and correct, but the Batch-14 production snapshot recorded MOHEN_PUBLIC_AGENT_QUALIFICATION_CONTEXT absent, no G5 qualification_current consumer=agent or visual_stage rows, and /api/explore/search returned HTTP 200 with materials=0 and degraded=true for normal and forged-scope requests. This is fail-closed, not a search PASS. No later production positive search evidence was found in the current audit sources; latest production code remains the same.",
+      "responsibility": "Production configuration and upstream G5 qualification readiness; configure only the approved server-side consumer/purpose/scope and issue current G5 agent/visual_stage qualification before retesting. Do not weaken the gate or infer scope from client input."
+    },
+    {
+      "id": "G5-01-E2",
+      "capability": "EXP-006/009/011",
+      "type": "Time projection and comparison are not a Live user journey",
+      "severity": "material",
+      "finding": "API-018 returns timeline, entities, relations, visuals and spatialEvidence, but ExploreWorkbench stores and renders only spatialEvidence via deriveSpatialPanelState; timeline/relations/entities/visuals are discarded. API-019 has no comparison-object or comparison-dimension inputs and only returns the existing timeline projection; Batch-14 production returned available=false and timeline=null. No Live timeline, chronology or real comparison view is connected.",
+      "responsibility": "Engineering UI/API contract gap within existing API-018/019; adapt the existing read-only projection to Live UI when qualified data exists, and keep general comparison NOT_CONNECTED until a genuine comparison contract exists."
+    },
+    {
+      "id": "G5-01-E3",
+      "capability": "EXP-030/X-01",
+      "type": "Relation detail remains unavailable; positive relation evidence not verified",
+      "severity": "limited",
+      "finding": "The earlier unsafe string-edge promotion has been fixed: retrieve.ts now calls classifyRelationEdge and forces unverified string edges to UNKNOWN. However the production snapshot had no G5 agent/visual_stage projection and API-014 entity/relation/event detail remained 423 qualified_projection_required. Thus the downgrade path is code/unit-tested, but there is no production positive relation result or verified per-edge typed refs/revisions/source evidence.",
+      "responsibility": "Upstream qualified relation projection and evidence contract; keep UNKNOWN/423 until each edge and endpoint is independently qualified."
+    },
+    {
+      "id": "G5-01-E4",
+      "capability": "EXP-006/EXP-009",
+      "type": "Spatial and timeline data absent in production",
+      "severity": "limited",
+      "finding": "Batch-14 production snapshot had zero historical_space_claims, zero claim_evidence, zero spatial_applicability on 179 material_evidence rows, PostGIS absent, and no G5 agent/visual_stage qualification. API-018 returned NO_SPATIAL_CLAIMS with geometryRenderable true count 0 and explicit gaps. S1-S4 remain BLOCKED_REAL_DATA; S5 visuals are empty and original media source/revision/rights/location are not rendered. No geometry is drawn.",
+      "responsibility": "Upstream G5 qualified source data and historical-space evidence; keep H-18 and S1-S5 gates, do not infer coordinates or draw unsupported geometry."
+    },
+    {
+      "id": "G5-01-E5",
+      "capability": "EXP-011",
+      "type": "API-019 is not a general comparison service",
+      "severity": "limited",
+      "finding": "The compare route has no object pair, period pair or dimension inputs; it returns only the current timeline projection and counts. Production had no qualified projection and returned timeline=null. It must not be described as a completed comparison capability.",
+      "responsibility": "Known contract/engineering limitation; keep NOT_CONNECTED until a permitted comparison contract and qualified comparable objects exist."
+    }
+  ],
+  "scope_resolutions": [
+    "The old WP-G5-01 report's API-015 missing-route-context finding is resolved at code level: search route now passes publicAgentContext(). Production configuration/qualification remains missing and therefore still blocks positive search.",
+    "The old relation string epistemic escalation finding is resolved at code level: classifyRelationEdge is now called and unverified string edges are UNKNOWN. No production positive relation path exists.",
+    "Topic-specific API-018 reads work when topic is supplied. No-topic Free Explore is intentionally labeled global and returns an honest empty result; do not reclassify this explicit mode as a silent fallback defect.",
+    "API-014 423 remains correct and must not be weakened."
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH14_PRODUCTION_READONLY_20_OF_20_AND_87_ISOLATED_UNIT_TESTS"
+  },
+  "user_experience_judgment": "In LIVE Explore, the last verified production user journey allowed the user to submit a question but returned zero materials with an explicit degraded state; the spatial panel honestly showed no historical space claims and no geometry; time/relations were not rendered; entity/relation/event details returned 423. The user is not yet able to conduct a real history-and-space exploration. Demo interactions do not count as Live.",
+  "verified_limits": [
+    "Batch-14 production probe was 20/20 on deployment dpl_5jssUg9jJisL3owbW7WxRJTF4SNC; it was a safe read-only/QA probe, not a positive content journey.",
+    "87/87 isolated unit tests passed at 2026-12-24T10:29:56+08:00; not rerun in this review.",
+    "Latest READY production deployment is 016ff5a; current main matches the relevant deployed code paths. No later production positive search/time/space/relation evidence was identified.",
+    "No production query or content request was made in this review; no production writes, migrations, permissions, Storage, Runtime or deployment changes."
+  ],
+  "next": "Continue with WP-G5-03, the next WP in Batch-14. Preserve the current 423, UNKNOWN, degraded and BLOCKED_REAL_DATA boundaries."
+}
