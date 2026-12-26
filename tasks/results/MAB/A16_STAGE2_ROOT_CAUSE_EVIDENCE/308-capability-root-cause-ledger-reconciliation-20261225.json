@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "739495c3d55b757de27387b820cc2d8ab4ff13b8",
+  "source_head": "41f4e6321765db349bfd445130e6a597f2acc277",
   "purpose": "将A16此前118/308根因裁定进度恢复为可逐ID核验的唯一底表，避免凭数字跳过或重复审计。",
   "source_baselines": {
     "current_b3_locator": {
@@ -63,8 +63,8 @@
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
     "historical_54_are_root_cause_decisions": false,
-    "current_v173_relationship_decisions": 290,
-    "current_v173_relationship_decisions_pending": 18,
+    "current_v173_relationship_decisions": 289,
+    "current_v173_relationship_decisions_pending": 19,
     "relationship_pending_ids": [
       "EXP-007",
       "EXP-008",
@@ -83,14 +83,15 @@
       "PER-020",
       "STD-009",
       "STD-010",
-      "ADM-013"
+      "ADM-013",
+      "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
     "a16_new_root_cause_adjudications": 113,
     "total_adjudicated_count_reported": 231,
     "total_adjudicated_with_retrievable_detailed_decision": 222,
-    "next_capability_id": "ADM-015",
-    "deferred_unresolved_capabilities": 2
+    "next_capability_id": "ADM-016",
+    "deferred_unresolved_capabilities": 3
   },
   "rows": [
     {
@@ -6345,11 +6346,34 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "RELATION_SCOPE_NOT_VERIFIED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "UNRESOLVED_EVIDENCE_GAP",
+        "verdict": null,
+        "root_cause_counted": false,
+        "formal_disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json",
+        "reason": "Admin UI confirms relation vocabulary/Claim interpretation graph not connected, but B3 lacks ADM-015 capability-level graph contract; cannot classify design or engineering root cause.",
+        "reviewed_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "candidate_mapping_ids": [
+          "A-02"
+        ],
+        "context_dependency_ids": [
+          "M5-01",
+          "S-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "PENDING_NEW_BLOB",
+        "reason": "A-02 broad Admin asset governance/impact scope does not define the required typed knowledge relation graph."
+      }
     },
     {
       "order": 216,
@@ -7692,7 +7716,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-015",
     "ADM-016",
     "ADM-017",
     "ADM-019",
@@ -7768,10 +7791,12 @@
     "XWK-011",
     "XWK-013",
     "ADM-013",
-    "ADM-014"
+    "ADM-014",
+    "ADM-015"
   ],
   "deferred_unresolved_capability_ids": [
     "ADM-013",
-    "ADM-014"
+    "ADM-014",
+    "ADM-015"
   ]
 }

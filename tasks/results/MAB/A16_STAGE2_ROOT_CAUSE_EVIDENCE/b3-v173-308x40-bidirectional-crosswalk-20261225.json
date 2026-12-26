@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 290,
-    "capabilities_with_at_least_one_direct_edge": 282,
+    "current_relationship_decisions": 289,
+    "capabilities_with_at_least_one_direct_edge": 281,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -98,13 +98,14 @@
       "PER-020",
       "STD-009",
       "STD-010",
-      "ADM-013"
+      "ADM-013",
+      "ADM-015"
     ],
-    "direct_mapping_edges": 365,
+    "direct_mapping_edges": 364,
     "context_or_dependency_edges": 426,
     "direct_edge_capability_distribution": {
-      "0": 26,
-      "1": 213,
+      "0": 27,
+      "1": 212,
       "2": 57,
       "3": 10,
       "4": 2
@@ -737,7 +738,6 @@
       "title": "GovernanceTask/QualityReport/ImpactAssessment/Audit索引",
       "direct_capability_ids": [
         "ADM-014",
-        "ADM-015",
         "ADM-016",
         "ADM-017",
         "ADM-024",
@@ -762,11 +762,12 @@
         "ADM-032",
         "XWK-011"
       ],
-      "direct_count": 8,
+      "direct_count": 7,
       "context_or_dependency_count": 15,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE",
       "candidate_capability_ids": [
-        "ADM-013"
+        "ADM-013",
+        "ADM-015"
       ]
     },
     {
@@ -4734,18 +4735,18 @@
     {
       "capability_id": "ADM-015",
       "capability_name": "知识关系查看",
-      "direct_edges": [
-        "A-02"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
         "M5-01",
         "S-03"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "A-02 owns governance relation view and impact aggregation; M5-01 canonical relation claims and S-03 evidence lineage are dependencies.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "RELATION_SCOPE_NOT_VERIFIED",
+      "edge_kind": "CONTEXT_ONLY_DIRECT_CANDIDATE_UNVERIFIED",
+      "basis": "B3 A-02/STC03-A05 covers knowledge asset governance, rights, archive and impact, but no exact clause defines the ADM-015 typed knowledge relation graph. Keep A-02 candidate; M5-01/S-03 are contextual truth sources.",
+      "candidate_mapping_ids": [
+        "A-02"
+      ],
+      "source": "A16_ADM015_MAPPING_SCOPE_RECHECK"
     },
     {
       "capability_id": "ADM-016",
@@ -6199,30 +6200,20 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
+    "version": "V1.98",
+    "source_head": "41f4e6321765db349bfd445130e6a597f2acc277",
+    "scope": [
+      "ADM-015"
+    ],
+    "reason": "撤回ADM-015→A-02未经能力级条款证明的直接边。B3 A-02/STC03-A05规定知识资产审核/权利/存档/影响分析，但没有ADM-015所需typed Claim/Evidence/Relation/Finding/Interpretation图的节点/边/方向/验收；Admin代码明确关系词表和完整Claim/解释图未接入。保留A-02候选、M5-01/S-03上下文；ADM-015仍第7类KEEP_UNVERIFIED。"
+  },
+  "previous_current_correction": {
     "version": "V1.97",
     "source_head": "8f7f42b5e062337db5d5e1d325f35296b964118e",
     "scope": [
       "ADM-013"
     ],
     "reason": "撤回ADM-013→A-02未经能力级条款证明的直接边。B3 §3.5 A-02范围是GovernanceTask/QualityReport/ImpactAssessment/Audit索引；PDW-04项目资产搜索描述不能证明A-02直接关系。保留A-02候选、S-03/M5-01上下文依赖；ADM-013仍第7类KEEP_UNVERIFIED，不归类设计缺口或工程遗漏。"
-  },
-  "previous_current_correction": {
-    "version": "V1.96",
-    "source_head": "ef7d518c74030661094588f9949948b758007c2a",
-    "scope": [
-      "STD-R05",
-      "STD-001",
-      "STD-002",
-      "STD-005",
-      "STD-007",
-      "STD-009",
-      "STD-010",
-      "STD-R01",
-      "STD-R02",
-      "STD-R04",
-      "STD-R06"
-    ],
-    "reason": "STD009/010第7类无已核直接WP责任，撤回语义推定直接边。STD005 G1正式范围已补设计并不新建WP，保留当前S03专业边。"
   },
   "prior_corrections": [
     {
@@ -6356,6 +6347,14 @@
         "STD-R06"
       ],
       "reason": "STD009/010第7类无已核直接WP责任，撤回语义推定直接边。STD005 G1正式范围已补设计并不新建WP，保留当前S03专业边。"
+    },
+    {
+      "version": "V1.97",
+      "source_head": "8f7f42b5e062337db5d5e1d325f35296b964118e",
+      "scope": [
+        "ADM-013"
+      ],
+      "reason": "撤回ADM-013→A-02未经能力级条款证明的直接边。B3 §3.5 A-02范围是GovernanceTask/QualityReport/ImpactAssessment/Audit索引；PDW-04项目资产搜索描述不能证明A-02直接关系。保留A-02候选、S-03/M5-01上下文依赖；ADM-013仍第7类KEEP_UNVERIFIED，不归类设计缺口或工程遗漏。"
     }
   ]
 }

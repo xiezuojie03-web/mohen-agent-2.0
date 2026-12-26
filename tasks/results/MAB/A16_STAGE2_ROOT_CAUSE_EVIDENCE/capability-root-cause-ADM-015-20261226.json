@@ -1,0 +1,102 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "41f4e6321765db349bfd445130e6a597f2acc277",
+  "capability": {
+    "id": "ADM-015",
+    "name": "知识关系查看",
+    "user_outcome": "Operator查看知识资产时，能够沿有证据支撑的typed relation边查看两端对象、方向/谓词、精确Revision、来源归属、认识/冲突状态及权利/资格快照；支持/反证/语境化关系可回查，缺证关系明确标为未验证。"
+  },
+  "disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+  "root_cause_adjudication": {
+    "status": "NOT_ADJUDICATED",
+    "root_cause_counted": false,
+    "reason": "Admin明确标注关系词表未实施、完整Claim/解释图未接入；Evidence Bridge有写入原语。但B3没有ADM-015能力ID级关系图节点、边、方向、证据字段和验收合同，不能据此将未实现部分归为工程遗漏或设计缺口。"
+  },
+  "design_review": {
+    "b3": "V1.73 §3.5 A-02; §11.6.11 STC03-A05",
+    "finding": "B3规定Admin知识资产审核/权利/存档/影响分析，但没有明确Claim/Evidence/Entity/Relation/Finding/Interpretation关系图的能力级结构、边类型、精确Revision/证据字段、交互与验收。"
+  },
+  "mapping_recheck": {
+    "previous_direct_edge": "A-02",
+    "candidate_mapping_ids": [
+      "A-02"
+    ],
+    "context": [
+      "M5-01",
+      "S-03"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
+    "status": "RELATION_SCOPE_NOT_VERIFIED",
+    "basis": "A-02 owns broad governance asset review/impact, but no exact clause maps the full typed knowledge-relation graph to A-02; M5-01/S-03 remain contextual truth sources."
+  },
+  "implementation": {
+    "admin_workface": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "finding": "来源/证据链仅partial，关系词表尚未实施；完整Claim与解释图未接入。"
+    },
+    "relation_helper": {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620",
+      "finding": "纯函数把字符串边标为UNVERIFIED_STRING_EDGE并列出缺失字段；不读取关系真源、不生成图、不验证边。"
+    },
+    "asset_inspector": {
+      "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+      "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464",
+      "finding": "显示source_refs/dependency_refs摘要、backlink/consumption summary、history和UseEvent；摘要不能替代有证据关系边图。"
+    },
+    "asset_api": {
+      "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+      "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799",
+      "finding": "单条资产API返回对象字段与Gate audit，不返回跨Source/Evidence/Claim/Finding/Interpretation关系图。"
+    },
+    "evidence_bridge": {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "finding": "linkReading/linkClaim支持精确写入和原件校验；未见Admin端readLineage完整关系图服务。"
+    }
+  },
+  "historical_classification": {
+    "path": "tasks/results/MAB/MAB_第四步全平台补充_第五批C_联合能力映射与B3七类分类_20261215_V1.0.md",
+    "blob_sha": "d8c323319925dca6554a87a22e3d4657b68a6186",
+    "locator": "L81; class 7"
+  },
+  "verification_limits": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RECHECKED",
+    "owner_browser": "NOT_RUN",
+    "scope": "Read-only; no code/schema/permissions/production data changed."
+  },
+  "next_recheck_trigger": "取得ADM-015能力ID级关系图施工合同，明确对象/边/方向/证据/Revision/权限/失败语义与验收；或真实Owner端到端证据证明现有实现覆盖。否则KEEP_UNVERIFIED，不新建WP/整改任务。",
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.5 A-02; §11.6.11 STC03-A05"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第四步全平台补充_第五批C_联合能力映射与B3七类分类_20261215_V1.0.md",
+      "blob_sha": "d8c323319925dca6554a87a22e3d4657b68a6186",
+      "locator": "L81; class 7"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "locator": "Admin layers 3—4"
+    },
+    {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620",
+      "locator": "REQUIRED_EDGE_EVIDENCE_FIELDS/classifyRelationEdge"
+    },
+    {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "locator": "linkReading/linkClaim"
+    }
+  ]
+}
