@@ -1,0 +1,299 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "3ea3457fd824415cae64019650889aa0b47d19ff",
+  "mapping": {
+    "id": "G-05",
+    "title": "ContextEnvelope、Receipt与Checkpoint",
+    "authoritative_design": "B3 V1.73 §6.1 G-05; §2.4; §11.9; §13.1; §13.6.1"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+      "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+      "blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "packages/data-access/src/studio-delegation-repository.mjs",
+      "blob_sha": "bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md",
+      "blob_sha": "1d7a3fdb46302a3c6607bc47ced424a6c1f347e3"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "GL-003",
+      "GL-016",
+      "GL-017",
+      "EXP-027",
+      "MOH-007",
+      "MOH-006",
+      "MOH-009",
+      "MOH-011",
+      "MOH-012",
+      "MOH-014",
+      "MOH-015",
+      "MOH-017",
+      "MOH-018",
+      "MOH-020",
+      "XWK-019",
+      "XWK-013"
+    ],
+    "wp_responsibility_split": [
+      {
+        "wp": "WP-G4-04",
+        "responsibility": "公共唯一Host、六面Adapter、共享LiveTaskStore接线；不独占全部ContextEnvelope/Agent执行链。"
+      },
+      {
+        "wp": "WP-G1-03",
+        "responsibility": "Studio结构化Brief、U0明确确认、Project/ResearchTask创建。"
+      },
+      {
+        "wp": "WP-G1-04",
+        "responsibility": "ResearchTask状态、pause/stop与D链失败恢复；Host当前未提供对应控制动作。"
+      },
+      {
+        "wp": "WP-G5-04",
+        "responsibility": "EXP-027/C-08 EXP→Studio源端设计及精确引用；不代表Live跨面交接已接通。"
+      },
+      {
+        "wp": "WP-G5-05",
+        "responsibility": "EXP-031资格失效跨面传播；跨切面，不可据单一Mapping包PASS。"
+      },
+      {
+        "wp": "WP-G6-04",
+        "responsibility": "Personal Resume与源端Checkpoint适配；当前仍NOT_CONNECTED。"
+      },
+      {
+        "wp": "WP-G7-02/03",
+        "responsibility": "Principal/Project/Membership/Grant、RLS/GRANT/Policy身份和授权强制。"
+      }
+    ],
+    "note": "G-05为跨切面Mapping；任何单一WP的PASS_WITH_LIMITATIONS均不能替代G-05整体终核。"
+  },
+  "sub_responsibility_findings": [
+    {
+      "id": "G05-SR01",
+      "status": "ENGINEERING_TYPE_GAP",
+      "detail": "B3 §13.1要求ContextEnvelopeV1包含rightsRefs与qualificationRefs；当前TS类型和Demo builder均缺这两个字段。规范已有要求，不应误判为缺少设计依据。"
+    },
+    {
+      "id": "G05-SR02",
+      "status": "LIVE_NOT_CONNECTED",
+      "detail": "真实Live ContextEnvelope构造、精确Source/Evidence/Revision引用未接通；requestHandoff在Live直接返回，只有Demo构造Envelope。"
+    },
+    {
+      "id": "G05-SR03",
+      "status": "LIVE_NOT_CONNECTED",
+      "detail": "Live请求体只有prompt/topic/project_id/idempotency_key，无Envelope、源/目标工作面、TypedRefs、rights/qualification refs或ReturnAnchor；服务端无跨面Envelope验证。"
+    },
+    {
+      "id": "G05-SR04",
+      "status": "LIVE_NOT_CONNECTED",
+      "detail": "无Live目标工作面Envelope接收器及目标端Owner/Membership/Grant/rights/qualification/Revision重验。Studio任务创建的Session/Project Owner核验不能代替目标端跨面重授权。"
+    },
+    {
+      "id": "G05-SR05",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "detail": "LiveTaskStore复用既有Studio Project/ResearchTask并使用幂等键；只在Studio路径成立，没有跨面RootRef/Envelope连续性。"
+    },
+    {
+      "id": "G05-SR06",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "detail": "TaskReceipt从ResearchTask/status/events/study_asset_receipts派生，能如实表达WAITING_INPUT/HOLD；缺显式targetRefs。"
+    },
+    {
+      "id": "G05-SR07",
+      "status": "EXECUTION_RECEIPT_NOT_CONNECTED",
+      "detail": "当前ResearchTask路径不生成studio.execution_receipts，executionReceiptRefs明确为空；不得把study_asset_receipts、事件或HTTP响应冒充专业ExecutionReceipt。"
+    },
+    {
+      "id": "G05-SR08",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "detail": "Checkpoint引用可指向M5 study_asset_receipts并有同一Studio Task重载恢复证据；不证明完整专业Checkpoint链。"
+    },
+    {
+      "id": "G05-SR09",
+      "status": "DEMO_ONLY",
+      "detail": "ReturnAnchor仅在Demo Envelope中被构造/消费；Live returnToOrigin无真实跨面锚点。"
+    },
+    {
+      "id": "G05-SR10",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "detail": "六个Adapter订阅同一LiveTaskStore，生产验证每面一个Host；Studio创建，其他五面无ProjectRef时拒绝；无Live跨面交接/目标接收。"
+    },
+    {
+      "id": "G05-SR11",
+      "status": "PARTIAL",
+      "detail": "未知提交对账、轮询、401/403清私有投影及网络不确定性保留真实回执已有实现；无Envelope时无法端到端验证目标上下文过期/撤权/失效。"
+    },
+    {
+      "id": "G05-SR12",
+      "status": "PARTIAL_WITH_CACHE_HEADER_GAP",
+      "detail": "Task/status/events按Owner/Project隔离，生产QA 200/peer 403/anonymous 401；events Route在guardRoute拒绝时直接返回denied，未包private,no-store；生产peer 403曾返回public cache-control。"
+    },
+    {
+      "id": "G05-SR13",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "detail": "复用research_tasks/research_events/study_asset_receipts，无第二Task真源；Live Envelope未持久化，专业ExecutionReceipt未生成。"
+    },
+    {
+      "id": "G05-SR14",
+      "status": "UI_ACTIONS_NOT_CONNECTED",
+      "detail": "LiveTaskStore无pause/stop/cancel动作；只读取并映射服务端状态，不能从Host发起暂停/停止。"
+    },
+    {
+      "id": "G05-SR15",
+      "status": "AGENT_CONTEXT_PROJECTION_NOT_CONNECTED",
+      "detail": "Live Agent输入只有用户prompt和ProjectId，没有由Live ContextEnvelope派生的对象/来源/证据/rights/qualification最小授权投影。"
+    },
+    {
+      "id": "G05-SR16",
+      "status": "PRODUCTION_BROWSER_VERIFIED_FOR_STUDIO",
+      "detail": "Batch-04生产浏览器验证Studio确认预览及拒绝零写；五面安全拒绝，不等于六面正向旅程。"
+    },
+    {
+      "id": "G05-SR17",
+      "status": "PARTIAL_HOLD",
+      "detail": "TaskReceipt nextAllowedActions读取服务端字段；Adapter getAllowedActions仍为空，未形成通用跨面授权动作执行合同。"
+    },
+    {
+      "id": "G05-SR18",
+      "status": "NOT_CONNECTED",
+      "detail": "Personal Resume没有接入G-05 Live ContextEnvelope/Checkpoint跨面交接。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "G05-FINAL-01",
+      "type": "LIVE_CONTEXT_ENVELOPE",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Live Envelope构造、持久化、服务端验证和目标端重授权均未连接；当前只有Demo handoff。"
+    },
+    {
+      "id": "G05-FINAL-02",
+      "type": "ENVELOPE_SCHEMA",
+      "status": "CONFIRMED_ENGINEERING_TYPE_GAP",
+      "detail": "当前ContextEnvelopeV1类型缺B3要求的rightsRefs/qualificationRefs。"
+    },
+    {
+      "id": "G05-FINAL-03",
+      "type": "TASK_VS_EXECUTION_RECEIPT",
+      "status": "CONFIRMED_LIMITATION",
+      "detail": "TaskReceipt/M5 Checkpoint有局部真实生产证据，但专业ExecutionReceipt与TaskReceipt必须区分；当前ExecutionReceipt未生成。"
+    },
+    {
+      "id": "G05-FINAL-04",
+      "type": "PAUSE_STOP_CANCEL",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Host LiveTaskStore没有pause/stop/cancel控制入口；责任需与WP-G1-04和既有M5控制合同精确对齐。"
+    },
+    {
+      "id": "G05-FINAL-05",
+      "type": "AGENT_CONTEXT_PROJECTION",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Agent没有从Live Envelope接收授权最小上下文投影。"
+    },
+    {
+      "id": "G05-FINAL-06",
+      "type": "EVENTS_DENIAL_CACHE_HEADER",
+      "status": "CONFIRMED_ROUTE_SECURITY_FINDING",
+      "detail": "生产peer拒绝events响应的Cache-Control为public；应由G-05/API Route责任核验拒绝响应也必须private,no-store。"
+    },
+    {
+      "id": "G05-FINAL-07",
+      "type": "CROSS_WP_RESPONSIBILITY",
+      "status": "PARTIAL_NOT_FULLY_RECONCILED",
+      "detail": "责任分布于G4-04/G5-04/G5-05/G1-03/G1-04/G6-04/G7-02/03，未完成每个子责任到唯一主核WP及施工子责任的全量闭合。"
+    },
+    {
+      "id": "G05-FINAL-08",
+      "type": "RETURN_ANCHOR_RECOVERY",
+      "status": "NOT_VERIFIED",
+      "detail": "Studio重载可恢复同Task/Brief/Checkpoint，不证明跨工作面ReturnAnchor精确恢复；offline→online同Task显示异常仍待定点验证。"
+    }
+  ],
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+    "captured_at": "2026-12-23T03:21:09.592Z",
+    "facts": "QA status/events 200; peer 403; anonymous 401; real M5 task has 51 study_asset_receipts and 8 events; same Studio Task/Brief/Checkpoint restored after reload; other five surfaces refuse without personal ProjectRef; no Live ContextEnvelope or professional ExecutionReceipt.",
+    "limits": [
+      "Historical evidence only; no new browser or production query in this review.",
+      "Host/receipt local success is not same Project/Root/Work/Revision complete cross-workface journey."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "root_cause_classification": "B3 design requirements exist for Envelope rights/qualification refs and separate TaskReceipt/ExecutionReceipt; current omissions are primarily engineering. Cross-cutting WP responsibility remains incompletely reconciled. Existing identity/Grant and qualification gates remain intact.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue G-06 Mapping independent terminal review. Preserve G-05 as PARTIAL_WITH_FINDINGS; do not initiate Batch-20."
+}
