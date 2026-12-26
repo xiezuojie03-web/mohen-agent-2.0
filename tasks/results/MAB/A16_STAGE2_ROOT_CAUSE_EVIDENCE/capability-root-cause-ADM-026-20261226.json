@@ -1,0 +1,290 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-026",
+  "capability_name": "平台运行观察",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "052be8e07c0b60833c048c3df58f6f2be3c2bb8e",
+  "verdict": "DESIGN_COMPLETE_ENGINEERING_PARTIAL_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+  "root_cause_type": "E_ENGINEERING_DIAGNOSTIC_AND_RECEIPT_PROJECTION_GAP",
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_or_dependency_edges": [
+      "G-04",
+      "G-05"
+    ],
+    "basis": "A-01 owns Admin operations workspace; G-04/G-05 supply unique Host/runtime status and Receipt/Checkpoint context.",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "design_basis": {
+    "status": "DESIGN_COMPLETE",
+    "sources": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "clauses": [
+          "§11.6.13—§11.6.14",
+          "STC03-A09",
+          "§3.4 A-01",
+          "§13.6.1"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "clauses": [
+          "§3.8 平台运行",
+          "§4 StateTag",
+          "§5 状态与异常",
+          "§9 ADM-V10/ADM-V11"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "note": "ADM-026 row: design basis complete; FE/BE/DATA partial; remediation is read-only exception diagnostic projection; no new incident/recovery schema."
+      }
+    ],
+    "required_layers": [
+      "Configuration Readiness: configuration completeness is not service health.",
+      "Runtime/Service Health: only a real probe may be called healthy; unprobed services remain NOT_CONNECTED/HOLD.",
+      "ProductionRun/Runner/Receipt: recorded task state, runner liveness and receipt are distinct.",
+      "Each item should expose object, state, update time, source and error/recovery information; UNKNOWN must not be converted to failure or success."
+    ],
+    "conclusion": "The three-layer design and honest HOLD semantics are complete. The current screen-level contract is sufficient to identify the missing per-run diagnostic and receipt projection; no new design classification is required for this capability."
+  },
+  "engineering_evidence": {
+    "ui": {
+      "path": "apps/web/app/admin/ExecutionReadiness.tsx",
+      "blob_sha": "ad12f55cff1ad85c46c7a3115a2960fa552fe303",
+      "findings": [
+        "Manual refresh, loading/error state and checked_at are present.",
+        "Configuration readiness is explicitly labelled CONFIGURATION ONLY and is not presented as health.",
+        "Only database select 1 is shown as a real health probe; Provider, Runner, private Storage and WATCH consumer are explicitly NOT_CONNECTED/HOLD with reasons.",
+        "ProductionRun is shown only as aggregate RUNNING/HOLD/FAILED/PASS counts, oldest RUNNING start, latest start and latest finish; no per-run detail, filters, error/receipt links or recovery actions are displayed.",
+        "Migration ledger is shown as a row count and note only."
+      ]
+    },
+    "runtime_module": {
+      "path": "apps/web/lib/admin-platform-runtime.ts",
+      "blob_sha": "d6a918946f5db85d16142aec41a86e9dec70a1b5",
+      "findings": [
+        "buildPlatformRuntime composes configuration, a real database select 1 probe, production_runs aggregate and migration-ledger count.",
+        "NOT_CONNECTED_SERVICES honestly holds Provider, Runner, private Storage and WATCH consumer because no genuine health source exists.",
+        "readTaskExecution reads only counts and timestamps from control.production_runs; it does not read individual run metadata, receipts, failure causes or Runner heartbeat.",
+        "readMigrationLedger reads count(*) only and explicitly says equality with supabase/migrations must be compared separately."
+      ]
+    },
+    "apis": {
+      "metrics": {
+        "path": "apps/web/app/api/admin/metrics/route.ts",
+        "blob_sha": "e01690d1cd9e9566e8941429030381f4552881dc",
+        "finding": "Operator-only; returns platform_runtime plus unrelated work/publication/asset/research-task counts."
+      },
+      "jobs": {
+        "path": "apps/web/app/api/admin/jobs/route.ts",
+        "blob_sha": "05ff6efa2fc974fdc9f2fb4307e806e919b87c89",
+        "finding": "Operator-only; returns only the latest 50 run_id/status/current_stage/started_at rows. No pagination, filtering, finished_at, error/metadata, receipt join or detail endpoint."
+      },
+      "ui_usage": "AdminWorkbench contains ExecutionReadiness but no /api/admin/jobs call; the only jobs route is not integrated into the runtime UI."
+    },
+    "production_deployment_parity": {
+      "production_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+      "deployed_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "same_blob_files": [
+        {
+          "path": "apps/web/app/admin/ExecutionReadiness.tsx",
+          "blob_sha": "ad12f55cff1ad85c46c7a3115a2960fa552fe303"
+        },
+        {
+          "path": "apps/web/lib/admin-platform-runtime.ts",
+          "blob_sha": "d6a918946f5db85d16142aec41a86e9dec70a1b5"
+        },
+        {
+          "path": "apps/web/app/api/admin/metrics/route.ts",
+          "blob_sha": "e01690d1cd9e9566e8941429030381f4552881dc"
+        },
+        {
+          "path": "apps/web/app/api/admin/jobs/route.ts",
+          "blob_sha": "05ff6efa2fc974fdc9f2fb4307e806e919b87c89"
+        },
+        {
+          "path": "apps/web/app/admin/AdminWorkbench.tsx",
+          "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+        }
+      ],
+      "conclusion": "The relevant current-main files are byte-identical to the latest READY production deployment checked. The diagnostic gap is not explained by an undeployed code change."
+    }
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_on": "2026-12-26; exact SQL execution timestamp not returned",
+    "production_runs": {
+      "total": 154,
+      "status_counts": {
+        "RUNNING": 68,
+        "HOLD": 55,
+        "FAILED": 16,
+        "PASS": 15
+      },
+      "running": {
+        "count": 68,
+        "unfinished": 68,
+        "no_metadata": 68,
+        "oldest_started_at": "2026-11-07T08:01:46.964Z",
+        "newest_started_at": "2026-11-13T06:58:56.770Z",
+        "current_stage_null": 67,
+        "current_stage_D00": 1,
+        "note": "These are database rows with status RUNNING, not proof that a Runner process is currently alive. Runner heartbeat is NOT_CONNECTED/HOLD."
+      },
+      "metadata_keys_by_status": {
+        "FAILED": {
+          "with_metadata": 3,
+          "m5_reconciliation": 2
+        },
+        "HOLD": {
+          "with_metadata": 28,
+          "m5_terminal": 17,
+          "m5_reconciliation": 11,
+          "cloud_dispatch": 17,
+          "cloud_dispatch_uncertain": 4
+        },
+        "PASS": {
+          "with_metadata": 9,
+          "m5_terminal": 2,
+          "m5_reconciliation": 7,
+          "cloud_dispatch": 2
+        },
+        "RUNNING": {
+          "with_metadata": 0,
+          "m5_terminal": 0,
+          "m5_reconciliation": 0,
+          "cloud_dispatch": 0
+        }
+      },
+      "latest_started_at_by_status": {
+        "FAILED": "2026-11-14T06:34:53.022Z",
+        "HOLD": "2026-12-22T10:13:41.040Z",
+        "PASS": "2026-12-23T10:48:09.487Z",
+        "RUNNING": "2026-11-13T06:58:56.770Z"
+      },
+      "latest_finished_at_by_status": {
+        "FAILED": "2026-11-18T05:24:48.378Z",
+        "HOLD": "2026-12-22T10:13:47.936Z",
+        "PASS": "2026-12-23T12:05:35.190Z",
+        "RUNNING": null
+      },
+      "schema_columns": [
+        "run_id",
+        "research_intent",
+        "scope",
+        "execution_mode",
+        "status",
+        "current_stage",
+        "started_at",
+        "finished_at",
+        "metadata",
+        "architecture_generation"
+      ],
+      "missing_explicit_columns": [
+        "runner_heartbeat_at",
+        "error_code",
+        "receipt_id",
+        "updated_at"
+      ]
+    },
+    "receipt_sources": {
+      "studio_execution_receipts": {
+        "total": 51,
+        "accept_as_candidate": 48,
+        "hold": 3,
+        "hold_with_error_code": 3,
+        "columns": [
+          "receipt_id",
+          "delegation_id",
+          "attempt_no",
+          "request_hash",
+          "result_hash",
+          "result_manifest",
+          "candidate_refs",
+          "acceptance_state",
+          "actual_provider",
+          "actual_engine_version",
+          "started_at",
+          "finished_at",
+          "cost",
+          "currency",
+          "cost_confidence",
+          "error_code",
+          "created_at"
+        ],
+        "no_production_run_id_column": true
+      },
+      "public_study_asset_receipts": {
+        "total": 752,
+        "columns": [
+          "receipt_id",
+          "task_id",
+          "kind",
+          "stage",
+          "tool_id",
+          "cost",
+          "output_locator",
+          "status",
+          "payload",
+          "created_at"
+        ],
+        "no_production_run_id_column": true
+      },
+      "public_research_events": {
+        "total": 581,
+        "columns": [
+          "id",
+          "task_id",
+          "stage",
+          "event",
+          "payload",
+          "created_at"
+        ],
+        "no_production_run_id_column": true
+      },
+      "conclusion": "Separate receipt/event stores exist, but the Admin runtime projection and jobs API do not correlate them to control.production_runs. Do not assume these are interchangeable receipt domains."
+    },
+    "migration_ledger": {
+      "production_rows": 65,
+      "latest_production_version": "20261224120000",
+      "repository_sql_files": 141,
+      "repository_timestamped_sql_files": 99,
+      "db_versions_not_found_in_current_timestamped_repo_files": 31,
+      "timestamped_repo_files_not_in_db_ledger": 65,
+      "latest_shared_version": "20261224120000",
+      "conclusion": "The UI exposes only count=65. Version-level comparison shows a reconciliation difference, but the mismatched historical filenames may include renamed/retired migrations; do not label all 65 as unapplied or all 31 as invalid without a migration-history reconciliation."
+    }
+  },
+  "runtime_observation": {
+    "vercel_runtime_logs_query": "/api/admin/metrics",
+    "window_utc": "2026-12-26T03:05:31.549Z to 2026-12-26T03:35:31.549Z",
+    "result": "No logs found for the specified criteria.",
+    "limitation": "This only means no matching records were returned in that 30-minute window; it does not prove no user accessed the feature."
+  },
+  "root_cause": {
+    "design": "No design gap identified for the three-layer platform runtime observation contract. Configuration/health/task-execution are explicitly separated; unprobed services remain HOLD.",
+    "engineering": "E partial: Admin displays only aggregate production_run counts and timestamps. The jobs API is not wired to the UI and itself returns only 50 basic fields without filters, detail, failure causes, receipt linkage or recovery context. The platform runtime projection does not correlate production_runs with existing execution receipts/events. The migration ledger is a count only and does not surface version reconciliation. No new incident store is authorized.",
+    "data": "154 production_runs include 68 unfinished RUNNING rows, all with empty metadata; 67 lack current_stage. There are separate execution receipt/event tables but no explicit production_run_id relation. Migration ledger has 65 rows versus 99 timestamped migration files; latest shared version matches, but historical differences require reconciliation.",
+    "production": "Real Operator browser/HTTP E2E for manual refresh, three-layer status, individual stale/failed/HOLD run inspection, receipt correlation and migration mismatch display remains NOT_VERIFIED. Relevant deployed code matches main."
+  },
+  "boundaries": [
+    "Do not call DB status RUNNING proof of active Runner process; Runner health remains HOLD without heartbeat.",
+    "Do not mark Provider/Runner/Storage/WATCH healthy from configuration or unrelated DB probes.",
+    "Do not treat 65 migration ledger rows versus 99 files as 65 unapplied migrations; reconcile exact versions and rename history first.",
+    "Do not create Incident/RecoveryAttempt/exception archive schema, migration, RLS/GRANT or second recovery service.",
+    "Use existing production_runs, execution receipts/events, migration ledger and current APIs only where exact relationships can be proven; unresolved relations remain UNKNOWN/HOLD.",
+    "No production runtime, provider, cost, deployment, database or permissions writes were performed."
+  ],
+  "changes_made": "Read-only audit evidence only; no code, production data, Schema/Migration, RLS/GRANT, Runtime or deployment changes."
+}
