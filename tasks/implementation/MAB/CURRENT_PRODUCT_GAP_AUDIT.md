@@ -768,7 +768,7 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 ## A16唯一当前断点（2026-12-26｜V1.127）
 
-- 最近核验main基线：`f096100c884a513fde09c2e2b2ae6f7526aebe30`；本轮已连续写入ADM-002独立证据、综合报告V1.127及根目录CURRENT状态，写入后HEAD待最终回读验证。
+- ADM-002代码与设计证据核验基线：`f096100c884a513fde09c2e2b2ae6f7526aebe30`。本轮已写入独立证据、综合报告V1.127、根目录CURRENT及本唯一状态入口；随后逐项从main回读确认内容与Blob SHA，最近一次回读时main HEAD为`ba060a434733af462dc968c29bbe811766ea3d96`。
 - ADM-002《待治理工作队列》能力级根因已裁定：设计依据完整；工程根因 `E_ENGINEERING_UNKNOWN_RESULT_RECONCILIATION_GAP`。前端未提交expected_version/evidence_refs；每次新建幂等键；网络异常没有未知结果对账。API已有相应参数支持，故责任定位于前端接线与恢复路径。
 - ADM-002证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-002-20261226.json`。不重复ADM-029四队列根因；Agent task-bound ledger仍HOLD。
 - 当前累计247/308（238详细、9待补叙述、61待裁定）；关系289/308（19待核）；Mapping首轮40/40、最终PASS 0/40；40WP独立复核与真实用户完整旅程未完成。
