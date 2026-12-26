@@ -1,0 +1,127 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "bab0775e6f0e923d81acf27eb0ff529b0badb1e3",
+  "capability": {
+    "id": "ADM-017",
+    "name": "失效与依赖影响查看",
+    "user_outcome": "Operator在某个Source/AssetRevision/DependencyRef/Rights/资格发生变化或失效时，能够查看受影响的WorkRevision、PublishedPointer、消费者和后续治理任务；每条影响关系绑定精确对象与Revision、依赖边、权利/资格状态、Actor/authority/decision/reason/evidence/time，并能区分已确认影响、未知依赖和未评估状态，不能将无记录显示为“无影响”。"
+  },
+  "verdict": "D2_IMPACT_CLOSURE_RULES_INCOMPLETE_AND_E3_IMPACT_ASSESSMENT_SERVICE_READ_MODEL_MISSING",
+  "root_cause_type": [
+    "D2_TRANSITIVE_DEPENDENCY_IMPACT_CLOSURE_AND_COMPLETENESS_RULES_UNDERSPECIFIED",
+    "E3_IMPACT_ASSESSMENT_DOMAIN_SERVICE_SNAPSHOT_AND_READ_MODEL_NOT_IMPLEMENTED",
+    "E1_ADMIN_IMPACT_ASSESSMENT_VIEW_EXPLICITLY_NOT_CONNECTED",
+    "WP_OWNERSHIP_NOT_ASSIGNED_IN_CURRENT_G2_PACKAGE"
+  ],
+  "design_review": {
+    "b3": "V1.73 §3.5 A-02; §11.6.11 STC03-A05",
+    "api": "API_TOOL_CONTRACT §10.5",
+    "data": "KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT §20",
+    "conclusion": "设计已明确ImpactAssessment是独立Admin治理对象；引用变化的AssetRevision/SourceRef/DependencyRef/Rights/qualification，并关联受影响WorkRevision/PublishedPointer和后续GovernanceTask；每项治理决定需Actor/authority/target object@revision/decision/reason/evidence_refs/policy_version/idempotency/time。足以要求最小ImpactAssessment对象和只读投影。尚缺完整传递依赖闭包算法、未知/循环/断链、作用域/消费者、重评和完整性验收，属于D2设计缺口。"
+  },
+  "mapping_trace": {
+    "direct": [
+      "A-02"
+    ],
+    "context": [
+      "M5-01",
+      "S-03"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "B3 §3.5 A-02 explicitly includes ImpactAssessment and §11.6.11 STC03-A05 owns knowledge asset impact analysis; M5-01/S-03 provide dependency/source truth."
+  },
+  "wp_trace": {
+    "professional_responsibility": "STC-03 / STC03-A05 / H-01",
+    "current_wp_owner": "NOT_ASSIGNED",
+    "finding": "WP-G1G2-02 formal eight-capability scope excludes ADM-017; no existing MAB WP assignment found. Do not invent or create a new WP during A16 audit; preserve as an A18 responsibility-allocation item.",
+    "evidence": "tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md",
+    "blob_sha": "ef5d800bc5f86c237e39831bb4b4a5237a21a4a0"
+  },
+  "implementation": {
+    "admin_ui": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "finding": "AdminWorkbench风险项仅只读汇总control.invalidation_events计数/blocked/unknownDependency；ImpactAssessment面板明确写明“影响评估无领域服务（A-05/H-01）”，状态NOT_CONNECTED。"
+    },
+    "admin_overview": {
+      "path": "apps/web/lib/admin-overview.ts",
+      "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982",
+      "finding": "只读读取control.invalidation_events并聚合总量、BLOCKED与未知依赖；没有计算受影响WorkRevision/PublishedPointer/消费者/治理任务的ImpactAssessment对象。"
+    },
+    "invalidation_api": {
+      "path": "apps/web/app/api/admin/rights/invalidate/route.ts",
+      "blob_sha": "31ed334f976e107d0308de9d63e2aa5656713cb8",
+      "finding": "现有入口处理精确权利失效/阻断动作，不是依赖影响分析或影响快照服务。"
+    },
+    "data_sources": {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "finding": "AssetRevision有source_refs/dependency_refs，UseEvent有consumer/purpose/action/rights_decision_ref；这些是直接依赖和消费事实来源，尚未汇合成ImpactAssessment。"
+    },
+    "api_contract": {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9b5a6d95efdc9ee92b2a49658f",
+      "locator": "§10.5",
+      "finding": "明确Admin逻辑操作包含ImpactAssessment；每个决策记录Actor/authority_ref/target object@revision/decision/reason/evidence_refs/policy_version/idempotency_key/time。"
+    },
+    "lifecycle_contract": {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7",
+      "locator": "§20",
+      "finding": "ImpactAssessment引用变化的AssetRevision/SourceRef/DependencyRef/Rights/资格状态，关联受影响WorkRevision/PublishedPointer及后续治理任务；资产依赖或权利变化先执行现有失效/阻断规则。"
+    }
+  },
+  "verification_limits": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RECHECKED",
+    "owner_browser": "NOT_RUN",
+    "scope": "Read-only; no code/schema/permissions/production data changed."
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.5 A-02; §11.6.11 STC03-A05"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9b5a6d95efdc9ee92b2a49658f",
+      "locator": "§10.5 Admin治理接口"
+    },
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7",
+      "locator": "§20 B0.3 Admin治理对象与知识资产生命周期的引用边界"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "locator": "risk panel and ImpactAssessment NOT_CONNECTED"
+    },
+    {
+      "path": "apps/web/lib/admin-overview.ts",
+      "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982",
+      "locator": "control.invalidation_events summary"
+    },
+    {
+      "path": "apps/web/app/api/admin/rights/invalidate/route.ts",
+      "blob_sha": "31ed334f976e107d0308de9d63e2aa5656713cb8",
+      "locator": "per-right invalidation route"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "locator": "source_refs/dependency_refs/UseEvent"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md",
+      "blob_sha": "ef5d800bc5f86c237e39831bb4b4a5237a21a4a0",
+      "locator": "§1—§2; scope excludes ADM-017"
+    }
+  ]
+}

@@ -4352,7 +4352,7 @@
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
       "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED"
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED"
     },
     {
       "capability_id": "ADM-019",
