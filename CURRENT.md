@@ -2,9 +2,9 @@
 
 ## 独立只读审计｜当前有效产品设计与真实工程实现差距
 
-**A01—A15原审计已完成；A16按Owner批准的方案C持续执行。V1.82 §10.6.108：141/308项已有裁定（132项详细裁定、9项历史叙述待补、167项待裁定）；40项Mapping首轮40/40、最终PASS 0/40；40个WP及全平台真实用户旅程最终复核未完成。HOM-001价值表达静态基线已实现，Live合法知识卡仍未接通，历史生产证据HOLD保持。下一唯一能力断点HOM-002。**
+**A01—A15原审计已完成；A16按Owner批准的方案C持续执行。V1.83 §10.6.109：142/308项已有裁定（133项详细、9项历史叙述待补、166项待裁定）；40项Mapping首轮40/40、最终PASS 0/40；40个WP及全平台真实用户旅程最终复核未完成。HOM-002真实策展入口缺显式Demo动作并在加载时显示空态；旧生产证据HOLD保持。下一唯一能力断点HOM-007。**
 
-- **唯一当前有效综合审计报告：[V1.82](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+- **唯一当前有效综合审计报告：[V1.83](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 - 审计状态与唯一续接入口：[CURRENT_PRODUCT_GAP_AUDIT.md](tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md)
 - V0.5、V0.6、V0.7、V0.8、V0.9及V1.0—V1.49均保留为历史事实/规则/定位来源，不再作为并列当前有效成果。
 - 当前判断：A01高层设计主干具备；A02存在系统设计总承接缺口；A03/A04/A06/A08/A13按具体合同区分设计与工程责任；A05/A09/A10/A11/A12/A14/A15保留各自定点设计补齐和/或工程验证事项。A01—A15完整问题登记统一见V1.0第9章；A16既有事实与证据见V1.18继承的V1.17历史成果：308项当前B3 V1.73定位首轮重建完成，198项稳定ID锚点、2项精确章节定位、108项待重建；40个WP卡面状态40/40重建完成（8整卡准出、32限制性整卡准出）；109/308个唯一能力ID根因已裁定，并取得当时Supabase生产只读快照；阶段1新增9项独立裁定（MOH-010、STD-006、STD-B01—B06、STD-R03），累计118/308、余190项；40项Mapping当时0/40全量通过。上述已完成成果全部继承、不重做。余190项能力根因、40项Mapping关系/验收及跨组复核仍须完成，但不再按旧线性顺序推进；新审计主线及执行规则见V1.18第10.6.18节。
@@ -17,7 +17,7 @@
 
 ## 当前断点
 
-**A16当前审计断点（2026-12-26；main HEAD核验起点 `5ae5c306da0758e48fdc4a4b18e0338e05931daa`）：** 唯一综合报告V1.82 §10.6.108。能力根因141/308（132详细、9待补叙述、167待裁定）；Mapping首轮40/40、最终PASS 0/40；WP最终独立复核未完成。HOM-001首屏价值静态呈现具备，当前部署九个相关文件SHA与main一致，Live知识卡未接通属共享E缺口；历史触发HOLD保持。下一项唯一能力断点：**HOM-002**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-001-20261226.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。
+**A16当前审计断点（2026-12-26；main HEAD核验起点 `7f477d6a4cd377dba194a3d3945b6528b3bf5e77`）：** 唯一综合报告V1.83 §10.6.109。142/308（133详细、9待补叙述、166待裁定）；Mapping首轮40/40、最终PASS 0/40；40WP最终独立复核未完成。HOM-002确认无合格内容时未显式提供Demo入口，加载未完成也显示空态；Live知识卡共享E缺口和历史HOLD保持。下一项：**HOM-007**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。
 
 
 **A16历史审计断点（2026-12-25；main HEAD核验起点 `6d495cb2727745118e2723e008cd6cd25ef82a75`）：** 唯一综合报告V1.80 §10.6.106。308项能力根因裁定139/308（130项详细裁定、9项历史叙述待补、169项待裁定）；40项Mapping首轮子责任核验40/40、最终PASS 0/40；40个WP独立状态复核未完成。HOM-011确认HOME Live源端与EXP目标对象重核/ContextEnvelope未汇合；WP-G4-03仅拥有源端，目标端WP责任待最终追溯。下一项唯一能力断点：**HOM-016**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。A16只读审计不绕过G5或制造Live对象；继续按308母表顺序执行。

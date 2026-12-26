@@ -1,0 +1,258 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-002",
+  "capability_name": "策展式知识世界入口",
+  "audited_at": "2026-12-26",
+  "source_head": "7f477d6a4cd377dba194a3d3945b6528b3bf5e77",
+  "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_CURATED_ENTRY_WITHOUT_KNOWLEDGE_CARDS_AND_EXPLICIT_DEMO_ENTRY; LOADING_MISREPRESENTED_AS_EMPTY; HISTORICAL_HOLD_RETAINED",
+  "root_cause_type": "ENGINEERING_MISSING_CONTEXTUAL_EXPLICIT_DEMO_ENTRY_AND_LOADING_STATE; SHARED_LIVE_FEED_PROJECTION_GAP; HISTORICAL_TRIGGER_EVIDENCE_UNAVAILABLE",
+  "final_adjudication": true,
+  "acceptance_status": "PARTIAL_WITH_CONFIRMED_ENGINEERING_GAPS_AND_HISTORICAL_PRODUCTION_HOLD",
+  "user_behavior": "普通用户打开HOME直接进入连续策展世界，默认漫游全部、可切换六专题、控制漫游/暂停/手动/键盘、选聚焦内容继续真实探索；无合法Live知识内容时保留舞台并明确告知、提供显式进入演示体验动作。不得把等待、失败、HOLD伪装为确认空态或把Demo当Live。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE_WITHIN_CURATED_ENTRY_SCOPE",
+    "requirements": [
+      "B3 §11.3、§11.3.2/3：根入口不是门户，连续横向多尺度轨道、六专题+总览，真实卡片对象身份清晰，用户控制。",
+      "§11.3 L496：无合格Live内容保留完整舞台和诚实空态，并显式提供“进入演示体验”；不能自动切换。",
+      "§11.3.4/7：27 Demo fixture仅模拟，Live G5/rights/TypedRef@revision/source/evidence、真实DOM与资格验收；H-01 §6.1无资格/数据安全空态、恢复重读读模型。",
+      "G-05共用加载/空态/错误/恢复要求；已有独立Demo路由、统一DemoSession，非新业务权限或数据结构。不允许引入无资格内容或额外真源。"
+    ],
+    "design_gap_found": false,
+    "references": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "scope": "§11.3 L478—496、§11.3.1—7、H-01 §6.1, §13.3"
+      },
+      {
+        "path": "tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md",
+        "blob_sha": "5e9fc3d0cf07734751d689bb90d54283a62da588",
+        "scope": "§23.2—24.6，§27.4"
+      },
+      {
+        "path": "tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html",
+        "blob_sha": "77738a04b25a8364194adddf17a571eaefe88ce3",
+        "scope": "签收HOME V0.3"
+      },
+      {
+        "path": "tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html",
+        "blob_sha": "0102249b419409ee6696347db81ce9527b0e9435",
+        "scope": "R4内嵌home-source"
+      },
+      {
+        "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md",
+        "blob_sha": "3b547f57952cb9bf028a15120a88713ace5f2e6e",
+        "scope": "§1—6/§9"
+      },
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536",
+        "scope": "§3.1—3.3"
+      }
+    ]
+  },
+  "historical_hold": {
+    "status": "HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION_RETAINED",
+    "why": "原矩阵85：历史触发原窗口缺Vercel日志/Log Drain、候选DB未映射Production、无能力级链；79：G-02关系明确，不代表真实请求/Runtime/终态。后续Batch13演示和真实公开作品测试不能替代原窗口。",
+    "references": [
+      {
+        "path": "tasks/results/MAB/MAB_第三步剩余问题最终处置矩阵_20261216_V0.1.csv",
+        "blob_sha": "962d474567b5123fa6746ed92c71dfd64f640776",
+        "scope": "HOM-002两行"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv",
+        "blob_sha": "16fc88c4fc282ce3c9bf72d5bf652626e725fbdf",
+        "scope": "HOM-002 CSV row28"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十八批1项施工准入核验报告_20261217_V0.1.md",
+        "blob_sha": "93c182db209d51a7bc31d8ef23e968cb88915d3a",
+        "scope": "第28批§1—4"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第四步全平台补充_第二批B_G5资格与Studio正式发布审查明细_20261214_V1.0.md",
+        "blob_sha": "252198e5692f1a06198bb2850cd02cb596e455c1",
+        "scope": "L110"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+        "scope": "HOM-002策略行"
+      }
+    ]
+  },
+  "engineering": {
+    "implemented": "HomeDiscoveryStage初始化默认roam-all、六专题Dock、连续轨道、CARD_PATTERN多尺度、rAF、暂停/左右控制与键盘；Demo时使用27 fixtures，显式Demo身份，Live action只返回六主题摘要/状态和独立作品；Live空态不注入Demo。/demo独立路由与DemoEntry可供显式进入；About帮助页中有该链接。",
+    "confirmed_gaps": [
+      {
+        "id": "HOM002-E-01",
+        "type": "E",
+        "finding": "无合格Live知识卡的实际HOME舞台空态没有显式「进入演示体验」操作。HomeDiscoveryStage L619—634仅mark和状态文案，L650—699只有漫游/视角按钮；GlobalNav、GlobalFooter、MobilePrimaryNav无/demo入口；/about帮助页有/demo链接，但用户须另行发现帮助页，不能满足B3 §11.3 L496在HOME空态显式提供入口要求。",
+        "responsibility": "H-01入口/空态 recoverable next action，H01-SR01/SR14；与HOM-016逐专题状态不同，不重复登记。应复用现有/demo与DemoEntry，不新建Demo系统。",
+        "evidence": [
+          {
+            "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+            "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+            "scope": "L619—699"
+          },
+          {
+            "path": "apps/web/app/components/GlobalNav.tsx",
+            "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+            "scope": "GlobalNav完整源码"
+          },
+          {
+            "path": "apps/web/app/components/GlobalFooter.tsx",
+            "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e",
+            "scope": "真实Footer只有about/help/rights/privacy"
+          },
+          {
+            "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+            "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1",
+            "scope": "固定五项移动导航"
+          },
+          {
+            "path": "apps/web/app/demo/page.tsx",
+            "blob_sha": "b2494bcddc5ec354157273f0bd3c5a782acadbbf",
+            "scope": "现有/demo路由"
+          },
+          {
+            "path": "apps/web/app/demo/DemoEntry.tsx",
+            "blob_sha": "22817503214f5fecae2e5c7fc2ceed8a62e11e3c",
+            "scope": "DemoEntry真实显式进入"
+          },
+          {
+            "path": "apps/web/app/about/page.tsx",
+            "blob_sha": "627043dcad7505a3dea24f7475f2ffbbcc8acf67",
+            "scope": "帮助中的间接/demo链接"
+          }
+        ]
+      },
+      {
+        "id": "HOM002-E-02",
+        "type": "E_SHARED",
+        "finding": "首次加载状态会被伪装为空。L138初始dataMode=loading；L141 liveStatus=empty，L143 liveCards=[]；L147 liveFeedSettled=false仅用于返回焦点恢复（L369/395），L620—633未判断loading/未settled，首个网络读取未完成即可能显示「暂无通过资格的内容」。公开作品区反而有loading显式状态，知识舞台没有。该证据为确定源码分支，不声称已测量生产闪现时间。",
+        "responsibility": "H-01入口与G-05共享加载合同；与HOM-016逐专题UI根因同属状态展示但不是同一个缺口，最终根因归并时按共同服务/组件责任处理。",
+        "evidence": [
+          {
+            "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+            "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+            "scope": "L138—147、183—219、369/395、619—634、775—786"
+          }
+        ]
+      },
+      {
+        "id": "HOM002-SHARED",
+        "type": "E_DEPENDENCY",
+        "finding": "Live action无知识卡数组；setLiveCards([])导致所有视角只能切换标题而无合法对象供实际漫游。已在HOM-003/004/009独立裁定，HOM-002不重复根因；HOM-001价值表达同样消费。",
+        "responsibility": "G-02供给和H-01消费；WP-G4-01正式主核能力。"
+      }
+    ],
+    "data_permissions": "只读合法G5/rights，Demo明确入口复用独立session、无需新DB/Schema/RLS/GRANT；当前缺证不允许新造生产触发。已有Batch13 G5 visual_stage 0仅历史时点。",
+    "evidence": [
+      {
+        "path": "apps/web/app/page.tsx",
+        "blob_sha": "1b561bc6159cfb93dd0c90d52fb0082cd4cca51d",
+        "scope": "root"
+      },
+      {
+        "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+        "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+        "scope": "mode, default, scroll, perspective, stage"
+      },
+      {
+        "path": "apps/web/app/actions/home-feed.ts",
+        "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+        "scope": "six-topic read and separate publishedWorks"
+      },
+      {
+        "path": "apps/web/lib/home-perspectives.ts",
+        "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43",
+        "scope": "seven perspectives"
+      },
+      {
+        "path": "apps/web/app/components/DemoModeBanner.tsx",
+        "blob_sha": "42757284482cb68f33dfc78312c086e3ad83f4fa",
+        "scope": "Demo banner only after active"
+      },
+      {
+        "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+        "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a",
+        "scope": "DemoSession isolation"
+      },
+      {
+        "path": "tests/e2e/stc02-home-discovery.spec.ts",
+        "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b",
+        "scope": "defined E2E; no positive Live knowledge, empty→demo explicit action or pending→settled check"
+      }
+    ]
+  },
+  "mapping": {
+    "primary": "H-01",
+    "direct_edges": [
+      "H-01",
+      "G-02"
+    ],
+    "subresponsibilities": [
+      "H01-SR01 HOME入口",
+      "H01-SR02六专题",
+      "H01-SR03 Demo",
+      "H01-SR04轨道",
+      "H01-SR14诚实空态"
+    ],
+    "context": "G-05加载、异常及恢复状态；H-02控制/锚点作为相邻责任独立审计。",
+    "references": [
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+        "scope": "HOM-002 direct edges"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+        "blob_sha": "9e697a1523b96c7139424dd74fd525d3dfa906b2",
+        "scope": "H01-SR01—04/SR14"
+      }
+    ]
+  },
+  "wp_responsibility": {
+    "unique_wp": null,
+    "status": "NO_ACTIVE_UNIQUE_WP_HISTORICAL_HOLD_ONLY; NEW_CONFIRMED_GAPS_REQUIRE_RESPONSIBILITY_ASSIGNMENT_AT_A18_NOT_PREMATURE_CONSTRUCTION",
+    "historical_hold_carrier": "WP-G4-01仅继承生产证据限制，不把HOM-002追加到已签收WP主核。",
+    "related_wp": "WP-G4-01承接HOM-003/004/009/010/016的实际Live投影和状态；H-01入口空态新增E缺口尚无现行主动WP责任。",
+    "references": [
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+        "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+        "scope": "明确排除HOM-001/002主动施工"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97",
+        "scope": "历史独立复核边界"
+      }
+    ]
+  },
+  "production": {
+    "alias": "mohen-agent-2-0.vercel.app",
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "current_source_verified_by_hom001": "7f477d6a4cd377dba194a3d3945b6528b3bf5e77: all nine relevant blobs equal current main; current commit changes audit docs only",
+    "source_manifest": {
+      "path": "tasks/results/MAB/STC06_BATCH20_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "943f735659edc849288e5e8e8b4f26d0286bda98",
+      "scope": "deployed files exact"
+    },
+    "prior_browser": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "scope": "B5 Live empty/Demo banner 0, E1 six topic selection, E2 320px, H1 Demo27/zero Live, Z1 no error. Does not verify entry link, LOADING, positive G5 knowledge browsing."
+    },
+    "current_new_browser": "NOT_RUN; no production app trigger/request created during this audit"
+  },
+  "D_E": {
+    "D": "无确认设计缺失；B3明确HOME空态显式演示入口、状态/权限/数据、恢复和验收。",
+    "E": "HOM002-E-01入口缺失；HOM002-E-02待加载却显示空态（共享状态责任）；G-02/Home逐卡投影未接通为既有根因，不重复计。历史HOLD仍存，不据此授权设计/工程修改。"
+  },
+  "closure": "仅在A18统一责任和施工授权后修复：HOME无合法Live卡时显式导航至既有/demo、用户主动选择，加载中与空/错误/HOLD状态分离；验证正常、无资格、读取失败/恢复和返回Live；真实逐卡输入依赖G-02；历史触发只能使用原窗口归档。"
+}

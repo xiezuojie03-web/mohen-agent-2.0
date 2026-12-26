@@ -260,5 +260,18 @@
     }
   ],
   "verdict": "R4_DEMO_STAGE_AND_27_FIXTURES_PRESENT; HOM010_PUBLIC_WORK_CARD_PRODUCTION_VERIFIED_AS_SEPARATE_MINIMAL_PROJECTION; LIVE_G5_KNOWLEDGE_CARDS_AND_PRESENT_CONNECTIONS_NOT_CONNECTED; HOM016_PER_TOPIC_STATUS_DETAIL_DISCARDED; HOM006_007_DESIGN_ONLY; HOM001_002_PRODUCTION_EVIDENCE_HOLD",
-  "next": "Continue H-02 sub-responsibility audit; keep H-01 live G5 card feed, present_connections, per-topic state and WP trace gaps open."
+  "next": "Continue H-02 sub-responsibility audit; keep H-01 live G5 card feed, present_connections, per-topic state and WP trace gaps open.",
+  "a16_capability_adjudication_addendum": {
+    "as_of": "2026-12-26",
+    "source_head": "7f477d6a4cd377dba194a3d3945b6528b3bf5e77",
+    "mapping_status_retained": "PARTIAL_WITH_FINDINGS; first pass snapshot retained",
+    "HOM001": {
+      "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-001-20261226.json",
+      "conclusion": "Static value expression exists; no independent D/root FE gap; shared Live projection/present connections and historical HOLD retained."
+    },
+    "HOM002": {
+      "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json",
+      "conclusion": "H01-SR01/SR14: confirmed new E gap explicit /demo action absent from HOME Live empty stage; loading rendered as EMPTY, despite B3 contract; existing about→/demo route only indirect. HOLD stays; no active WP. G-02 shared data gap unchanged."
+    }
+  }
 }
