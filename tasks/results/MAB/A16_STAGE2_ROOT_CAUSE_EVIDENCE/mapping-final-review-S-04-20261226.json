@@ -1,0 +1,502 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "source_head": "c184636991dcdfb36fb70476d09ee02e3fc7aeea",
+  "mapping": "S-04",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "product_pass": false,
+  "source_files": [
+    {
+      "path": "AGENTS.md",
+      "sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+    },
+    {
+      "path": "CURRENT.md",
+      "sha": "88309cd396382273c69430592da68b9b9d16a308"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "tasks/implementation/MAB/PLAN.md",
+      "sha": "53dc039b490f81c27bf9efc83575bff392551bf2"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+      "sha": "3c7844fe6aaba37ac99fe835ba01c72e9ae7a726"
+    },
+    {
+      "path": "tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md",
+      "sha": "48ec8dfc6f95eea1fdda9019f598680272c6a48b"
+    },
+    {
+      "path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+      "sha": "8f98beeb8e4acc4f4c7cbc1dd55d2ada37c7c8cd"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-04-20261225.json",
+      "sha": "0dc8588c9658f5c1026f93487f2fb662e2b2a05f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-08-20261226.json",
+      "sha": "c478c0fc87c800313998839211be0728749569cb"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    },
+    {
+      "path": "specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md",
+      "sha": "1d7a3fdb46302a3c6607bc47ced424a6c1f347e3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "sha": "43f11913770147b9eb2523e2c114a32f68774a7f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv",
+      "sha": "16fc88c4fc282ce3c9bf72d5bf652626e725fbdf"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/route.ts",
+      "sha": "45582f76de5b97a16d11161023d1c3ce7a9fcbb5"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/restore/route.ts",
+      "sha": "6e89f402b9bd97db463806a1b101b1938bffdd0a"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/rewrite-beat/route.ts",
+      "sha": "809630bef4547f33f3764c0866e276870f141384"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+      "sha": "b46dd617f21d4af9ba22445b750313af14176693"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/media-selection/route.ts",
+      "sha": "089e35df72526e89f3212539570cade242a31073"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    }
+  ],
+  "relations": {
+    "mapping_id": "S-04",
+    "title": "DirectorPlan、研究Snapshot、WorkRevision、CAS与恢复",
+    "direct_capability_ids": [
+      "STD-C02",
+      "STD-C03",
+      "STD-C05",
+      "STD-C08",
+      "STD-C10",
+      "STD-C12",
+      "STD-C14",
+      "STD-D02",
+      "STD-D03",
+      "STD-D05",
+      "STD-C01",
+      "STD-C04",
+      "STD-C07",
+      "STD-C11",
+      "STD-D01",
+      "STD-D04",
+      "STD-D06",
+      "STD-D07",
+      "STD-C06",
+      "STD-C09",
+      "STD-C13",
+      "STD-D08",
+      "AST-009",
+      "AST-011"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-020",
+      "KNO-021",
+      "STD-009",
+      "STD-B05",
+      "STD-R16",
+      "ADM-007",
+      "GAT-009",
+      "AST-015"
+    ],
+    "direct_count": 24,
+    "context_or_dependency_count": 8,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "unique_wp_coverage": [
+    {
+      "id": "STD-C02",
+      "wp": "WP-G1-02",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "category": "定点整改",
+      "batch_blob": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "name": "导演方案比较",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C03",
+      "wp": "WP-G1-02",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "category": "定点整改",
+      "batch_blob": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "name": "H2导演判断",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C01",
+      "wp": "WP-G1-02",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "category": "定点整改",
+      "batch_blob": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "name": "导演方案生成",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C04",
+      "wp": "WP-G1-02",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "category": "定点整改",
+      "batch_blob": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "name": "H3联合节拍",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "AST-009",
+      "wp": "WP-G1-02",
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "category": "定点整改",
+      "batch_blob": "fb017f2b87ec1acab5aa134e351f5f4e278de329",
+      "name": "导演方案资产",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C13",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "继承核差",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "历史版本恢复",
+      "classification": "1 设计依据完整"
+    },
+    {
+      "id": "STD-D06",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "核补充范围",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "交付结果回执",
+      "classification": "4 设计依据部分覆盖"
+    },
+    {
+      "id": "STD-C09",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "核补充范围",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "修改差异呈现",
+      "classification": "4 设计依据部分覆盖"
+    },
+    {
+      "id": "STD-D08",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "核补充范围",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "交付后继续研究",
+      "classification": "4 设计依据部分覆盖"
+    },
+    {
+      "id": "STD-C08",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "局部定向修改",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C10",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "修改方案采纳或拒绝",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C12",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "版本比较",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C14",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "作品与研究资产分离",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D02",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "阻断原因说明",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D03",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "交付版本选择",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D05",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "返工与补改",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C07",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "作品结构编辑",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C11",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "版本保存",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D01",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "交付预检",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D04",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "受控提交",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "AST-011",
+      "wp": "WP-G1-08",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "作品修订资产",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C05",
+      "wp": "WP-G1-10",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "视觉叙事舞台",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-C06",
+      "wp": "WP-G1-10",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "category": "定点整改",
+      "batch_blob": "4e873ad433107c2ae0420604d17c41ecc1f2a97e",
+      "name": "素材选择与权利约束",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    },
+    {
+      "id": "STD-D07",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "batch_blob": "037d3247b52e65a518724d95be04e991b9111f54",
+      "name": "发布状态与作品状态区分",
+      "classification": "5 工程实现缺陷，但设计依据完整"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "rls": [
+      {
+        "rls": true,
+        "force": false,
+        "table": "director_plans",
+        "schema": "public",
+        "policies": 1
+      },
+      {
+        "rls": true,
+        "force": false,
+        "table": "work_revisions",
+        "schema": "publication",
+        "policies": 2
+      },
+      {
+        "rls": true,
+        "force": false,
+        "table": "director_plans",
+        "schema": "studio",
+        "policies": 2
+      },
+      {
+        "rls": true,
+        "force": false,
+        "table": "work_revisions",
+        "schema": "studio",
+        "policies": 3
+      }
+    ],
+    "public_plans": 25,
+    "studio_plans": 6,
+    "legacy_function": 1,
+    "studio_envelopes": 8,
+    "unbound_envelopes": 5,
+    "exact_envelope_links": 3,
+    "plan_complete_binding": 4,
+    "publication_revisions": 52,
+    "exact_plan_revision_binding": 13,
+    "query_type": "SELECT metadata and aggregate counts only"
+  },
+  "findings": [
+    {
+      "id": "S04-F01",
+      "type": "E3",
+      "wp": "WP-G1-02",
+      "finding": "研究快照stableSnapshot为Project级，无Root/ResearchTask字段；Plan中Root取自Delegation，不能证明同Root快照。",
+      "release": "同一Root来源快照绑定及跨Root负例"
+    },
+    {
+      "id": "S04-F02",
+      "type": "E2",
+      "wp": "WP-G1-08",
+      "finding": "restore/rewrite-beat默认guard允许Operator，服务无Actor再核；源码层Owner-only缺失，未验证生产越权结果。",
+      "release": "Owner/ACTIVE服务守卫及异主/Operator零写入测试"
+    },
+    {
+      "id": "S04-F03",
+      "type": "E2",
+      "wp": "WP-G1-08",
+      "finding": "普通保存与restore允许缺省expected_revision_no；restore亦可缺operation_id。内部CAS存在，历史明确409及幂等已有回执。",
+      "release": "严格观察版本、幂等、并发冲突和草稿保留验收"
+    },
+    {
+      "id": "S04-F04",
+      "type": "E3",
+      "wp": "WP-G1-08",
+      "finding": "WATCH与Admin分支仍读取Studio封套正文，3/8精确关联、5 unbound。保留历史函数物理存在，不推断今日双写。",
+      "release": "精确publication正文消费、隔离unbound、权利逐次重验"
+    },
+    {
+      "id": "S04-F05",
+      "type": "HOLD",
+      "wp": "WP-G1-10",
+      "finding": "media-selection 503安全拒绝，未实现权利与精确分镜/Revision绑定的正向选择。",
+      "release": "按原准入核权利及版本后正负例"
+    },
+    {
+      "id": "S04-F06",
+      "type": "E5",
+      "wp": "跨组",
+      "finding": "Batch08 rev15–17历史局部真实恢复/幂等/409及U2/U3重开、U4提交但publication_eligible=false；U0/U1来自旧项目未确认。",
+      "release": "同一Project/Root/Task/Work/Revision端到端真实旅程"
+    }
+  ],
+  "corrections": [
+    "24 direct/8 context vs historical 25/7; AST-015 now context",
+    "studio.work_revisions RLS now ON, FORCE false, 3 policies; actual app identity not verified",
+    "STD-C09/D06/D08 class4 preserved; STD-C13 class1 and historic restore retained"
+  ],
+  "limits": "No new browser/Provider/tests or product/production mutations. Exact plan/revision metadata joins do not prove root snapshot lineage. Legacy function exists, no assertion of current double writes.",
+  "next": "A-01"
+}
