@@ -702,3 +702,9 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **ADM-027｜异常诊断与恢复：已完成根因裁定。** 设计依据完整；当前只有配置、数据库探针、未接入HOLD与生产运行汇总，缺逐项异常详情、错误上下文、Receipt和下一步指引。生产154条production_runs中68条仍标RUNNING（最早始于2026-11-07），但无Runner心跳，不能判定进程仍存活。恢复执行及新Recovery Engine按准入明确HOLD。详见V1.117 §10.6.208。
 - **ADM-028｜治理动作确认：已完成根因裁定。** 前端缺少二次确认/影响预览，不传expectedVersion且每次点击新建幂等键；生产数据库函数存在三项缺陷：不校验expectedVersion、不比较幂等重放payload、不绑定task_ref与源对象。准入允许FE/BE修复且不新增Schema；生产治理动作表当前0行，E2E NOT_VERIFIED。详见V1.118 §10.6.209。
 - 当前唯一断点：**ADM-004｜作品治理入口**。不重复ADM-024/025/027/028；继续按当前main、B3 V1.73、308项母表、Mapping/WP/代码/数据/权限/生产证据及真实用户行为纵向核验。
+
+
+## A16当前最新根因裁定（V1.119）
+
+- **ADM-004｜作品治理入口：已完成根因裁定。** 结论`PARTIAL_IMPLEMENTATION_WITH_OWNER_RELEASE_CONFIRMATION_GAP`：设计依据完整；作品提交、Reviewer裁决、正式发布/撤回已有分散服务，但仅在政策明确保留Owner责任时触发的OwnerReleaseConfirmation独立服务、交互和持久化回执未接通。不得把Owner确认扩大为所有发布的普遍前置条件；`control.owner_reviews`生产0行，旧`work_publication_decisions`的8条approved记录不能冒充Owner确认。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json`；详见综合报告V1.119 §10.6.210。
+- **当前唯一断点：ADM-009｜作品列表。** 不重复ADM-004；继续按当前main、B3 V1.73、308项母表、Mapping/WP/代码/数据/权限/生产证据及普通用户实际行为纵向核验。
