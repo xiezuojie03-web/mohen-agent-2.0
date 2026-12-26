@@ -740,3 +740,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **Mapping关系：** A-01直接；G-04/G-05上下文依赖。精确WP主责NOT_VERIFIED。
 - **当前唯一断点：ADM-029｜四类治理队列分流。** 不重复ADM-026；按当前main、B3 V1.73 §11.6.2—§11.6.4、Admin屏幕补充§3.1—§3.3、真实四队列数据源、primary_queue唯一归属、任务身份/状态/责任/迁移/回执/权限及生产记录纵向核验。
 - **进度：** 243/308已有根因裁定，其中234项有可回读详细裁定、9项待补叙述、65项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
+
+
+## A16当前最新根因裁定（V1.124）
+
+- **ADM-029｜四类治理队列分流：已完成根因裁定。** 结论`DESIGN_COMPLETE_ENGINEERING_QUEUE_ROUTING_AND_TASK_PROJECTION_GAPS_WITH_PRODUCTION_E2E_HOLD`。四类队列设计完整，Owner签收补充明确HOLD research_tasks进入Owner队列；当前Agent查询仍纳入32条过期委托（含4条REVOKED控制），Independent的45条候选中33条没有匹配有效ReviewerBinding；四队列sourceTables展示与真实SQL不一致；只列最近8条、缺完整任务字段/筛选/分页；治理动作不提交expected_version/evidence_refs，DB不校验版本冲突。当前生产投影Agent101（纠正后69）、Owner13、Independent92、Risk38。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-029-20261226.json`；详见综合报告V1.124 §10.6.215。
+- **Mapping关系：** A-01直接；G-04/G-05上下文依赖。精确WP主责NOT_VERIFIED。
+- **当前唯一断点：ADM-031｜运营审核与知识Gate分离。** 不重复ADM-029；按当前main、B3 V1.73 A-03/C-04、Admin/SECURITY/API_TOOL合同、Owner/Reviewer/Operator/独立Gate角色边界、Gate候选/绑定/签发/资格消费链、Studio→Admin→WATCH同一Revision真实证据纵向核验。
+- **进度：** 244/308已有根因裁定，其中235项有可回读详细裁定、9项待补叙述、64项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
