@@ -1,0 +1,73 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "09b288134861399cb60778eb2e98e58218b537d5",
+  "capability": {
+    "id": "ADM-020",
+    "name": "等级申请处理"
+  },
+  "verdict": "D2_PRODUCTLEVEL_APPLICATION_CONTRACT_INCOMPLETE",
+  "root_cause_type": [
+    "D2_PRODUCTLEVEL_APPLICATION_OBJECT_AND_STATE_MACHINE_DESIGN_INCOMPLETE",
+    "B_LINE_ENGINEERING_HOLD_NOT_AN_ENGINEERING_OMISSION"
+  ],
+  "design": {
+    "b3": "V1.73 §3.4 A-04; §11.6.11 A-06; §11.6.13—§11.6.14",
+    "api": "API_TOOL_CONTRACT §10.2",
+    "security": "SECURITY_ACCESS_CONTRACT §12.1; §14.1—§14.3",
+    "screen": "STC-03 Admin screen-level supplement §3.5",
+    "finding": "ProductLevel reader/explorer/creator、current_product_level、level_status和申请/审核回执语义已存在；缺少ProductLevelApplication独立对象/状态机、申请条件/证据、审核岗位—权责—账户矩阵、批准/拒绝理由、有效时间、撤回/到期/降级/撤销迁移、Receipt及API请求响应/幂等/冲突/失败合同。Membership/Grant/Invite的AccessRequest不能替代等级申请。"
+  },
+  "owner_decision": {
+    "id": "MAB-OWNER-PD-20261216-01",
+    "blob_sha": "6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b",
+    "boundary": "Owner已裁决产品方向与岗位授权原则；不重复提交方向决策。"
+  },
+  "implementation": {
+    "admin_ui": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "finding": "User Level层仅按账户已有字段读取，没有等级提升/变更入口。"
+    },
+    "access_governance": {
+      "path": "apps/web/app/admin/AccessGovernance.tsx",
+      "blob_sha": "4bbb12ca157402149b35b4ffb5163ea9d5a04f18",
+      "finding": "仅处理Membership/Grant/Invite/AccessRequest，不处理ProductLevelApplication。"
+    },
+    "users_api": {
+      "path": "apps/web/app/api/admin/users/route.ts",
+      "blob_sha": "4131fd45574a4e91d9c8c84fc8696cc11ab27d98",
+      "finding": "只读Account列表，没有等级申请API。"
+    },
+    "access_api": {
+      "path": "apps/web/app/api/admin/access-governance/route.ts",
+      "blob_sha": "6554733091dda93908a6226344f96dd581950d22",
+      "finding": "项目访问治理API，不含等级申请/审批状态迁移。"
+    }
+  },
+  "admission": {
+    "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十六批2项施工准入核验报告_20261218_V0.1.md",
+    "blob_sha": "2afa3b0b0e4806ef5b30e19d94304581b676eba0",
+    "locator": "§4 ADM-020; A-line only, B-line FE/BE/DATA/Schema/production HOLD"
+  },
+  "mapping": {
+    "direct": [
+      "A-04"
+    ],
+    "context": [
+      "A-03",
+      "AUTH-01"
+    ],
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_owner": "A_LINE_DESIGN_SUPPLEMENT_REQUIRED; NO_B_LINE_WP_ADMITTED",
+  "verification": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RUN_BY_GATE",
+    "owner_browser": "NOT_RUN"
+  },
+  "formal_ruling": "仅确认D2设计缺口；当前代码无等级申请流程是B线未准入后的预期状态，不裁定工程遗漏。"
+}

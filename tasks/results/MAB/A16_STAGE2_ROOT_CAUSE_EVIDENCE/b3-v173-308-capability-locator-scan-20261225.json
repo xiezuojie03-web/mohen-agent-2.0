@@ -4396,7 +4396,7 @@
       "current_strategy_classification": "4 设计依据部分覆盖",
       "current_strategy_design_gap": "部分覆盖：ProductLevel枚举/展示和level_status、application/review receipt语义存在；Admin用户与权限屏幕有Level字段及AccessRequest，但没有ProductLevelApplication专属对象/状态机、申请条件、审核角色/权限、批准/拒绝理由、有效时间与历史回执。Membership/Grant/Invite的AccessRequest不能未经映射就等同等级申请。",
       "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE",
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED"
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED"
     },
     {
       "capability_id": "ADM-024",
