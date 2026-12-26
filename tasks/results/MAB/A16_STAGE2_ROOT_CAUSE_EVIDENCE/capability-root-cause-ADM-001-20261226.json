@@ -1,0 +1,210 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-001",
+  "capability_name": "治理总览",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "7bb8d0de67ba52fca243e5d08e6bdf8a69d1efe8",
+  "verdict": "DESIGN_COMPLETE_ENGINEERING_OVERVIEW_RESPONSIBILITY_VIEW_GAPS_WITH_PRODUCTION_E2E_HOLD",
+  "root_cause_type": "E_ENGINEERING_WEEKLY_RESPONSIBILITY_GROUP_AND_EVENT_COVERAGE_GAPS",
+  "mapping": {
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_or_dependency_edges": [
+      "A-02",
+      "A-03"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "design_basis": {
+    "status": "DESIGN_COMPLETE",
+    "sources": [
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536",
+        "clauses": [
+          "§6.9 Owner/Reviewer/Professional Gate/Agent weekly responsibility view"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "clauses": [
+          "§3.1 Governance overview first viewport and module order",
+          "§3.2—§3.3 queue, source, status and data coverage"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "clauses": [
+          "§11.6 Admin governance overview, queue and source contracts"
+        ]
+      }
+    ],
+    "required_behavior": [
+      "Governance overview must present current Owner decisions, hard blockers, four queue summaries, recent governance changes, Agent/runtime status, platform/runtime state and explicit data coverage/unknowns.",
+      "The weekly responsibility view must keep Owner, independent Reviewer, professional Gate and Agent as four distinct groups.",
+      "Each metric must be traceable to an authoritative source; a read time must not imply a single atomic snapshot unless one exists.",
+      "Unknown/unconnected domains must be explicitly HOLD/NOT_CONNECTED rather than shown as zero or silently omitted.",
+      "Gate signer identity and OwnerReleaseConfirmation must remain separate concepts; work-level ReviewerDecision is not a professional Gate."
+    ],
+    "conclusion": "The design is sufficiently defined. The first-view module order and explicit data-coverage/unknown states are mostly implemented; the principal gap is the weekly responsibility projection and incomplete event-source coverage."
+  },
+  "engineering_evidence": {
+    "overview": {
+      "path": "apps/web/lib/admin-overview.ts",
+      "blob_sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982",
+      "findings": [
+        "The overview is built from real database reads: work inventory/watch eligibility, 13 knowledge asset kinds/current qualifications, Gate audits, users, Gate candidates, invalidation events and the four queue projection.",
+        "The UI has explicit loading/ok/failed states; failed reads do not silently fall back to stale figures or Demo data.",
+        "The first-viewport order follows the screen supplement: Owner pending, hard blockers, queue overview, recent Gate audit, Agent summary, runtime summary and data coverage.",
+        "The recent-decision panel is explicitly limited to control.gate_audits; the unified cross-domain AuditEvent index is marked NOT_CONNECTED/HOLD rather than represented as complete.",
+        "The OwnerReleaseConfirmation domain is explicitly marked not connected; OwnerReleaseConfirmation is not fabricated from Gate audit rows.",
+        "gates.ownerSigned is computed by reviewer_db_identity LIKE '%owner%'. It is a Gate signer-identity bucket, not an OwnerReleaseConfirmation count. Current production has one stable owner-like DB identity and seven such Gate audits; the metric label needs to remain explicit about this distinction.",
+        "readAt is generated from the application clock after parallel Promise.all queries. The metrics are not read under one database transaction/snapshot; readAt is not a source-level snapshot timestamp."
+      ]
+    },
+    "weekly_view": {
+      "path": "apps/web/lib/admin-weekly-view.ts",
+      "blob_sha": "bc2eae33db64250304d6406e8cde28d02902c5de",
+      "actual_groups": [
+        {
+          "key": "agent",
+          "source": "control.production_runs"
+        },
+        {
+          "key": "independent",
+          "source": "control.gate_candidates + control.gate_audits"
+        },
+        {
+          "key": "owner",
+          "source": "public.research_tasks"
+        },
+        {
+          "key": "risk",
+          "source": "control.invalidation_events"
+        }
+      ],
+      "contract_groups": [
+        "Owner",
+        "independent Reviewer",
+        "professional Gate",
+        "Agent"
+      ],
+      "findings": [
+        "The current weekly view combines independent Reviewer and professional Gate into one Independent group, but the actual source is Gate candidates/audits only; work-level ReviewerDecision rows from control.work_publication_decisions and publication.editorial_decisions are not included.",
+        "A separate professional Gate group is therefore not present, and the required independent Reviewer group is absent. The fourth displayed group is Risk, which replaces rather than supplements the required role groups.",
+        "The Agent weekly group reads production_runs only and omits studio.delegations, including the one currently in-window delegation.",
+        "The Owner weekly group reads public.research_tasks only; it omits control.owner_reviews and any conditional OwnerReleaseConfirmation source.",
+        "The Risk weekly group reads invalidation_events only and omits FAILED production_runs, although the live Risk queue includes failed runs.",
+        "For Gate candidates, closedAt uses the earliest Gate audit timestamp (min signed_at/checked_at), not the terminal/final Gate decision. Nine production candidates have multiple Gate audit rows; the observed mean interval between first and last audit is about 0.13 hours. This understates elapsed review time and is not a terminal completion timestamp."
+      ]
+    },
+    "ui": {
+      "workbench": {
+        "path": "apps/web/app/admin/AdminWorkbench.tsx",
+        "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+      },
+      "findings": [
+        "The first-view module order and explicit labels largely follow the Admin screen supplement.",
+        "The recent decision panel labels its source as control.gate_audits, so it does not claim to be the complete cross-domain event stream.",
+        "The weekly panel renders the four groups returned by admin-weekly-view.ts; it does not add the missing Reviewer/Gate distinction in the UI.",
+        "Queue totals and task samples inherit the already-adjudicated ADM-029 projection limitations; these are not counted again as ADM-001 root causes."
+      ]
+    },
+    "data_helpers": {
+      "knowledge_assets": {
+        "path": "apps/web/lib/admin-knowledge-assets.ts",
+        "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+      },
+      "route": {
+        "path": "apps/web/app/api/admin/overview/route.ts",
+        "blob_sha": "962403cee69a6fb076912659c95889106dfd4b13"
+      },
+      "note": "Knowledge counts distinguish total assets from objects with current qualification; the UI labels the remainder as not currently qualified, not as stale."
+    },
+    "deployment_parity": {
+      "deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+      "deployed_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "identical_files": [
+        "apps/web/lib/admin-overview.ts",
+        "apps/web/lib/admin-weekly-view.ts",
+        "apps/web/lib/admin-knowledge-assets.ts",
+        "apps/web/app/admin/AdminWorkbench.tsx",
+        "apps/web/app/api/admin/overview/route.ts",
+        "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md"
+      ],
+      "conclusion": "The current weekly responsibility-view gaps are present in the latest READY production deployment, not explained by deployment lag."
+    }
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_on": "2026-12-26; exact SQL execution timestamp not returned",
+    "owner_and_reviewer": {
+      "research_tasks": {
+        "HOLD": 13,
+        "DONE": 62
+      },
+      "owner_reviews": {
+        "unresolved": 0
+      },
+      "legacy_work_publication_decisions": {
+        "approved": 8
+      },
+      "formal_editorial_decisions": 11
+    },
+    "agent_and_risk": {
+      "production_runs": {
+        "RUNNING": 68,
+        "FAILED": 16
+      },
+      "delegations": {
+        "in_window": 1,
+        "expired": 32,
+        "total": 33
+      },
+      "invalidation_events": {
+        "BLOCKED": 22
+      }
+    },
+    "professional_gate": {
+      "gate_candidates": {
+        "SUBMITTED": 35,
+        "HOLD": 10,
+        "CONSUMED": 111
+      },
+      "independent_gate_audits": 121,
+      "current_valid_independent_gate_audits": 121,
+      "signer_identity_buckets": {
+        "owner_like_identity": 7,
+        "machine_gate_signer_identity": 114,
+        "distinct_owner_like_identities": 1
+      },
+      "multi_audit_candidates": 9,
+      "mean_first_to_last_gate_audit_interval_hours": 0.13
+    },
+    "interpretation": "The source records needed to populate the four distinct responsibility groups exist in production, but the weekly view does not project them into the required groups. This is an implementation/projection gap, not an absence of production data."
+  },
+  "root_cause": {
+    "design": "No D-class design gap identified. The Admin first-viewport contract and the weekly Owner/Reviewer/Professional Gate/Agent responsibility model are explicit.",
+    "engineering": "E gap: admin-weekly-view.ts projects Agent/Independent(Gate candidates)/Owner(research tasks)/Risk(invalidation events), rather than Owner/independent Reviewer/professional Gate/Agent. It omits work-level Reviewer decisions, active delegations, and failed runs from the corresponding responsibility views; Gate completion time is derived from the first audit rather than terminal completion. The recent-event stream and OwnerReleaseConfirmation are explicitly marked NOT_CONNECTED/HOLD, which is honest but incomplete.",
+    "data": "Production contains 13 HOLD research tasks, 0 unresolved owner_reviews, 8 legacy approved Reviewer decisions, 11 formal editorial decisions, 1 active delegation, 68 RUNNING/16 FAILED production runs, 35 submitted/10 hold/111 consumed Gate candidates and 22 blocked invalidation events.",
+    "production": "The relevant overview and weekly-view code is identical to the latest READY deployment. No real Operator browser E2E was performed to validate first-view reading, metric provenance and weekly responsibility trends."
+  },
+  "boundaries": [
+    "Do not re-count ADM-029 queue projection defects as new ADM-001 root causes; ADM-001 consumes that projection.",
+    "Do not treat Gate signer identity buckets as OwnerReleaseConfirmation.",
+    "Do not treat the recent six Gate audits as the complete cross-domain governance event stream; the UI currently marks the unified AuditEvent index HOLD.",
+    "Do not label the weekly Gate candidate stream as work-level Reviewer workload.",
+    "Do not silently substitute Risk for the missing Reviewer or professional Gate group.",
+    "No code, database, schema, permission, production data or deployment writes during A16."
+  ],
+  "changes_made": "Read-only audit evidence only; no code, database, permission, production data or deployment changes."
+}
