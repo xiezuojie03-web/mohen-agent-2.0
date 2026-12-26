@@ -54,7 +54,7 @@
     },
     {
       "path": "packages/data-access/src/personal-objects-repository.mjs",
-      "blob_sha": ""
+      "blob_sha": "0abff32320c8b5d938e30397f68f5608316226db"
     },
     {
       "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
@@ -110,7 +110,7 @@
     },
     {
       "path": "tasks/results/MAB/STC06_PERSONAL_DATA_RIGHTS_ISOLATED_VERIFY_20261222.json",
-      "blob_sha": ""
+      "blob_sha": "61b05f6082919c4dffc1e7d91a8263dd228ce86b"
     },
     {
       "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261224_PRE_BATCH12.json",
