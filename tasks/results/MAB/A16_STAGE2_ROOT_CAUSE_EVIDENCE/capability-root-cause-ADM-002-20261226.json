@@ -1,0 +1,21 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-002",
+  "capability_name": "待治理工作队列",
+  "source_head_before_artifact": "519db8a8d5c7a1e3634e719a12a4436e2c5b53b5",
+  "status": "PARTIAL_EVIDENCE_PENDING_FINAL_ADJUDICATION",
+  "design": {
+    "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+    "blob": "adf2b93171b418bdfec640851cbcc23637a21012",
+    "lines": "88–96,171,188–191",
+    "requirement": "任务详情保留筛选和返回锚点；决策包含expectedVersion及证据；提交结果未知须先按幂等键/回执对账。"
+  },
+  "engineering": {
+    "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+    "blob": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
+    "finding": "submit每次生成crypto.randomUUID()，catch只显示请求失败，未保留原键或提供对账路径；未发送expected_version和evidence_refs。账本记录明确不改变源对象状态。"
+  },
+  "root_cause": "E_ENGINEERING_UNKNOWN_RESULT_RECONCILIATION_GAP",
+  "boundary": "不重复ADM-029队列投影和版本校验根因；不将账本写入视为业务闭环。WP、Mapping、当前生产及完整用户旅程待核验。此为阶段证据，不计入完成数。"
+}
