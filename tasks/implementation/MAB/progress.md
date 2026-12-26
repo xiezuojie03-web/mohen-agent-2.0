@@ -2849,3 +2849,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.153（2026-12-26，main b87373e8ec7b77bec2b90799d70d8e35b49ff57b）：** 原九项裁定叙述恢复、B03/R03阶段2边界校准；证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json`；308/308已逐项触达；306/308根因裁定全部有可回读叙述，ADM-013/015两项第7类明确保留；V1.73关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一：19关系范围、40WP/40 Mapping独立终核、跨组去重及真实旅程。
+
+
+- **A16 V1.154（2026-12-26，main 1d3f3397f7b809751360f3560d6b117f335efe26）：** 308×40双向结构与19项未证范围保留核查，证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json`。308/308能力已逐项核验；306/308根因裁定可回读，另2项明确保留。308×40结构双向一致（364直接边、426依赖边；281能力有直接边、8明确无直接边、19未证直接边保留，289证实关系决定）；40Mapping均有直接能力边但最终PASS 0/40；40WP及真实旅程未完成。下一：40WP/40 Mapping独立终核。

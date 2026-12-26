@@ -6356,5 +6356,432 @@
       ],
       "reason": "撤回ADM-013→A-02未经能力级条款证明的直接边。B3 §3.5 A-02范围是GovernanceTask/QualityReport/ImpactAssessment/Audit索引；PDW-04项目资产搜索描述不能证明A-02直接关系。保留A-02候选、S-03/M5-01上下文依赖；ADM-013仍第7类KEEP_UNVERIFIED，不归类设计缺口或工程遗漏。"
     }
-  ]
+  ],
+  "a16_v1154_structural_and_retained_scope_review": {
+    "date": "2026-12-26",
+    "source_head": "1d3f3397f7b809751360f3560d6b117f335efe26",
+    "source_crosswalk_blob": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "authority_sources": [
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段G1_G2剩余工作包收敛与组级准出审查报告_20261220_V0.1.md",
+        "blob_sha": "89987da2d9c56edfe1d5897328f4459128bce831"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+        "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md",
+        "blob_sha": "edad6cae082fe8dc558342f677f8ffd94c02bb63"
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+      }
+    ],
+    "structural_checks": {
+      "capability_ids_308": true,
+      "exact_b3_6_1_mapping_ids_40": true,
+      "forward_reverse_direct_and_context_sets_equal": true,
+      "direct_edges": 364,
+      "context_edges": 426,
+      "confirmed_with_direct_edge": 281,
+      "confirmed_no_direct_edge": 8,
+      "retained_unverified_direct_edge": 19,
+      "decision_count_verified": 289,
+      "scope_review_count": 308,
+      "all_40_have_direct_edge": true,
+      "semantic_full_subresponsibility_acceptance_still_not_verified": true
+    },
+    "retained_entries": [
+      {
+        "capability_id": "EXP-007",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G5 §3.2第7类；X-04 S1—S5和H-02邻近语义只提供上下文，未确立独立直接WP。",
+        "context_edges": [
+          "X-04",
+          "H-02"
+        ],
+        "candidate_edges": [
+          "X-04",
+          "H-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-007-20261226.json",
+          "blob_sha": "4b91c045a9b6c137dad3389a70c748601291fb30"
+        },
+        "capability_disposition": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATED_SPATIAL_READONLY",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-008",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G5 §3.2第7类；X-04 S5一般设计可参考但非能力级合同，未确立直接WP；不把PostGIS缺失一概解释为原件展示阻断。",
+        "context_edges": [
+          "X-04",
+          "H-02"
+        ],
+        "candidate_edges": [
+          "X-04",
+          "H-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-008-20261226.json",
+          "blob_sha": "cdb04717bc2ea6410f98c8e3260a20cd9c2e5fe9"
+        },
+        "capability_disposition": "D_E_CLASS7_SCOPE_UNVERIFIED_NO_QUALIFIED_ORIGINAL_MAP",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-003",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G5 scope §3.2 and historical class7 expressly prohibit unverified direct capability relation. EXP spec §9.1–9.6 includes general Context recognition but no capability-ID-level assignment/WP. Prior direct M5-02 inferred by semantics is not verified. Four edges are context/dependency leads only; unresolved direct assignment.",
+        "context_edges": [
+          "G-05",
+          "M5-02",
+          "X-01",
+          "X-02"
+        ],
+        "candidate_edges": [
+          "G-05",
+          "M5-02",
+          "X-01",
+          "X-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+          "blob_sha": "1a919b5e2bb08351c8a1f39d4432b861d7ed4e38"
+        },
+        "capability_disposition": "GENERAL_EXP_CONTEXT_DESIGN_PRESENT; CAPABILITY_ID_LEVEL_FORMAL_MAPPING_AND_WP_UNVERIFIED; LIVE_ADAPTER_CONTEXT_LIMITATION_CONFIRMED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-015",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G5 formal scope §3.2 class7 explicitly no verified capability Mapping/WP; B3 general evidence drawer requirements and current local component exist, but no ability-ID assignment. X-01/G-04/X-02 contextual leads.",
+        "context_edges": [
+          "X-01",
+          "G-04",
+          "X-02"
+        ],
+        "candidate_edges": [
+          "X-01",
+          "G-04",
+          "X-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-015-20261226.json",
+          "blob_sha": "387c70a521bb94a80a706983eb36a1e926545470"
+        },
+        "capability_disposition": "RELATED_DRAWER_UI_PRESENT; CAPABILITY_LEVEL_FORMAL_MAPPING_AND_WP_UNVERIFIED; HOLD_RETAINED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-024",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 §11.4.3—5通用对象驱动动作和Focus/Transition规则存在，但G5正式范围§3.2将EXP-024列为第7类无能力级直接Mapping、WP及新任务准入；X-02与X-03首轮均明确不能接受语义推定直接边。不能将一般合同或EXP-020的共享缺口当作本ID完备D/E裁定。",
+        "context_edges": [
+          "X-02",
+          "X-03",
+          "X-01"
+        ],
+        "candidate_edges": [],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-024-20261226.json",
+          "blob_sha": "c2ca58796d0c437141eb25d7643f1e88101cf0f4"
+        },
+        "capability_disposition": "DEMO_OBJECT_TRANSITION_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_FOCUS_HOLD",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-025",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 §11.4.10/§11.9 C-08源端专属合同已由WP-G5-04完成：用户明确确认→G-05 Envelope、精确引用→U0草稿→再确认后真Task；目标端重新鉴权。C-08是连接ID，不是第41 Mapping；WP-G5-04明确排除EXP-025/026，XWK-004 A线及EXP-027相关，不能把该合同推作第7类EXP-025直接主责。",
+        "context_edges": [
+          "C-06",
+          "X-03",
+          "S-01",
+          "G-05"
+        ],
+        "candidate_edges": [],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-025-20261226.json",
+          "blob_sha": "724d245c0308abcd1128352aa0676c37b5e4a0f3"
+        },
+        "capability_disposition": "C08_DIRECTIONAL_CONTRACT_PRESENT_UNDER_XWK004; EXP025_CLASS7_UNASSIGNED; LIVE_HANDOFF_NOT_CONNECTED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-028",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 X-01、§11.4.3/9/11规定UNKNOWN/DEFER、禁止假造关系，X04管空间缺失，G5正式范围§3.2及X01首轮仍将EXP028列第7类；一般原则不能补造独立Mapping或WP。",
+        "context_edges": [
+          "X-01",
+          "X-04",
+          "G-05"
+        ],
+        "candidate_edges": [],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-028-20261226.json",
+          "blob_sha": "9b1b3b85d6f00481b9bb696978f1d330d397a50d"
+        },
+        "capability_disposition": "RELATED_SAFE_DEGRADED_AND_UNKNOWN_UI_VERIFIED; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-012",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 X-01、§11.4.9及S-03上游L0来源链定义一般证据/权利要求；G5正式范围§3.2明确EXP012第7类、未进入直接WP，不可仅从上游合同推定直接承接。",
+        "context_edges": [
+          "X-01",
+          "S-03"
+        ],
+        "candidate_edges": [],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-012-20261226.json",
+          "blob_sha": "fbf6ff96f867d57c4d97b6ec062131f55a1fbaeb"
+        },
+        "capability_disposition": "RELATED_G5_EVIDENCE_READ_CONTRACT_AND_UI_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-014",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 §11.4.2/9定义按需证据抽屉，G5正式范围§3.2列EXP014第7类无直接WP；与EXP015面板状态控制区分，本次不重复计其局部实现。",
+        "context_edges": [
+          "X-01",
+          "G-04",
+          "X-02"
+        ],
+        "candidate_edges": [],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-014-20261226.json",
+          "blob_sha": "99ce9e56c56c8afd62cfb4c1da1fcce04e9c5eee"
+        },
+        "capability_disposition": "LOCAL_ON_DEMAND_DRAWER_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_EVIDENCE_BOUND_FOCUS_NOT_VERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-005",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 §11.4.2/3/6规定单一主舞台、按意图动态表达。G5 §3.2把EXP005列第7类而EXP018独立KEEP、WP-G5-01已明确其范围；不把EXP018的裁定或一般舞台规则直接赋给EXP005。",
+        "context_edges": [
+          "X-01",
+          "G-04"
+        ],
+        "candidate_edges": [],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-005-20261226.json",
+          "blob_sha": "c136ab9466cf3f12657220f76722088ff03573a0"
+        },
+        "capability_disposition": "SINGLE_STAGE_SHELL_AND_READONLY_LIVE_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-010",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G5 §3.2第7类，不在WP-G5-01正式能力分母；X-01证据与X-02焦点仅上下文，撤回语义推定直接边。",
+        "context_edges": [
+          "X-01",
+          "X-02"
+        ],
+        "candidate_edges": [
+          "X-01",
+          "X-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-010-20261226.json",
+          "blob_sha": "d2a9a742f1deb5a59c31854a6a4a130220be8d7c"
+        },
+        "capability_disposition": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATION_DETAIL_HOLD",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "EXP-026",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G5 §3.2第7类、WP-G5-04不含其直接责任；C-03已有XWK-005/008/WAT-012等明确责任、X-03权限与G-05上下文；不将其转赋EXP026。",
+        "context_edges": [
+          "C-03",
+          "X-03",
+          "G-05"
+        ],
+        "candidate_edges": [
+          "C-03",
+          "X-03",
+          "G-05"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-026-20261226.json",
+          "blob_sha": "6a6502e1d7c6e6e94f7c27dff736282620e4a492"
+        },
+        "capability_disposition": "D_E_CLASS7_SCOPE_UNVERIFIED_WATCH_ORIGIN_NARROW_VERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "PER-025",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "G6整体报告§2明确PER025分类7，纳入分母但不产生新任务或Mapping；WP-G6-04承接其他已明确来源适配，不自动转给PER025。",
+        "context_edges": [
+          "C-06",
+          "P-03",
+          "X-02",
+          "W-02",
+          "S-01"
+        ],
+        "candidate_edges": [
+          "C-06",
+          "P-03",
+          "X-02",
+          "W-02",
+          "S-01"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-025-20261226.json",
+          "blob_sha": "cb43d18b04b2d87780192d7ce1c3d808b668a0e4"
+        },
+        "capability_disposition": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATED_RESUME_NARROW_VERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "PER-019",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "WP-G6-02含分类7核证行但明确不准入任务，G6整体§2不产生Mapping；P-03/S-03/X-01为上下文，不将语义边赋为直接责任。",
+        "context_edges": [
+          "P-03",
+          "S-03",
+          "X-01"
+        ],
+        "candidate_edges": [
+          "P-03",
+          "S-03",
+          "X-01"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-019-20261226.json",
+          "blob_sha": "b350407a46e9a0b131268b4fdf867f5d9d17e813"
+        },
+        "capability_disposition": "CLASS7_DIRECT_SCOPE_UNVERIFIED_TARGET_REF_METADATA_ONLY",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "PER-020",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "WP-G6-02含分类7核证行但不准入；G6§2第7类不产生Mapping；P-03/S-03/X-01只作上下文。",
+        "context_edges": [
+          "P-03",
+          "S-03",
+          "X-01"
+        ],
+        "candidate_edges": [
+          "P-03",
+          "S-03",
+          "X-01"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-020-20261226.json",
+          "blob_sha": "83276393b402b6eec36398f7a719e30c29134780"
+        },
+        "capability_disposition": "CLASS7_DIRECT_SCOPE_UNVERIFIED_SOURCE_ACCESS_NOT_CONNECTED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "STD-009",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 S03/S04/M503和五阶段、Studio/KALC研究资产与WorkRevision分开，策略第7类能力级关系/运行证据待核；G1 32无STD009直接WP，当前S03/S04专业职责为上下文、不推定能力级边。",
+        "context_edges": [
+          "S-03",
+          "S-04",
+          "M5-01"
+        ],
+        "candidate_edges": [
+          "S-03",
+          "S-04",
+          "M5-01"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-009-20261226.json",
+          "blob_sha": "abb83abd1a779f2ac2c0f1ccf08ca800dd318ea1"
+        },
+        "capability_disposition": "D_SCOPE_UNVERIFIED_RESEARCH_AND_WORK_OUTPUTS_RELATED_PRODUCTION_PARTIAL",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "STD-010",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "策略第7类，C06全局Host/Envelope与B3 S02/S03项目任务合同一般支撑；G1 32未列独立责任，撤回语义推定C06 direct。",
+        "context_edges": [
+          "C-06",
+          "S-02",
+          "S-03"
+        ],
+        "candidate_edges": [
+          "C-06",
+          "S-02",
+          "S-03"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-010-20261226.json",
+          "blob_sha": "f17242316b631db38c0dcf55404cd45aaa32cd04"
+        },
+        "capability_disposition": "D_SCOPE_UNVERIFIED_CROSS_SURFACE_PROJECT_HANDOFF_HOLD",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "ADM-013",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 §3.5 A-02 explicitly covers GovernanceTask/QualityReport/ImpactAssessment/Audit index; no capability-level clause proves ADM-013 Knowledge Asset Search is a direct A-02 responsibility. PDW-04 §3.3 supports project asset listing/search but does not establish the A-02 direct edge. Keep A-02 candidate; S-03/M5-01 remain context only.",
+        "context_edges": [
+          "S-03",
+          "M5-01"
+        ],
+        "candidate_edges": [
+          "A-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-013-20261226.json",
+          "blob_sha": "ea9549bfd811bee811d202bb34499c71497ed0d9"
+        },
+        "capability_disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      },
+      {
+        "capability_id": "ADM-015",
+        "scope_review": "RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "basis": "B3 A-02/STC03-A05 covers knowledge asset governance, rights, archive and impact, but no exact clause defines the ADM-015 typed knowledge relation graph. Keep A-02 candidate; M5-01/S-03 are contextual truth sources.",
+        "context_edges": [
+          "M5-01",
+          "S-03"
+        ],
+        "candidate_edges": [
+          "A-02"
+        ],
+        "capability_evidence": {
+          "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json",
+          "blob_sha": "033b04f92e9e9c1a7b319a7d3293115924b28728"
+        },
+        "capability_disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "not_no_dependency": true,
+        "no_new_wp_or_mapping": true
+      }
+    ],
+    "limits": "结构完整性与19项证据保留审查完成；19不是已确立边，未改变289证实裁定，不把逆向存在性当作施工子责任覆盖。最终WP/Mapping纵向独立终核仍待执行。"
+  }
 }

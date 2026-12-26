@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "b87373e8ec7b77bec2b90799d70d8e35b49ff57b",
+  "source_head": "1d3f3397f7b809751360f3560d6b117f335efe26",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -95,10 +95,12 @@
     "a16_new_root_cause_adjudications": 188,
     "total_adjudicated_count_reported": 306,
     "total_adjudicated_with_retrievable_detailed_decision": 306,
-    "next_capability_id": "RELATION_SCOPE_19",
+    "next_capability_id": "WP_FINAL_INDEPENDENT_REVIEW",
     "deferred_unresolved_capabilities": 2,
     "all_308_capability_ids_reviewed": true,
-    "next_executable_work": "Resolve 19 current V1.73 relation scope entries with explicit retained boundaries; finalize 40 WP and 40 Mapping, dedup and real journey."
+    "next_executable_work": "40 WP and 40 Mapping independent final review, cross-group dedup, real user journey; retained 19 direct edge limits remain unless authority changes.",
+    "relation_scope_reviewed_count": 308,
+    "relation_scope_retained_unverified_count": 19
   },
   "rows": [
     {
@@ -1345,6 +1347,13 @@
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
         "correction": "Class7 formal no verified direct relation; prior M5-02 inference withdrawn."
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -1424,6 +1433,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "74f41fc4c9038973331c192052d480e37c185228"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -1784,6 +1800,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "67cc6aebd9540d1db1948def91c129669ec973bb"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -1824,6 +1847,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "67cc6aebd9540d1db1948def91c129669ec973bb"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -1862,6 +1892,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "67cc6aebd9540d1db1948def91c129669ec973bb"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2016,6 +2053,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "600e2f85e479ffc30b6d99dd7841a1e00bfdf300"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2054,6 +2098,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "600e2f85e479ffc30b6d99dd7841a1e00bfdf300"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2132,6 +2183,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "600e2f85e479ffc30b6d99dd7841a1e00bfdf300"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2208,6 +2266,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2244,6 +2309,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2318,6 +2390,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -2432,6 +2511,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -3890,6 +3976,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -4299,6 +4392,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "6c052cf90976befb8e461bf777378149567f6278"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -4337,6 +4437,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "6c052cf90976befb8e461bf777378149567f6278"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -5447,6 +5554,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -5485,6 +5599,13 @@
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
         "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35"
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -6488,6 +6609,13 @@
         "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_SEARCH_IMPLEMENTATION_EXISTS",
         "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-013-20261226.json",
         "scope": "No forced D/E; no direct edge; no new task."
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
@@ -6573,6 +6701,13 @@
         "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_RELATION_VIEW_PARTIAL",
         "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json",
         "scope": "No forced D/E; no direct edge; no new task."
+      },
+      "relation_final_scope_review": {
+        "status": "REVIEWED_RETAINED_UNVERIFIED_DIRECT_EDGE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "section": "a16_v1154_structural_and_retained_scope_review",
+        "no_new_wp_or_mapping": true,
+        "trigger": "新增正式能力级施工合同、明确WP责任或直接关系证据"
       }
     },
     {
