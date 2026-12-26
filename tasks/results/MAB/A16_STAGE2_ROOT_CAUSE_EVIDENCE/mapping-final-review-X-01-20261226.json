@@ -1,0 +1,394 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "0c71a3a888a8ee2d4a6df03ac6765e5b386ff480",
+  "mapping": {
+    "id": "X-01",
+    "title": "Explore关系、时空与证据读取",
+    "authoritative_design": "B3 V1.73 §6.1 X-01; §11.4; §14 X-01; §19.6.7"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-01-20261225.json",
+      "blob_sha": "59576fb3f12cc13ab62bc4f007b2366bbf3bc523"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+      "blob_sha": "40b646ff22e6fa9a6f86afb4e97296a15fcf8565"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+      "blob_sha": "d9167f1ce22ec2311f0119bd4ccc03ee7469ad8f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json",
+      "blob_sha": "62b5b41b7a86e156fb0789818d5d1ce1eaa38acc"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-006-20261226.json",
+      "blob_sha": "d7b0b6637f6f8100a4790fc4c05e62aca52ce8f4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-009-20261226.json",
+      "blob_sha": "1a8307f3c0d03ae79e5df6808698c84e448e1223"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-011-20261226.json",
+      "blob_sha": "0b203c41d5e66caea596450c3721198be796d575"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-013-20261226.json",
+      "blob_sha": "7e5ffea21614e9a413e3181a1f2f8c69fd7cc8c2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-018-20261226.json",
+      "blob_sha": "ea21e3dacbda6b0aa7f8b3852d491e644b6626d8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-030-20261226.json",
+      "blob_sha": "2cca049f5db72daecc8d1c9abedb07343fde331a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-031-20261226.json",
+      "blob_sha": "3d4d1bb4fa4be672f42f405a267c7803d736e060"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-005-20261226.json",
+      "blob_sha": "c136ab9466cf3f12657220f76722088ff03573a0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-010-20261226.json",
+      "blob_sha": "d2a9a742f1deb5a59c31854a6a4a130220be8d7c"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-012-20261226.json",
+      "blob_sha": "fbf6ff96f867d57c4d97b6ec062131f55a1fbaeb"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-014-20261226.json",
+      "blob_sha": "99ce9e56c56c8afd62cfb4c1da1fcce04e9c5eee"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-015-20261226.json",
+      "blob_sha": "387c70a521bb94a80a706983eb36a1e926545470"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-028-20261226.json",
+      "blob_sha": "9b1b3b85d6f00481b9bb696978f1d330d397a50d"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "apps/web/app/api/explore/search/route.ts",
+      "blob_sha": "cc0773ed718b5e20750ceba93ed397a57296da19"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/app/api/explore/relations/[id]/route.ts",
+      "blob_sha": "21db75c8aa492735b655703634525693939e8cca"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/insight-views/route.ts",
+      "blob_sha": "4943cd3f57e2b6bfb30a13480c248926409cb130"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/public-context.ts",
+      "blob_sha": "560693a9df59a2ac1f54fca22ee02702df06e7e4"
+    },
+    {
+      "path": "apps/web/lib/studio-creation.ts",
+      "blob_sha": "5a8b61ff32ba4b68747d01b3935dc97a033a10f7"
+    },
+    {
+      "path": "tests/unit/stc02-relation-edge-evidence.test.ts",
+      "blob_sha": "218da3c438ce665785cbe25ea0de2c6502eb3882"
+    },
+    {
+      "path": "tasks/implementation/PDW/PDW-03_R6探索导演设计工程映射与R7五层交付自检报告_V0.1.md",
+      "blob_sha": "f0b6c6d9edaa2983e3257244eb1f897e18771b1d"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "EXP-001",
+      "EXP-002",
+      "EXP-004",
+      "EXP-006",
+      "EXP-009",
+      "EXP-011",
+      "EXP-013",
+      "EXP-018",
+      "EXP-030",
+      "EXP-031"
+    ],
+    "context_or_dependency_ids": [
+      "EXP-003",
+      "EXP-005",
+      "EXP-007",
+      "EXP-008",
+      "EXP-010",
+      "EXP-012",
+      "EXP-014",
+      "EXP-015",
+      "EXP-016",
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-024",
+      "EXP-028",
+      "EXP-029",
+      "KNO-012",
+      "KNO-016",
+      "WAT-012",
+      "PER-019",
+      "PER-020",
+      "STD-I03",
+      "STD-I08",
+      "STD-I10",
+      "STD-R11",
+      "STD-R14"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G5-01",
+        "capabilities": [
+          "EXP-001",
+          "EXP-002",
+          "EXP-004",
+          "EXP-006",
+          "EXP-009",
+          "EXP-011",
+          "EXP-013",
+          "EXP-018",
+          "EXP-030"
+        ],
+        "finding": "Current 2026-12-26 capability root-cause adjudications give these nine capabilities primary_wp=WP-G5-01 and direct_formal40_mapping_ids=[X-01]. This supersedes the older mapping-subresponsibility summary that only traced four clean WP children."
+      },
+      {
+        "wp": "WP-G5-05",
+        "capabilities": [
+          "EXP-031"
+        ],
+        "finding": "Primary WP-G5-05; X-01 and X-02 are direct consumer/session mapping surfaces; producer/G5 gate and targeted invalidation are cross-cutting, not exclusive X-01 ownership."
+      },
+      {
+        "wp": "WP-G5-02",
+        "capabilities": [
+          "EXP-016"
+        ],
+        "finding": "EXP-016 is direct X-02; X-01 only contextual UI surface."
+      },
+      {
+        "wp": "WP-G5-03",
+        "capabilities": [
+          "EXP-029"
+        ],
+        "finding": "EXP-029 and S1-S5 historical spatial evidence belong X-04, not X-01."
+      },
+      {
+        "wp": null,
+        "capabilities": [
+          "EXP-005",
+          "EXP-010",
+          "EXP-012",
+          "EXP-014",
+          "EXP-015",
+          "EXP-028"
+        ],
+        "finding": "Class 7/direct edge unverified; preserve context only, no active direct WP assignment."
+      }
+    ]
+  },
+  "current_code_facts": [
+    "ExploreWorkbench LIVE renders read-only search and spatial panel only; no relation graph or timeline view is rendered; it does not call the insight-views route.",
+    "API-018 /api/explore/spatial returns entities, timeline, relations, visuals and spatialEvidence; ExploreSpatialPanel consumes only spatialEvidence and visuals. Relations/timeline are returned but discarded by the Live UI.",
+    "readProductionRelationSummary reads parent G5 consumer='visual_stage' projections and exposes relation strings such as 'A—predicate—B'; no stable per-edge relation/source/evidence IDs, endpoint TypedRef@Revision, provenance owner, epistemic/conflict state or per-edge rights/qualification snapshot.",
+    "relation-edge-evidence.ts defines the required per-edge fields and classifies string-only relations as UNVERIFIED_STRING_EDGE; it is unit-tested but not integrated into ExploreWorkbench, ExploreSpatialPanel, API-X02 or insight-views.",
+    "GET /api/explore/relations/:id and entity/event detail routes fail closed with 423 qualified_projection_required. This prevents raw unqualified details but does not complete the relation reading journey.",
+    "API-X02 insight-views route requires authenticated session and calls generateInsightView(question) without dispatch authorization; generateInsightView then blocks because directorExternalProcessingBlocker(undefined) is true. No graph is returned; current generator's proposed edge schema is plain source strings and lacks the required validator.",
+    "API-015 /api/explore/search now passes {qualification: publicAgentContext()} to retrieveMaterials. publicAgentContext requires MOHEN_PUBLIC_AGENT_QUALIFICATION_CONTEXT with consumer='agent' and canonical agent action; if missing/invalid it returns undefined and retrieval fails closed. The previous unconditional claim that the route does not inject trusted context is stale; runtime environment/config and positive qualified result remain NOT_VERIFIED."
+  ],
+  "sub_responsibilities": [
+    {
+      "id": "X01-SR01",
+      "status": "SUMMARY_ONLY",
+      "detail": "Parent G5 visual_stage projection provides aggregate entities/relations/timeline/evidence; does not establish per-edge evidence identity."
+    },
+    {
+      "id": "X01-SR02",
+      "status": "NOT_IMPLEMENTED",
+      "detail": "No stable per-edge relation_id/source_id/evidence_id and per-edge source/evidence binding."
+    },
+    {
+      "id": "X01-SR03",
+      "status": "NOT_IMPLEMENTED",
+      "detail": "No from/to TypedRef@Revision endpoint validation or current eligible revision guarantee."
+    },
+    {
+      "id": "X01-SR04",
+      "status": "NOT_IMPLEMENTED",
+      "detail": "No normalized relation type/direction, temporal scope, provenance ownership and evidence attribution per edge."
+    },
+    {
+      "id": "X01-SR05",
+      "status": "HELPER_EXISTS_NOT_INTEGRATED",
+      "detail": "RelationEdgeEvidence classifier exists and marks strings unverified; not used by UI/API."
+    },
+    {
+      "id": "X01-SR06",
+      "status": "NOT_IMPLEMENTED",
+      "detail": "No per-edge rights/qualification snapshot or invalidation linkage."
+    },
+    {
+      "id": "X01-SR07",
+      "status": "FAIL_CLOSED_423",
+      "detail": "Relation/entity/event details return 423 until qualified projection exists."
+    },
+    {
+      "id": "X01-SR08",
+      "status": "PARTIAL_LIVE_SEARCH_AND_X04_SPATIAL_ONLY",
+      "detail": "Live stage renders search and spatial panel; no relation graph or timeline stage."
+    },
+    {
+      "id": "X01-SR09",
+      "status": "API_RETURNS_SUMMARY_UI_DISCARDS",
+      "detail": "API-018 returns relation/timeline summaries; Explore UI discards both; spatial evidence belongs X-04."
+    },
+    {
+      "id": "X01-SR10",
+      "status": "TRUSTED_CONTEXT_INJECTED_RUNTIME_NOT_VERIFIED",
+      "detail": "Search route now injects publicAgentContext; env variable and positive qualified result not verified. Do not repeat old unconditional 'missing context injection' as current code fact."
+    },
+    {
+      "id": "X01-SR11",
+      "status": "H13_OPEN_FAIL_CLOSED",
+      "detail": "Insight graph route is blocked without authorized dispatcher handle; no graph exposed. If later authorized, current graph edges remain plain source strings and need per-edge validator."
+    },
+    {
+      "id": "X01-SR12",
+      "status": "NOT_COMPLETE",
+      "detail": "Pure classifier unit test only; no integration tests for endpoint mismatch, missing source/evidence, rights revoke, provenance owner or graph route fail-closed."
+    },
+    {
+      "id": "X01-SR13",
+      "status": "PARTIAL",
+      "detail": "Time/timeline and spatial claims remain distinct; API returns both, but UI consumes only X-04 spatialEvidence and not timeline/relations."
+    },
+    {
+      "id": "X01-SR14",
+      "status": "DEPENDENCY_X02_G05",
+      "detail": "Live read-only search/spatial requests do not create session/path/focus; HOME origin object/source/evidence not applied as Live object focus. Session/trail/branch and ContextEnvelope are X-02/G-05."
+    },
+    {
+      "id": "X01-SR15",
+      "status": "CROSS_CUTTING_NOT_CLOSED",
+      "detail": "EXP-031 targeted invalidation propagation and remaining valid result degradation not verified; X-01 is consumer presentation slice, not exclusive owner."
+    },
+    {
+      "id": "X01-SR16",
+      "status": "CURRENT_UI_FAIL_CLOSED_BUT_API_SUMMARY_EXPOSED",
+      "detail": "UI does not render raw relation strings and details are 423; API-018 still returns unverified string summaries. They must not be promoted to historical fact or RelationClaim."
+    }
+  ],
+  "findings": [
+    {
+      "id": "X01-FINAL-01",
+      "type": "LIVE_RELATION_TIME_STAGE",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Live Explore does not render relation graph or timeline despite API-018 returning summary data."
+    },
+    {
+      "id": "X01-FINAL-02",
+      "type": "PER_EDGE_EVIDENCE_IDENTITY",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Current parent-projection relation strings lack stable edge/source/evidence IDs, typed endpoints/revisions, relation type/direction, provenance, epistemic/conflict and rights/qualification snapshots; classifier helper is not integrated."
+    },
+    {
+      "id": "X01-FINAL-03",
+      "type": "RELATION_DETAIL",
+      "status": "FAIL_CLOSED_NOT_COMPLETE",
+      "detail": "Detail APIs return 423 qualified_projection_required. Safe refusal is not relation-detail product completion."
+    },
+    {
+      "id": "X01-FINAL-04",
+      "type": "H13_INSIGHT_GRAPH",
+      "status": "OPEN_FAIL_CLOSED",
+      "detail": "No graph exposed because no dispatch authorization; current generator schema is insufficiently typed and would require validator before any future authorized exposure."
+    },
+    {
+      "id": "X01-FINAL-05",
+      "type": "SEARCH_RUNTIME_CONTEXT",
+      "status": "RUNTIME_NOT_VERIFIED",
+      "detail": "Current code now injects publicAgentContext; environment configuration and positive qualified material result are not verified. Prior unconditional missing-injection statement is stale."
+    },
+    {
+      "id": "X01-FINAL-06",
+      "type": "WP_TRACEABILITY",
+      "status": "RECONCILED_WITH_CAPABILITY_ROOT_CAUSE",
+      "detail": "Nine direct capabilities map to WP-G5-01; EXP-031 to WP-G5-05; old four-only WP trace was stale. Class7 candidates remain context only."
+    },
+    {
+      "id": "X01-FINAL-07",
+      "type": "CROSS_CUTTING_INVALIDATION",
+      "status": "NOT_VERIFIED",
+      "detail": "EXP-031 targeted invalidation and preservation of unaffected valid results are not verified."
+    },
+    {
+      "id": "X01-FINAL-08",
+      "type": "X04_BOUNDARY",
+      "status": "CONFIRMED_SCOPE_BOUNDARY",
+      "detail": "Historical spatial evidence S1-S5 and spatial panel belong X-04/WP-G5-03; must not be counted as X-01 relation graph completion."
+    }
+  ],
+  "production_evidence": {
+    "search": "No new production query in this review; API-015 route code now passes publicAgentContext but environment readiness/positive qualified result not verified.",
+    "relation": "No production relation edge with per-edge evidence, endpoint revisions and rights/qualification snapshot demonstrated.",
+    "spatial": "API-018 has separate SpatialEvidence path; existing X-04/H-18 limits remain.",
+    "limits": [
+      "No new browser or production request executed.",
+      "No qualified relation graph positive result.",
+      "No relation detail positive path; 423 fail-closed remains.",
+      "No H13 dispatch authorization.",
+      "No targeted EXP-031 invalidation propagation positive/negative browser evidence."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "B3 X-01 provides implementation-grade per-edge requirements; no new design gap confirmed in this review. H13 remains open/NOT_VERIFIED and must not be treated as a passed graph.",
+    "engineering": "Live relation/time UI, per-edge evidence identity and validation, relation detail projection and classifier integration are absent; search context code path exists but runtime config/result remains unverified.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue X-02 Mapping independent terminal review. Preserve X-01 PARTIAL_WITH_FINDINGS and H13 open; do not initiate Batch-20."
+}
