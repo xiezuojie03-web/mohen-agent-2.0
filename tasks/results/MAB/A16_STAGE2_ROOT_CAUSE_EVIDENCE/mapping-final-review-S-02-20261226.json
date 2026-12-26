@@ -43,15 +43,15 @@
     },
     {
       "path": "tests/data-production/studio-asset-repository.integration.mjs",
-      "blob_sha": ""
+      "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
     },
     {
       "path": "tests/unit/studio-director-project-binding.test.ts",
-      "blob_sha": ""
+      "blob_sha": "060cf894e623c389ca8cdc146395a45ba11f7194"
     },
     {
       "path": "supabase/migrations/20261223122000_stc06_cloud_control_runtime_membership.sql",
-      "blob_sha": ""
+      "blob_sha": "f412a65049e6a618c9332552f6fdb4c3ce6f6b46"
     }
   ],
   "relationship": {
