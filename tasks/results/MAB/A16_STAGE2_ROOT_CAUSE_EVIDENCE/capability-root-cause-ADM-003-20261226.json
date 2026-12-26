@@ -1,0 +1,93 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-003",
+  "capability_name": "任务治理与迁移轨迹",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "396edcf4a0b8970e0208ab5e163bf7fdf5280e18",
+  "verdict": "PARTIAL_READ_ONLY_CROSS_DOMAIN_RECORD_INDEX_WITH_TASK_LINEAGE_AND_MIGRATION_PROJECTION_GAPS",
+  "root_cause_type": "ENGINEERING_TASK_LEVEL_EVENT_PROJECTION_AND_TRACEABILITY_GAP",
+  "user_task": "Operator从Admin找到一项治理任务，核对来源对象/精确Revision/责任主体/权限/证据，并沿创建、派发、处理、决定、失败/重试、关闭逐步查看真实状态迁移；每条记录应能回查对应源行，区分域内决定与跨域关联，且不得把未知结果或不同来源事件误合并为同一因果链。",
+  "design_basis": {
+    "status": "B3施工级设计依据完整；本项只读投影范围有明确准入边界",
+    "sources": [
+      "B3 V1.73 §11.6.3：任务投影字段、状态轴分离、详情与队列迁移事件、动作回执及幂等/expectedVersion要求",
+      "B3 V1.73 §11.6.5：必须复用GateAudit、InvalidationEvent、ProductionRun、ResearchTask/ResearchEvent、ExecutionControlEvent、ExecutionReceipt、OwnerReview等业务真源；缺失的治理对象不得冒充已实现",
+      "B3 V1.73 §11.6.9：超时/未知提交结果必须显示UNKNOWN_PENDING_RECONCILIATION并先按幂等键/原始回执对账",
+      "B3-CL-ACC-001：仅允许复用gate_audits、invalidation_events、production_runs、governance_actions、AccessEvent、QualityReport和Migration事件源，按task_ref/对象/精确Revision关联可验证事件；缺字段显式UNKNOWN/NOT_CONNECTED；禁止新增统一TaskEvent/AgentEvent表、Migration、RLS/GRANT或第二审计服务",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §6；API_TOOL_CONTRACT §10.5；SECURITY_ACCESS_CONTRACT §12.3；PERSISTENCE_BINDING_CONTRACT §6.5"
+    ],
+    "conclusion": "不需要新增任务事件真源；以只读聚合、保留域内语义、可回查源记录的施工级设计为准。不得将B3中历史目标表述理解为本轮可新建统一事件表。"
+  },
+  "implementation": {
+    "frontend": {
+      "apps/web/app/admin/AdminWorkbench.tsx": "存在八工作区及治理记录区；作品治理详情明确说明提交之后没有完整状态迁移记录；治理记录区挂载GovernanceLedger与GovernanceRecordsIndex。",
+      "apps/web/app/admin/GovernanceRecordsIndex.tsx": "当前接入治理动作账本、跨域审计索引、QualityReport聚合和Migration事件索引；可筛选/查看部分源记录，但不是按单一task_ref/对象Revision构建的完整任务时间线。",
+      "apps/web/app/admin/GovernanceLedger.tsx": "签核记录具备筛选/分页；其对象是Gate签核记录，不等于全部治理任务状态迁移。"
+    },
+    "backend": {
+      "apps/web/app/api/admin/governance/records/route.ts": "Operator/Reviewer只读GET；支持audit/quality/migration独立索引或一次并行读取；不改变业务状态。",
+      "apps/web/lib/admin-governance-records.ts": "getCrossDomainAuditIndex仅合并gate/invalidation/access/action四域记录，最多取最近60条；合并记录不合并责任。投影未携带完整task_ref、精确Revision、before/after、Receipt/失败重试关系；QualityReport只按检查项与结果聚合计数；Migration只展示schema_migrations最近40条及总数。",
+      "apps/web/app/api/admin/governance/audits/route.ts": "独立GateAudit只读查询，筛选/分页；不构成任务事件总线。",
+      "control.record_governance_action": "现有治理动作写入函数/表属于动作账本，不等于源对象状态已经迁移；本轮不调用写操作。"
+    },
+    "data": {
+      "control.gate_audits": "832 rows; 2026-10-17 through 2026-12-23",
+      "control.invalidation_events": "22 rows; 2026-10-17 through 2026-11-12",
+      "control.production_runs": "154 rows; 2026-10-17 through 2026-12-23",
+      "control.governance_actions": "0 rows",
+      "identity.access_events": "0 rows",
+      "control.check_runs": "0 rows",
+      "source.read_quality_checks": "0 rows",
+      "studio.execution_control_events": "11 rows; 2026-11-12",
+      "control.d00_execution_authorization_events": "14 rows; 2026-12-22 through 2026-12-23",
+      "public.research_events": "581 rows; 2026-10-28 through 2026-12-25",
+      "supabase_migrations.schema_migrations": "65 migration records; connector list_migrations returned 65 versions, latest 20261224120000"
+    },
+    "event_semantics": "以上数据源的时间/主体/状态字段语义各自独立；research_events以task_id组织，GateAudit以run_id/object为主，invalidation以dependency/change refs为主，ProductionRun以run_id为主，migration以version为主。当前没有可证明的跨源统一task_ref/Revision/Receipt因果键。"
+  },
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_or_dependency_edges": [
+      "A-02"
+    ],
+    "other_historical_references": [
+      "A-03",
+      "A-04",
+      "C-04",
+      "M5-01"
+    ],
+    "note": "Crosswalk反向边将ADM-003列为A-01直接能力、A-02上下文依赖；其他策略/历史矩阵引用不得直接升级为Mapping直接边。"
+  },
+  "wp_trace": {
+    "status": "NOT_VERIFIED",
+    "candidate_group": "WP-G1G2-02 / WP-G1G2-09（策略行及旧代码定位记录的组级线索）",
+    "reason": "当前读取到的Mapping反向边不能唯一定位ADM-003唯一主责WP施工子责任；未取得与该能力对应的WP验收子项直接证据，不能以组级归属或历史代码路径推定。"
+  },
+  "root_cause": {
+    "design": "D类：未发现施工级设计缺口。对象字段、状态轴、只读源复用、未知状态、源记录回查及禁止新增第二事件真源均已有明确约束。",
+    "engineering": "E类：只读跨域索引已经局部接入，但没有按用户当前任务聚合各域可验证事件的完整时间线；索引投影丢失task_ref/精确Revision/前后状态/Receipt引用，无法证明创建→派发→处理→决定→失败/重试→关闭链；动作账本为0行且不得将其缺失推断为没有发生业务动作。",
+    "data": "各域事件源实际存在但分布、键和字段语义不同；部分既定来源在生产为空（governance_actions/access_events/check_runs/read_quality_checks），这仅表示本次快照未观察到记录，不表示相应事件从未发生。Migration账本有65项，但迁移事件不是业务任务状态事件。",
+    "production": "本轮只读数据库结构/计数和main代码核查；未执行真实Operator浏览器完整旅程，也未触发业务状态变化。完整任务时间线E2E为NOT_VERIFIED。"
+  },
+  "safety_boundary": [
+    "只读聚合现有GateAudit、InvalidationEvent、ProductionRun、GovernanceAction、AccessEvent、QualityReport和Migration事件源。",
+    "不得新建统一TaskEvent/AgentEvent表，不新增Migration/RLS/GRANT或第二套审计服务。",
+    "不得把不同数据源事件拼成同一事务或因果链；缺失关联字段显示UNKNOWN/NOT_CONNECTED。",
+    "不得将GovernanceAction记账视为源业务状态迁移或真实副作用成功。",
+    "本轮未修改代码、数据库、权限、生产数据、Runtime或部署。"
+  ],
+  "verification_limits": [
+    "生产Operator/Reviewer真实浏览器旅程未执行；列表筛选、详情、状态迁移逐条回查、未知结果对账和返回位置保持均未实测。",
+    "尚未验证所有事件源的角色可见性/RLS在真实登录会话下与UI一致。",
+    "精确WP唯一主责、40项Mapping正反向完整闭合、Studio→Admin→WATCH同一作品谱系仍NOT_VERIFIED。",
+    "没有事件记录不证明没有业务事件；无法关联的来源不得推断因果关系。"
+  ],
+  "result": "CAPABILITY_ROOT_CAUSE_ADJUDICATED_WITH_VALIDATION_LIMITATIONS; WP_MAPPING_PRODUCTION_JOURNEY_NOT_PASSED",
+  "next": "ADM-004"
+}
