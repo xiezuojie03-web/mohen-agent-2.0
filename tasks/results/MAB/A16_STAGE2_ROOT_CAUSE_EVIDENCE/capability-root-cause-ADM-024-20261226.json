@@ -1,0 +1,90 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "3c2564571c3a3ba5dddc1db49cc08a812f6871b9",
+  "capability": {
+    "id": "ADM-024",
+    "name": "质量问题追踪"
+  },
+  "verdict": "PARTIAL_IMPLEMENTATION_WITH_AUTHORIZED_HOLD",
+  "root_cause_type": [
+    "NO_CONFIRMED_DESIGN_GAP",
+    "E1_FE_FINDING_DETAIL_READ_MODEL_NOT_CONNECTED",
+    "E3_BE_FINDING_QUERY_DISPOSITION_AND_REVIEW_SERVICES_NOT_CONNECTED",
+    "E3_DATA_INDEPENDENT_FINDING_ENTITY_AND_LIFECYCLE_NOT_PRESENT",
+    "AUTHORIZED_HOLD_NOT_AN_UNAUTHORIZED_ENGINEERING_OMISSION"
+  ],
+  "design": {
+    "b3": "V1.73 §3.5 A-02; §11.6.3; §11.6.5—§11.6.6; §11.6.13—§11.6.14",
+    "admin_screen": "Admin治理对象权限与审核发布技术规范 V1.5 §3.6",
+    "api": "API_TOOL_CONTRACT §10.5",
+    "lifecycle": "KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT D04 and machine Finding / human Decision separation",
+    "finding": "CheckRun/QualityReport/Finding/RuleVersion and human disposition/review are defined; bind exact source object and Revision, location/severity/evidence, machine explanation, human state, and durable receipt. Machine Finding is not a human Decision."
+  },
+  "admission_boundary": {
+    "report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md",
+    "verdict": "PARTIAL_ADMIT_B_READ_ONLY_CHECKRUN_QUALITYREPORT_DETAILS_ONLY; HOLD_FINDING_ENTITY_AND_HUMAN_DISPOSITION",
+    "permitted": "Read-only CheckRun/QualityReport detail; machine summaries must remain explicitly machine-originated.",
+    "held": "Independent Finding entity, Finding persistence, assignment, human disposition/review service and receipts; no new Finding Schema/Migration/RLS/GRANT or human-disposition write service."
+  },
+  "implementation": {
+    "frontend": {
+      "path": "apps/web/app/admin/QualityGovernance.tsx",
+      "blob_sha": "358f57a4318293d5a4d289d18675e0ddbd8f7325",
+      "finding": "Quality workspace shows rule and machine-check configuration, CheckRun rows and read-quality checks. It explicitly renders Finding as not connected and does not expose per-Finding location/severity/evidence/status/disposition/review history."
+    },
+    "backend": {
+      "route": "apps/web/app/api/admin/quality-governance/route.ts",
+      "route_blob_sha": "33406bfbb880422560cf670eb37e95f3d1c3a9cb",
+      "service": "apps/web/lib/admin-quality-governance.ts",
+      "service_blob_sha": "6cfdda943b385a3bfe738f0b4dc36234b5b100aa",
+      "finding": "GET reads quality_rules, approved_machine_checks, escalation_rules, check_runs and source.read_quality_checks. No independent Finding query, assignment, disposition or review route/service. POST only issues/retires rules, approves/revokes machine-check scope and issues/retires escalation rules. Machine CheckRun has no Admin write route."
+    },
+    "data": {
+      "migration": "supabase/migrations/20261211110000_admin_13_quality_rules_and_actions.sql",
+      "migration_blob_sha": "d3b42b0914013d2a0fdd012df256ca6f1a701963",
+      "finding": "check_runs contains finding_summary, evidence_refs and nullable human_decision_ref; no independent quality Finding table/state lifecycle was found. source.read_quality_checks is a separate read-quality source, not a per-object Finding register."
+    },
+    "security": {
+      "production_project": "fwrhxddcpkibsnmddcfl",
+      "tables_rls_enabled": [
+        "control.quality_rules",
+        "control.approved_machine_checks",
+        "control.escalation_rules",
+        "control.check_runs",
+        "control.governance_actions"
+      ],
+      "check_runs_policies": "Admin SELECT for operator/reviewer; machine SELECT; INSERT only for mohen_gate_signer, mohen_gate_authority or mohen_execution_authority and only when human_decision_ref IS NULL.",
+      "writer_function": "control.record_machine_check_run is SECURITY INVOKER; EXECUTE granted to postgres and the three machine identities, not mohen_app_runtime."
+    }
+  },
+  "production_snapshot": {
+    "queried_at": "2026-12-26",
+    "project_status": "ACTIVE_HEALTHY",
+    "row_counts": {
+      "control.quality_rules": 0,
+      "control.approved_machine_checks": 0,
+      "control.escalation_rules": 0,
+      "control.check_runs": 0,
+      "control.governance_actions": 0
+    },
+    "source.read_quality_checks": 0,
+    "finding_tables": "No table matching Finding/quality Finding/RuleVersion was found in control/source/public among queried information_schema tables.",
+    "migration_provenance": "Production migration ledger has no 20261211110000 entry; latest returned version is 20261224120000. The quality/governance tables and functions do exist in production, so their exact production schema provenance remains unresolved; absence of this repo migration entry must not be misreported as absence of the tables.",
+    "verification_boundary": "Read-only SQL only. No production writes, migrations, permission changes, test fixture insertion or deployment."
+  },
+  "mapping": {
+    "direct": [
+      "A-02"
+    ],
+    "context": [
+      "A-03"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "mapping_audit": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+    "relation": "A-02 direct edge is confirmed by current V1.73 crosswalk and A-02 audit. A-02 audit explicitly says no complete WP-to-exact-subresponsibility assignment has been verified for its nine direct capabilities; do not invent a single WP owner for ADM-024."
+  },
+  "formal_ruling": "Design basis is sufficient; the user-visible quality-tracking capability remains partial. Confirmed current engineering gap is the missing per-Finding read model and object-level detail in the admitted read-only layer. Independent Finding persistence and human disposition/review are explicitly held by the existing admission decision, so their absence is an authorized scope boundary, not an unauthorized engineering omission. Production contains zero rules, approved machine checks, CheckRuns, governance actions and read-quality checks; therefore no live finding lifecycle or real machine-check execution is evidenced. Mapping A-02 direct edge is confirmed; exact WP subresponsibility owner remains unverified. E2E is NOT_VERIFIED."
+}
