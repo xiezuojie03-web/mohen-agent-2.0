@@ -1,0 +1,99 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "date": "2026-12-26",
+  "wp": "WP-G1-08",
+  "source_head": "9f977370c1453815beeb9440781b6c09fedba4d0",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mab_basis": "READY_WITH_LIMITATIONS",
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-08_WorkRevision正文真源生产历史映射与WATCH读取交叉追溯补充报告_20261220_V0.1.md",
+      "blob_sha": "4cbe71a5565811d11020a61fd66287787a470a82"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+      "blob_sha": "b46dd617f21d4af9ba22445b750313af14176693"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/restore/route.ts",
+      "blob_sha": "6e89f402b9bd97db463806a1b101b1938bffdd0a"
+    },
+    {
+      "path": "apps/web/lib/studio-formal-qualification.ts",
+      "blob_sha": "c2b374de0d660ab01913f583cef159fb5879a8b9"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "studio_work_revisions": 8,
+    "studio_formal_revision_same_work_matches": 3,
+    "studio_unbound": 5,
+    "publication_work_revisions": 52,
+    "studio_submission_snapshots": 8,
+    "publication_snapshots": 10,
+    "published_pointers": 7,
+    "pointers_to_publication_revision": 6,
+    "pointers_to_studio_revision": 1,
+    "snapshots_matching_publication_revision": 7,
+    "query_type": "read-only SELECT only"
+  },
+  "findings": [
+    {
+      "id": "G1-08-E1",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "finding": "WATCH Studio branch reads title/content/beats from studio.work_revisions rather than publication.work_revisions via formal_revision_id."
+    },
+    {
+      "id": "G1-08-E2",
+      "type": "ENGINEERING",
+      "status": "CONFIRMED",
+      "finding": "Admin listDecidedWorks joins studio.work_revisions and reads envelope title/content."
+    },
+    {
+      "id": "G1-08-E3",
+      "type": "ENGINEERING",
+      "status": "CORRECTED",
+      "finding": "Revision history GET now exists, Owner-protected and reads publication.work_revisions; the old missing-GET finding is stale."
+    },
+    {
+      "id": "G1-08-E4",
+      "type": "PRODUCTION_DATA",
+      "status": "CONFIRMED",
+      "finding": "3 of 8 Studio envelopes have exact same-Work formal_revision_id links; 5 remain unbound. One published pointer uses studio_revision_id and its PUBLIC snapshot references that Studio revision."
+    },
+    {
+      "id": "G1-08-E5",
+      "type": "NOT_VERIFIED",
+      "status": "NOT_RUN",
+      "finding": "No live browser end-to-end restore/CAS/requalification/submission/WATCH journey in this pass."
+    },
+    {
+      "id": "G1-08-E6",
+      "type": "NOT_VERIFIED",
+      "status": "NOT_CHECKED",
+      "finding": "Migration ledger and exact execution provenance were not re-read in this pass."
+    }
+  ],
+  "no_mutations": true,
+  "tests_run": false,
+  "browser_run": false,
+  "provider_calls": false,
+  "next": "WP-G1-10"
+}
