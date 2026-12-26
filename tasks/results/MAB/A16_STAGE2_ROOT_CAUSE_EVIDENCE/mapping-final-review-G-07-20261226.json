@@ -1,0 +1,247 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "fba641cbc7abace3d29e32773400de32c586a97d",
+  "mapping": {
+    "id": "G-07",
+    "title": "GlobalSearch与NotificationCenter",
+    "authoritative_design": "B3 V1.73 §6.1 G-07; §2.2; §2.3; §11.10; API_TOOL_CONTRACT §11.1; SECURITY_ACCESS_CONTRACT §13.1"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-07-20261225.json",
+      "blob_sha": "fd5122a6fa3562d34aaecdbf8d10124455d93db7"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-005-20261225.json",
+      "blob_sha": "bf39a865ca138aea893f8d0e57cc7dc27337de6b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-006-20261225.json",
+      "blob_sha": "dff0b0b62acd3e6a584fc271f16f756b263f6694"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-007-20261225.json",
+      "blob_sha": "67f094642effe3128f739c09f109cfdf513541e2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-008-20261225.json",
+      "blob_sha": "8c2b746e284aaac13cadf6a6084d617febb10096"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-009-20261225.json",
+      "blob_sha": "24aeee90e61184db108dc6b9a5231c5ac14c90a4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+      "blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c"
+    },
+    {
+      "path": "tasks/results/MAB/H2_H17_H18专项真实测试与闭合验证报告_V1.0.md",
+      "blob_sha": "75a72a474ab77b5cf700e92623c9d73dc3bb240d"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/api/search/route.ts",
+      "blob_sha": "889350f839b7a98a459ead813aeb2c7274087c63"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/lib/search-feedback.ts",
+      "blob_sha": "5d5462de6375e4f05c8ab9d86eacd823b1c1b7e2"
+    },
+    {
+      "path": "apps/web/app/api/notifications/route.ts",
+      "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce"
+    },
+    {
+      "path": "packages/data-access/src/notification-repository.mjs",
+      "blob_sha": "86a57e800305db58e7854ec7d90bfc4b194967b5"
+    },
+    {
+      "path": "apps/web/lib/notification-pagination.ts",
+      "blob_sha": "5ea997144df460b9670a03368afb1db1dd906748"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "GL-005",
+      "GL-006",
+      "GL-007",
+      "GL-008",
+      "GL-009"
+    ],
+    "context_or_dependency_ids": [
+      "GL-003",
+      "GL-010",
+      "GL-011",
+      "GL-012",
+      "GL-013",
+      "GL-016",
+      "GL-018",
+      "AUTH-01",
+      "G-05"
+    ],
+    "unique_wp": "WP-G4-06",
+    "wp_scope": "All five G-07 capability IDs are directly assigned to WP-G4-06. G-03 supplies navigation/identity context; G-05 supplies qualified object/revision/rights revalidation context; AUTH-01 supplies trusted Session and Principal lifecycle.",
+    "note": "Historical WP-G4-06 READY_WITH_LIMITATIONS is remediation-readiness evidence, not current G-07 product acceptance. Older statements that res.ok/degraded, next_cursor or retry are absent are stale against current main and Batch-04."
+  },
+  "sub_responsibilities": [
+    {
+      "id": "G07-SR01",
+      "status": "PRODUCTION_BROWSER_VERIFIED",
+      "finding": "Search UI distinguishes loading/ready/empty/degraded/error; checks response.ok/json ok, has 8s AbortController timeout, retains query and retries."
+    },
+    {
+      "id": "G07-SR02",
+      "status": "PARTIAL_PRODUCTION_VERIFIED",
+      "finding": "Published work branch filters current watch-eligible works and links exact work_id/revision_id; WATCH rechecks eligibility. Production hit was degraded=true, so only one narrow work branch proven."
+    },
+    {
+      "id": "G07-SR03",
+      "status": "HOLD",
+      "finding": "Qualified L5/G5 retrieval uses qualification checks but global /api/search calls retrieveMaterials without trusted qualification context; knowledge branch fails closed/degraded. GlobalNav truncates knowledge to id/kind/snippet and renders inert divs without TypedRef/Revision/open/revalidation."
+    },
+    {
+      "id": "G07-SR04",
+      "status": "PRODUCTION_BROWSER_VERIFIED",
+      "finding": "Batch-04 real work hit and degraded zero result visible; intercepted error/empty/timeout branches prove UI classification only, not real service failures."
+    },
+    {
+      "id": "G07-SR05",
+      "status": "CODE_AND_PRODUCTION_VERIFIED",
+      "finding": "GET notifications requires Session, returns private/no-store; repository filters current actor; production QA 17 notifications and QA→Peer no stale items."
+    },
+    {
+      "id": "G07-SR06",
+      "status": "H17_PASS_CLOSED",
+      "finding": "H2 two real registered accounts/session tests single/all read persistence and cross-user PATCH 404; isolated PG17, not production write proof."
+    },
+    {
+      "id": "G07-SR07",
+      "status": "API_CODE_PRESENT_PRODUCTION_CURSOR_NOT_VERIFIED",
+      "finding": "Cursor ordering, limit+1, next_cursor, dedup and append code exist; Batch-04 production list had 17 items/no cursor; cursor pages tested with intercepted responses."
+    },
+    {
+      "id": "G07-SR08",
+      "status": "PARTIAL_WITH_401_LIMITATION",
+      "finding": "503/first-page/continuation failure retry paths exist; notification continuation/retry 401 branches do not fully clear private cache and transition reliably to auth_required."
+    },
+    {
+      "id": "G07-SR09",
+      "status": "H2_SCHEMA_AND_ISOLATED_TEST_VERIFIED",
+      "finding": "Only new studio.execution_receipts AFTER INSERT creates notification, recipient from active delegation requester, event key idempotent; no history backfill or all-task notifications."
+    },
+    {
+      "id": "G07-SR10",
+      "status": "H2_AND_PRODUCTION_ROLE_PROBE_VERIFIED",
+      "finding": "RLS enabled+forced, app role no BYPASSRLS, peer/QA isolation; no cross-user list."
+    },
+    {
+      "id": "G07-SR11",
+      "status": "STATIC_AND_PARTIAL_BROWSER",
+      "finding": "Search/notification dialogs expose role/aria labels and Escape focus return; full H-16 screen-reader/keyboard/contrast remains NOT_RUN."
+    },
+    {
+      "id": "G07-SR12",
+      "status": "AUTHORIZED_SCOPE_BOUNDARY",
+      "finding": "Notification events only from new immutable execution receipts; read/unread is not authorization."
+    }
+  ],
+  "findings": [
+    {
+      "id": "G07-FINAL-01",
+      "type": "SEARCH_QUALIFICATION_CONTEXT",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "/api/search passes no trusted public consumer/purpose/scope context to retrieveMaterials; qualified knowledge retrieval fails closed/degraded."
+    },
+    {
+      "id": "G07-FINAL-02",
+      "type": "KNOWLEDGE_RESULT_IDENTITY_AND_OPEN",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Knowledge result UI discards source_ref/vstatus/time_hint/conf/entity fields and renders inert div; no exact TypedRef@Revision open/revalidation path."
+    },
+    {
+      "id": "G07-FINAL-03",
+      "type": "SEARCH_PAGINATION",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "API/UI search cursor and next_cursor/load-more contract absent; result caps at 12."
+    },
+    {
+      "id": "G07-FINAL-04",
+      "type": "NOTIFICATION_CURSOR_EVIDENCE",
+      "status": "NOT_VERIFIED",
+      "detail": "Repository/API cursor code exists; no real production DB/API cursor roundtrip because current QA list contains 17 items and no next_cursor."
+    },
+    {
+      "id": "G07-FINAL-05",
+      "type": "NOTIFICATION_MUTATION_ACTOR_RACE",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "markNotificationRead and markAllNotificationsRead do not snapshot initiating actor and guard async response application; delayed A-account PATCH response may overwrite B-account local unread/read state. Server-side isolation remains intact; this is client UI state corruption, not DB cross-user write."
+    },
+    {
+      "id": "G07-FINAL-06",
+      "type": "NOTIFICATION_401_PRIVATE_CACHE",
+      "status": "CONFIRMED_ENGINEERING_DEFECT",
+      "detail": "loadMoreNotifications 401 does not clear notifications/unread_count/cursor/failedCursor; retryNotifications 401 falls through generic error branch and can preserve loaded private notification list instead of auth_required."
+    },
+    {
+      "id": "G07-FINAL-07",
+      "type": "EVENT_SCOPE",
+      "status": "AUTHORIZED_BOUNDARY",
+      "detail": "Only new studio.execution_receipts produce notifications; this is the current approved scope, not a defect."
+    },
+    {
+      "id": "G07-FINAL-08",
+      "type": "H17_IDENTITY_ISOLATION",
+      "status": "PASS_CLOSED",
+      "detail": "H2 real-account isolation tests and Batch-04 production QA/Peer reads support no stale cross-account list; does not close mutation race."
+    },
+    {
+      "id": "G07-FINAL-09",
+      "type": "STALE_WP_EVIDENCE",
+      "status": "CORRECTED",
+      "detail": "Historical WP-G4-06 statements that current code lacks res.ok/degraded, cursor consumption and retry are stale; current code and Batch-04 UI evidence supersede them."
+    }
+  ],
+  "production_evidence": {
+    "search": "Batch-04 production browser returned one eligible PublishedWork exact Work/Revision link with degraded=true; real zero query also degraded=true. Error/empty/timeout/retry branches used intercepted responses.",
+    "notifications": "Batch-04 production GET 200 returned 17 QA notifications; QA→Peer switch showed 0 peer items and no stale QA list; no real cursor was produced.",
+    "isolated_h2": "H2 real two-account/session tests verified single/all read persistence, cross-user PATCH 404, requester-based trigger and idempotency; isolated PG17, not production.",
+    "limits": [
+      "No real healthy knowledge search result.",
+      "No real search cursor pagination.",
+      "No production notification cursor roundtrip.",
+      "No production single/all-read mutation persistence proof.",
+      "No in-flight PATCH actor-switch race browser reproduction.",
+      "No real session-expired cursor/retry 401 production browser evidence."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "root_cause_classification": "GL-005 has confirmed design-complete engineering omissions (trusted qualification context, knowledge object identity/open and search pagination); GL-008/GL-009 have confirmed frontend actor/401 cache defects; GL-006 historical defect corrected; GL-007 cursor production evidence gap; GL-010/11/12/13 etc remain their own responsibility.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue H-01 Mapping independent terminal review; keep G-07 PARTIAL_WITH_FINDINGS and do not initiate Batch-20."
+}
