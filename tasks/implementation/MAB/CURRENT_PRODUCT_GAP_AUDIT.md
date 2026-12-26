@@ -784,4 +784,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - Mapping：A-01直接，A-02上下文；其他引用不升级为直接边。WP唯一施工子责任NOT_VERIFIED（WP-G1G2-02/09仅组级线索）。
 - 约束：只读复用既有源；缺失关联UNKNOWN/NOT_CONNECTED；不新增TaskEvent/AgentEvent表、Migration、RLS/GRANT或第二审计服务；不写生产数据。
 - 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-003-20261226.json`；综合报告§10.6.219。
-- 下一项唯一断点：**ADM-010｜知识资产治理入口**。
+- 下一项唯一断点：**ADM-022**（308项正式母表order 241）。
+
+
+## A16｜ADM-010知识资产治理入口（2026-12-26）
+
+- 裁定：`IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD`；B3设计完整，入口FE/BE/DATA已实现；不新增WP/施工任务。
+- Admin接入KnowledgeChainAssets与KnowledgeAssetInspector；20类kind、六层导航、检索/分页/详情/Gate资格显示、私有Studio AssetRevision历史/来源/依赖/使用/权利检查。
+- 生产20类知识资产共1664行；Studio asset_heads 165、asset_revisions 169、asset_links 3、use_events 438；public.assets 7、study_asset_receipts 752。生产存在不等于Operator E2E通过。
+- A-01直接Mapping；其他子能力缺口不得并入ADM-010。Operator生产浏览器旅程NOT_VERIFIED。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json`；综合报告V1.129 §10.6.220。
+- 下一项唯一断点：**ADM-022**（正式母表order 241）。
