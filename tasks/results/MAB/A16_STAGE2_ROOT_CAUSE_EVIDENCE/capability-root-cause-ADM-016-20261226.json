@@ -1,0 +1,32 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "625520c45a5c0e2d138a4e56343b818245791064",
+  "capability": {
+    "id": "ADM-016",
+    "name": "权利与用途矩阵"
+  },
+  "disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+  "root_cause_counted": false,
+  "design_basis": {
+    "b3": "V1.73 §3.5 A-02; §11.6.11 STC03-A05; §19.1.1—§19.1.10",
+    "finding": "九动作、rights_evidence、rights_snapshot、permission_scope有设计；但无ADM-016能力ID级全局矩阵行列、聚合、过滤、期限/撤权投影与验收。",
+    "mapping": "A-02 direct; A-04/AUTH-02/S-03 context."
+  },
+  "current_facts": {
+    "admin_workbench": "全局权利矩阵面板明确NOT_CONNECTED。",
+    "asset_inspector": "单资产rights_by_action/permission_scope及UseEvent可查看。",
+    "rights_engine": "九动作、四状态、缺失unknown、仅显式allowed放行。",
+    "asset_repository": "asset_consumption_disposition按单AssetRevision/consumer/action判定，UseEvent记录消费。",
+    "admin_api": "kind/q/limit/offset和单资产详情；无跨域全局矩阵API。"
+  },
+  "formal_ruling": "保持第7类KEEP_UNVERIFIED；不判设计缺口、工程遗漏或PASS；不新建WP/整改任务。",
+  "verification": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RECHECKED",
+    "owner_browser": "NOT_RUN"
+  },
+  "next_recheck_trigger": "获得ADM-016能力ID级全局矩阵施工合同，明确行列、过滤、聚合、consumer/purpose/scope、期限/撤权、影响分析与验收。"
+}
