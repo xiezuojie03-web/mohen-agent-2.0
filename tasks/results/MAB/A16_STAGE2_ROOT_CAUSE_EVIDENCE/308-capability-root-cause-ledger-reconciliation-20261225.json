@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "2e3b77a35fc8ab0d9b54a1c41fb384e727434992",
+  "source_head": "fb57bed94abd4ce06d5681bcd7247169ada0cf33",
   "purpose": "将A16此前118/308根因裁定进度恢复为可逐ID核验的唯一底表，避免凭数字跳过或重复审计。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 71,
+    "remaining_capabilities": 70,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 119,
-    "total_adjudicated_count_reported": 237,
-    "total_adjudicated_with_retrievable_detailed_decision": 228,
-    "next_capability_id": "ADM-028",
+    "a16_new_root_cause_adjudications": 120,
+    "total_adjudicated_count_reported": 238,
+    "total_adjudicated_with_retrievable_detailed_decision": 229,
+    "next_capability_id": "ADM-004",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -6687,14 +6687,49 @@
       "order": 223,
       "capability_id": "ADM-028",
       "capability_name": "治理动作确认",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "对象、精确Revision、Actor/授权、影响、理由、证据、expectedVersion、幂等和服务端Receipt后更新的确认行为有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_CONFIRMED_ENGINEERING_DEFECTS",
+        "verdict": "PARTIAL_IMPLEMENTATION_WITH_CONFIRMED_ENGINEERING_DEFECTS",
+        "root_cause_type": [
+          "NO_CONFIRMED_DESIGN_GAP",
+          "E1_FE_CONFIRM_DIALOG_AND_IMPACT_PREVIEW_NOT_IMPLEMENTED",
+          "E3_BE_EXPECTED_VERSION_NOT_ENFORCED",
+          "E3_BE_IDEMPOTENCY_REPLAY_PAYLOAD_NOT_COMPARED",
+          "E3_BE_TASK_REF_NOT_BOUND_TO_SOURCE_OBJECT",
+          "E2E_PRODUCTION_ACTION_JOURNEY_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-028-20261226.json",
+        "direct_mapping_ids": [
+          "A-03"
+        ],
+        "context_mapping_ids": [
+          "A-02",
+          "G-05"
+        ],
+        "wp_owner": "A-03_MAPPING_CONFIRMED; EXACT_WP_SUBRESPONSIBILITY_OWNER_NOT_VERIFIED",
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-03"
+        ],
+        "candidate_mapping_ids": [],
+        "context_dependency_ids": [
+          "A-02",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "mapping_audit_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-03-20261225.json"
+      }
     },
     {
       "order": 224,
@@ -7933,7 +7968,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-028",
     "ADM-004",
     "ADM-009",
     "ADM-011",
