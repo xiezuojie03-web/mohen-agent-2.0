@@ -2,7 +2,7 @@
   "schema": "mohen.a16.cross-group-dedup-review.v1",
   "date": "2026-12-26",
   "source_head": "cbb876b12580a121055ca035263bd4672cb44534",
-  "status": "IN_PROGRESS",
+  "status": "CROSS_GROUP_FINDING_AND_HISTORICAL_COVERAGE_REVIEW_RECORDED_WITH_RETAINED_LIMITATIONS",
   "scope": "40 Mapping独立终核发现条目索引；先确认12组共享根因/限制，复合条目只合并指定分句，保留其余分句。非全量去重结论。",
   "summary": {
     "mapping_count": 40,
@@ -14,7 +14,15 @@
     "second_batch_new_entries": 80,
     "remaining_no_group_reference": 95,
     "first_batch_compound_notes_count": 41,
-    "second_batch_compound_exact_closure_pending": 80
+    "second_batch_compound_exact_closure_pending": 80,
+    "third_batch_unassigned_entries_reviewed": 95,
+    "second_batch_compound_entries_reviewed": 80,
+    "historical_rows_coverage_reviewed": 45,
+    "previous_missing_wp_evidence_found": 9,
+    "remaining_unreviewed_mapping_entries": 0,
+    "remaining_unreviewed_second_batch_clause_entries": 0,
+    "remaining_unreviewed_historical_rows": 0,
+    "final_independent_root_cause_count": null
   },
   "groups": [
     {
@@ -3801,5 +3809,3003 @@
       }
     ],
     "remaining_clause_review_rule": "80条新增引用的未入组分句逐项检查；9个未命中精确WP证据文件名按报告实际路径补查；45历史登记逐行核覆盖，不使用报告词汇近似作为因果结案。先处理95未归并条目，再进行本轮复合分句终核及历史行闭合。"
+  },
+  "third_batch": {
+    "date": "2026-12-27",
+    "source_head": "8383a303a4a301628f61c3297bd1a1dfde0207a4",
+    "scope": "216原发现逐条归并边界/独立或证据类保留。不是产品PASS，不把独立发现强入组，不把发现条目与历史登记行直接相加计作根因。复合组的每条原发现分别保留非共享分句；历史登记45行覆盖核对，不等于所有历史问题关单。",
+    "source_manifest": [
+      {
+        "path": "AGENTS.md",
+        "sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+      },
+      {
+        "path": "CAPABILITY_STATUS.md",
+        "sha": "cc6f493d406d730b0a0187a0986c2b132774a6e5"
+      },
+      {
+        "path": "CURRENT.md",
+        "sha": "a525c10855580d9b0835ecf6909b44eac40bb8f4"
+      },
+      {
+        "path": "tasks/implementation/MAB/PLAN.md",
+        "sha": "53dc039b490f81c27bf9efc83575bff392551bf2"
+      },
+      {
+        "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+        "sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+      },
+      {
+        "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+        "sha": "3c7844fe6aaba37ac99fe835ba01c72e9ae7a726"
+      },
+      {
+        "path": "tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md",
+        "sha": "a67a6d9249a531340eedea5729a5299088b8ae85"
+      },
+      {
+        "path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+        "sha": "2f1d73925222e738ae78fbfa4b3077ce20ba8610"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/cross-group-root-cause-dedup-review-20261226.json",
+        "sha": "bb2de31ae8faff19e811c77557d0c8f3b476d09a"
+      },
+      {
+        "path": "specs/requirements/u07-action-contracts.csv",
+        "sha": "785e5789fec7e203aea07f0cc577f94253234861"
+      },
+      {
+        "path": "specs/requirements/api-route-contracts.csv",
+        "sha": "d16c8403ac9f7cb9503301126c2c91a7b2bdac14"
+      },
+      {
+        "path": "specs/SYSTEM_RUNTIME_ARCHITECTURE.md",
+        "sha": "51c73e944dcd67cb083f099275b543b750457c81"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+        "sha": "b46dd617f21d4af9ba22445b750313af14176693"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/revisions/[rev]/route.ts",
+        "sha": "c79bc6661698a98e2741d90f32db9d042861f9d5"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/revisions/[rev]/panels/[panel]/route.ts",
+        "sha": "89ca3de1a5823905da12ede1fd5b7adb9a1b1f95"
+      },
+      {
+        "path": "apps/web/lib/auth.ts",
+        "sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+      },
+      {
+        "path": "apps/web/lib/publication.ts",
+        "sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+      },
+      {
+        "path": "supabase/migrations/20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+        "sha": "713820ed6b845d60d668ac2adc359c397f4ce8df"
+      },
+      {
+        "path": "specs/OPERATIONS_DEPLOYMENT.md",
+        "sha": "8d2a57aa04348e785a6ea1249e0f16e9247e5e44"
+      }
+    ],
+    "wp_exact_source_recovery": [
+      {
+        "wp": "WP-G1-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch01-20261226.json",
+        "sha": "e6c5b7664b1b8a5c8e3cca5aee9e2be3f30181cd",
+        "primary": [
+          "DLG-008",
+          "STD-008"
+        ],
+        "verdict": "PARTIAL_SHARED_TASK_RECOVERY_VERIFIED_DLG_STAGE_RETURN_NOT_VERIFIED",
+        "remaining": "DLG-008逐阶段责任回退/补证/同Root恢复，非Owner正式Grant正例和跨面Host完整恢复仍留；不重做已验证的暂停停止接口。"
+      },
+      {
+        "wp": "WP-G7-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch02-20261226.json",
+        "sha": "794f7260904ef5e5793cdfd88c311fe6e3aa7bed",
+        "primary": [
+          "DLG-007"
+        ],
+        "verdict": "CLOUD_CONTROL_WRITE_BOUNDARY_VERIFIED_FULL_RUNTIME_ROLE_AND_DLG_HANDOFF_HOLD",
+        "remaining": "独立实际运行身份、Gate授权、D00—D05各段真实回执与责任交接仍不完整；保护已实现端口隔离，不重建。"
+      },
+      {
+        "wp": "WP-G7-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch02-20261226.json",
+        "sha": "794f7260904ef5e5793cdfd88c311fe6e3aa7bed",
+        "primary": [],
+        "verdict": "NARROW_STUDIO_ACL_RLS_EVIDENCE_VERIFIED_GLOBAL_AUTH02_REMAINDER_HOLD",
+        "remaining": "四个属主独占函数如需重新授权须先完成可信Actor内部绑定；实际生产运行多身份与Explore H-10正负权限、源对象资格各归专业，不以RLS启用推断全库通过。"
+      },
+      {
+        "wp": "WP-G4-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+        "sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e",
+        "primary": [
+          "GL-001",
+          "GL-002",
+          "GL-004",
+          "GL-010",
+          "GL-011",
+          "GL-012",
+          "GL-013",
+          "GL-016",
+          "GL-018"
+        ],
+        "verdict": "PARTIAL_NAV_ACCOUNT_UI_VERIFIED_REVOCATION_ACCESSIBILITY_APPLICATION_AND_RETURN_HOLD",
+        "remaining": "保留登录/账户投影与导航已验证。完整Admin请求级授权归AUTH；GL-012不启用开关或补造迁移，证实真实运行主体、撤销迁移来源和同token撤销后401；GL-013按原局部限制，GL-016精确原路返回、GL-018五档设计实施授权及读屏等H-16未证。"
+      },
+      {
+        "wp": "WP-G4-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+        "sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e",
+        "primary": [
+          "AST-013",
+          "GL-003",
+          "GL-017",
+          "KNO-007",
+          "MOH-001",
+          "MOH-002",
+          "MOH-003",
+          "MOH-004",
+          "MOH-006",
+          "MOH-007",
+          "MOH-008",
+          "MOH-009",
+          "MOH-010",
+          "MOH-011",
+          "MOH-012",
+          "MOH-013",
+          "MOH-014",
+          "MOH-015",
+          "MOH-016",
+          "MOH-017",
+          "MOH-018",
+          "MOH-019",
+          "MOH-020",
+          "XWK-012",
+          "XWK-019"
+        ],
+        "verdict": "PARTIAL_SINGLE_HOST_AND_M5_TASK_READBACK_VERIFIED_CONTEXT_CONVERSATION_ACTIONS_AND_SIX_SURFACE_HOLD",
+        "remaining": "按卡复核公共机制与业务面允许动作分别归责：WP-G4-04承接公共Host/六面Adapter接线，M5-02专业Runtime与目标面逐请求授权另有责任；不推定其独占全链。需要六面真实正负路径、同一可信主体精确Envelope/回执/恢复、刷新/撤权/换号清理；对话、信号、反馈和提示的D/E分别纳A18，禁止把阶段1真实提交或五面安全拒绝报全局通过。"
+      },
+      {
+        "wp": "WP-G1-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch05-20261226.json",
+        "sha": "8a3f29933485b18d8316b9d3d412052d683d6440",
+        "primary": [
+          "AST-001",
+          "STD-001",
+          "STD-002",
+          "STD-003",
+          "STD-004",
+          "STD-006",
+          "STD-007",
+          "STD-B01",
+          "STD-B02",
+          "STD-B04",
+          "STD-B05",
+          "STD-B06"
+        ],
+        "verdict": "PARTIAL_STRUCTURED_BRIEF_U0_PERSISTENCE_AND_IDEMPOTENCY_VERIFIED_REAL_NATURAL_LANGUAGE_JOURNEY_NOT_CLOSED",
+        "remaining": "保留旧局部U0正负例；自然语言澄清→用户确认结构化Brief和默认约束→同一Project/Root启动→恢复及真实U1未闭；同文本不同任务不一概非法，须验证未知提交同幂等键查询/恢复。工程及设计按已有逐ID和阶段1登记，非重做裁定。"
+      },
+      {
+        "wp": "WP-G1-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch05-20261226.json",
+        "sha": "8a3f29933485b18d8316b9d3d412052d683d6440",
+        "primary": [
+          "STD-R01",
+          "STD-R04",
+          "STD-R05",
+          "STD-R06",
+          "STD-R14"
+        ],
+        "verdict": "PARTIAL_QUALIFIED_READ_AND_TYPED_GAP_PROJECTION_DELIVERED_LOCAL_ONLY_AND_GAP_CLOSURE_DEFECTS",
+        "remaining": "R01健康合格命中和跨权失败动作级证据、R04逐子任务可读计划、R05严格local_only/外发策略及Provider账、R06同Root状态/恢复、R14对象精确关闭、撤权重开以及U1同项目持续回执须分别验证。预算不变量只认可登记前明确拒绝，未知结果先对账；历史budget hold不等于生产完整对账/全路径PASS。"
+      },
+      {
+        "wp": "WP-G1-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch06-20261226.json",
+        "sha": "c43288b322e77f9b2e994e80e38da1fd84c46eae",
+        "primary": [
+          "KNO-002",
+          "KNO-003",
+          "KNO-009",
+          "DLG-001",
+          "DLG-002",
+          "DLG-003",
+          "STD-B03",
+          "STD-R02",
+          "STD-R03",
+          "STD-R07",
+          "STD-R08",
+          "STD-R13",
+          "AST-002",
+          "GAT-001",
+          "GAT-002",
+          "GAT-003"
+        ],
+        "verdict": "PARTIAL_ORIGINAL_UPLOAD_AND_NARROW_D00_G2_VERIFIED_SOURCE_REGISTRATION_AND_READER_HOLD",
+        "remaining": "保留D00—D02单Run正例、安全拒绝及历史授权范围；待逐来源正式登记与用户可核元数据、合法LOC/Wikisource等适配边界、证据读取定位、第二不同输入动态授权和全链精确回执。不得把stored_verified或asset access_view eligible当G0或许可。"
+      },
+      {
+        "wp": "WP-G1-09",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch07-20261226.json",
+        "sha": "c158269b4f2c1d751a0b8967772acc89560f7bdb",
+        "primary": [
+          "KNO-004",
+          "KNO-005",
+          "KNO-010",
+          "KNO-012",
+          "KNO-013",
+          "KNO-014",
+          "KNO-015",
+          "KNO-016",
+          "KNO-017",
+          "KNO-018",
+          "DLG-004",
+          "DLG-005",
+          "AST-005",
+          "AST-006",
+          "AST-007",
+          "GAT-004",
+          "GAT-005",
+          "STD-I01",
+          "STD-I02",
+          "STD-I03",
+          "STD-I04",
+          "STD-I05",
+          "STD-I06",
+          "STD-I07",
+          "STD-I08",
+          "STD-I09",
+          "STD-I10"
+        ],
+        "verdict": "PARTIAL_PROTOCOL_D03_G3_D04_G4_VERIFIED_STUDIO_RECOGNITION_AND_EVIDENCE_COMPARISON_HOLD",
+        "remaining": "合法作用域精确Claim/Evidence读模型和跨主拒绝、关系/时间空间及不确定性、多解释与证据对照、五母题/当下连接、认识选择I09持久化与撤权降级；真实普通用户同Root U1→U2仍未闭，禁止借用另一项目Gate。"
+      }
+    ],
+    "remaining_95_dispositions": [
+      {
+        "key": "A-01-finding-2",
+        "disposition": "独立E1/E3",
+        "note": "Admin队列精确详情/返回锚点和真实业务动作路由分别验；0治理动作不是动作成功。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "source_sha": "7b80937dd551ae60c67707486272c2ec732b1e49",
+        "original_finding": {
+          "type": "E1/E3",
+          "finding": "Queue card lacks exact-object detail navigation and return anchor; action only appends ledger or recorded-not-routed; 0 production actions",
+          "release": "source detail/identity/version/evidence, filtered return anchor, actual action receipt; not duplicate truth"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-01-finding-3",
+        "disposition": "独立E3/既有能力根因",
+        "note": "ADM-022：13个HOLD误归Owner，0待决复核；按原因责任主体及原业务回执，非RC-SHARED-10陈旧Run。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "source_sha": "7b80937dd551ae60c67707486272c2ec732b1e49",
+        "original_finding": {
+          "type": "E3",
+          "finding": "13 research HOLD tasks unconditionally attributed Owner, zero pending owner_reviews. Cross-reference ADM-022 existing root cause",
+          "release": "reason-specific responsible actor and original business action/receipt; no default owner release gate"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-01-finding-4",
+        "disposition": "独立E5",
+        "note": "继承Batch09只读18/18；四队列实际操作及角色反例另验。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "source_sha": "7b80937dd551ae60c67707486272c2ec732b1e49",
+        "original_finding": {
+          "type": "E5",
+          "finding": "Historical Batch09 18/18 read endpoints and unique host/navigation; no current all queues/detail/action E2E",
+          "release": "authorized real operator path and role-negative matrix"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-02-finding-2",
+        "disposition": "独立E3",
+        "note": "QualityReport精确对象/修订/证据钻取和ImpactAssessment源级风险闭合分别验；0检查/无命名对象不是已执行。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "source_sha": "4d3247847c2d9e8e15ecee3cf01b8f0a8a687632",
+        "original_finding": {
+          "type": "E3",
+          "finding": "QualityReport groups by metric/code/result only, no precise object/revision/evidence drilldown; zero check rows; ImpactAssessment named tables/routines zero; no source-level risk closure."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-02-finding-3",
+        "disposition": "独立E2",
+        "note": "治理动作幂等必须比较payload/actor，严格expectedVersion、task_ref源关联及稳定UI重试键；生产0不推定事故。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "source_sha": "4d3247847c2d9e8e15ecee3cf01b8f0a8a687632",
+        "original_finding": {
+          "type": "E2",
+          "finding": "record_governance_action dedup key alone returns ok, expected_version only recorded, task_ref nonempty not linked to source; UI random retry key and absent expected version. No actual production rows."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-03-finding-3",
+        "disposition": "独立E2",
+        "note": "Editorial幂等先查绕过输入/主体比较；与治理动作函数不同，不能合并为同一修复点。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "source_sha": "18f1393db6d2da82e144a05aa916015c305efeef",
+        "original_finding": {
+          "type": "E2",
+          "finding": "DB editorial decision idempotency lookup precedes self-review and input payload/actor compare; application wrapper checks creator in normal path, direct DB access remains limited; cannot equate to proven abuse."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-03-finding-4",
+        "disposition": "已证局部保留",
+        "note": "独立Gate与Editorial ACL分离，121/28资格差额说明原标记非真源；Preview签核不证生产。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "source_sha": "18f1393db6d2da82e144a05aa916015c305efeef",
+        "original_finding": {
+          "type": "CONFIRMED_PARTIAL",
+          "finding": "Current SQL ACL disjoint editorial vs gate; app/anon/authenticated no execute; independent_gate 121, function-valid 28, raw flag not truth. Preview-only route doesn't establish active production signing."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "A-04-FR1",
+        "disposition": "独立D2/D3",
+        "note": "ProductLevel批准/变更历史与Approver合同；GL-013不代表全链，roles不是等级。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "source_sha": "1b8699b583db78aae1663b81cdd9342e71832a40",
+        "original_finding": {
+          "id": "A-04-FR1",
+          "type": "D2/D3",
+          "finding": "ProductLevel完整审批/变更历史与稳定Approver施工定义仍未证；GL-013补充范围不等于全链准入，不能将roles[]当等级。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "C-01-FR3",
+        "disposition": "纠偏/RC-SHARED-03关联",
+        "note": "HOM-014 WP-G4-03已定位、第7类仅追溯；不重复派工，真实Envelope未接。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+        "source_sha": "641a72ea82611c6545824c3771926c9978cb2981",
+        "original_finding": {
+          "id": "C-01-FR3",
+          "type": "证据纠偏",
+          "finding": "原C01-07/HOM-014根因裁定称WP未分配，Batch18 WP-G4-03正式分类行明确HOM-014追溯不增项且补充C-01/H-02已有来源/返回锚点；校正为主责证据定位，非新增施工。保持第7类/E00历史触发HOLD，不将已定位责任误写成设计遗漏；G-05真实交接仍未接通。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "C-03-FR2",
+        "disposition": "已证局部/RC-REVIEW-25/26关联",
+        "note": "Batch19 16/16准确第三章双向返回；QA清理后0不是历史无证，非全Live状态。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "source_sha": "dcb8992f0d52be441318b6d0fc7edf8846ad5f4a",
+        "original_finding": {
+          "id": "C-03-FR2",
+          "type": "已证局部/E3",
+          "finding": "Batch19原始16/16已回读（旧报告未取原件限制解除）：显式WATCH第3章发起、POST精确版本/章节/锚点重验、幂等，Owner GET origin_verification与POST /return，回到同作品同章，错版/归档/异主拒绝。现库3 explore_sessions，WATCH来源快照0，符合历史QA清理，不能据此否定已证历史，也不能推断当前存在真实使用。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "C-03-FR4",
+        "disposition": "纠偏",
+        "note": "现3直接4依赖，XWK-013仅追溯；WAT-012/XWK-008 WP-G3-05、XWK-005 WP-G5-04。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "source_sha": "dcb8992f0d52be441318b6d0fc7edf8846ad5f4a",
+        "original_finding": {
+          "id": "C-03-FR4",
+          "type": "范围纠偏",
+          "finding": "当前V1.73 crosswalk为3直接/4依赖；旧C03-09四直接三依赖为历史过时，XWK-013第7类只追溯，不派新施工。WAT-012/XWK-008 WP-G3-05，XWK-005 WP-G5-04。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "C06-F03",
+        "disposition": "独立E3/E5/HOLD",
+        "note": "C-07/08链接0且A线；Reference 201、拒绝与幂等已证，生产合法Copy/完整来源恢复未证；G-05共享但各方向独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+        "source_sha": "b11fd9a00106d831ff5baa67f6c4355e991ec6e4",
+        "original_finding": {
+          "id": "C06-F03",
+          "type": "E3/E5",
+          "responsibility": "WP-G5-04 C-08 A线、WP-G6-07 PD-06方向业务边，非第二Global Host",
+          "detail": "XWK-004设计已补齐原第4类差额，但Batch18 H1 Live C-07/C-08进入Studio链接0，保持A线；XWK-007 Batch12真实Reference 201精确ref无复制、未知retain Copy 403、peer 404及幂等已证，生产合法Copy/完整来源恢复仍未证；不把C-05或C-03专用路径当作通用Envelope，也不追加Mapping数。",
+          "release": "原方向授权内按各自合同验证用户确认、目标工件/精确源及回执/返回；全局交接共享G-05，不重做已有Reference。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G03-FINAL-01",
+        "disposition": "关系保留",
+        "note": "GL-015直接边与PersonalDataGrant语义冲突，WP-G6-01证据不授权静默改P-02。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "source_sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc",
+        "original_finding": {
+          "id": "G03-FINAL-01",
+          "type": "MAPPING_RELATIONSHIP_CONFLICT",
+          "status": "OPEN",
+          "detail": "GL-015 current direct edge G-03 conflicts with capability-level semantics and WP-G6-01 ownership; P-02 audit currently does not list GL-015 as direct. Preserve current edge as disputed; no silent reassignment."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G03-FINAL-02",
+        "disposition": "主核WP定位纠偏/子责任保留",
+        "note": "实际batch04 WP-G4-04主核含GL-003；G-03导航子责任与Host上下文独立定位，不能以主卡整体通过。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "source_sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc",
+        "original_finding": {
+          "id": "G03-FINAL-02",
+          "type": "WP_CHILD_RESPONSIBILITY",
+          "status": "OPEN",
+          "detail": "GL-003 spans G-03/G-04/G-05/C-06 in the 308×40 crosswalk; WP-G4-04 carries Host/context and WP-G4-05 does not include GL-003 as primary. G-03's route-indication/navigation child responsibility and unique primary WP still need explicit resolution."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G03-FINAL-03",
+        "disposition": "RC-REVIEW-18关联/E5",
+        "note": "退出cookie清除已证，服务端撤销及迁移未证，AUTH-01另验。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "source_sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc",
+        "original_finding": {
+          "id": "G03-FINAL-03",
+          "type": "PRODUCTION_LIMITATION",
+          "status": "OPEN",
+          "detail": "Logout production evidence is cookie-only (server_revoked=false); actual server revocation enablement and migration provenance remain unverified under AUTH-01."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G03-FINAL-04",
+        "disposition": "独立E5",
+        "note": "邀请码字段拦截不是真实注册，AUTH-01生命周期待正向证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "source_sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc",
+        "original_finding": {
+          "id": "G03-FINAL-04",
+          "type": "REGISTRATION_LIMITATION",
+          "status": "OPEN",
+          "detail": "Invite-code field behavior was intercepted, not a real registration success; lifecycle belongs AUTH-01."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G03-FINAL-06",
+        "disposition": "事实纠偏",
+        "note": "旧B3 901–1279与账号状态缺失陈述过时；维护文档，不是D2。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "source_sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc",
+        "original_finding": {
+          "id": "G03-FINAL-06",
+          "type": "DESIGN_DOCUMENT_FACT_DRIFT",
+          "status": "OPEN",
+          "detail": "B3 §2.2 current-implementation narrative still carries the obsolete 901–1279 desktop-layout and account-status-missing snapshot, while current main code and Batch-04 evidence supersede those facts. This is implementation-fact documentation drift, not a confirmed design gap."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G04-FINAL-02",
+        "disposition": "独立E3",
+        "note": "EXP-019 SPA偏好仅内存；WP-G5-02主责，Host消费不另建真源。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-02",
+          "type": "LAYOUT_PREFERENCE_PERSISTENCE",
+          "status": "CONFIRMED_ENGINEERING_LIMITATION",
+          "detail": "presentation/dockWidth are React useState in root provider and survive SPA route transitions only; no cross-refresh/device persistence/restore. EXP-019 primary WP is WP-G5-02; G-04 is Host-side direct Mapping. Do not create a second preference source or exceed existing authorization."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G04-FINAL-03",
+        "disposition": "主核WP定位纠偏/子责任保留",
+        "note": "MOH-016触发去重投递设计未全，Live生成缺；实际batch04 WP-G4-04主核含MOH-016，主包定位已纠正，子责任和准入仍待明确。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-03",
+          "type": "LIVE_HINT_GENERATION",
+          "status": "CONFIRMED_PARTIAL_DESIGN_AND_ENGINEERING",
+          "detail": "MOH-016 hint generation is Demo-only in current Host; D2/D3 trigger/dedup/delivery lifecycle remains partially specified; Live candidate generation/dispatch is absent; primary WP not verified. Do not treat account preference read/write as Hint generation."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G04-FINAL-08",
+        "disposition": "主核WP定位纠偏/子责任保留",
+        "note": "实际batch04 WP-G4-04主核含MOH-016及GL-003；EXP-019仍G5-02。GL-003导航子责任跨Mapping需精确定位，不以整包PASS。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-08",
+          "type": "WP_RESPONSIBILITY_TRACEABILITY",
+          "status": "PARTIAL",
+          "detail": "WP-G4-04 is the Host/shared adapter main WP, but G-04 direct Mapping also includes EXP-019 (primary WP-G5-02) and MOH-016 (unique primary WP not verified); GL-003 is split across G-03/G-04/G-05/C-06. A single WP-G4-04 PASS cannot close the Mapping."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G04-FINAL-09",
+        "disposition": "独立E5",
+        "note": "320–520px及dock/overlay视口几何；单Host实证不等于完整布局测试。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-09",
+          "type": "DOCKED_OVERLAY_BROWSER_VALIDATION",
+          "status": "NOT_VERIFIED",
+          "detail": "Source and unit/E2E specifications describe overlay/docked and 320–520px width behavior, but Batch-04 production evidence primarily validates single Host and cross-face context/refusal, not the complete dock/overlay interaction geometry across required viewport conditions."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G05-FINAL-04",
+        "disposition": "RC-REVIEW-24/38关联",
+        "note": "Host缺专业控制入口，按WP-G1-04专业控制与P1-02/E-04授权边界逐动作，不能直接开放通用按钮。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "source_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4",
+        "original_finding": {
+          "id": "G05-FINAL-04",
+          "type": "PAUSE_STOP_CANCEL",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "Host LiveTaskStore没有pause/stop/cancel控制入口；责任需与WP-G1-04和既有M5控制合同精确对齐。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G05-FINAL-07",
+        "disposition": "关系保留",
+        "note": "跨WP子责任仍未逐项唯一，不以多个PASS替代；与GL-003关系问题保持限定。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "source_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4",
+        "original_finding": {
+          "id": "G05-FINAL-07",
+          "type": "CROSS_WP_RESPONSIBILITY",
+          "status": "PARTIAL_NOT_FULLY_RECONCILED",
+          "detail": "责任分布于G4-04/G5-04/G5-05/G1-03/G1-04/G6-04/G7-02/03，未完成每个子责任到唯一主核WP及施工子责任的全量闭合。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G06-FINAL-01",
+        "disposition": "独立E1/E3",
+        "note": "通用Input/Loading/Error缺；按钮空态焦点基线保留，非已证具体用户失败。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "source_sha": "887ceaba6d2f87da9831ec59523684f72b3087de",
+        "original_finding": {
+          "id": "G06-FINAL-01",
+          "type": "SHARED_COMPONENT_IMPLEMENTATION",
+          "status": "CONFIRMED_PARTIAL_ENGINEERING",
+          "detail": "Generic shared Input/Loading/Error primitives are missing; button/empty/focus-visible/reduced-motion baseline exists. This is a partial shared-primitives implementation, not proof of a specific user-visible failure."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G06-FINAL-03",
+        "disposition": "HOLD/RC-REVIEW-15关联",
+        "note": "GL-018只设计准入；不裁为缺代码。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "source_sha": "887ceaba6d2f87da9831ec59523684f72b3087de",
+        "original_finding": {
+          "id": "G06-FINAL-03",
+          "type": "FONT_SCALE_AUTHORIZATION",
+          "status": "DESIGN_ONLY_BOUNDARY",
+          "detail": "GL-018 font enlargement is admitted only for design; missing UI/code is not an E-class defect and must not be implemented without authorization."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G06-FINAL-04",
+        "disposition": "关系保留",
+        "note": "G4-05 GL-018设计与共享原语/六面H16分别定位责任。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "source_sha": "887ceaba6d2f87da9831ec59523684f72b3087de",
+        "original_finding": {
+          "id": "G06-FINAL-04",
+          "type": "WP_TRACEABILITY",
+          "status": "PARTIAL_NOT_VERIFIED",
+          "detail": "WP-G4-05 owns GL-018 design slice; shared primitives and six-workface H-16 validation span WP-G4-05/G4-04/G4-01/G4-02 without complete subresponsibility-to-WP acceptance mapping."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G06-FINAL-05",
+        "disposition": "独立待证",
+        "note": "间距token制度及消费审计不足；不推定产品故障。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "source_sha": "887ceaba6d2f87da9831ec59523684f72b3087de",
+        "original_finding": {
+          "id": "G06-FINAL-05",
+          "type": "SPACING_TOKEN_CONSUMPTION",
+          "status": "NOT_FULLY_AUDITED",
+          "detail": "No full named spacing-token scale or complete token-consumption audit; do not turn this limited finding into an assumed product failure."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-01",
+        "disposition": "独立E3",
+        "note": "Search公共consumer/purpose/scope上下文缺；与EXP已注入但配置未知不同入口。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-01",
+          "type": "SEARCH_QUALIFICATION_CONTEXT",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "/api/search passes no trusted public consumer/purpose/scope context to retrieveMaterials; qualified knowledge retrieval fails closed/degraded."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-02",
+        "disposition": "独立E1/E3",
+        "note": "知识结果丢失身份字段、不可点击/精确打开重验；依资格输入但独立消费者。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-02",
+          "type": "KNOWLEDGE_RESULT_IDENTITY_AND_OPEN",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "Knowledge result UI discards source_ref/vstatus/time_hint/conf/entity fields and renders inert div; no exact TypedRef@Revision open/revalidation path."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-03",
+        "disposition": "独立D3/E1待证",
+        "note": "Search游标合同/API/UI无，12条上限；先判正式设计再定工程。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-03",
+          "type": "SEARCH_PAGINATION",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "API/UI search cursor and next_cursor/load-more contract absent; result caps at 12."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-04",
+        "disposition": "独立E5",
+        "note": "通知已存在游标实现，17项无next，需真实翻页，不重做游标。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-04",
+          "type": "NOTIFICATION_CURSOR_EVIDENCE",
+          "status": "NOT_VERIFIED",
+          "detail": "Repository/API cursor code exists; no real production DB/API cursor roundtrip because current QA list contains 17 items and no next_cursor."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-05",
+        "disposition": "独立E2",
+        "note": "通知异步读动作跨账号响应污染客户端状态；不是DB跨主写入。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-05",
+          "type": "NOTIFICATION_MUTATION_ACTOR_RACE",
+          "status": "CONFIRMED_ENGINEERING_DEFECT",
+          "detail": "markNotificationRead and markAllNotificationsRead do not snapshot initiating actor and guard async response application; delayed A-account PATCH response may overwrite B-account local unread/read state. Server-side isolation remains intact; this is client UI state corruption, not DB cross-user write."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-06",
+        "disposition": "独立E2",
+        "note": "通知401未清私有缓存；与Events异主拒绝缓存头为不同路径。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-06",
+          "type": "NOTIFICATION_401_PRIVATE_CACHE",
+          "status": "CONFIRMED_ENGINEERING_DEFECT",
+          "detail": "loadMoreNotifications 401 does not clear notifications/unread_count/cursor/failedCursor; retryNotifications 401 falls through generic error branch and can preserve loaded private notification list instead of auth_required."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-07",
+        "disposition": "范围保留",
+        "note": "仅新execution_receipts通知是已准入范围，不扩事件。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-07",
+          "type": "EVENT_SCOPE",
+          "status": "AUTHORIZED_BOUNDARY",
+          "detail": "Only new studio.execution_receipts produce notifications; this is the current approved scope, not a defect."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-08",
+        "disposition": "已证局部",
+        "note": "账号隔离H2与QA/Peer读已证，不覆盖延迟PATCH竞态。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-08",
+          "type": "H17_IDENTITY_ISOLATION",
+          "status": "PASS_CLOSED",
+          "detail": "H2 real-account isolation tests and Batch-04 production QA/Peer reads support no stale cross-account list; does not close mutation race."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "G07-FINAL-09",
+        "disposition": "事实纠偏",
+        "note": "res.ok/degraded/cursor/retry历史缺失已过时。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "source_sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1",
+        "original_finding": {
+          "id": "G07-FINAL-09",
+          "type": "STALE_WP_EVIDENCE",
+          "status": "CORRECTED",
+          "detail": "Historical WP-G4-06 statements that current code lacks res.ok/degraded, cursor consumption and retry are stale; current code and Batch-04 UI evidence supersede them."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H01-FINAL-03",
+        "disposition": "独立E3",
+        "note": "feed.topics服务端有逐主题状态，客户端丢弃；不是知识卡未供给。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-03",
+          "type": "TOPIC_STATUS_DETAIL",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "Server returns feed.topics with per-topic READY/SPARSE/EMPTY/HOLD/ERROR and counts/reason, but HomeDiscoveryStage only stores aggregate feed.status and discards topic details."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H01-FINAL-04",
+        "disposition": "已证局部/限制",
+        "note": "27 Demo轨道可操作，Live零Demo；不得代替Live发现。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-04",
+          "type": "DEMO_VS_LIVE",
+          "status": "CONFIRMED_BOUNDARY",
+          "detail": "27 curated Demo cards and R4 continuous rail/roam/pause/keyboard interactions exist only in Demo. Live does not read Demo fixtures and shows zero Demo banner; Demo rail is not Live discovery."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H01-FINAL-07",
+        "disposition": "独立E1/E2与HOLD",
+        "note": "缺显式Demo入口、首请求未完成误空；HOM-002历史HOLD/无主WP，不重复G-02卡。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-07",
+          "type": "HOM002_ENTRY_AND_LOADING",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "Live empty HOME has no explicit /demo entry action although existing /demo route exists; loading state can be presented as empty before first feed settles. Shared knowledge-card gap is already attributed to G-02/HOM003/004 and must not be double-counted. HOM-002 remains historical production-evidence HOLD and has no active unique WP."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H01-FINAL-10",
+        "disposition": "关系保留",
+        "note": "G4-01五项、G4-02设计；HOM-001/002历史HOLD，无活动主WP，责任留A18。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-10",
+          "type": "WP_TRACEABILITY",
+          "status": "PARTIAL",
+          "detail": "WP-G4-01 covers five Live projection/status capabilities; WP-G4-02 covers HOM006/007 design slices; HOM001/002 remain historical HOLD with no active unique WP. New HOM002 E findings need formal A18 responsibility assignment; do not start construction in A16."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H02-FINAL-01",
+        "disposition": "RC-REVIEW-28限定D2/D3",
+        "note": "HOM-005三视图、逐视图数据证据与同一精确对象状态机独立设计缺口。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-01",
+          "type": "DESIGN_GAP",
+          "status": "CONFIRMED_D_CLASS_GAP",
+          "detail": "HOM-005 lacks the formal three knowledge view types (spatial/map, temporal/evolution, relation/comparison), per-view data/evidence/uncertainty contracts and same-object TypedRef@Revision continuity state machine."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H02-FINAL-02",
+        "disposition": "纠偏/HOLD",
+        "note": "HOM-008 A线已补，不重问Owner/不扩B。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-02",
+          "type": "DESIGN_CORRECTION",
+          "status": "HOM008_HISTORICAL_DESIGN_GAP_CORRECTED",
+          "detail": "HOM-008 A-line supplement is complete in B3 V1.73 §11.3.3; old H02 audit statements that location consent/precision/SpatialEvidenceClaim remain undefined are stale. No B-line/code authorization."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H02-FINAL-03",
+        "disposition": "独立E2",
+        "note": "Demo未类型化关系被标附近，按B3改语义；没有事实证明实际地理误导。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-03",
+          "type": "DEMO_UI_SEMANTIC_MISMATCH",
+          "status": "CONFIRMED_LIMITED_ENGINEERING_FINDING",
+          "detail": "Demo connections are untyped ID associations without relation predicate/direction/evidence, while UI labels them '附近线索'. B3 now requires the UI to identify curated association rather than imply geographic proximity. No evidence of real location lookup or actual production geographic misrepresentation; no production call was made."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "H02-FINAL-06",
+        "disposition": "关系保留",
+        "note": "G4-02 HOM-005/008责任已定位，不把READY_WITH_LIMITATIONS当设计全成。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-06",
+          "type": "WP_TRACEABILITY",
+          "status": "DIRECT_WP_FOUND",
+          "detail": "WP-G4-02 directly owns HOM-005/HOM-008 design slice; READY_WITH_LIMITATIONS does not equal completed HOM-005 design or Live PASS."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-01-FR1",
+        "disposition": "RC-REVIEW-27关联/独立E2",
+        "note": "Personal deep link实际不恢复对应Journey；href不是正向同章回程。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "source_sha": "ef5bfae713062af8d1d92b3ab16f9106f3036539",
+        "original_finding": {
+          "id": "P-01-FR1",
+          "type": "E2",
+          "finding": "PersonalSpaceWorkbench active初始overview，无查询参数恢复；LiveRegionPanels生成region=journey&journey=...锚点，Batch17仅证href，不能证明跳至对应旅程。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-01-FR2",
+        "disposition": "独立E2或D1",
+        "note": "R4六块与现九块/测试注释不一致；恢复R4工程，变化须设计。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "source_sha": "ef5bfae713062af8d1d92b3ab16f9106f3036539",
+        "original_finding": {
+          "id": "P-01-FR2",
+          "type": "E2（明确R4基线）/D1（若改体验）",
+          "finding": "Live概览九数据面板加当前线程，R4六块，Demo不一致，E2E注释六/断言七；恢复正式设计属工程，改变布局须正式设计裁决。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-02-FR1",
+        "disposition": "RC-REVIEW-29/HOLD",
+        "note": "Grant粒度期限未签认，503与零行正确，拒绝不算缺实现。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "source_sha": "079c5836f374c2a9364aac11986edfaeda75f74d",
+        "original_finding": {
+          "id": "P-02-FR1",
+          "type": "D1/D3 HOLD",
+          "finding": "Grant粒度/默认期限现行§11.7.9.2未签认，approve endpoint 503正确，0 Grant、0两注册表，不能开放或误判为成功。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-03-FR1",
+        "disposition": "独立E1/E2/HOLD",
+        "note": "候选生成门禁未授权；QA种子不证真实Agent；精确来源可读证据独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "source_sha": "ac54500dac07453e6d8d38187f8889fc26e99999",
+        "original_finding": {
+          "id": "P-03-FR1",
+          "type": "E1/E2",
+          "finding": "候选生成依法定G2门禁关闭；已有两条候选系Batch11 QA种子（1接受1拒绝），不能当生产Agent生成。候选证据只有计数及说明，精确来源可读链待证（G6-03）。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-03-FR2",
+        "disposition": "独立E2",
+        "note": "Journey新增节点checkpoint来源、已归档编辑、Branch.from分别核；局部QA动作不证明正确。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "source_sha": "ac54500dac07453e6d8d38187f8889fc26e99999",
+        "original_finding": {
+          "id": "P-03-FR2",
+          "type": "E2",
+          "finding": "G6-05：ADD_NODE接受一般JSON checkpoint，未执行严格来源契约；已归档仍可非状态编辑；CREATE_BRANCH UI仅name，Batch11 branchA.from=null。历史真实QA动作是正向局部证据，不能证明正确分叉/归档/来源。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-03-FR4",
+        "disposition": "独立E2/E5",
+        "note": "Reference Owner/Revision已有，但逐读权利/access/purpose不全，Copy生产正向未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "source_sha": "ac54500dac07453e6d8d38187f8889fc26e99999",
+        "original_finding": {
+          "id": "P-03-FR4",
+          "type": "E2",
+          "finding": "G6-07：TypedRef已重核Owner/Revision，但缺source rights/access/purpose逐读全合同；Copy正向仅隔离库、生产0，无权利样本；不可继承P03-F05完整重验结论。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "P-03-FR5",
+        "disposition": "独立E2/E5",
+        "note": "出口孤儿、lazy清理、Copy HOLD范围分开；生产导出删除0，历史预览/拒绝及偏好有效保留。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "source_sha": "ac54500dac07453e6d8d38187f8889fc26e99999",
+        "original_finding": {
+          "id": "P-03-FR5",
+          "type": "E2/E5",
+          "finding": "G6-06导出孤儿关系、清理仅lazy、Copy Hold范围缺失等与PER-023相连；生产导出/删除0，Batch12 31/31为只读预览/拒绝等切片。个人偏好已持久化，不回退。PER-025仅第7类追溯。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S01-FINAL-02",
+        "disposition": "独立E1/E3",
+        "note": "U1证据接受只有本地state，Live事件/Receipt缺证，刷新不可信；不可与同链E5合并。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-02",
+          "type": "U1_EVIDENCE_ACCEPTANCE",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "StudioWorkbench evidenceAccepted is local useState(false); Live click calls setEvidenceAccepted(true), while only Demo writes demo gate marks. No Live U1 API/ResearchEvent/persistent Receipt was found; refresh/reopen durability is unproven."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S01-FINAL-03",
+        "disposition": "独立E5",
+        "note": "询问当前情境仅开Host，需同ResearchTask持久多轮澄清。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-03",
+          "type": "U0_MULTI_TURN_CLARIFICATION",
+          "status": "PARTIAL_NOT_CONNECTED",
+          "detail": "'询问墨痕当前情境' opens the global Host but does not prove multi-turn clarification appended to the same ResearchTask with durable conversation/decision context."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S01-FINAL-04",
+        "disposition": "独立E5",
+        "note": "U0指纹失效回执已证，Brief历史比较还原、同task重绑未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-04",
+          "type": "BRIEF_REVISION_LIFECYCLE",
+          "status": "PARTIAL_NOT_VERIFIED",
+          "detail": "U0 fingerprint detects constraint change and invalidates old Receipt; full saved Brief revision history/compare/restore/rebind-to-same-task lifecycle is not demonstrated."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S01-FINAL-06",
+        "disposition": "独立E5",
+        "note": "U2采纳生产已证，拒绝/返研究只mock。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-06",
+          "type": "U2_REJECT_RETURN",
+          "status": "NOT_VERIFIED",
+          "detail": "Direction adoption has real production evidence; reject/return-to-research only has mocked route test."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S01-FINAL-09",
+        "disposition": "主核WP定位纠偏/子责任保留",
+        "note": "实际batch05 WP-G1-03主核包括B01/B02/B04/B05/B06，旧B02/B05无WP说法纠偏；B03 G1-05。主包定位不等完整行为子责任/旅程。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-09",
+          "type": "WP_TRACEABILITY",
+          "status": "PARTIAL",
+          "detail": "WP-G1-03 covers B01/B04/B06, WP-G1-05 covers B03; B02/B05 dedicated WP not established; STD001/003/004 inherited. WP-G1-02 and WP-G1-08 cannot be stretched to cover them."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S01-FINAL-10",
+        "disposition": "纠偏",
+        "note": "STD008直S03/G1-04、R05 M5-02，009/010第7类。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-10",
+          "type": "MAPPING_EDGE_CORRECTION",
+          "status": "CONFIRMED",
+          "detail": "STD-008 belongs direct S-03/WP-G1-04, not S-01. STD-R05 belongs M5-02 local_only correction; STD-009/010 class7 with no direct mapping/WP."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S02-FINAL-01",
+        "disposition": "已证局部/RC-REVIEW-16关联",
+        "note": "Owner服务会话过滤项目和RLS存在；部署角色未知，不推全Asset路由。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-01",
+          "type": "OWNER_ISOLATION",
+          "status": "SOURCE_AND_RLS_POLICY_VERIFIED_LIMITED",
+          "detail": "Owner is server-session-derived; project list/create/title update filter actor; studio.projects has RLS owner policy for mohen_app_runtime. This is not proof the Vercel app uses that role or that every Project/Asset route is isolated."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S02-FINAL-02",
+        "disposition": "独立E5",
+        "note": "项目匿名异主、失效/撤销Membership、disabled、切换需现实负例。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-02",
+          "type": "CURRENT_PRODUCTION_NEGATIVE_CASES",
+          "status": "NOT_VERIFIED",
+          "detail": "No fresh production browser/API matrix for anonymous, cross-Owner, non-ACTIVE membership, revoked membership, disabled Project and project switching. Existing integration tests are isolated DB specifications."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S02-FINAL-03",
+        "disposition": "独立E2",
+        "note": "通用Asset读写ACTIVE约束不一致，DirectorPlan有检查；先列精确端点。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-03",
+          "type": "ACTIVE_LIFECYCLE_GUARD",
+          "status": "CONFIRMED_SHARED_PATH_GAP_PENDING_FULL_SCOPE",
+          "detail": "Project lifecycle_status is returned but general asset reads/writes do not uniformly enforce ACTIVE; DirectorPlan has its own check. Need exact endpoint enumeration before expanding this to all operations."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S02-FINAL-07",
+        "disposition": "事实纠偏",
+        "note": "PG角色SET membership非ProjectMembership，禁止混为用户授权。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-07",
+          "type": "DATABASE_ROLE_VS_USER_MEMBERSHIP",
+          "status": "CONFIRMED_BOUNDARY",
+          "detail": "2026-12-23 cloud_control role SET membership is PostgreSQL role membership, not user ProjectMembership."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S02-FINAL-08",
+        "disposition": "关系纠偏",
+        "note": "S02仅STD002/R02直接，STD008为S03。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-08",
+          "type": "MAPPING_EDGE_CORRECTION",
+          "status": "CONFIRMED",
+          "detail": "S-02 has exactly two direct edges: STD-002 and STD-R02. STD-008 is direct S-03/WP-G1-04 and only S-02 context."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S02-FINAL-09",
+        "disposition": "主核WP定位纠偏/子责任保留",
+        "note": "实际batch06 WP-G1-05主核含STD-R02，旧主WP未证说法纠偏；其S-02直接关系对应功能细化与G7-02/03保障边界仍须判断。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-09",
+          "type": "WP_TRACEABILITY",
+          "status": "PARTIAL",
+          "detail": "STD-002 is inherited/implemented no new task; STD-R02 primary WP remains unverified class5 scope. WP-G7-02/03 provide identity governance, not a unique S-02 functional WP."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S03-FINAL-01",
+        "disposition": "已证关系",
+        "note": "64直接边13唯一WP逐子责任闭合；不提升产品PASS。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-01",
+          "type": "MAPPING_WP_TRACEABILITY",
+          "status": "RECONCILED_64_OF_64",
+          "detail": "All 64 direct capability edges now map to exactly one WP and one existing child responsibility category from current Batch-01—09; no duplicate or unmatched direct capability."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S03-FINAL-02",
+        "disposition": "HOLD",
+        "note": "隔离Registry激活不是生产授权，不开dispatch。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-02",
+          "type": "PRODUCTION_REGISTRY_AUTHORITY",
+          "status": "LOCAL_ONLY_NOT_PRODUCTION_AUTHORIZED",
+          "detail": "ACTIVE_AUTHORIZED applies only to local isolated database; production dispatch is not authorized by current registry."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S03-FINAL-09",
+        "disposition": "关系保留",
+        "note": "41上下文边非直接，ADM013/015 EXP023保留。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-09",
+          "type": "CONTEXT_EDGES",
+          "status": "PRESERVED",
+          "detail": "41 context/dependency capability edges remain separate; ADM-013/015 and EXP-023 are not promoted to direct S-03 edges."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S04-F01",
+        "disposition": "独立E3",
+        "note": "stableSnapshot Project级缺Root/ResearchTask；同Root绑定及反例独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "source_sha": "94693ebe1a7bfda1429c32a593614405ad483d3c",
+        "original_finding": {
+          "id": "S04-F01",
+          "type": "E3",
+          "wp": "WP-G1-02",
+          "finding": "研究快照stableSnapshot为Project级，无Root/ResearchTask字段；Plan中Root取自Delegation，不能证明同Root快照。",
+          "release": "同一Root来源快照绑定及跨Root负例"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "S04-F03",
+        "disposition": "独立E2",
+        "note": "保存/restore缺省expectedRevision可入，restore缺operationId；已有CAS及409/幂等不抹去。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "source_sha": "94693ebe1a7bfda1429c32a593614405ad483d3c",
+        "original_finding": {
+          "id": "S04-F03",
+          "type": "E2",
+          "wp": "WP-G1-08",
+          "finding": "普通保存与restore允许缺省expected_revision_no；restore亦可缺operation_id。内部CAS存在，历史明确409及幂等已有回执。",
+          "release": "严格观察版本、幂等、并发冲突和草稿保留验收"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "W-01-FR1",
+        "disposition": "独立D1/D2",
+        "note": "策展分类/稳定ID/规则和R4，WAT002 A线设计，不新造B线。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "source_sha": "b148156a906fa3ff16679206a651a8acb843396a",
+        "original_finding": {
+          "id": "W-01-FR1",
+          "type": "D1/D2",
+          "finding": "策展体验未达到R4：WatchWorld固定编辑精选标题和单一网格，Live themes=[]无分类过滤；需明确内容分类/独立分类标识及策展规则的施工设计（WAT-002 A线），不得据旧DEMO另造B线。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "W-01-FR2",
+        "disposition": "已证局部/独立E5",
+        "note": "7指针1精确资格合格，既有撤回复发和display重验；混合集合其他作品可读正向未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "source_sha": "b148156a906fa3ff16679206a651a8acb843396a",
+        "original_finding": {
+          "id": "W-01-FR2",
+          "type": "E5",
+          "finding": "同一PublishedPointer精确资格链现有；生产聚合6 legacy+1 Studio，实际按现行Studio SQL只读重算1合格；6 legacy被拒是Batch16历史实证，本轮未跑HTTP。Batch09撤回→拒读→复发、Batch16 34/34同版目录/详情四Beat/分享及来源display收紧恢复可继承，未证混合集合中他作继续可读。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "W-01-FR3",
+        "disposition": "HOLD/D3",
+        "note": "证据链/WAT011、独立章ID/WAT009 A线；D01/02 DEFER，不把空推荐视为通过。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "source_sha": "b148156a906fa3ff16679206a651a8acb843396a",
+        "original_finding": {
+          "id": "W-01-FR3",
+          "type": "D3/E5",
+          "finding": "WAT-011全证据链、WAT-009独立章ID按A线设计补充；D-02语义推荐DEFER，API-029空返回不得称已推荐；WAT-005复杂音视频字幕仍D-01 DEFER，即使WP行定点整改也不得扩范围。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "W-02-FR1",
+        "disposition": "已证局部/门禁",
+        "note": "39/39保存/结束/CAS/防复活已证；NOT_MARKED且MARK_COMPLETE未授权，不新增整改。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "source_sha": "a431f52243577e6c72d486bdc4b7481b80e79eba",
+        "original_finding": {
+          "id": "W-02-FR1",
+          "type": "E2/E5",
+          "finding": "API-081现用listWatchEligible逐请求，登录Owner、精确Work/Revision、CAS/幂等、no-store；Batch17 39/39及12月22日正向证据继承，慢恢复不覆盖手动切章、END_SESSION原子末位置/回执、ENDED不复活、明确继续新ACTIVE。当前13会话2 ACTIVE/11 ENDED，44回执29 SAVE/15 END，全部NOT_MARKED；MARK_COMPLETE未授权，非工程漏项。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "W-03-FR4",
+        "disposition": "独立E5",
+        "note": "XWK015跨面模式/主体/源/版本恢复；G3-02同包不同子责任。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "source_sha": "ebd173b9e32712b44b58e9ecc3ce93fc64d32668",
+        "original_finding": {
+          "id": "W-03-FR4",
+          "type": "E5",
+          "finding": "XWK-015跨面完整模式/主体/来源/版本恢复未全验；W-02行为与W-03迁移权限现在定位同WP-G3-02不同子责任，非两套系统。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "W-05-FR2",
+        "disposition": "RC-REVIEW-24关联/证据保留",
+        "note": "C05禁用/零写入已证；preferences读取不证动作，个人数据现存非WATCH显式授权来源。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-05-20261226.json",
+        "source_sha": "13b3bd77bd9de3fab631b02021477897a1d98d79",
+        "original_finding": {
+          "id": "W-05-FR2",
+          "type": "E5",
+          "finding": "Batch19 16/16同作品第3章WATCH→EXP→WATCH并验证C-05禁用，六个GET preferences不等于六次WATCH动作，零禁止写入不等于零读取。当前3 active work_revision saves、7 saved notes、5 active/2 invalid WATCH Resume；0 PersonalDataGrant，不能证明来自WATCH显式动作或用户已授权。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-01",
+        "disposition": "独立E1/E3",
+        "note": "Live EXP关系图/时间轴未呈现，服务摘要不等于画面。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-01",
+          "type": "LIVE_RELATION_TIME_STAGE",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "Live Explore does not render relation graph or timeline despite API-018 returning summary data."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-02",
+        "disposition": "独立D3/E3",
+        "note": "关系边稳定ID、精确端点、类型方向/证据/权利和资格缺；分类器未接，先合同边界。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-02",
+          "type": "PER_EDGE_EVIDENCE_IDENTITY",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "Current parent-projection relation strings lack stable edge/source/evidence IDs, typed endpoints/revisions, relation type/direction, provenance, epistemic/conflict and rights/qualification snapshots; classifier helper is not integrated."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-03",
+        "disposition": "HOLD",
+        "note": "423 qualified_projection_required安全拒绝非详情产品通过。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-03",
+          "type": "RELATION_DETAIL",
+          "status": "FAIL_CLOSED_NOT_COMPLETE",
+          "detail": "Detail APIs return 423 qualified_projection_required. Safe refusal is not relation-detail product completion."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-04",
+        "disposition": "HOLD/D3",
+        "note": "H13无dispatch授权；未来schema/validator需足够类型化，不提前开放。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-04",
+          "type": "H13_INSIGHT_GRAPH",
+          "status": "OPEN_FAIL_CLOSED",
+          "detail": "No graph exposed because no dispatch authorization; current generator schema is insufficiently typed and would require validator before any future authorized exposure."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-05",
+        "disposition": "纠偏/E5",
+        "note": "已有publicAgentContext注入；真实配置/正向材料未证，与Search缺注入不合并。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-05",
+          "type": "SEARCH_RUNTIME_CONTEXT",
+          "status": "RUNTIME_NOT_VERIFIED",
+          "detail": "Current code now injects publicAgentContext; environment configuration and positive qualified material result are not verified. Prior unconditional missing-injection statement is stale."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-06",
+        "disposition": "关系纠偏",
+        "note": "9直G5-01，EXP031 G5-05；第7类不晋直。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-06",
+          "type": "WP_TRACEABILITY",
+          "status": "RECONCILED_WITH_CAPABILITY_ROOT_CAUSE",
+          "detail": "Nine direct capabilities map to WP-G5-01; EXP-031 to WP-G5-05; old four-only WP trace was stale. Class7 candidates remain context only."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X01-FINAL-08",
+        "disposition": "范围保留",
+        "note": "S1–5面板属X04/G5-03，不计作X01关系图。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "source_sha": "9756a19509de7adec22f8358311ac4afbbdd67cf",
+        "original_finding": {
+          "id": "X01-FINAL-08",
+          "type": "X04_BOUNDARY",
+          "status": "CONFIRMED_SCOPE_BOUNDARY",
+          "detail": "Historical spatial evidence S1-S5 and spatial panel belong X-04/WP-G5-03; must not be counted as X-01 relation graph completion."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X02-FINAL-02",
+        "disposition": "RC-REVIEW-25/26关联/局部证据",
+        "note": "Batch19精确会话元数据与返回，不是完整探索状态。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "source_sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb",
+        "original_finding": {
+          "id": "X02-FINAL-02",
+          "type": "LIMITED_POSITIVE_LIVE_PATH",
+          "status": "PRODUCTION_VERIFIED_LIMITED",
+          "detail": "WATCH→EXP creates Owner session with exact Work/Revision/chapter/ReturnAnchor and idempotency; ExplorePage consumes session_id and Workbench restores metadata only. Batch19 16/16 is this narrow handoff/return path, not full exploration state."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X02-FINAL-06",
+        "disposition": "关系纠偏",
+        "note": "EXP009直X01，EXP024第7类无直接/WP。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "source_sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb",
+        "original_finding": {
+          "id": "X02-FINAL-06",
+          "type": "MAPPING_EDGE_CORRECTION",
+          "status": "CONFIRMED",
+          "detail": "EXP-009 belongs direct X-01 and context X-02; EXP-024 is class7 no direct edge/WP. Current 308×40 crosswalk and capability adjudications supersede stale X-02 audit edge claims."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X03-FINAL-01",
+        "disposition": "已证局部/RC-REVIEW-16关联",
+        "note": "应用Owner-only、不授Operator旁路；非库层角色矩阵。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "source_sha": "57868ad67923ac17e4d333f418dec24b39896c5f",
+        "original_finding": {
+          "id": "X03-FINAL-01",
+          "type": "OWNER_ONLY_APP_CONTROL",
+          "status": "SOURCE_VERIFIED",
+          "detail": "ExploreSession routes are Owner-only and do not currently grant Operator bypass. This is a positive application-layer control only."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X03-FINAL-06",
+        "disposition": "关系保留",
+        "note": "PER009 P03/X03，XWK004 C06/X03；功能G5-04，安全G7-02/03，不派独立X03功能包。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "source_sha": "57868ad67923ac17e4d333f418dec24b39896c5f",
+        "original_finding": {
+          "id": "X03-FINAL-06",
+          "type": "CROSS_MAPPING_RESPONSIBILITY",
+          "status": "PARTIAL",
+          "detail": "PER-009 is direct P-03/X-03, XWK-004 is direct C-06/X-03; XWK-004 functional primary remains WP-G5-04. X-03 has no independent functional WP and its security work belongs WP-G7-02/03; current WP coverage must not be inferred from the two direct edges."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-01",
+        "disposition": "已证局部",
+        "note": "API018、控制读函数、面板及失败关闭，不证明正向空间。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-01",
+          "type": "SAFE_BASE_IMPLEMENTATION",
+          "status": "CONFIRMED",
+          "detail": "API-018, controlled read function, SpatialEvidencePanel and fail-closed geometry/status mapping exist."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-02",
+        "disposition": "HOLD",
+        "note": "0claim/link/applicability且无PostGIS，S1–4数据/方法门。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-02",
+          "type": "PRODUCTION_DATA_HOLD",
+          "status": "CONFIRMED_H18",
+          "detail": "Current production has 0 claims, 0 evidence links, 0 spatial applicability, no geometry claims and no PostGIS; S1-S4 remain blocked by real-data/method gates."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-03",
+        "disposition": "HOLD",
+        "note": "S5 visuals空、权利资格未验，禁止展示原图。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-03",
+          "type": "S5_ORIGINAL_IMAGE",
+          "status": "NOT_CONNECTED_HOLD",
+          "detail": "S5 design gates exist, but visuals=[] and raw rights/qualification are unevaluated; do not display original image."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-04",
+        "disposition": "关系保留",
+        "note": "EXP007/008无直接映射/WP，不强行归入X04。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-04",
+          "type": "CAPABILITY_MAPPING",
+          "status": "KEEP_UNVERIFIED",
+          "detail": "EXP-007/008 have no direct Mapping/WP; X04 does not create their edge."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-05",
+        "disposition": "关系纠偏",
+        "note": "EXP006直X01/上下文X04，EXP029唯一X04直 G5-03。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-05",
+          "type": "CROSS_MAPPING",
+          "status": "RECONCILED",
+          "detail": "EXP-006 is direct X-01 and context X-04; WP-G5-01 owns stage integration. EXP-029 is the sole X-04 direct capability and WP-G5-03 owner."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-06",
+        "disposition": "已证局部",
+        "note": "Batch14 20/20专题隔离、全局标识及空态，继承。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-06",
+          "type": "TOPIC_BINDING",
+          "status": "CORRECTED_AND_PRODUCTION_VERIFIED",
+          "detail": "Explicit origin.topicKey filtering works; Batch14 20/20 verified topic isolation, global marker, no geometry and empty state."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "X04-FINAL-07",
+        "disposition": "独立E5/HOLD",
+        "note": "仅诚实空态及401；真实数据不足，空间/S5正向未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "source_sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06",
+        "original_finding": {
+          "id": "X04-FINAL-07",
+          "type": "TEST_COVERAGE",
+          "status": "PARTIAL",
+          "detail": "Batch14 production browser 20/20 covers honest empty/fail-closed states; current E2E spec only checks unauthenticated 401; no authenticated positive spatial/S5 render because production data is absent."
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "M5-03-finding-1",
+        "disposition": "独立E3",
+        "note": "H1五母题九检查、H2 D1–7结构化记录不足，既有专业定义与局部证据保留。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "source_sha": "5aabd2e447311c5a35a7fbf9745b84d628a86ad1",
+        "original_finding": {
+          "type": "E3",
+          "detail": "H1/H2专业合同明确五母题九检查及D1—D7；当前H1Finding字段/可选directorDecisions不足以逐一回读专业检查；Batch07 A/B共享快照、M4认识与反证限制及H3错引用拒绝/4章精确比对已证，不要求每作品都命中五母题，也不重开专业定义Owner决策。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "M5-03-finding-2",
+        "disposition": "独立E3/E5",
+        "note": "Beat字符串非逐节拍精确TypedRef，异材料/局部改复现/四类H3未齐；G1-02/10。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "source_sha": "5aabd2e447311c5a35a7fbf9745b84d628a86ad1",
+        "original_finding": {
+          "type": "E3/E5",
+          "detail": "Beat provenanceRefs 字符串及项目快照哈希不等于逐节拍SourceVersion/Evidence TypedRef；当前严格字符串回读已证，异材料、局部修改/复现、全部四类H3真实验证未齐；STD-C03/04主责WP-G1-02、STD-C05 WP-G1-10。"
+        },
+        "prior_group_refs": []
+      },
+      {
+        "key": "M5-03-finding-4",
+        "disposition": "解除条件非新根因",
+        "note": "同快照按适用性逐方法、D1–7、四H3、组件正反及CAS验收；不重开专业Gate/真源。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "source_sha": "5aabd2e447311c5a35a7fbf9745b84d628a86ad1",
+        "original_finding": {
+          "type": "解除",
+          "detail": "同一研究快照逐方法核可适用检查与不适用理由、A/B D1—D7、H3四类、组件动作/拒绝/反证/修订CAS；按合同逐项证明实际组件非Demo，禁止新增Gate或第二作品真源。"
+        },
+        "prior_group_refs": []
+      }
+    ],
+    "second_batch_80_clause_dispositions": [
+      {
+        "key": "A-02-finding-1",
+        "note": "拆出D2/D3：ADM014/016/017/012与ImpactAssessment证据/决定/闭合规格不足，RC37装配非同根因；ADM013/015第7类保留。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "source_sha": "4d3247847c2d9e8e15ecee3cf01b8f0a8a687632",
+        "original_finding": {
+          "type": "D2/D3",
+          "finding": "ADM-014/016/017/012 design partial; ImpactAssessment closure rules incomplete, exact evidence/decision semantics need completion; ADM-013/015 retained class7 without direct edge."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-37"
+        ]
+      },
+      {
+        "key": "A-02-finding-4",
+        "note": "RC17仅迁移20261211110000来源；治理动作浏览器/E2E独立E5，不能重放。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "source_sha": "4d3247847c2d9e8e15ecee3cf01b8f0a8a687632",
+        "original_finding": {
+          "type": "E4/E5",
+          "finding": "Governance tables exist but migration 20261211110000 absent in current ledger; provenance not reconciled; no new browser/action integration tests."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-17"
+        ]
+      },
+      {
+        "key": "A-03-finding-1",
+        "note": "RC33政策纠偏；七同人不是违规，三未解析Principal保留；零creator冲突不等于全体通过。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "source_sha": "18f1393db6d2da82e144a05aa916015c305efeef",
+        "original_finding": {
+          "type": "CORRECTION",
+          "finding": "SECURITY §14.3/14.3.1 expressly permits same non-creator reviewer and publisher for ordinary content if effective policy permits, separate actions/authorization/audit. Seven same resolved pairs are facts, not automatically seven breaches. Three unresolved remain; joined resolved creator collisions zero. Prior §10.6.64 A03-F02 blanket verdict superseded."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-33"
+        ]
+      },
+      {
+        "key": "A-03-finding-2",
+        "note": "RC33政策与主体判定D3/E2、每动作Grant和凭证E5分列；零Grant不开启。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "source_sha": "18f1393db6d2da82e144a05aa916015c305efeef",
+        "original_finding": {
+          "type": "D3/E2",
+          "finding": "Formal DB functions do not resolve policy/Principal conflict, just text creator checks; legacy has blanket restriction plus global environment exception. Applicable policy and per-action Grant/credential not established; gap in policy expression/verification, not demand for second natural person. 0 governance grants; don't activate."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-33"
+        ]
+      },
+      {
+        "key": "A-04-FR2",
+        "note": "RC16部署角色未知；projects缺可信token及Owner/Membership谓词E2独立，不宣称44项目泄露。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "source_sha": "1b8699b583db78aae1663b81cdd9342e71832a40",
+        "original_finding": {
+          "id": "A-04-FR2",
+          "type": "E2",
+          "finding": "getMyAccess三类授权查询传可信token，但projects查询无token、Owner/Membership谓词；实际运行DB角色未验证（WP-G7-05），原A04-F04断言向所有用户泄露44项目应纠正为代码范围缺陷及条件性曝光，非已实测；不作越权请求。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-16"
+        ]
+      },
+      {
+        "key": "A-04-FR4",
+        "note": "RC18实际Principal链接与归属差额（5活跃1未验证、44项目4未映射）及零Grant/Membership等生命周期独立；KAD1原子路径已证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "source_sha": "1b8699b583db78aae1663b81cdd9342e71832a40",
+        "original_finding": {
+          "id": "A-04-FR4",
+          "type": "E5",
+          "finding": "11账户5活跃，4已验证Principal链接，1活跃无已验链接；44项目7所有者4项目未映射；Membership/Grant/Request/Invite/Event均0，真实生命周期未证。account status KAD1原子路径已存在，不重复旧分裂写入问题。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-18"
+        ]
+      },
+      {
+        "key": "A-04-FR5",
+        "note": "RC17四迁移各核来源且不重放；P02激活门独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "source_sha": "1b8699b583db78aae1663b81cdd9342e71832a40",
+        "original_finding": {
+          "id": "A-04-FR5",
+          "type": "E4/E5",
+          "finding": "四迁移版本账0，生产对象存在但迁移来源需核，禁止重放。PersonalDataGrant激活保留P-02独立门禁。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-17"
+        ]
+      },
+      {
+        "key": "C-01-FR2",
+        "note": "RC34历史Live安全降级与Demo精确四路径保留；真实知识同次返回未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+        "source_sha": "641a72ea82611c6545824c3771926c9978cb2981",
+        "original_finding": {
+          "id": "C-01-FR2",
+          "type": "E5",
+          "finding": "Batch18 15/15原件：L1/L2只验证Live未核验引用与返回安全降级；D1—D4 Demo精确对象/视角/轨道与错版/证据拒绝；不证明真实知识对象同次进入和返回。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-34"
+        ]
+      },
+      {
+        "key": "C-02-FR1",
+        "note": "RC36局部26/26与Batch18继承；7指针1合格非完整消费，M5目标用途独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+        "source_sha": "4220e86f3cedca4d0df2d12a2d4d25af8e57a4b3",
+        "original_finding": {
+          "id": "C-02-FR1",
+          "type": "已证局部/E5",
+          "finding": "Batch13 26/26真实HOME PublishedWork卡、精确WorkRevision、返回原卡/位置、display收紧拒绝及恢复；Batch18 C02 Live往返续验。当前7指针、现行Studio SQL匹配1合格；此系特定作品局部证据，不证明合同消费者资格完整（C-04独立记录）。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-36"
+        ]
+      },
+      {
+        "key": "C-02-FR2",
+        "note": "RC13缺省Revision匹配E2；from=home返回锚点范围独立合同验收，未证开放重定向。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+        "source_sha": "4220e86f3cedca4d0df2d12a2d4d25af8e57a4b3",
+        "original_finding": {
+          "id": "C-02-FR2",
+          "type": "E2",
+          "finding": "parseWatchEntry允许revision=null；WatchGallery work_id相同且缺revision可匹配当前合格版本，C-02须强制精确修订，不能静默替换。当前正常生成链接含revision，未执行绕路HTTP。通用safeReturnAnchor拒外域等，未专门将from=home限制HOME路径；应按精确返回合同行为验收，非已证开放重定向。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-13"
+        ]
+      },
+      {
+        "key": "C-03-FR1",
+        "note": "RC26 Live源端watchLink=null；G5输入与Envelope为上游分别归RC01/03，Demo/反向证据不替代。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "source_sha": "dcb8992f0d52be441318b6d0fc7edf8846ad5f4a",
+        "original_finding": {
+          "id": "C-03-FR1",
+          "type": "E1/E3",
+          "finding": "EXP ExploreWorkbench watchLink非DEMO返回null；Live源端至WATCH未接通。HOM/EXP真实知识对象输入不足与G-05共享，不因Demo D5全链或反向已验判双向完整。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-26"
+        ]
+      },
+      {
+        "key": "C-04-FR3",
+        "note": "RC19新旧项目分别计数；Batch09旧审核发布继承，新Project未获决定/发布/指针，正当拒绝不得绕。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "source_sha": "d62ad0a23a04d74ae9717a6a8ef491913d46ac08",
+        "original_finding": {
+          "id": "C-04-FR3",
+          "type": "E2/E5",
+          "finding": "当前新Project ca12b00c…投稿1、编辑决定0、发布快照0、当前指针0；旧项目b62fa88e…决定6、快照7、当前指针1。Batch09历史真实同版审核/退回/重批/撤回/重发可继承；不能拼接新Project/Root的完整链。新项目原display等权利及m5-remediation限制不绕过。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "C-04-FR6",
+        "note": "RC20正文双读、RC31逐动作媒资分别；WAT004合法字节200 RC21，复杂媒体DEFER。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "source_sha": "d62ad0a23a04d74ae9717a6a8ef491913d46ac08",
+        "original_finding": {
+          "id": "C-04-FR6",
+          "type": "E5",
+          "finding": "WAT-004合法媒资字节仍未验，WAT-005复杂媒体DEFER；G2正文真源双读差额归S-04/WP-G1-08；不因WATCH现行目录可读或历史治理PASS膨胀为用户全旅程。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-20",
+          "RC-REVIEW-31"
+        ]
+      },
+      {
+        "key": "C05-F02",
+        "note": "RC27恢复API正负及重绑已证；Personal真实点回同章、目标重核、刷新/撤权等独立待验，不复制playhead。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+        "source_sha": "3ee77eb4a7700715ac1ac5bd6bd2515e4bee9cde",
+        "original_finding": {
+          "id": "C05-F02",
+          "type": "E5",
+          "responsibility": "WP-G6-04/P-03依赖，不新增C-05主责",
+          "detail": "原始Batch17 D3/D4/D5b证明WATCH Resume 201/READY、版本推进BLOCKED、来源display撤权404及SOURCE_INVALID、权利恢复旧索引不复活、新版本重绑READY、ENDED拒绝；F2 UI正向是JOURNEY→/personal，不是Personal→WATCH点击回原章。纠正任何把WATCH恢复整段标未证的宽泛理解，但保留同章浏览器旅程NOT_VERIFIED。",
+          "release": "在已准入条件下同一用户从Personal明示恢复精确作品/修订/章，目标端重核，刷新及撤权/删除/错版负例；不复制playhead。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-27"
+        ]
+      },
+      {
+        "key": "G03-FINAL-05",
+        "note": "RC15 200%双容器设计D2先于E2；真实读屏动效E5，不能裁具体技术偏差。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "source_sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc",
+        "original_finding": {
+          "id": "G03-FINAL-05",
+          "type": "ACCESSIBILITY_LIMITATION",
+          "status": "OPEN",
+          "detail": "200% zoom leaves two container focus stops not fully visible; screen-reader and reduced-motion execution absent. No claim of accessibility PASS."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-15"
+        ]
+      },
+      {
+        "key": "G04-FINAL-01",
+        "note": "RC23五面无ProjectRef正确拒绝且保留输入；同任务跨面合法情境/allowed action独立HOLD。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-01",
+          "type": "CROSS_WORKFACE_LIVE_TASK_LIMITATION",
+          "status": "OPEN",
+          "detail": "Only Studio with a bound ProjectRef can initiate the current Live task. HOME/EXP/WATCH/Personal/Admin correctly refuse and preserve input; this is safe behavior but not a completed six-workface user journey. Cross-face same-task handoff/allowed action remains incomplete."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-23"
+        ]
+      },
+      {
+        "key": "G04-FINAL-04",
+        "note": "RC23同任务offline/online显示异常，不抹去重载恢复，定点验证重连。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-04",
+          "type": "RUNTIME_RECOVERY",
+          "status": "NOT_VERIFIED",
+          "detail": "Batch-04 offline→online probe reported sameTaskStillShown=false, while later reload restored same task/Checkpoint/Brief. Exact reconnect transition needs targeted browser evidence."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-23"
+        ]
+      },
+      {
+        "key": "G04-FINAL-06",
+        "note": "RC24空动作合规P1-02/E-04授权边界，非缺实现。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "source_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44",
+        "original_finding": {
+          "id": "G04-FINAL-06",
+          "type": "AUTHORIZATION_BOUNDARY",
+          "status": "INTENTIONAL_HOLD",
+          "detail": "Six adapters currently return empty allowedActions; this is an explicit safe state pending P1-02/E-04 authority and must not be called a defect or silently opened."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-24"
+        ]
+      },
+      {
+        "key": "G05-FINAL-03",
+        "note": "RC38 TaskReceipt/checkpoint局部已有，独立ExecutionReceipt未生成；不互代。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "source_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4",
+        "original_finding": {
+          "id": "G05-FINAL-03",
+          "type": "TASK_VS_EXECUTION_RECEIPT",
+          "status": "CONFIRMED_LIMITATION",
+          "detail": "TaskReceipt/M5 Checkpoint有局部真实生产证据，但专业ExecutionReceipt与TaskReceipt必须区分；当前ExecutionReceipt未生成。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-38"
+        ]
+      },
+      {
+        "key": "G05-FINAL-08",
+        "note": "RC23重载同Task/Brief有证；精确跨面ReturnAnchor与断连显示分别未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "source_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4",
+        "original_finding": {
+          "id": "G05-FINAL-08",
+          "type": "RETURN_ANCHOR_RECOVERY",
+          "status": "NOT_VERIFIED",
+          "detail": "Studio重载可恢复同Task/Brief/Checkpoint，不证明跨工作面ReturnAnchor精确恢复；offline→online同Task显示异常仍待定点验证。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-23"
+        ]
+      },
+      {
+        "key": "G06-FINAL-02",
+        "note": "RC15每项H16键盘焦点/读屏/触控/对比/动效/响应及200%真实验收E5，不将DOM替代。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "source_sha": "887ceaba6d2f87da9831ec59523684f72b3087de",
+        "original_finding": {
+          "id": "G06-FINAL-02",
+          "type": "ACCESSIBILITY_VALIDATION",
+          "status": "NOT_RUN",
+          "detail": "H-16 keyboard traversal/focus return, screen-reader, touch targets, contrast, real reduced-motion, responsive and 200% reflow tests remain NOT_RUN."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-15"
+        ]
+      },
+      {
+        "key": "H01-FINAL-02",
+        "note": "RC35 G4-PL逐项资格和L5投影独立用途；Demo不是Live，知识卡同源依赖RC01。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-02",
+          "type": "PRESENT_CONNECTIONS",
+          "status": "CONFIRMED_ENGINEERING_OMISSION",
+          "detail": "present_connections and per-item L4 FindingRevision/G4 purpose=PL are Demo-only; no Live projection from L5 plus item-level evidence."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-35"
+        ]
+      },
+      {
+        "key": "H01-FINAL-05",
+        "note": "RC36独立公开作品卡与26/26保留；目标消费资格RC02另验、不能代知识卡。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-05",
+          "type": "PUBLIC_WORK_MINIMAL_CARD",
+          "status": "LIMITED_SCOPE_PRODUCTION_VERIFIED",
+          "detail": "HOM-010 PublishedWork cards are separate from knowledge cards, use minimal metadata and exact WorkRef@Revision; Batch13 showed 7 published, 1 eligible, 6 ineligible, 1 rendered. HOME→WATCH open/return and rights invalidation/restoration verified. This does not prove independent WATCH consumer qualification; shared M5/W-01 consumer binding defect remains."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-36"
+        ]
+      },
+      {
+        "key": "H01-FINAL-06",
+        "note": "RC35静态价值已证，不另裁D/FE；历史HOM001触发保留不强推，知识/当下联系分列。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-06",
+          "type": "HOM001_HISTORICAL_HOLD",
+          "status": "HOLD_RETAINED",
+          "detail": "Static value expression exists; no independent D/root FE defect established. Shared Live knowledge projection and present_connections remain; original historical trigger evidence unavailable. Batch13 cannot reconstruct the historical trigger window."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-35"
+        ]
+      },
+      {
+        "key": "H01-FINAL-08",
+        "note": "RC28语义层级/推荐为A线与D02 DEFER，Demo比例非Live推荐，不派工程。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-08",
+          "type": "SEMANTIC_HIERARCHY_AND_RECOMMENDATION",
+          "status": "AUTHORIZED_DESIGN_ONLY_OR_DEFER",
+          "detail": "HOM-006 semantic hierarchy and HOM-007 explainable/context recommendations remain A-line design-only/D-02 DEFER; Demo visual scale and curated relations are not Live semantics or recommendation service. Missing code is not an engineering defect under current authorization."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-28"
+        ]
+      },
+      {
+        "key": "H01-FINAL-09",
+        "note": "RC36精确作品往返已证；RC03完整Envelope/目标接受未接，STC05 HOLD。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "source_sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9",
+        "original_finding": {
+          "id": "H01-FINAL-09",
+          "type": "FULL_C02_HANDOFF",
+          "status": "HOLD",
+          "detail": "Exact PublishedWork WorkRef@Revision HOME→WATCH and return anchor are verified; full C-02 ContextEnvelope/target acceptance/Live cross-face handoff remains separate G-05/STC-05 HOLD."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-36"
+        ]
+      },
+      {
+        "key": "H02-FINAL-04",
+        "note": "RC34 Demo和Live Work返回已有；知识跨视图精确身份与HOME→EXP无卡/Envelope分开。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-04",
+          "type": "LIVE_CONTEXT",
+          "status": "PARTIAL",
+          "detail": "Demo object identity/return anchor exists; Live PublishedWork return exists; Live knowledge cross-view identity and HOME→EXP context handoff absent because no Live knowledge cards/Envelope."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-34"
+        ]
+      },
+      {
+        "key": "H02-FINAL-05",
+        "note": "RC28附近原A线/H18未授权Live定位/空间查询，非工程缺陷。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-05",
+          "type": "GEO_AND_HISTORICAL_SPACE",
+          "status": "NOT_AUTHORIZED_H18_HOLD",
+          "detail": "No live geolocation, spatial query or historical-space result; absence is current A-line/H-18 authorization boundary, not an E-class implementation failure."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-28"
+        ]
+      },
+      {
+        "key": "H02-FINAL-07",
+        "note": "RC15 H16各真实验证未运行，保留E5而非产品失败证据。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "source_sha": "1f11e457fd58c042b1856a823bf478eab02b8889",
+        "original_finding": {
+          "id": "H02-FINAL-07",
+          "type": "ACCESSIBILITY",
+          "status": "NOT_RUN",
+          "detail": "H-16 full keyboard/screen-reader/touch/contrast/reduced-motion remains NOT_RUN; no new browser/assistive test in this review."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-15"
+        ]
+      },
+      {
+        "key": "P-01-FR3",
+        "note": "RC27只归Resume；五区API和偏好2行11事件已证、独立PersonalProfile和五区完整旅程待证；C05动作false不是Resume失败。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "source_sha": "ef5bfae713062af8d1d92b3ab16f9106f3036539",
+        "original_finding": {
+          "id": "P-01-FR3",
+          "type": "E1/E5",
+          "finding": "五区与真实API已接通；账户资料不等于PersonalProfile，偏好2行/11事件实证；独立用户档案及真实五区旅程仍未证。WATCH Resume适配器已接入，watchEndpointConnected=false是C-05个人关系动作而非Resume。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-27"
+        ]
+      },
+      {
+        "key": "P-01-FR4",
+        "note": "RC14 CI仅--list，39/39继承但非全回归。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "source_sha": "ef5bfae713062af8d1d92b3ab16f9106f3036539",
+        "original_finding": {
+          "id": "P-01-FR4",
+          "type": "E5",
+          "finding": "CI只列Playwright；继承Batch17 39/39但未新运行浏览器。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-14"
+        ]
+      },
+      {
+        "key": "P-02-FR2",
+        "note": "RC29 current_grant_allows缺grantee/resource/scope，独立消费者合同差额；未证正式使用。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "source_sha": "079c5836f374c2a9364aac11986edfaeda75f74d",
+        "original_finding": {
+          "id": "P-02-FR2",
+          "type": "E2",
+          "finding": "生产current_grant_allows三参数仅Grant id/用途/动作，检查Owner principal和有效期但无grantee/resource/scope输入，不能作为完整消费者授权；无已证消费者使用。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-29"
+        ]
+      },
+      {
+        "key": "P-02-FR3",
+        "note": "RC29期限未持久及activate未复核registry/动作两处分句，G6-01激活前工程不解除授权。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "source_sha": "079c5836f374c2a9364aac11986edfaeda75f74d",
+        "original_finding": {
+          "id": "P-02-FR3",
+          "type": "E2",
+          "finding": "requested_expires_at仅即时返回未列存储字段；activate函数未重核当前grantee/purpose registry及动作，均为激活前工程缺口（承接G6-01）。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-29"
+        ]
+      },
+      {
+        "key": "P-02-FR4",
+        "note": "RC17迁移来源；到期调度/状态事件与真实启用撤回消费E3/E5独立；XWK018 G6-07权利非Grant。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "source_sha": "079c5836f374c2a9364aac11986edfaeda75f74d",
+        "original_finding": {
+          "id": "P-02-FR4",
+          "type": "E3/E5",
+          "finding": "有到期函数无pg_cron或已证调度，时间戳deny不等于状态/事件闭合；生产对应迁移账缺失，无真实启用/撤权消费。XWK-018属WP-G6-07、G7-01供证，Copy权利边界不等于Grant许可。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-17"
+        ]
+      },
+      {
+        "key": "P-03-FR3",
+        "note": "RC27 Journey/WATCH已接与EXP/STUDIO Checkpoint HOLD；四ACTIVE存量卡误呈现E2独立，返回P01、设备G3-02各归属。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "source_sha": "ac54500dac07453e6d8d38187f8889fc26e99999",
+        "original_finding": {
+          "id": "P-03-FR3",
+          "type": "E2/E5",
+          "finding": "JOURNEY/WATCH Resume已接入、EXP/STUDIO依正式Checkpoint前置正确HOLD，但四存量ACTIVE卡表述和可点恢复不符合有效状态，返回锚点归P-01，不重复；WATCH设备范围根因归G3-02。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-27"
+        ]
+      },
+      {
+        "key": "S01-FINAL-01",
+        "note": "RC19两个不同Project；Batch08 task早于U0持久、U1未齐，禁止拼接。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-01",
+          "type": "SAME_PROJECT_U0_TO_U4",
+          "status": "NOT_VERIFIED",
+          "detail": "U0 evidence is Project b62fa88e; U2-U4 evidence is different Project ca12b00c. Batch08 explicitly says its Task was created before U0 persistence and U0/U1 remain pending. Do not concatenate two projects into a successful U0—U4 journey."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "S01-FINAL-05",
+        "note": "RC21 原件/来源获取/权利分环，WP-G1-05前置；原件不足不推U0工程失败。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-05",
+          "type": "SOURCE_ORIGINAL_QUALIFICATION",
+          "status": "BLOCKED",
+          "detail": "WP-G1-05 source/original/acquisition/rights chain is segmented; qualified original and current rights/qualification block further research on U0 project."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-21"
+        ]
+      },
+      {
+        "key": "S01-FINAL-07",
+        "note": "RC19 U4真实修订与投稿；权利unknown/生产purpose安全拒绝，非审核发布。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-07",
+          "type": "U3_U4_PUBLICATION",
+          "status": "LIMITED",
+          "detail": "Exact Revision and formal SubmissionSnapshot are real; publication_eligible=false due unknown media rights and production-only knowledge purpose. Submission is not Admin approval or public publication."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "S01-FINAL-08",
+        "note": "RC14 51770999589仅规格收集，未实跑。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "source_sha": "150782e1e3f36213799b63800de7dc738cdf2ac3",
+        "original_finding": {
+          "id": "S01-FINAL-08",
+          "type": "CI_BROWSER",
+          "status": "NOT_RUN",
+          "detail": "Current CI run 51770999589 only executes Playwright --list specification parsing; it does not run Chromium/browser tests."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-14"
+        ]
+      },
+      {
+        "key": "S02-FINAL-04",
+        "note": "RC18 零membership且仅SELECT说明生命周期未证；Owner-only已有不否定。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-04",
+          "type": "PROJECT_MEMBERSHIP",
+          "status": "NO_ACTIVE_MEMBERSHIP_ROWS",
+          "detail": "identity.project_memberships currently has 0 rows and only SELECT grants/policy; full active Membership flow not demonstrated. This does not prohibit the existing minimum Owner-only path."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-18"
+        ]
+      },
+      {
+        "key": "S02-FINAL-05",
+        "note": "RC18 零GovernanceGrant，角色不等于项目/具名许可。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-05",
+          "type": "GOVERNANCE_GRANT",
+          "status": "NO_ACTIVE_GRANT_ROWS",
+          "detail": "identity.governance_grants currently has 0 rows; Operator/Reviewer role alone is not ProjectMembership or scoped GovernanceGrant."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-18"
+        ]
+      },
+      {
+        "key": "S02-FINAL-06",
+        "note": "RC16实际部署角色未知；projects runtime S/I与UPDATE标题调用差额单列，不能宣称生产失败。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "source_sha": "456977dad948cb42b05af079d80683d609fd9d3d",
+        "original_finding": {
+          "id": "S02-FINAL-06",
+          "type": "APPLICATION_ROLE",
+          "status": "NOT_VERIFIED",
+          "detail": "mohen_app_runtime has only INSERT/SELECT on studio.projects and is not a member of mohen_cloud_control; updateProjectTitle uses UPDATE. Actual Vercel DATABASE_URL role unknown, so do not assert live failure or success."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-16"
+        ]
+      },
+      {
+        "key": "S03-FINAL-03",
+        "note": "RC19七Root无六阶段，Owner/root done仅局部事实，不抹历史六门。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-03",
+          "type": "SAME_PROJECT_ROOT_D00_D05",
+          "status": "NOT_VERIFIED_NO_COMPLETE_PAIR",
+          "detail": "Seven Project/Root pairs all match the same Owner and root task status done, but none covers all six D00-D05 stages; observed stage sets are D00+D01, D00+D05, D02-only, D00-only."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "S03-FINAL-05",
+        "note": "RC21 58来源135校验版、101原件、46候选及179候选证据分别留真实字节/资格验证；不是单一代码根因。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-05",
+          "type": "SOURCE_AND_ORIGINAL_CHAIN",
+          "status": "PARTIAL",
+          "detail": "58 Sources/135 checksummed versions/101 private originals exist; only 12 Sources are verified or verified_original, 46 remain candidate; 6 private originals pending; 179 material_evidence rows are all candidate."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-21"
+        ]
+      },
+      {
+        "key": "S03-FINAL-07",
+        "note": "RC19 62done/13hold与55HOLD/16FAILED不同对象；RC10陈旧Run治理不合并。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-07",
+          "type": "TASK_STATUS_VS_PIPELINE",
+          "status": "PARTIAL",
+          "detail": "62 research_tasks are done and 13 hold, but task done does not establish D00-D05 same-root completion; 55 production runs HOLD and 16 FAILED remain."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "S03-FINAL-08",
+        "note": "RC19 832 Gate逐阶段PASS不证同Root或公开资格。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "source_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5",
+        "original_finding": {
+          "id": "S03-FINAL-08",
+          "type": "GATE_AUDIT_INTERPRETATION",
+          "status": "NOT_PRODUCT_PASS",
+          "detail": "832 gate_audits are PASS at individual stages, but they do not establish a same-Project/Root six-stage journey or final public qualification."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "S04-F04",
+        "note": "RC20 正文双读/3关联5无绑定须按唯一Publication消费者；权利重验另RC02/31，不推现双写。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "source_sha": "94693ebe1a7bfda1429c32a593614405ad483d3c",
+        "original_finding": {
+          "id": "S04-F04",
+          "type": "E3",
+          "wp": "WP-G1-08",
+          "finding": "WATCH与Admin分支仍读取Studio封套正文，3/8精确关联、5 unbound。保留历史函数物理存在，不推断今日双写。",
+          "release": "精确publication正文消费、隔离unbound、权利逐次重验"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-20"
+        ]
+      },
+      {
+        "key": "S04-F05",
+        "note": "RC22 503失败关闭；合法权利及精确分镜绑定设计先补，不能判已授权功能遗漏。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "source_sha": "94693ebe1a7bfda1429c32a593614405ad483d3c",
+        "original_finding": {
+          "id": "S04-F05",
+          "type": "HOLD",
+          "wp": "WP-G1-10",
+          "finding": "media-selection 503安全拒绝，未实现权利与精确分镜/Revision绑定的正向选择。",
+          "release": "按原准入核权利及版本后正负例"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-22"
+        ]
+      },
+      {
+        "key": "S04-F06",
+        "note": "RC19 rev15–17冲突和恢复局部已证，投稿不具消费资格，U0/U1不同源。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "source_sha": "94693ebe1a7bfda1429c32a593614405ad483d3c",
+        "original_finding": {
+          "id": "S04-F06",
+          "type": "E5",
+          "wp": "跨组",
+          "finding": "Batch08 rev15–17历史局部真实恢复/幂等/409及U2/U3重开、U4提交但publication_eligible=false；U0/U1来自旧项目未确认。",
+          "release": "同一Project/Root/Task/Work/Revision端到端真实旅程"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "W-01-FR4",
+        "note": "RC21合法字节200未证，W04权利/同修订降级RC31独立，不重复派工。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "source_sha": "b148156a906fa3ff16679206a651a8acb843396a",
+        "original_finding": {
+          "id": "W-01-FR4",
+          "type": "E5",
+          "finding": "生产没有已验证合法媒资字节200（Batch16时点当前作品media=[]）；W-04持有access_view/按请求权利及故障同修订降级缺口，不在W-01重复计根因。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-21"
+        ]
+      },
+      {
+        "key": "W-01-FR5",
+        "note": "RC26反向缺源，13会话NOT_MARKED/END非完成；WAT013追溯；完整发现→证据→媒资→撤权→返回单独E5。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "source_sha": "b148156a906fa3ff16679206a651a8acb843396a",
+        "original_finding": {
+          "id": "W-01-FR5",
+          "type": "E5",
+          "finding": "13会话2 ACTIVE/11 ENDED均NOT_MARKED，不能用END_SESSION推论完成。WAT-013第7类只追溯，Batch19 WATCH→EXP 16/16单向通过，逆向未闭合；本项不重新开工。完整发现→详情→证据→媒体→撤权→返回未真实验证。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-26"
+        ]
+      },
+      {
+        "key": "W-02-FR4",
+        "note": "RC32旧三列0policy/listPublished被迁移纠偏；两真实设备连续暂停恢复/撤权E5独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "source_sha": "a431f52243577e6c72d486bdc4b7481b80e79eba",
+        "original_finding": {
+          "id": "W-02-FR4",
+          "type": "E5",
+          "finding": "旧B3三列表/0 policy/listPublished状态已过时；完整两真实设备、暂停/恢复/撤权与同一用户连贯轨迹仍未实测。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-32"
+        ]
+      },
+      {
+        "key": "W-03-FR1",
+        "note": "RC32两迁移、17列/2隔离/44回执/RLS ACL继承；RC16部署连接身份独立；不重放旧迁移。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "source_sha": "ebd173b9e32712b44b58e9ecc3ce93fc64d32668",
+        "original_finding": {
+          "id": "W-03-FR1",
+          "type": "E2/E5",
+          "finding": "两项新迁移20261222150000/180000已入账；17列、2旧行隔离，13行无缺Owner或Revision、0重复ACTIVE范围，回执44。RLS本人+限制性两策略；Runtime S/I/U无DELETE、旧表0权限、回执S/I无UPDATE/DELETE；不是旧三列表，不重放202611020900。实际应用runtime角色归WP-G7-05，不以ACL证明生产连接。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-16",
+          "RC-REVIEW-32"
+        ]
+      },
+      {
+        "key": "W-03-FR3",
+        "note": "RC32两次隔离导出还原证据已证，原地/PITR/Storage/权限恢复未证分开。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "source_sha": "ebd173b9e32712b44b58e9ecc3ce93fc64d32668",
+        "original_finding": {
+          "id": "W-03-FR3",
+          "type": "E5（纠偏）",
+          "finding": "W03-F06及XWK-015旧结论“未有可验证生产备份恢复演练”错误。PRE_WATCH 148表/目录与56条迁移账一致；PRE_WATCH_END 152表内容一致，均有dump SHA及恢复回执。该证据是生产自管Schema导出→本地隔离还原，并非生产原地、PITR、Storage字节或全部权限恢复；END演练明确no-owner/no-privileges。保留原地回滚及生产灾难切换未证，不重复要求已完成导出还原。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-32"
+        ]
+      },
+      {
+        "key": "W-04-FR1",
+        "note": "RC31 asset仅按assetId，跨合格作品同资产可读不证明旧修订拒绝；精确上下文混合集合实测，未证泄露。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "source_sha": "e61e4d1ce5fef3adb3687fdb59962bbb9f69a98d",
+        "original_finding": {
+          "id": "W-04-FR1",
+          "type": "E2/E5",
+          "finding": "代理逐请求列当前合格作品、按asset_id、display、Owner/Project、STORED_VERIFIED、SHA/长度、图片类型、404/no-store守卫，Batch16负例有效；但路由仅assetId，不绑定请求WorkRevision；只要另一个当前合格作品引用同asset就可能仍提供合法公开字节，不能证明旧Revision上下文拒绝；未发生利用或泄露。需要核同资产混合集合、精确修订及撤权回归。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-31"
+        ]
+      },
+      {
+        "key": "W-04-FR2",
+        "note": "RC31 独立access_view展示与onError同版安全回退分别E项；WAT020 A线不扩B。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "source_sha": "e61e4d1ce5fef3adb3687fdb59962bbb9f69a98d",
+        "original_finding": {
+          "id": "W-04-FR2",
+          "type": "E2",
+          "finding": "G3-03-E1/E2：UI mediaEvidence有source_url/来源元数据而无独立access_view证据；parseMedia依据cleared/license，图片无onError同版安全回退。B3明确定义各权利独立及同版降级，A线WAT-020保持设计补充不释放B线；记录已明确合同未满足的工程差异。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-31"
+        ]
+      },
+      {
+        "key": "W-04-FR3",
+        "note": "RC21 七资产权利字段与原件对象元数据分别验，12/95匹配不等于字节；后端配置/正向200独立E5。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "source_sha": "e61e4d1ce5fef3adb3687fdb59962bbb9f69a98d",
+        "original_finding": {
+          "id": "W-04-FR3",
+          "type": "E3/E5",
+          "finding": "本轮生产7 verified assets：display allowed 1、其余6 unset，access_view/quote全7未设；唯一allowed无Bucket对象匹配。95 STORED_VERIFIED中仅12对象元数据匹配、83不匹配；6 PENDING。对象元数据不等于字节、后端配置/正向200未验，不读取私有内容。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-21"
+        ]
+      },
+      {
+        "key": "W-04-FR4",
+        "note": "RC30 assets RLS无policy与GRANT有/无区别，不推匿名可读；实际连接Storage待证，D01 DEFER。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "source_sha": "e61e4d1ce5fef3adb3687fdb59962bbb9f69a98d",
+        "original_finding": {
+          "id": "W-04-FR4",
+          "type": "E3/E5",
+          "finding": "public.assets RLS启用无policy，anon/authenticated SELECT有表GRANT、runtime无SELECT；不能推断匿名成功读取，实际应用DB连接身份及Storage后端仍未证。复杂D-01媒介DEFER。WAT-021/006只核既有生产证据，W-01/02复用不另增施工。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-30"
+        ]
+      },
+      {
+        "key": "X02-FINAL-01",
+        "note": "RC25 Live六种状态未持久、Owner metadata/WATCH origin有；H12前置与工程接线区分。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "source_sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb",
+        "original_finding": {
+          "id": "X02-FINAL-01",
+          "type": "H12_PERSISTENCE_HOLD",
+          "status": "CONFIRMED_HOLD",
+          "detail": "Live Explore has no persistent Focus/Candidate/Trail/Branch/Transition/ObservationState/EvidenceContext; only Owner-scoped session metadata and WATCH origin snapshot persist. Demo reducer state is not Live persistence."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-25"
+        ]
+      },
+      {
+        "key": "X02-FINAL-03",
+        "note": "RC34 HOME未通；Personal Live入口/恢复是独立方向，不能吞入HOME。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "source_sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb",
+        "original_finding": {
+          "id": "X02-FINAL-03",
+          "type": "ENTRY_COVERAGE",
+          "status": "PARTIAL",
+          "detail": "Only WATCH live entry is verified; HOME and Personal Live session entry/restore not connected."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-34"
+        ]
+      },
+      {
+        "key": "X02-FINAL-05",
+        "note": "RC25 查询结果未追加同Session的transition/trail/result/receipt，各验。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "source_sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb",
+        "original_finding": {
+          "id": "X02-FINAL-05",
+          "type": "QUERY_RESULT_PERSISTENCE",
+          "status": "CONFIRMED_NOT_PERSISTED",
+          "detail": "Session query returns runResearch result but does not append transition, trail, research result or receipt into same ExploreSession."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-25"
+        ]
+      },
+      {
+        "key": "X02-FINAL-08",
+        "note": "RC25 当前session_id真实元数据恢复纠偏；H12全状态仍HOLD。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "source_sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb",
+        "original_finding": {
+          "id": "X02-FINAL-08",
+          "type": "STALE_METADATA_RESTORE_CONCLUSION",
+          "status": "CORRECTED",
+          "detail": "EXP-032 current code consumes session_id and restores Owner-only metadata; old statement that it does not consume session_id is stale. Full session state remains H12 hold."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-25"
+        ]
+      },
+      {
+        "key": "X03-FINAL-05",
+        "note": "RC29 两种Grant完全独立均0；不代OperatorGrant，非同数据对象。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "source_sha": "57868ad67923ac17e4d333f418dec24b39896c5f",
+        "original_finding": {
+          "id": "X03-FINAL-05",
+          "type": "GRANT_SEPARATION",
+          "status": "CONFIRMED_BOUNDARY",
+          "detail": "identity.governance_grants and personal.personal_data_grants are distinct and both currently have zero rows; PersonalDataGrant must not substitute for OperatorGrant."
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-29"
+        ]
+      },
+      {
+        "key": "M5-01-finding-3",
+        "note": "RC19 历史同Root六门与rev15–17保留，当前新投稿零决定发布，七Root当前无完整链；不拼Batch09旧作品。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "source_sha": "91e9ee88bacd53454289299cb000bc66ec475d3a",
+        "original_finding": {
+          "type": "E3/E5",
+          "detail": "Batch06—08同一ca12b00c…/0b287f41…/Run 7ce6a081…历史六门回执与Work 667253ab… rev15—17、快照98808e50…真实存在；§10.6.329/346后续只读事实当前新项目一投稿、零决定/发布/指针，D链当前7 Project/Root无全六门，不否认历史Run，亦不等于新同源旅程。Batch09旧作品b7334ac0…/98030499…发布撤回重发绝不拼接。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19"
+        ]
+      },
+      {
+        "key": "M5-01-finding-4",
+        "note": "RC19/21/22 合法字节、G0–G5独立签发、正当拒绝、新同对象全链与撤权验收分别；目标consumer RC02独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "source_sha": "91e9ee88bacd53454289299cb000bc66ec475d3a",
+        "original_finding": {
+          "type": "限制/解除",
+          "detail": "原件真实字节与来源绑定、G0—G5独立签发、旧作品负向拒绝继承；新快照publication_eligible=false（权利unknown/知识生产用途）正当拒绝不是故障。须合法权利及精确消费上下文，D/L/G→WorkRevision→Submission→独立Reviewer→PublishedPointer→WATCH与撤权/失效同对象正反证据；不改变权利。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-19",
+          "RC-REVIEW-21",
+          "RC-REVIEW-22"
+        ]
+      },
+      {
+        "key": "M5-02-finding-1",
+        "note": "RC39 understand/polish未读取local_only；来源发现已有拦截；null吞错正常settle为独立计账异常，不称外泄或USD1。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "source_sha": "70b4769d63f77af03463054b84b63de7a88a1efd",
+        "original_finding": {
+          "type": "E2",
+          "detail": "research.ts L284 understand 与L369 polish未读取local_only；L348来源发现已明确拦外部，不能泛称全部不识别。agent-runtime llm.ts L70/L129直接fetch，L83/L97等吞错返回null；tool-ledger L199—241将正常返回settle固定credit，不能以工具账本credit=1说成实际USD1或已确认个人内容外泄；Batch05 local_only有reserved/settled历史记录，外发具体字节/计费仍待证。STD-R05主责WP-G1-06。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-39"
+        ]
+      },
+      {
+        "key": "M5-02-finding-2",
+        "note": "RC40 并发预算原子预占与attemptNo待证；已有重放，USD0.007808估算非actual，线上事故未证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "source_sha": "70b4769d63f77af03463054b84b63de7a88a1efd",
+        "original_finding": {
+          "type": "E2/E5",
+          "detail": "provider-dispatcher L281—328先读receipt预算/attemptNo再调用，无原子持久预占竞争防护证据；相同accepted输入重放已存在，线上并发收费事故未实证。真实Batch07同Root按授权生成，预估USD0.007808非ACTUAL；受控来源/授权/错引用拒绝切片继承。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-40"
+        ]
+      },
+      {
+        "key": "M5-02-finding-3",
+        "note": "RC23/38 专业PAUSE/STOP/revoke等已有；全局控制门RC24，五面同任务情境、Receipt跨面分开；EXP002/004已移X01。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "source_sha": "70b4769d63f77af03463054b84b63de7a88a1efd",
+        "original_finding": {
+          "type": "E3/E5",
+          "detail": "专业ResearchTask PAUSE/STOP与ExecutionControl revoke/claim/checkpoint分别存在，不把缺用户全局Proposal/Pause写成专业任务从未实现。MOH-010/011归WP-G4-04，五面/Live任务情境和跨端Receipt共G-04/G-05/C-06；EXP-002/004已移X-01，非直接边。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-23",
+          "RC-REVIEW-38"
+        ]
+      },
+      {
+        "key": "M5-02-finding-4",
+        "note": "RC39/40解除分别零外发、输入范围、失败记账、usage/estimate、原子并发；断连无重复调用和控制/Receipt属于RC23/38另验。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "source_sha": "70b4769d63f77af03463054b84b63de7a88a1efd",
+        "original_finding": {
+          "type": "解除",
+          "detail": "同一Root记录local_only零外发、明确授权输入范围；失败不误settle、真实usage/估算区别、并发原子预算及收据、断连恢复无重复调用、用户有效控制及真实Receipt。设计边界已明，具体Agent外部理解用途合同若未覆盖须按STD-R05裁定核实，不能先绕过。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-39",
+          "RC-REVIEW-40"
+        ]
+      },
+      {
+        "key": "M5-03-finding-3",
+        "note": "RC26只涉及EXP→WATCH；19专业组件自身动作/状态/出处权限/回退同修订独立E3/E5，通用SurfaceType非专业注册；H12/H13限制，M5-01资格分开。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "source_sha": "5aabd2e447311c5a35a7fbf9745b84d628a86ad1",
+        "original_finding": {
+          "type": "E3",
+          "detail": "19个I组件跨Studio/EXP/WATCH分散，通用SurfaceType注册与19专业组件责任不能等同；差额是具体组件动作、状态、来源/权限、回退与同一Revision未闭合，不推定必须另建19注册表。Live EXP只读与C-03/F01、H-12/H-13设计/授权保留，D/L/G和发布资格仍M5-01。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-26"
+        ]
+      },
+      {
+        "key": "AUTH-01-finding-2",
+        "note": "RC18可信会话、账户状态停用拒绝与Principal已证，零Membership/Grant不证授权；普通guard未统一具名范围独立。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+        "source_sha": "19eec58cea1b6dec2586a7891651482d574991b0",
+        "original_finding": {
+          "type": "E2/E5",
+          "detail": "可信Session重读账户状态、Personal Principal独立服务、停用/匿名、局部QA Principal均有证；CAPABILITY_STATUS及§10.6.333既有4 verified links/零Membership/GovernanceGrant（历史只读范围）不得当作授权运行PASS；Project/Grant/roles分离与具名范围未在普通guard一律落实。治理服务存在不等于生产可签发。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-18"
+        ]
+      },
+      {
+        "key": "AUTH-01-finding-3",
+        "note": "RC18第6类仅核证；真实主体/Project/具名Grant与撤销期限逐动作门禁，不要求第二自然人。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+        "source_sha": "19eec58cea1b6dec2586a7891651482d574991b0",
+        "original_finding": {
+          "type": "限制/解除",
+          "detail": "GL-014/ADM-018/021/XWK-014/016仅核生产证据，保持第6类；真实账户/Principal/Owner/Project与具名Grant/Membership逐动作正反、撤销/停用/会话开关/期限即时失效，按实际适用政策；不发明第二人或擅建Grant。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-18"
+        ]
+      },
+      {
+        "key": "AUTH-02-finding-3",
+        "note": "RC16/30 Studio五表/函数及Control证据保留；assets与EXP不同对象，实际身份/Storage另证；H02/04/09/10门保持。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "source_sha": "42a5eb1e468b376c587f19e236ab8ea5b6eb39c7",
+        "original_finding": {
+          "type": "E2/E5",
+          "detail": "Studio五表/五SECURITY DEFINER与受控Control Runtime最小权限生产证据继承，不将旧关闭数列为缺陷；W-04 public.assets无policy、实际连接角色/Storage字节未证，按已登记边界。安全相关WP支持关系与能力主责不同，H-02/H-04/H-09/H-10及专业门不越权。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-16",
+          "RC-REVIEW-30"
+        ]
+      },
+      {
+        "key": "AUTH-02-finding-4",
+        "note": "RC16实际连接角色全矩阵；迁移/回滚与隔离恢复归RC17/32独立，禁止恢复历史孤儿。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "source_sha": "42a5eb1e468b376c587f19e236ab8ea5b6eb39c7",
+        "original_finding": {
+          "type": "解除",
+          "detail": "仅真实使用连接角色的schema/table/function/行权限矩阵、匿名/异主/错版/撤权PG+HTTP双层、版本账/回滚和隔离恢复；无生产写入，不恢复历史孤儿。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-16"
+        ]
+      },
+      {
+        "key": "G-01-finding-1",
+        "note": "RC37唯一装配与六面Host/Nav/MobileNav/Seal已有；需独立Footer回执，不能复报六面全无证。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "source_sha": "f0cf901773d820fd874cc6bf812a1b460b26ba11",
+        "original_finding": {
+          "type": "已证/E5",
+          "detail": "layout.tsx L29—36唯一MohenHostProvider/GlobalNav/Footer/MobilePrimaryNav/Host装配；GL-001 Batch04 WP-G4-05继承核差，WP-G4-04供Host证据。Batch04生产六面各一Host/Nav/MobileNav/Seal（详C-06及原件），纠正早期仅凭stc01-global-shell规格漏Admin/Personal得出六面完全未验证的过时范围；不把Seal计作Footer的独立回执。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-37"
+        ]
+      },
+      {
+        "key": "G-01-finding-2",
+        "note": "RC14/37 五规格路由缺Admin/Personal且--list；真实浏览器局部已有，完整深链/刷新/角色/小屏/键盘回归另验，G04/06不重复。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "source_sha": "f0cf901773d820fd874cc6bf812a1b460b26ba11",
+        "original_finding": {
+          "type": "E5",
+          "detail": "stc01-global-shell仍只有五测试路由（包含about，缺Admin/Personal），CI --list不执行浏览器；既有真实浏览器切片非全路由刷新/深链/匿名/多角色/小屏/键盘/溢出联合回归。G-04/06相关缺口不是G-01重复实现。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-14",
+          "RC-REVIEW-37"
+        ]
+      },
+      {
+        "key": "G-01-finding-3",
+        "note": "RC15/37 装配回归与H16真机读屏分项，不新增Shell，需六面脚注/异常和精确视口。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "source_sha": "f0cf901773d820fd874cc6bf812a1b460b26ba11",
+        "original_finding": {
+          "type": "解除",
+          "detail": "六工作面真实DOM装配/刷新/深链/匿名及登录多视口、异常和无重复壳/页脚；R-01/H-16继续核真机/读屏。设计与根装配存在，不新增Shell。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-15",
+          "RC-REVIEW-37"
+        ]
+      },
+      {
+        "key": "G-02-finding-2",
+        "note": "RC13/36 26/26与撤权已证；缺省Revision、独立消费用途RC02与知识投影RC01保留。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "source_sha": "087635e9a8503a3e46bf16594930639a721ae722",
+        "original_finding": {
+          "type": "已证/E5",
+          "detail": "Batch13真实26/26公开作品最小卡→WATCH精确版/返回、撤权空态与恢复；PublishedWork与六主题知识卡独立，旧G02-F05纯静态判断应纠正为已有真实切片；C-02目标缺省版问题及M5-01消费用途仍独立保留。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-13",
+          "RC-REVIEW-36"
+        ]
+      },
+      {
+        "key": "G-02-finding-3",
+        "note": "RC28 6边G4-01、3边G4-02；HOM001/002仅证据，HOM008不强行增边；各A线与D02不释放。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "source_sha": "087635e9a8503a3e46bf16594930639a721ae722",
+        "original_finding": {
+          "type": "责任/准入",
+          "detail": "WP-G4-01承接6直接边（HOM-001/002仅证据），WP-G4-02承接3直接边；HOM-008处于其他关系范围不强行加直接边。主题层级/多视图/推荐/附近原A线与D-02 DEFER不释放；主责卡已定位，跨读模型Gate专业依赖并非新主责。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-28"
+        ]
+      },
+      {
+        "key": "G-02-finding-4",
+        "note": "RC35 G4-PL逐条及G5真实知识输入/专题隔离/权利错版撤权；知识卡RC01独立，旧公开作品不代替。",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "source_sha": "087635e9a8503a3e46bf16594930639a721ae722",
+        "original_finding": {
+          "type": "解除",
+          "detail": "真实合格知识逐卡输入、六主题隔离、G4-PL/G5目标上下文、权利/撤权/错版/空态与返回；不伪造卡或新建L5真源，不将旧PublishedWork冒充知识卡。"
+        },
+        "prior_group_refs": [
+          "RC-REVIEW-35"
+        ]
+      }
+    ],
+    "historical_45_coverage": [
+      {
+        "id": "MH-A02-D2-001",
+        "disposition": "保留独立D2",
+        "note": "§9.2及SYSTEM_RUNTIME_ARCHITECTURE.md当前明确目标稿；不把40WP或40 Mapping叠加称完整SAD。",
+        "original_register_row": "| MH-A02-D2-001 | 原ID保留 / A02 | 表现：六工作面模块、对象、状态、调用、权限、异常、部署和验收没有统一施工级基线。根因：现有SYSTEM_RUNTIME_ARCHITECTURE仍为DESIGN_TARGET_NOT_APPLIED目标稿，局部合同未被统一转译为完整SAD。 | D2；产品/系统设计责任 | MHKA-05 §2—§10；SYSTEM_RUNTIME_ARCHITECTURE.md文件头及§1—§5；TRACEABILITY_INDEX.md | SYSTEM_RUNTIME_ARCHITECTURE.md原位整合；先明确系统边界和模块/对象真源 | 已确认 / A18汇总设计补齐 | 形成覆盖六面、对象、状态、API/Agent、权限、异常、部署、测试及验收的可施工系统基线，并由A16逐项确认其覆盖范围 | L— | — |"
+      },
+      {
+        "id": "MH-A02-E2-001",
+        "disposition": "部分覆盖/留存",
+        "note": "G03-FINAL-06、G07-FINAL-09、X02-FINAL-08以及API-043/X01状态漂移；不将局部纠偏扩为所有文档已同步。",
+        "original_register_row": "| MH-A02-E2-001 | 原ID保留 / A02 | 表现：部分合同状态标签与代码/运行状态可能不同步。根因：V0.5记录了TARGET_NOT_APPLIED等状态滞后，但当前尚未逐项建立“状态字段—当前代码—生产行为”对应表，无法确认每一处仍然滞后及其原因。 | E2候选；工程文档/实现状态维护责任待核 | V0.5 §1.2为历史证据；当前相关合同及main代码须逐项对照 | 对应合同状态字段；依赖A16当前实现映射 | A16先复核当前差异；历史状态维护失效原因列为定点补证候选，是否触发A17待筛查 | 逐项给出当前文件/字段、当前代码和运行证据；修正后的状态与真实实现一致，历史变化有可追溯原因 | L— | — |"
+      },
+      {
+        "id": "MH-A03-D3-001",
+        "disposition": "覆盖且拆分",
+        "note": "RC-SHARED-01/02、RC-REVIEW-35、G07-FINAL-01、X01-FINAL-02；各producer/visual_stage/agent/PL及逐类目标用途矩阵仍待补完整，不由共享组结案。",
+        "original_register_row": "| MH-A03-D3-001 | 原ID保留 / A03 | 表现：producer资格到visual_stage、agent消费者的逐类用途/范围/Reviewer映射尚不能证明全部施工级明确。根因：当前仍未定位出一份覆盖全部对象类型、消费者、purpose/scope、策略版本、撤权和失效的逐行映射；不能把整份G5合同存在视为所有策略已定义。 | D3；资格/数据接口设计责任 | MHKA-03 §5—§9；DATA_CONTRACT.md；G0-G5_MACHINE_GATE_CONTRACT_V3.0.md；V1.0 A03 | DATA_CONTRACT、G0-G5合同及API_TOOL合同对应条款；先列明具体对象类型与消费者 | 部分确认 / A16 | 对每个能力/对象明确producer、consumer、purpose、scope、revision、expiry、revocation及读取服务，且无未裁决策略项 | L— | — |"
+      },
+      {
+        "id": "MH-A03-E1-001",
+        "disposition": "覆盖且拆分",
+        "note": "RC-SHARED-01：G5无逐卡数据/资格与消费者投影未接；G07-FINAL-01、X01-FINAL-05各独立；不推断唯一上游首因。",
+        "original_register_row": "| MH-A03-E1-001 | 原ID保留 / A03 | 表现：Batch-20仍记录无当前G5 visual_stage逐卡输入，C-01 Live知识卡保持空态。根因：资格投影/合格知识源/读取映射至少有一环未形成，但现有证据不能确定是哪一环先失效；agent消费者当前资格也未重新查询。 | E1/E3候选，暂不最终归责；工程数据/集成责任待A16 | Batch-20集成矩阵 mapping_40 的G-02/H-01及connections_8的C-01，生成时间2026-12-24 06:41:40Z；HomeDiscoveryStage.tsx第200行 | qualification_current、G5投影与HOME读取/映射；依赖A03设计映射及A16逐能力归因 | 部分确认 / A16 | 当前生产DB、资格投影、读取服务、撤权及真实HOME卡片逐项核验，定位缺失环节并验证正反行为 | L— | — |"
+      },
+      {
+        "id": "MH-A04-D2-001",
+        "disposition": "保留待逐行精确",
+        "note": "U07当前152行，含目标通用规格；缺具体action_id关键语义不能直接裁D。Mapping找到U1/恢复等具体行为但尚无152逐行关系，保留覆盖差额。",
+        "original_register_row": "| MH-A04-D2-001 | 原ID保留 / A04 | 表现：152项动作中是否有个别动作仍缺输入/输出/状态/授权/失败语义，尚未列出确定action_id。根因：当前证据未提供一组经过逐行复核、可确认缺少施工规格的具体动作ID；不得把目标Handler占位自动认作设计缺失。 | D2/D3候选；设计责任未定 | u07-action-contracts.csv当前152行，含Actor、Trigger、Target、State、Authorization、POS/NEG/AUTH字段；V1.0 A04 | 仅在具体action_id原行补设计；依赖A16逐能力映射 | 待A16 / A16 | 逐条给出存在关键歧义的action_id、缺失字段和正式设计落点；没有缺项的动作不得保留D类问题 | L— | — |"
+      },
+      {
+        "id": "MH-A04-E1-001",
+        "disposition": "父级不重复/保留",
+        "note": "U07 152行均ENGINEERING_NOT_RUN；真实具体缺口按S01-FINAL-02/A-01-finding-2等记录，不能把152当工程缺失；action_id精确映射待核。",
+        "original_register_row": "| MH-A04-E1-001 | 原ID保留为父级 / A04 | 表现：部分动作可能有功能遗漏、实现偏差或接线问题。根因：当前152项尚未与308能力、40 WP、40 Mapping及当前调用链逐项对应，无法把E1/E2/E3准确分配给具体动作；本ID不再作为一个独立E1根因。 | E1父级候选；工程责任待A16 | u07-action-contracts.csv 152/152 ENGINEERING_NOT_RUN；当前字段中target handler均为目标占位；并非实际缺失证明 | 父级保留，具体动作问题由A16产生新ID；不得把全表派成工程遗漏 | 部分确认 / A16 | 父级下所有子项有具体action_id、代码路径、API/DB证据和独立关闭条件；父级不再重复计算 | L— | — |"
+      },
+      {
+        "id": "MH-A04-E5-001",
+        "disposition": "覆盖E5/具体账待核",
+        "note": "RC-REVIEW-14，U07 152行状态ENGINEERING_NOT_RUN；历史真实切片保留，完整POS/NEG/AUTH逐动作对照未完成。",
+        "original_register_row": "| MH-A04-E5-001 | 原ID保留 / A04 | 表现：152项用户动作均未完成运行验收。根因：当前CI/验收链没有对这152项逐项执行真实动作及正反授权测试；此结论只表示未验证，不表示功能全部未实现。 | E5；测试/工程验证责任 | u07-action-contracts.csv 152/152 runtime_status=ENGINEERING_NOT_RUN；.github/workflows/ci.yml Playwright步骤仅运行--list | 对应U07测试、真实角色夹具、API/DB和浏览器执行；依赖action逐项准入 | 已确认 / A16、A18 | 每个适用动作完成正向、负向、授权、状态持久化和失败恢复测试，结果绑定代码提交及真实环境 | L— | — |"
+      },
+      {
+        "id": "MH-A05-D2-001",
+        "disposition": "覆盖且拆分",
+        "note": "H02-FINAL-01、W-01-FR1、P-01-FR2、A-02-finding-1、RC-REVIEW-28/22；各面D2分别保留。",
+        "original_register_row": "| MH-A05-D2-001 | 原ID保留 / A05 | 表现：六工作面用户行为、空态/错误/阻塞/恢复和具体操作序列仍有局部施工级设计缺口。根因：体验合同已定义六面职责与主要体验，但并未把所有实际页面状态、动作和恢复路径逐项落实为可直接施工规格。 | D2；体验/系统设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §3—§9；V1.0 A05；HomeDiscoveryStage.tsx第200行将Live知识卡设为空数组 | 体验合同相应工作面章节原位补齐；依赖A02系统基线 | 已确认 / A18 | 每个受影响工作面补齐动作、状态、数据前置、错误/撤权/恢复、验收步骤；不得与已明确工程缺陷合并 | L— | — |"
+      },
+      {
+        "id": "MH-A05-D3-002",
+        "disposition": "覆盖且拆分",
+        "note": "RC-SHARED-01、RC-REVIEW-25/22、X01-FINAL-02；HOME/EXP/Studio媒资接口不可并为一处。",
+        "original_register_row": "| MH-A05-D3-002 | 新增子项，关联MH-A05-D2-001 / A05 | 表现：HOME知识投影、EXP焦点TypedRef、Studio媒资选择/修订绑定等接口映射不能全部直接施工。根因：视图字段、源端投影、服务/API、资格和目标组件之间缺少完整逐项映射。 | D3；数据/API/体验接口设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §3—§5、§9；V1.0 A05；DATA_CONTRACT及相关专业合同 | 体验合同、DATA_CONTRACT及对应API原行；依赖A02/A03 | 部分确认 / A18 | 每个映射有源对象、字段、类型、资格、API、错误状态、目标组件及测试断言 | L— | — |"
+      },
+      {
+        "id": "MH-A05-E1-001",
+        "disposition": "撤回组合E1",
+        "note": "RC-REVIEW-22/24/28，P-02-FR1及W-05-FR2；安全HOLD/DEFER与实际工程差额分开。",
+        "original_register_row": "| MH-A05-E1-001 | 原ID保留，原组合工程归类撤回 / A05 | 表现：原记录把媒资选择、WATCH动作和其他前端行为合并为“未实现/不可用”。根因校准：当前media-selection返回503/HOLD是因权利与修订绑定条件未满足而失败关闭；C-05的收藏/札记/稍后继续明确DEFER；HOME知识卡为空已有A05-D2问题承接。没有共同E1根因。 | 原E1归类撤回；不确认工程责任 | media-selection/route.ts第10行返回503/HOLD及reason；Batch-20 C-05状态DEFER/NOT_CONNECTED；HomeDiscoveryStage.tsx第200行 | 具体设计问题归A05-D2-001、A05-D3-002及A09-D1/D2；C-05按Owner批准策略 | 部分确认 / A16只核尚未明确的独立行为；不得作为E1整改任务 | 只有在明确设计准入后，证明某个具体动作仍未实现，才新建独立E类ID；DEFER解除前不派工程施工 | L— | — |"
+      },
+      {
+        "id": "MH-A06-D3-001",
+        "disposition": "保留待逐API",
+        "note": "85行原账、RC-REVIEW-16/29、API-044/X01、G07-FINAL-03；精确接口设计缺口按行，85并非全部缺规格。",
+        "original_register_row": "| MH-A06-D3-001 | 原ID保留 / A06 | 表现：85项关键API合同并不覆盖184条Route全集，部分API的传递授权、DB角色、错误、幂等和运行语义仍未冻结。根因：不能仅凭85项CSV存在推断所有Route及跨服务/DB语义均已施工级明确；但必须先指出具体API行才能定D3。 | D3候选；接口设计责任待逐行确认 | api-route-contracts.csv当前85行；API_TOOL_CONTRACT.md；V1.0 A06 | API CSV/API_TOOL合同具体行；依赖A16逐项能力映射 | 待A16 / A16 | 逐行指出缺失字段/语义及对应设计落点；已明确的API不得重复归D3 | L— | — |"
+      },
+      {
+        "id": "MH-A06-E1-001",
+        "disposition": "父级追溯",
+        "note": "API043 GET存在、044 GET缺、X01 GET已出现；三个子项独立，父级不派工。",
+        "original_register_row": "| MH-A06-E1-001 | 原ID保留为父级 / A06 | 表现：原记录将API-043、API-044和API-X01统一写为目标Route/方法缺失。根因校准：三者现状已不同，API-043 GET现已存在；API-044 GET仍缺；API-X01目标Route仍缺。本ID只保留历史父级追溯。 | E1父级，不再独立派工 | api-route-contracts.csv API-043/044/X01原行；当前Route源码见下列子项 | 父级关联三个子项；按实际Route分别处理 | 部分确认 / A16 | 三个子项分别核验并关闭；父级不重复计数 | L— | — |"
+      },
+      {
+        "id": "MH-A06-E1-002",
+        "disposition": "确认E1",
+        "note": "API044当前Route仅POST，现行合同要求GET精确不可变修订及当前资格，仍缺，依合同准入及权限负测。",
+        "original_register_row": "| MH-A06-E1-002 | 新增子项，拆自MH-A06-E1-001 / A06 | 表现：GET /api/studio/works/:id/revisions/:rev 仍未实现。根因：当前Route文件只有POST导出，目标GET方法不存在。 | E1；工程功能实现责任 | api-route-contracts.csv API-044；apps/web/app/api/studio/works/[id]/revisions/[rev]/route.ts当前仅第14行POST | 同一Route补GET但保留POST；依赖API-044完整输入/响应/授权/版本合同 | 已确认 / A16归因、A18组织整改 | GET按指定Work/Revision只读返回；Owner/跨用户/私有修订/资格负测通过；POST原行为不回归 | L— | — |"
+      },
+      {
+        "id": "MH-A06-E1-003",
+        "disposition": "纠偏并重分类",
+        "note": "API-X01当前精确panel GET实际存在；原E1缺Route撤回。现返回ok/revision_id/panel/value，不含revision_no/provenance_refs/qualifications；Owner过滤存在，未见当前资格或特殊状态、no-store；按现行合同核E2/E3及E5（禁止推已泄露），CSV仍SOURCE_MISSING需纠偏。",
+        "original_register_row": "| MH-A06-E1-003 | 新增子项，拆自MH-A06-E1-001 / A06 | 表现：GET /api/studio/works/:id/revisions/:rev/panels/:panel 无实际Route。根因：API-X01在CSV中为CREATE_IF_GAP，当前main树无对应Route源码。 | E1；工程功能实现责任，前提是API-X01保持有效 | api-route-contracts.csv API-X01；当前main递归文件树无目标Route，CSV current_source_evidence=NO_ACTUAL_ROUTE_BODY_EVIDENCE | 新建/归入现有Route体系；依赖明确panel快照、资格、版本和权限合同 | 已确认 / A16归因、A18组织整改 | 仅在API-X01设计仍有效并达到施工级准入后实现；验证精确修订、panel、权限、资格和撤权 | L— | — |"
+      },
+      {
+        "id": "MH-A06-E2-002",
+        "disposition": "确认E2文档漂移/验收保留",
+        "note": "API043 CSV仍METHOD_MISSING而GET存在；当前资格字段/真实授权需逐项核对，不以路由存在结案。",
+        "original_register_row": "| MH-A06-E2-002 | 新增子项，关联MH-A06-E1-001 / A06 | 表现：API-043 CSV仍标记GET方法缺失，但当前main Route已有GET。根因：需求/实现追溯行没有随代码变化更新；且当前GET实现是否完整满足CSV所述当前资格投影仍未验证。 | E2；工程追溯状态维护责任；功能符合性待核 | api-route-contracts.csv API-043 implementation_status仍为METHOD_MISSING；apps/web/app/api/studio/works/[id]/revisions/route.ts第33—96行已有GET，读取publication.work_revisions并返回revisions | 更新API-043源证据与状态；再核查响应是否包含合同要求的当前资格信息、授权和DB角色 | 部分确认 / A16 | CSV source evidence、implementation_status与当前源码一致；GET正反授权、资格、资源归属、运行验证通过 | L— | — |"
+      },
+      {
+        "id": "MH-A06-E5-001",
+        "disposition": "覆盖E5/逐API覆盖差额",
+        "note": "RC-REVIEW-16/30/14；85行仍未声称transitive授权/runtime，全量具体适用API正反及真实角色验收未核完。",
+        "original_register_row": "| MH-A06-E5-001 | 原ID保留 / A06 | 表现：85项API合同多数未完成传递授权、数据库角色、撤权、幂等及真实运行验证。根因：当前合同台账明确把这些验证留作后续工程门，静态Route存在不等于端到端安全行为已证。 | E5；工程验证责任 | api-route-contracts.csv：79项目标源码存在但transitive auth/runtime未验证；.github/workflows/ci.yml只跑静态auth coverage guard | API测试、DB低权限角色、真实身份/资源夹具；依赖具体API准入 | 部分确认 / A16 | 85项适用API逐项完成POS/NEG/AUTH、DB角色、撤权和真实运行验证；缺失设计先退回D3 | L— | — |"
+      },
+      {
+        "id": "MH-A07-E4-001",
+        "disposition": "覆盖且拆分",
+        "note": "RC-REVIEW-17/32；WATCH两次迁移和隔离还原已证，其他缺账逐版来源不明保留、不重放。",
+        "original_register_row": "| MH-A07-E4-001 | 原ID保留 / A07 | 表现：V0.5记录生产Migration历史与当前main文件无法一一重建。根因：生产DB的migration history与仓库迁移文件集合在V0.5观察时存在来源差异；当前生产状态和差异成因尚未重新核验。 | E4候选；DB迁移/运行责任；历史来源责任待A16历史因果缺口筛查 | V0.5 §6.2历史快照；当前main supabase/migrations文件树；本轮未读生产migration history/schema dump | migrations、生产schema、migration history及备份恢复证据；依赖A16当前DB只读核验 | A16先重核当前差异；历史迁移来源与承接原因列为定点补证候选，是否触发A17待筛查 | 生产schema可由权威迁移来源重建；每个差异有明确来源、环境、应用状态、备份和回滚证据 | L— | — |"
+      },
+      {
+        "id": "MH-A08-E2-001",
+        "disposition": "覆盖E2/D3",
+        "note": "RC-REVIEW-33与A-03-finding-3，文字creator比较不能识别跨Account同Principal；同非创作者Reviewer/Publisher并非当然违规。",
+        "original_register_row": "| MH-A08-E2-001 | 原ID保留 / A08 | 表现：作者与Reviewer冲突判断按字符串比较，无法识别同一自然人不同Account。根因：应用层和数据库函数均以creator_id/operator_id文本相等作为自审判断，没有通过稳定Principal映射识别同一自然人。 | E2；身份实现责任 | SECURITY_ACCESS_CONTRACT.md §1、§14；formal-publication-chain.ts第176行；20261114190000_mab_m5_st09_editorial_publish_withdraw.sql第327行 | Principal/Account映射及决定函数；依赖身份合同和真实Principal账户关系 | 已确认 / A16复核当前生产函数与DB角色 | 同一Principal多Account自审正反测试通过；不同Principal合法Reviewer路径通过；审计记录可追溯 | L— | — |"
+      },
+      {
+        "id": "MH-A08-E2-002",
+        "disposition": "当前源码确认/独立",
+        "note": "auth.ts resetPreviewOwnerPassword仍要求唯一active operator；不是Owner/Principal识别，保留Preview恢复范围，当前实际影响未测。",
+        "original_register_row": "| MH-A08-E2-002 | 原ID保留 / A08 | 表现：Preview Owner密码重置仍要求唯一active operator。根因：代码把单一active operator当作Owner机器身份前提，与单人Owner可兼任多岗位/多账户的治理语义存在冲突。V0.5记载的3个active operator账户仅是历史观察，当前数量未查询。 | E2；认证/Owner身份映射责任，当前生产影响部分确认 | MHKA-00 §1.1；SECURITY_ACCESS_CONTRACT.md §1、§12、§14；apps/web/lib/auth.ts第254—260行 | auth.ts Owner恢复身份逻辑与Owner/Principal映射；依赖单人运营合同 | 部分确认 / A16 | 按稳定Owner/Principal身份验证恢复资格，不以operator账户数量推断Owner；多岗位、多账户和无权账户负测通过 | L— | — |"
+      },
+      {
+        "id": "MH-A08-E5-001",
+        "disposition": "覆盖E5",
+        "note": "RC-REVIEW-19，真实阶段1为混合角色QA非普通member，不能代替同源发布全程。",
+        "original_register_row": "| MH-A08-E5-001 | 原ID保留 / A08 | 表现：普通member同一用户完整作品发布链没有正向生产验收证据。根因：现有较完整生产链使用QA/peer合成账户，Batch-20同源新建项目仍未满足发布资格，不能替代普通用户旅程验收。 | E5；真实用户验证责任 | V0.5 §4.1历史样本；Batch-20矩阵C-04/M5-01，2026-12-24；SECURITY_ACCESS_CONTRACT.md §1、§14 | 真实member角色夹具、同一Project/Root/Task/Work/Revision链；依赖权利、资格和Reviewer前置 | 部分确认 / A16 | 同一真实member用户在合法授权下完成同源旅程；不以QA/peer或拼接旧作品代替 | L— | — |"
+      },
+      {
+        "id": "MH-A09-D1-001",
+        "disposition": "覆盖D1",
+        "note": "RC-REVIEW-22：合法权利不足时补证/替代/继续操作流程；区分原件数量和用户体验。",
+        "original_register_row": "| MH-A09-D1-001 | 原ID保留，D1根因保留 / A09 | 表现：用户在原件权利不足时，缺少补证、替代媒资和继续创作的完整操作流程。根因：产品层没有完整定义用户如何理解各项权利、补充授权、选择替代素材、处理不可发布素材并继续完成作品。 | D1；产品/体验设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §5、§9；KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md；V1.0 A09 | Studio媒资和作品体验章节；依赖产品权利政策 | 已确认 / A18汇总设计补齐 | 用户可完成权利状态查看、补证、替代素材、拒绝/恢复和继续创作全流程；行为有可验证状态和授权 | L— | — |"
+      },
+      {
+        "id": "MH-A09-D2-002",
+        "disposition": "覆盖D2",
+        "note": "RC-REVIEW-22/31，权利与slot、精确修订、失效重核设计分Studio选择与WATCH逐请求消费。",
+        "original_register_row": "| MH-A09-D2-002 | 新增子项，拆自MH-A09-D1-001 / A09 | 表现：逐动作权利与WorkRevision/媒资slot的绑定、失效和发布重核缺少完整系统流程。根因：产品权利流程尚未转化为对象字段、状态转换、绑定关系、API和失败恢复规格。 | D2；系统/接口设计责任 | KALC资产/作品修订、权利与发布章节；media-selection Route第10行以rights/revision binding未满足为由HOLD；V1.0 A09 | KALC、Studio专业合同和API原行；依赖D1产品流程 | 已确认 / A18汇总设计补齐 | 明确每项display/download/adapt/redistribute权利、素材/修订/slot绑定、版本快照、失效和重新授权行为 | L— | — |"
+      },
+      {
+        "id": "MH-A09-E4-001",
+        "disposition": "覆盖E4/限制",
+        "note": "RC-REVIEW-21、W-04-FR3，83未匹配/6 pending需权利及字节来源恢复核验，元数据不是内容；未取私有字节。",
+        "original_register_row": "| MH-A09-E4-001 | 原ID保留 / A09 | 表现：云端原件桶并非所有已登记原件都有可读取字节。根因：2026-12-23库存中81条仅本地验证、2条无验证字节，另6条PENDING；即83条当前没有云端对应字节，但“为什么未上传/是否可恢复”尚未查明。 | E4；Storage持久化/数据完整性责任 | STC06_BATCH03_STORAGE_INVENTORY_20261223.json，observed_at=2026-12-23T02:06:00Z；98条记录、9个云端对象GET 200且哈希匹配 | studio.private_originals与private-originals Storage；依赖Owner授权的原件来源核验 | 部分确认 / A16核当前字节和引用；历史原件迁移/恢复原因仅在影响裁定且现有材料不足时定点补证 | 每条记录核对云端字节、SHA256、revision绑定、权利与恢复来源；缺失项按授权恢复并通过回读 | L— | — |"
+      },
+      {
+        "id": "MH-A09-E1-001",
+        "disposition": "撤回E1",
+        "note": "RC-REVIEW-22、S04-F05，503拒绝合理，先补D1/D2及权利数据。",
+        "original_register_row": "| MH-A09-E1-001 | 原ID保留，原E1归类撤回 / A09 | 表现：media-selection POST返回503/HOLD。根因：Route明确以当前rights与revision binding尚未满足为由失败关闭；当前不能证明这是已有完整设计要求下的工程功能遗漏。 | 不确认E1；归入D1/D2前置阻断，不作为工程派工 | apps/web/app/api/studio/works/[id]/media-selection/route.ts第2—11行；V1.0 A09；KALC权利与修订合同 | 对应媒资用户流程与rights/revision绑定合同；依赖MH-A09-D1-001、D2-002 | 部分确认 / A16仅在设计准入后判定E类 | 先完成合法媒资选择设计；之后若Route仍未按合同实现，再建立独立E1/E3记录 | L— | — |"
+      },
+      {
+        "id": "MH-A10-D2-001",
+        "disposition": "覆盖D2",
+        "note": "RC-REVIEW-23/24及G04-FINAL-03；各工作面合法动作情境需逐面施工定义，非全局任务引擎缺失。",
+        "original_register_row": "| MH-A10-D2-001 | 原ID保留，限定为D2 / A10 | 表现：六工作面专属Agent动作、工作面情境和任务行为没有逐面达到施工规格。根因：当前共享Host原则和Studio真实委托不能替代HOME/EXP/Admin/WATCH/Personal各自的业务动作矩阵。 | D2；专业/工作面系统设计责任 | MHKA-04、MHKA-05；AGENT_CONTRACT及专业能力合同；adapter-contract.ts第22—24行 | 各工作面专业合同/Agent能力合同；依赖A02系统设计 | 已确认 / A18汇总设计补齐 | 六面分别有合法动作、Actor、ProjectRef、输入输出、前置、失败、Receipt/Checkpoint和验收标准 | L— | — |"
+      },
+      {
+        "id": "MH-A10-D3-002",
+        "disposition": "覆盖D3及工程分列",
+        "note": "RC-SHARED-03、RC-REVIEW-38、G05-FINAL-07；Envelope字段/状态及Receipt/Checkpoint精确契约，专业M5已有局部。",
+        "original_register_row": "| MH-A10-D3-002 | 新增子项，拆自MH-A10-D2-001 / A10 | 表现：ContextEnvelope、ProjectRef、Task、Receipt、ExecutionReceipt、Checkpoint和恢复之间的跨面接口合同未完整绑定。根因：共享Host/回执/检查点目标尚未形成逐工作面可执行的字段、状态、持久化与恢复接口矩阵。 | D3；Agent/Runtime接口设计责任 | MHKA-05；AGENT_CONTRACT；专业能力合同；adapter-contract.ts接口定义 | AGENT_CONTRACT、专业能力合同和Runtime接口章节；依赖A10-D2-001 | 已确认 / A18汇总设计补齐 | 每个工作面定义Envelope字段、来源可信度、Project/Root/Task绑定、Receipt类型、Checkpoint版本、恢复/撤权和错误响应 | L— | — |"
+      },
+      {
+        "id": "MH-A10-E3-001",
+        "disposition": "撤回组合E3",
+        "note": "RC-REVIEW-24空动作合规；专业已授权动作与通用尚未授权分别核，不能把五面安全拒绝判故障。",
+        "original_register_row": "| MH-A10-E3-001 | 原ID保留，E3结论暂不成立 / A10 | 表现：原记录把六面Adapter空动作视为工程集成缺陷。根因校准：Adapter合同明确Live接线前空动作是诚实默认；Batch-20确认五面无本人projectRef时安全拒绝建任务，未证明已有授权且完整定义的动作被漏接。 | E3候选撤回；是否有E1/E3须待A16逐项归因 | adapter-contract.ts第22—24行；HomeDiscoveryStage.tsx第338行；Batch-20 C-06/G-04/G-05 | 不派工；先完成A10-D2/D3，再按授权动作检查接线 | 待A16 / A16 | 只对已批准且具备ProjectRef/动作规格的具体Adapter动作，证明应接未接后再登记E3 | L— | — |"
+      },
+      {
+        "id": "MH-A10-E5-001",
+        "disposition": "覆盖E5",
+        "note": "RC-REVIEW-23/38；Studio重载已有，五面上下文/恢复、重连尚无完整真实回执。",
+        "original_register_row": "| MH-A10-E5-001 | 原ID保留 / A10 | 表现：六面真实输入→M5执行→事件/结果/回执→检查点恢复尚未逐面完成。根因：现有生产证据主要覆盖Studio，其他五面没有完成相同真实行为链；这属于验证/集成准出不足，不等于五面功能已被证明全部不存在。 | E5；工程验证责任 | Batch-20矩阵G-04/G-05/C-06；Batch-04 Host生产回执；Batch-19生产回执 | 六面真实行为测试；依赖A10动作矩阵、可信上下文和授权 | 部分确认 / A16、A18 | 每面分别完成正向真实委托、拒绝/撤权负测、事件/结果、Receipt、Checkpoint和重开恢复 | L— | — |"
+      },
+      {
+        "id": "MH-A11-D3-001",
+        "disposition": "覆盖D3",
+        "note": "RC-SHARED-10陈旧Run过期、租约、心跳、恢复及终态政策，区别Admin过期委托。",
+        "original_register_row": "| MH-A11-D3-001 | 原ID保留 / A11 | 表现：陈旧ProductionRun过期、租约、心跳、恢复、人工接管和状态终结政策不完整。根因：任务运行合同没有对陈旧RUNNING及阶段缺失状态定义可执行的过期/恢复/接管规则。 | D3；Runtime/运维接口设计责任 | MHKA-05；SYSTEM_RUNTIME_ARCHITECTURE.md；M5任务/事件/回执/检查点合同；OPERATIONS_DEPLOYMENT.md | SYSTEM_RUNTIME_ARCHITECTURE故障恢复章节及Runbook；依赖A02 | 已确认 / A18汇总设计补齐 | 明确状态机、租约、心跳、超时、幂等恢复、人工接管、审计与失败关闭，并有测试 | L— | — |"
+      },
+      {
+        "id": "MH-A11-E4-001",
+        "disposition": "独立候选未证",
+        "note": "报告§9.2旧5432快照与6543规范，现生产配置未脱敏核验，不推当前偏差；未读取密钥。",
+        "original_register_row": "| MH-A11-E4-001 | 原ID保留 / A11 | 表现：Runtime数据库连接池是否仍偏离Runbook要求尚未核实。根因候选：V0.5记录运行时使用5432 session pooler，而Runbook规定Runtime使用6543 transaction pooler；本轮未读取Vercel环境变量，不能声称当前仍为5432。 | E4候选；运行配置责任待核 | OPERATIONS_DEPLOYMENT.md第77—84行；node-pg-client.mjs第4行及第45行；V0.5 §6.5为历史生产证据 | Vercel Runtime DATABASE_URL/专用连接配置；依赖A16当前部署只读核验 | 部分确认 / A16 | 当前生产运行连接串与连接池参数脱敏核验；与Runbook一致并完成并发/错误/恢复验证 | L— | — |"
+      },
+      {
+        "id": "MH-A11-E4-002",
+        "disposition": "覆盖E4/历史成因保留",
+        "note": "RC-SHARED-10与A-01-finding-1，当前68陈旧RUNNING无finished_at；历史为何未清保留，非A-01委托同根因。",
+        "original_register_row": "| MH-A11-E4-002 | 原ID保留 / A11 | 表现：生产库存在较多RUNNING ProductionRun记录。根因：V0.5记录67条无stage且超过7天；Batch-02较新回执记录153条production_runs中68条RUNNING，但没有逐条确认当前年龄、有效任务绑定和是否陈旧。为何历史状态累积未清尚未还原。 | E4候选；运行状态治理责任；历史原因待A16历史因果缺口筛查 | V0.5 §6.4历史快照；STC06_BATCH02_PROD_VERIFY_20261223.json较新状态统计；本轮未查当前生产行 | control.production_runs、M5任务状态和恢复策略；依赖A11-D3-001及A16 | A16先重核当前行和依赖；历史状态积累原因列为定点补证候选，是否触发A17待筛查 | 每条RUNNING均有有效任务/阶段/租约或明确终态；过期记录按批准策略处理且可审计 | L— | — |"
+      },
+      {
+        "id": "MH-A11-E5-001",
+        "disposition": "覆盖E5且拆分",
+        "note": "RC-REVIEW-16/30/39/40及RC23；DB角色/Storage/Provider真实usage、并发、恢复、配置分别验。",
+        "original_register_row": "| MH-A11-E5-001 | 原ID保留 / A11 | 表现：部署、环境变量和外部依赖没有一份覆盖所有关键生产路径的当前完整验收证据。根因：现有部署READY及专项探针仅证明对应范围，不能覆盖所有外部Provider、DB连接、Storage、身份和恢复组合。 | E5；工程运行验证责任 | CURRENT.md及Batch-02/03/04/19/20生产回执；OPERATIONS_DEPLOYMENT.md | 部署/运行探针和依赖清单；依赖A16当前环境核验 | 部分确认 / A16 | 关键依赖、配置、部署来源、回滚、故障与恢复均有当前证据；不得以单次READY代替全范围验证 | L— | — |"
+      },
+      {
+        "id": "MH-A12-D2-001",
+        "disposition": "覆盖D2",
+        "note": "RC-REVIEW-25/34/27/24，跨面源端动作、目标态、返回及C05/07/08门禁单列。",
+        "original_register_row": "| MH-A12-D2-001 | 原ID保留，限定为D2 / A12 | 表现：六工作面间用户旅程的具体业务动作、前后状态和准入顺序尚未全部形成可执行系统设计。根因：跨面旅程尚未把源端动作、目标端行为、上下文和失败后返回规则完整下沉。 | D2；体验/系统设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §9；V1.0 A12；MHKA-02 | 体验合同跨面旅程章节；依赖A02、各工作面合同 | 已确认 / A18汇总设计补齐 | 每条旅程有源端/目标端用户动作、对象、状态、前置、拒绝、回执、返回锚点及验收 | L— | — |"
+      },
+      {
+        "id": "MH-A12-D3-002",
+        "disposition": "覆盖D3",
+        "note": "RC-SHARED-03、RC-REVIEW-13/25/38；精确身份/权利/资格、Receipt/Session及返回分别证。",
+        "original_register_row": "| MH-A12-D3-002 | 新增子项，拆自MH-A12-D2-001 / A12 | 表现：C-01—C-08的源端/目标端、ContextEnvelope、资格、返回、失败和权限合同未逐条达到施工级。根因：跨面连接矩阵没有对每条连接明确TypedRef、Revision、ProjectRef、资格/权利、Session、Receipt和失败恢复接口。 | D3；跨域接口设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §9；C-01—C-08当前Batch-20矩阵；相关专业合同 | 体验合同§9、Agent/数据/权限合同；依赖A12-D2-001 | 已确认 / A18汇总设计补齐 | 八条连接各自具备字段级接口、资格/权限、失败/返回、审计和正反验收合同 | L— | — |"
+      },
+      {
+        "id": "MH-A12-E3-001",
+        "disposition": "撤回组合E3",
+        "note": "RC-REVIEW-26/24/25/27/34；仅对完整设计的具体未接端归E，安全门/单向局部不混。",
+        "original_register_row": "| MH-A12-E3-001 | 原ID保留，原“统一E3”归类撤回 / A12 | 表现：原记录把C-01—C-08未闭合统称“已定义连接未接通”。根因校准：当前阻断分别包含G5知识源缺失、单向连接、C-05正式DEFER、C-06可信ProjectRef/动作授权缺失、C-07 Owner权威来源未指定、C-08仅A线授权；这些不是同一工程集成根因。 | E3未确认；不得统一派工程 | Batch-20 connections_8：C-01—C-08逐项状态、responsible及unblock_signal | 按连接分别回到D类、授权责任或A16；不得将DEFER/A-only/Owner保留权改写成E3 | 待A16 / A16逐连接映射后，只为已具备设计和授权的具体连接登记E3 | 每条连接明确根因类别和主责；只有设计完整、授权已释放、实现仍未接通的连接才形成E3子项 | L— | — |"
+      },
+      {
+        "id": "MH-A12-E5-001",
+        "disposition": "覆盖E5",
+        "note": "RC-REVIEW-19/34/36/27/37；局部跨面真实切片保留，普通用户同源完整链未证。",
+        "original_register_row": "| MH-A12-E5-001 | 原ID保留 / A12 | 表现：六面完整跨面行为及普通用户连续旅程未全部完成真实验收。根因：现有专项生产验证只覆盖部分方向/部分用户和部分工作面；Batch-20明确整体未准出。 | E5；集成验收责任 | Batch-20 connections_8及mapping_40；overall_judgment.batch20_card_closed=false、0/40 full_mapping_verified | 端到端验收索引及真实用户夹具；依赖A12设计、A14验收规格 | 部分确认 / A16、A18 | 同一用户、同一对象链完成全部适用连接的正向/负向真实验证；不得拼接不同作品/账户 | L— | — |"
+      },
+      {
+        "id": "MH-A13-D3-001",
+        "disposition": "覆盖D3",
+        "note": "RC-REVIEW-20及S04-F04；唯一正文真源、封套镜像同步与失败补偿设计独立保留。",
+        "original_register_row": "| MH-A13-D3-001 | 原ID保留 / A13 | 表现：Studio/Publication双Schema的镜像同步触发、失败补偿和版本一致性未形成完整接口合同。根因：唯一正文真源已有声明，但镜像关系、同步时序、失败处理和读取选择尚未完整绑定。 | D3；数据/跨Schema接口设计责任 | KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md §19.1；formal-publication-chain.ts文件头；Studio/Publication接口合同 | KALC及现有Studio/Publication接口章节；依赖A02 | 已确认 / A18汇总设计补齐 | 明确唯一正文真源、review envelope、同步触发、补偿、版本校验、读路径和撤权行为 | L— | — |"
+      },
+      {
+        "id": "MH-A13-E2-001",
+        "disposition": "独立候选/未证当前状态",
+        "note": "§9.2写路径状态同步历史；RC-REVIEW-20是读路径，不能替代写路径；当前指针与两Schema状态、撤回重发同步需定点只读证。",
+        "original_register_row": "| MH-A13-E2-001 | 原ID保留 / A13 | 表现：发布流程更新publication.work_revisions.status，但没有在对应代码/迁移中同步更新studio.work_revisions状态投影。根因：发布写路径只更新Publication正文状态，跨Schema Studio状态同步缺失；V0.5曾记录生产PublishedPointer已存在而两边仍显示draft，当前数据库状态需重核。 | E2；发布状态实现/投影责任 | apps/web/lib/publication.ts第357行；20261114190000_mab_m5_st09_editorial_publish_withdraw.sql当前发布函数未见studio.work_revisions状态同步；V0.5 §4.3为历史生产表现 | Publication发布函数及Studio状态投影；依赖A13-D3-001 | 部分确认 / A16 | 当前生产指针与两Schema状态重新核验；发布、撤回、重发和失败补偿后各状态一致 | L— | — |"
+      },
+      {
+        "id": "MH-A13-E2-002",
+        "disposition": "覆盖E2/E3",
+        "note": "RC-REVIEW-20，S04-F04 WATCH/Admin读取Studio封套、3精确5无绑定；不推今日双写。",
+        "original_register_row": "| MH-A13-E2-002 | 原ID保留 / A13 | 表现：WATCH Studio来源读取从studio.work_revisions取beats，而设计声明publication.work_revisions为唯一正文真源。根因：WATCH SQL为Studio来源单独读取Studio review envelope字段，是否越过唯一正文真源及是否存在内容分叉须按具体字段映射确认。 | E2/E3候选；读取/集成责任待核 | publication-watch-sql.mjs第17—29行；formal-publication-chain.ts文件头；KALC §19.1 | WATCH读取SQL与镜像映射；依赖A13-D3-001 | 部分确认 / A16 | 对同一revision逐字段比较权威正文与辅助字段；证明WATCH正文只来自唯一真源，辅助字段不形成第二正文真源 | L— | — |"
+      },
+      {
+        "id": "MH-A13-E5-001",
+        "disposition": "覆盖E5",
+        "note": "RC-REVIEW-19及C04-FR3/M5-01-finding-3；不同Project不拼接，合法拒绝不是发布完成。",
+        "original_register_row": "| MH-A13-E5-001 | 原ID保留 / A13 | 表现：普通member从同一项目研究、创作、审核、发布到WATCH/Personal的完整旅程没有正向生产验收。根因：现有完整生产技术链使用QA/peer合成账户；Batch-20同源新建作品仍因权利/用途资格不具备publication_eligible而未完成发布消费。 | E5；真实用户旅程验证责任 | Batch-20 C-04/M5-01；V0.5 §4.1—§4.2历史账户样本 | 真实member测试夹具、合法权利和知识用途；依赖A09、A14及A16 | 部分确认 / A16 | 同一真实member和同一Project/Root/Task/Work/Revision完成全链；权利/资格由正式Gate产生，不得人工改状态 | L— | — |"
+      },
+      {
+        "id": "MH-A14-D2-001",
+        "disposition": "保留独立设计",
+        "note": "§10.6.18已定义代表性旅程及证据结构，但152动作、85API、跨面与精确夹具逐行统一验收索引仍未证；不以CI缺执行替代D2。",
+        "original_register_row": "| MH-A14-D2-001 | 原ID保留 / A14 | 表现：152动作、85 API、C-01—C-08、普通member旅程、D/L/G、作品修订和R4尚无统一端到端验收索引及真实夹具规范。根因：现有U07/API/Gate/Batch-20矩阵各自承担局部验收，尚未统一映射到同一真实用户旅程和Owner签收点。 | D2；测试/验收设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §11；U07/API CSV；Batch-20集成矩阵；V1.0 A14 | 现有Batch-20矩阵、U07/API台账原位整合；依赖A02及各专项设计 | 已确认 / A18汇总设计补齐 | 统一索引覆盖适用动作、API、角色夹具、数据前置、正反断言、环境、回执和Owner签收点 | L— | — |"
+      },
+      {
+        "id": "MH-A14-E5-001",
+        "disposition": "覆盖E5",
+        "note": "RC-REVIEW-14/37，CI --list不执行；历史浏览器局部有效但全旅程未完成。",
+        "original_register_row": "| MH-A14-E5-001 | 原ID保留 / A14 | 表现：主CI Playwright仅执行--list；152动作全未运行；普通member完整旅程未有正向端到端验收。根因：当前CI配置明确只做规格收集，真实浏览器/DB旅程不在该CI步骤执行。 | E5；工程测试执行责任 | .github/workflows/ci.yml Playwright步骤；u07-action-contracts.csv 152/152 ENGINEERING_NOT_RUN；Batch-20整体NOT_PASSED | CI/e2e、隔离DB、真实角色和生产验收链；依赖A14-D2-001 | 已确认 / A16、A18 | 适用测试实际执行并保留日志/部署/账户/数据回执；不得以--list、静态Guard或单测替代 | L— | — |"
+      },
+      {
+        "id": "MH-A15-D2-001",
+        "disposition": "覆盖D2",
+        "note": "RC-REVIEW-15，200%双容器焦点/滚动/折叠恢复规则待补。",
+        "original_register_row": "| MH-A15-D2-001 | 原ID保留 / A15 | 表现：200%缩放下双主要容器如何切换、折叠、滚动、保持焦点和恢复没有明确通过标准。根因：当前体验合同§11规定最低视口、键盘、读屏、触控和reduced-motion，但没有200%缩放双容器行为规则。 | D2；响应式/可访问性设计责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §11；Batch-20 r4_assessment.zoom_200_percent=PARTIAL_LIMITATION | 体验合同§11原位补充；依赖双容器交互规则 | 已确认 / A18汇总设计补齐 | 明确200%缩放布局、焦点、滚动、次级面板和返回恢复规则后形成可重复测试 | L— | — |"
+      },
+      {
+        "id": "MH-A15-E2-001",
+        "disposition": "撤回E2待设计",
+        "note": "RC-REVIEW-15，观察焦点不全不是既有明确设计不符合证明；先D2后具体实现比较。",
+        "original_register_row": "| MH-A15-E2-001 | 原ID保留，原E2定性撤回 / A15 | 表现：Batch-04观察到200%缩放时两个容器不能同时完整可见。根因校准：在设计尚未规定200%缩放下双容器应如何重排/折叠前，不能将该观察直接定为实现偏差。 | E2暂不成立；待D2设计准入 | Batch-20 R4 zoom_200_percent=PARTIAL_LIMITATION；MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §11无200%规则 | 不派工程；依赖MH-A15-D2-001 | 部分确认 / A16设计准入后再判E2 | 先按正式规则复测；只有实现不符合新规则时才保留E2 | L— | — |"
+      },
+      {
+        "id": "MH-A15-E5-001",
+        "disposition": "覆盖E5",
+        "note": "RC-REVIEW-15，真实读屏/触屏/reduced-motion分别待验。",
+        "original_register_row": "| MH-A15-E5-001 | 原ID保留 / A15 | 表现：真实屏幕阅读器、触屏真机和reduced-motion完整实测未闭合。根因：当前自动化DOM/CSS检查不能替代NVDA/VoiceOver、真实触屏设备和真实系统设置验证；环境与执行证据尚未提供。 | E5；可访问性测试责任 | MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §11；tests/unit/stc06-g20-wave7-r4.test.ts；Batch-20 r4_assessment | 真实辅助技术/设备测试记录；依赖测试环境 | 已确认 / A16、A18 | 真实读屏、键盘、触屏、reduced-motion及多视口测试有设备/版本/步骤/结果和缺陷回归证据 | L— | — |"
+      }
+    ],
+    "direct_current_source_corrections": [
+      "API-X01目标Route GET已存在，旧E1缺路由事实撤回；现缺revision_no、provenance_refs、qualifications及精确资格重核/明确失败缓存语义，依据CSV与当前源码对照，保留E2/E3及E5。未调用真实端点。",
+      "API043 GET现有，CSV仍METHOD_MISSING，未见当前eligibility响应字段；API044同路径仅POST仍缺GET。",
+      "WP-G4-04主核MOH-016及GL-003；WP-G1-03主核B02/B05；WP-G1-05主核STD-R02。历史Mapping子责任是否已精确闭合仍独立。"
+    ],
+    "retained_coverage_gaps": [
+      "U07 152/152状态ENGINEERING_NOT_RUN，历史局部测试与具体action_id逐行对应尚未证明完整，MH-A04父级不重复派工。",
+      "85项API当前账79目标源码存在未认运行、2候选未验、2方法缺、1源码缺、1全文未应用为账面历史状态；API043/X01状态事实纠偏；完整逐API正反/角色和传递授权对照仍待核。",
+      "系统目标稿尚非完整SAD；MH-A11-E4-001当前连接池配置脱敏未证；MH-A13-E2-001实际发布/撤回双Schema状态未证；不得吸收入正文读路径，以后定点验证。",
+      "19未证关系、ADM013/015保留、不解除已登记HOLD/DEFER。"
+    ],
+    "next": "按§10.6.18进入真实普通用户完整旅程阶段0—6审计；对尚未完成的具体U07/API覆盖与历史限定欠证，做最小定点核对；再进行A16最终准出条件复核。不得启动A17、A18或Batch-20。",
+    "boundary": "只读GitHub证据和当前源码；无生产SQL/HTTP/浏览器新操作、无产品文件/代码/数据/权限/部署改变；无产品PASS升级。"
   }
 }
