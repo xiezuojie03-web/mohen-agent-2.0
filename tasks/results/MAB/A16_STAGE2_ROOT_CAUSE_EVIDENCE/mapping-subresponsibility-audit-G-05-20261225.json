@@ -302,5 +302,16 @@
     "live_crossface": "NOT_CONNECTED"
   },
   "verdict": "STUDIO_M5_TASKRECEIPT_AND_M5_CHECKPOINT_PARTIALLY_PRODUCTION_VERIFIED; LIVE_CONTEXTENVELOPE_AGENT_CONTEXT_PROJECTION_CROSSFACE_HANDOFF_AND_PROFESSIONAL_EXECUTION_RECEIPT_NOT_CONNECTED; USER_PAUSE_STOP_AND_EVENTS_DENIAL_CACHE_HEADER_GAPS_CONFIRMED",
-  "next": "Continue G-06; retain G-05 Live envelope/Agent projection/ExecutionReceipt/Handoff and events 403 cache header for WP longitudinal and production verification."
+  "next": "Continue G-06; retain G-05 Live envelope/Agent projection/ExecutionReceipt/Handoff and events 403 cache header for WP longitudinal and production verification.",
+  "a16_v187_capability_followon": {
+    "audited_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+    "note": "EXP-002 G05 context/receipt dependence confirmed; EXP-003 general context no assigned capability-level direct edge; related Live adapter exposes Demo typed ref only, no verified Live focus.",
+    "capability_evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
+    ],
+    "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  }
 }

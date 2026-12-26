@@ -130,3 +130,5 @@
 - 能力状态变化时原位更新本文件对应条目，并在progress留痕。
 
 - **A16 HOM-012/013/014/015（2026-12-26，main `340ab61e`）：** V1.86 §10.6.113—116；149/308（140详细、9待补、159待裁定）。C02真实源端及返回有Batch13/18生产局部证据，目标精确Revision绑定、消费者资格及Envelope仍未闭合；C07正式合同及WP-G4-03存在，GL013局部HOLD、源/目标origin_context未接、40索引与C06直接边纠正；C01 Live知识卡/目标重核未接，HOM014具体WP范围未承接，保留第7类E00。下一EXP-001；Mapping首轮40/40、最终PASS 0/40；WP最终复核未完。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/` 下四个capability-root-cause-HOM-01*-20261226.json。
+
+- **A16 EXP-001/002/003/004（2026-12-26，main `6471e959`）：** V1.87 §10.6.117—120；153/308（144详细、9待补、155待裁定）；正式WP-G5-01/X-01直接边校准EXP001/002/004；EXP003第7类未确证直接边，305/308关系。Batch14 20/20仅诚实降级、Batch15 18/18仅Owner元数据守门；session query不传持久工具账本且必需前提throw、无Live同会话请求；通用叙事无真实合格对象和执行绑定。历史HOLD保留。下一EXP-015；Mapping首轮40/40、最终PASS 0/40；WP最终复核未完。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/` 下四项EXP独立JSON。

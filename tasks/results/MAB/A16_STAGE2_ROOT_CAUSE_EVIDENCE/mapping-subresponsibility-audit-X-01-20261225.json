@@ -374,5 +374,16 @@
     }
   ],
   "verdict": "LIVE_EXPLORE_RELATION_AND_TIME_STAGE_NOT_CONNECTED; SEARCH_ROUTE_MISSING_TRUSTED_QUALIFICATION; RELATION_SUMMARY_IS_STRING_ONLY_NOT_PER_EDGE_EVIDENCE; DETAIL_APIS_FAIL_CLOSED_423; H13_OPEN; 6_OF_12_DIRECT_MATRIX_EDGES_HAVE_NO_WP_CHILD_TRACE; EXP031_SHARED_CROSS_CUTTING; X04_SPATIAL_EVIDENCE_SEPARATE",
-  "next": "Continue X-02 Mapping sub-responsibility audit; preserve H13 and relation-edge validation as open, and do not claim X-01 PASS."
+  "next": "Continue X-02 Mapping sub-responsibility audit; preserve H13 and relation-edge validation as open, and do not claim X-01 PASS.",
+  "a16_v187_capability_followon": {
+    "audited_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+    "note": "EXP-001/002/004 are explicitly direct X-01/WP-G5-01 per G5 §3.1 and formal WP; Batch14 read-only degraded, no true positive, shared session and M5 dependencies preserved. EXP-003 is class7 no WP/verified direct edge.",
+    "capability_evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
+    ],
+    "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  }
 }

@@ -385,5 +385,16 @@
     "owner_decision_required": false
   },
   "verdict": "WATCH_TO_EXP_OWNER_SESSION_AND_METADATA_CONTINUATION_PARTIALLY_IMPLEMENTED; FULL_EXPLORE_SESSION_STATE_NOT_PERSISTED_H12_HOLD; H10_DB_SECURITY_NOT_VERIFIED; EXP009_MISASSIGNED_X02_VS_X01; EXP024_DIRECT_EDGE_UNSUPPORTED; EXP031_SHARED_CROSS_CUTTING; EXP032_HISTORICAL_NOT_CONNECTED_CLAIM_STALE",
-  "next": "Continue X-03 Mapping sub-responsibility audit; preserve H-10/H-12 gates and the EXP-009/EXP-024/EXP-031 edge corrections for global matrix reconciliation."
+  "next": "Continue X-03 Mapping sub-responsibility audit; preserve H-10/H-12 gates and the EXP-009/EXP-024/EXP-031 edge corrections for global matrix reconciliation.",
+  "a16_v187_capability_followon": {
+    "audited_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+    "note": "EXP-001 direct X-01/WP-G5-01, X-02 session state dependency; EXP-002/004 likewise dependencies, not duplicate direct WP. Batch15 Owner metadata only, H12/H10 remain. EXP-003 class7 relationship pending.",
+    "capability_evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
+    ],
+    "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  }
 }

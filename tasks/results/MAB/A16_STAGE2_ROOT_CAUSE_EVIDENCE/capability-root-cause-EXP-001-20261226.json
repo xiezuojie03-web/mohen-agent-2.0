@@ -1,0 +1,249 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "EXP-001",
+  "capability_name": "多入口自主探索",
+  "audited_at": "2026-12-26",
+  "source_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+  "verdict": "DESIGN_CONTRACT_PRESENT; READONLY_DEGRADED_LIVE_PARTIAL; QUALIFIED_OBJECT_AND_SESSION_RUNTIME_GAPS_RETAINED",
+  "root_cause_type": "E_OBJECT_QUALIFICATION_AND_RUNTIME_INTEGRATION; HISTORICAL_HOLD; MAPPING_SCOPE_CORRECTION",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; existing authorization/HOLD retained",
+  "user_behavior": "普通用户由HOME、自由问题、对象/关系、WATCH等明确入口进入EXP，针对合法对象及焦点自主观察、选择候选和继续路径，而不是每次仅独立检索。",
+  "design_basis": "B3 V1.73 §3.2 X-01/X-02、§11.4、EXP技术规范§9.1—9.6含12×10意图矩阵、八对象/事件、候选确认、来源/权利、UNKNOWN、返回、错误/并发/恢复及23项真实验收，具施工级逻辑依据；专业物理与授权依赖仍HOLD。G5范围§3.1和WP-G5-01明确列EXP-001且主Mapping X-01，旧直接X-02纠正为会话依赖，C-03为具体跨面入口；无新本项设计缺口。",
+  "wp_mapping": {
+    "primary_wp": "WP-G5-01",
+    "direct_formal40_mapping_ids": [
+      "X-01"
+    ],
+    "context_dependency_ids": [
+      "X-02",
+      "C-03"
+    ],
+    "formal_wp_trace": "G5 scope §3.1, WP-G5-01 formal nine-item capability scope; other mappings retain subsystem boundary."
+  },
+  "engineering": [
+    "Live ExploreWorkbench 174–273只GET search/spatial，298只以已知session_id GET元数据；Demo model、候选及Trail有本地实现；Live对象/来源/证据未核验不绑定焦点。",
+    "API-015已由Batch14注入服务端受信publicAgentContext，topic空间参数接通；对象详情仍423，不能裸读或伪造；缺真实合格知识投影、逐边证据和多类型对象读取。",
+    "Batch15恢复仅Owner会话元数据不是八对象/实际Focus/Trail/Branch/Transition/Checkpoint完整持久化；H-10 DB隔离未闭合；H-12/H-13和G5数据依赖保持。"
+  ],
+  "production": {
+    "current_deploy": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "deployed_source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "source_exact_comparison": [
+      {
+        "path": "apps/web/app/api/explore/entities/[id]/route.ts",
+        "main": "bcea83ab7982ecc2f18c02aca6996db25424143a",
+        "deployed": "bcea83ab7982ecc2f18c02aca6996db25424143a",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/events/[id]/route.ts",
+        "main": "bb0b00cd4b490bdfed13fa5caa117ebab953908d",
+        "deployed": "bb0b00cd4b490bdfed13fa5caa117ebab953908d",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/relations/[id]/route.ts",
+        "main": "21db75c8aa492735b655703634525693939e8cca",
+        "deployed": "21db75c8aa492735b655703634525693939e8cca",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/search/route.ts",
+        "main": "cc0773ed718b5e20750ceba93ed397a57296da19",
+        "deployed": "cc0773ed718b5e20750ceba93ed397a57296da19",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+        "main": "37b88bfd99fb4034b1d21d6234920f1adc7081e6",
+        "deployed": "37b88bfd99fb4034b1d21d6234920f1adc7081e6",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+        "main": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab",
+        "deployed": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/surfaces/route.ts",
+        "main": "0772ad27a181bc0e2c3b01b086f97f5d5f7fa7a2",
+        "deployed": "0772ad27a181bc0e2c3b01b086f97f5d5f7fa7a2",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/route.ts",
+        "main": "4ab18df16fb223168ca88591a0dd5a97300f631b",
+        "deployed": "4ab18df16fb223168ca88591a0dd5a97300f631b",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/spatial/route.ts",
+        "main": "19124b16f255e4f94f9e213fd6173afc74f8c378",
+        "deployed": "19124b16f255e4f94f9e213fd6173afc74f8c378",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/components/MohenHost.tsx",
+        "main": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+        "deployed": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/experience/jinze-water-net/surfaces/ProductionDiscovery.tsx",
+        "main": "95bffe13f5c1e56a154012f013e9da7616f9449c",
+        "deployed": "95bffe13f5c1e56a154012f013e9da7616f9449c",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/explore-session-meta.ts",
+        "main": "dc47fdb7dfca132576f37231b1d5a90110742ec5",
+        "deployed": "dc47fdb7dfca132576f37231b1d5a90110742ec5",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/public-context.ts",
+        "main": "560693a9df59a2ac1f54fca22ee02702df06e7e4",
+        "deployed": "560693a9df59a2ac1f54fca22ee02702df06e7e4",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/research.ts",
+        "main": "10e565c455a2ac57e1da5248909c33bdc7395678",
+        "deployed": "10e565c455a2ac57e1da5248909c33bdc7395678",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/read-model-bridge.ts",
+        "main": "020b40af3123211432e81959641cc57f832bfc07",
+        "deployed": "020b40af3123211432e81959641cc57f832bfc07",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/research-prerequisites.ts",
+        "main": "81dea908a21b5ba08af6e6fc1983fbc24238ad15",
+        "deployed": "81dea908a21b5ba08af6e6fc1983fbc24238ad15",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/host-context.tsx",
+        "main": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+        "deployed": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/live-task.ts",
+        "main": "f29db497f1fd02717ea19593bdb2f951e83d8573",
+        "deployed": "f29db497f1fd02717ea19593bdb2f951e83d8573",
+        "match": true
+      }
+    ],
+    "historical_production_evidence": "Batch14历史生产20/20：API-015 200/0材料/degraded、scope伪造参数忽略、认证后实体/关系/事件423、空间NO_SPATIAL_CLAIMS、topic隔离、无新会话，G5 agent/visual_stage均为0；Batch15生产18/18：Owner元数据读取、匿名401/异主403、两条QA会话均归档，既有会话未改，迁移65；public.explore_sessions RLS=true/force=false/policy=0，表级anon/authenticated等GRANT存在而mohen_app_runtime无表权，实际部署连接角色未读取。仅证守门/元数据，非Live对象/路径/追问/叙事正向。",
+    "new_browser_run": false,
+    "new_production_sql": false,
+    "new_production_write": false
+  },
+  "historical_hold": "第33批准入HOLD_DEPENDENCY_AND_RUNTIME_AUTHORIZATION_REQUIRED；G229保持。历史缺受信读取上下文/主题接线部分修复，HOM003源卡、H13、H12和Runtime不准擅自释放。",
+  "D_E": {
+    "design": "B3 V1.73 §3.2 X-01/X-02、§11.4、EXP技术规范§9.1—9.6含12×10意图矩阵、八对象/事件、候选确认、来源/权利、UNKNOWN、返回、错误/并发/恢复及23项真实验收，具施工级逻辑依据；专业物理与授权依赖仍HOLD。G5范围§3.1和WP-G5-01明确列EXP-001且主Mapping X-01，旧直接X-02纠正为会话依赖，C-03为具体跨面入口；无新本项设计缺口。",
+    "engineering": [
+      "Live ExploreWorkbench 174–273只GET search/spatial，298只以已知session_id GET元数据；Demo model、候选及Trail有本地实现；Live对象/来源/证据未核验不绑定焦点。",
+      "API-015已由Batch14注入服务端受信publicAgentContext，topic空间参数接通；对象详情仍423，不能裸读或伪造；缺真实合格知识投影、逐边证据和多类型对象读取。",
+      "Batch15恢复仅Owner会话元数据不是八对象/实际Focus/Trail/Branch/Transition/Checkpoint完整持久化；H-10 DB隔离未闭合；H-12/H-13和G5数据依赖保持。"
+    ],
+    "disposition": "Distinguish direct WP/related E and authorization or unknown; no code change."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/EXP/EXP探索导演与探索对象状态技术规范_V1.1.md",
+      "blob_sha": "1defe6824136befda326052ea08c9e30cb74a288"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "00ed7292bc9a35bf9e65d254fc36b7ebc62358f2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十三批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "2482efd187a22b838700c7a8e347b63bbbe9eed2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-01-20261225.json",
+      "blob_sha": "83d5bd26f9c4894985af4cdcaf89073adbecb3de"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "11a4191efa6ad6b9c1f12766432a0c7b207b0196"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    },
+    {
+      "path": "apps/web/app/api/explore/entities/[id]/route.ts",
+      "blob_sha": "bcea83ab7982ecc2f18c02aca6996db25424143a"
+    },
+    {
+      "path": "apps/web/app/api/explore/events/[id]/route.ts",
+      "blob_sha": "bb0b00cd4b490bdfed13fa5caa117ebab953908d"
+    },
+    {
+      "path": "apps/web/app/api/explore/relations/[id]/route.ts",
+      "blob_sha": "21db75c8aa492735b655703634525693939e8cca"
+    },
+    {
+      "path": "apps/web/app/api/explore/search/route.ts",
+      "blob_sha": "cc0773ed718b5e20750ceba93ed397a57296da19"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/public-context.ts",
+      "blob_sha": "560693a9df59a2ac1f54fca22ee02702df06e7e4"
+    }
+  ],
+  "limitations": [
+    "Existing production receipts only; no new browser, SQL, authorization, test object, deployed change or Provider execution.",
+    "No final A16 PASS or unauthorized HOLD removal.",
+    "For EXP-003 root-cause adjudication records confirmed limitations, not proof of a complete ability/mapping."
+  ],
+  "closure": "Capability-level root cause adjudication recorded; final acceptance remains open."
+}

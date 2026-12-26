@@ -256,5 +256,16 @@
     "Batch-07成本为ESTIMATED，不是Provider账单ACTUAL。",
     "未取得同一Root的Provider调用并发预算竞争、持久预占、故障恢复和用户revoke/checkpoint生产浏览器复验。",
     "308能力与唯一WP施工子责任逐项追溯未完成。"
-  ]
+  ],
+  "a16_v187_capability_followon": {
+    "audited_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+    "note": "EXP-002 and EXP-004 correct from direct M5-02 to X-01/WP-G5-01; M5-02 execution dependency remains. EXP-003 prior direct edge withdrawn per G5 formal class7 scope. Existing sessions query invokes runResearch without mandatory ledger/purpose/session; call throws prerequisite hold by source.",
+    "capability_evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
+    ],
+    "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  }
 }

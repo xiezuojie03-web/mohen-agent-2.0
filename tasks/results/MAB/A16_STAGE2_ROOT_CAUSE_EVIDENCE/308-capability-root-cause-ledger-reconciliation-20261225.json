@@ -58,22 +58,23 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 159,
+    "remaining_capabilities": 155,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
     "historical_54_are_root_cause_decisions": false,
-    "current_v173_relationship_decisions": 306,
-    "current_v173_relationship_decisions_pending": 2,
+    "current_v173_relationship_decisions": 305,
+    "current_v173_relationship_decisions_pending": 3,
     "relationship_pending_ids": [
+      "EXP-003",
       "EXP-007",
       "EXP-008"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 31,
-    "total_adjudicated_count_reported": 149,
-    "total_adjudicated_with_retrievable_detailed_decision": 140,
-    "next_capability_id": "EXP-001"
+    "a16_new_root_cause_adjudications": 35,
+    "total_adjudicated_count_reported": 153,
+    "total_adjudicated_with_retrievable_detailed_decision": 144,
+    "next_capability_id": "EXP-015"
   },
   "rows": [
     {
@@ -1208,7 +1209,35 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "对象驱动、多入口、焦点与会话模型有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_LIVE_STAGE_PARTIAL_DEPENDENCY_HOLD_AND_MAPPING_SCOPE_CORRECTED",
+        "verdict": "DESIGN_CONTRACT_PRESENT; READONLY_DEGRADED_LIVE_PARTIAL; QUALIFIED_OBJECT_AND_SESSION_RUNTIME_GAPS_RETAINED",
+        "root_cause_type": "E_OBJECT_QUALIFICATION_AND_RUNTIME_INTEGRATION; HISTORICAL_HOLD; MAPPING_SCOPE_CORRECTION",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "X-02",
+          "C-03"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "X-02",
+          "C-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
+        "correction": "Unique direct X-01/WP-G5-01 confirmed; other subsystem edges context."
+      }
     },
     {
       "order": 36,
@@ -1221,7 +1250,37 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "自然语言追问、Session/Focus连续状态与版本/回执规则有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_CONTEXTUAL_FOLLOWUP_NOT_CONNECTED_AND_ROUTE_PREREQUISITE_GAP",
+        "verdict": "DESIGN_CONTRACT_PRESENT; STATELESS_SEARCH_ONLY; SESSION_QUERY_CALL_MISSING_CONTEXT_AND_REQUIRED_LEDGER",
+        "root_cause_type": "E_LIVE_UI_SESSION_QUERY_NOT_CONNECTED_AND_REQUIRED_LEDGER_ABSENT; SHARED_G5_SESSION_GAPS; HOLD",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "M5-02",
+          "G-05",
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "M5-02",
+          "G-05",
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
+        "correction": "Unique direct X-01/WP-G5-01 confirmed; other subsystem edges context."
+      }
     },
     {
       "order": 37,
@@ -1234,7 +1293,35 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_EVIDENCE_LIMIT_CLASS7_KEEP_UNVERIFIED_DIRECT_WP_NOT_ASSIGNED",
+        "verdict": "GENERAL_EXP_CONTEXT_DESIGN_PRESENT; CAPABILITY_ID_LEVEL_FORMAL_MAPPING_AND_WP_UNVERIFIED; LIVE_ADAPTER_CONTEXT_LIMITATION_CONFIRMED",
+        "root_cause_type": "D_E_RESPONSIBILITY_UNRESOLVED_CLASS7; CONFIRMED_RELATED_E_LIVE_CONTEXT_GAP_NOT_NEW_AUTHORIZATION",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+        "wp_owner": "UNASSIGNED_CLASS7_NO_TASK",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "G-05",
+          "M5-02",
+          "X-01",
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "G-05",
+          "M5-02",
+          "X-01",
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
+        "correction": "Class7 formal no verified direct relation; prior M5-02 inference withdrawn."
+      }
     },
     {
       "order": 38,
@@ -1247,7 +1334,35 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "叙事引导、动态Surface、候选提示和证据抽屉有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_NARRATIVE_DEMO_AND_SPECIALIZED_G5_ONLY_GENERIC_LIVE_UNCONNECTED",
+        "verdict": "DESIGN_CONTRACT_PRESENT; DEMO_NARRATIVE_AND_SPECIALIZED_VISUAL_STAGE_ONLY; GENERIC_LIVE_GUIDANCE_NOT_PROVEN",
+        "root_cause_type": "E_GENERIC_LIVE_NARRATIVE_CONTEXT_EVIDENCE_AGENT_INTEGRATION; SHARED_G5_SESSION_DEPENDENCIES; HOLD",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "M5-02",
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "M5-02",
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
+        "correction": "Unique direct X-01/WP-G5-01 confirmed; other subsystem edges context."
+      }
     },
     {
       "order": 39,
@@ -5468,10 +5583,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "EXP-001",
-    "EXP-002",
-    "EXP-003",
-    "EXP-004",
     "EXP-015",
     "EXP-016",
     "EXP-017",
