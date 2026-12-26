@@ -209,5 +209,5 @@
     "production_mutations": "NONE",
     "code_or_design_mutations": "NONE"
   },
-  "next": "Continue H-03 Mapping independent terminal review; retain HOM-005 design HOLD, HOM-008 H-18 gate and H-16 NOT_RUN."
+  "next": "Continue X-01 Mapping independent terminal review. H-03 is not registered in B3 V1.73 §6.1; formal sequence after H-02 is X-01."
 }
