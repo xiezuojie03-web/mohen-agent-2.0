@@ -1,0 +1,156 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "4fb4b383d4e836ff4a3879dd6d107caede2f5dcf",
+  "capability": {
+    "id": "STD-R10",
+    "name": "研究观察与笔记",
+    "user_outcome": "用户能基于真实来源材料创建、编辑、修订研究观察/阅读笔记，保存不可变版本，刷新后恢复，并保留精确原件、来源版本、ReadUnit/ReadRun、Locator/Quote与证据引用；观察不被自动升格为事实或资格。"
+  },
+  "verdict": "E_NOTE_REVISION_CAN_REBIND_SOURCE_AND_DROP_EXACT_READ_TRACE",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "FE_NOTE_CREATE_AND_CAS_EDIT_EXISTS",
+    "BE_ASSET_REVISION_AND_AUTO_READ_NOTE_EXISTS",
+    "E_REVISION_SOURCE_SELECTION_NOT_RESTORED",
+    "E_REVISION_DROPS_READUNIT_LOCATOR_AND_DEPENDENCY_REFS",
+    "E2E_REVISION_TRACE_NOT_VERIFIED",
+    "WP_G1_07_CONFIRMED"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§11.5.11.3",
+      "§11.5.11.4",
+      "§11.5.11.7",
+      "§19.5",
+      "§19.7"
+    ],
+    "conclusion": "施工级设计完整：reading_note/evidence_note属于observation类资产，必须保留精确Source/ReadUnit/Locator与必要依赖，使用不可变AssetRevision/CAS；阅读观察与证据资格、事实Claim和发布Gate分离。既有Asset真源和WP-G1-07施工依据已明确复用，不新建第二笔记系统。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "M5-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "adjudicated_owner": "WP-G1-07",
+    "scope": [
+      "STD-R10",
+      "STD-R12",
+      "STD-R15补证部分",
+      "STD-R16"
+    ],
+    "closeout_status": "READY_WITH_LIMITATIONS",
+    "finding": "WP-G1-07是STD-R10明确主责工作包；其正式依据/闭环报告已覆盖AssetRevision、观察编辑、ResearchRead自动笔记和引用链。"
+  },
+  "implementation_review": {
+    "user_editor": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "当前Studio已有观察/笔记编辑器，支持reading_note/evidence_note、BOUND原件选择、标题/正文、创建新AssetRevision及CAS编辑；Asset详情有“以此修订继续编辑”入口。旧步骤1.2关于完全没有编辑器的结论已被当前main与Batch06浏览器证据推翻，不作为当前事实。"
+    },
+    "editor_helper": {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1",
+      "finding": "buildObservationWriteRequest只生成mohen.studio-observation.v1，字段为title/body/original_id/source_version_id/sha256；source_refs固定为private_original与source_version；dependency_refs只来自可选dependencyRevisionIds。"
+    },
+    "edit_action": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "Asset详情的继续编辑动作恢复kind/asset_id/expected_revision_id/title/body，但没有从现有payload/source_refs恢复observationOriginalId。submitObservationEdit随后选择当前observationOriginalId，否则默认boundOriginals[0]，因此刷新后编辑已有资产可能错误重绑到第一个BOUND原件。"
+    },
+    "auto_read_note": {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "finding": "ResearchRead在已存在L1 ReadUnit时会生成并保存reading_note，payload包含source_read_run_id/source_read_unit_id/source_version_id/raw_item_id/locator_schema/locator/locator_hash/evidence_refs；source_refs包含private_original与source_read_unit，dependency_refs包含source_version与raw_item。Studio在source acquisition后调用/api/studio/research-read。"
+    },
+    "asset_repository": {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "finding": "saveRevision按本次请求normalize sourceRefs/dependencyRefs并将其写入新AssetRevision，不自动继承上一版本引用；这是不可变修订契约，不是Repository故障。当前编辑请求未传dependencyRevisionIds且重建source_refs，故旧reading_note中的source_read_unit与raw_item依赖会丢失，payload中的ReadUnit/Locator/EvidenceRefs也被mohen.studio-observation.v1覆盖。"
+    },
+    "api_route": {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "finding": "POST已将请求的source_refs/dependency_refs传给saveRevision；服务端按请求精确保存并验证引用，不替前端补回原修订引用。"
+    },
+    "data_contract_gap": "手工观察表单没有read_unit_id/read_run_id/locator/quote/evidence_refs等结构化字段；只绑定原件与来源版本。"
+  },
+  "confirmed_engineering_findings": [
+    {
+      "layer": "FE",
+      "finding": "创建与编辑入口存在，且可通过CAS形成新版本；但继续编辑时未恢复原件选择，可能默认首个BOUND原件，造成错误重绑。"
+    },
+    {
+      "layer": "FE/BE/DATA",
+      "finding": "自动ResearchRead笔记含精确ReadUnit/Run/Locator/Evidence与SourceVersion/Raw依赖；编辑保存会以简化Observation payload和新refs覆盖，不继承source_read_unit、raw_item、locator及evidence_refs，破坏原有精确阅读链。"
+    },
+    {
+      "layer": "FE/BE",
+      "finding": "人工新建观察仅有自由文本正文与文件级Original/SourceVersion引用，无法结构化记录或选择精确ReadUnit/Locator/Quote。"
+    }
+  ],
+  "positive_evidence": {
+    "browser_path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+    "browser_blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568",
+    "browser_finding": "真实浏览器已验证hasObservationForm=true、观察保存回执可见、刷新后观察行存在；同时有研究成果归档表单。",
+    "http_path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+    "http_blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+    "http_finding": "生产HTTP回执验证Observation rev1、幂等重放、错误head CAS冲突、rev2及引用报告；但没有验证编辑自动生成L1 reading_note时保留ReadUnit/Locator/Raw依赖。"
+  },
+  "limitations": {
+    "browser": "Batch06 Browser Summary明确CAS rev2与刷新后再编辑未在同一浏览器会话完成；不得声称此缺陷已被真实Owner UI复现。",
+    "tests": "本轮未运行测试；既有unit/integration源码不是本轮执行证据。",
+    "production": "本轮没有生产查询/写入；缺陷由当前main代码的数据流直接证实，实际是否已有用户笔记被错误重绑/断链未知。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§11.5.11.3—§11.5.11.7、§19.5、§19.7"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "226b915c9329a66500b023123dc4caa41438f922",
+      "locator": "§1—§4"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+      "blob_sha": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30",
+      "locator": "§1—§4"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-07_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "a6b0be5e2d4f3c93ecff13796dfe8ae6163b1c4e",
+      "locator": "§1—§3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "WP-G1-07 scope"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+      "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568",
+      "locator": "observationSave/afterReloadObservationRow"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+      "locator": "observationWrite idempotency/CAS/rev2"
+    }
+  ]
+}
