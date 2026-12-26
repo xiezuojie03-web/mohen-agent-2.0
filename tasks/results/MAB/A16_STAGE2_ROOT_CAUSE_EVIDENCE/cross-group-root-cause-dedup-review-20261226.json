@@ -9,7 +9,12 @@
     "finding_entries": 216,
     "shared_groups": 12,
     "referenced_finding_entries": 41,
-    "not_yet_grouped_finding_entries": 175
+    "not_yet_grouped_finding_entries": 175,
+    "second_batch_scope_groups": 28,
+    "second_batch_new_entries": 80,
+    "remaining_no_group_reference": 95,
+    "first_batch_compound_notes_count": 41,
+    "second_batch_compound_exact_closure_pending": 80
   },
   "groups": [
     {
@@ -481,12 +486,6 @@
     {
       "mapping": "A-02",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
-      "key": "A-02-finding-1",
-      "type": "D2/D3"
-    },
-    {
-      "mapping": "A-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
       "key": "A-02-finding-2",
       "type": "E3"
     },
@@ -495,24 +494,6 @@
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
       "key": "A-02-finding-3",
       "type": "E2"
-    },
-    {
-      "mapping": "A-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
-      "key": "A-02-finding-4",
-      "type": "E4/E5"
-    },
-    {
-      "mapping": "A-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
-      "key": "A-03-finding-1",
-      "type": "CORRECTION"
-    },
-    {
-      "mapping": "A-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
-      "key": "A-03-finding-2",
-      "type": "D3/E2"
     },
     {
       "mapping": "A-03",
@@ -533,52 +514,10 @@
       "type": "D2/D3"
     },
     {
-      "mapping": "A-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
-      "key": "A-04-FR2",
-      "type": "E2"
-    },
-    {
-      "mapping": "A-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
-      "key": "A-04-FR4",
-      "type": "E5"
-    },
-    {
-      "mapping": "A-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
-      "key": "A-04-FR5",
-      "type": "E4/E5"
-    },
-    {
-      "mapping": "C-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
-      "key": "C-01-FR2",
-      "type": "E5"
-    },
-    {
       "mapping": "C-01",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
       "key": "C-01-FR3",
       "type": "证据纠偏"
-    },
-    {
-      "mapping": "C-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
-      "key": "C-02-FR1",
-      "type": "已证局部/E5"
-    },
-    {
-      "mapping": "C-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
-      "key": "C-02-FR2",
-      "type": "E2"
-    },
-    {
-      "mapping": "C-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
-      "key": "C-03-FR1",
-      "type": "E1/E3"
     },
     {
       "mapping": "C-03",
@@ -591,24 +530,6 @@
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
       "key": "C-03-FR4",
       "type": "范围纠偏"
-    },
-    {
-      "mapping": "C-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
-      "key": "C-04-FR3",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "C-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
-      "key": "C-04-FR6",
-      "type": "E5"
-    },
-    {
-      "mapping": "C-05",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
-      "key": "C05-F02",
-      "type": "E5"
     },
     {
       "mapping": "C-06",
@@ -643,20 +564,8 @@
     {
       "mapping": "G-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
-      "key": "G03-FINAL-05",
-      "type": "ACCESSIBILITY_LIMITATION"
-    },
-    {
-      "mapping": "G-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
       "key": "G03-FINAL-06",
       "type": "DESIGN_DOCUMENT_FACT_DRIFT"
-    },
-    {
-      "mapping": "G-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
-      "key": "G04-FINAL-01",
-      "type": "CROSS_WORKFACE_LIVE_TASK_LIMITATION"
     },
     {
       "mapping": "G-04",
@@ -673,18 +582,6 @@
     {
       "mapping": "G-04",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
-      "key": "G04-FINAL-04",
-      "type": "RUNTIME_RECOVERY"
-    },
-    {
-      "mapping": "G-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
-      "key": "G04-FINAL-06",
-      "type": "AUTHORIZATION_BOUNDARY"
-    },
-    {
-      "mapping": "G-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
       "key": "G04-FINAL-08",
       "type": "WP_RESPONSIBILITY_TRACEABILITY"
     },
@@ -693,12 +590,6 @@
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
       "key": "G04-FINAL-09",
       "type": "DOCKED_OVERLAY_BROWSER_VALIDATION"
-    },
-    {
-      "mapping": "G-05",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
-      "key": "G05-FINAL-03",
-      "type": "TASK_VS_EXECUTION_RECEIPT"
     },
     {
       "mapping": "G-05",
@@ -713,22 +604,10 @@
       "type": "CROSS_WP_RESPONSIBILITY"
     },
     {
-      "mapping": "G-05",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
-      "key": "G05-FINAL-08",
-      "type": "RETURN_ANCHOR_RECOVERY"
-    },
-    {
       "mapping": "G-06",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
       "key": "G06-FINAL-01",
       "type": "SHARED_COMPONENT_IMPLEMENTATION"
-    },
-    {
-      "mapping": "G-06",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
-      "key": "G06-FINAL-02",
-      "type": "ACCESSIBILITY_VALIDATION"
     },
     {
       "mapping": "G-06",
@@ -805,12 +684,6 @@
     {
       "mapping": "H-01",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
-      "key": "H01-FINAL-02",
-      "type": "PRESENT_CONNECTIONS"
-    },
-    {
-      "mapping": "H-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
       "key": "H01-FINAL-03",
       "type": "TOPIC_STATUS_DETAIL"
     },
@@ -823,32 +696,8 @@
     {
       "mapping": "H-01",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
-      "key": "H01-FINAL-05",
-      "type": "PUBLIC_WORK_MINIMAL_CARD"
-    },
-    {
-      "mapping": "H-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
-      "key": "H01-FINAL-06",
-      "type": "HOM001_HISTORICAL_HOLD"
-    },
-    {
-      "mapping": "H-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
       "key": "H01-FINAL-07",
       "type": "HOM002_ENTRY_AND_LOADING"
-    },
-    {
-      "mapping": "H-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
-      "key": "H01-FINAL-08",
-      "type": "SEMANTIC_HIERARCHY_AND_RECOMMENDATION"
-    },
-    {
-      "mapping": "H-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
-      "key": "H01-FINAL-09",
-      "type": "FULL_C02_HANDOFF"
     },
     {
       "mapping": "H-01",
@@ -877,26 +726,8 @@
     {
       "mapping": "H-02",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
-      "key": "H02-FINAL-04",
-      "type": "LIVE_CONTEXT"
-    },
-    {
-      "mapping": "H-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
-      "key": "H02-FINAL-05",
-      "type": "GEO_AND_HISTORICAL_SPACE"
-    },
-    {
-      "mapping": "H-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
       "key": "H02-FINAL-06",
       "type": "WP_TRACEABILITY"
-    },
-    {
-      "mapping": "H-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
-      "key": "H02-FINAL-07",
-      "type": "ACCESSIBILITY"
     },
     {
       "mapping": "P-01",
@@ -911,40 +742,10 @@
       "type": "E2（明确R4基线）/D1（若改体验）"
     },
     {
-      "mapping": "P-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
-      "key": "P-01-FR3",
-      "type": "E1/E5"
-    },
-    {
-      "mapping": "P-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
-      "key": "P-01-FR4",
-      "type": "E5"
-    },
-    {
       "mapping": "P-02",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
       "key": "P-02-FR1",
       "type": "D1/D3 HOLD"
-    },
-    {
-      "mapping": "P-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
-      "key": "P-02-FR2",
-      "type": "E2"
-    },
-    {
-      "mapping": "P-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
-      "key": "P-02-FR3",
-      "type": "E2"
-    },
-    {
-      "mapping": "P-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
-      "key": "P-02-FR4",
-      "type": "E3/E5"
     },
     {
       "mapping": "P-03",
@@ -961,12 +762,6 @@
     {
       "mapping": "P-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
-      "key": "P-03-FR3",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "P-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
       "key": "P-03-FR4",
       "type": "E2"
     },
@@ -975,12 +770,6 @@
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
       "key": "P-03-FR5",
       "type": "E2/E5"
-    },
-    {
-      "mapping": "S-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
-      "key": "S01-FINAL-01",
-      "type": "SAME_PROJECT_U0_TO_U4"
     },
     {
       "mapping": "S-01",
@@ -1003,26 +792,8 @@
     {
       "mapping": "S-01",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
-      "key": "S01-FINAL-05",
-      "type": "SOURCE_ORIGINAL_QUALIFICATION"
-    },
-    {
-      "mapping": "S-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
       "key": "S01-FINAL-06",
       "type": "U2_REJECT_RETURN"
-    },
-    {
-      "mapping": "S-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
-      "key": "S01-FINAL-07",
-      "type": "U3_U4_PUBLICATION"
-    },
-    {
-      "mapping": "S-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
-      "key": "S01-FINAL-08",
-      "type": "CI_BROWSER"
     },
     {
       "mapping": "S-01",
@@ -1057,24 +828,6 @@
     {
       "mapping": "S-02",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
-      "key": "S02-FINAL-04",
-      "type": "PROJECT_MEMBERSHIP"
-    },
-    {
-      "mapping": "S-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
-      "key": "S02-FINAL-05",
-      "type": "GOVERNANCE_GRANT"
-    },
-    {
-      "mapping": "S-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
-      "key": "S02-FINAL-06",
-      "type": "APPLICATION_ROLE"
-    },
-    {
-      "mapping": "S-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
       "key": "S02-FINAL-07",
       "type": "DATABASE_ROLE_VS_USER_MEMBERSHIP"
     },
@@ -1105,30 +858,6 @@
     {
       "mapping": "S-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
-      "key": "S03-FINAL-03",
-      "type": "SAME_PROJECT_ROOT_D00_D05"
-    },
-    {
-      "mapping": "S-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
-      "key": "S03-FINAL-05",
-      "type": "SOURCE_AND_ORIGINAL_CHAIN"
-    },
-    {
-      "mapping": "S-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
-      "key": "S03-FINAL-07",
-      "type": "TASK_STATUS_VS_PIPELINE"
-    },
-    {
-      "mapping": "S-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
-      "key": "S03-FINAL-08",
-      "type": "GATE_AUDIT_INTERPRETATION"
-    },
-    {
-      "mapping": "S-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
       "key": "S03-FINAL-09",
       "type": "CONTEXT_EDGES"
     },
@@ -1143,24 +872,6 @@
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
       "key": "S04-F03",
       "type": "E2"
-    },
-    {
-      "mapping": "S-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
-      "key": "S04-F04",
-      "type": "E3"
-    },
-    {
-      "mapping": "S-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
-      "key": "S04-F05",
-      "type": "HOLD"
-    },
-    {
-      "mapping": "S-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
-      "key": "S04-F06",
-      "type": "E5"
     },
     {
       "mapping": "W-01",
@@ -1181,70 +892,16 @@
       "type": "D3/E5"
     },
     {
-      "mapping": "W-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
-      "key": "W-01-FR4",
-      "type": "E5"
-    },
-    {
-      "mapping": "W-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
-      "key": "W-01-FR5",
-      "type": "E5"
-    },
-    {
       "mapping": "W-02",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
       "key": "W-02-FR1",
       "type": "E2/E5"
     },
     {
-      "mapping": "W-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
-      "key": "W-02-FR4",
-      "type": "E5"
-    },
-    {
-      "mapping": "W-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
-      "key": "W-03-FR1",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "W-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
-      "key": "W-03-FR3",
-      "type": "E5（纠偏）"
-    },
-    {
       "mapping": "W-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
       "key": "W-03-FR4",
       "type": "E5"
-    },
-    {
-      "mapping": "W-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
-      "key": "W-04-FR1",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "W-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
-      "key": "W-04-FR2",
-      "type": "E2"
-    },
-    {
-      "mapping": "W-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
-      "key": "W-04-FR3",
-      "type": "E3/E5"
-    },
-    {
-      "mapping": "W-04",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
-      "key": "W-04-FR4",
-      "type": "E3/E5"
     },
     {
       "mapping": "W-05",
@@ -1297,26 +954,8 @@
     {
       "mapping": "X-02",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
-      "key": "X02-FINAL-01",
-      "type": "H12_PERSISTENCE_HOLD"
-    },
-    {
-      "mapping": "X-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
       "key": "X02-FINAL-02",
       "type": "LIMITED_POSITIVE_LIVE_PATH"
-    },
-    {
-      "mapping": "X-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
-      "key": "X02-FINAL-03",
-      "type": "ENTRY_COVERAGE"
-    },
-    {
-      "mapping": "X-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
-      "key": "X02-FINAL-05",
-      "type": "QUERY_RESULT_PERSISTENCE"
     },
     {
       "mapping": "X-02",
@@ -1325,22 +964,10 @@
       "type": "MAPPING_EDGE_CORRECTION"
     },
     {
-      "mapping": "X-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
-      "key": "X02-FINAL-08",
-      "type": "STALE_METADATA_RESTORE_CONCLUSION"
-    },
-    {
       "mapping": "X-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
       "key": "X03-FINAL-01",
       "type": "OWNER_ONLY_APP_CONTROL"
-    },
-    {
-      "mapping": "X-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
-      "key": "X03-FINAL-05",
-      "type": "GRANT_SEPARATION"
     },
     {
       "mapping": "X-03",
@@ -1391,42 +1018,6 @@
       "type": "TEST_COVERAGE"
     },
     {
-      "mapping": "M5-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
-      "key": "M5-01-finding-3",
-      "type": "E3/E5"
-    },
-    {
-      "mapping": "M5-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
-      "key": "M5-01-finding-4",
-      "type": "限制/解除"
-    },
-    {
-      "mapping": "M5-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
-      "key": "M5-02-finding-1",
-      "type": "E2"
-    },
-    {
-      "mapping": "M5-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
-      "key": "M5-02-finding-2",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "M5-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
-      "key": "M5-02-finding-3",
-      "type": "E3/E5"
-    },
-    {
-      "mapping": "M5-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
-      "key": "M5-02-finding-4",
-      "type": "解除"
-    },
-    {
       "mapping": "M5-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
       "key": "M5-03-finding-1",
@@ -1441,75 +1032,2774 @@
     {
       "mapping": "M5-03",
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
-      "key": "M5-03-finding-3",
-      "type": "E3"
-    },
-    {
-      "mapping": "M5-03",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
       "key": "M5-03-finding-4",
-      "type": "解除"
-    },
-    {
-      "mapping": "AUTH-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
-      "key": "AUTH-01-finding-2",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "AUTH-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
-      "key": "AUTH-01-finding-3",
-      "type": "限制/解除"
-    },
-    {
-      "mapping": "AUTH-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
-      "key": "AUTH-02-finding-3",
-      "type": "E2/E5"
-    },
-    {
-      "mapping": "AUTH-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
-      "key": "AUTH-02-finding-4",
-      "type": "解除"
-    },
-    {
-      "mapping": "G-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
-      "key": "G-01-finding-1",
-      "type": "已证/E5"
-    },
-    {
-      "mapping": "G-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
-      "key": "G-01-finding-2",
-      "type": "E5"
-    },
-    {
-      "mapping": "G-01",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
-      "key": "G-01-finding-3",
-      "type": "解除"
-    },
-    {
-      "mapping": "G-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
-      "key": "G-02-finding-2",
-      "type": "已证/E5"
-    },
-    {
-      "mapping": "G-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
-      "key": "G-02-finding-3",
-      "type": "责任/准入"
-    },
-    {
-      "mapping": "G-02",
-      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
-      "key": "G-02-finding-4",
       "type": "解除"
     }
   ],
-  "compound_finding_residual_rule": "所有被引用复合条目仍需核未并入分句；本索引不能用于推导独立根因总数。下一步对未归并条目及复合残余，与308逐ID/40WP原裁定及A01—A15原45行逐项勾稽，确认D/E责任与门禁，才进行完整旅程审计。"
+  "compound_finding_residual_rule": "首批41条已记录独立分句定位；第二批80新引用条目仍须逐分句核完及45历史行逐行覆盖校验。95条未归并发现继续；非最终去重。",
+  "second_batch": {
+    "source_head": "f287cbe2b80a6bf517c4e43f0b3f147f32ea384b",
+    "scope": "对全部216条原发现回读，第二批28个限定范围交叉定位；既有12组不改写。仅共享明确分句，证据、门禁、校正组不是新增根因；80条原未归并发现进入限定范围归并，不意味着整条结案。",
+    "historical_register_count": 45,
+    "source_mapping_blobs": [
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "sha": "7b80937dd551ae60c67707486272c2ec732b1e49"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "sha": "4d3247847c2d9e8e15ecee3cf01b8f0a8a687632"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "sha": "18f1393db6d2da82e144a05aa916015c305efeef"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "sha": "1b8699b583db78aae1663b81cdd9342e71832a40"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+        "sha": "641a72ea82611c6545824c3771926c9978cb2981"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+        "sha": "4220e86f3cedca4d0df2d12a2d4d25af8e57a4b3"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "sha": "dcb8992f0d52be441318b6d0fc7edf8846ad5f4a"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "sha": "d62ad0a23a04d74ae9717a6a8ef491913d46ac08"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+        "sha": "3ee77eb4a7700715ac1ac5bd6bd2515e4bee9cde"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+        "sha": "b11fd9a00106d831ff5baa67f6c4355e991ec6e4"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "sha": "d3d2bf2b9dd0104960d39535e370dcdae5edd5cc"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "sha": "887ceaba6d2f87da9831ec59523684f72b3087de"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "sha": "9827c2310d482df6ac1bfca17b4750ca3ff781f1"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "sha": "a35ab66d9ebf13a9c4c381f601bbf803dc7f7cc9"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "sha": "1f11e457fd58c042b1856a823bf478eab02b8889"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "sha": "ef5bfae713062af8d1d92b3ab16f9106f3036539"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "sha": "079c5836f374c2a9364aac11986edfaeda75f74d"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "sha": "ac54500dac07453e6d8d38187f8889fc26e99999"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "sha": "150782e1e3f36213799b63800de7dc738cdf2ac3"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "sha": "456977dad948cb42b05af079d80683d609fd9d3d"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "sha": "94693ebe1a7bfda1429c32a593614405ad483d3c"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "sha": "b148156a906fa3ff16679206a651a8acb843396a"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "sha": "a431f52243577e6c72d486bdc4b7481b80e79eba"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "sha": "ebd173b9e32712b44b58e9ecc3ce93fc64d32668"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "sha": "e61e4d1ce5fef3adb3687fdb59962bbb9f69a98d"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-05-20261226.json",
+        "sha": "13b3bd77bd9de3fab631b02021477897a1d98d79"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "sha": "9756a19509de7adec22f8358311ac4afbbdd67cf"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "sha": "9537e6b1552a1e38296893cba9e8dfc8c3fe6fcb"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "sha": "57868ad67923ac17e4d333f418dec24b39896c5f"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "sha": "3df6857b2d775c1e349ea0d95dbb105b6d0cdd06"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "sha": "91e9ee88bacd53454289299cb000bc66ec475d3a"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "sha": "70b4769d63f77af03463054b84b63de7a88a1efd"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "sha": "5aabd2e447311c5a35a7fbf9745b84d628a86ad1"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+        "sha": "19eec58cea1b6dec2586a7891651482d574991b0"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "sha": "42a5eb1e468b376c587f19e236ab8ea5b6eb39c7"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "sha": "f0cf901773d820fd874cc6bf812a1b460b26ba11"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "sha": "087635e9a8503a3e46bf16594930639a721ae722"
+      }
+    ],
+    "wp_evidence": [
+      {
+        "wp": "WP-G4-03",
+        "sha": "ea57bd017205c67e81bb79fcc6b63f4f27eeac07",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G3-05",
+        "sha": "0857e64e216b609db732879df5343cbb53af321e",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G4-05",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G1-03",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G6-04",
+        "sha": "71d0102270fe9fa0408a1d49cc5f851a7573819b",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G7-05",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G1G2-02",
+        "sha": "4a6b540376fe87db677ff5820175c8018a284752",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G6-01",
+        "sha": "48717323257e0bf40c23be6dfe2fe78332be559b",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G7-02",
+        "sha": "522c17e86ddb361fb53e08d4c390c1dcacb7f146",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G7-03",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G1-08",
+        "sha": "c478c0fc87c800313998839211be0728749569cb",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G1-05",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G3-03",
+        "sha": "299a8cafaac380e6c5eaf32b7b89a2f8160c6d2a",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G1-10",
+        "sha": "b65534f3e8ae921eb08b098ed4237a04bf1eb4ad",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G4-04",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G1-04",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G5-02",
+        "sha": "eccc08cef8383a75ca24dedf391d9063423fb94b",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G5-04",
+        "sha": "9f1763782f98d2e723fd054a86a118897cfabcd4",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G4-02",
+        "sha": "c00b79d7149b577bd21cad9d56c1ddefb9ed48e4",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G3-02",
+        "sha": "6f36f198d6096bbca985a1d9c801fe352cd2d39d",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G4-01",
+        "sha": "e040e468302b751afd2f595bd14beb51865feafa",
+        "status": "READ"
+      },
+      {
+        "wp": "WP-G1-06",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      },
+      {
+        "wp": "WP-G1-09",
+        "sha": null,
+        "status": "EXACT_FILENAME_NOT_FOUND_USE_MAPPING_AND_REPORT_PRIOR_EVIDENCE; TARGETED_RECHECK_PENDING"
+      }
+    ],
+    "scoped_groups": [
+      {
+        "id": "RC-REVIEW-13",
+        "kind": "E2",
+        "title": "WATCH入口缺省Revision可静默匹配当前版",
+        "refs": [
+          {
+            "finding_key": "C-02-FR2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+            "original_type": "E2",
+            "merge_scope": "WATCH入口缺省Revision可静默匹配当前版"
+          },
+          {
+            "finding_key": "C-03-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "WATCH入口缺省Revision可静默匹配当前版"
+          },
+          {
+            "finding_key": "G-02-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+            "original_type": "已证/E5",
+            "merge_scope": "WATCH入口缺省Revision可静默匹配当前版"
+          }
+        ],
+        "boundary": "仅parseWatchEntry/WatchGallery精确修订；返回锚点范围另行判断，勿合并已证往返。",
+        "capability_refs": [
+          "XWK-002",
+          "WAT-012"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-03",
+          "WP-G3-05"
+        ],
+        "historical_registration_refs": [
+          "MH-A12-D3-002"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-14",
+        "kind": "E5",
+        "title": "主CI仅收集Playwright规格，真实回归未执行",
+        "refs": [
+          {
+            "finding_key": "P-01-FR4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "主CI仅收集Playwright规格，真实回归未执行"
+          },
+          {
+            "finding_key": "S01-FINAL-08",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+            "original_type": "CI_BROWSER",
+            "merge_scope": "主CI仅收集Playwright规格，真实回归未执行"
+          },
+          {
+            "finding_key": "G-01-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "主CI仅收集Playwright规格，真实回归未执行"
+          }
+        ],
+        "boundary": "继承专项浏览器切片，不否定历史实测；CI缺少运行与同源完整旅程分别验收。",
+        "capability_refs": [
+          "GL-001",
+          "STD-001",
+          "PER-009"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-05",
+          "WP-G1-03",
+          "WP-G6-04"
+        ],
+        "historical_registration_refs": [
+          "MH-A14-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-15",
+        "kind": "E5",
+        "title": "H-16真实无障碍与多视口验证缺失",
+        "refs": [
+          {
+            "finding_key": "G03-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+            "original_type": "ACCESSIBILITY_LIMITATION",
+            "merge_scope": "H-16真实无障碍与多视口验证缺失"
+          },
+          {
+            "finding_key": "G06-FINAL-02",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+            "original_type": "ACCESSIBILITY_VALIDATION",
+            "merge_scope": "H-16真实无障碍与多视口验证缺失"
+          },
+          {
+            "finding_key": "H02-FINAL-07",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+            "original_type": "ACCESSIBILITY",
+            "merge_scope": "H-16真实无障碍与多视口验证缺失"
+          },
+          {
+            "finding_key": "G-01-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+            "original_type": "解除",
+            "merge_scope": "H-16真实无障碍与多视口验证缺失"
+          }
+        ],
+        "boundary": "200%焦点观察不直接判E2；双容器准则设计不足与真实读屏/触控/动效验收分开。",
+        "capability_refs": [
+          "GL-018"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-05"
+        ],
+        "historical_registration_refs": [
+          "MH-A15-D2-001",
+          "MH-A15-E2-001",
+          "MH-A15-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-16",
+        "kind": "E2/E5",
+        "title": "真实部署数据库连接角色及权限矩阵未证",
+        "refs": [
+          {
+            "finding_key": "A-04-FR2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+            "original_type": "E2",
+            "merge_scope": "真实部署数据库连接角色及权限矩阵未证"
+          },
+          {
+            "finding_key": "S02-FINAL-06",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+            "original_type": "APPLICATION_ROLE",
+            "merge_scope": "真实部署数据库连接角色及权限矩阵未证"
+          },
+          {
+            "finding_key": "W-03-FR1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "真实部署数据库连接角色及权限矩阵未证"
+          },
+          {
+            "finding_key": "X03-FINAL-03",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+            "original_type": "APPLICATION_DATABASE_ROLE",
+            "merge_scope": "真实部署数据库连接角色及权限矩阵未证"
+          },
+          {
+            "finding_key": "AUTH-02-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "真实部署数据库连接角色及权限矩阵未证"
+          },
+          {
+            "finding_key": "AUTH-02-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+            "original_type": "解除",
+            "merge_scope": "真实部署数据库连接角色及权限矩阵未证"
+          }
+        ],
+        "boundary": "区分项目列表谓词、EXP RLS、WATCH已修和assets权限；连接身份未知不推定已泄露。",
+        "capability_refs": [
+          "STD-R02",
+          "PER-024",
+          "XWK-014",
+          "XWK-016"
+        ],
+        "wp_review_candidates": [
+          "WP-G7-05"
+        ],
+        "historical_registration_refs": [
+          "MH-A06-E5-001",
+          "MH-A11-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-17",
+        "kind": "E4/E5",
+        "title": "迁移账与现存治理对象来源不一致",
+        "refs": [
+          {
+            "finding_key": "A-02-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+            "original_type": "E4/E5",
+            "merge_scope": "迁移账与现存治理对象来源不一致"
+          },
+          {
+            "finding_key": "A-04-FR5",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+            "original_type": "E4/E5",
+            "merge_scope": "迁移账与现存治理对象来源不一致"
+          },
+          {
+            "finding_key": "P-02-FR4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "迁移账与现存治理对象来源不一致"
+          }
+        ],
+        "boundary": "各迁移版本分别核来源，禁止重放；到期调度及真实动作验证独立。",
+        "capability_refs": [
+          "ADM-014",
+          "ADM-016",
+          "GL-013"
+        ],
+        "wp_review_candidates": [
+          "WP-G1G2-02",
+          "WP-G7-05",
+          "WP-G6-01"
+        ],
+        "historical_registration_refs": [
+          "MH-A07-E4-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-18",
+        "kind": "E2/E5",
+        "title": "Principal/Membership/GovernanceGrant真实授权生命周期未证",
+        "refs": [
+          {
+            "finding_key": "A-04-FR4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "Principal/Membership/GovernanceGrant真实授权生命周期未证"
+          },
+          {
+            "finding_key": "S02-FINAL-04",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+            "original_type": "PROJECT_MEMBERSHIP",
+            "merge_scope": "Principal/Membership/GovernanceGrant真实授权生命周期未证"
+          },
+          {
+            "finding_key": "S02-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+            "original_type": "GOVERNANCE_GRANT",
+            "merge_scope": "Principal/Membership/GovernanceGrant真实授权生命周期未证"
+          },
+          {
+            "finding_key": "AUTH-01-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "Principal/Membership/GovernanceGrant真实授权生命周期未证"
+          },
+          {
+            "finding_key": "AUTH-01-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+            "original_type": "限制/解除",
+            "merge_scope": "Principal/Membership/GovernanceGrant真实授权生命周期未证"
+          }
+        ],
+        "boundary": "与通用Operator绕过共享依赖而非同一具体缺陷；现有Owner-only局部证据保留，不擅建Grant。",
+        "capability_refs": [
+          "GL-014",
+          "ADM-018",
+          "ADM-021",
+          "XWK-014",
+          "XWK-016"
+        ],
+        "wp_review_candidates": [
+          "WP-G7-02",
+          "WP-G7-03"
+        ],
+        "historical_registration_refs": [
+          "MH-A08-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-19",
+        "kind": "E2/E5",
+        "title": "同Project/Root连续研究、创作、审核、发布消费证据不齐",
+        "refs": [
+          {
+            "finding_key": "C-04-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "S01-FINAL-01",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+            "original_type": "SAME_PROJECT_U0_TO_U4",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "S01-FINAL-07",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+            "original_type": "U3_U4_PUBLICATION",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "S03-FINAL-03",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+            "original_type": "SAME_PROJECT_ROOT_D00_D05",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "S03-FINAL-07",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+            "original_type": "TASK_STATUS_VS_PIPELINE",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "S03-FINAL-08",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+            "original_type": "GATE_AUDIT_INTERPRETATION",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "S04-F06",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "M5-01-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          },
+          {
+            "finding_key": "M5-01-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+            "original_type": "限制/解除",
+            "merge_scope": "同Project/Root连续研究、创作、审核、发布消费证据不齐"
+          }
+        ],
+        "boundary": "历史六门和U2/U3/U4局部已证；不同Project或旧作品不拼接；权利unknown/producer用途安全拒绝不是工程故障；U1缺持久化另列。",
+        "capability_refs": [
+          "STD-001",
+          "STD-B01",
+          "STD-B06",
+          "STD-D06",
+          "DLG-006"
+        ],
+        "wp_review_candidates": [
+          "WP-G1-03",
+          "WP-G1-08",
+          "WP-G1G2-02"
+        ],
+        "historical_registration_refs": [
+          "MH-A08-E5-001",
+          "MH-A13-E5-001",
+          "MH-A14-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-20",
+        "kind": "E3",
+        "title": "Studio/Publication唯一正文消费者映射差额",
+        "refs": [
+          {
+            "finding_key": "C-04-FR6",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "Studio/Publication唯一正文消费者映射差额"
+          },
+          {
+            "finding_key": "S04-F04",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+            "original_type": "E3",
+            "merge_scope": "Studio/Publication唯一正文消费者映射差额"
+          }
+        ],
+        "boundary": "只合并Studio封套正文读取及精确关联；不把媒资、消费资格或状态机缺口合并。",
+        "capability_refs": [
+          "STD-C11",
+          "STD-D04"
+        ],
+        "wp_review_candidates": [
+          "WP-G1-08"
+        ],
+        "historical_registration_refs": [
+          "MH-A13-D3-001",
+          "MH-A13-E2-002"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-21",
+        "kind": "HOLD/E5",
+        "title": "原件/媒体字节及权利正向样本未闭合",
+        "refs": [
+          {
+            "finding_key": "S01-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+            "original_type": "SOURCE_ORIGINAL_QUALIFICATION",
+            "merge_scope": "原件/媒体字节及权利正向样本未闭合"
+          },
+          {
+            "finding_key": "S03-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+            "original_type": "SOURCE_AND_ORIGINAL_CHAIN",
+            "merge_scope": "原件/媒体字节及权利正向样本未闭合"
+          },
+          {
+            "finding_key": "W-01-FR4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "原件/媒体字节及权利正向样本未闭合"
+          },
+          {
+            "finding_key": "W-04-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "原件/媒体字节及权利正向样本未闭合"
+          },
+          {
+            "finding_key": "M5-01-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+            "original_type": "限制/解除",
+            "merge_scope": "原件/媒体字节及权利正向样本未闭合"
+          }
+        ],
+        "boundary": "原件来源候选数、桶对象缺失与WATCH合法媒体200是不同证据；同一字节/权利前置约束，非单一代码根因；保留两端验收。",
+        "capability_refs": [
+          "STD-R07",
+          "WAT-004",
+          "WAT-021"
+        ],
+        "wp_review_candidates": [
+          "WP-G1-05",
+          "WP-G3-03"
+        ],
+        "historical_registration_refs": [
+          "MH-A09-E4-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-22",
+        "kind": "D1/D2 HOLD",
+        "title": "媒资选择合法权利与精确分镜/Revision绑定",
+        "refs": [
+          {
+            "finding_key": "S04-F05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+            "original_type": "HOLD",
+            "merge_scope": "媒资选择合法权利与精确分镜/Revision绑定"
+          },
+          {
+            "finding_key": "M5-01-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+            "original_type": "限制/解除",
+            "merge_scope": "媒资选择合法权利与精确分镜/Revision绑定"
+          }
+        ],
+        "boundary": "仅Studio选择503与权利前置；不把安全拒绝当漏项；后续依正式媒资设计。",
+        "capability_refs": [
+          "STD-C06"
+        ],
+        "wp_review_candidates": [
+          "WP-G1-10"
+        ],
+        "historical_registration_refs": [
+          "MH-A09-D1-001",
+          "MH-A09-D2-002",
+          "MH-A09-E1-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-23",
+        "kind": "E3/E5",
+        "title": "全局Host跨面同任务合法情境与真实恢复",
+        "refs": [
+          {
+            "finding_key": "G04-FINAL-01",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+            "original_type": "CROSS_WORKFACE_LIVE_TASK_LIMITATION",
+            "merge_scope": "全局Host跨面同任务合法情境与真实恢复"
+          },
+          {
+            "finding_key": "G04-FINAL-04",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+            "original_type": "RUNTIME_RECOVERY",
+            "merge_scope": "全局Host跨面同任务合法情境与真实恢复"
+          },
+          {
+            "finding_key": "G05-FINAL-08",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+            "original_type": "RETURN_ANCHOR_RECOVERY",
+            "merge_scope": "全局Host跨面同任务合法情境与真实恢复"
+          },
+          {
+            "finding_key": "M5-02-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "全局Host跨面同任务合法情境与真实恢复"
+          }
+        ],
+        "boundary": "五面安全拒绝、Studio重载已证、断线重连异常分别；与RC-SHARED-03 Envelope接口相关但不代替实际恢复验收。",
+        "capability_refs": [
+          "MOH-010",
+          "MOH-011",
+          "MOH-017"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-04",
+          "WP-G1-04"
+        ],
+        "historical_registration_refs": [
+          "MH-A10-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-24",
+        "kind": "HOLD",
+        "title": "全局Adapter allowedActions空为授权边界",
+        "refs": [
+          {
+            "finding_key": "C06-F02",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "全局Adapter allowedActions空为授权边界"
+          },
+          {
+            "finding_key": "G04-FINAL-06",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+            "original_type": "AUTHORIZATION_BOUNDARY",
+            "merge_scope": "全局Adapter allowedActions空为授权边界"
+          }
+        ],
+        "boundary": "P1-02/E-04未授权，不写成工程缺陷；专业任务PAUSE/STOP已有。",
+        "capability_refs": [
+          "MOH-011",
+          "MOH-012"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-04",
+          "WP-G1-04"
+        ],
+        "historical_registration_refs": [
+          "MH-A10-E3-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-25",
+        "kind": "E3",
+        "title": "Live EXP完整Focus/Trail/Branch/Checkpoint及会话查询回执",
+        "refs": [
+          {
+            "finding_key": "C-03-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "Live EXP完整Focus/Trail/Branch/Checkpoint及会话查询回执"
+          },
+          {
+            "finding_key": "X02-FINAL-01",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+            "original_type": "H12_PERSISTENCE_HOLD",
+            "merge_scope": "Live EXP完整Focus/Trail/Branch/Checkpoint及会话查询回执"
+          },
+          {
+            "finding_key": "X02-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+            "original_type": "QUERY_RESULT_PERSISTENCE",
+            "merge_scope": "Live EXP完整Focus/Trail/Branch/Checkpoint及会话查询回执"
+          },
+          {
+            "finding_key": "X02-FINAL-08",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+            "original_type": "STALE_METADATA_RESTORE_CONCLUSION",
+            "merge_scope": "Live EXP完整Focus/Trail/Branch/Checkpoint及会话查询回执"
+          }
+        ],
+        "boundary": "仅完整状态和query落库；Owner metadata已证不重做，H-12原设计/授权限制保持。",
+        "capability_refs": [
+          "EXP-016",
+          "EXP-020",
+          "EXP-021",
+          "EXP-022",
+          "EXP-032"
+        ],
+        "wp_review_candidates": [
+          "WP-G5-02"
+        ],
+        "historical_registration_refs": [
+          "MH-A12-D2-001",
+          "MH-A12-D3-002"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-26",
+        "kind": "E1/E3",
+        "title": "Live EXP→WATCH源端未接通",
+        "refs": [
+          {
+            "finding_key": "C-03-FR1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+            "original_type": "E1/E3",
+            "merge_scope": "Live EXP→WATCH源端未接通"
+          },
+          {
+            "finding_key": "W-01-FR5",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "Live EXP→WATCH源端未接通"
+          },
+          {
+            "finding_key": "M5-03-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+            "original_type": "E3",
+            "merge_scope": "Live EXP→WATCH源端未接通"
+          }
+        ],
+        "boundary": "反向WATCH→EXP→原章最小链已证；不把Demo或组件缺口混入。",
+        "capability_refs": [
+          "XWK-005",
+          "WAT-012"
+        ],
+        "wp_review_candidates": [
+          "WP-G5-04",
+          "WP-G3-05"
+        ],
+        "historical_registration_refs": [
+          "MH-A12-E3-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-27",
+        "kind": "HOLD/E5",
+        "title": "WATCH Resume到Personal同章正向返回尚未补证",
+        "refs": [
+          {
+            "finding_key": "C05-F02",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "WATCH Resume到Personal同章正向返回尚未补证"
+          },
+          {
+            "finding_key": "P-01-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+            "original_type": "E1/E5",
+            "merge_scope": "WATCH Resume到Personal同章正向返回尚未补证"
+          },
+          {
+            "finding_key": "P-03-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "WATCH Resume到Personal同章正向返回尚未补证"
+          }
+        ],
+        "boundary": "API READY及撤权/错版阻断已证；Personal深链消费及其他来源状态独立；不等于C-05收藏。",
+        "capability_refs": [
+          "PER-009",
+          "WAT-006"
+        ],
+        "wp_review_candidates": [
+          "WP-G6-04"
+        ],
+        "historical_registration_refs": [
+          "MH-A12-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-28",
+        "kind": "HOLD",
+        "title": "HOME语义层级、推荐、多视图A线及附近原门",
+        "refs": [
+          {
+            "finding_key": "H01-FINAL-08",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+            "original_type": "SEMANTIC_HIERARCHY_AND_RECOMMENDATION",
+            "merge_scope": "HOME语义层级、推荐、多视图A线及附近原门"
+          },
+          {
+            "finding_key": "H02-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+            "original_type": "GEO_AND_HISTORICAL_SPACE",
+            "merge_scope": "HOME语义层级、推荐、多视图A线及附近原门"
+          },
+          {
+            "finding_key": "G-02-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+            "original_type": "责任/准入",
+            "merge_scope": "HOME语义层级、推荐、多视图A线及附近原门"
+          }
+        ],
+        "boundary": "HOM-005具体设计缺口与HOM-008已补齐分开；不得将A-only缺代码当E。",
+        "capability_refs": [
+          "HOM-005",
+          "HOM-006",
+          "HOM-007",
+          "HOM-008"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-02"
+        ],
+        "historical_registration_refs": [
+          "MH-A05-D2-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-29",
+        "kind": "E2/E5",
+        "title": "Grant消费者范围及实际使用未闭合",
+        "refs": [
+          {
+            "finding_key": "P-02-FR2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+            "original_type": "E2",
+            "merge_scope": "Grant消费者范围及实际使用未闭合"
+          },
+          {
+            "finding_key": "P-02-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+            "original_type": "E2",
+            "merge_scope": "Grant消费者范围及实际使用未闭合"
+          },
+          {
+            "finding_key": "C05-F03",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+            "original_type": "HOLD/E5",
+            "merge_scope": "Grant消费者范围及实际使用未闭合"
+          },
+          {
+            "finding_key": "X03-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+            "original_type": "GRANT_SEPARATION",
+            "merge_scope": "Grant消费者范围及实际使用未闭合"
+          }
+        ],
+        "boundary": "PersonalDataGrant独立；粒度/期限未签认保持503；GovernanceGrant不是PersonalDataGrant。存储期限和激活重核独立验收。",
+        "capability_refs": [
+          "GL-015",
+          "PER-024"
+        ],
+        "wp_review_candidates": [
+          "WP-G6-01"
+        ],
+        "historical_registration_refs": [
+          "MH-A06-D3-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-30",
+        "kind": "E3/E5",
+        "title": "媒资assets数据库/Storage角色与权限及正向证据",
+        "refs": [
+          {
+            "finding_key": "W-04-FR4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "媒资assets数据库/Storage角色与权限及正向证据"
+          },
+          {
+            "finding_key": "AUTH-02-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "媒资assets数据库/Storage角色与权限及正向证据"
+          }
+        ],
+        "boundary": "public.assets无policy与EXP不是同一表；实际角色未知，不能推定匿名成功；复杂媒介DEFER。",
+        "capability_refs": [
+          "WAT-004",
+          "WAT-021"
+        ],
+        "wp_review_candidates": [
+          "WP-G3-03",
+          "WP-G7-05"
+        ],
+        "historical_registration_refs": [
+          "MH-A06-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-31",
+        "kind": "E2/E5",
+        "title": "WATCH同版媒体逐请求独立display/access及故障降级",
+        "refs": [
+          {
+            "finding_key": "C-04-FR6",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "WATCH同版媒体逐请求独立display/access及故障降级"
+          },
+          {
+            "finding_key": "W-04-FR1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "WATCH同版媒体逐请求独立display/access及故障降级"
+          },
+          {
+            "finding_key": "W-04-FR2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+            "original_type": "E2",
+            "merge_scope": "WATCH同版媒体逐请求独立display/access及故障降级"
+          }
+        ],
+        "boundary": "同asset跨作品修订上下文、access_view独立、图片onError分别验收；不把WAT-020 A线新增授权。",
+        "capability_refs": [
+          "WAT-004",
+          "WAT-020"
+        ],
+        "wp_review_candidates": [
+          "WP-G3-03"
+        ],
+        "historical_registration_refs": [
+          "MH-A09-D2-002"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-32",
+        "kind": "E5",
+        "title": "历史已证的WATCH迁移及隔离还原不可重复追缺",
+        "refs": [
+          {
+            "finding_key": "W-02-FR4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "历史已证的WATCH迁移及隔离还原不可重复追缺"
+          },
+          {
+            "finding_key": "W-03-FR1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "历史已证的WATCH迁移及隔离还原不可重复追缺"
+          },
+          {
+            "finding_key": "W-03-FR3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+            "original_type": "E5（纠偏）",
+            "merge_scope": "历史已证的WATCH迁移及隔离还原不可重复追缺"
+          },
+          {
+            "finding_key": "AUTH-02-finding-1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+            "original_type": "已解/E5",
+            "merge_scope": "历史已证的WATCH迁移及隔离还原不可重复追缺"
+          }
+        ],
+        "boundary": "两次迁移/旧行隔离及148/152表隔离还原已证；PITR/原地回滚/权限/Storage未被证明。",
+        "capability_refs": [
+          "XWK-015",
+          "WAT-006"
+        ],
+        "wp_review_candidates": [
+          "WP-G3-02",
+          "WP-G7-05"
+        ],
+        "historical_registration_refs": [
+          "MH-A07-E4-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-33",
+        "kind": "E2/D3",
+        "title": "普通审核发布的Principal冲突与适用政策",
+        "refs": [
+          {
+            "finding_key": "A-03-finding-1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+            "original_type": "CORRECTION",
+            "merge_scope": "普通审核发布的Principal冲突与适用政策"
+          },
+          {
+            "finding_key": "A-03-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+            "original_type": "D3/E2",
+            "merge_scope": "普通审核发布的Principal冲突与适用政策"
+          },
+          {
+            "finding_key": "C-04-FR5",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+            "original_type": "E2/E3",
+            "merge_scope": "普通审核发布的Principal冲突与适用政策"
+          }
+        ],
+        "boundary": "同非创作者Reviewer/Publisher并非当然违规；逐件确定政策/具名授权、跨账户同Principal自审，幂等先查问题单列。",
+        "capability_refs": [
+          "ADM-007",
+          "ADM-004",
+          "GAT-007"
+        ],
+        "wp_review_candidates": [
+          "WP-G1G2-02"
+        ],
+        "historical_registration_refs": [
+          "MH-A08-E2-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-34",
+        "kind": "E5",
+        "title": "HOME→EXP真实知识对象同次进入与返回未证",
+        "refs": [
+          {
+            "finding_key": "C-01-FR1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "HOME→EXP真实知识对象同次进入与返回未证"
+          },
+          {
+            "finding_key": "C-01-FR2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "HOME→EXP真实知识对象同次进入与返回未证"
+          },
+          {
+            "finding_key": "H02-FINAL-04",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+            "original_type": "LIVE_CONTEXT",
+            "merge_scope": "HOME→EXP真实知识对象同次进入与返回未证"
+          },
+          {
+            "finding_key": "X02-FINAL-03",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+            "original_type": "ENTRY_COVERAGE",
+            "merge_scope": "HOME→EXP真实知识对象同次进入与返回未证"
+          }
+        ],
+        "boundary": "与HOME卡、Envelope及EXP完整状态是不同环节；现有Demo及Live安全降级继承。",
+        "capability_refs": [
+          "XWK-001",
+          "HOM-011",
+          "EXP-016"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-03",
+          "WP-G5-02"
+        ],
+        "historical_registration_refs": [
+          "MH-A12-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-35",
+        "kind": "E3",
+        "title": "HOME当下联系逐项G4-PL与L5投影",
+        "refs": [
+          {
+            "finding_key": "H01-FINAL-02",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+            "original_type": "PRESENT_CONNECTIONS",
+            "merge_scope": "HOME当下联系逐项G4-PL与L5投影"
+          },
+          {
+            "finding_key": "H01-FINAL-06",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+            "original_type": "HOM001_HISTORICAL_HOLD",
+            "merge_scope": "HOME当下联系逐项G4-PL与L5投影"
+          },
+          {
+            "finding_key": "G-02-finding-1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+            "original_type": "E3",
+            "merge_scope": "HOME当下联系逐项G4-PL与L5投影"
+          },
+          {
+            "finding_key": "G-02-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+            "original_type": "解除",
+            "merge_scope": "HOME当下联系逐项G4-PL与L5投影"
+          }
+        ],
+        "boundary": "与RC-SHARED-01知识卡共依赖，G4-PL为独立资格用途；历史HOM-001触发仍未知。",
+        "capability_refs": [
+          "HOM-009",
+          "HOM-001"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-01"
+        ],
+        "historical_registration_refs": [
+          "MH-A03-D3-001",
+          "MH-A05-D3-002"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-36",
+        "kind": "E3/E5",
+        "title": "正式PublishedWork局部卡与返回证据已证",
+        "refs": [
+          {
+            "finding_key": "C-02-FR1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+            "original_type": "已证局部/E5",
+            "merge_scope": "正式PublishedWork局部卡与返回证据已证"
+          },
+          {
+            "finding_key": "H01-FINAL-05",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+            "original_type": "PUBLIC_WORK_MINIMAL_CARD",
+            "merge_scope": "正式PublishedWork局部卡与返回证据已证"
+          },
+          {
+            "finding_key": "H01-FINAL-09",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+            "original_type": "FULL_C02_HANDOFF",
+            "merge_scope": "正式PublishedWork局部卡与返回证据已证"
+          },
+          {
+            "finding_key": "G-02-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+            "original_type": "已证/E5",
+            "merge_scope": "正式PublishedWork局部卡与返回证据已证"
+          }
+        ],
+        "boundary": "不重复核26/26，也不替代知识卡、精确缺省版、独立WATCH消费资格及完整Envelope。",
+        "capability_refs": [
+          "HOM-010",
+          "XWK-002"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-01",
+          "WP-G4-03"
+        ],
+        "historical_registration_refs": [
+          "MH-A12-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-37",
+        "kind": "E5",
+        "title": "唯一全局壳和六面装配已证局部、完整回归仍缺",
+        "refs": [
+          {
+            "finding_key": "A-02-finding-1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+            "original_type": "D2/D3",
+            "merge_scope": "唯一全局壳和六面装配已证局部、完整回归仍缺"
+          },
+          {
+            "finding_key": "G-01-finding-1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+            "original_type": "已证/E5",
+            "merge_scope": "唯一全局壳和六面装配已证局部、完整回归仍缺"
+          },
+          {
+            "finding_key": "G-01-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+            "original_type": "E5",
+            "merge_scope": "唯一全局壳和六面装配已证局部、完整回归仍缺"
+          },
+          {
+            "finding_key": "G-01-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+            "original_type": "解除",
+            "merge_scope": "唯一全局壳和六面装配已证局部、完整回归仍缺"
+          }
+        ],
+        "boundary": "Admin本身队列详情动作未被装配证据证明；Footer不以Seal代替；不新增Shell。",
+        "capability_refs": [
+          "GL-001",
+          "MOH-001"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-05",
+          "WP-G4-04"
+        ],
+        "historical_registration_refs": [
+          "MH-A14-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-38",
+        "kind": "E3/E5",
+        "title": "专业TaskReceipt与独立ExecutionReceipt区分",
+        "refs": [
+          {
+            "finding_key": "G05-FINAL-03",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+            "original_type": "TASK_VS_EXECUTION_RECEIPT",
+            "merge_scope": "专业TaskReceipt与独立ExecutionReceipt区分"
+          },
+          {
+            "finding_key": "C06-F01",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "专业TaskReceipt与独立ExecutionReceipt区分"
+          },
+          {
+            "finding_key": "M5-02-finding-3",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+            "original_type": "E3/E5",
+            "merge_scope": "专业TaskReceipt与独立ExecutionReceipt区分"
+          }
+        ],
+        "boundary": "ExecutionReceipt缺口不能用已有M5 Receipt另行虚构；分开专业控制/全局动作授权。",
+        "capability_refs": [
+          "MOH-010",
+          "MOH-011"
+        ],
+        "wp_review_candidates": [
+          "WP-G4-04",
+          "WP-G1-04"
+        ],
+        "historical_registration_refs": [
+          "MH-A10-D3-002"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-39",
+        "kind": "E2/E5",
+        "title": "Local-only外发边界及成本实测",
+        "refs": [
+          {
+            "finding_key": "M5-02-finding-1",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+            "original_type": "E2",
+            "merge_scope": "Local-only外发边界及成本实测"
+          },
+          {
+            "finding_key": "M5-02-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+            "original_type": "解除",
+            "merge_scope": "Local-only外发边界及成本实测"
+          }
+        ],
+        "boundary": "理解/润色未读local_only与吞错settle是两处分句；具体外发字节/真实收费未证；来源发现已限制。",
+        "capability_refs": [
+          "STD-R05"
+        ],
+        "wp_review_candidates": [
+          "WP-G1-06"
+        ],
+        "historical_registration_refs": [
+          "MH-A11-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      },
+      {
+        "id": "RC-REVIEW-40",
+        "kind": "E2/E5",
+        "title": "Provider并发持久预占与真实usage",
+        "refs": [
+          {
+            "finding_key": "M5-02-finding-2",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+            "original_type": "E2/E5",
+            "merge_scope": "Provider并发持久预占与真实usage"
+          },
+          {
+            "finding_key": "M5-02-finding-4",
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+            "original_type": "解除",
+            "merge_scope": "Provider并发持久预占与真实usage"
+          }
+        ],
+        "boundary": "预算竞争防护/计费估算不同于local_only；不推断已有事故。",
+        "capability_refs": [
+          "KNO-004",
+          "KNO-005"
+        ],
+        "wp_review_candidates": [
+          "WP-G1-09"
+        ],
+        "historical_registration_refs": [
+          "MH-A11-E5-001"
+        ],
+        "status": "SCOPED_OVERLAP_REVIEW; DO_NOT_COUNT_AS_INDEPENDENT_ROOT; REMAINING_CLAUSES_RETAINED"
+      }
+    ],
+    "first_batch_residual_notes": [
+      {
+        "finding_key": "A-01-finding-1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "note": "32过期/未知委托仍投影Agent并显示窗口等待：独立E3 ADM-029；68陈旧Run归RC10（MH-A11-D3-001/E4-002），不能合并成一条。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "A-04-FR3",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "note": "具名授权缺口归RC05；Owner-only签发路径已存在是纠偏；邀请/撤权范围按WP-G7-02分别验收。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-01-FR1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+        "note": "卡投影RC01；G5=0是资格/数据；EXP Live入口仅解析未核引用及同源返回列RC新增真实旅程；Envelope归RC03。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-02-FR3",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+        "note": "仅最小URL/ReturnAnchor已证，RC03保留完整Envelope；3直接边WP-G4-03、目标WP-G3-01 供证不再计新系统。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-03-FR3",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "note": "最小快照已证；完整Focus/Source/Evidence/Trail/Branch/Checkpoint归新增H12组，统一Envelope归RC03；缺省Revision归新增精确版本组。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-04-FR1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "note": "STD-D06全部状态回读归RC11；STD-D07原A线单独保留，不放宽；Admin真源非第二状态账。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-04-FR2",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "note": "D05字段/责任/方法/失败验收归RC12；既有阶段回执有效，不能说D05全未运行。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-04-FR4",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "note": "同目标consumer/purpose/scope归RC02；producer不是独立WATCH资格；设计映射范围仍按MH-A03-D3-001逐消费者核验。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C-04-FR5",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "note": "Operator归RC05；同人政策归普通审核组；Admin pending workRef无taskRef/queue/filter/selection是RC03的Admin适配切片，非第二Host。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C05-F01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+        "note": "三按钮/入口禁用为RC08；精确Work/Revision/Chapter/ReturnAnchor与消费者重核只作解除验收，不计未授权漏项。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C05-F03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+        "note": "C05门禁RC08；PersonalDataGrant用途独立；设备/Principal归RC07；6 GET偏好仅读不等于显式动作。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C06-F01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+        "note": "六面单Host已证；五面安全拒绝见新增Host情境组，Studio回执切片保留；Envelope/Agent投影归RC03，专业ExecutionReceipt另列。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "C06-F02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+        "note": "events缓存归RC04；断网重连归Host恢复；allowedActions归授权边界、专业暂停停止真实证据区别；未证泄露。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G04-FINAL-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "note": "G04 only Demo Envelope归RC03，G05主责不转给Host。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G04-FINAL-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "note": "只归RC04具体拒绝响应，不认作Host UI越权。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G05-FINAL-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "note": "Live构造/持久/验证/目标端重授权均归RC03，保持具体环节。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G05-FINAL-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "note": "rightsRefs/qualificationRefs缺字段归RC03的schema切片，须与设计条款分别核验。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G05-FINAL-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "note": "Agent最小上下文投影归RC03独立消费切片。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G05-FINAL-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "note": "peer拒绝缓存归RC04，不扩展匿名或全API。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "H01-FINAL-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "note": "HOME逐卡投影归RC01；TypedRef、来源、证据、权利、资格保留字段验收，不把独立PublishedWork归入。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "S03-FINAL-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "note": "68条历史RUNNING归RC10，不能视为活跃进程；逐Run终态对账。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "S03-FINAL-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "note": "producer与WATCH具体目标资格归RC02；ordinary research/read等不同消费者资格映射独立MH-A03-D3-001待核。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "S04-F02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "note": "restore/rewrite两route默认operator guard归RC05，服务actor校验单独验收，非已证越权。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "W-02-FR2",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "note": "device_scope客户端字符串 vs server scope归RC07；物理设备实测E5不同于结构偏差。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "W-02-FR3",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "note": "正常表Principal/scope、回执唯一键归RC07；已有身份链接正例保留。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "W-03-FR2",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "note": "表字段/唯一键归RC07，章typed ref/segment_ref独立定位字段差额（不吞并）。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "W-05-FR1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-05-20261226.json",
+        "note": "disabled及NOT_CONNECTED归RC08，DEFER非现有准入漏项。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "W-05-FR3",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-05-20261226.json",
+        "note": "独立Personal真源/业务适配门禁归RC08；不可推断兴趣或绕过Grant；JOURNEY/WATCH来源适配已证。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X01-FINAL-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "note": "精准失效及不受影响结果归RC09；不把未证当已失败。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X02-FINAL-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "note": "Owner-only HTTP正例保留；DB role与最小权限归RC06，实际连接角色共用新增角色核验组。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X02-FINAL-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "note": "EXP Session失效未证完整跨producer/consumer传播归RC09。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X03-FINAL-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "note": "EXP RLS/policy/force和ACL归RC06；无具体利用证明。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X03-FINAL-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "note": "EXP实际角色未知归RC06及共用部署角色核验；审计postgres身份不等于应用身份。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X03-FINAL-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "note": "通用shortcut归RC05；EXP路由并不使用，具名Grant缺正向路径与Personal Grant分离。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "X03-FINAL-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "note": "EXP数据库双层闭环归RC06，H10保持。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "M5-01-finding-1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "note": "消费资格归RC02；formalPublish绕过独立重核与SQL读取是同对象两处责任；旧迁移内容有效性纠偏保留。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "M5-01-finding-2",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "note": "D05归RC12；STD-D06归RC11；KNO-006/007/025与A线历史准入不扩。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "AUTH-01-finding-1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+        "note": "通用guard归RC05；五Owner-only既有负例不重复。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "AUTH-02-finding-1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "note": "WATCH结构归RC07；迁移/旧行隔离/隔离还原已证见新增纠偏组；H09 Studio不重复。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "AUTH-02-finding-2",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "note": "EXP ACL/连接角色归RC06；批次HTTP已证不推定PG或泄露。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      },
+      {
+        "finding_key": "G-02-finding-1",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "note": "逐卡投影RC01；G4-PL独立用途新增组；G5=0资格数据/HOM-009区分，27 Demo非生产分母。",
+        "status": "CLAUSE_LEVEL_REVIEW_RECORDED; DISTINCT_RESPONSIBILITY_RETAINED"
+      }
+    ],
+    "newly_scoped_original_entries": [
+      {
+        "mapping": "A-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "key": "A-02-finding-1",
+        "type": "D2/D3"
+      },
+      {
+        "mapping": "A-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "key": "A-02-finding-4",
+        "type": "E4/E5"
+      },
+      {
+        "mapping": "A-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "key": "A-03-finding-1",
+        "type": "CORRECTION"
+      },
+      {
+        "mapping": "A-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "key": "A-03-finding-2",
+        "type": "D3/E2"
+      },
+      {
+        "mapping": "A-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "key": "A-04-FR2",
+        "type": "E2"
+      },
+      {
+        "mapping": "A-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "key": "A-04-FR4",
+        "type": "E5"
+      },
+      {
+        "mapping": "A-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "key": "A-04-FR5",
+        "type": "E4/E5"
+      },
+      {
+        "mapping": "C-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+        "key": "C-01-FR2",
+        "type": "E5"
+      },
+      {
+        "mapping": "C-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+        "key": "C-02-FR1",
+        "type": "已证局部/E5"
+      },
+      {
+        "mapping": "C-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-02-20261226.json",
+        "key": "C-02-FR2",
+        "type": "E2"
+      },
+      {
+        "mapping": "C-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "key": "C-03-FR1",
+        "type": "E1/E3"
+      },
+      {
+        "mapping": "C-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "key": "C-04-FR3",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "C-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+        "key": "C-04-FR6",
+        "type": "E5"
+      },
+      {
+        "mapping": "C-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json",
+        "key": "C05-F02",
+        "type": "E5"
+      },
+      {
+        "mapping": "G-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "key": "G03-FINAL-05",
+        "type": "ACCESSIBILITY_LIMITATION"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-01",
+        "type": "CROSS_WORKFACE_LIVE_TASK_LIMITATION"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-04",
+        "type": "RUNTIME_RECOVERY"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-06",
+        "type": "AUTHORIZATION_BOUNDARY"
+      },
+      {
+        "mapping": "G-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "key": "G05-FINAL-03",
+        "type": "TASK_VS_EXECUTION_RECEIPT"
+      },
+      {
+        "mapping": "G-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "key": "G05-FINAL-08",
+        "type": "RETURN_ANCHOR_RECOVERY"
+      },
+      {
+        "mapping": "G-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "key": "G06-FINAL-02",
+        "type": "ACCESSIBILITY_VALIDATION"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-02",
+        "type": "PRESENT_CONNECTIONS"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-05",
+        "type": "PUBLIC_WORK_MINIMAL_CARD"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-06",
+        "type": "HOM001_HISTORICAL_HOLD"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-08",
+        "type": "SEMANTIC_HIERARCHY_AND_RECOMMENDATION"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-09",
+        "type": "FULL_C02_HANDOFF"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-04",
+        "type": "LIVE_CONTEXT"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-05",
+        "type": "GEO_AND_HISTORICAL_SPACE"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-07",
+        "type": "ACCESSIBILITY"
+      },
+      {
+        "mapping": "P-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "key": "P-01-FR3",
+        "type": "E1/E5"
+      },
+      {
+        "mapping": "P-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "key": "P-01-FR4",
+        "type": "E5"
+      },
+      {
+        "mapping": "P-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "key": "P-02-FR2",
+        "type": "E2"
+      },
+      {
+        "mapping": "P-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "key": "P-02-FR3",
+        "type": "E2"
+      },
+      {
+        "mapping": "P-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "key": "P-02-FR4",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "P-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "key": "P-03-FR3",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-01",
+        "type": "SAME_PROJECT_U0_TO_U4"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-05",
+        "type": "SOURCE_ORIGINAL_QUALIFICATION"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-07",
+        "type": "U3_U4_PUBLICATION"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-08",
+        "type": "CI_BROWSER"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-04",
+        "type": "PROJECT_MEMBERSHIP"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-05",
+        "type": "GOVERNANCE_GRANT"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-06",
+        "type": "APPLICATION_ROLE"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-03",
+        "type": "SAME_PROJECT_ROOT_D00_D05"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-05",
+        "type": "SOURCE_AND_ORIGINAL_CHAIN"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-07",
+        "type": "TASK_STATUS_VS_PIPELINE"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-08",
+        "type": "GATE_AUDIT_INTERPRETATION"
+      },
+      {
+        "mapping": "S-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "key": "S04-F04",
+        "type": "E3"
+      },
+      {
+        "mapping": "S-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "key": "S04-F05",
+        "type": "HOLD"
+      },
+      {
+        "mapping": "S-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "key": "S04-F06",
+        "type": "E5"
+      },
+      {
+        "mapping": "W-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "key": "W-01-FR4",
+        "type": "E5"
+      },
+      {
+        "mapping": "W-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "key": "W-01-FR5",
+        "type": "E5"
+      },
+      {
+        "mapping": "W-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "key": "W-02-FR4",
+        "type": "E5"
+      },
+      {
+        "mapping": "W-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "key": "W-03-FR1",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "W-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "key": "W-03-FR3",
+        "type": "E5（纠偏）"
+      },
+      {
+        "mapping": "W-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "key": "W-04-FR1",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "W-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "key": "W-04-FR2",
+        "type": "E2"
+      },
+      {
+        "mapping": "W-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "key": "W-04-FR3",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "W-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-04-20261226.json",
+        "key": "W-04-FR4",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "X-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "key": "X02-FINAL-01",
+        "type": "H12_PERSISTENCE_HOLD"
+      },
+      {
+        "mapping": "X-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "key": "X02-FINAL-03",
+        "type": "ENTRY_COVERAGE"
+      },
+      {
+        "mapping": "X-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "key": "X02-FINAL-05",
+        "type": "QUERY_RESULT_PERSISTENCE"
+      },
+      {
+        "mapping": "X-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "key": "X02-FINAL-08",
+        "type": "STALE_METADATA_RESTORE_CONCLUSION"
+      },
+      {
+        "mapping": "X-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "key": "X03-FINAL-05",
+        "type": "GRANT_SEPARATION"
+      },
+      {
+        "mapping": "M5-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "key": "M5-01-finding-3",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "M5-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-01-20261226.json",
+        "key": "M5-01-finding-4",
+        "type": "限制/解除"
+      },
+      {
+        "mapping": "M5-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "key": "M5-02-finding-1",
+        "type": "E2"
+      },
+      {
+        "mapping": "M5-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "key": "M5-02-finding-2",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "M5-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "key": "M5-02-finding-3",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "M5-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-02-20261226.json",
+        "key": "M5-02-finding-4",
+        "type": "解除"
+      },
+      {
+        "mapping": "M5-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "key": "M5-03-finding-3",
+        "type": "E3"
+      },
+      {
+        "mapping": "AUTH-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+        "key": "AUTH-01-finding-2",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "AUTH-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-01-20261226.json",
+        "key": "AUTH-01-finding-3",
+        "type": "限制/解除"
+      },
+      {
+        "mapping": "AUTH-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "key": "AUTH-02-finding-3",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "AUTH-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-AUTH-02-20261226.json",
+        "key": "AUTH-02-finding-4",
+        "type": "解除"
+      },
+      {
+        "mapping": "G-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "key": "G-01-finding-1",
+        "type": "已证/E5"
+      },
+      {
+        "mapping": "G-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "key": "G-01-finding-2",
+        "type": "E5"
+      },
+      {
+        "mapping": "G-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-01-20261226.json",
+        "key": "G-01-finding-3",
+        "type": "解除"
+      },
+      {
+        "mapping": "G-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "key": "G-02-finding-2",
+        "type": "已证/E5"
+      },
+      {
+        "mapping": "G-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "key": "G-02-finding-3",
+        "type": "责任/准入"
+      },
+      {
+        "mapping": "G-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-02-20261226.json",
+        "key": "G-02-finding-4",
+        "type": "解除"
+      }
+    ],
+    "remaining_untouched_entries": [
+      {
+        "mapping": "A-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "key": "A-01-finding-2",
+        "type": "E1/E3"
+      },
+      {
+        "mapping": "A-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "key": "A-01-finding-3",
+        "type": "E3"
+      },
+      {
+        "mapping": "A-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+        "key": "A-01-finding-4",
+        "type": "E5"
+      },
+      {
+        "mapping": "A-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "key": "A-02-finding-2",
+        "type": "E3"
+      },
+      {
+        "mapping": "A-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json",
+        "key": "A-02-finding-3",
+        "type": "E2"
+      },
+      {
+        "mapping": "A-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "key": "A-03-finding-3",
+        "type": "E2"
+      },
+      {
+        "mapping": "A-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+        "key": "A-03-finding-4",
+        "type": "CONFIRMED_PARTIAL"
+      },
+      {
+        "mapping": "A-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-04-20261226.json",
+        "key": "A-04-FR1",
+        "type": "D2/D3"
+      },
+      {
+        "mapping": "C-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-01-20261226.json",
+        "key": "C-01-FR3",
+        "type": "证据纠偏"
+      },
+      {
+        "mapping": "C-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "key": "C-03-FR2",
+        "type": "已证局部/E3"
+      },
+      {
+        "mapping": "C-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-03-20261226.json",
+        "key": "C-03-FR4",
+        "type": "范围纠偏"
+      },
+      {
+        "mapping": "C-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json",
+        "key": "C06-F03",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "G-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "key": "G03-FINAL-01",
+        "type": "MAPPING_RELATIONSHIP_CONFLICT"
+      },
+      {
+        "mapping": "G-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "key": "G03-FINAL-02",
+        "type": "WP_CHILD_RESPONSIBILITY"
+      },
+      {
+        "mapping": "G-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "key": "G03-FINAL-03",
+        "type": "PRODUCTION_LIMITATION"
+      },
+      {
+        "mapping": "G-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "key": "G03-FINAL-04",
+        "type": "REGISTRATION_LIMITATION"
+      },
+      {
+        "mapping": "G-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-03-20261226.json",
+        "key": "G03-FINAL-06",
+        "type": "DESIGN_DOCUMENT_FACT_DRIFT"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-02",
+        "type": "LAYOUT_PREFERENCE_PERSISTENCE"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-03",
+        "type": "LIVE_HINT_GENERATION"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-08",
+        "type": "WP_RESPONSIBILITY_TRACEABILITY"
+      },
+      {
+        "mapping": "G-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+        "key": "G04-FINAL-09",
+        "type": "DOCKED_OVERLAY_BROWSER_VALIDATION"
+      },
+      {
+        "mapping": "G-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "key": "G05-FINAL-04",
+        "type": "PAUSE_STOP_CANCEL"
+      },
+      {
+        "mapping": "G-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+        "key": "G05-FINAL-07",
+        "type": "CROSS_WP_RESPONSIBILITY"
+      },
+      {
+        "mapping": "G-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "key": "G06-FINAL-01",
+        "type": "SHARED_COMPONENT_IMPLEMENTATION"
+      },
+      {
+        "mapping": "G-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "key": "G06-FINAL-03",
+        "type": "FONT_SCALE_AUTHORIZATION"
+      },
+      {
+        "mapping": "G-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "key": "G06-FINAL-04",
+        "type": "WP_TRACEABILITY"
+      },
+      {
+        "mapping": "G-06",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-06-20261226.json",
+        "key": "G06-FINAL-05",
+        "type": "SPACING_TOKEN_CONSUMPTION"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-01",
+        "type": "SEARCH_QUALIFICATION_CONTEXT"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-02",
+        "type": "KNOWLEDGE_RESULT_IDENTITY_AND_OPEN"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-03",
+        "type": "SEARCH_PAGINATION"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-04",
+        "type": "NOTIFICATION_CURSOR_EVIDENCE"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-05",
+        "type": "NOTIFICATION_MUTATION_ACTOR_RACE"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-06",
+        "type": "NOTIFICATION_401_PRIVATE_CACHE"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-07",
+        "type": "EVENT_SCOPE"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-08",
+        "type": "H17_IDENTITY_ISOLATION"
+      },
+      {
+        "mapping": "G-07",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-07-20261226.json",
+        "key": "G07-FINAL-09",
+        "type": "STALE_WP_EVIDENCE"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-03",
+        "type": "TOPIC_STATUS_DETAIL"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-04",
+        "type": "DEMO_VS_LIVE"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-07",
+        "type": "HOM002_ENTRY_AND_LOADING"
+      },
+      {
+        "mapping": "H-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+        "key": "H01-FINAL-10",
+        "type": "WP_TRACEABILITY"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-01",
+        "type": "DESIGN_GAP"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-02",
+        "type": "DESIGN_CORRECTION"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-03",
+        "type": "DEMO_UI_SEMANTIC_MISMATCH"
+      },
+      {
+        "mapping": "H-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-02-20261226.json",
+        "key": "H02-FINAL-06",
+        "type": "WP_TRACEABILITY"
+      },
+      {
+        "mapping": "P-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "key": "P-01-FR1",
+        "type": "E2"
+      },
+      {
+        "mapping": "P-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-01-20261226.json",
+        "key": "P-01-FR2",
+        "type": "E2（明确R4基线）/D1（若改体验）"
+      },
+      {
+        "mapping": "P-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-02-20261226.json",
+        "key": "P-02-FR1",
+        "type": "D1/D3 HOLD"
+      },
+      {
+        "mapping": "P-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "key": "P-03-FR1",
+        "type": "E1/E2"
+      },
+      {
+        "mapping": "P-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "key": "P-03-FR2",
+        "type": "E2"
+      },
+      {
+        "mapping": "P-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "key": "P-03-FR4",
+        "type": "E2"
+      },
+      {
+        "mapping": "P-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+        "key": "P-03-FR5",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-02",
+        "type": "U1_EVIDENCE_ACCEPTANCE"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-03",
+        "type": "U0_MULTI_TURN_CLARIFICATION"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-04",
+        "type": "BRIEF_REVISION_LIFECYCLE"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-06",
+        "type": "U2_REJECT_RETURN"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-09",
+        "type": "WP_TRACEABILITY"
+      },
+      {
+        "mapping": "S-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-01-20261226.json",
+        "key": "S01-FINAL-10",
+        "type": "MAPPING_EDGE_CORRECTION"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-01",
+        "type": "OWNER_ISOLATION"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-02",
+        "type": "CURRENT_PRODUCTION_NEGATIVE_CASES"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-03",
+        "type": "ACTIVE_LIFECYCLE_GUARD"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-07",
+        "type": "DATABASE_ROLE_VS_USER_MEMBERSHIP"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-08",
+        "type": "MAPPING_EDGE_CORRECTION"
+      },
+      {
+        "mapping": "S-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-02-20261226.json",
+        "key": "S02-FINAL-09",
+        "type": "WP_TRACEABILITY"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-01",
+        "type": "MAPPING_WP_TRACEABILITY"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-02",
+        "type": "PRODUCTION_REGISTRY_AUTHORITY"
+      },
+      {
+        "mapping": "S-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+        "key": "S03-FINAL-09",
+        "type": "CONTEXT_EDGES"
+      },
+      {
+        "mapping": "S-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "key": "S04-F01",
+        "type": "E3"
+      },
+      {
+        "mapping": "S-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+        "key": "S04-F03",
+        "type": "E2"
+      },
+      {
+        "mapping": "W-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "key": "W-01-FR1",
+        "type": "D1/D2"
+      },
+      {
+        "mapping": "W-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "key": "W-01-FR2",
+        "type": "E5"
+      },
+      {
+        "mapping": "W-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-01-20261226.json",
+        "key": "W-01-FR3",
+        "type": "D3/E5"
+      },
+      {
+        "mapping": "W-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-02-20261226.json",
+        "key": "W-02-FR1",
+        "type": "E2/E5"
+      },
+      {
+        "mapping": "W-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-03-20261226.json",
+        "key": "W-03-FR4",
+        "type": "E5"
+      },
+      {
+        "mapping": "W-05",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-05-20261226.json",
+        "key": "W-05-FR2",
+        "type": "E5"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-01",
+        "type": "LIVE_RELATION_TIME_STAGE"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-02",
+        "type": "PER_EDGE_EVIDENCE_IDENTITY"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-03",
+        "type": "RELATION_DETAIL"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-04",
+        "type": "H13_INSIGHT_GRAPH"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-05",
+        "type": "SEARCH_RUNTIME_CONTEXT"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-06",
+        "type": "WP_TRACEABILITY"
+      },
+      {
+        "mapping": "X-01",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-01-20261226.json",
+        "key": "X01-FINAL-08",
+        "type": "X04_BOUNDARY"
+      },
+      {
+        "mapping": "X-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "key": "X02-FINAL-02",
+        "type": "LIMITED_POSITIVE_LIVE_PATH"
+      },
+      {
+        "mapping": "X-02",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-02-20261226.json",
+        "key": "X02-FINAL-06",
+        "type": "MAPPING_EDGE_CORRECTION"
+      },
+      {
+        "mapping": "X-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "key": "X03-FINAL-01",
+        "type": "OWNER_ONLY_APP_CONTROL"
+      },
+      {
+        "mapping": "X-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-03-20261226.json",
+        "key": "X03-FINAL-06",
+        "type": "CROSS_MAPPING_RESPONSIBILITY"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-01",
+        "type": "SAFE_BASE_IMPLEMENTATION"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-02",
+        "type": "PRODUCTION_DATA_HOLD"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-03",
+        "type": "S5_ORIGINAL_IMAGE"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-04",
+        "type": "CAPABILITY_MAPPING"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-05",
+        "type": "CROSS_MAPPING"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-06",
+        "type": "TOPIC_BINDING"
+      },
+      {
+        "mapping": "X-04",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-X-04-20261226.json",
+        "key": "X04-FINAL-07",
+        "type": "TEST_COVERAGE"
+      },
+      {
+        "mapping": "M5-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "key": "M5-03-finding-1",
+        "type": "E3"
+      },
+      {
+        "mapping": "M5-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "key": "M5-03-finding-2",
+        "type": "E3/E5"
+      },
+      {
+        "mapping": "M5-03",
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-M5-03-20261226.json",
+        "key": "M5-03-finding-4",
+        "type": "解除"
+      }
+    ],
+    "remaining_clause_review_rule": "80条新增引用的未入组分句逐项检查；9个未命中精确WP证据文件名按报告实际路径补查；45历史登记逐行核覆盖，不使用报告词汇近似作为因果结案。先处理95未归并条目，再进行本轮复合分句终核及历史行闭合。"
+  }
 }
