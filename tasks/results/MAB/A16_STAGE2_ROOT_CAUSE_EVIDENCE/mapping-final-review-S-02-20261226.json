@@ -1,0 +1,264 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "f0a654ed7385565580a9fa5dbd75ffec44be96a5",
+  "mapping": {
+    "id": "S-02",
+    "title": "User、Project、Owner与ACTIVE Membership",
+    "authoritative_design": "B3 V1.73 §6.1 S-02; SECURITY_ACCESS_CONTRACT §12; PERSISTENCE_BINDING_CONTRACT project/owner scope; B3 §11.5"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-02-20261225.json",
+      "blob_sha": "314714bdf09b06a0dcf69cea195008bb56129b5e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-002-20261226.json",
+      "blob_sha": "a9f2135f14560bf24cb2e1b029c70c29b56a799a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R02-20261226.json",
+      "blob_sha": "603e03096cc118bbd7dbd74e22a0e2f1137ad749"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-008-20261226.json",
+      "blob_sha": "e0e6c5c7212d8a20236ba812baa814ade140a380"
+    },
+    {
+      "path": "apps/web/app/api/studio/projects/route.ts",
+      "blob_sha": "fce4a26173e52de66e541057a7b6666435311e27"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "tests/data-production/studio-asset-repository.integration.mjs",
+      "blob_sha": ""
+    },
+    {
+      "path": "tests/unit/studio-director-project-binding.test.ts",
+      "blob_sha": ""
+    },
+    {
+      "path": "supabase/migrations/20261223122000_stc06_cloud_control_runtime_membership.sql",
+      "blob_sha": ""
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "STD-002",
+      "STD-R02"
+    ],
+    "context_or_dependency_ids": [
+      "GL-014",
+      "PER-011",
+      "STD-003",
+      "STD-008",
+      "STD-001",
+      "STD-005",
+      "STD-007",
+      "STD-010",
+      "STD-B01",
+      "STD-B04",
+      "STD-B06",
+      "STD-R04",
+      "STD-R06",
+      "STD-R15",
+      "ADM-018",
+      "ADM-021",
+      "XWK-014",
+      "XWK-016"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "KEEP_IMPLEMENTED_NO_NEW_TASK",
+        "capabilities": [
+          "STD-002"
+        ],
+        "finding": "Project context baseline is implemented; no new WP inferred."
+      },
+      {
+        "wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+        "capabilities": [
+          "STD-R02"
+        ],
+        "finding": "Project-scoped research read exists, but full ACTIVE Membership/coverage scope and unique WP not established."
+      },
+      {
+        "wp": "WP-G7-02/03",
+        "capabilities": [],
+        "finding": "Identity/Principal/Membership/Grant/RLS governance is shared supporting responsibility, not a unique functional S-02 WP."
+      },
+      {
+        "wp": "WP-G1-04",
+        "capabilities": [
+          "STD-008"
+        ],
+        "finding": "STD-008 pause/stop/resume is direct S-03, S-02 context only."
+      }
+    ],
+    "correction": "Older S-02 report text says three direct capability edges; current V1.73 crosswalk and A16 follow-on show exactly two: STD-002 and STD-R02. STD-008 belongs S-03."
+  },
+  "current_code_facts": [
+    "GET/POST/PATCH /api/studio/projects require server Session; owner_user_id is derived inside signed DB transaction, never from request body.",
+    "listProjects filters owner_user_id=control.current_app_user_id(); createProject uses transaction actor; updateProjectTitle filters project_id and actor.",
+    "listProjects returns lifecycle_status; general listAssets/project-scoped asset reads and updateProjectTitle do not uniformly add ACTIVE lifecycle guard. DirectorPlan creation has a separate ACTIVE check. Full affected endpoint matrix is not complete.",
+    "The cloud_control role SET membership migration concerns PostgreSQL database role membership, not user ProjectMembership; do not conflate them."
+  ],
+  "production_sql_snapshot": {
+    "project_name": "mohen-cloud",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "checked_date": "2026-12-26",
+    "audit_connection": {
+      "session_user": "postgres",
+      "current_user": "postgres",
+      "note": "Supabase administrative read-only SQL connection, not the Vercel app role."
+    },
+    "studio_projects": {
+      "rows": 44,
+      "rls_enabled": true,
+      "force_rls": false,
+      "policies": [
+        {
+          "name": "studio_project_owner",
+          "command": "ALL",
+          "roles": [
+            "mohen_app_runtime"
+          ],
+          "using": "owner_user_id = control.current_app_user_id()",
+          "with_check": "owner_user_id = control.current_app_user_id()"
+        }
+      ],
+      "runtime_grants": [
+        "INSERT",
+        "SELECT"
+      ]
+    },
+    "identity_project_memberships": {
+      "rows": 0,
+      "rls_enabled": true,
+      "force_rls": false,
+      "policies": [
+        {
+          "name": "project_memberships_admin_read",
+          "command": "SELECT",
+          "roles": [
+            "public"
+          ]
+        }
+      ],
+      "runtime_grants": [
+        "SELECT"
+      ]
+    },
+    "identity_governance_grants": {
+      "rows": 0,
+      "rls_enabled": true,
+      "force_rls": false,
+      "policies": [
+        {
+          "name": "governance_grants_admin_read",
+          "command": "SELECT",
+          "roles": [
+            "public"
+          ]
+        }
+      ],
+      "runtime_grants": [
+        "SELECT"
+      ]
+    },
+    "runtime_role": {
+      "exists": true,
+      "grants_on_studio_projects": [
+        "INSERT",
+        "SELECT"
+      ],
+      "is_member_of_mohen_cloud_control": false
+    },
+    "limits": [
+      "Actual Vercel DATABASE_URL role is not observable from the administrative SQL connection.",
+      "updateProjectTitle executes UPDATE, but mohen_app_runtime currently has no UPDATE grant; if this is the deployed role, rename will fail. Do not assert that without deployed role identity.",
+      "Membership rows are zero at this snapshot; contract permits verified minimal Owner-only path while Membership is not active."
+    ]
+  },
+  "findings": [
+    {
+      "id": "S02-FINAL-01",
+      "type": "OWNER_ISOLATION",
+      "status": "SOURCE_AND_RLS_POLICY_VERIFIED_LIMITED",
+      "detail": "Owner is server-session-derived; project list/create/title update filter actor; studio.projects has RLS owner policy for mohen_app_runtime. This is not proof the Vercel app uses that role or that every Project/Asset route is isolated."
+    },
+    {
+      "id": "S02-FINAL-02",
+      "type": "CURRENT_PRODUCTION_NEGATIVE_CASES",
+      "status": "NOT_VERIFIED",
+      "detail": "No fresh production browser/API matrix for anonymous, cross-Owner, non-ACTIVE membership, revoked membership, disabled Project and project switching. Existing integration tests are isolated DB specifications."
+    },
+    {
+      "id": "S02-FINAL-03",
+      "type": "ACTIVE_LIFECYCLE_GUARD",
+      "status": "CONFIRMED_SHARED_PATH_GAP_PENDING_FULL_SCOPE",
+      "detail": "Project lifecycle_status is returned but general asset reads/writes do not uniformly enforce ACTIVE; DirectorPlan has its own check. Need exact endpoint enumeration before expanding this to all operations."
+    },
+    {
+      "id": "S02-FINAL-04",
+      "type": "PROJECT_MEMBERSHIP",
+      "status": "NO_ACTIVE_MEMBERSHIP_ROWS",
+      "detail": "identity.project_memberships currently has 0 rows and only SELECT grants/policy; full active Membership flow not demonstrated. This does not prohibit the existing minimum Owner-only path."
+    },
+    {
+      "id": "S02-FINAL-05",
+      "type": "GOVERNANCE_GRANT",
+      "status": "NO_ACTIVE_GRANT_ROWS",
+      "detail": "identity.governance_grants currently has 0 rows; Operator/Reviewer role alone is not ProjectMembership or scoped GovernanceGrant."
+    },
+    {
+      "id": "S02-FINAL-06",
+      "type": "APPLICATION_ROLE",
+      "status": "NOT_VERIFIED",
+      "detail": "mohen_app_runtime has only INSERT/SELECT on studio.projects and is not a member of mohen_cloud_control; updateProjectTitle uses UPDATE. Actual Vercel DATABASE_URL role unknown, so do not assert live failure or success."
+    },
+    {
+      "id": "S02-FINAL-07",
+      "type": "DATABASE_ROLE_VS_USER_MEMBERSHIP",
+      "status": "CONFIRMED_BOUNDARY",
+      "detail": "2026-12-23 cloud_control role SET membership is PostgreSQL role membership, not user ProjectMembership."
+    },
+    {
+      "id": "S02-FINAL-08",
+      "type": "MAPPING_EDGE_CORRECTION",
+      "status": "CONFIRMED",
+      "detail": "S-02 has exactly two direct edges: STD-002 and STD-R02. STD-008 is direct S-03/WP-G1-04 and only S-02 context."
+    },
+    {
+      "id": "S02-FINAL-09",
+      "type": "WP_TRACEABILITY",
+      "status": "PARTIAL",
+      "detail": "STD-002 is inherited/implemented no new task; STD-R02 primary WP remains unverified class5 scope. WP-G7-02/03 provide identity governance, not a unique S-02 functional WP."
+    }
+  ],
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "S-02 Owner-only default and optional Membership/Grant model are defined; no new design gap confirmed.",
+    "engineering": "Owner-only path is implemented; shared ACTIVE lifecycle guard is not uniform; actual application role and full production negative cases remain unverified.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "READ_ONLY_SQL_ONLY",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue S-03 Mapping independent terminal review. Keep Owner-only minimum path; do not create Membership schema or writes in A16."
+}
