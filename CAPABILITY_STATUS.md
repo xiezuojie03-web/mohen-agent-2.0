@@ -162,3 +162,6 @@
 
 
 - **A16 ADM-012（2026-12-26，main `cc49e136`）：** V1.122 §10.6.213；242/308（233详细、9待补叙述、66待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。ADM-012为D4设计依据部分覆盖＋E部分实现：当前Admin详情API只返回单行raw payload与简化GateAudit，UI显示raw JSON；缺正式D/L/G对象的Source/RawItem/ReadUnit/Evidence/Claim/Relation/Rights/Dependency聚合。Studio私有AssetRevision Inspector不能替代正式知识详情。生产数据关系覆盖不均，真实Operator E2E未验证。A线AssetDetail字段级合同及独立复核通过前不得进入B线。直接Mapping A-02，依赖C-04；WP主责NOT_VERIFIED。下一ADM-026。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-012-20261226.json`。
+
+
+- **A16 ADM-026（2026-12-26，main `052be8e0`）：** V1.123 §10.6.214；243/308（234详细、9待补叙述、65待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。B3三层运行观察设计完整；FE/BE部分实现：运行页只显示ProductionRun汇总；jobs API仅返回50条基本字段且未接入UI；逐条异常/失败/HOLD诊断、Runner/Receipt关联和迁移版本差异投影缺失。生产154条Run中68条DB状态RUNNING且全部无结束时间/metadata，67条无current_stage；不代表Runner进程仍存活。生产迁移账本65行，仓库99个时间戳SQL版本，历史版本差异待对账，不可按数量判未应用。未接入Provider/Runner/Storage/WATCH继续HOLD。直接Mapping A-01，依赖G-04/G-05；WP主责NOT_VERIFIED。下一ADM-029。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-026-20261226.json`。
