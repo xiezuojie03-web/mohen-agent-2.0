@@ -1,0 +1,148 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "c6733bd4fa801156d9dc8eb2e16c6ca9f506c248",
+  "capability": {
+    "id": "STD-R09",
+    "name": "证据追溯",
+    "user_outcome": "用户从一条研究观察或ClaimRevision出发，能辨认支持/反驳/语境化关系，逐层回到精确Evidence、ReadUnit/ReadRun、原文定位/Quote、SourceVersion/RawItem/Source，并核对版本、资格与权利；缺链时明确呈现缺口。"
+  },
+  "verdict": "E_PRIVATE_CANDIDATE_EVIDENCE_TRACE_READ_API_AND_STUDIO_CLICKTHROUGH_MISSING",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_WRITE_BRIDGE_EXISTS",
+    "E_PRIVATE_READ_API_MISSING",
+    "E_FE_CLICKTHROUGH_MISSING",
+    "DATA_RELATION_TABLES_EXIST",
+    "G5_PUBLISHED_LINEAGE_CORRECTLY_SEPARATE",
+    "PRODUCTION_TRACE_NOT_VERIFIED",
+    "WP_SCOPE_TRACE_UNVERIFIED"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§3.3",
+      "§5.1",
+      "§5.2",
+      "§19.5.6",
+      "§19.7.4—§19.7.10"
+    ],
+    "conclusion": "设计依据完整。B3已规定ReadUnitEvidenceLink与ClaimRevision-Evidence关系分层、supports/contradicts/contextualizes、有序片段定位、quote/locator快照、版本修订、来源声音/不确定性、权利与G1/G2重核、Owner/Project隔离、Studio回溯面板及点击回到STD-R08原件定位。私有候选UNASSESSED与G5发布指针严格分离。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "M5-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "adjudicated_owner": "UNVERIFIED_CLASS5_WP_SCOPE",
+    "finding": "G1 32项覆盖报告没有STD-R09；WP-G1-05/06/07的正式能力范围分别是STD-B03/R13、STD-R01/R14、STD-R10/R12/R15/R16，均未把STD-R09列为唯一主责。第一阶段步骤1.4报告已准入私有候选证据只读回溯API与Studio交互，但未证明它已被某个当前WP唯一承接。"
+  },
+  "implementation_review": {
+    "evidence_bridge": {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "finding": "仅提供linkReading/linkClaim写方法；linkReading核验原件字节、UTF-8 byte range、quote/hash、SourceVersion/RawItem并以HMAC Attestation写read_unit_evidence_links；linkClaim绑定精确ClaimRevision与supports/contradicts/contextualizes。没有私有候选Evidence读取/遍历方法。"
+    },
+    "schema": {
+      "path": "supabase/migrations/20261102145410_mab_m2_evidence_bridge.sql",
+      "blob_sha": "2026eee38c139d2befc22904e12b7d1726b1a65f",
+      "finding": "既有read_unit_evidence_links与world.claim_evidence_links可承载候选证据和精确claim_revision_id关系；bind_private_read_evidence/bind_private_claim_evidence为受限写函数。Migration不等于当前生产已部署或历史178条已回填。"
+    },
+    "lineage_read": {
+      "path": "packages/data-access/src/lineage-read-repository.mjs",
+      "blob_sha": "48a29a8e45e06256e470d350d447e54e1acc77e4",
+      "finding": "只从G5 PASS的read_model.evidence_pointers开始；不查询私有UNASSESSED候选Evidence/ReadUnit/ReadRun链。其G5范围隔离是正确边界，不能扩权替代Studio私有查询。"
+    },
+    "research_read": {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "finding": "可从Owner Project读取已有ReadUnit及其evidence refs并生成reading_note候选，snapshot含read_unit_refs/evidence_refs；这不是按ClaimRevision读取完整关系链的API。"
+    },
+    "research_read_route": {
+      "path": "apps/web/app/api/studio/research-read/route.ts",
+      "blob_sha": "eced1a98e9b53e3d9787fe58fb59cbcd9d75d444",
+      "finding": "POST仅按project_id调用readStudioResearchProject；没有ClaimRevision/ Evidence/ ReadUnit定位回溯查询接口。"
+    },
+    "asset_route": {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "finding": "references=1返回Studio AssetRevision引用报告，不是read_unit_evidence_links与claim_evidence_links的私有证据链查询。"
+    },
+    "studio_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "材料卡/认识面板仅显示material.sourceRef文字、证据来源文本及泛化反证/限制提示；未把ClaimRevision/Evidence Link做成可点击对象，不能逐层展开支持/反驳/语境化、ReadUnit/ReadRun、Locator/Quote/SourceVersion/RawItem/Source并跳转到STD-R08定位。loadProjectMaterials只把materials放入Agent材料上下文，未将snapshot链路投影为用户可操作视图。"
+    },
+    "no_private_query_route": "当前apps/web/app/api/studio下没有私有候选Evidence/ClaimRevision lineage读取端点；现有lineage-read仅G5发布指针。"
+  },
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+    "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+    "conclusion": "既有生产回执证明Studio资产/reading_note列表、引用报告接口可用，部分reading_note引用private_original/source_read_unit且source_version/raw_item依赖可解析；但该样本verified_original_bindings=0，revision_check未验证，display动作因RIGHT_NOT_ALLOWED阻断。它不证明私有候选Evidence到ClaimRevision再回到原件Locator的完整可读链。Batch06 Browser Summary也只证明材料抽屉、九动作权利视图和观察/集合保存，不证明证据回溯链。"
+  },
+  "historical_data_boundary": {
+    "prior_observation": "第四步/步骤1.4历史记录曾观察178条material_evidence中仅11条具备source_version_id/raw_item_id/reading_unit_id完整关联，其余167条缺关联、另1条Source ID冲突。",
+    "treatment": "该数字是历史生产快照，不冒充2026-12-26最新查询；不推断其余记录损坏/无效，不自动回填、不删除、不改变G5发布模型。"
+  },
+  "verification_limits": {
+    "actions_this_turn": "只读检查当前main源码、B3、关系Migration、准入报告和既有生产回执；未运行测试/E2E、未登录浏览器、未查询/写入生产数据库、未执行Gate/部署或生产回填。",
+    "tests": "NOT_RUN；既有测试源码不等于本轮执行。",
+    "production": "继承Batch06只读/生产回执；没有新增生产验证。",
+    "conclusion": "当前代码明确证明写桥存在但私有回溯读API与Studio点击链缺失；真实Owner从ClaimRevision点击到原件Locator仍NOT_VERIFIED。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§19.5.6、§19.7.4—§19.7.10"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十批1项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "dead135b00141eaf70086c5a3e5bd00db9d2296b",
+      "locator": "§3—§5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "§2—§3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md",
+      "blob_sha": "b10a462b1b9c4f249902c6ec4aeaf7548bc84bc6",
+      "locator": "§2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+      "blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325",
+      "locator": "§2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十九批1项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "7ebc6c3180e9e9d830be5398d4f5fa20e245b4c3",
+      "locator": "§4.1—§4.2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+      "locator": "assetReadback references/dependencies and rights boundary"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+      "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568",
+      "locator": "drawer/rightsView/observationSave/collectionSave"
+    }
+  ]
+}
