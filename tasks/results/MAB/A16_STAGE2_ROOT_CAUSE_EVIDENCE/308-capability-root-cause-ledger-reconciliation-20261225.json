@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 64,
+    "remaining_capabilities": 63,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 126,
-    "total_adjudicated_count_reported": 244,
-    "total_adjudicated_with_retrievable_detailed_decision": 235,
-    "next_capability_id": "ADM-031",
+    "a16_new_root_cause_adjudications": 127,
+    "total_adjudicated_count_reported": 245,
+    "total_adjudicated_with_retrievable_detailed_decision": 236,
+    "next_capability_id": "ADM-001",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7093,11 +7093,34 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V1_73_MAPPING_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "A-03; C-04",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "B3 V1.42第3.4节A-03、第3.7节C-04及Admin/API/SECURITY合同已明确运营审核与独立知识Gate分离；当前Reviewer/Gate真实独立签核与Studio发布链未闭合，属于工程/生产接线差异，不构成设计依据缺项。设计依据完整。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73 A-03/C-04与SECURITY_ACCESS_CONTRACT §14.1/§14.3已完整定义ReviewerDecision、专业GateDecision和Operator发布分离；普通Reviewer/Publisher可按政策由同一非作者管理人员分别承担，专业Gate必须独立签发。未发现D类设计缺口。",
+      "current_strategy_code_locator": "REVIEWER_AND_GATE_PATHS_SEPARATE; FORMAL_DECIDE_AND_PUBLISH_RECHECK_G5_BUT_DO_NOT_ENFORCE_GATE_SIGNER_DISTINCT_FROM_REVIEWER_OR_PUBLISHER; LEGACY_REVIEWER_PATH_SEPARATE; FORMAL_AUDIT_OPERATOR_ID_ROLE_LABEL_AMBIGUOUS",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DESIGN_COMPLETE_ENGINEERING_PROFESSIONAL_GATE_INDEPENDENCE_GUARD_GAP_WITH_NO_CURRENT_COLLISION_AND_PRODUCTION_E2E_HOLD",
+        "root_cause_type": "E_FORMAL_PUBLICATION_CHAIN_MISSING_GATE_ACTOR_SEPARATION_CHECK",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-031-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "A-03",
+          "C-04"
+        ],
+        "context_or_dependency_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-03",
+          "C-04"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      }
     },
     {
       "order": 237,
@@ -8130,7 +8153,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-031",
     "ADM-001",
     "ADM-002",
     "ADM-003",
