@@ -1,0 +1,306 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "dc2ff96772c673071e1066f36c222acbc1b55367",
+  "mapping": {
+    "id": "X-04",
+    "title": "EXP历史空间证据S1—S5（单一SpatialSurface）",
+    "authoritative_design": "B3 V1.73 §6.1 X-04; §11.4; DATA_CONTRACT §7; API_TOOL_CONTRACT §11.4; PERSISTENCE_BINDING_CONTRACT §7.1; SECURITY_ACCESS_CONTRACT §13.3"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-04-20261225.json",
+      "blob_sha": "cddb0ea4bb25a9d1954dee0600e2937763c3e5c9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-029-20261226.json",
+      "blob_sha": "c723e0b2609771e6adfb4864d6957582f35afd49"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "packages/data-access/src/historical-space-evidence-repository.mjs",
+      "blob_sha": "ac6a24c522a231838e02b7d6fce70d7095c6ddbb"
+    },
+    {
+      "path": "apps/web/lib/spatial-evidence-view.ts",
+      "blob_sha": "28f23d834ecf88392e6a533e2304115097713c8c"
+    },
+    {
+      "path": "tests/e2e/stc02-explore-spatial-evidence.spec.ts",
+      "blob_sha": "215e5f219afad8aac0c1694b93fdb26c53b656a6"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "EXP-029"
+    ],
+    "context_or_dependency_ids": [
+      "EXP-028",
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "KNO-018",
+      "STD-I04"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G5-03",
+        "capabilities": [
+          "EXP-029"
+        ],
+        "role": "唯一直接能力主责；单一SpatialSurface下S1—S5五种条件式呈现子型。"
+      },
+      {
+        "wp": "WP-G5-01",
+        "capabilities": [
+          "EXP-006"
+        ],
+        "role": "EXP-006时空舞台集成唯一主责；X-01直接、X-04上下文，不重复计入X-04。"
+      },
+      {
+        "wp": null,
+        "capabilities": [
+          "EXP-007",
+          "EXP-008"
+        ],
+        "role": "Class7 KEEP_UNVERIFIED_NO_NEW_TASK，无直接Mapping/WP；X-04 S1—S5不能推定其能力级关系。"
+      }
+    ],
+    "note": "S1—S5是同一SpatialSurface的五种条件呈现，不是五项能力、五个Mapping、五个API或五张物理表。"
+  },
+  "current_code_facts": [
+    "API-018 requires authenticated session and returns private,no-store; it calls controlled read_historical_space_evidence plus parent relation/time summary.",
+    "ExploreWorkbench uses spatialEvidenceUrl(origin.topicKey); only explicit origin.topicKey is passed, and the endpoint filters by it. The old no-topic bug is corrected; no topic is silently inferred from liveQuery.",
+    "ExploreWorkbench passes visuals=[] to ExploreSpatialPanel, so S5 original-image card is not rendered.",
+    "Repository and ViewModel always set geometryRenderable=false; textual_position remains TEXTUAL_POSITION_ONLY; spatialRelation remains RELATION_ONLY_NOT_GEOMETRY; missing method_ref/valid_extent/control_basis/spatial_reference/epistemic_status/rights_and_qualification_refs/claim_provenance are explicit.",
+    "SpatialEvidencePanel renders loading, NO_SPATIAL_CLAIMS, CLAIMS_PRESENT_UNVERIFIED, login_required and service_unavailable; it does not render geometry.",
+    "Controlled function world.read_historical_space_evidence(text) is SECURITY DEFINER owned by postgres, SET search_path=pg_catalog, EXECUTE granted only to postgres and mohen_app_runtime; mohen_app_runtime has world schema USAGE and function EXECUTE but no direct SELECT on claims/evidence tables."
+  ],
+  "production_sql_snapshot": {
+    "project_name": "mohen-cloud",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "checked_date": "2026-12-26",
+    "audit_connection": {
+      "session_user": "postgres",
+      "current_user": "postgres",
+      "note": "Administrative read-only audit connection, not application connection."
+    },
+    "extensions": [],
+    "claims": {
+      "table": "world.historical_space_claims",
+      "count": 0,
+      "rls_enabled": true,
+      "force_rls": false
+    },
+    "claim_evidence": {
+      "table": "world.historical_space_claim_evidence",
+      "count": 0,
+      "rls_enabled": true,
+      "force_rls": true
+    },
+    "coverage_global": {
+      "claimCount": 0,
+      "evidenceLinkCount": 0,
+      "geometryClaimCount": 0,
+      "spatiallyApplicableEvidenceCount": 0,
+      "textualSpatialEntityCount": 0,
+      "postgisInstalled": false
+    },
+    "coverage_topic_home_water_city": {
+      "claimCount": 0,
+      "evidenceLinkCount": 0,
+      "geometryClaimCount": 0,
+      "spatiallyApplicableEvidenceCount": 0,
+      "textualSpatialEntityCount": 0,
+      "postgisInstalled": false
+    },
+    "read_function": {
+      "exists": true,
+      "security_definer": true,
+      "owner": "postgres",
+      "search_path": "pg_catalog",
+      "execute_granted_to": [
+        "postgres",
+        "mohen_app_runtime"
+      ]
+    },
+    "runtime_privileges": {
+      "world_schema_usage": true,
+      "claims_select": false,
+      "claim_evidence_select": false
+    },
+    "interpretation": "No production historical spatial claim or evidence link exists; no PostGIS. The controlled function returns raw rights metadata and qualification NOT_VERIFIED, marks geometry non-renderable, and is the only runtime access path. This is a deliberate fail-closed baseline, not proof of spatial reconstruction."
+  },
+  "sub_responsibilities": [
+    {
+      "id": "X04-SR01",
+      "status": "BLOCKED_REAL_DATA",
+      "detail": "S1 global registration requires full-map control basis, spatial reference, method version, valid extent, accuracy/error evidence and professional validation; production claims/control data absent."
+    },
+    {
+      "id": "X04-SR02",
+      "status": "BLOCKED_REAL_DATA",
+      "detail": "S2 local registration requires local control basis and valid window; no real local control data."
+    },
+    {
+      "id": "X04-SR03",
+      "status": "BLOCKED_REAL_DATA",
+      "detail": "S3 historical anchor association requires stable anchor, source/version, relation type/direction and evidence; no coordinate transformation implied."
+    },
+    {
+      "id": "X04-SR04",
+      "status": "BLOCKED_REAL_DATA",
+      "detail": "S4 interpretive spatial reconstruction requires method, time scope, evidence, uncertainty/counterexample disclosure and professional responsibility; none exists in production."
+    },
+    {
+      "id": "X04-SR05",
+      "status": "DESIGN_DEFINED_LIVE_PRESENTATION_NOT_CONNECTED",
+      "detail": "S5 requires original image/source identity/version/locator/map-sheet extent and display/use rights; API raw rights are unevaluated, qualification NOT_VERIFIED, Workbench passes visuals=[] and no original-image card is rendered."
+    },
+    {
+      "id": "X04-SR06",
+      "status": "DESIGN_DEFINED",
+      "detail": "S1—S5 are conditional presentation subtypes of one SpatialSurface."
+    },
+    {
+      "id": "X04-SR07",
+      "status": "SCHEMA_AND_READ_MODEL_PRESENT_EMPTY",
+      "detail": "H1/H2 schema and read function join claim/evidence/source/source_version; production claim/link rows are 0."
+    },
+    {
+      "id": "X04-SR08",
+      "status": "RAW_METADATA_ONLY_NOT_VERIFIED",
+      "detail": "spatialApplicabilityStatus RECORDED_NOT_VALIDATED, rightsStatus RAW_RIGHTS_METADATA_NOT_EVALUATED, qualificationStatus NOT_VERIFIED."
+    },
+    {
+      "id": "X04-SR09",
+      "status": "FAIL_CLOSED_IMPLEMENTED",
+      "detail": "geometryRenderable=false; textual position and spatial relation remain distinct from geometry; missing physical fields are explicit."
+    },
+    {
+      "id": "X04-SR10",
+      "status": "CONNECTED_READ_ONLY",
+      "detail": "API-018 requires authenticated Session, uses signed DB session token and controlled read function, returns private/no-store."
+    },
+    {
+      "id": "X04-SR11",
+      "status": "TOPIC_ISOLATION_CORRECTED",
+      "detail": "Workbench passes explicit origin.topicKey; Batch14 production browser verified topic=home-water-city and no-topic global marker. It does not infer topic from liveQuery."
+    },
+    {
+      "id": "X04-SR12",
+      "status": "CONNECTED_BASE_SAFE_STATES",
+      "detail": "Panel renders loading, no claims, claims unverified, login required and service unavailable without rendering geometry."
+    },
+    {
+      "id": "X04-SR13",
+      "status": "S5_NOT_CONNECTED",
+      "detail": "API-018 returns summary.visuals, but Workbench passes visuals=[]; no original image card."
+    },
+    {
+      "id": "X04-SR14",
+      "status": "CONTROLLED_RUNTIME_READ_FUNCTION",
+      "detail": "mohen_app_runtime has world USAGE and EXECUTE on read function but no direct SELECT on claim/evidence tables; function search_path pinned pg_catalog."
+    },
+    {
+      "id": "X04-SR15",
+      "status": "KEEP_UNVERIFIED_NO_MAPPING",
+      "detail": "EXP-007/EXP-008 have no direct capability Mapping/WP; do not infer from X04."
+    }
+  ],
+  "findings": [
+    {
+      "id": "X04-FINAL-01",
+      "type": "SAFE_BASE_IMPLEMENTATION",
+      "status": "CONFIRMED",
+      "detail": "API-018, controlled read function, SpatialEvidencePanel and fail-closed geometry/status mapping exist."
+    },
+    {
+      "id": "X04-FINAL-02",
+      "type": "PRODUCTION_DATA_HOLD",
+      "status": "CONFIRMED_H18",
+      "detail": "Current production has 0 claims, 0 evidence links, 0 spatial applicability, no geometry claims and no PostGIS; S1-S4 remain blocked by real-data/method gates."
+    },
+    {
+      "id": "X04-FINAL-03",
+      "type": "S5_ORIGINAL_IMAGE",
+      "status": "NOT_CONNECTED_HOLD",
+      "detail": "S5 design gates exist, but visuals=[] and raw rights/qualification are unevaluated; do not display original image."
+    },
+    {
+      "id": "X04-FINAL-04",
+      "type": "CAPABILITY_MAPPING",
+      "status": "KEEP_UNVERIFIED",
+      "detail": "EXP-007/008 have no direct Mapping/WP; X04 does not create their edge."
+    },
+    {
+      "id": "X04-FINAL-05",
+      "type": "CROSS_MAPPING",
+      "status": "RECONCILED",
+      "detail": "EXP-006 is direct X-01 and context X-04; WP-G5-01 owns stage integration. EXP-029 is the sole X-04 direct capability and WP-G5-03 owner."
+    },
+    {
+      "id": "X04-FINAL-06",
+      "type": "TOPIC_BINDING",
+      "status": "CORRECTED_AND_PRODUCTION_VERIFIED",
+      "detail": "Explicit origin.topicKey filtering works; Batch14 20/20 verified topic isolation, global marker, no geometry and empty state."
+    },
+    {
+      "id": "X04-FINAL-07",
+      "type": "TEST_COVERAGE",
+      "status": "PARTIAL",
+      "detail": "Batch14 production browser 20/20 covers honest empty/fail-closed states; current E2E spec only checks unauthenticated 401; no authenticated positive spatial/S5 render because production data is absent."
+    }
+  ],
+  "production_evidence": {
+    "batch14": {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "result": "20/20 production browser checks: explicit topic=home-water-city, no-topic global marker, zero geometry, empty state and fail-closed behavior."
+    },
+    "current_sql": "2026-12-26 read-only Supabase query confirms zero claims/links/spatially applicable evidence, no PostGIS, controlled function present and runtime least-privilege read path.",
+    "limits": [
+      "No real historical spatial claim/evidence positive sample.",
+      "No S1—S4 registration/reconstruction.",
+      "No S5 original-image card because rights/qualification unevaluated.",
+      "No new browser or production write."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "S1—S5 conditions and safe missing-data expression are design-defined; no new design gap confirmed.",
+    "engineering": "Safe read-only base and fail-closed states connected; S5 presentation not connected by design/rights gate; no new engineering root cause for EXP-029.",
+    "hold": "H-18 remains PARTIAL/BLOCKED_REAL_DATA; no new authorization for PostGIS, GIS services, schema, production backfill or geometry.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "READ_ONLY_SQL_ONLY",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue S-01 Mapping independent terminal review. X-05 is not registered in B3 V1.73 §6.1; formal sequence after X-04 is S-01."
+}
