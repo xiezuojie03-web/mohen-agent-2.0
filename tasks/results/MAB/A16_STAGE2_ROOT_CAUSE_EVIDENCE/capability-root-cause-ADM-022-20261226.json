@@ -1,0 +1,138 @@
+{
+  "audit_id": "A16",
+  "capability_id": "ADM-022",
+  "capability_name": "Owner决策事项",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "40b31db85eccc93579a543d90151c6aa722c9827",
+  "classification": {
+    "previous": "5 设计完整、工程有缺陷",
+    "revised": "4 设计依据部分覆盖",
+    "rationale": "B3 V1.73 and the current Admin governance specification define the Owner queue and generic task action contract, but do not fully specify the semantic discriminator and source-service transition for research_tasks HOLD items. This is a design coverage gap alongside confirmed engineering gaps; it is not a blanket OwnerReleaseConfirmation requirement."
+  },
+  "conclusion": "DESIGN_PARTIAL_COVERAGE_WITH_ENGINEERING_OWNER_QUEUE_FALSE_ATTRIBUTION_AND_NO_OWNER_DECISION_SOURCE_WRITEBACK; PRODUCTION_E2E_NOT_VERIFIED",
+  "root_causes": {
+    "design": [
+      {
+        "id": "D-ADM022-01",
+        "type": "D2",
+        "finding": "B3 §11.6.14 adds every public.research_tasks row with status='hold' to the Owner queue, while §11.6.2 describes Owner queue items as owner_reviews and work_publication_decisions explicitly requiring Owner decisions. The later clause does not define a holdReason/owner_decision_required discriminator or map each hold category to an Owner decision versus Studio/Creator supplementation or Agent reconciliation.",
+        "evidence": [
+          "B3 §11.6.2",
+          "B3 §11.6.3",
+          "B3 §11.6.14",
+          "Admin governance specification §4-§6, §9.3, §9.5"
+        ]
+      },
+      {
+        "id": "D-ADM022-02",
+        "type": "D2",
+        "finding": "The generic task action contract specifies actor, evidence, expectedVersion, idempotency and returned decision/audit/new-state references, but the current Owner queue's research-task actions are not mapped to concrete source-service commands and state transitions. The decision vocabulary implied by UI copy (continue, supplement, terminate) is not defined as an executable contract against ResearchTask state/checkpoint."
+      }
+    ],
+    "engineering": [
+      {
+        "id": "E-ADM022-01",
+        "finding": "projectGovernanceTasks unconditionally routes every public.research_tasks row with status='hold' into the Owner queue. responsibility() then hardcodes who='Owner' and describes the task as waiting for Owner judgment or supplementation. AdminWorkbench labels the summary as matters requiring Owner product/governance decisions. No explicit per-task Owner-decision marker or hold-reason mapping is checked."
+      },
+      {
+        "id": "E-ADM022-02",
+        "finding": "GovernanceTaskActions exposes only generic DISPATCH/OBSERVE/RECEIPT for non-review tasks. It does not expose an Owner-specific decision action for research-task HOLD items. The Admin governance actions route prefilters GET/POST to Operator/Reviewer sessions; an Owner-only session is rejected before the database function can apply its Owner check."
+      },
+      {
+        "id": "E-ADM022-03",
+        "finding": "control.record_governance_action inserts an append-only governance_actions row and does not update the source ResearchTask or create a business decision receipt. p_expected_version is stored but not compared with a source row version. For generic DISPATCH/OBSERVE/RECEIPT it returns RECORDED while explicitly leaving the source state unchanged; this is not completion of an Owner decision."
+      }
+    ],
+    "data": [
+      {
+        "id": "DATA-ADM022-01",
+        "finding": "The connected Supabase project contains control.owner_reviews with 0 rows. Its schema is a D-stage review record (run_id, stage, object_type/object_id, decision enum ACCEPT/DEEPEN/DROP, note, reviewed_at), not a general OwnerDecision entity for arbitrary research-task HOLD items."
+      },
+      {
+        "id": "DATA-ADM022-02",
+        "finding": "The connected database contains 75 research_tasks: 62 done and 13 hold. All 13 HOLD rows have owner_user_id, all 13 have work_id null, and they belong to 3 distinct owner_user_id values. holdReason distribution is 12 research_prerequisites and 1 budget; no owner_decision_required key is present in the HOLD checkpoint key inventory. This establishes that the current projection has 13 source rows to classify, but does not prove each requires a product/governance decision by Owner."
+      },
+      {
+        "id": "DATA-ADM022-03",
+        "finding": "control.work_publication_decisions contains 8 approved and 0 rejected rows; its schema has no explicit Owner-required discriminator. These rows must not be swept into the Owner queue as generic publication decisions. control.governance_actions has 0 rows in the connected database snapshot."
+      }
+    ]
+  },
+  "user_journey_impact": [
+    "The Owner landing panel says that every projected task is waiting for an Owner product/governance decision, which can mislead the user when the underlying hold is a missing research prerequisite or budget state.",
+    "Opening the task exposes generic governance ledger actions, not a source-specific decision or Studio supplementation/resume flow.",
+    "A recorded governance action can appear successful while the ResearchTask remains HOLD; no business receipt proves continuation, supplementation, rejection or termination."
+  ],
+  "evidence": {
+    "github_blob_shas": {
+      "strategy_csv": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+      "b3_v173": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "admin_spec_v15": "aefd99cc4393798436184566b558725686fa6c75",
+      "security_contract": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "admin_workbench": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "governance_task_actions": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
+      "admin_governance_tasks": "2aa6f680d31f068c4d495a4101b1e071475d7633",
+      "governance_actions_route": "5b743beb997aee8a69d5569e4101ff20ecc176e4",
+      "governance_actions_migration": "d3b42b0914013d2a0fdd012df256ca6f1a701963",
+      "classification_standard_before_update": "7fa6c2bd36978be79c9c9994d763fadb5c224de9"
+    },
+    "code_locations": [
+      "apps/web/app/admin/AdminWorkbench.tsx:858-880,1297-1336",
+      "apps/web/lib/admin-governance-tasks.ts:304-355,429-442",
+      "apps/web/app/admin/GovernanceTaskActions.tsx:1-190",
+      "apps/web/app/api/admin/governance/actions/route.ts:20-96",
+      "supabase/migrations/20261211110000_admin_13_quality_rules_and_actions.sql:333-418"
+    ],
+    "design_locations": [
+      "B3 V1.73 §11.6.2-§11.6.4",
+      "B3 V1.73 §11.6.14",
+      "Admin governance specification V1.5 §4-§6, §9.3, §9.5",
+      "SECURITY_ACCESS_CONTRACT §14.3.1"
+    ]
+  },
+  "connected_supabase_observation": {
+    "project_name": "mohen-cloud",
+    "project_id": "fwrhxddcpkibsnmddcfl",
+    "region": "ap-southeast-1",
+    "project_status": "ACTIVE_HEALTHY",
+    "observation_mode": "read_only",
+    "production_mapping": "NOT_VERIFIED; historical A16 authority record identifies this project as a candidate rather than a confirmed production database. Counts below are not represented as production evidence.",
+    "observations": {
+      "control_owner_reviews_rows": 0,
+      "public_research_tasks_total": 75,
+      "public_research_tasks_done": 62,
+      "public_research_tasks_hold": 13,
+      "hold_without_owner_user_id": 0,
+      "hold_without_work_id": 13,
+      "distinct_owner_user_ids_among_hold": 3,
+      "hold_reason_research_prerequisites": 12,
+      "hold_reason_budget": 1,
+      "hold_checkpoints_with_owner_decision_required_key": 0,
+      "control_work_publication_decisions_total": 8,
+      "work_publication_decisions_approved": 8,
+      "work_publication_decisions_rejected": 0,
+      "control_governance_actions_rows": 0,
+      "owner_reviews_rls_enabled": true
+    }
+  },
+  "limitations": [
+    "No authenticated Owner browser session or real production Owner task journey was executed.",
+    "The connected Supabase project is not proven to be the production database; its read-only counts are context only, not production proof.",
+    "No production source write, Owner decision, task resume, task termination, or governance action was generated.",
+    "The historical 85-item trigger state remains NOT_VERIFIED; the 229-item G-class HOLD remains retained and is not changed by this capability audit.",
+    "No precise WP or Mapping primary responsibility is asserted; these remain NOT_VERIFIED pending bidirectional crosswalk."
+  ],
+  "disposition": {
+    "design": "A-line design clarification required: separate explicit Owner decisions from system HOLD, define holdReason-to-responsibility routing and exact source-service action contracts.",
+    "engineering": "B-line remediation basis required after A-line clarification: route Owner-authorized decisions through the correct existing source service; do not treat governance_actions as source-state writeback.",
+    "constraints": [
+      "Do not create a generic OwnerReleaseConfirmation requirement for all publications; Admin spec §9.5 says no current policy trigger is identified.",
+      "Do not create a new OwnerDecision table, migration, RLS/GRANT, or second governance ledger without proving existing source services cannot support the approved semantics and obtaining the required authorization.",
+      "Keep OwnerReview, ResearchTask, ReviewerDecision, GateDecision, Operator publication/revocation and conditional OwnerReleaseConfirmation semantically separate.",
+      "Do not modify product code, database, permissions, production data, deployment or STC-06 implementation during A16."
+    ]
+  },
+  "next_capability": "ADM-023"
+}

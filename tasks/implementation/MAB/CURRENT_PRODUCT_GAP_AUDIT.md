@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.127
+状态版本：V1.130
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.127](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.130](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.127是唯一持续更新的综合报告；§10.6.177—218完成本轮连续裁定并新增ADM-002根因裁定；247/308（238详细、9待补叙述、61待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-003。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
+V1.130是唯一持续更新的综合报告；§10.6.221完成ADM-022根因裁定；250/308（241详细、9待补叙述、58待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-023。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -795,3 +795,14 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - A-01直接Mapping；其他子能力缺口不得并入ADM-010。Operator生产浏览器旅程NOT_VERIFIED。
 - 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json`；综合报告V1.129 §10.6.220。
 - 下一项唯一断点：**ADM-022**（正式母表order 241）。
+
+
+## A16唯一当前断点（2026-12-26｜V1.130）
+
+- **ADM-022｜Owner决策事项：已完成能力级根因裁定。** 结论 `DESIGN_PARTIAL_COVERAGE_WITH_ENGINEERING_OWNER_QUEUE_FALSE_ATTRIBUTION_AND_NO_OWNER_DECISION_SOURCE_WRITEBACK; PRODUCTION_E2E_NOT_VERIFIED`；按当前B3 V1.73与Admin规范，将策略表原第5类校准为第4类“设计依据部分覆盖”。根因不是缺少普遍OwnerReleaseConfirmation，而是所有ResearchTask系统HOLD被无条件标为Owner决策，缺少holdReason责任判别与源服务动作合同；工程层通用动作只写治理账本，没有Owner专用决定与ResearchTask状态写回。
+- 连接Supabase项目只读观察：owner_reviews 0；research_tasks 75（DONE 62/HOLD 13），13项HOLD的holdReason为research_prerequisites 12、budget 1；全部有owner_user_id、无work_id，checkpoint无owner_decision_required；work_publication_decisions 8条均approved；governance_actions 0。**mohen-cloud虽ACTIVE_HEALTHY，但生产数据库映射未确认，以上均不作为生产证据。**
+- 正式策略表ADM-022已按证据更新；七类分类标准统计同步为36/3/0/40/176/15/38。未改产品代码、数据库、权限、部署或生产数据。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-022-20261226.json`；综合报告V1.130 §10.6.221。
+- Mapping精确关系与WP唯一施工责任仍NOT_VERIFIED；85历史触发与229项G类HOLD保持原状态；真实Owner生产浏览器旅程未验证。
+- 累计250/308（241详细、9待补叙述、58待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP与真实用户完整旅程未完成。
+- **下一唯一执行项：ADM-023｜质控与治理规则。** 不重复ADM-022，按正式母表顺序继续。
