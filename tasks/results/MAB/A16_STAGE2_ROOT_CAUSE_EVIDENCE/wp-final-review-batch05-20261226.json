@@ -1,0 +1,558 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "source_head": "764d3e35c4b9cf87fc64510e5041deda47852a2c",
+  "date": "2026-12-26",
+  "scope": "Batch-05 two independent WP review determinations cumulative 13/40",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "tasks/implementation/MAB/PLAN.md",
+      "blob_sha": "53dc039b490f81c27bf9efc83575bff392551bf2"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+      "blob_sha": "3c7844fe6aaba37ac99fe835ba01c72e9ae7a726"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-05.md",
+      "blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-06.md",
+      "blob_sha": "131ccba36b6ce6a51eb2dde0d8aa2d630336cb1b"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "6632ee3c4a4775317b7363d682f2d9e57b5c1314"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "67e656a923db8f40337d90639bd430c7c644ed6a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-03本阶段必做事项复核与第三批闭环报告_20261220_V0.1.md",
+      "blob_sha": "37a183eb8b3584a9ce5ee45eea59196e0c116af9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-06_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "8e2d42265f024779b7a82f1104eaa94cea57d911"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+      "blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-03_结构化委托与U0确认共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "c16034f376f37050dbb6109c58161bd207a07ee2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "ecd436e1d04070dcf19db1957e5ecbcfdf936381"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json",
+      "blob_sha": "e4ddf42f4a810c2d87a72ea344960e00cfd7f095"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_LOCAL_VERIFY_20261223.json",
+      "blob_sha": "4e6fc35a8381533bc2726273919ec30595968dbc"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    },
+    {
+      "path": "apps/web/app/api/studio/knowledge-read/route.ts",
+      "blob_sha": "5644f93237d6683d6cf92f140ea009efea35f4e9"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "apps/web/lib/studio-research-brief.ts",
+      "blob_sha": "203c27709c2fb0616e8b0510226383fdaaa9ccb7"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/knowledge-routing.mjs",
+      "blob_sha": "6346fdbe4eff2c7fe858903acb98421954e395fc"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve-formal.ts",
+      "blob_sha": "d9e4c91f0a48cf402bcfa62e482323b0539828aa"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research-gaps.ts",
+      "blob_sha": "8370bca9f439e86fd82ad04e1fdfe9217d8ce63a"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/material-score.ts",
+      "blob_sha": "3061bc9c911166fb422f455c61c9792df216b530"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/studio-knowledge-read.ts",
+      "blob_sha": "342758c88e7e51a42927093e7d048aeb97cbc4be"
+    },
+    {
+      "path": "apps/web/lib/studio/tool-ledger.ts",
+      "blob_sha": "78ad4ea758ef6690de5afe0ae7dce04cb2ab3e05"
+    },
+    {
+      "path": "apps/web/lib/studio-production.ts",
+      "blob_sha": "fd3eafdac4deb78e1604b0c8114a6b29b74a7aa4"
+    },
+    {
+      "path": "packages/agent-runtime/src/llm.ts",
+      "blob_sha": "a23eca35b3a4372a8f8e2a53ff0babf7f6867441"
+    },
+    {
+      "path": "supabase/migrations/202610280920_research_tasks.sql",
+      "blob_sha": "1facb2b48a7bc5c22eb72acd17d32f5f6e930d60"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R04-20261226.json",
+      "blob_sha": "25fe3c9eef2a596a9aae995e2035a8af14bdbe1a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R05-20261226.json",
+      "blob_sha": "68adfb88e700f93ab99675e8da729a97048d984b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R14-20261226.json",
+      "blob_sha": "4ffbb8ee647352e0aeedef0478233edf24a5fee6"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+      "blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e"
+    }
+  ],
+  "rows": [
+    {
+      "wp": "WP-G1-03",
+      "revisions": "REV-G1-03-01",
+      "primary": [
+        "AST-001",
+        "STD-001",
+        "STD-002",
+        "STD-003",
+        "STD-004",
+        "STD-006",
+        "STD-007",
+        "STD-B01",
+        "STD-B02",
+        "STD-B04",
+        "STD-B05",
+        "STD-B06"
+      ],
+      "card_mapping_refs": [
+        "S-01",
+        "S-02"
+      ],
+      "verdict": "PARTIAL_STRUCTURED_BRIEF_U0_PERSISTENCE_AND_IDEMPOTENCY_VERIFIED_REAL_NATURAL_LANGUAGE_JOURNEY_NOT_CLOSED",
+      "original_disposition": "12主核：4继承核差、STD-007核补充、7定点；P1-02/E-04既有授权接线已发生，不能把旧未授权当当前状态。",
+      "design": "B3 S-01/S-02、§11.5.11.3/7与原定点依据规定精确Brief、约束、U0与同项目真实调用顺序；设计仍需对普通用户的澄清修订、跨Root任务关联以及恢复状态作定点校准；不得创第二Brief真源。",
+      "engineering": "research-tasks接受brief、normalizeResearchBrief及requestHash覆盖字段约束，studio-research先保存不可变Brief和U0，后research_started/CAS运行；StudioWorkbench由持久化回执task_id与draftKey派生U0，编辑失效。全局Host确认仍只传prompt基础字段，未在确认前呈现完整理解与默认约束；任务/项目切换需精确绑定，状态与用户所见进度仍有缺口。",
+      "production": "Batch-05真实API本人成立，peer404/anon401、非法work403、缺question/超预算400；同一项目b62fa88e…任务c43a9519…精确Brief rev1及U0 receipt，六事件Brief→U0→research_started，start/U0各1，重放同Task同Receipt，变更约束同Key409，任务数+1；浏览器重开U0确认、改预算1→2失效、恢复原值恢复旧精确确认。局部证据不能替代A16普通用户由Host发起的两个不同Project/Task，实证澄清未呈现、默认预算16未明示、U0呈现矛盾、等待/重载重复与新项目产生。",
+      "remaining": "保留旧局部U0正负例；自然语言澄清→用户确认结构化Brief和默认约束→同一Project/Root启动→恢复及真实U1未闭；同文本不同任务不一概非法，须验证未知提交同幂等键查询/恢复。工程及设计按已有逐ID和阶段1登记，非重做裁定。",
+      "capability_bridge": [
+        {
+          "id": "AST-001",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "U0_BRIEF_ASSET_REAL_PERSISTENT_RECEIPT_VERIFIED_GENERIC_BRIEF_EDIT_NOT_TASK_CONTRACT",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-001-20261226.json"
+        },
+        {
+          "id": "STD-001",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "S-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "PROJECT_ENTRY_AND_U0_RECEIPT_NARROW_PRODUCTION_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-001-20261226.json"
+        },
+        {
+          "id": "STD-002",
+          "direct": [
+            "S-02"
+          ],
+          "dependency": [
+            "S-01",
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "PROJECT_CONTEXT_PRESENT_CROSS_TASK_AND_ROOT_BINDING_GAP",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-002-20261226.json"
+        },
+        {
+          "id": "STD-003",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "S-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "STATIC_FIVE_STAGE_NAV_PRESENT_JOURNEY_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-003-20261226.json"
+        },
+        {
+          "id": "STD-004",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "SINGLE_CENTRAL_STAGE_AND_GLOBAL_HOST_PRESENT_PARTIAL_RUNTIME",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-004-20261226.json"
+        },
+        {
+          "id": "STD-006",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "G-05",
+            "M5-02",
+            "S-01"
+          ],
+          "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "STD-006",
+              "root_cause_type": "E",
+              "root_cause": "唯一Host真实M5入口已接，22秒中止等待、第二次约35秒完成；重载pending丢失、进度与恢复指引不足。",
+              "chain_ids": [
+                "C01",
+                "C02",
+                "C06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "STD-007",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "S-02",
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "HISTORICAL_DESIGN_PARTIAL_CLOSED_PROGRESS_EVENT_PRESENT_WITH_STATUS_GAPS",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-007-20261226.json"
+        },
+        {
+          "id": "STD-B01",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "S-02"
+          ],
+          "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "STD-B01",
+              "root_cause_type": "E",
+              "root_cause": "Brief v2八字段四约束保存not_specified/system_default；Host确认前未形成可读结构化呈现，U0投影矛盾。",
+              "chain_ids": [
+                "C04",
+                "C05"
+              ]
+            }
+          }
+        },
+        {
+          "id": "STD-B02",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "M5-02",
+            "G-05"
+          ],
+          "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "STD-B02",
+              "root_cause_type": "E",
+              "root_cause": "decision.clarifyQuestion非空但界面未显示；后端理解与用户答复链未闭合。",
+              "chain_ids": [
+                "C03"
+              ]
+            }
+          }
+        },
+        {
+          "id": "STD-B04",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "S-02"
+          ],
+          "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "STD-B04",
+              "root_cause_type": "E",
+              "root_cause": "默认预算16与external_processing=allowed未在确认前明示；实际后续外发资格为false，区分默认约束与当前授权。",
+              "chain_ids": [
+                "C04"
+              ]
+            }
+          }
+        },
+        {
+          "id": "STD-B05",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "S-04"
+          ],
+          "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "STD-B05",
+              "root_cause_type": "E",
+              "root_cause": "不可变research_brief首版保存真源成立；用户修订/确认新版本缺闭环；重载后再次提交形成两个项目/任务，不能据同文一概判所有新项目非法。",
+              "chain_ids": [
+                "C04",
+                "C05"
+              ]
+            }
+          }
+        },
+        {
+          "id": "STD-B06",
+          "direct": [
+            "S-01"
+          ],
+          "dependency": [
+            "S-02",
+            "G-05"
+          ],
+          "prior_root_cause_status": "PRIOR_ADJUDICATION_NARRATIVE_RECONCILED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "STD-B06",
+              "root_cause_type": "E",
+              "root_cause": "两任务真实U0持久化先于research_started，Studio同页却待确认；重载后重复项目/任务各14回执10事件。",
+              "chain_ids": [
+                "C02",
+                "C05",
+                "C06"
+              ]
+            }
+          }
+        }
+      ],
+      "actual_mapping_scope": [
+        "S-03",
+        "S-01",
+        "S-02",
+        "G-04"
+      ],
+      "context": [
+        "G-05",
+        "M5-02",
+        "S-04"
+      ]
+    },
+    {
+      "wp": "WP-G1-06",
+      "revisions": "正式卡无单独REV编号",
+      "primary": [
+        "STD-R01",
+        "STD-R04",
+        "STD-R05",
+        "STD-R06",
+        "STD-R14"
+      ],
+      "card_mapping_refs": [
+        "S-03",
+        "M5-02",
+        "M5-01"
+      ],
+      "verdict": "PARTIAL_QUALIFIED_READ_AND_TYPED_GAP_PROJECTION_DELIVERED_LOCAL_ONLY_AND_GAP_CLOSURE_DEFECTS",
+      "original_disposition": "5定点；独立合格知识检索、计划/内外协作、任务阶段、缺口投影；不建新Gap表，不扩大跨Project共享。旧WP-G1-04五入口授权缺陷已按Batch-01局部修复。",
+      "design": "S-03/M5-01/02、B3 §11.5.11.3/4/7和原定点依据规定合法资格、对象级缺口及关闭重开；R04逐子任务研究计划/依赖可读合同仍不完整；R05外发同意与R06状态归一不掩盖真实执行。",
+      "engineering": "新增/保留POST knowledge-read签名Session，readStudioQualifiedKnowledge目标端Owner/ACTIVE Project、G5 L5与G0—G4隔离，不创建任务/外部调用；research-gaps有gap_id、状态、责任、close/reopen事件，但close只核类别与非空证据、READ_BACK无生成及DECISION_GAP无覆盖；聚合decision.gaps丢来源。research.ts local_only只限制外部发现，llm-understand和llm-polish无同条件保护；需核Provider真实执行身份、费用和外发授权。",
+      "production": "Batch-05浏览器独立knowledge-read HTTP200，两种coverage COMPLETE但count=0，shared L0—L4 NOT_VERIFIED、QUALIFICATION_REQUIRED→REVIEW_PROJECT_CANDIDATES。真实Task budget1/local_only结果HOLD，六事件含research_started、budget_hold、gap_opened，ledger实际llm-understand reserved/settled cost1、budgetSpent=1/reserved=0；所以不能以'执行前暂停'认定零调用/零支出，亦不单凭账认定确切外发字节。A16阶段2实际无合格L0来源，不能取不同任务后续G0—G2证据拼接。",
+      "remaining": "R01健康合格命中和跨权失败动作级证据、R04逐子任务可读计划、R05严格local_only/外发策略及Provider账、R06同Root状态/恢复、R14对象精确关闭、撤权重开以及U1同项目持续回执须分别验证。预算不变量只认可登记前明确拒绝，未知结果先对账；历史budget hold不等于生产完整对账/全路径PASS。",
+      "capability_bridge": [
+        {
+          "id": "STD-R01",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "HISTORICAL_READONLY_SEARCH_GAP_CORRECTED_QUALIFIED_MATCH_POSITIVE_LIMIT",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R01-20261226.json"
+        },
+        {
+          "id": "STD-R04",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "M5-02",
+            "S-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_RESEARCH_PLAN_AND_TASK_DECOMPOSITION_PARTIAL",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R04-20261226.json"
+        },
+        {
+          "id": "STD-R05",
+          "direct": [
+            "M5-02"
+          ],
+          "dependency": [
+            "S-03",
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "E_LOCAL_ONLY_CONSTRAINT_NOT_ENFORCED_ALL_CALLS_AND_PROVIDER_CONTROL_PARTIAL",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R05-20261226.json"
+        },
+        {
+          "id": "STD-R06",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "G-05",
+            "S-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "TASK_STATE_CHECKPOINT_AND_EVENTS_PRESENT_WITH_FULL_LIFECYCLE_LIMIT",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R06-20261226.json"
+        },
+        {
+          "id": "STD-R14",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "X-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "E_STRUCTURED_GAP_PROJECTION_PARTIAL_LIFECYCLE_AND_STUDIO_REVIEW_WORKFLOW_INCOMPLETE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R14-20261226.json"
+        }
+      ],
+      "actual_mapping_scope": [
+        "S-03",
+        "M5-02"
+      ],
+      "context": [
+        "M5-01",
+        "S-02",
+        "G-05",
+        "X-01"
+      ]
+    }
+  ],
+  "limits": "Current main static and historical production evidence. No new paid call, run, browser, DML or product change. Distinguish local-only ledger cost from proof of external transmission.",
+  "next": "WP-G1-05"
+}
