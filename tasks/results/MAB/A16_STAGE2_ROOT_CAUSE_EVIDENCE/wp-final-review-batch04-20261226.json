@@ -1,0 +1,852 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "source_head": "f44148ce1431a707bf736ea17d41f820787d85e7",
+  "date": "2026-12-26",
+  "scope": "Batch-04 three independent audit determinations; cumulative 11/40; not product PASS",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "tasks/implementation/MAB/PLAN.md",
+      "blob_sha": "53dc039b490f81c27bf9efc83575bff392551bf2"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+      "blob_sha": "3c7844fe6aaba37ac99fe835ba01c72e9ae7a726"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-05.md",
+      "blob_sha": "e1702703f2ee0a007d02bc9d582edf7eb5d87af7"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "816a946313b7ec580637c71dda5b22dd261ea276"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-05_GlobalNavigationAccountSession定点审查报告_20261220_V0.1.md",
+      "blob_sha": "3973d6b35fe99b6a3b89fd26b69e6ad724392361"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+      "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-06_GlobalSearch与Notification定点审查报告_20261220_V0.1.md",
+      "blob_sha": "bf0cbc01b9286a9e25439eb93717f8f68adece21"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "9806dadccbad8449b9368fd81118f2993e2054a2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-06_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "063c3f7c3ca9d4e8d922d068d99d9bab70073afb"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_SEARCH_NOTIFY_PROD_VERIFY_20261223.json",
+      "blob_sha": "5004bd1d7e062c2b14890ba9278fe1cb2a6ad35c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_PROD_READONLY_VERIFY_20261223.json",
+      "blob_sha": "c58db7cc0f2258cb70303ab3caa4d1ffb40fd398"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_LOCAL_VERIFY_20261223.json",
+      "blob_sha": "b7bf9453f797b093ef8da6cf737e53d95bc89389"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/components/GlobalFooter.tsx",
+      "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/api/session/me/route.ts",
+      "blob_sha": "fa8f798101e3fcdfa6f14977888768fe9424c20c"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71b"
+    },
+    {
+      "path": "apps/web/app/api/auth/register/route.ts",
+      "blob_sha": "db6357b20d3189bafbb3c9ed8915152c767f417c"
+    },
+    {
+      "path": "apps/web/app/api/auth/logout/route.ts",
+      "blob_sha": "f811a9078ee1a4e915a3a373b45f442032161de8"
+    },
+    {
+      "path": "apps/web/app/register/page.tsx",
+      "blob_sha": "774b19462f83397455a75754cfa4f526936100a3"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-state.ts",
+      "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    },
+    {
+      "path": "apps/web/app/api/search/route.ts",
+      "blob_sha": "889350f839b7a98a459ead813aeb2c7274087c63"
+    },
+    {
+      "path": "apps/web/app/api/notifications/route.ts",
+      "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "packages/data-access/src/notification-repository.mjs",
+      "blob_sha": "86a57e800305db58e7854ec7d90bfc4b194967b5"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-012-20261225.json",
+      "blob_sha": "66d1ba09b54dc679138c469b4274bbb57046702f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-005-20261225.json",
+      "blob_sha": "bf39a865ca138aea893f8d0e57cc7dc27337de6b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-008-20261225.json",
+      "blob_sha": "8c2b746e284aaac13cadf6a6084d617febb10096"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-009-20261225.json",
+      "blob_sha": "24aeee90e61184db108dc6b9a5231c5ac14c90a4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json",
+      "blob_sha": "37f16110330d0efb1b1bc201b2e60f4ca3c2786a"
+    }
+  ],
+  "rows": [
+    {
+      "wp": "WP-G4-05",
+      "revisions": "REV-G4-05-01—06",
+      "primary": [
+        "GL-001",
+        "GL-002",
+        "GL-004",
+        "GL-010",
+        "GL-011",
+        "GL-012",
+        "GL-013",
+        "GL-016",
+        "GL-018"
+      ],
+      "card_mapping_refs": [
+        "G-01",
+        "G-03",
+        "G-06"
+      ],
+      "verdict": "PARTIAL_NAV_ACCOUNT_UI_VERIFIED_REVOCATION_ACCESSIBILITY_APPLICATION_AND_RETURN_HOLD",
+      "original_disposition": "GL-001继承；GL-013/018核补充范围；GL-002/004/010/011/012定点；GL-016追溯不新增。",
+      "design": "B3 G-01/G-03/G-06、§2.3/§11.10；五项移动底栏+独立墨痕，Admin显隐不授予服务权限；AUTH-01当前Session与AccountStatus分离；GL-013 ProductLevel申请审批施工合同仍缺、C-07局部HOLD。",
+      "engineering": "RootLayout唯一装配；GlobalNav roles仅显隐；Session/Auth me仅ACTIVE数据库账户提供account_status，env-admin不造状态；CSS 768—1279紧凑、≤767五项；注册仅invalid_invite后显示输入，logout flag-off cookie-only/撤销失败503。GL-012 auth直接数据库访问与签名Actor事务/RLS整合未证；GL-018应用五档仍设计-only，GL-016通用Live返回锚未接。",
+      "production": "Batch-04历史Chromium 1440—320宽度无横溢，手机visibleNavSetsMetric=2为顶栏容器和底栏，桌面链接0/底栏5；匿名无Admin、QA账户active无ProductLevel、Escape回触发点；logout 200 server_revoked=false且后续未认证；邀请码为响应拦截，不是真实邀请注册；100—175%八焦点均可见，200%两个大容器部分可见且allFocusInViewport=false；不是应用字号控件实测。",
+      "remaining": "保留登录/账户投影与导航已验证。完整Admin请求级授权归AUTH；GL-012不启用开关或补造迁移，证实真实运行主体、撤销迁移来源和同token撤销后401；GL-013按原局部限制，GL-016精确原路返回、GL-018五档设计实施授权及读屏等H-16未证。",
+      "capability_bridge": [
+        {
+          "id": "GL-001",
+          "direct": [
+            "G-01",
+            "G-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-001-20261225.json"
+        },
+        {
+          "id": "GL-002",
+          "direct": [
+            "G-03"
+          ],
+          "dependency": [
+            "G-01",
+            "G-06"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_HISTORICAL_DEFECT_CORRECTED_NO_CURRENT_ROOT_CAUSE",
+          "prior_verdict": "NO_CURRENT_ROOT_CAUSE_CONFIRMED; HISTORICAL_TABLET_NAV_ENGINEERING_DEFECT_CORRECTED_AND_PRODUCTION_PRESENTATION_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-002-20261225.json"
+        },
+        {
+          "id": "GL-004",
+          "direct": [
+            "G-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-004-20261225.json"
+        },
+        {
+          "id": "GL-010",
+          "direct": [
+            "G-03"
+          ],
+          "dependency": [
+            "AUTH-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_HISTORICAL_DEFECT_CORRECTED_NO_CURRENT_ROOT_CAUSE",
+          "prior_verdict": "NO_CURRENT_ROOT_CAUSE_CONFIRMED; HISTORICAL_ACCOUNT_STATUS_PROJECTION_DEFECT_CORRECTED_AND_PRODUCTION_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-010-20261225.json"
+        },
+        {
+          "id": "GL-011",
+          "direct": [
+            "AUTH-01"
+          ],
+          "dependency": [
+            "G-03"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_NO_CONFIRMED_CURRENT_ROOT_CAUSE_PRODUCTION_EVIDENCE_LIMITATIONS",
+          "prior_verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; REGISTRATION_LOGIN_CODE_AND_UI_PRESENT_BUT_REAL_PRODUCTION_SUCCESS_PATH_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-011-20261225.json"
+        },
+        {
+          "id": "GL-012",
+          "direct": [
+            "AUTH-01"
+          ],
+          "dependency": [
+            "G-03"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_FLAG_OFF_PRODUCTION_LIMITATION_AND_FLAG_ON_INTEGRATION_RISK",
+          "prior_verdict": "COOKIE_ONLY_LOGOUT_PRODUCTION_VERIFIED_BUT_SERVER_REVOCATION_DISABLED; ENABLED_REVOCATION_PATH_HAS_UNRESOLVED_RUNTIME_ACTOR_CONTEXT_AND_RLS_INTEGRATION",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-012-20261225.json"
+        },
+        {
+          "id": "GL-013",
+          "direct": [
+            "A-04"
+          ],
+          "dependency": [
+            "AUTH-01",
+            "A-03"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_CONFIRMED_DESIGN_AND_ENGINEERING_GAPS",
+          "prior_verdict": "CONFIRMED_DESIGN_AND_ENGINEERING_GAP_PRODUCTLEVEL_APPLICATION_APPROVAL_AND_DECISION_LIFECYCLE_NOT_DEFINED_OR_IMPLEMENTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-013-20261225.json"
+        },
+        {
+          "id": "GL-016",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_PARTIAL_ENGINEERING_FINDINGS",
+          "prior_verdict": "PARTIAL_ENGINEERING_IMPLEMENTATION_GENERIC_LIVE_RETURNANCHOR_NOT_CONNECTED_AND_STRUCTURED_DEMO_RETURN_DROPS_STATE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-016-20261225.json"
+        },
+        {
+          "id": "GL-018",
+          "direct": [
+            "G-06"
+          ],
+          "dependency": [
+            "G-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_PARTIAL_IMPLEMENTATION_AUTHORIZATION_AND_VALIDATION_LIMITATIONS",
+          "prior_verdict": "PARTIAL_ACCESSIBILITY_IMPLEMENTATION_AND_H16_VALIDATION_NOT_RUN; FONT_SCALE_IS_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-018-20261225.json"
+        }
+      ],
+      "actual_mapping_scope": [
+        "G-01",
+        "G-03",
+        "AUTH-01",
+        "A-04",
+        "G-05",
+        "G-06"
+      ],
+      "context": [
+        "A-03",
+        "G-04"
+      ]
+    },
+    {
+      "wp": "WP-G4-04",
+      "revisions": "REV-G4-04-01—06",
+      "primary": [
+        "AST-013",
+        "GL-003",
+        "GL-017",
+        "KNO-007",
+        "MOH-001",
+        "MOH-002",
+        "MOH-003",
+        "MOH-004",
+        "MOH-006",
+        "MOH-007",
+        "MOH-008",
+        "MOH-009",
+        "MOH-010",
+        "MOH-011",
+        "MOH-012",
+        "MOH-013",
+        "MOH-014",
+        "MOH-015",
+        "MOH-016",
+        "MOH-017",
+        "MOH-018",
+        "MOH-019",
+        "MOH-020",
+        "XWK-012",
+        "XWK-019"
+      ],
+      "card_mapping_refs": [
+        "G-04",
+        "G-05",
+        "C-06"
+      ],
+      "verdict": "PARTIAL_SINGLE_HOST_AND_M5_TASK_READBACK_VERIFIED_CONTEXT_CONVERSATION_ACTIONS_AND_SIX_SURFACE_HOLD",
+      "original_disposition": "25主核，继承、核补充、定点、追溯不增项及KNO-007先核设计按正式卡，MOH-014共享G7-05；不创建第二任务/消息真源。",
+      "design": "B3 G-04/G-05/C-06及§13.6.1明确ContextEnvelope→受权Agent projection→现有M5→Receipt/Checkpoint及逐面重新鉴权。PD07连续会话历史、PD04可确认情境摘要、提议信号决策/提示生命周期施工合同仍不完整；KNO-007 L6只核设计，不制造生产资产。",
+      "engineering": "当前根壳单Host、Host provider/live-store有订阅和明确委托预览。live-task-store preview只保存文本/surface/projectId/幂等键，buildLiveResearchTaskBody无Envelope/object/source/evidence/ReturnAnchor；events读取失败可无提示，Live动作投影及跨面交接未完，Studio/Admin adapter生命周期风险；MOH-011/020建议与委托确认不同。共享M5已有专业执行控制不等于Host动作完整；AST-013同意反馈仅局部。",
+      "production": "历史Batch-04六面各一Host/导航/底栏/印章；除Studio外五面无本人绑定项目均诚实拒绝，Studio确认前拒绝零写。12月22真实委托同任务0b287f41…，12月23只读done/51回执/8事件，跨主403匿名401；重载回读research_brief/Checkpoint、面板WAITING_INPUT；重连一次GET 200但sameTaskStillShown=false，不能将重连判为完整恢复。暂停/停止仅单测及其他专业接口证据，未在Host生产操作。A16真实委托阶段1存在重复项目/任务、澄清与预算未如实呈现；不得拼接为同一Root创作旅程。",
+      "remaining": "按卡复核公共机制与业务面允许动作分别归责：WP-G4-04承接公共Host/六面Adapter接线，M5-02专业Runtime与目标面逐请求授权另有责任；不推定其独占全链。需要六面真实正负路径、同一可信主体精确Envelope/回执/恢复、刷新/撤权/换号清理；对话、信号、反馈和提示的D/E分别纳A18，禁止把阶段1真实提交或五面安全拒绝报全局通过。",
+      "capability_bridge": [
+        {
+          "id": "AST-013",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "CONSENTED_FEEDBACK_BASIC_OPT_IN_WITHDRAWAL_EXISTS_FULL_SCOPE_AND_REVIEWER_WORKFLOW_NOT_CLOSED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-013-20261226.json"
+        },
+        {
+          "id": "GL-003",
+          "direct": [
+            "G-03",
+            "G-04",
+            "G-05",
+            "C-06"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": null,
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.2",
+            "detail": ""
+          }
+        },
+        {
+          "id": "GL-017",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "G-04"
+          ],
+          "prior_root_cause_status": null,
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.2",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-007",
+          "direct": [
+            "S-03",
+            "M5-01"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": null,
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "MOH-001",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "DESIGN_COMPLETE_SINGLE_GLOBAL_HOST_PRESENT_BUT_STUDIO_ADMIN_ADAPTER_LIFECYCLE_STALE; SIX_WORKFACE_BROWSER_E2E_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-001-20261226.json"
+        },
+        {
+          "id": "MOH-002",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "G-05",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "OWNER_PD07_ACCEPTED_BUT_GLOBAL_CONVERSATION_SESSION_MESSAGE_LIFECYCLE_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_CONTRACT; LIVE_HOST_IS_CONNECTED_TO_M5_RESEARCH_TASKS_NOT_TO_A_CONTINUOUS_CONVERSATION_STORE; STUDIO_CONVERSATIONS_AND_SYNC_ASK_ARE_SEPARATE_CAPABILITIES",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-002-20261226.json"
+        },
+        {
+          "id": "MOH-003",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "G-06"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_LIMITATIONS",
+          "prior_verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_MODE_CONTROLS; CROSS_SESSION_UI_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-003-20261226.json"
+        },
+        {
+          "id": "MOH-004",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "G-06"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_LIMITATIONS",
+          "prior_verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_SIZE_CONTROLS; CROSS_SESSION_SIZE_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-004-20261226.json"
+        },
+        {
+          "id": "MOH-006",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "B3_V173_AND_EXPERIENCE_API_CONTRACTS_DEFINE_MINIMUM_CONTEXT_ENVELOPE_AND_SERVER_REVALIDATION; LIVE_HOST_READS_ADAPTER_CONTEXT_BUT_DROPS_ENVELOPE_BEFORE_M5_RESEARCH_TASK_REQUEST; BRIEF_AND_TASK_SNAPSHOT_OMIT_SOURCE_EVIDENCE_CONTEXT_REFERENCES",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json"
+        },
+        {
+          "id": "MOH-007",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "M5-02",
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "OWNER_PD04_ACCEPTED_BUT_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_LEVEL_SUMMARY_CONTRACT; EXISTING_CONTEXTSUMMARY_IS_A_PARTIAL_MECHANICAL_PROJECTION; LIVE_AGENT_SUMMARY_CONFIRMATION_CORRECTION_AND_PERSISTENCE_NOT_CONNECTED_OR_NOT_AUTHORIZED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-007-20261226.json"
+        },
+        {
+          "id": "MOH-008",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "C-06",
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "CURRENT_MAIN_SIX_WORKFACE_ADAPTERS_IMPLEMENT_V2_CONTEXT_RETURN_ANCHOR_AND_SHARED_LIVE_TASK_SUBSCRIPTION; EMPTY_ALLOWED_ACTIONS_ARE_AN_AUTHORIZATION_SAFE_STATE; NO_CURRENT_FUNCTIONAL_DESIGN_OR_ENGINEERING_GAP_CONFIRMED; LIVE_E2E_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-008-20261226.json"
+        },
+        {
+          "id": "MOH-009",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "X-02",
+            "S-03"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "CURRENT_B3_V173_G05_AND_CROSSWALK_ESTABLISH_DIRECT_FOCUS_OBJECT_BINDING; SIX_WORKFACE_CLIENT_ADAPTERS_IDENTIFY_FOCUS_REFS_WHERE_AVAILABLE; LIVE_HOST_DROPS_REFS_BEFORE_M5_AND_SERVER_CANNOT_REVALIDATE_OR_PERSIST_FOCUS_OBJECT; OLD_C_LINE_CLASS7_SUPERSEDED_BY_NEW_AUTHORITY_BASELINE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-009-20261226.json"
+        },
+        {
+          "id": "MOH-010",
+          "direct": [
+            "M5-02"
+          ],
+          "dependency": [
+            "G-05"
+          ],
+          "prior_root_cause_status": null,
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ADJUDICATION_REPORTED_NARRATIVE_RECONCILIATION_REQUIRED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+            "source_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363",
+            "source_section": "§10.3.1",
+            "detail": "该能力ID出现在当前唯一308能力主表并被前序进度摘要列为新增根因裁定；当前主表行可见能力行为/差距/策略，但未检索到独立逐项根因裁定叙述或单独JSON，后续复核时补齐根因证据与D/E责任。",
+            "reconciliation": {
+              "report_section": "§10.6.20第5节；V1.153 §10.6.280",
+              "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+              "capability_id": "MOH-010",
+              "root_cause_type": "E",
+              "root_cause": "真实LLM理解持久化；结构化理解含噪声、澄清标志与decision矛盾，澄清问题未呈现；已有M5理解不替代用户纠错。",
+              "chain_ids": [
+                "C03",
+                "C06"
+              ]
+            }
+          }
+        },
+        {
+          "id": "MOH-011",
+          "direct": [
+            "M5-02",
+            "G-05"
+          ],
+          "dependency": [
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "AGENT_PROPOSAL_AND_EXPLICIT_USER_CONFIRMATION_CONTRACTS_ARE_DEFINED; DEMO_ONLY_AGENT_PROPOSAL_STATE_MACHINE_EXISTS; LIVE_HOST_CONFIRMATION_IS_ONLY_A_USER_TASK_SUBMISSION_PREVIEW_NOT_AN_AGENT_PROPOSAL; NO_LIVE_AGENT_PROPOSAL_GENERATION_ACCEPT_REJECT_AUDIT_OR_ACTION_DISPATCH",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json"
+        },
+        {
+          "id": "MOH-012",
+          "direct": [
+            "G-05",
+            "AUTH-02"
+          ],
+          "dependency": [
+            "AUTH-01",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "SPECIALIST_OWNER_SCOPED_RESEARCH_CONTROLS_AND_RECEIPTS_VERIFIED; LIVE_HOST_CREATION_AND_READS_CONNECTED; SERVER_ALLOWED_ACTION_PROJECTION_EXCLUDES_EXISTING_MUTATIONS_AND_HOST_HAS_NO_AUTHORIZED_ACTION_DISPATCH",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-012-20261226.json"
+        },
+        {
+          "id": "MOH-013",
+          "direct": [
+            "C-06"
+          ],
+          "dependency": [
+            "G-05",
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "CURRENT_C06_DESIGN_AND_MAPPING_CONFIRMED; GLOBAL_LIVE_HANDOFF_EXPLICITLY_DISABLED_AND_ENVELOPE_ONLY_DEMO; SPECIALIST_WATCH_EXP_ROUNDTRIP_PRODUCTION_VERIFIED_NOT_GLOBAL_HOST",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json"
+        },
+        {
+          "id": "MOH-014",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "C-06",
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "STUDIO_TASK_RELOAD_AND_PERSONAL_JOURNEY_WATCH_RECOVERY_NARROW_PATHS_VERIFIED; LIVE_GLOBAL_CONTEXT_RECOVERY_AND_EXACT_RETURN_ANCHOR_NOT_CONNECTED; EXP_STUDIO_PERSONAL_ADAPTERS_CORRECTLY_HOLD",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-014-20261226.json"
+        },
+        {
+          "id": "MOH-015",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "M5-02",
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "DESIGN_PARTIAL_SIGNAL_TAXONOMY_PROVENANCE_CONFIRMATION_LIFECYCLE_NOT_SPECIFIED; LIVE_RESEARCH_TASK_EVENTS_RENDERED_AS_MOHEN; STUDIO_U0_EXPLICIT_CONFIRMATION_VERIFIED_NARROW_PATH",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-015-20261226.json"
+        },
+        {
+          "id": "MOH-016",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "M5-02",
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "PD03_PREFERENCE_POLICY_COMPLETE_AND_ACCOUNT_READ_WRITE_VERIFIED; LIVE_HINT_GENERATION_ABSENT_IN_REVIEWED_HOST; HINT_LIFECYCLE_DEDUP_AND_FREQUENCY_CONTRACT_PARTIAL",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-016-20261226.json"
+        },
+        {
+          "id": "MOH-017",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "M5-02",
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "PD07_ACCEPTED_HISTORY_LIFECYCLE_CONTRACT_INCOMPLETE; LIVE_TASK_MESSAGE_PROJECTION_NOT_CONVERSATION_HISTORY; LOCAL_STUDIO_CONVERSATION_SCHEMA_VERIFIED_BUT_NO_ATTRIBUTED_ROWS",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-017-20261226.json"
+        },
+        {
+          "id": "MOH-018",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "CURRENT_B3_TYPED_FAILURE_AND_RECOVERY_CONTRACT_COMPLETE; EXISTING_SPECIALIST_FAILURE_GUARDS_VERIFIED; LIVE_EVENTS_FETCH_FAILURE_SILENTLY_DISCARDED; HISTORICAL_TRIGGER_REMAINS_UNVERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-018-20261226.json"
+        },
+        {
+          "id": "MOH-019",
+          "direct": [
+            "G-04"
+          ],
+          "dependency": [
+            "G-05",
+            "C-06"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "SHARED_LIVE_HOST_TASK_SUBSCRIPTION_PRESENT; STUDIO_ADMIN_ADAPTER_STALE_REENTRY_AND_ACTIVE_TASK_SWITCH_COORDINATION_GAP",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-019-20261226.json"
+        },
+        {
+          "id": "MOH-020",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "M5-02",
+            "G-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "GLOBAL_SUGGESTION_DECISION_LIFECYCLE_CONTRACT_PARTIAL; DEMO_ADOPTION_ONLY_WITH_EXP_PENDING_CANDIDATE; LIVE_TASK_CONFIRMATION_NOT_SUGGESTION_DECISION",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-020-20261226.json"
+        },
+        {
+          "id": "XWK-012",
+          "direct": [
+            "C-06"
+          ],
+          "dependency": [
+            "G-04",
+            "G-05"
+          ],
+          "prior_root_cause_status": null,
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.2",
+            "detail": ""
+          }
+        },
+        {
+          "id": "XWK-019",
+          "direct": [
+            "G-05"
+          ],
+          "dependency": [
+            "G-04",
+            "C-06"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "FAILURE_EXPLANATION_SPECIALIST_GUARDS_PRESENT_GLOBAL_EVENTS_FAILURE_SILENT",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-019-20261226.json"
+        }
+      ],
+      "actual_mapping_scope": [
+        "S-03",
+        "G-03",
+        "G-04",
+        "G-05",
+        "C-06",
+        "M5-01",
+        "M5-02",
+        "AUTH-02"
+      ],
+      "context": [
+        "G-06",
+        "X-02",
+        "AUTH-01"
+      ]
+    },
+    {
+      "wp": "WP-G4-06",
+      "revisions": "REV-G4-06-01—03",
+      "primary": [
+        "GL-005",
+        "GL-006",
+        "GL-007",
+        "GL-008",
+        "GL-009"
+      ],
+      "card_mapping_refs": [
+        "G-07"
+      ],
+      "verdict": "PARTIAL_SEARCH_NOTIFY_NARROW_PRODUCTION_VERIFIED_CURRENT_SEARCH_AND_ACTOR_FAILURE_DEFECTS",
+      "original_disposition": "GL-005第6类仅核生产证据；GL-006—009定点整改。H-17既有本人隔离专项不重开；不新增通知生产总线。",
+      "design": "B3 G-07、API-022/031、体验/SEC/Persistence合同：合法公开索引、精确修订打开重验；empty/degraded/error不同；本人通知cursor、401清私有缓存、503重试；已读不是授权。",
+      "engineering": "当前GlobalNav区分搜索空/降级/超时，通知首屏/续页/失败游标重试。搜索API只q、各最多12项，retrieveMaterials缺可信资格context、无cursor结果分页（GL-005）；单条/全部PATCH迟到响应未绑定发起Actor（GL-008）；retryNotifications收到401走普通失败，续页可能保留旧缓存；loadMore401依赖refreshSession未无条件清除旧缓存（GL-009）。后端Repository签名事务+本人过滤的已证安全不等于FE状态安全。",
+      "production": "12月23真实搜索一个合格作品结果、匹配零结果均degraded=true，正常EMPTY/8s超时/503为拦截探针；通知真实QA17/peer0，真实API按limit cursor共17页17 distinct无重复，UI多页重试是拦截载荷；异主PATCH404且未读不变、匿名401。真实API分页证据已存在，仍缺真实浏览器多页正向（纠正GL-007旧笼统未证口径）。",
+      "remaining": "保持GL-005原仅核证限制及知识源健康/分页/精确知识结果链HOLD；GL-008/009必须分别复现并定点整改迟到PATCH和续页/重试401缓存，验证同一身份、换号和撤权；勿把503重试修复扩大为401和竞态已通过，或否定17页真实HTTP。",
+      "capability_bridge": [
+        {
+          "id": "GL-005",
+          "direct": [
+            "G-07"
+          ],
+          "dependency": [
+            "G-03"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_FINDINGS_AND_PARTIAL_PRODUCTION_EVIDENCE",
+          "prior_verdict": "CONFIRMED_ENGINEERING_GAP_GLOBAL_SEARCH_OMITS_TRUSTED_QUALIFICATION_CONTEXT_AND_HAS_NO_RESULT_PAGINATION",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-005-20261225.json"
+        },
+        {
+          "id": "GL-006",
+          "direct": [
+            "G-07"
+          ],
+          "dependency": [
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED_WITH_PRODUCTION_EVIDENCE_LIMITATIONS",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-006-20261225.json"
+        },
+        {
+          "id": "GL-007",
+          "direct": [
+            "G-07"
+          ],
+          "dependency": [
+            "G-03"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_EVIDENCE_LIMITATION",
+          "prior_verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; PRODUCTION_CURSOR_ROUNDTRIP_NOT_VERIFIED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-007-20261225.json"
+        },
+        {
+          "id": "GL-008",
+          "direct": [
+            "G-07"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_FINDING",
+          "prior_verdict": "CONFIRMED_ENGINEERING_DEFECT_STALE_ACTOR_MUTATION_RESPONSE_CAN_CORRUPT_CURRENT_ACCOUNT_UI_STATE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-008-20261225.json"
+        },
+        {
+          "id": "GL-009",
+          "direct": [
+            "G-07"
+          ],
+          "dependency": [
+            "G-05"
+          ],
+          "prior_root_cause_status": "ADJUDICATED_WITH_CONFIRMED_ENGINEERING_FINDING",
+          "prior_verdict": "CONFIRMED_ENGINEERING_DEFECT_AUTHENTICATION_FAILURE_DURING_NOTIFICATION_RETRY_DOES_NOT_CLEAR_PRIVATE_CACHE_OR_ENTER_AUTH_REQUIRED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-009-20261225.json"
+        }
+      ],
+      "actual_mapping_scope": [
+        "G-07"
+      ],
+      "context": [
+        "G-03",
+        "G-05"
+      ]
+    }
+  ],
+  "limits": "Current main code and historic production evidence independently compared; no new production browser/HTTP/SQL, no code/permissions changes. Intercepted cases explicitly segregated. Capability bridge refers to previously adjudicated root causes, no new capability or Mapping verdict.",
+  "next": "WP-G1-03"
+}
