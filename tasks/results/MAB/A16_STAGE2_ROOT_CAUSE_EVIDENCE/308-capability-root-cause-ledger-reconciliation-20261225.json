@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 68,
+    "remaining_capabilities": 67,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 122,
-    "total_adjudicated_count_reported": 240,
-    "total_adjudicated_with_retrievable_detailed_decision": 231,
-    "next_capability_id": "ADM-011",
+    "a16_new_root_cause_adjudications": 123,
+    "total_adjudicated_count_reported": 241,
+    "total_adjudicated_with_retrievable_detailed_decision": 232,
+    "next_capability_id": "ADM-012",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -6878,11 +6878,38 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "6 生产证据HOLD，暂不能完成判定",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "PRODUCTION_EVIDENCE_HOLD; 第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。"
+      "current_strategy_design_gap": "能力级B3及Admin屏幕级设计复核完成；未发现ADM-011列表范围设计缺口。更大知识资产治理工作区的权利、影响分析、人工审核/存档等子能力须按各自能力ID独立审计。",
+      "current_strategy_code_locator": "KNOWLEDGE_ASSET_LIST_FE_BE_DATA_PRESENT; 20 TABLE-BACKED KINDS/1664 ROWS; PRODUCTION_OPERATOR_E2E_NOT_VERIFIED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+        "root_cause_type": "PRODUCTION_EVIDENCE_GAP_ONLY_FOR_LIST_CAPABILITY",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-011-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "A-01"
+        ],
+        "context_or_dependency_edges": [
+          "A-02",
+          "S-03"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-01"
+        ],
+        "context_or_dependency_ids": [
+          "A-02",
+          "S-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      }
     },
     {
       "order": 230,
@@ -8024,7 +8051,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-011",
     "ADM-012",
     "ADM-026",
     "ADM-029",
