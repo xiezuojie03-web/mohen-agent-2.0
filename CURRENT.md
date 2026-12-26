@@ -1,6 +1,6 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-## 独立只读审计｜当前有效产品设计与真实工程实现差距
+**A01—A15原审计已完成；A16持续执行。V1.170 §10.6.297：308能力已核验（306有可回读裁定、2明确保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核25/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G6-05 PARTIAL_WITH_FINDINGS：Journey Live API/页面/生产QA链已接通，但CheckpointRef来源校验、归档只读守卫、分支fork origin仍有缺陷；生产5条Journey均归档/软删除，78条事件保留。下一项按Batch-11/PLAN顺序继续。
 
 **A01—A15原审计已完成；A16持续执行。V1.169 §10.6.296：308能力已核验（306有可回读裁定、2明确保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核24/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G6-02补充发现札记无变化PATCH仍递增row_version、标签目录不等于已读状态、PER-021完整档案缺失；WP-G6-02、WP-G6-03均PARTIAL_WITH_FINDINGS；下一WP-G6-05。**
 
@@ -17,7 +17,7 @@
 
 ## 当前断点
 
-**A16当前审计断点（2026-12-26；main HEAD核验起点 `8796220bba3b0e5096d795eb588f3b7e6aaa7582`）：** 唯一综合审计报告V1.166 §10.6.293；308能力已核验（306有可回读裁定、2明确保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核22/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G7-02独立终核PARTIAL_WITH_FINDINGS；下一项唯一执行任务：**WP-G6-02（Batch-10）**。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G7-02-20261226.json`。
+**A16当前审计断点（2026-12-26；main HEAD核验起点 9c7fd62c485f4723f42d03defd805fdafd79ab62）：** 唯一综合审计报告V1.170 §10.6.297；308能力已核验（306有可回读裁定、2明确保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核25/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。WP-G6-05独立终核PARTIAL_WITH_FINDINGS：节点Checkpoint引用未做来源TypedRef@Revision校验；ARCHIVED旅程仍可被非状态命令修改；分支创建允许无fork origin。Batch-11 QA生产浏览器正向链、CAS/幂等/异主拒绝证据继承；生产只读查询5条Journey均ARCHIVED且软删除、78条Journey事件。下一项按Batch-11/PLAN顺序继续。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-05-20261226.json。
 
 **A16历史审计断点（2026-12-25；main HEAD核验起点 `6d495cb2727745118e2723e008cd6cd25ef82a75`）：** 唯一综合报告V1.80 §10.6.106。308项能力根因裁定139/308（130项详细裁定、9项历史叙述待补、169项待裁定）；40项Mapping首轮子责任核验40/40、最终PASS 0/40；40个WP独立状态复核未完成。HOM-011确认HOME Live源端与EXP目标对象重核/ContextEnvelope未汇合；WP-G4-03仅拥有源端，目标端WP责任待最终追溯。下一项唯一能力断点：**HOM-016**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。A16只读审计不绕过G5或制造Live对象；继续按308母表顺序执行。
 

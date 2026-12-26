@@ -1,0 +1,142 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "9c7fd62c485f4723f42d03defd805fdafd79ab62",
+  "scope": {
+    "wp": "WP-G6-05",
+    "batch": "Batch-11 second WP",
+    "capabilities": [
+      "PER-012",
+      "PER-013",
+      "PER-014",
+      "PER-015",
+      "PER-016"
+    ],
+    "dependencies": [
+      "WP-G6-02 Personal主体与偏好",
+      "WP-G6-03兴趣主线与主动参与边界",
+      "WP-G7-02 Principal/Session/Owner隔离",
+      "G2 Agent候选生成资格HOLD"
+    ]
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "blob_sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-05_PersonalJourney阶段Checkpoint分支暂停恢复与归档生命周期定点审查报告_20261220_V0.1.md",
+      "blob_sha": "28aaf6415fea20a106c01de4c5ef740b858aecfc"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G6-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "885a10f9aaa3939b44dcc633727c9385729bae6a"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "sections": [
+        "§11.7.11.2",
+        "§11.7.11.3",
+        "§11.7.11.5",
+        "§11.7.11.6"
+      ]
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/route.ts",
+      "blob_sha": "29b1c22f0b56497839ab54d65eb2f2b5bac30e78"
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/[journeyId]/route.ts",
+      "blob_sha": "344dda7943f2a99b47dc899115e1bc6f4c52dea4"
+    },
+    {
+      "path": "apps/web/app/api/personal/journeys/[journeyId]/commands/route.ts",
+      "blob_sha": "136671f8ee495b237d51e5f04048f9f97e542c4d"
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+    },
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+    },
+    {
+      "path": "supabase/migrations/20261222140000_stc06_personal_experience_p03.sql",
+      "blob_sha": "b55c5e9534d3e60dac0609dbf79461b692815f67"
+    },
+    {
+      "path": "tests/unit/stc06-personal-experience-p03.test.ts",
+      "blob_sha": "af050ade95d368cf266541090c5a11c2ac8bfdb6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+      "blob_sha": "50ba5cd13d68251280cef5e5ad378dff568747f3"
+    }
+  ],
+  "production_deployment": {
+    "deployment_id": "dpl_FShrwV5LzW73fXo2c3wnN7npZPqc",
+    "source_commit": "9e3def0b4daaa36d1aea9a131c6c3769332a0579",
+    "verdict": "DEPLOY_SOURCE_VERIFIED",
+    "comparison": "Current main and deployment source have identical blobs for Journey list/create API, command API, LiveRegionPanels, personal-experience Repository and P-03 migration."
+  },
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "browser_e2e": "REUSED_BATCH11_QA_PRODUCTION_BROWSER_EVIDENCE",
+    "fresh_production_query": "READ_ONLY_COMPLETED",
+    "production_mutation": "NONE"
+  },
+  "verified_positive": [
+    "P-03 Journey API and LiveJourneyPanel are present on current main and identical to the Batch-11 production deployment source.",
+    "Batch-11 production QA browser evidence exercised authenticated journey creation, node/stage/checkpoint field, edge, branch creation/switching, pause, archive, reopen, stale-version 409, idempotent replay and cross-owner 404; test fixture was subsequently soft-deleted.",
+    "Batch-11 production evidence recorded source/deployment package verification with no missing or extra files.",
+    "Production migration ledger contains 20261222140000_stc06_personal_experience_p03; personal.journeys and personal.domain_events exist.",
+    "Production read-only query: 5 Journey rows, all ARCHIVED and deleted_at non-null; 1 row title matches Batch-11 fixture prefix; all 5 rows belong to one Principal. 78 JOURNEY_* domain events remain append-only.",
+    "Production RLS is enabled on journeys/domain_events. journeys_self_all is scoped to current_app_principal_id(); domain_events has self SELECT/INSERT policies. mohen_app_runtime has journeys SELECT/INSERT/UPDATE only and domain_events SELECT/INSERT only; no direct table grants were found for anon/authenticated/service_role."
+  ],
+  "findings": [
+    {
+      "id": "G6-05-E1",
+      "capability": "PER-013",
+      "type": "Checkpoint reference contract / source integrity",
+      "severity": "material",
+      "finding": "LiveJourneyPanel accepts arbitrary JSON entered by the user as a node Checkpoint reference (example placeholder is a note object). ADD_NODE validates only a generic bounded JSON envelope and stores it. The strict isValidJourneyCheckpoint helper is used for Resume creation, not the Journey ADD_NODE path. Batch-11 production QA evidence itself stored {note:'QA-B11 checkpoint ref'}, so this proves JSON persistence, not a verified source CheckpointRef bound to a source TypedRef@Revision.",
+      "responsibility": "Engineering contract enforcement gap; Personal Journey must retain only a valid source reference and must not represent arbitrary note/metadata as a source Checkpoint."
+    },
+    {
+      "id": "G6-05-E2",
+      "capability": "PER-015",
+      "type": "Archived aggregate lifecycle guard",
+      "severity": "material",
+      "finding": "The Repository applies PAUSE/RESUME/ARCHIVE/REOPEN transition checks through STATUS_COMMAND, but non-status commands (ADD_NODE, MOVE_NODE, ADD_EDGE, CREATE_BRANCH, SET_STAGE, etc.) are not globally rejected when journeyStatus is ARCHIVED. LiveJourneyPanel also leaves metadata edit and node/branch/stage controls visible for archived journeys. The reused Batch-11 browser evidence tested RESUME on archived journey returning 409, but did not test ADD_NODE or other mutations while archived. This is a directly identifiable source-level defect; runtime exploit was not attempted in production.",
+      "responsibility": "Engineering state-machine/UI guard gap; archived journeys must be read-only until explicit REOPEN."
+    },
+    {
+      "id": "G6-05-E3",
+      "capability": "PER-014",
+      "type": "Branch fork anchor",
+      "severity": "material",
+      "finding": "LiveJourneyPanel's CREATE_BRANCH action submits only {name}; Repository treats from_node_id as optional and creates a branch with from_node_id=null when omitted. Batch-11 production evidence recorded branchA.from=null. The prior WP-G6-05 acceptance requires a branch to retain its specified fork node/origin; the current UI does not let the user select that origin. Branch creation/switching works, but fork provenance is incomplete.",
+      "responsibility": "Engineering UI/API contract gap; require a selected confirmed node as fork origin and preserve it in branch metadata."
+    },
+    {
+      "id": "G6-05-E4",
+      "capability": "PER-012—016",
+      "type": "E5 production/user-journey evidence",
+      "severity": "limited",
+      "finding": "Batch-11 supplied a real production browser run using an explicitly authorized QA principal, not an ordinary user's retained journey. A fresh production aggregate-only query found five Journey rows and all five are ARCHIVED with deleted_at set; one title has the Batch-11 fixture prefix, and all five belong to one Principal. No active retained Journey was found. The QA run proves the tested path can execute, but not sustained ordinary-user use or a currently retained live journey.",
+      "responsibility": "Evidence limitation; no synthetic production user journey should be created for audit."
+    }
+  ],
+  "verified_limits": [
+    "PAUSE/RESUME/ARCHIVE/REOPEN transition paths are implemented; stale expected_version returns 409 and same-key replay returns the same row/version in Batch-11 evidence.",
+    "The production read-only query did not inspect Journey titles, descriptions, goals, node contents, or user identity values.",
+    "No code, schema, permissions, migration, production data or deployment was modified by this A16 review."
+  ],
+  "next": "Continue the next uncompleted WP strictly by Batch-11/PLAN order after recording this card. No Owner decision is required."
+}

@@ -2912,3 +2912,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.169（2026-12-26，main同步完成）：** 补充WP-G6-02独立根因：personal_action_notes无变化PATCH仍递增row_version；标签目录不等于持久化已读状态；PER-021完整PersonalProfile缺失。偏好持久化/恢复路径存在，但Host runtime仍NOT_CONNECTED。唯一综合报告§10.6.296；WP终核24/40、产品完整PASS 0/40；下一WP-G6-05。CURRENT.md与CURRENT_PRODUCT_GAP_AUDIT.md均已同步至V1.169；SYNC_PENDING解除。未修改产品代码、DB、权限或部署。
+
+
+- **A16 V1.170（2026-12-26，WP-G6-05独立终核）：** PARTIAL_WITH_FINDINGS。当前main/Batch-11生产部署Journey代码一致；生产QA浏览器验证创建、节点/阶段、边、分支、暂停、归档/重开、CAS、幂等和异主拒绝。新增E类缺陷：ADD_NODE的Checkpoint仅通用JSON envelope、未绑定源CheckpointRef/TypedRef@Revision；ARCHIVED旅程仍可被非状态命令修改且UI控件未禁用；CREATE_BRANCH允许无fork origin，生产QA证据branchA.from=null。生产只读查询5条Journey均ARCHIVED且deleted_at非空，78条Journey事件；RLS/GRANT结构符合本人范围和Runtime最小权限。证据tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-05-20261226.json；唯一报告§10.6.297；WP独立终核25/40，产品完整PASS 0/40；下一项按Batch-11/PLAN顺序继续。未执行生产写入、代码/Schema/权限/部署修改；本轮未运行测试/浏览器，复用既有QA生产浏览器证据。
