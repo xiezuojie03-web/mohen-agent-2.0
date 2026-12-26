@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 296,
-    "capabilities_with_at_least_one_direct_edge": 288,
+    "current_relationship_decisions": 295,
+    "capabilities_with_at_least_one_direct_edge": 287,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -92,18 +92,19 @@
       "EXP-014",
       "EXP-005",
       "EXP-010",
-      "EXP-026"
+      "EXP-026",
+      "PER-025"
     ],
-    "direct_mapping_edges": 373,
-    "context_or_dependency_edges": 419,
+    "direct_mapping_edges": 371,
+    "context_or_dependency_edges": 421,
     "direct_edge_capability_distribution": {
-      "0": 20,
+      "0": 21,
       "1": 217,
-      "2": 59,
+      "2": 58,
       "3": 10,
       "4": 2
     },
-    "multi_direct_capability_rows": 71,
+    "multi_direct_capability_rows": 70,
     "mappings_in_current_b3": 40,
     "mappings_with_at_least_one_direct_capability": 40,
     "mappings_with_zero_direct_capability": [],
@@ -866,7 +867,6 @@
         "PER-014",
         "PER-015",
         "PER-016",
-        "PER-025",
         "PER-017",
         "PER-023",
         "PER-008",
@@ -882,13 +882,14 @@
         "WAT-015",
         "WAT-016",
         "PER-022",
+        "PER-025",
         "PER-003",
         "PER-021",
         "PER-024",
         "XWK-007"
       ],
-      "direct_count": 20,
-      "context_or_dependency_count": 8,
+      "direct_count": 19,
+      "context_or_dependency_count": 9,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -1100,7 +1101,6 @@
       "title": "六工作面↔唯一墨痕",
       "direct_capability_ids": [
         "GL-003",
-        "PER-025",
         "STD-010",
         "MOH-013",
         "XWK-004",
@@ -1111,6 +1111,7 @@
         "HOM-013",
         "EXP-025",
         "EXP-027",
+        "PER-025",
         "PER-011",
         "MOH-008",
         "MOH-014",
@@ -1119,8 +1120,8 @@
         "XWK-019",
         "XWK-013"
       ],
-      "direct_count": 7,
-      "context_or_dependency_count": 10,
+      "direct_count": 6,
+      "context_or_dependency_count": 11,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -3277,9 +3278,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns InterestTopic/Expression/EvidenceRef/Candidate/Relation/EvolutionEvent; P-02 controls personal-data access; M5-02 may propose but cannot auto-confirm interests.",
+      "basis": "B3 §11.7.1/3/4/8、WP-G6-03四项正式分母；来源、证据、候选与确认分离。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-005",
@@ -3292,9 +3293,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns personal interest topic/relationship organization and same-Owner rules; P-02 is the private data authorization boundary.",
+      "basis": "B3 §11.7.4及WP-G6-03；同Owner、ACTIVE两端、规范化标题、关系限定及回执。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-006",
@@ -3308,9 +3309,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns candidate-versus-formal-interest separation and provenance; M5-02 may generate proposals only, P-02 governs access.",
+      "basis": "WP-G6-03/B3 §11.7.3/4/8候选须来源、Revision、证据、不确定性；不得由浏览自动推断。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-007",
@@ -3324,9 +3325,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "P-03 owns user accept/reject/hide/withdraw, expected_version, idempotency and Receipt; M5-02 proposal generation is not confirmation, P-02 is the access gate.",
+      "basis": "B3 §11.7.3/4及WP-G6-03，版本、幂等及候选状态机；Agent建议不替代用户动作。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-009",
@@ -3428,31 +3429,36 @@
       ],
       "status": "NO_DIRECT_EDGE_RECONFIRMED",
       "edge_kind": "DEPENDENCY_ONLY",
-      "basis": "P-02 PersonalDataGrant is Agent/Provider read authorization, not user data export; P-03 personal data store and AUTH-02 security are context only. No direct Mapping currently owns ExportRequest/ExportJob, scope, file delivery, expiry/revocation/audit contract; retain as a design gap.",
+      "basis": "B3 V1.73 §11.7.13 PD-02已Owner接受，ZIP、7天、排除/Manifest、私有下载、撤销/清理、审计完备；WP-G6-06主责明确且无独立40 Mapping。旧设计待决已失效；无直接边不等于设计缺失。",
       "candidate_mapping_ids": [
         "P-02",
         "P-03",
         "AUTH-02"
       ],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-025",
       "capability_name": "跨面体验恢复",
-      "direct_edges": [
-        "C-06",
-        "P-03"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "C-06",
+        "P-03",
         "X-02",
         "W-02",
         "S-01"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "C-06 owns cross-workface unique Host integration and P-03 owns Personal Resume/Journey; X-02/W-02/S-01 are source-module Checkpoint/progress/Studio dependencies. Capability-level recovery evidence remains class-7.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "NOT_VERIFIED_DIRECT_EDGE_CLASS7_SCOPE",
+      "edge_kind": "NOT_VERIFIED",
+      "basis": "G6整体报告§2明确PER025分类7，纳入分母但不产生新任务或Mapping；WP-G6-04承接其他已明确来源适配，不自动转给PER025。",
+      "candidate_mapping_ids": [
+        "C-06",
+        "P-03",
+        "X-02",
+        "W-02",
+        "S-01"
+      ],
+      "source": "current_v173_G6_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "PER-001",
@@ -6174,6 +6180,19 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
+    "version": "V1.93",
+    "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
+    "scope": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-022",
+      "PER-025"
+    ],
+    "reason": "PER025正式第7类不产生新Mapping，撤回直接边；PER022无直接Mapping但有WP-G6-06且设计已OWNER_ACCEPTED。"
+  },
+  "previous_current_correction": {
     "version": "V1.92",
     "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
     "scope": [
@@ -6188,18 +6207,6 @@
       "EXP-027"
     ],
     "reason": "正式G5分母校准；EXP006/009主责改X01，EXP010/026撤回推定直接边，EXP007/008继续未核。"
-  },
-  "previous_current_correction": {
-    "version": "V1.91",
-    "head": "86607f384fd740ffa31b9f779c4eefdd8d1c2e93",
-    "ids": [
-      "EXP-032",
-      "EXP-012",
-      "EXP-014",
-      "EXP-031",
-      "EXP-005"
-    ],
-    "reason": "Class7三项直接边撤回；EXP032元数据恢复历史FE修复；EXP031保持跨切X01/X02共享切片及真实传播HOLD。"
   },
   "prior_corrections": [
     {
@@ -6257,6 +6264,18 @@
       "wp": "WP-G4-03",
       "previous_crosswalk_blob": "0243b59de762c9ab84967d6bb4f266b90df5b646",
       "reason": "Restore explicit directional C-07 and distinguish it from C-06 technical Host. Preserve 40 fixed Mapping IDs; index defect for A18."
+    },
+    {
+      "version": "V1.91",
+      "head": "86607f384fd740ffa31b9f779c4eefdd8d1c2e93",
+      "ids": [
+        "EXP-032",
+        "EXP-012",
+        "EXP-014",
+        "EXP-031",
+        "EXP-005"
+      ],
+      "reason": "Class7三项直接边撤回；EXP032元数据恢复历史FE修复；EXP031保持跨切X01/X02共享切片及真实传播HOLD。"
     }
   ]
 }

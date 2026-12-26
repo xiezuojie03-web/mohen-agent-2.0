@@ -298,5 +298,22 @@
       "EXP-027"
     ],
     "verdict": "prior Mapping acceptance unchanged; formal G5 denominator and dependency corrections only"
+  },
+  "a16_v193_capability_followon": {
+    "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
+    "scope": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-022",
+      "PER-025"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "PER-025"
+    ],
+    "crosswalk_blob": "59702271f19a3ddd3559ac1c42c8f4069f285548",
+    "verdict": "prior Mapping acceptance unchanged; PER025 no verified direct edge; PER022 formal WP without direct Mapping"
   }
 }

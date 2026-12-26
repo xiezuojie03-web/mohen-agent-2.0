@@ -1,0 +1,145 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audited_at": "2026-12-26",
+  "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS",
+  "capability_id": "PER-005",
+  "capability_name": "兴趣主题整理",
+  "verdict": "HISTORICAL_RELATION_AND_TOPIC_SERVICE_GAP_CORRECTED_NARROW_PRODUCTION",
+  "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+  "user_behavior": "用户维护本人兴趣主题和关系，理解整理依据并可移除。",
+  "design_basis": "B3 §11.7.4及WP-G6-03；同Owner、ACTIVE两端、规范化标题、关系限定及回执。",
+  "engineering": [
+    "当前POST relations/DELETE relationId、Repo同主检查和去重、FE建立/解除；Batch11 201关系、刷新保持、解除后2主题保留、陈旧CAS409、自环422、Owner覆盖403、peer404、幂等重放与重复409。关系主动备注可成立但不表示源知识事实；逐边证据/资格重验与关系图的完整历史验收未证。"
+  ],
+  "wp_mapping": {
+    "primary_wp": "WP-G6-03",
+    "direct_formal40_mapping_ids": [
+      "P-03"
+    ],
+    "context_dependency_ids": [
+      "P-02"
+    ]
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md",
+      "blob_sha": "edad6cae082fe8dc558342f677f8ffd94c02bb63"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-03_Personal兴趣脉络候选证据与用户确认定点审查报告_20261220_V0.1.md",
+      "blob_sha": "af45f6c42e5af29d8fea9e610116be9132508000"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-06_Personal数据导出删除与跨对象关系清理定点设计审查报告_20261220_V0.1.md",
+      "blob_sha": "b4df14117966b2bb8f179193e80b38a6173eb38f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+      "blob_sha": "50ba5cd13d68251280cef5e5ad378dff568747f3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_STUDIO_PERSONAL_ISOLATED_VERIFY_20261224.json",
+      "blob_sha": "72e887f72313afa097778e4904e2db0dd5dee5cc"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/relations/route.ts",
+      "blob_sha": "5921f9e867e7dc602f65abec40e13f6211f99a09"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/relations/[relationId]/route.ts",
+      "blob_sha": "71461bd273dcba198861b83e79e159a18a559f36"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/route.ts",
+      "blob_sha": "b8623f960c04a8a5155e2ff293bc692588f4abd1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json",
+      "blob_sha": "255bf6e555a47762218a2b069659a22eb632cc2a"
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+    },
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+    },
+    {
+      "path": "apps/web/app/api/personal/exports/route.ts",
+      "blob_sha": "e3fcb4008fd6b80dfe51bb0c4b15990f5393485f"
+    },
+    {
+      "path": "apps/web/app/api/personal/exports/preview/route.ts",
+      "blob_sha": "4e067fc9934c204389d382f04f8e8ccd2b13429b"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-01-20261225.json",
+      "blob_sha": "c68351a51f03d8aef6e83402771704806074acf1"
+    },
+    {
+      "path": "apps/web/app/api/personal/interests/candidates/[candidateId]/decision/route.ts",
+      "blob_sha": "c6e9e7e3807f7cedc393c62cf415359d687d11a9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "8f8817cac6e29c59e2ef52b59315bc529fe7d5f9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_DATA_RIGHTS_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "61b05f6082919c4dffc1e7d91a8263dd228ce86b"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_DATA_RIGHTS_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "d72d7677b934bedbe6abb4329341ac787a3eaf16"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_P03_EXPORT_DELETE_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "b23116210b07acf54a87d2aae645704125c463d7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_EXPERIENCE_P03_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "90e3f8e47a279f9f59222c68d717df73bdd0e7dd"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-04_PersonalResume与来源工作面Checkpoint适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "7843f9cbf3d926386133d8bc9aa56b6ece0051c2"
+    }
+  ],
+  "production": {
+    "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+  },
+  "D_E": {
+    "design": "B3 §11.7.4及WP-G6-03；同Owner、ACTIVE两端、规范化标题、关系限定及回执。",
+    "engineering": [
+      "当前POST relations/DELETE relationId、Repo同主检查和去重、FE建立/解除；Batch11 201关系、刷新保持、解除后2主题保留、陈旧CAS409、自环422、Owner覆盖403、peer404、幂等重放与重复409。关系主动备注可成立但不表示源知识事实；逐边证据/资格重验与关系图的完整历史验收未证。"
+    ],
+    "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+  }
+}

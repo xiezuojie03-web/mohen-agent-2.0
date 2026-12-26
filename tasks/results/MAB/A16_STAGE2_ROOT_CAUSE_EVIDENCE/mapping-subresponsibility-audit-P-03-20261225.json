@@ -12,38 +12,38 @@
     "classification": "NEW_ENGINEERING + ADD; P-03 owns personal interest evidence, resume, journey, notes and personal-object flows; P-02 Grant remains separate; typed references must revalidate exact source revision/visibility; no source-domain object may be mutated/deleted by Personal."
   },
   "mapping_relationship": {
-    "direct_count": 20,
-    "context_or_dependency_count": 8,
+    "direct_count": 19,
+    "context_or_dependency_count": 9,
     "direct_capability_ids": [
       "PER-004",
       "PER-005",
       "PER-006",
       "PER-007",
-      "PER-008",
       "PER-009",
-      "PER-010",
-      "PER-011",
       "PER-012",
       "PER-013",
       "PER-014",
       "PER-015",
       "PER-016",
-      "PER-025",
       "PER-017",
       "PER-023",
+      "PER-008",
+      "PER-010",
+      "PER-011",
       "PER-018",
       "PER-019",
       "PER-020",
       "XWK-010"
     ],
     "context_or_dependency_capability_ids": [
-      "KNO-008",
-      "KNO-013",
-      "WAT-018",
-      "PER-001",
-      "PER-002",
+      "WAT-014",
+      "WAT-015",
+      "WAT-016",
+      "PER-022",
+      "PER-025",
       "PER-003",
       "PER-021",
+      "PER-024",
       "XWK-007"
     ],
     "wp_trace": "Historical responsibility anchors: WP-G6-02 (Personal overview/notes/preferences), WP-G6-03 (interest/candidate), WP-G6-04 (Resume), WP-G6-05 (Journey), WP-G6-06 (data rights/export/delete), WP-G6-07 (Studio→Personal Reference/Copy). WP-G6-02/03/04/05 reports dated 2026-12-20 are stale for several areas; Batch-12/17 production evidence from 2026-12-24 supersedes some historical absence claims. Exact capability→WP→subresponsibility→current code→production receipt trace remains incomplete."
@@ -321,5 +321,28 @@
     "No code, schema, migration, RLS, GRANT, production data or deployment changes.",
     "No P-03 Mapping PASS."
   ],
-  "result": "PARTIAL_WITH_FINDINGS"
+  "result": "PARTIAL_WITH_FINDINGS",
+  "a16_v193_capability_followon": {
+    "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
+    "scope": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-022",
+      "PER-025"
+    ],
+    "direct_current": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007"
+    ],
+    "context_current": [
+      "PER-022",
+      "PER-025"
+    ],
+    "crosswalk_blob": "59702271f19a3ddd3559ac1c42c8f4069f285548",
+    "verdict": "prior Mapping acceptance unchanged; PER025 no verified direct edge; PER022 formal WP without direct Mapping"
+  }
 }

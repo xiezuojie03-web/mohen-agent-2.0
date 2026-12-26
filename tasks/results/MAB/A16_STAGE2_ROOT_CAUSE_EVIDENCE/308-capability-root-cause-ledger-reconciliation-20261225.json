@@ -58,13 +58,13 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 127,
+    "remaining_capabilities": 121,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
     "historical_54_are_root_cause_decisions": false,
-    "current_v173_relationship_decisions": 296,
-    "current_v173_relationship_decisions_pending": 12,
+    "current_v173_relationship_decisions": 295,
+    "current_v173_relationship_decisions_pending": 13,
     "relationship_pending_ids": [
       "EXP-007",
       "EXP-008",
@@ -77,13 +77,14 @@
       "EXP-014",
       "EXP-005",
       "EXP-010",
-      "EXP-026"
+      "EXP-026",
+      "PER-025"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 63,
-    "total_adjudicated_count_reported": 181,
-    "total_adjudicated_with_retrievable_detailed_decision": 172,
-    "next_capability_id": "PER-004"
+    "a16_new_root_cause_adjudications": 69,
+    "total_adjudicated_count_reported": 187,
+    "total_adjudicated_with_retrievable_detailed_decision": 178,
+    "next_capability_id": "PER-001"
   },
   "rows": [
     {
@@ -3536,7 +3537,34 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "InterestTopic/Expression/InterestEvidenceRef/InterestCandidate/InterestRelation/EvolutionEvent对象、候选与正式兴趣分离、用户确认/拒绝/撤回、本人隔离及事件回执均已定义。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HISTORICAL_INTEREST_SERVICE_GAP_CORRECTED_WITH_EVIDENCE_VIEW_LIMITATIONS",
+        "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-004-20261226.json",
+        "wp_owner": "WP-G6-03",
+        "direct_mapping_edges": [
+          "P-03"
+        ],
+        "context_edges": [
+          "P-02",
+          "M5-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "P-03"
+        ],
+        "context_dependency_ids": [
+          "P-02",
+          "M5-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      }
     },
     {
       "order": 124,
@@ -3549,7 +3577,32 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "主题组织、本人主题/关系、规范化标题、同Owner约束、关系白名单和演变事件均已定义。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HISTORICAL_RELATION_AND_TOPIC_SERVICE_GAP_CORRECTED_NARROW_PRODUCTION",
+        "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-005-20261226.json",
+        "wp_owner": "WP-G6-03",
+        "direct_mapping_edges": [
+          "P-03"
+        ],
+        "context_edges": [
+          "P-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "P-03"
+        ],
+        "context_dependency_ids": [
+          "P-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      }
     },
     {
       "order": 125,
@@ -3562,7 +3615,34 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "Agent候选与正式兴趣分表；候选有依据、来源、状态和创建主体，未经用户确认不得成为正式兴趣。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_CANDIDATE_READ_AND_DECISION_PRESENT_GENERATION_AND_EVIDENCE_HOLD",
+        "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-006-20261226.json",
+        "wp_owner": "WP-G6-03",
+        "direct_mapping_edges": [
+          "P-03"
+        ],
+        "context_edges": [
+          "P-02",
+          "M5-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "P-03"
+        ],
+        "context_dependency_ids": [
+          "P-02",
+          "M5-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      }
     },
     {
       "order": 126,
@@ -3575,7 +3655,34 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "候选接受/拒绝/隐藏/撤回、expected_version、幂等键、Receipt和状态迁移有明确合同。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HISTORICAL_USER_CONFIRMATION_GAP_CORRECTED_WITH_PROVENANCE_LIMIT",
+        "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-007-20261226.json",
+        "wp_owner": "WP-G6-03",
+        "direct_mapping_edges": [
+          "P-03"
+        ],
+        "context_edges": [
+          "P-02",
+          "M5-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "P-03"
+        ],
+        "context_dependency_ids": [
+          "P-02",
+          "M5-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      }
     },
     {
       "order": 127,
@@ -3702,7 +3809,32 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
       "current_strategy_design_gap": "部分覆盖：个人数据管理区可显示导出范围/保留限制，持久化合同要求导出与删除策略区分；但B3明确导出受独立合同约束，现有API_TOOL没有导出资源/操作，未见ExportRequest/ExportJob字段、范围、文件交付、到期/撤销/审计合同。PersonalDataGrant是Agent/Provider读取授权，不等于用户数据导出。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HISTORICAL_DESIGN_GAP_CLOSED_AND_EXPORT_IMPLEMENTED_PRODUCTION_POSITIVE_HOLD",
+        "root_cause_type": "D_HISTORICAL_CORRECTED; E_IMPLEMENTED_PROD_POSITIVE_NOT_VERIFIED",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-022-20261226.json",
+        "wp_owner": "WP-G6-06",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "P-02",
+          "P-03",
+          "AUTH-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "P-02",
+          "P-03",
+          "AUTH-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      }
     },
     {
       "order": 134,
@@ -3715,7 +3847,36 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATED_RESUME_NARROW_VERIFIED",
+        "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-025-20261226.json",
+        "wp_owner": "UNASSIGNED_CLASS7_NO_TASK",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "C-06",
+          "P-03",
+          "X-02",
+          "W-02",
+          "S-01"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "C-06",
+          "P-03",
+          "X-02",
+          "W-02",
+          "S-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "59702271f19a3ddd3559ac1c42c8f4069f285548"
+      }
     },
     {
       "order": 135,
@@ -6316,12 +6477,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "PER-004",
-    "PER-005",
-    "PER-006",
-    "PER-007",
-    "PER-022",
-    "PER-025",
     "PER-001",
     "PER-002",
     "PER-003",
