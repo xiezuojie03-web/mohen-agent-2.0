@@ -1,0 +1,242 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "fffc3994224a326cdec8ba7ba20c8e104c9c46cf",
+  "mapping_id": "P-02",
+  "title": "PersonalDataGrant唯一真源、私有数据Owner与RLS",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "P-02",
+    "title": "PersonalDataGrant唯一真源、私有数据Owner与RLS",
+    "direct_capability_ids": [
+      "PER-002",
+      "PER-024",
+      "XWK-018"
+    ],
+    "context_or_dependency_capability_ids": [
+      "KNO-008",
+      "WAT-014",
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-022",
+      "PER-003",
+      "PER-021",
+      "PER-023",
+      "XWK-007"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_count": 11,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "PER-002",
+      "wp": "WP-G6-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "id": "PER-024",
+      "wp": "WP-G6-01",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "id": "XWK-018",
+      "wp": "WP-G6-07",
+      "classification": "定点整改；WP-G7-01供证",
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-02-20261225.json",
+      "blob_sha": "5be1d6f98e6f93e6a2fbcfa3980ccc0f89869f89"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "blob_sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-01-20261226.json",
+      "blob_sha": "48717323257e0bf40c23be6dfe2fe78332be559b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-07-20261226.json",
+      "blob_sha": "444451956eb2e17a7ce9b101bb048d011a88f4b2"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/route.ts",
+      "blob_sha": "2d57976e3929be70a4979ea8d2e89e18166f2fed"
+    },
+    {
+      "path": "packages/data-access/src/personal-grant-repository.mjs",
+      "blob_sha": "097fbd76c4820b97b46008f4e3c3cce9c57c7fab"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/approve/route.ts",
+      "blob_sha": "e3fbfec4a90be319dc744ce317c8c6b4bdc903ab"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/revoke/route.ts",
+      "blob_sha": "ce5149039899094bb961359a3dad87837288cfbc"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/events/route.ts",
+      "blob_sha": "918b2d1901919c5bb01c88fe47925087daf3e8e8"
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P-02-FR1",
+      "type": "D1/D3 HOLD",
+      "finding": "Grant粒度/默认期限现行§11.7.9.2未签认，approve endpoint 503正确，0 Grant、0两注册表，不能开放或误判为成功。"
+    },
+    {
+      "id": "P-02-FR2",
+      "type": "E2",
+      "finding": "生产current_grant_allows三参数仅Grant id/用途/动作，检查Owner principal和有效期但无grantee/resource/scope输入，不能作为完整消费者授权；无已证消费者使用。"
+    },
+    {
+      "id": "P-02-FR3",
+      "type": "E2",
+      "finding": "requested_expires_at仅即时返回未列存储字段；activate函数未重核当前grantee/purpose registry及动作，均为激活前工程缺口（承接G6-01）。"
+    },
+    {
+      "id": "P-02-FR4",
+      "type": "E3/E5",
+      "finding": "有到期函数无pg_cron或已证调度，时间戳deny不等于状态/事件闭合；生产对应迁移账缺失，无真实启用/撤权消费。XWK-018属WP-G6-07、G7-01供证，Copy权利边界不等于Grant许可。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "aggregate_counts": {
+      "users_total": 11,
+      "active_users": 5,
+      "principals": 4,
+      "verified_links": 4,
+      "active_unlinked": 1,
+      "projects": 44,
+      "owners": 7,
+      "unmapped_projects": 4,
+      "memberships": 0,
+      "grants": 0,
+      "requests": 0,
+      "invites": 0,
+      "events": 0,
+      "personal_grants": 0,
+      "grantee_registry": 0,
+      "purpose_registry": 0,
+      "resume_items": 17,
+      "journeys": 5,
+      "interests": 4,
+      "copies": 0,
+      "exports": 0,
+      "deletions": 0,
+      "preferences": 2,
+      "preference_events": 11
+    },
+    "personal_facts": {
+      "rls": 26,
+      "cron": 0,
+      "ledger": 0,
+      "resume": [
+        {
+          "n": 2,
+          "resume_status": "ACTIVE",
+          "source_surface": "EXP"
+        },
+        {
+          "n": 5,
+          "resume_status": "ACTIVE",
+          "source_surface": "WATCH"
+        },
+        {
+          "n": 2,
+          "resume_status": "ACTIVE",
+          "source_surface": "STUDIO"
+        },
+        {
+          "n": 2,
+          "resume_status": "SOURCE_INVALID",
+          "source_surface": "WATCH"
+        },
+        {
+          "n": 4,
+          "resume_status": "ACTIVE",
+          "source_surface": "JOURNEY"
+        },
+        {
+          "n": 2,
+          "resume_status": "SOURCE_INVALID",
+          "source_surface": "JOURNEY"
+        }
+      ],
+      "topics": [
+        {
+          "n": 4,
+          "topic_status": "ARCHIVED"
+        }
+      ],
+      "journeys": [
+        {
+          "n": 5,
+          "journey_status": "ARCHIVED"
+        }
+      ],
+      "candidates": [
+        {
+          "n": 1,
+          "candidate_source": "AGENT_SUGGESTION",
+          "candidate_status": "ACCEPTED"
+        },
+        {
+          "n": 1,
+          "candidate_source": "QUALIFIED_EVIDENCE",
+          "candidate_status": "REJECTED"
+        }
+      ],
+      "grant_functions": [
+        {
+          "args": "p_grantee_type text, p_grantee_ref text, p_scope_mode text, p_data_scope jsonb, p_purpose_code text, p_allowed_actions text[], p_consent_basis text, p_policy_version text, p_requested_expires_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_supersedes_grant_id uuid DEFAULT NULL::uuid",
+          "body": null,
+          "name": "create_personal_data_grant"
+        },
+        {
+          "args": "p_grant_id uuid, p_purpose_code text, p_action text",
+          "body": "CREATE OR REPLACE FUNCTION personal.current_grant_allows(p_grant_id uuid, p_purpose_code text, p_action text)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\n  select coalesce((\n    select g.status = 'ACTIVE'\n       and g.expires_at > statement_timestamp()\n       and g.purpose_code = p_purpose_code\n       and p_action = any(g.allowed_actions)\n       and g.principal_id = identity.current_app_principal_id()\n      from personal.personal_data_grants g\n     where g.grant_id = p_grant_id\n  ), false)\n$function$\n",
+          "name": "current_grant_allows"
+        },
+        {
+          "args": "",
+          "body": null,
+          "name": "expire_due_personal_data_grants"
+        }
+      ]
+    }
+  },
+  "limits": "仅源代码、既有证据、生产聚合/元数据只读查询。未做浏览器、测试执行、权限申请/审批、生产数据修改、部署、代码施工。现行设计与HOLD边界不扩大。"
+}

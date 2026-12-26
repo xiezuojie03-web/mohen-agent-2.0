@@ -2977,3 +2977,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - **A16 V1.207（2026-12-26，A-02独立终核）：** 起点main `038eac583db5480d692b46d76016e1a3f3378096`；7直接15依赖、2候选保留；7/7唯一WP，原C线限制不变；生产质检0、ImpactAssessment命名对象0、动作账0、Gate832/失效22、迁移版本20261211110000缺失；函数幂等/expected_version/task_ref未完整校验。只读SQL及源码，无新浏览器/生产修改。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json`；报告§10.6.332；Mapping独立终核17/40，下一A-03，不启动Batch-20。
 
 - **A16 V1.208（2026-12-26，A-03独立终核）：** 起点main `e27466d6e1785bdb34d55c55674c075a9ffd3c27`；11直接10依赖、9唯一WP/2待证；当前7/10同人审核发布、3解析未证，依SECURITY §14.3/14.3.1纠正历史一律违规结论，逐件政策/授权与利益冲突仍待证；专业Gate ACL独立，121独立资格28仍有效。只读SQL及源码，无新决定、发布或写入。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json`；报告§10.6.333；Mapping终核18/40，下一A-04，不启动Batch-20。
+
+
+- **A16 V1.209（2026-12-26，A-04/P-01/P-02/P-03独立终核）：** 起点main `fffc3994224a326cdec8ba7ba20c8e104c9c46cf`；29直接边主责卡定位；A-04项目列表缺可信主体/范围谓词（生产实际泄露未验）、全局operator范围缺口；P-01深链接及R4漂移；P-02 Grant消费者边界/请求期/到期状态缺口；P-03候选来源、Journey分叉归档Checkpoints、Reference权限及导出删除生命周期缺口。生产仅聚合只读；继承Batch11/12/17实测切片，无新浏览器、业务变更。报告§10.6.334—337；Mapping终核22/40；下一W-01，禁止提前Batch-20。

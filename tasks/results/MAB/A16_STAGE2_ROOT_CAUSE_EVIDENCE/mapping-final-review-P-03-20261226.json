@@ -1,0 +1,431 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "fffc3994224a326cdec8ba7ba20c8e104c9c46cf",
+  "mapping_id": "P-03",
+  "title": "兴趣证据、Resume、Journey、收藏与札记",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "P-03",
+    "title": "兴趣证据、Resume、Journey、收藏与札记",
+    "direct_capability_ids": [
+      "PER-004",
+      "PER-005",
+      "PER-006",
+      "PER-007",
+      "PER-009",
+      "PER-012",
+      "PER-013",
+      "PER-014",
+      "PER-015",
+      "PER-016",
+      "PER-017",
+      "PER-023",
+      "PER-008",
+      "PER-010",
+      "PER-011",
+      "PER-018",
+      "XWK-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-014",
+      "WAT-015",
+      "WAT-016",
+      "PER-022",
+      "PER-025",
+      "PER-003",
+      "PER-021",
+      "PER-024",
+      "PER-019",
+      "PER-020",
+      "XWK-007"
+    ],
+    "direct_count": 17,
+    "context_or_dependency_count": 11,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "PER-004",
+      "wp": "WP-G6-03",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-005",
+      "wp": "WP-G6-03",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-006",
+      "wp": "WP-G6-03",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-007",
+      "wp": "WP-G6-03",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-008",
+      "wp": "WP-G6-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "PER-009",
+      "wp": "WP-G6-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "PER-010",
+      "wp": "WP-G6-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "PER-011",
+      "wp": "WP-G6-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "XWK-010",
+      "wp": "WP-G6-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "id": "PER-012",
+      "wp": "WP-G6-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-013",
+      "wp": "WP-G6-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-014",
+      "wp": "WP-G6-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-015",
+      "wp": "WP-G6-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-016",
+      "wp": "WP-G6-05",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "id": "PER-017",
+      "wp": "WP-G6-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "id": "PER-018",
+      "wp": "WP-G6-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "id": "PER-023",
+      "wp": "WP-G6-06",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json",
+      "blob_sha": "eafe2b4cd4c5fd98cb480b2ba4fb9430dbab5cf0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-11.md",
+      "blob_sha": "d21daea9f1c99dcecac7239f9a756b64c8b560ea"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "blob_sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "blob_sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-02-20261226.json",
+      "blob_sha": "9b827a15075bfe080c44f5cef61381948b79ebd5"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-03-20261226.json",
+      "blob_sha": "5f759076d9df1a446e0838ae0170bd51fdedc2d4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-04-20261226.json",
+      "blob_sha": "71d0102270fe9fa0408a1d49cc5f851a7573819b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-05-20261226.json",
+      "blob_sha": "ab244600842569a6c720d8a50d4f62b98c2a60cc"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-06-20261226.json",
+      "blob_sha": "8bbd0f034a132b9392a48afc3f4913c2ece8666d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-07-20261226.json",
+      "blob_sha": "444451956eb2e17a7ce9b101bb048d011a88f4b2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+      "blob_sha": "50ba5cd13d68251280cef5e5ad378dff568747f3"
+    },
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42"
+    },
+    {
+      "path": "packages/data-access/src/personal-objects-repository.mjs",
+      "blob_sha": "0abff32320c8b5d938e30397f68f5608316226db"
+    },
+    {
+      "path": "packages/data-access/src/studio-personal-repository.mjs",
+      "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691"
+    },
+    {
+      "path": "packages/data-access/src/personal-preferences-repository.mjs",
+      "blob_sha": "d0c1077f38004738905acfdf75771546b5d770e8"
+    },
+    {
+      "path": "packages/data-access/src/personal-export-repository.mjs",
+      "blob_sha": "4eb79a574b235e949fb4033e39715e8c0e9b7edc"
+    },
+    {
+      "path": "packages/data-access/src/personal-deletion-repository.mjs",
+      "blob_sha": "4fad4a1a5da0917fd31eb0952e2d093232296d63"
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+    },
+    {
+      "path": "apps/web/lib/personal-space.ts",
+      "blob_sha": "7679770240d60b596468c8abd111925b4c3ab9b8"
+    },
+    {
+      "path": "tests/unit/stc06-personal-experience-p03.test.ts",
+      "blob_sha": "af050ade95d368cf266541090c5a11c2ac8bfdb6"
+    },
+    {
+      "path": "tests/unit/stc04-personal-objects.test.mjs",
+      "blob_sha": "f92548a1b8bb79f2e9d4ef31f43e91256e6e6a5e"
+    },
+    {
+      "path": "tests/unit/stc06-g12-personal-export-delete.test.ts",
+      "blob_sha": "32c9474a33d7bfa3def19dc4ba15849c81082110"
+    },
+    {
+      "path": "supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql",
+      "blob_sha": "97a6486150b3fe884421749d471eb9e8ec094e78"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P-03-FR1",
+      "type": "E1/E2",
+      "finding": "候选生成依法定G2门禁关闭；已有两条候选系Batch11 QA种子（1接受1拒绝），不能当生产Agent生成。候选证据只有计数及说明，精确来源可读链待证（G6-03）。"
+    },
+    {
+      "id": "P-03-FR2",
+      "type": "E2",
+      "finding": "G6-05：ADD_NODE接受一般JSON checkpoint，未执行严格来源契约；已归档仍可非状态编辑；CREATE_BRANCH UI仅name，Batch11 branchA.from=null。历史真实QA动作是正向局部证据，不能证明正确分叉/归档/来源。"
+    },
+    {
+      "id": "P-03-FR3",
+      "type": "E2/E5",
+      "finding": "JOURNEY/WATCH Resume已接入、EXP/STUDIO依正式Checkpoint前置正确HOLD，但四存量ACTIVE卡表述和可点恢复不符合有效状态，返回锚点归P-01，不重复；WATCH设备范围根因归G3-02。"
+    },
+    {
+      "id": "P-03-FR4",
+      "type": "E2",
+      "finding": "G6-07：TypedRef已重核Owner/Revision，但缺source rights/access/purpose逐读全合同；Copy正向仅隔离库、生产0，无权利样本；不可继承P03-F05完整重验结论。"
+    },
+    {
+      "id": "P-03-FR5",
+      "type": "E2/E5",
+      "finding": "G6-06导出孤儿关系、清理仅lazy、Copy Hold范围缺失等与PER-023相连；生产导出/删除0，Batch12 31/31为只读预览/拒绝等切片。个人偏好已持久化，不回退。PER-025仅第7类追溯。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "aggregate_counts": {
+      "users_total": 11,
+      "active_users": 5,
+      "principals": 4,
+      "verified_links": 4,
+      "active_unlinked": 1,
+      "projects": 44,
+      "owners": 7,
+      "unmapped_projects": 4,
+      "memberships": 0,
+      "grants": 0,
+      "requests": 0,
+      "invites": 0,
+      "events": 0,
+      "personal_grants": 0,
+      "grantee_registry": 0,
+      "purpose_registry": 0,
+      "resume_items": 17,
+      "journeys": 5,
+      "interests": 4,
+      "copies": 0,
+      "exports": 0,
+      "deletions": 0,
+      "preferences": 2,
+      "preference_events": 11
+    },
+    "personal_facts": {
+      "rls": 26,
+      "cron": 0,
+      "ledger": 0,
+      "resume": [
+        {
+          "n": 2,
+          "resume_status": "ACTIVE",
+          "source_surface": "EXP"
+        },
+        {
+          "n": 5,
+          "resume_status": "ACTIVE",
+          "source_surface": "WATCH"
+        },
+        {
+          "n": 2,
+          "resume_status": "ACTIVE",
+          "source_surface": "STUDIO"
+        },
+        {
+          "n": 2,
+          "resume_status": "SOURCE_INVALID",
+          "source_surface": "WATCH"
+        },
+        {
+          "n": 4,
+          "resume_status": "ACTIVE",
+          "source_surface": "JOURNEY"
+        },
+        {
+          "n": 2,
+          "resume_status": "SOURCE_INVALID",
+          "source_surface": "JOURNEY"
+        }
+      ],
+      "topics": [
+        {
+          "n": 4,
+          "topic_status": "ARCHIVED"
+        }
+      ],
+      "journeys": [
+        {
+          "n": 5,
+          "journey_status": "ARCHIVED"
+        }
+      ],
+      "candidates": [
+        {
+          "n": 1,
+          "candidate_source": "AGENT_SUGGESTION",
+          "candidate_status": "ACCEPTED"
+        },
+        {
+          "n": 1,
+          "candidate_source": "QUALIFIED_EVIDENCE",
+          "candidate_status": "REJECTED"
+        }
+      ],
+      "grant_functions": [
+        {
+          "args": "p_grantee_type text, p_grantee_ref text, p_scope_mode text, p_data_scope jsonb, p_purpose_code text, p_allowed_actions text[], p_consent_basis text, p_policy_version text, p_requested_expires_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_supersedes_grant_id uuid DEFAULT NULL::uuid",
+          "body": null,
+          "name": "create_personal_data_grant"
+        },
+        {
+          "args": "p_grant_id uuid, p_purpose_code text, p_action text",
+          "body": "CREATE OR REPLACE FUNCTION personal.current_grant_allows(p_grant_id uuid, p_purpose_code text, p_action text)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\n  select coalesce((\n    select g.status = 'ACTIVE'\n       and g.expires_at > statement_timestamp()\n       and g.purpose_code = p_purpose_code\n       and p_action = any(g.allowed_actions)\n       and g.principal_id = identity.current_app_principal_id()\n      from personal.personal_data_grants g\n     where g.grant_id = p_grant_id\n  ), false)\n$function$\n",
+          "name": "current_grant_allows"
+        },
+        {
+          "args": "",
+          "body": null,
+          "name": "expire_due_personal_data_grants"
+        }
+      ]
+    }
+  },
+  "limits": "仅源代码、既有证据、生产聚合/元数据只读查询。未做浏览器、测试执行、权限申请/审批、生产数据修改、部署、代码施工。现行设计与HOLD边界不扩大。"
+}

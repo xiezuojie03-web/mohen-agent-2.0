@@ -1,0 +1,200 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "fffc3994224a326cdec8ba7ba20c8e104c9c46cf",
+  "mapping_id": "A-04",
+  "title": "ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "A-04",
+    "title": "ProductLevel/Membership/GovernanceGrant/Invite与账户生命周期",
+    "direct_capability_ids": [
+      "GL-013",
+      "ADM-019",
+      "ADM-020",
+      "ADM-018",
+      "ADM-021",
+      "ADM-030"
+    ],
+    "context_or_dependency_capability_ids": [
+      "ADM-016",
+      "ADM-004"
+    ],
+    "direct_count": 6,
+    "context_or_dependency_count": 2,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "GL-013",
+      "wp": "WP-G4-05",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "id": "ADM-019",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改（只读详情）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-020",
+      "wp": "WP-G1G2-02",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-018",
+      "wp": "WP-G1G2-02",
+      "classification": "仅核生产证据；WP-G7-02供证，不新增施工",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-021",
+      "wp": "WP-G1G2-02",
+      "classification": "仅核生产证据；WP-G7-02供证，不新增施工",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-030",
+      "wp": "WP-G1G2-02",
+      "classification": "仅核生产证据；WP-G7-02供证，不新增施工",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-04-20261225.json",
+      "blob_sha": "3fbaffc9222d753c11aac6d653bcd44a30d3067b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "apps/web/lib/personal-access.ts",
+      "blob_sha": "68cf07a170b2a02a2bee2ebf3e038261352b1f8b"
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G7-02-20261226.json",
+      "blob_sha": "522c17e86ddb361fb53e08d4c390c1dcacb7f146"
+    },
+    {
+      "path": "apps/web/app/api/personal/access/route.ts",
+      "blob_sha": "8d9cdb301acbf2343f70362d1d8c293fd3dcf0c1"
+    },
+    {
+      "path": "apps/web/app/api/admin/access-governance/route.ts",
+      "blob_sha": "6554733091dda93908a6226344f96dd581950d22"
+    },
+    {
+      "path": "apps/web/app/admin/AccessGovernance.tsx",
+      "blob_sha": "4bbb12ca157402149b35b4ffb5163ea9d5a04f18"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/route.ts",
+      "blob_sha": "2d57976e3929be70a4979ea8d2e89e18166f2fed"
+    },
+    {
+      "path": "apps/web/app/api/personal/grants/[grantId]/approve/route.ts",
+      "blob_sha": "e3fbfec4a90be319dc744ce317c8c6b4bdc903ab"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "supabase/migrations/20261208121000_personal_02_grant_and_audit.sql",
+      "blob_sha": "9bdbe3e1852a30eae9b52eb571f066d5355a8eba"
+    }
+  ],
+  "findings": [
+    {
+      "id": "A-04-FR1",
+      "type": "D2/D3",
+      "finding": "ProductLevel完整审批/变更历史与稳定Approver施工定义仍未证；GL-013补充范围不等于全链准入，不能将roles[]当等级。"
+    },
+    {
+      "id": "A-04-FR2",
+      "type": "E2",
+      "finding": "getMyAccess三类授权查询传可信token，但projects查询无token、Owner/Membership谓词；实际运行DB角色未验证（WP-G7-05），原A04-F04断言向所有用户泄露44项目应纠正为代码范围缺陷及条件性曝光，非已实测；不作越权请求。"
+    },
+    {
+      "id": "A-04-FR3",
+      "type": "E2",
+      "finding": "guardRoute一般默认ownerOnly=false，经全局operator allow，不核对象/动作/目的/期限Grant；并非所有Operator管理操作均不合法，需区分明确授权操作。Owner-only decide_access_request有合法Membership/Grant签发路径；不继承无签发路径旧说。WP-G7-02已记录全局角色邀请/撤权范围缺口。"
+    },
+    {
+      "id": "A-04-FR4",
+      "type": "E5",
+      "finding": "11账户5活跃，4已验证Principal链接，1活跃无已验链接；44项目7所有者4项目未映射；Membership/Grant/Request/Invite/Event均0，真实生命周期未证。account status KAD1原子路径已存在，不重复旧分裂写入问题。"
+    },
+    {
+      "id": "A-04-FR5",
+      "type": "E4/E5",
+      "finding": "四迁移版本账0，生产对象存在但迁移来源需核，禁止重放。PersonalDataGrant激活保留P-02独立门禁。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "aggregate_counts": {
+      "users_total": 11,
+      "active_users": 5,
+      "principals": 4,
+      "verified_links": 4,
+      "active_unlinked": 1,
+      "projects": 44,
+      "owners": 7,
+      "unmapped_projects": 4,
+      "memberships": 0,
+      "grants": 0,
+      "requests": 0,
+      "invites": 0,
+      "events": 0,
+      "personal_grants": 0,
+      "grantee_registry": 0,
+      "purpose_registry": 0,
+      "resume_items": 17,
+      "journeys": 5,
+      "interests": 4,
+      "copies": 0,
+      "exports": 0,
+      "deletions": 0,
+      "preferences": 2,
+      "preference_events": 11
+    }
+  },
+  "limits": "仅源代码、既有证据、生产聚合/元数据只读查询。未做浏览器、测试执行、权限申请/审批、生产数据修改、部署、代码施工。现行设计与HOLD边界不扩大。"
+}
