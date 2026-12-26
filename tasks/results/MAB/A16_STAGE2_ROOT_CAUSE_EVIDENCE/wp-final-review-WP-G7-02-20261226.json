@@ -1,0 +1,197 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "8796220bba3b0e5096d795eb588f3b7e6aaa7582",
+  "scope": {
+    "wp": "WP-G7-02",
+    "capabilities": [
+      "GL-014",
+      "XWK-014",
+      "XWK-016",
+      "ADM-018",
+      "ADM-021",
+      "ADM-030"
+    ],
+    "cross_dependency": "WP-G7-05 owns actual runtime DB session_user/current_user evidence; do not duplicate that verification."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-01.md",
+      "blob_sha": "6256d603551181fc7683a3c2abaadda2b3ce3e4e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-02_生产PrincipalAccountProjectMembershipGovernanceGrant与机器身份定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4fb1df3f090d3e60d5a22307b3c84c12f48292a9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "3125ab6738e4121296ebd096d78a9bf2cf6c0f63"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/lib/session.ts",
+      "blob_sha": "abecfa1bef76245add5c7f6d3721de6f92a04e73",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+      "same_at_production_commit": true
+    }
+  ],
+  "deployment": {
+    "vercel_project_id": "prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV",
+    "production_ready_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "production_deployment_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "production_aliases": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "latest_main_head": "8796220bba3b0e5096d795eb588f3b7e6aaa7582",
+    "latest_main_deployment": "dpl_Gx3to226bAWpDACv7be8SFVnCuZC",
+    "latest_main_deployment_state": "CANCELED; no production alias",
+    "authorization_source_files_match_main": true,
+    "note": "Production alias remains on the READY deployment above. The relevant authorization/session files have identical Git blob SHAs at production deployment and current main; recent A16 commits are documentation/evidence commits."
+  },
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "prior_mab_stage2_basis": "READY_WITH_LIMITATIONS",
+    "prior_ai_review": "PASS_WITH_LIMITATIONS (historical; superseded by current production recheck)",
+    "design_basis": "COMPLETE_FOR_SCOPE",
+    "engineering": "PARTIAL",
+    "product_complete_pass": false,
+    "owner_decision_required": false
+  },
+  "root_causes": [
+    {
+      "id": "G7-02-E1",
+      "type": "E1 authorization boundary",
+      "severity": "critical",
+      "finding": "guard.ts/ownership.ts retain owner===uid OR global operator role access. guardRoute passes the global operator check; it does not require a project/object/action/purpose/expiry GovernanceGrant. Three active production accounts carry operator. The same code blobs are deployed on the production alias. With zero ProjectMembership and zero GovernanceGrant rows, the global operator path is the only demonstrated cross-owner allow path."
+    },
+    {
+      "id": "G7-02-E2",
+      "type": "E2 grant issuance/revocation boundary",
+      "severity": "critical",
+      "finding": "The Owner-only decide_access_request function is a legitimate request-approval path that creates Membership and GovernanceGrant, correcting the historical report's overly broad 'no issuance path' statement. However create_access_invite permits global operator/reviewer roles to create project invites; accept_access_invite then creates ProjectMembership. revoke_governance_grant and revoke_project_membership also permit global operator/reviewer roles without checking scoped GrantIssuer authority. These are not project/object-scoped governance grants."
+    },
+    {
+      "id": "G7-02-E3",
+      "type": "E3 session/role context",
+      "severity": "material",
+      "finding": "The session carries the account's roles array and guard checks any matching label; there is no per-request ActiveRole/ManagementRole context. auth.ts checks server-side session revocations and session_not_before only when MOHEN_REVOCABLE_SESSIONS_ENABLED=true. Production has zero web_session_revocations and session_not_before set on all 11 users, but the flag value could not be independently confirmed from encrypted/truncated Vercel environment metadata. Thus live revocation enforcement is unverified."
+    },
+    {
+      "id": "G7-02-E4",
+      "type": "E4 machine identity binding",
+      "severity": "critical",
+      "finding": "Production has one current unrevoked GateServiceCredential, mapped to a verified account, but its reviewer_binding_id points to an inactive/expired GateReviewerBinding; zero current credentials have a valid active/unexpired binding. There are 20 expired GateReviewerBindings still marked active and 7 expired GateServiceCredentials still unrevoked. A machine DB role exists and is least-privileged, but no current human-reviewer-to-machine credential chain is evidenced."
+    },
+    {
+      "id": "G7-02-E5",
+      "type": "E5 production journey evidence",
+      "severity": "material",
+      "finding": "Production has 4 Principals and 4 verified account links out of 11 users, 44 projects with 40 owner accounts mapped to verified Principals and 4 unmapped, but zero ProjectMembership, GovernanceGrant, AccessRequest, AccessEvent or Invite rows. No legitimate positive project-scoped allow journey or cross-owner deny/role-change/revocation HTTP journey was executed. Actual runtime DB session identity is explicitly delegated to WP-G7-05 and remains unproven here."
+    }
+  ],
+  "verified_positive": [
+    "identity.decide_access_request is Owner-only and creates the approved ProjectMembership/GovernanceGrant; the historical 'no grant issuance path' statement must be narrowed to 'no standalone direct create function'.",
+    "Identity tables have RLS enabled and one policy each; anon/authenticated have no schema USAGE or direct SELECT. mohen_app_runtime has SELECT only and no direct table DML.",
+    "mohen_app_runtime, mohen_private_worker and mohen_producer are NOLOGIN, non-superuser, no-BYPASSRLS roles. Dedicated worker/producer login roles are members of the corresponding restricted group roles. mohen_gate_signer_m5_machine is a LOGIN role without superuser/BYPASSRLS.",
+    "auth.ts resolves the user record on requests, so the role array is refreshed from the account record; this does not create a selected ActiveRole or object-scoped ManagementRole."
+  ],
+  "production_read_only": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "users_total": 11,
+    "users_active": 5,
+    "users_disabled": 6,
+    "active_users_operator_role": 3,
+    "active_users_reviewer_role": 4,
+    "active_users_multiple_roles": 3,
+    "users_session_not_before_set": 11,
+    "web_session_revocations_total": 0,
+    "web_session_revocations_unexpired": 0,
+    "principals": 4,
+    "verified_principal_account_links": 4,
+    "project_memberships": 0,
+    "governance_grants": 0,
+    "access_requests": 0,
+    "access_events": 0,
+    "invites": 0,
+    "projects": 44,
+    "project_owners_with_verified_principal": 40,
+    "project_owners_without_verified_principal": 4,
+    "gate_reviewer_bindings_total": 56,
+    "gate_reviewer_bindings_marked_active": 56,
+    "gate_reviewer_bindings_expired_but_active": 20,
+    "gate_reviewer_bindings_current_unexpired": 36,
+    "gate_reviewer_bindings_current_unexpired_with_verified_principal": 21,
+    "gate_service_credentials_total": 14,
+    "gate_service_credentials_revoked": 6,
+    "gate_service_credentials_expired_unrevoked": 7,
+    "gate_service_credentials_current_unrevoked": 1,
+    "current_credential_with_verified_principal": 1,
+    "current_credential_with_active_unexpired_reviewer_binding": 0,
+    "current_credential_with_expired_or_inactive_binding": 1,
+    "db_roles": {
+      "mohen_app_runtime": {
+        "can_login": false,
+        "superuser": false,
+        "bypass_rls": false
+      },
+      "mohen_private_worker": {
+        "can_login": false,
+        "superuser": false,
+        "bypass_rls": false
+      },
+      "mohen_producer": {
+        "can_login": false,
+        "superuser": false,
+        "bypass_rls": false
+      },
+      "mohen_gate_signer_m5_machine": {
+        "can_login": true,
+        "superuser": false,
+        "bypass_rls": false
+      },
+      "login_memberships": [
+        "mohen_m5_worker_login -> mohen_app_runtime",
+        "mohen_m5_worker_login -> mohen_private_worker",
+        "mohen_m5_producer_login -> mohen_producer",
+        "mohen_d01_attestor_login -> mohen_gate_signer_m5_machine"
+      ]
+    },
+    "identity_rls": "principals, principal_accounts, project_memberships, governance_grants, access_requests, access_events and invites: RLS enabled, one policy each; anon/authenticated no schema USAGE or SELECT; mohen_app_runtime SELECT only, no direct INSERT/UPDATE/DELETE.",
+    "session_env": "MOHEN_REVOCABLE_SESSIONS_ENABLED value not independently confirmed; environment result encrypted/truncated. Do not assume true or false.",
+    "note": "Read-only aggregate/schema/function/role inspection; no account emails, IDs or personal data exported; no production writes."
+  },
+  "verification_limits": {
+    "browser_e2e": "NOT_RUN",
+    "production_http": "NOT_RUN",
+    "session_revocation_live_test": "NOT_RUN; feature flag unverified and no revocation rows",
+    "machine_runtime_session_user": "NOT_VERIFIED_HERE; delegated to WP-G7-05",
+    "production_mutation": "NONE",
+    "code_or_schema_change": "NONE",
+    "deployment_change": "NONE"
+  },
+  "next": "WP-G6-02 (Batch-10 third card)."
+}
