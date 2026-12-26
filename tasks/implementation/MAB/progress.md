@@ -2909,3 +2909,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.169状态同步：SYNC_PENDING（2026-12-26，起始main c4c757a9f6fdb9e6382b79f1c5eed672a43cd2e8）：** 补充WP-G6-02 no-op札记版本缺陷、标签语义与PER-021档案缺口；同时修复CURRENT_PRODUCT_GAP_AUDIT状态入口落后于CURRENT/唯一报告的问题。正在同步唯一报告、CURRENT与唯一状态入口。
+
+
+- **A16 V1.169（2026-12-26，main同步完成）：** 补充WP-G6-02独立根因：personal_action_notes无变化PATCH仍递增row_version；标签目录不等于持久化已读状态；PER-021完整PersonalProfile缺失。偏好持久化/恢复路径存在，但Host runtime仍NOT_CONNECTED。唯一综合报告§10.6.296；WP终核24/40、产品完整PASS 0/40；下一WP-G6-05。CURRENT.md与CURRENT_PRODUCT_GAP_AUDIT.md均已同步至V1.169；SYNC_PENDING解除。未修改产品代码、DB、权限或部署。
