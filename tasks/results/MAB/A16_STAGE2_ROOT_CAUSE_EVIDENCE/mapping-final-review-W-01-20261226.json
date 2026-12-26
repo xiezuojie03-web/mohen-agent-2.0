@@ -1,0 +1,297 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "5a38a554529484a1e987de3cc80f3736d40d6b3c",
+  "mapping_id": "W-01",
+  "title": "WATCH作品策展、PublishedPointer与沉浸消费",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "W-01",
+    "title": "WATCH作品策展、PublishedPointer与沉浸消费",
+    "direct_capability_ids": [
+      "WAT-002",
+      "WAT-007",
+      "WAT-008",
+      "WAT-009",
+      "WAT-013",
+      "WAT-001",
+      "WAT-004",
+      "WAT-021",
+      "WAT-003",
+      "WAT-005",
+      "WAT-011",
+      "GAT-006",
+      "XWK-017"
+    ],
+    "context_or_dependency_capability_ids": [
+      "HOM-010",
+      "KNO-026",
+      "KNO-024",
+      "WAT-012",
+      "WAT-020",
+      "STD-D03",
+      "STD-D01",
+      "ADM-005",
+      "ADM-009",
+      "GAT-009",
+      "GAT-010",
+      "XWK-005",
+      "XWK-008"
+    ],
+    "direct_count": 13,
+    "context_or_dependency_count": 13,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "WAT-007",
+      "wp": "WP-G3-01",
+      "classification": "继承核差",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-008",
+      "wp": "WP-G3-01",
+      "classification": "继承核差",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-002",
+      "wp": "WP-G3-01",
+      "classification": "核补充范围 A线不扩大",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-009",
+      "wp": "WP-G3-01",
+      "classification": "核补充范围 A线不扩大",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-011",
+      "wp": "WP-G3-01",
+      "classification": "核补充范围 A线不扩大",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-001",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（WAT-005复杂媒介依D-01仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-004",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（WAT-005复杂媒介依D-01仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-005",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（WAT-005复杂媒介依D-01仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "XWK-017",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（WAT-005复杂媒介依D-01仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-021",
+      "wp": "WP-G3-01",
+      "classification": "仅核生产证据",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-003",
+      "wp": "WP-G3-01",
+      "classification": "追溯不增项",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-013",
+      "wp": "WP-G3-05",
+      "classification": "追溯不增项",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "id": "GAT-006",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-01-20261225.json",
+      "blob_sha": "81759d8fd2ec84bc0b3481335c718763aba7a6b1"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/components/WatchWorld.tsx",
+      "blob_sha": "3438d219bae7a75d31b6c757310c706f1310a200"
+    },
+    {
+      "path": "apps/web/app/watch/WatchDemoGallery.tsx",
+      "blob_sha": "ff04b1f8dffb4850b6f1b78b64ac77de678a5f27"
+    },
+    {
+      "path": "apps/web/app/api/works/published/route.ts",
+      "blob_sha": "4c5414668941eb72b46f055442211ff4c46e1908"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "apps/web/lib/work-publish-qualification.ts",
+      "blob_sha": "144fd429667c0b5a119623386b531054d8ba5ea8"
+    },
+    {
+      "path": "packages/data-access/src/work-qualification-reader.mjs",
+      "blob_sha": "dd4e631208edcfdb624d11c7c8bde7949bc8449e"
+    },
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1"
+    },
+    {
+      "path": "apps/web/app/api/watch/sessions/route.ts",
+      "blob_sha": "0e1b7a55c396415610a8159e14b2e2c35f4b577c"
+    },
+    {
+      "path": "packages/data-access/src/watch-session-repository.mjs",
+      "blob_sha": "b9c3e151ca886d499e2dfa10b338472a3db19e42"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-01_W-01正式作品消费公开依据查看与撤权资格重验定点依据报告_20261220_V0.1.md",
+      "blob_sha": "92277c4f90e0d6d40c96d2198e188a1fef824497"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-02_W-02_W-03_WatchSession进度隔离与结束回执定点依据报告_20261220_V0.1.md",
+      "blob_sha": "d523e69e37cb040aa92cc08d169225838eb425b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "blob_sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "blob_sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-01-20261226.json",
+      "blob_sha": "bc54d2622fb6a8afc4d9f91179354d9bf6c44390"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-03-20261226.json",
+      "blob_sha": "299a8cafaac380e6c5eaf32b7b89a2f8160c6d2a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-05-20261226.json",
+      "blob_sha": "0857e64e216b609db732879df5343cbb53af321e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    }
+  ],
+  "findings": [
+    {
+      "id": "W-01-FR1",
+      "type": "D1/D2",
+      "finding": "策展体验未达到R4：WatchWorld固定编辑精选标题和单一网格，Live themes=[]无分类过滤；需明确内容分类/独立分类标识及策展规则的施工设计（WAT-002 A线），不得据旧DEMO另造B线。"
+    },
+    {
+      "id": "W-01-FR2",
+      "type": "E5",
+      "finding": "同一PublishedPointer精确资格链现有；生产聚合6 legacy+1 Studio，实际按现行Studio SQL只读重算1合格；6 legacy被拒是Batch16历史实证，本轮未跑HTTP。Batch09撤回→拒读→复发、Batch16 34/34同版目录/详情四Beat/分享及来源display收紧恢复可继承，未证混合集合中他作继续可读。"
+    },
+    {
+      "id": "W-01-FR3",
+      "type": "D3/E5",
+      "finding": "WAT-011全证据链、WAT-009独立章ID按A线设计补充；D-02语义推荐DEFER，API-029空返回不得称已推荐；WAT-005复杂音视频字幕仍D-01 DEFER，即使WP行定点整改也不得扩范围。"
+    },
+    {
+      "id": "W-01-FR4",
+      "type": "E5",
+      "finding": "生产没有已验证合法媒资字节200（Batch16时点当前作品media=[]）；W-04持有access_view/按请求权利及故障同修订降级缺口，不在W-01重复计根因。"
+    },
+    {
+      "id": "W-01-FR5",
+      "type": "E5",
+      "finding": "13会话2 ACTIVE/11 ENDED均NOT_MARKED，不能用END_SESSION推论完成。WAT-013第7类只追溯，Batch19 WATCH→EXP 16/16单向通过，逆向未闭合；本项不重新开工。完整发现→详情→证据→媒体→撤权→返回未真实验证。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "aggregate": {
+      "pointers": [
+        {
+          "n": 6,
+          "source_schema": "publication"
+        },
+        {
+          "n": 1,
+          "source_schema": "studio"
+        }
+      ],
+      "sessions": [
+        {
+          "n": 2,
+          "session_state": "ACTIVE",
+          "completion_state": "NOT_MARKED"
+        },
+        {
+          "n": 11,
+          "session_state": "ENDED",
+          "completion_state": "NOT_MARKED"
+        }
+      ],
+      "studio_exact_revisions": 1
+    },
+    "studio_eligibility_exact_sql": {
+      "eligible_studio": 1
+    }
+  },
+  "limits": "No new HTTP/browser, media byte reads, write, rights mutation, deployment or implementation. Historical QA evidence dated and scoped."
+}
