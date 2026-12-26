@@ -1,0 +1,156 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "144dad5dece19ff337c3da5fe1d6d9b31dc7850b",
+  "scope": {
+    "wp": "WP-G3-04",
+    "batch": "Batch-19 second WP",
+    "capabilities": [
+      "WAT-014",
+      "WAT-015",
+      "WAT-016",
+      "WAT-018",
+      "XWK-009"
+    ],
+    "purpose": "Verify the C-05 DEFER safety boundary and the minimum WATCH→Personal adapter state only; do not enable any personal behavior or infer capability from Personal APIs existing."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "blob_sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-04_W-05_C-05_WATCH至Personal适配边界定点依据报告_20261220_V0.1.md",
+      "blob_sha": "c08cc41168eded212a216fcfb6f5a2fce9ff70ab"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "78e3b117d907ff1ce2dc46f3a2694750a5e7959e"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百二十九批XWK-009_WATCH至PersonalSpace交接B线定点整改准入核验报告_20261219_V0.1.md",
+      "blob_sha": "54964f419aa949f3c71cb024b7653394fc0153ff"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Sources.md",
+      "blob_sha": "885d55d184c9d8c608ef7e9ae10d6801bda44446"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-20.md",
+      "blob_sha": "b6c23008a52098148f77c3442ef8c8028b47925e"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/personal-behavior-contract.ts",
+      "blob_sha": "675789bfacd21c338a8c6a5e435b5181da50893f"
+    },
+    {
+      "path": "apps/web/lib/personal-api.ts",
+      "blob_sha": "5042d7b8203686f61568b69b82705e31f000c1af"
+    },
+    {
+      "path": "apps/web/app/api/personal/preferences/route.ts",
+      "blob_sha": "0139c6e8110c0d34c6989839eded69f0ec8c3812"
+    },
+    {
+      "path": "apps/web/app/api/personal/saves/route.ts",
+      "blob_sha": "4ef4208d9227bad5106061dbf11199247a14a8c0"
+    },
+    {
+      "path": "apps/web/app/api/personal/collections/[collectionId]/items/route.ts",
+      "blob_sha": "207e7e984fbcd3879349e36fc0e5b4203459d199"
+    },
+    {
+      "path": "packages/data-access/src/personal-objects-repository.mjs",
+      "blob_sha": "0abff32320c8b5d938e30397f68f5608316226db"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for WatchGallery, personal-behavior-contract, personal-api, Personal preferences route, Personal saves route, Personal collections route and PersonalObjectsRepository.",
+  "production_evidence": {
+    "deployment_id": "dpl_EBzcJ4Am3YSc3F7eUiRTcr63kdAv",
+    "source_commit": "dca9f2bb1827ccbc13ad91998e24ed3dd0c53472",
+    "result": "16/16 PASS"
+  },
+  "verified_positive": [
+    "Live WatchGallery renders 收藏/札记/继续体验 as disabled and gives an explicit C-05 DEFER explanation: H-09/H-10/H-14/H-15 Personal data service/Gates are not closed; viewing or dwell does not infer interest or create a personal record.",
+    "WatchGallery contains no /api/personal endpoint literal and does not call the Personal Save/Collection APIs. Demo Watch actions write only demoPersonalRepository and are not Live evidence.",
+    "personal-behavior-contract currently declares watchEndpoint=NOT_CONNECTED for favorite, note, resume and related personal behaviors, with PERSONAL_DATA_GRANT_DEFAULT_DENY semantics. Personal APIs/Repository exist independently but do not prove a Watch adapter.",
+    "Batch-19 production 16/16 verified the three Live buttons remain disabled and the C-05 explanatory note is visible; forbiddenWriteReqs=[] during the tested Watch→EXP roundtrip. It also observed six GET requests to /api/personal/preferences; these are reads, not personal writes, and the evidence does not attribute them to WatchGallery (which contains no Personal API endpoint literal).",
+    "XWK-009 B-line admission defines the minimum future TypedRef/Revision/Chapter/explicit-action/ReturnAnchor→STC-04 Personal service→Grant/Owner/rights recheck→Receipt contract. Admission is not implementation; current personal-behavior-contract remains NOT_CONNECTED.",
+    "Personal Save/Collection APIs and PersonalObjectsRepository are owner/session-bound and available to Personal Space; no direct WATCH→Personal typed-reference receipt or adapter call exists in the Live Watch path."
+  ],
+  "findings": [
+    {
+      "id": "G3-04-E1",
+      "capability": "WAT-014/WAT-015/WAT-016/WAT-018",
+      "type": "C-05 remains deliberately deferred",
+      "severity": "limited",
+      "finding": "Live Watch personal actions remain disabled; this is the correct safe state while H-09/H-10/H-14/H-15 are unresolved. No favorite, note, personal resume or Personal Space navigation capability may be claimed as connected.",
+      "responsibility": "Keep DEFER and disabled UI; enable only after the required STC-04 service, PersonalDataGrant, Owner/Revision/rights checks and STC-05 adapter are all verified."
+    },
+    {
+      "id": "G3-04-E2",
+      "capability": "XWK-009",
+      "type": "B-line admission exists but Live Watch adapter remains NOT_CONNECTED",
+      "severity": "limited",
+      "finding": "The minimum reference handoff has a formal admission contract, and Personal APIs exist, but WatchGallery has no Personal API call, personal-behavior-contract marks every watchEndpoint NOT_CONNECTED, and no Live target Receipt/typed reference handoff is evidenced.",
+      "responsibility": "Do not infer connected from generic Personal endpoints or the admission report; preserve NOT_CONNECTED until a complete authorized adapter path is implemented and verified."
+    },
+    {
+      "id": "G3-04-E3",
+      "capability": "C-05 production guard",
+      "type": "Six preference GETs observed, zero Personal writes",
+      "severity": "limited",
+      "finding": "Batch-19 production evidence logs six GET /api/personal/preferences requests during the browser run and zero forbidden writes. The current WatchGallery source contains no Personal endpoint literal, so the GET call site is not attributed to this component; do not misstate this as six Watch-origin personal actions or as zero Personal reads.",
+      "responsibility": "Keep the read/write distinction in evidence; if a future C-05 adapter is introduced, verify source of every read/write and owner/grant scope."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PASS_WITH_LIMITATIONS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH19_PRODUCTION_16_OF_16"
+  },
+  "user_experience_judgment": "A WATCH user sees that personal actions are unavailable and is not silently favorited, annotated or enrolled in a personal continuation record by watching. Explicit personal behavior remains unimplemented; this is a safe and truthful limitation, not a completed Personal integration.",
+  "verified_limits": [
+    "Batch-19 16/16 is inherited production evidence, not rerun in this review.",
+    "XWK-009 remains NOT_CONNECTED; this WP verifies the boundary and does not implement the adapter.",
+    "Six preference GETs were observed; their caller is not identified by the cited evidence. No forbidden personal writes were observed.",
+    "No production query, Personal write, Grant change, code change, permission change or deployment was performed in this review."
+  ],
+  "coverage_reconciliation": {
+    "formal_wp_index": "tasks/results/MAB/STC-06/Sources.md",
+    "formal_wp_rows": 40,
+    "baseline_summary_claimed": 34,
+    "baseline_unique_evidence_count": 33,
+    "duplicate": "WP-G7-02 appears both in wp-final-review-batch01 rows and as a separate wp-final-review-WP-G7-02 JSON; do not count twice.",
+    "newly_reviewed_unique_wp_ids": [
+      "WP-G3-03",
+      "WP-G3-02",
+      "WP-G6-04",
+      "WP-G4-03",
+      "WP-G5-04",
+      "WP-G3-05",
+      "WP-G3-04"
+    ],
+    "unique_total_after_this_review": 40
+  },
+  "next": "Proceed to Batch-20 integrated same-work user-journey acceptance. Before claiming final product PASS, reconcile 308 capability findings, 40 WP dispositions, 40 Mapping verdicts, 8 connections, 13 regressions, R4 and the same-project/same-WorkRevision live journey."
+}
