@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 67,
+    "remaining_capabilities": 66,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 123,
-    "total_adjudicated_count_reported": 241,
-    "total_adjudicated_with_retrievable_detailed_decision": 232,
-    "next_capability_id": "ADM-012",
+    "a16_new_root_cause_adjudications": 124,
+    "total_adjudicated_count_reported": 242,
+    "total_adjudicated_with_retrievable_detailed_decision": 233,
+    "next_capability_id": "ADM-026",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -6918,11 +6918,36 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "MAPPING_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "A-02; C-04",
       "current_strategy_classification": "4 设计依据部分覆盖",
-      "current_strategy_design_gap": "B3 V1.42第3.4节A-02（原§11.6.6）及第3.7节C-04已定义知识资产详情的基本对象/权限/来源边界；仍缺公开原件、ReadUnit、Claim/Evidence聚合、权利与依赖影响等可验收字段和交互，属于第4类部分设计覆盖，G5/权限HOLD保留。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_design_gap": "D4仍成立：当前Admin屏幕补充只有知识资产详情的层级顺序与原则，未形成AssetDetail字段级聚合合同（权威源、精确Revision、必需/可空/unknown、来源/ReadUnit/Claim/Evidence回查、rights_by_action/permission_scope、依赖/UseEvent/版本、权限与失败验收）。",
+      "current_strategy_code_locator": "CANONICAL_DETAIL_API_RETURNS_SINGLE_RAW_ROW_PLUS_REDUCED_GATE_AUDIT; UI_RAW_JSON_ONLY; CROSS_OBJECT_ASSET_DETAIL_AGGREGATOR_NOT_IMPLEMENTED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DESIGN_PARTIALLY_COVERED_AND_ENGINEERING_DETAIL_AGGREGATION_GAP_WITH_PRODUCTION_E2E_HOLD",
+        "root_cause_type": "D4_DESIGN_COVERAGE_GAP_PLUS_E_PARTIAL_IMPLEMENTATION",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-012-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "A-02"
+        ],
+        "context_or_dependency_edges": [
+          "C-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-02"
+        ],
+        "context_or_dependency_ids": [
+          "C-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      }
     },
     {
       "order": 231,
@@ -8051,7 +8076,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-012",
     "ADM-026",
     "ADM-029",
     "ADM-031",
