@@ -1,0 +1,175 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "e85b60c75820389d11b975b4efe974cb93a7926a",
+  "mapping_id": "C-03",
+  "title": "EXP↔WATCH",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "C-03",
+    "title": "EXP↔WATCH",
+    "direct_capability_ids": [
+      "WAT-012",
+      "XWK-005",
+      "XWK-008"
+    ],
+    "context_or_dependency_capability_ids": [
+      "EXP-001",
+      "EXP-026",
+      "EXP-027",
+      "XWK-013"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_count": 4,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "XWK-005",
+      "wp": "WP-G5-04",
+      "classification": "定点整改（EXP→WATCH）",
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "id": "WAT-012",
+      "wp": "WP-G3-05",
+      "classification": "定点整改（WATCH→EXP；XWK-008复用WP-G5-04证据）",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "id": "XWK-008",
+      "wp": "WP-G3-05",
+      "classification": "定点整改（WATCH→EXP；XWK-008复用WP-G5-04证据）",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+      "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/page.tsx",
+      "blob_sha": "67a080089679d09e0ab78fcb378103b77810528a"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "blob_sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-04-20261226.json",
+      "blob_sha": "9f1763782f98d2e723fd054a86a118897cfabcd4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-05-20261226.json",
+      "blob_sha": "0857e64e216b609db732879df5343cbb53af321e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-005-20261226.json",
+      "blob_sha": "54c065fa0478d040d2d7a009fea4385d5260d09d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-008-20261226.json",
+      "blob_sha": "a396313007f1cefcdbbd92336ce1f1fada72e5bb"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "49f492b9d3870a7cbe970b4bb860f6d8fbf08a03"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C-03-FR1",
+      "type": "E1/E3",
+      "finding": "EXP ExploreWorkbench watchLink非DEMO返回null；Live源端至WATCH未接通。HOM/EXP真实知识对象输入不足与G-05共享，不因Demo D5全链或反向已验判双向完整。"
+    },
+    {
+      "id": "C-03-FR2",
+      "type": "已证局部/E3",
+      "finding": "Batch19原始16/16已回读（旧报告未取原件限制解除）：显式WATCH第3章发起、POST精确版本/章节/锚点重验、幂等，Owner GET origin_verification与POST /return，回到同作品同章，错版/归档/异主拒绝。现库3 explore_sessions，WATCH来源快照0，符合历史QA清理，不能据此否定已证历史，也不能推断当前存在真实使用。"
+    },
+    {
+      "id": "C-03-FR3",
+      "type": "E3/E5",
+      "finding": "WatchHandoffOrigin只含最小来源、章、可选时码、锚点和幂等键，缺完整EXP Focus/Source/Evidence/Trail/Branch/Checkpoint与G-05 Envelope/Receipt；C03_ORIGIN_CHECK不是G-05统一回执。精确修订缺省目标漏洞归C-02共同根因，不重复计问题。"
+    },
+    {
+      "id": "C-03-FR4",
+      "type": "范围纠偏",
+      "finding": "当前V1.73 crosswalk为3直接/4依赖；旧C03-09四直接三依赖为历史过时，XWK-013第7类只追溯，不派新施工。WAT-012/XWK-008 WP-G3-05，XWK-005 WP-G5-04。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "explore_sessions": 3,
+      "origin_present": 3,
+      "watch_origin_count": 0,
+      "active_watch_origins": 0,
+      "visual_stage_g5": 0,
+      "agent_g5": 0
+    }
+  },
+  "limits": "No new browser, API activity, writes, Grant/rights changes, design implementation or deployment. Current SQL facts distinguish current state and historical QA evidence."
+}

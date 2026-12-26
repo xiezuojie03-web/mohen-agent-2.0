@@ -4,21 +4,21 @@
   "capability_name": "HOME与EXP情境交接",
   "audited_at": "2026-12-26",
   "source_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
-  "verdict": "C01_CONTRACT_AND_SCOPE_RECONFIRMED; HOM014_UNALLOCATED_WP_SUBRESPONSIBILITY; LIVE_FOCUS_CONTEXT_NOT_CONNECTED; ORIGINAL_E00_HOLD_RETAINED",
-  "root_cause_type": "D_WP_CAPABILITY_ALLOCATION_AND_AUDITABLE_HANDOFF_DETAIL_GAP; SHARED_E_LIVE_SOURCE_AND_EXP_TARGET_GAP; HISTORICAL_TRIGGER_HOLD",
+  "verdict": "C01_CONTRACT_SCOPE_AND_TRACE_ONLY_WP_RECONFIRMED_LIVE_FOCUS_CONTEXT_NOT_CONNECTED_ORIGINAL_E00_HOLD_RETAINED",
+  "root_cause_type": "SHARED_E_LIVE_SOURCE_AND_EXP_TARGET_AND_ENVELOPE_HANDOFF_GAP; HISTORICAL_TRIGGER_HOLD; NO_NEW_TASK",
   "final_adjudication": true,
   "acceptance_status": "NOT_FINAL_PASS; retain prior authorizations and applicable HOLD",
   "user_behavior": "用户在HOME明确将当前知识对象、问题、精确修订、来源/证据、焦点和视角/轨道情境带入EXP；返回恢复同对象及原位置，失效时明确拒绝而非静默替代。",
-  "design_basis": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；但WP-G4-03正式能力清单仅HOM-011/XWK-001等，不包括HOM-014，未查得其他唯一WP能力ID承接。确认D责任遗漏及G-05实际可回读Live交接Receipt细化限制，不推定已获准E00触发。",
+  "design_basis": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；Batch18 WP-G4-03正式追溯不增项行含HOM-014，补充动作核原来源/返回锚点；不是独立新增设计/工程任务。G-05真实Live交接Receipt仍未取得。",
   "wp_mapping": {
-    "primary_wp": "UNASSIGNED_HOM014_SPECIFIC_SCOPE; WP-G4-03_C01_SOURCE_NEAREST_NOT_ASSIGNED",
+    "primary_wp": "WP-G4-03_BATCH18_TRACE_ONLY_NO_NEW_TASK",
     "direct_formal40_mapping_ids": [
       "C-01"
     ],
     "dependency_mapping_ids": [
       "H-02"
     ],
-    "subresponsibility": "C01-02/03/04/05/06 with C01-07 unallocated; C01 source/EXP target split"
+    "subresponsibility": "C01-02/03/04/05/06共享核验；C01-07主责已定位，WP-G5-04供EXP目标证据。"
   },
   "engineering": [
     "HOME只投影Live主题/公开作品，无合格Live知识卡；Demo卡构造object/source/evidence等URL。ExplorePage解析；Live ExploreWorkbench explicitly将引用呈为未核验、未绑定焦点，未重核逐对象Revision/rights，使C01缺真实发起/绑定。",
@@ -90,9 +90,9 @@
     "new_production_actions": false,
     "evidence": "Batch18 L1/L2真实环境验证安全降级，D1/D2/D3/D4 Demo同ID/轨道、旧锚点、错误证据或修订拒绝；没有真实Live知识卡同对象进入/返回的生产回执。当前EXP目标相关Blob一致；未发新请求或伪造历史触发。"
   },
-  "historical_hold": "第31批第7类证据不足、E00待触发，不能以C-01泛合同自行解除；当前后续B3/WP和C01逐子责任证据支持范围关系，但能力ID级WP未派定、原触发仍缺。保持HOLD，不重分类为主动工程施工。",
+  "historical_hold": "第31批第7类/E00原触发HOLD不变；本次仅纠正主责漏读，不释放施工。",
   "D_E": {
-    "design": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；但WP-G4-03正式能力清单仅HOM-011/XWK-001等，不包括HOM-014，未查得其他唯一WP能力ID承接。确认D责任遗漏及G-05实际可回读Live交接Receipt细化限制，不推定已获准E00触发。",
+    "design": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；Batch18 WP-G4-03正式追溯不增项行含HOM-014，补充动作核原来源/返回锚点；不是独立新增设计/工程任务。G-05真实Live交接Receipt仍未取得。",
     "engineering": [
       "HOME只投影Live主题/公开作品，无合格Live知识卡；Demo卡构造object/source/evidence等URL。ExplorePage解析；Live ExploreWorkbench explicitly将引用呈为未核验、未绑定焦点，未重核逐对象Revision/rights，使C01缺真实发起/绑定。",
       "EXP通用只读检索不是交入对象重新鉴权。Batch18真实生产环境的Live注入测试仅验证保留未核验引用、安全降级、detail 423及anon search 401；使用demo命名空间作为未验证参考而非真实知识对象。Demo D1/D2/D3/D4正负和锚点恢复不替代Live；H-12未解除。",
@@ -175,5 +175,36 @@
     "No final PASS or claim that different objects form a full journey.",
     "Code-reviewed missing validation is not proof of a new production exploit/event."
   ],
-  "closure": "Adjudication complete; implementation and final journey acceptance remain open."
+  "closure": "Adjudication complete; implementation and final journey acceptance remain open.",
+  "superseded_prior_audit_facts": {
+    "verdict": "C01_CONTRACT_AND_SCOPE_RECONFIRMED; HOM014_UNALLOCATED_WP_SUBRESPONSIBILITY; LIVE_FOCUS_CONTEXT_NOT_CONNECTED; ORIGINAL_E00_HOLD_RETAINED",
+    "root_cause_type": "D_WP_CAPABILITY_ALLOCATION_AND_AUDITABLE_HANDOFF_DETAIL_GAP; SHARED_E_LIVE_SOURCE_AND_EXP_TARGET_GAP; HISTORICAL_TRIGGER_HOLD",
+    "design_basis": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；但WP-G4-03正式能力清单仅HOM-011/XWK-001等，不包括HOM-014，未查得其他唯一WP能力ID承接。确认D责任遗漏及G-05实际可回读Live交接Receipt细化限制，不推定已获准E00触发。",
+    "wp_mapping": {
+      "primary_wp": "WP-G4-03_BATCH18_TRACE_ONLY_NO_NEW_TASK",
+      "direct_formal40_mapping_ids": [
+        "C-01"
+      ],
+      "dependency_mapping_ids": [
+        "H-02"
+      ],
+      "subresponsibility": "C01-02/03/04/05/06共享核验；C01-07主责已定位，WP-G5-04供EXP目标证据。"
+    },
+    "historical_hold": "第31批第7类证据不足、E00待触发，不能以C-01泛合同自行解除；当前后续B3/WP和C01逐子责任证据支持范围关系，但能力ID级WP未派定、原触发仍缺。保持HOLD，不重分类为主动工程施工。",
+    "D_E": {
+      "design": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；Batch18 WP-G4-03正式追溯不增项行含HOM-014，补充动作核原来源/返回锚点；不是独立新增设计/工程任务。G-05真实Live交接Receipt仍未取得。",
+      "engineering": [
+        "HOME只投影Live主题/公开作品，无合格Live知识卡；Demo卡构造object/source/evidence等URL。ExplorePage解析；Live ExploreWorkbench explicitly将引用呈为未核验、未绑定焦点，未重核逐对象Revision/rights，使C01缺真实发起/绑定。",
+        "EXP通用只读检索不是交入对象重新鉴权。Batch18真实生产环境的Live注入测试仅验证保留未核验引用、安全降级、detail 423及anon search 401；使用demo命名空间作为未验证参考而非真实知识对象。Demo D1/D2/D3/D4正负和锚点恢复不替代Live；H-12未解除。",
+        "C01/G-05唯一Envelope/Receipt贯通未取得；不把已有URL/返回证明扩展为正式生产链。"
+      ],
+      "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+    }
+  },
+  "current_correction": {
+    "source_head": "e85b60c75820389d11b975b4efe974cb93a7926a",
+    "report_section": "§10.6.343",
+    "source": "tasks/results/MAB/STC-06/Batch-18.md",
+    "source_blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+  }
 }

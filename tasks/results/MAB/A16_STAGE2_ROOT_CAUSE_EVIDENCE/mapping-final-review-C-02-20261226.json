@@ -1,0 +1,173 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "e85b60c75820389d11b975b4efe974cb93a7926a",
+  "mapping_id": "C-02",
+  "title": "HOME→WATCH",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "C-02",
+    "title": "HOME→WATCH",
+    "direct_capability_ids": [
+      "HOM-012",
+      "HOM-015",
+      "XWK-002"
+    ],
+    "context_or_dependency_capability_ids": [
+      "XWK-008"
+    ],
+    "direct_count": 3,
+    "context_or_dependency_count": 1,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "HOM-012",
+      "wp": "WP-G4-03",
+      "classification": "定点整改；WATCH目标复用WP-G3-01",
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "id": "HOM-015",
+      "wp": "WP-G4-03",
+      "classification": "定点整改；WATCH目标复用WP-G3-01",
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "id": "XWK-002",
+      "wp": "WP-G4-03",
+      "classification": "定点整改；WATCH目标复用WP-G3-01",
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-02-20261225.json",
+      "blob_sha": "6ed21ba060900b51e282ff5b5aa4823201f9f28e"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "f9e198393fb31db11fe7dd8c45097c7a3141c622"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "372527bb90a3eff6d6303fa4425204bcd7dd3487"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "5c3e6d69cb96eaf233dc11697986bb72c2735990"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/page.tsx",
+      "blob_sha": "67a080089679d09e0ab78fcb378103b77810528a"
+    },
+    {
+      "path": "tests/unit/stc06-b13-home-public-work-cards.test.ts",
+      "blob_sha": "8c0847a1b859c9f808858fed70afd2c1bc2bd983"
+    },
+    {
+      "path": "tests/unit/stc05-watch-entry.test.ts",
+      "blob_sha": "31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G4-03-20261226.json",
+      "blob_sha": "ea57bd017205c67e81bb79fcc6b63f4f27eeac07"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-01-20261226.json",
+      "blob_sha": "bc54d2622fb6a8afc4d9f91179354d9bf6c44390"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-002-20261226.json",
+      "blob_sha": "a099b4144eed8e61defeee7cce300ff9945d6fe2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "49f492b9d3870a7cbe970b4bb860f6d8fbf08a03"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C-02-FR1",
+      "type": "已证局部/E5",
+      "finding": "Batch13 26/26真实HOME PublishedWork卡、精确WorkRevision、返回原卡/位置、display收紧拒绝及恢复；Batch18 C02 Live往返续验。当前7指针、现行Studio SQL匹配1合格；此系特定作品局部证据，不证明合同消费者资格完整（C-04独立记录）。"
+    },
+    {
+      "id": "C-02-FR2",
+      "type": "E2",
+      "finding": "parseWatchEntry允许revision=null；WatchGallery work_id相同且缺revision可匹配当前合格版本，C-02须强制精确修订，不能静默替换。当前正常生成链接含revision，未执行绕路HTTP。通用safeReturnAnchor拒外域等，未专门将from=home限制HOME路径；应按精确返回合同行为验收，非已证开放重定向。"
+    },
+    {
+      "id": "C-02-FR3",
+      "type": "E3",
+      "finding": "URL最小WorkRef及ReturnAnchor实测不等于G-05 ContextEnvelope与跨端Receipt持久化；Batch18仍只验证最小路径。三个直接能力共用WP-G4-03，WATCH目标WP-G3-01供证，不新增连接。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "current_studio_pointer_scope": [
+        {
+          "n": 1,
+          "scope": "PUBLIC"
+        }
+      ],
+      "studio_pointer_gate_consumers": [
+        {
+          "n": 1,
+          "consumer": "producer"
+        }
+      ]
+    }
+  },
+  "limits": "No new browser, API activity, writes, Grant/rights changes, design implementation or deployment. Current SQL facts distinguish current state and historical QA evidence."
+}

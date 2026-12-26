@@ -1,0 +1,317 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "e85b60c75820389d11b975b4efe974cb93a7926a",
+  "mapping_id": "C-04",
+  "title": "Studio→Admin→WATCH",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "C-04",
+    "title": "Studio→Admin→WATCH",
+    "direct_capability_ids": [
+      "DLG-006",
+      "WAT-001",
+      "WAT-004",
+      "WAT-005",
+      "STD-D06",
+      "STD-D07",
+      "ADM-004",
+      "ADM-006",
+      "ADM-008",
+      "ADM-031",
+      "XWK-006",
+      "XWK-017",
+      "XWK-011"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-011",
+      "ADM-012",
+      "XWK-015",
+      "XWK-020"
+    ],
+    "direct_count": 13,
+    "context_or_dependency_count": 4,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "DLG-006",
+      "wp": "WP-G1G2-02",
+      "classification": "核补充范围",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "STD-D06",
+      "wp": "WP-G1-08",
+      "classification": "核补充范围 A线设计；B线未授权",
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "id": "STD-D07",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改（STD-D07及条件性Owner严格按原准入限制）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-004",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改（STD-D07及条件性Owner严格按原准入限制）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-006",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改（STD-D07及条件性Owner严格按原准入限制）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-031",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改（STD-D07及条件性Owner严格按原准入限制）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "XWK-011",
+      "wp": "WP-G1G2-02",
+      "classification": "定点整改（STD-D07及条件性Owner严格按原准入限制）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-008",
+      "wp": "WP-G1G2-02",
+      "classification": "仅核生产证据（第6类）",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "WAT-001",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（D-01复杂媒介仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-004",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（D-01复杂媒介仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "WAT-005",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（D-01复杂媒介仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "XWK-006",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（D-01复杂媒介仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "id": "XWK-017",
+      "wp": "WP-G3-01",
+      "classification": "定点整改（D-01复杂媒介仍DEFER）",
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json",
+      "blob_sha": "83ef182c2fea6ee386d2d43729d16030a8c4fa51"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "cc6f493d406d730b0a0187a0986c2b132774a6e5"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+    },
+    {
+      "path": "apps/web/lib/gate-review.ts",
+      "blob_sha": "01f4afcc9dafdbef3ab59f58851a79c8ba5025e6"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/decisions/route.ts",
+      "blob_sha": "7f7a09f3a2d093610a462a9e5bae4df47d821b29"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/pending/route.ts",
+      "blob_sha": "689014135ec8bfa421d3d209a24007e82b57b9ad"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/api/works/published/route.ts",
+      "blob_sha": "4c5414668941eb72b46f055442211ff4c46e1908"
+    },
+    {
+      "path": "supabase/migrations/20261114180000_mab_m5_st08_submission_snapshot.sql",
+      "blob_sha": "18bb2477bb0290c96b8940bf63455508d1328aea"
+    },
+    {
+      "path": "supabase/migrations/20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+      "blob_sha": "713820ed6b845d60d668ac2adc359c397f4ce8df"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百一十八批XWK-006_Studio-Admin-WATCH发布链B线定点整改要求准入核验报告_20261218_V0.1.md",
+      "blob_sha": "f5f8b9eae31e8adb5a3331ee16979ed80f9d6576"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百三十批XWK-011_Admin业务对象导航B线定点整改准入核验报告_20261219_V0.1.md",
+      "blob_sha": "23057e2faab69b2035423a0c45e8bc2171a1324d"
+    },
+    {
+      "path": "apps/web/app/api/works/[id]/submit/route.ts",
+      "blob_sha": "09b70e8d4bc0418a1f58e5a6133f4b96125ac3d0"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1G2-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "41411c6f41b28df397adb062be3800f481b99ea5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "5c3e6d69cb96eaf233dc11697986bb72c2735990"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "blob_sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1G2-02-20261226.json",
+      "blob_sha": "4a6b540376fe87db677ff5820175c8018a284752"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-01-20261226.json",
+      "blob_sha": "bc54d2622fb6a8afc4d9f91179354d9bf6c44390"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+      "blob_sha": "18f1393db6d2da82e144a05aa916015c305efeef"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-03-20261226.json",
+      "blob_sha": "57292ec0d874b29e54fe7d5b88d205adc5dceaf5"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-S-04-20261226.json",
+      "blob_sha": "94693ebe1a7bfda1429c32a593614405ad483d3c"
+    },
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "specs/data-production/standards/d05/规范_P5_P01-P08可信发布专业方法与双读消费_V0.1.md",
+      "blob_sha": "92e98e2e9a90f4217d309b9e43750cf4d0793562"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百八十批STD-D06_D07双项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "836279b3e1b48bb13ad91d68da169d3093ec0c63"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "49f492b9d3870a7cbe970b4bb860f6d8fbf08a03"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C-04-FR1",
+      "type": "D2/D3",
+      "finding": "STD-D06正式180批A线准入明确Studio提交后状态回读设计缺口：待审/通过/退回/拒绝/发布/撤回、精确Revision与M5真源映射、主体/时间/理由、下一步及刷新/恢复。StudioWorkbench只存submitted，Admin有决定真源不等于Studio合同；按A线补设计再准工程，禁止第二状态账。STD-D07亦按原准入，不因Batch卡定点行扩大。"
+    },
+    {
+      "id": "C-04-FR2",
+      "type": "D2/E3",
+      "finding": "DLG-006策略第4类：D05专业方法文件仍DESIGN_TARGET_NOT_APPLIED，已明P01—P08/六类L5/双读/P08，但B3缺能力级生产映射、字段/方法/责任/Receipt及失败验收；已实现Gate和部分D05阶段回执不等于专业完整应用，不推断全部D05未运行。"
+    },
+    {
+      "id": "C-04-FR3",
+      "type": "E2/E5",
+      "finding": "当前新Project ca12b00c…投稿1、编辑决定0、发布快照0、当前指针0；旧项目b62fa88e…决定6、快照7、当前指针1。Batch09历史真实同版审核/退回/重批/撤回/重发可继承；不能拼接新Project/Root的完整链。新项目原display等权利及m5-remediation限制不绕过。"
+    },
+    {
+      "id": "C-04-FR4",
+      "type": "E2/D3",
+      "finding": "现行STUDIO_REVISION_WATCHABLE_SQL重算1项但该指针的G5当前PASS consumer仅producer，KALC及C-04要求当前consumer/purpose/scope/rights，G1G2-02-E2已确认差额；Batch16继承producer上下文工程路径不等于正式consumer授权变更。保留现行SQL可读与合同WATCH资格两个不同事实，逐项明确消费资格映射/授权，否则不能判完整合规。"
+    },
+    {
+      "id": "C-04-FR5",
+      "type": "E2/E3",
+      "finding": "全局Operator发布/撤回未按范围Grant实证（生产Grant0），Reviewer/Publisher同人是否违规必须按SECURITY§14.3当前政策逐件判断，Owner确认仅触发条件时，不发明第二人；继承A-03/A-04责任边界。Admin墨痕仅选pending workRef、generic /admin，缺taskRef/queue/filter/selection与Envelope回执；XWK-011归同根因。"
+    },
+    {
+      "id": "C-04-FR6",
+      "type": "E5",
+      "finding": "WAT-004合法媒资字节仍未验，WAT-005复杂媒体DEFER；G2正文真源双读差额归S-04/WP-G1-08；不因WATCH现行目录可读或历史治理PASS膨胀为用户全旅程。"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "facts": {
+      "new_project_submissions": 1,
+      "new_project_decisions": 0,
+      "new_project_publications": 0,
+      "new_project_current_pointers": 0,
+      "old_project_decisions": 6,
+      "old_project_publications": 7,
+      "old_project_current_pointers": 1,
+      "governance_grants": 0,
+      "studio_pointer_gate_consumers": [
+        {
+          "n": 1,
+          "consumer": "producer"
+        }
+      ]
+    }
+  },
+  "limits": "No new browser, API activity, writes, Grant/rights changes, design implementation or deployment. Current SQL facts distinguish current state and historical QA evidence."
+}

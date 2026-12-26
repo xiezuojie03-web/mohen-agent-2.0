@@ -2986,3 +2986,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.211（2026-12-26，W-02—W-05独立终核）：** 起点main `2558a3d6f69f939d1c3de17f6d1522685d477f08`；13直接边主责卡定位；W-02/03确认迁移/RLS/回执及真实记录，Principal/设备scope结构差额，补回PRE_WATCH/PRE_WATCH_END隔离还原148/152表证据；W-04 recheck七资产access_view/quote全空、83 STORED_VERIFIED无Bucket元数据匹配，media请求缺精确WorkRevision上下文及UI安全回退；W-05 C-05仍DEFER/NOT_CONNECTED。只读生产聚合和源码，未新跑浏览器/HTTP或业务写入；报告§10.6.339—342，Mapping终核27/40，下一C-01。XWK-015能力底稿及权威快照/策略表仅纠正审计证据，不改变准入、能力分类或施工范围。禁止提前Batch-20。
+
+
+- **A16 V1.212（2026-12-26，C-01—C-04独立终核）：** 起点main `e85b60c75820389d11b975b4efe974cb93a7926a`；22直接边主责卡定位；HOM-014 Batch18明确第7类追溯主责，撤销旧WP未分配判断；C-01/03 Live源端缺口、C-02/03已证最小方向不等于G-05 Envelope；C-04新Project一投稿、零决定/发布/指针，旧作品历史回执不拼接，STD-D06、DLG-006设计差额及consumer/Grant范围问题继承。生产只读汇总，未新浏览器/HTTP/修改。证据与报告§10.6.343—346，Mapping终核31/40，下一C-05；禁止提前Batch-20。
