@@ -1,0 +1,150 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "462fe417dc86edfdfafabc3d83234b5497965e71",
+  "scope": {
+    "wp": "WP-G4-03",
+    "batch": "Batch-18 first WP",
+    "capabilities": [
+      "HOM-011",
+      "HOM-012",
+      "HOM-013",
+      "HOM-015",
+      "XWK-001",
+      "XWK-002"
+    ],
+    "supplement": [
+      "XWK-003"
+    ],
+    "trace_only": [
+      "HOM-014",
+      "XWK-013"
+    ],
+    "user_journey": "A user starts at HOME, selects a currently valid knowledge or published-work card, hands its exact TypedRef/Revision and minimal context to EXP/WATCH/Studio, and can return to the same HOME perspective/card/focus/track position without transferring permissions or creating duplicate tasks."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "936d23ff0320e1669f6e2efdcab383949db9cc35"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "blob_sha": "1b561bc6159cfb93dd0c90d52fb0082cd4cca51d"
+    },
+    {
+      "path": "apps/web/app/studio/page.tsx",
+      "blob_sha": "2f6e4a0365518cb4661d5fb46aec7f83648f329b"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for HomeDiscoveryStage, home-card, HOME page, Studio page, StudioWorkbench, research-tasks route and studio-research.",
+  "verified_positive": [
+    "Batch-13 production verification passed 26/26. HOME Live renders exactly the one current eligible PublishedWorkCard from listWatchEligible; six published-but-ineligible pointers are absent; card exposes only minimal title/summary metadata, no content/studio_beats/read_unit/private UUID.",
+    "HOME→WATCH carries exact work_id@revision_id, from=home and same-origin return anchor. WATCH target rechecks current eligibility and exact revision; user returns to HOME with original perspective, card focus, detail and track phase restored.",
+    "Expired/missing HOME focus safely degrades without resurrecting a stale card; the HOME page restores perspective/focus/phase from query parameters.",
+    "Source display-right tightening makes HOME public-work area honestly empty and WATCH rejects the original link; restoring the exact rights hash restores the card without republishing or changing pointer.",
+    "HOME keeps PublishedWork cards separate from knowledge-object cards. No G5 visual_stage qualified Live knowledge cards exist, so the knowledge-card area remains explicit empty; no Demo fallback is injected in Live.",
+    "The current HOME→Studio path does not create a Project/ResearchTask; Studio's existing natural-language/U0 flow remains a separate confirmed creation path. The C-07 contract requires explicit user confirmation before using the existing Project/ResearchTask APIs."
+  ],
+  "findings": [
+    {
+      "id": "G4-03-E1",
+      "capability": "HOM-011/XWK-001",
+      "type": "No qualified Live knowledge card to execute HOME→EXP C-01",
+      "severity": "limited",
+      "finding": "HomeDiscoveryStage contains an exploreHref builder for typed object/revision/source/evidence/focus/return context, but the actual Live knowledge-card collection is empty. Batch-13 production B5 verified knowledgeCards=0 because production G5 visual_stage qualification count is 0. The builder is not a real user entry when no eligible Live card exists. Batch-19 proves WATCH→EXP C-03 only, not HOME→EXP C-01.",
+      "responsibility": "Upstream G5 qualification/projection data prerequisite; keep HOME Live knowledge cards empty and do not use Demo cards as C-01 production evidence."
+    },
+    {
+      "id": "G4-03-E2",
+      "capability": "HOM-012/HOM-015/XWK-002",
+      "type": "HOME→WATCH is a verified minimal WorkRef handoff, not full ContextEnvelopeV1",
+      "severity": "limited",
+      "finding": "Batch-13 proves exact WorkRef/Revision and ReturnAnchor, target revalidation and roundtrip. It does not prove full C-02 ContextEnvelopeV1 cross-end persistence and target reception; the production evidence explicitly leaves that complete envelope work in Batch-18. HOM-015 correctly reuses the same C-02 WorkRef/ReturnAnchor and does not create a second handoff.",
+      "responsibility": "Preserve the verified minimal source link; full envelope and cross-end persistence must be assessed only at the separately assigned target/host responsibility, not inferred from the URL."
+    },
+    {
+      "id": "G4-03-E3",
+      "capability": "HOM-013/XWK-003",
+      "type": "HOME→Studio C-07 actual entry remains locally HOLD",
+      "severity": "limited",
+      "finding": "The C-07 design contract exists in B3 V1.55/V1.56, but HomeDiscoveryStage has no studioHref/Studio origin entry; StudioPage only parses demo, StudioWorkbench has no HOME origin_context, research-tasks route does not accept origin_context, and studio-research requestHash/sourceRefs/dependencyRefs/checkpoint/taskSnapshot do not persist HOME origin. GL-013 ProductLevel authority source remains unresolved; C-07 actual entry stays locally HOLD and no new Creator/approver role may be invented.",
+      "responsibility": "Keep C-07 disabled until the approved ProductLevel authority source is available and the existing U0 origin_context persistence path is implemented under the B3 contract. No Owner product decision requested."
+    },
+    {
+      "id": "G4-03-E4",
+      "capability": "HOM-014/XWK-013",
+      "type": "Return-anchor evidence is proven for C-02, not for a Live C-01 source",
+      "severity": "limited",
+      "finding": "HOME restores perspective/card/focus/phase and Batch-13 D3/D4 proves exact WATCH→HOME return and stale-focus downgrade. Since no qualified Live C-01 knowledge card exists, the same roundtrip is not yet demonstrated for HOME→EXP; do not infer it from Demo behavior or Batch-19 WATCH→EXP.",
+      "responsibility": "Reuse the single HOME return anchor; verify C-01 only when a qualified Live knowledge card is available."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_LIMITATIONS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH13_HOME_PRODUCTION_26_OF_26"
+  },
+  "user_experience_judgment": "A user can select a current published work on HOME, open the exact WATCH revision, and return to the same HOME card and track position. The HOME knowledge-to-EXP and HOME-to-Studio journeys are not available in Live: the former has no qualified knowledge card, the latter is locally held by GL-013 and has no origin_context integration. The working WATCH route is a minimal TypedRef/ReturnAnchor handoff, not a full ContextEnvelope journey.",
+  "verified_limits": [
+    "Batch-13 26/26 is inherited production evidence, not rerun in this review.",
+    "Batch-19 16/16 is WATCH→EXP C-03 handoff evidence; it is not HOME→EXP C-01 evidence.",
+    "Studio's separate U0 production path does not prove HOME→Studio C-07.",
+    "No production DB query, Home/Studio task creation, source change, permission change, code change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G5-04, the second WP in Batch-18. Audit the EXP target-side C-01/C-03/C-08 handoff and return behavior, reusing the HOME source and WATCH target evidence without treating C-03 as C-01."
+}
