@@ -716,3 +716,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **Mapping关系：** A-01直接；A-02/W-01上下文依赖。精确WP主责仍NOT_VERIFIED；W-01消费者资格缺陷不得全部转嫁ADM-009。
 - **当前唯一断点：ADM-011｜知识资产列表。** 不重复ADM-004/ADM-009；继续按当前main、B3 V1.73、308项母表、Mapping/WP/代码/数据/权限/生产证据及普通用户实际行为纵向核验。
 - **进度：** 240/308已有根因裁定，其中231项有可回读详细裁定、9项待补叙述、68项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
+
+
+## A16当前最新根因裁定（V1.121）
+
+- **ADM-011｜知识资产列表：已完成根因裁定。** 结论`IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD`。Admin列表UI、Operator-only计数/分页/检索/详情API及20类表注册表均已实现；生产20类对象表全部存在，共1,664行，其中KALC 13类规范资产1,320行、7类支撑读取/证据/读模型对象344行。未发现ADM-011列表范围明确设计缺口或工程遗漏；真实Operator生产浏览器/HTTP旅程未验证，故不PASS。RLS已开启且anon/authenticated无直接SELECT；Vercel运行时身份仍须真实请求核验。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-011-20261226.json`；详见综合报告V1.121 §10.6.212。
+- **Mapping关系：** A-01直接；A-02/S-03上下文依赖。精确WP主责仍NOT_VERIFIED。ADM-011只裁定列表，不代表权利矩阵、影响分析、AssetReviewDecision/存档等更大知识资产治理能力完成。
+- **当前唯一断点：ADM-012｜知识资产详情。** 不重复ADM-004/009/011；继续按当前main、B3 V1.73、Admin屏幕级补充、KALC、308项母表、Mapping/WP/代码/数据/权限/生产证据及运营者实际任务纵向核验。
+- **进度：** 241/308已有根因裁定，其中232项有可回读详细裁定、9项待补叙述、67项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
