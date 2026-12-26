@@ -2897,3 +2897,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.166多文件同步状态：SYNC_PENDING（2026-12-26，起始main 8796220bba3b0e5096d795eb588f3b7e6aaa7582）：** WP-G7-02独立终核证据已形成；正在同步唯一报告、CURRENT与唯一状态入口。中间状态不得作为最终同步完成。
+
+
+- **A16 V1.166（2026-12-26，main同步完成）：** WP-G7-02独立终核PARTIAL_WITH_FINDINGS。生产READY部署与当前main的关键授权代码blob一致；全局operator跨Owner旁路实际部署，operator/reviewer邀请与撤权缺少GrantIssuer范围约束；Owner-only decide_access_request是合法审批路径。生产无Membership/Grant/Invite/Request，4/11账户有verified Principal，44项目中4个Owner未映射；机器Credential唯一当前记录绑定过期ReviewerBinding，Session撤销开关未证实。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G7-02-20261226.json`；唯一报告§10.6.293；WP独立终核22/40，产品完整PASS 0/40；下一WP-G6-02。状态文件已回读，SYNC_PENDING已解除；未修改代码、DB、权限或部署。
