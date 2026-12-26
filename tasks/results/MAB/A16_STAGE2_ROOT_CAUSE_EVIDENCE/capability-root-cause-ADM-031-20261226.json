@@ -1,0 +1,219 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-031",
+  "capability_name": "运营审核与知识Gate分离",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "6f9f12ba6a60368bbedbcfa3631c16b205d39f6d",
+  "verdict": "DESIGN_COMPLETE_ENGINEERING_PROFESSIONAL_GATE_INDEPENDENCE_GUARD_GAP_WITH_NO_CURRENT_COLLISION_AND_PRODUCTION_E2E_HOLD",
+  "root_cause_type": "E_FORMAL_PUBLICATION_CHAIN_MISSING_GATE_ACTOR_SEPARATION_CHECK",
+  "mapping": {
+    "direct_edges": [
+      "A-03"
+    ],
+    "context_or_dependency_edges": [
+      "C-04",
+      "A-02"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "design_basis": {
+    "status": "DESIGN_COMPLETE",
+    "sources": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "clauses": [
+          "§3.4 A-03",
+          "§3.7 C-04",
+          "§11.6.4",
+          "§11.6.6"
+        ]
+      },
+      {
+        "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+        "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+        "clauses": [
+          "§14.1 role dimensions",
+          "§14.3 ReviewerDecision/GateDecision/Operator publication separation"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "clauses": [
+          "§3.3 work review and publication sequence",
+          "§3.5 quality/Gate separation"
+        ]
+      }
+    ],
+    "rules": [
+      "Creator must not review their own work; Owner-as-Creator is still Creator.",
+      "ReviewerDecision, AssetReviewDecision, professional GateDecision, conditional OwnerReleaseConfirmation and Operator publish/withdraw are distinct decisions and actors; no actor may sign another actor's decision.",
+      "Ordinary content may, under applicable policy, allow the same non-author management person to perform Reviewer and Publisher actions, but they remain separate actions and separately logged.",
+      "Professional Gate must be independently signed; GateCredential is separate from ManagementRole/ReviewerCredential and is scoped to exact purpose/scope/object revision.",
+      "One account may hold multiple role dimensions; this is not itself a violation. The required independence is checked at the specific object/decision chain."
+    ],
+    "conclusion": "The normative design is complete and explicitly allows ordinary Reviewer/Publisher role co-assignment under policy while requiring the professional Gate to remain independent. The audit must not misclassify same Reviewer/Publisher records as a violation; it must test Gate signer distinctness."
+  },
+  "separation_architecture": {
+    "work_level_reviewer": {
+      "route": "POST /api/governance/gates/decisions",
+      "path": "apps/web/app/api/governance/gates/decisions/route.ts",
+      "blob_sha": "7f7a09f3a2d093610a462a9e5bae4df47d821b29",
+      "service": "apps/web/lib/gate-review.ts",
+      "service_blob_sha": "01f4afcc9dafdbef3ab59f58851a79c8ba5025e6",
+      "behavior": "verifyReviewer checks Reviewer role; signWorkPublication handles exact submitted WorkRevision. For formal Studio revisions it calls formalDecide; for legacy works it writes control.work_publication_decisions. This is a work-level ReviewerDecision, not G0-G5 professional Gate."
+    },
+    "professional_gate": {
+      "function": "control.sign_gate_candidate",
+      "behavior": [
+        "Requires current_user to be moh en_gate_signer and an active matching GateReviewerBinding.",
+        "Binds gate_code, consumer, purpose namespace/code/version, allowed scope, validity and exact artifact revision.",
+        "Rejects producer self-sign and records decision_origin=independent_gate in control.gate_audits.",
+        "Only moh en_gate_signer and postgres can execute; anon, authenticated and service_role cannot."
+      ],
+      "audit_route": "GET /api/admin/gates/audits is read-only; it does not issue Gate decisions.",
+      "distinction": "QualityGovernance.tsx manages quality_rules/approvals/escalations/check_runs; it is not the G0-G5 Gate signer."
+    },
+    "operator_publication": {
+      "route": "POST /api/works/[id]/publish",
+      "path": "apps/web/app/api/works/[id]/publish/route.ts",
+      "blob_sha": "c353bd1f2a9a5c37033633e093249db9ecdd2dba",
+      "behavior": "Operator-authenticated route calls publishWork/formalPublish; publication is separate from ReviewerDecision and rechecks current G5 qualification and rights."
+    }
+  },
+  "engineering_evidence": {
+    "formal_chain": {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb",
+      "functions": [
+        "formalDecide calls publication.decide_editorial with the Reviewer actor identity, exact WorkRevision, submission snapshot/hash, and knowledge_gate_audit_id.",
+        "formalPublish calls publication.publish_exact_revision with the Operator actor identity and exact WorkRevision."
+      ],
+      "finding": "The formal Studio path is the correct place to enforce Gate signer independence against both the Reviewer actor and the later Publisher actor."
+    },
+    "database_functions": {
+      "decide_editorial": {
+        "function": "publication.decide_editorial",
+        "finding": "Checks Reviewer actor is not the Creator and checks the exact current G5 audit/rights, but does not compare the Gate audit reviewer_user_id with the Reviewer actor."
+      },
+      "publish_exact_revision": {
+        "function": "publication.publish_exact_revision",
+        "finding": "Checks Publisher is not the Creator and rechecks exact current G5/rights plus APPROVED editorial decision, but does not compare Gate audit reviewer_user_id with the Publisher actor or with the Reviewer actor."
+      },
+      "sign_gate_candidate": {
+        "function": "control.sign_gate_candidate",
+        "finding": "Requires independent Gate signer credential/binding and blocks producer self-sign; it does not know or check the future Reviewer/Publisher actor for the same WorkRevision."
+      },
+      "execution_privileges": "publication.decide_editorial and publication.publish_exact_revision are executable only by postgres in the observed production database; the app routes enforce Reviewer/Operator identity. control.sign_gate_candidate is executable by moh en_gate_signer and postgres only."
+    },
+    "audit_identity_semantics": {
+      "finding": "The formal ReviewerDecision caller passes the Reviewer identity to formalDecide, but publication.editorial_decisions persists it in operator_id with operator_role='editorial_operator'. The Admin list displays the raw operator_id without an explicit Reviewer role label. This is an audit-field semantic mismatch and can blur Reviewer vs Operator attribution."
+    },
+    "legacy_path": {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+      "finding": "The legacy publication path explicitly checks reviewer identity against publisher identity. Security policy permits ordinary Reviewer/Publisher co-assignment in some ordinary content cases, so this stricter legacy check is not treated as a defect. The professional Gate independence requirement remains separate."
+    },
+    "ui": {
+      "workbench": {
+        "path": "apps/web/app/admin/AdminWorkbench.tsx",
+        "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+      },
+      "quality_governance": {
+        "path": "apps/web/app/admin/QualityGovernance.tsx",
+        "blob_sha": "358f57a4318293d5a4d289d18675e0ddbd8f7325"
+      },
+      "findings": [
+        "Reviewer queue is presented as work-level Reviewer sign-off; its detail distinguishes Reviewer from Operator publication and says G5 is a separate qualification prerequisite.",
+        "The professional Gate audit list is read-only; QualityGovernance is a rule-management workspace, not a Gate-signing UI.",
+        "The formal decision history exposes operator_id without a clear Reviewer label."
+      ]
+    },
+    "deployment_parity": {
+      "deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+      "commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "current_main_files_identical": [
+        "apps/web/lib/gate-review.ts",
+        "apps/web/lib/formal-publication-chain.ts",
+        "apps/web/lib/publication.ts",
+        "apps/web/lib/work-publish-qualification.ts",
+        "apps/web/app/api/governance/gates/decisions/route.ts",
+        "apps/web/app/api/works/[id]/publish/route.ts",
+        "apps/web/app/api/admin/gates/audits/route.ts",
+        "apps/web/app/admin/QualityGovernance.tsx",
+        "apps/web/app/admin/AdminWorkbench.tsx"
+      ],
+      "conclusion": "The relevant separation logic in current main is present in the latest READY production deployment."
+    }
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_on": "2026-12-26; exact SQL execution timestamp not returned",
+    "account_role_counts": {
+      "active_operators": 3,
+      "active_reviewers": 4,
+      "accounts_with_both_operator_and_reviewer_roles": 3
+    },
+    "policy_interpretation": "SECURITY_ACCESS_CONTRACT §14.1 permits one account to hold multiple role dimensions; dual-role accounts are not themselves a violation. Per-object Creator/Reviewer/Gate/Publisher rules must be enforced.",
+    "gate_reviewer_bindings": {
+      "active": 36,
+      "inactive_or_expired": 20,
+      "active_bindings_on_accounts_with_operator_role": 21
+    },
+    "reviewer_and_publication_records": {
+      "legacy_work_publication_decisions": {
+        "total": 8,
+        "approved": 8,
+        "current_legacy_pointers": 2,
+        "reviewer_equals_publisher_current": 0
+      },
+      "formal_editorial_decisions": {
+        "total": 11,
+        "operator_role_value": "editorial_operator",
+        "with_knowledge_gate_audit_id": 11,
+        "current_studio_pointers": 5
+      },
+      "publication_snapshots": {
+        "total": 10,
+        "reviewer_equals_publisher": 3,
+        "gate_signer_equals_reviewer": 0,
+        "gate_signer_equals_publisher": 0,
+        "current_pointer_for_same_actor_reviewer_publisher": 0,
+        "withdrawn_same_actor_snapshots": 1,
+        "neither_current_nor_withdrawn_same_actor_snapshots": 2
+      },
+      "current_studio_pointers": {
+        "total": 5,
+        "gate_signer_equals_reviewer": 0,
+        "gate_signer_equals_publisher": 0,
+        "reviewer_equals_publisher": 0
+      }
+    },
+    "interpretation": "The three historical same-Reviewer/Publisher snapshots are not counted as violations: SECURITY_ACCESS_CONTRACT §14.3 permits the same non-author management person to perform ordinary review and publish as separate, separately logged actions. None is a current pointer. Across the 10 publication snapshots and five current Studio pointers, no same-actor collision involving the professional Gate signer was observed. This is a production-data observation, not proof that the code enforces the rule."
+  },
+  "root_cause": {
+    "design": "No D-class design gap identified. The policy explicitly distinguishes ordinary Reviewer/Publisher co-assignment from professional Gate independence; one account may hold multiple roles, so independence must be enforced per WorkRevision.",
+    "engineering": "E gap: the formal Studio publication path verifies Creator separation, exact Revision, current G5 and rights, but neither publication.decide_editorial nor publication.publish_exact_revision checks that the professional Gate signer is distinct from the Reviewer and Publisher. The Gate signing function itself blocks producer self-sign but does not provide the later publication-chain cross-check. The formal decision audit stores the Reviewer actor in operator_id/operator_role='editorial_operator', obscuring role attribution.",
+    "data": "Current production has 11 formal editorial decisions, 10 publication snapshots, five current Studio pointers and active Gate bindings. No Gate signer/Reviewer/Publisher collision was found in these snapshots. Three same Reviewer/Publisher records are policy-permitted ordinary content, not violations.",
+    "production": "No real Operator/Reviewer/Gate negative-case browser E2E proves same-Gate-signer rejection at decision and publish boundaries. Relevant code is deployed."
+  },
+  "required_followup": {
+    "status": "ENGINEERING_FIX_REQUIRED_BEFORE_A03_PASS",
+    "requirements": [
+      "At formal ReviewerDecision, compare the exact G5 Gate audit reviewer_user_id to the Reviewer actor and fail closed if identical.",
+      "At formal Operator publication, compare the exact G5 Gate audit reviewer_user_id to the Publisher actor and fail closed if identical.",
+      "Preserve the policy that ordinary Reviewer and Publisher may be the same non-author management person when allowed; do not introduce a global dual-role prohibition.",
+      "Keep Creator self-review and Creator self-publish rejection.",
+      "Make formal editorial decision audit clearly identify the actor as Reviewer (or document the operator_id/editorial_operator semantics without ambiguity).",
+      "Add positive/negative tests for distinct Gate signer, same Gate signer as Reviewer, same Gate signer as Publisher, Creator self-review, Creator self-publish, revoked/expired GateCredential, stale G5 and changed WorkRevision."
+    ],
+    "boundaries": "No new Schema/Migration/RLS/GRANT or Gate source; no production code/data/permission/runtime/deployment writes during A16."
+  },
+  "changes_made": "Read-only audit evidence only; no code, database, permissions, production data or deployment changes."
+}
