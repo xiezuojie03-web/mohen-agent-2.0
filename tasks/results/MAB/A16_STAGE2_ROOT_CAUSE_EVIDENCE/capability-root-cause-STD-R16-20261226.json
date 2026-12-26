@@ -1,0 +1,173 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "a39c56db0a8df43a43df83e351a32569f1a07392",
+  "capability": {
+    "id": "STD-R16",
+    "name": "研究成果保存",
+    "user_outcome": "普通用户完成一次研究后，可以明确触发保存一份可恢复、可浏览、可版本化的研究成果；保存内容应是本次研究的真实结果快照，并精确关联原ResearchTask/Checkpoint、使用的Source/SourceVersion/Raw/ReadUnit/Evidence及子资产/依赖。刷新或重开项目后能读取同一不可变Revision、浏览历史并在后续认识/创作中按精确Revision引用；保存不自动授予事实资格、G5或发布资格。"
+  },
+  "verdict": "E_RESEARCH_COLLECTION_REVISION_EXISTS_BUT_RESEARCH_RESULT_SNAPSHOT_AND_HISTORY_WORKFLOW_INCOMPLETE",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E1_STUDIO_COLLECTION_FORM_SAVES_USER_SUMMARY_NOT_THE_RESEARCH_RESULT_SNAPSHOT",
+    "E3_ORIGIN_TASK_SNAPSHOT_IS_CLIENT_GENERATED_AND_INCOMPLETE",
+    "E3_ORIGIN_TASK_OWNER_PROJECT_CHECKPOINT_BINDING_NOT_VERIFIED_SERVER_SIDE",
+    "E3_COLLECTION_SOURCE_AND_DEPENDENCY_REFS_DO_NOT_CAPTURE_ACTUAL_RESEARCH_EVIDENCE_CHAIN",
+    "E1_ASSET_HISTORY_AND_USE_EVENT_APIS_NOT_CONNECTED_TO_STUDIO_DRAWER",
+    "E5_OWNER_SAVE_REFRESH_REOPEN_AND_DOWNSTREAM_REFERENCE_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "baseline": "B3 V1.73 §11.5.11.1—§11.5.11.7, §13.6; WP-G1-07 finite research_collection contract",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "conclusion": "设计完整。用户明确触发保存为现有research_collection AssetRevision；绑定Task/Checkpoint快照、Source/Dependency refs、content_hash、validation与幂等；旧Revision不可变；Studio可浏览/恢复；不得新增research_result类型或第二资产库，不得把归档自动升格为事实、G5或发布资格。"
+  },
+  "mapping_trace": {
+    "direct": [
+      "S-03"
+    ],
+    "context": [
+      "S-04",
+      "M5-01"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "S-03 owns research Asset/AssetRevision save; S-04 owns authored WorkRevision reference; M5-01 owns downstream D/L/G chain."
+  },
+  "wp_trace": {
+    "owner": "WP-G1-07",
+    "scope": [
+      "STD-R10",
+      "STD-R12",
+      "STD-R15 supplement",
+      "STD-R16",
+      "STD-C14 cross-reference"
+    ],
+    "status": "READY_WITH_LIMITATIONS",
+    "source": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+    "source_blob_sha": "226b915c9329a66500b023123dc4caa41438f922",
+    "closeout": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+    "closeout_blob_sha": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30",
+    "finding": "G1映射报告明确STD-R16由WP-G1-07承接；WP准出只表示第二阶段整改依据闭环。"
+  },
+  "implementation": {
+    "positive": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "Studio已有明确“主动归档研究成果”表单；用户输入标题/摘要，选取BOUND原件后调用现有POST /api/studio/assets，创建research_collection不可变Revision并返回asset_id/revision_id/revision_no/content_hash；保存后刷新资产列表。13类资产列表已接入搜索、类别筛选、分页和当前Revision只读投影。"
+    },
+    "payload": {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1",
+      "finding": "buildResearchCollectionWriteRequest的payload仅含schema/title/summary/source_count/original_ids；不含当前ResearchTask的decision、materials、gaps、researchLeads、knowledgeRoute、事件/回执、Claim/Evidence快照。originTaskSnapshot由客户端构造，仅schema/task_id/project_id/status。source_count取sourceRefs.length，而每个original产生private_original和source_version两条引用，故一个原件会被计为2。"
+    },
+    "origin_binding": {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "finding": "saveRevision只验证originTaskId UUID及originTaskSnapshot JSON对象；会验证Project ACTIVE、Source/Dependency refs可解析、CAS/幂等，但不查询public.research_tasks验证Task Owner/Project/ACTIVE状态，也不核对Checkpoint与客户端snapshot一致。originTaskId可空，Studio归档按钮在没有currentResearch时仍可触发，builder将origin_task_id置null、snapshot置空。"
+    },
+    "refs": {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1",
+      "finding": "source_refs只包含private_original与source_version@SHA；dependency_refs仅接收调用方传入AssetRevision ID。当前UI归档时只传observationExpectedRevisionId（若有），没有把本次研究实际使用的Source/Raw/ReadUnit/Locator/Claim/Evidence及全部子资产依赖快照化。"
+    },
+    "drawer": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "资产抽屉已调用GET /api/studio/assets browse和references=1，能浏览当前Revision及引用/九动作决策；没有调用history=1或use_events=1，未呈现历史Revision列表、实际使用记录或资产历史恢复入口。WorkRevision的restoreRevision不能替代AssetRevision历史浏览/恢复。"
+    },
+    "api": {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "finding": "GET接口已支持browse、精确revision、history、references、use_events；POST写入真实AssetRevision。后端API能力存在，Studio前端只接入browse与references，未接入history/use_events。"
+    },
+    "persistence": {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "finding": "既有13类AssetHead/Revision、不可变修订、CAS、幂等、source_refs/dependency_refs、content_hash和validation/rights状态可承载research_collection；不需要新Schema/AssetKind。"
+    }
+  },
+  "tests": {
+    "unit": {
+      "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+      "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab",
+      "finding": "测试构造research_collection请求，断言单个original的source_count为2，并仅断言task_id/project_id/status快照；未覆盖真实ResearchTask结果快照、Task Owner/Project绑定、历史Revision/use_events读取或下游引用。源码未执行。"
+    },
+    "asset_routes": {
+      "path": "tests/unit/studio-asset-routes.test.ts",
+      "blob_sha": "a6c8a8c245fc1e349fec67868aae0e6042f1562d",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    "runtime": "NOT_RUN",
+    "owner_browser": "NOT_RUN",
+    "production": "NOT_RECHECKED"
+  },
+  "verification_limits": {
+    "production": "Current production RLS/GRANT, asset/revision rows, source/dependency graph and runtime persistence not re-read.",
+    "browser": "No real Owner completed research→explicit archive→refresh/reopen exact same revision→history/use-events→subsequent DirectorPlan/WorkRevision reference.",
+    "scope": "Read-only current-main audit; no code, schema, migration, permissions or production data changed."
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "V1.73 §11.5.11.1—§11.5.11.7; §13.6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "226b915c9329a66500b023123dc4caa41438f922",
+      "locator": "§3—§6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+      "blob_sha": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30",
+      "locator": "§1—§8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "STD-R16→WP-G1-07; §2—§4"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "STD-R16 direct/context edges"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "locator": "research_collection form; current asset browse/detail; no history/use_events fetch"
+    },
+    {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1",
+      "locator": "buildResearchCollectionWriteRequest/buildOriginTaskSnapshot/buildSourceRefs"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "locator": "GET history/references/use_events and POST saveRevision"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "locator": "saveRevision/listAssets/listAssetRevisions/listRevisionUseEvents"
+    },
+    {
+      "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+      "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab",
+      "locator": "research_collection payload/snapshot tests; source only"
+    },
+    {
+      "path": "tests/unit/studio-asset-routes.test.ts",
+      "blob_sha": "a6c8a8c245fc1e349fec67868aae0e6042f1562d",
+      "locator": "asset route tests; source only"
+    }
+  ]
+}

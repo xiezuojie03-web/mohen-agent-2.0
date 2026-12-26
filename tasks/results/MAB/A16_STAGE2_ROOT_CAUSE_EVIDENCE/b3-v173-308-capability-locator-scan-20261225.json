@@ -4262,7 +4262,7 @@
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
       "current_strategy_code_locator": "REPO_PATH_LOCATED",
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED"
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED"
     },
     {
       "capability_id": "ADM-007",
