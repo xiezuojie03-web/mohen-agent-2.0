@@ -1,0 +1,182 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-010",
+  "capability_name": "公开作品发现",
+  "audited_at": "2026-12-26",
+  "source_head": "3dce0d1cc3634c7ae0465b5e4af2e8871d4ed2d3",
+  "verdict": "HISTORICAL_HOME_METADATA_CARD_ENGINEERING_GAP_CORRECTED_WITH_PRODUCTION_EVIDENCE; SHARED_WATCH_CONSUMER_QUALIFICATION_GAP_RETAINED",
+  "root_cause_type": "HISTORICAL_HOME_FEED_ENGINEERING_OMISSION_CORRECTED; SHARED_WATCH_G5_CONSUMER_BINDING_GAP; HISTORICAL_HOLD",
+  "final_adjudication": true,
+  "acceptance_status": "HOME_SOURCE_METADATA_CARD_PRODUCTION_VERIFIED_WITH_UPSTREAM_QUALIFICATION_LIMITS; C02_FULL_HANDOFF_DISTINCT",
+  "user_behavior": "用户在HOME看见独立的公开作品最小信息卡，真实目录、精确作品/修订、标题、允许公开简介，按发布倒序；不看到无资格作品或私有正文，选择合法作品进入WATCH后目标端重新核验，撤权/失效时新请求不使用旧内容。没有真实合格作品时诚实空态，Demo不混用。",
+  "design_basis": {
+    "status": "IMPLEMENTATION_GRADE_COMPLETE_FOR_AUTHORIZED_HOME_SOURCE_CARD",
+    "requirement": "B3 §11.3.4/7 L734、H-01/G-02、W-01、§13.3；独立PublishedWorkCardViewModel、exact WorkRef、7项允许公开最小元数据、唯一listWatchEligible逐件当前资格目录、published_at DESC、不新建目录/DB/资格，C-02完整交接另验。WATCH B3 §11.8 consumer=watch/purpose/scope/rights重核。",
+    "references": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "scope": "§11.3.4 L734, §11.3.7, §11.8 W-01/consumer"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+        "scope": "HOM-010第5类B源端最小投影准入；完整C-02保持原责任"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+        "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+        "scope": "WP-G4-01 HOM-010独立最小卡设计和历史缺口"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97",
+        "scope": "历史AI复核PASS_WITH_LIMITATIONS"
+      }
+    ]
+  },
+  "wp_mapping": {
+    "unique_wp": "WP-G4-01",
+    "direct": [
+      "H-01",
+      "G-02"
+    ],
+    "context": [
+      "W-01"
+    ],
+    "subresponsibilities": "H01-SR08独立公开作品卡、SR09精确最小WorkRef导航（目标端/full C-02独立）；G-02共享读模型边界不得混入知识卡；W-01/发布资格独立专业责任",
+    "reference": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+      "scope": "HOM-010 direct/context"
+    }
+  },
+  "engineering": {
+    "historical": "旧第5类发现HOME不消费公开作品目录，仅全局搜索、WATCH目录；Batch13整改源端。",
+    "current": "home-feed.ts server action调用listWatchEligible并projectPublishedWorkCards；独立publishedWorksStatus；home-card.ts投影精确work/revision/cardId、7项最小公开元数据，去重保序、不复制content/studio_beats；HomeDiscoveryStage 单独Live作品区（loading/ready/empty/error），只有Live读取，详情与进入WATCH链接精确修订，目标端重新校验。",
+    "no_independent_implementation_defect": "现行HOME源端投影/呈现未发现独立同一历史缺陷；不宣称G5消费者完全合规。既有生产验证不覆盖未刷新HOME开放页的即时失效，下一读与目标端拒绝已证；不将当前未测即时失效误判实现故障。",
+    "shared_upstream_gap": "listWatchEligible legacy分支调用requireCurrentWorkConsumerQualification(...,'watch',raw content)，Studio分支用STUDIO_REVISION_WATCHABLE_SQL。后者以ga.consumer/purpose/scope自身字段传qualification_allows，未和实际watch消费主体比较，studio-formal-qualification.ts ensureG5Signed实际建立consumer='producer'、data-production/m5-remediation/v1。B3明确独立watch consumer。前序A16 §10.2.14生产只读聚合曾记录有效G5只有producer（9）、watch=0，唯一公开Studio作品经producer发布资格链；§10.6.80已确认消费者绑定风险。当前源码缺陷仍在，Batch20独立PG原文重核及目录一致的1件是实现现有资格逻辑的结果，不证明独立watch授权；不能据此认定全部发布作品安全，也不向用户新增无资格输出。此共享资格根因不得在HOME重复建另一个根因。",
+    "data_permissions": "复用现有PublishedPointer、WorkRevision/Studio publication snapshot、Gate、rights，不新建DB/Schema/Migration/RLS/GRANT。独立查询原文哈希、精确修订、撤回、当前display rights存在；consumer/purpose/scope绑定缺口沿M5/W-01原责任。未重新查生产DB。",
+    "references": [
+      {
+        "path": "apps/web/app/actions/home-feed.ts",
+        "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+        "scope": "Live action separate projected cards"
+      },
+      {
+        "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+        "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+        "scope": "Live separate card section/Host focus"
+      },
+      {
+        "path": "apps/web/lib/home-card.ts",
+        "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+        "scope": "PublishedWorkCardViewModel filter/whitelist/order"
+      },
+      {
+        "path": "apps/web/lib/publication.ts",
+        "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+        "scope": "listWatchEligible raw qualification then sanitize; branching"
+      },
+      {
+        "path": "apps/web/lib/publication-watch-sql.mjs",
+        "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5",
+        "scope": "STUDIO_REVISION_WATCHABLE_SQL ga consumer/purpose/self comparison"
+      },
+      {
+        "path": "apps/web/lib/work-publish-qualification.ts",
+        "blob_sha": "144fd429667c0b5a119623386b531054d8ba5ea8",
+        "scope": "watch explicit reader"
+      },
+      {
+        "path": "packages/data-access/src/work-qualification-reader.mjs",
+        "blob_sha": "dd4e631208edcfdb624d11c7c8bde7949bc8449e",
+        "scope": "reader exact consumer/purpose/scope"
+      },
+      {
+        "path": "apps/web/lib/studio-formal-qualification.ts",
+        "blob_sha": "c2b374de0d660ab01913f583cef159fb5879a8b9",
+        "scope": "ensureG5Signed consumer producer L124; current-valid queries L211/225"
+      },
+      {
+        "path": "apps/web/app/api/works/published/route.ts",
+        "blob_sha": "4c5414668941eb72b46f055442211ff4c46e1908",
+        "scope": "public directory API"
+      },
+      {
+        "path": "tests/unit/stc06-b13-home-public-work-cards.test.ts",
+        "blob_sha": "8c0847a1b859c9f808858fed70afd2c1bc2bd983",
+        "scope": "unit tests defined; no new test executed"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-01-20261225.json",
+        "blob_sha": "81759d8fd2ec84bc0b3481335c718763aba7a6b1",
+        "scope": "W-01 original mapping and limits"
+      }
+    ]
+  },
+  "production": {
+    "alias": "mohen-agent-2-0.vercel.app",
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "metadata_verified_via": "HOM-001 Vercel read-only alias; no new production application call",
+    "compare": [
+      {
+        "path": "apps/web/lib/publication.ts",
+        "deploy_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+        "main_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66",
+        "equal": true
+      },
+      {
+        "path": "apps/web/lib/publication-watch-sql.mjs",
+        "deploy_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5",
+        "main_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5",
+        "equal": true
+      },
+      {
+        "path": "apps/web/lib/home-card.ts",
+        "deploy_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+        "main_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+        "equal": true
+      },
+      {
+        "path": "apps/web/app/api/works/published/route.ts",
+        "deploy_sha": "4c5414668941eb72b46f055442211ff4c46e1908",
+        "main_sha": "4c5414668941eb72b46f055442211ff4c46e1908",
+        "equal": true
+      },
+      {
+        "path": "apps/web/lib/work-publish-qualification.ts",
+        "deploy_sha": "144fd429667c0b5a119623386b531054d8ba5ea8",
+        "main_sha": "144fd429667c0b5a119623386b531054d8ba5ea8",
+        "equal": true
+      }
+    ],
+    "historical_home_browser": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "scope": "Batch13 26/26, 7 pointers, code-defined eligible 1, 6 excluded, 1 matching displayed, whitelist, 5xx/error/re-read, rights tightening, zero-card/reject WATCH, restore, Demo isolation, exact revision/return"
+    },
+    "deployment_current_directory": {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440",
+      "scope": "Batch20 10/10, independent PG raw source qualification recheck 1 Studio/6 legacy rejected, API/no-store/allowlist/detail/share/404, Chromium exact Studio revision, unchanged migration/pointers"
+    },
+    "limit": "Batch13 used deployment 50748803 earlier; current patch adds raw-content G5 qualification fix for legacy. Current HOME browser not re-run; latest source manifest and five additional relevant blobs identical. 1 code-eligible Studio not affirmative independent WATCH consumer qualification; existing M5-01 shared defect remains. Full C-02 ContextEnvelope/other scopes and historical 85/G229 remain separate."
+  },
+  "historical_hold": {
+    "trigger_85": "NOT_VERIFIED",
+    "qualification_229": "G_HOLD_RETAINED",
+    "evidence": {
+      "path": "tasks/results/MAB/MAB_第三步剩余问题最终处置矩阵_20261216_V0.1.csv",
+      "blob_sha": "962d474567b5123fa6746ed92c71dfd64f640776",
+      "scope": "HOM-010 historical rows; old time window unavailable"
+    },
+    "why": "New later scoped production evidence corrects source implementation status but does not reconstruct old original trigger or release qualifying Gate."
+  },
+  "D_E": {
+    "D": "No confirmed source-card design gap.",
+    "E": "Original HOME independent metadata projection omission corrected. Confirmed shared consumer binding defect inherited from M5-01/W-01, not separate new HOM-010 root. Current user-visible source card and positive production output labor are genuine but not proof of independent watch permission."
+  },
+  "closure": "Keep original HOLD; A18 shared G5 consumer binding root to original qualification/publication/WATCH owners; subsequent real same work/revision consumer-specific authorization and negative producer-only refusal, withdrawal/dependency failure, fresh HOME and exact target check positive/negative. No engineering change/new production tests here."
+}

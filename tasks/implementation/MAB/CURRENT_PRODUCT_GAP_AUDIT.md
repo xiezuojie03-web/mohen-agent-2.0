@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.84
+状态版本：V1.85
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.84](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.85](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.84是唯一持续更新的综合报告；§10.6.110—111完成HOM-007/008，144/308（135详细、9历史叙述待补、164待裁定）；40项Mapping首轮40/40、最终PASS 0/40；40WP最终独立复核和真实旅程未完成。下一HOM-010。WP-G4-02实际设计增量已写B3，D-02/H-18/A-only/85/229保持，Demo附近标签差异已确认。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-007-20261226.json`、`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-008-20261226.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。以下为历史阶段记录，不替代当前断点。
+V1.85是唯一持续更新的综合报告；§10.6.112完成HOM-010，145/308（136详细、9待补叙述、163待裁定）；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程最终复核未完成。下一HOM-012。源端公开作品卡历史遗漏已修复、生产有证；G5 Studio/watch消费者绑定共享缺口及历史HOLD保留。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-010-20261226.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 

@@ -276,6 +276,10 @@
     "HOM007": {
       "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-007-20261226.json",
       "conclusion": "WP-G4-02 A-line design corrected historical gap in B3 V1.54/V1.73. Editorial/Demo present; D-02 candidate and personalization service DEFER; shared Live card projection gap remains, no authorization."
+    },
+    "HOM010": {
+      "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-010-20261226.json",
+      "conclusion": "Historical metadata card absence corrected; Batch13 actual card/negative, Batch20 current directory true; shared M5/W-01 G5 consumer binding defect retained (Studio SQL self consumer/purpose; not explicit watch). Do not equate current code-defined eligibility with independently justified consumer qualification. C-02 full handoff and historical HOLD separate."
     }
   }
 }
