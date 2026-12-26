@@ -2894,3 +2894,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.165（2026-12-26，main同步完成）：** WP-G6-01独立终核PARTIAL_WITH_FINDINGS。GL-015完整字段投影已关闭；生产无PersonalDataGrant/GrantEvent、用途/受托方注册表为空，激活503保持默认DENY。新增E类限制：current_grant_allows缺grantee/scope输入，activate函数不重验注册表，requested_expires_at不持久化；XWK-014转由WP-G7-02核验。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-01-20261226.json`；唯一报告§10.6.292；WP独立终核21/40，产品完整PASS 0/40；下一WP-G7-02。状态文件已回读，SYNC_PENDING已解除；未修改代码、DB、权限或部署。
+
+
+- **A16 V1.166多文件同步状态：SYNC_PENDING（2026-12-26，起始main 8796220bba3b0e5096d795eb588f3b7e6aaa7582）：** WP-G7-02独立终核证据已形成；正在同步唯一报告、CURRENT与唯一状态入口。中间状态不得作为最终同步完成。
