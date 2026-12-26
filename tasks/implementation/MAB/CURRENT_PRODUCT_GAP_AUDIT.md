@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.201
+状态版本：V1.202
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16持续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,13 +8,13 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.201](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.202](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
 **当前有效摘要：** 308项能力已核验（306项有可回读裁定、2项明确保留）；308×40双向关系一致（289项关系证实、19项明确保留）；40项Mapping首轮核验40/40、独立终核新增G-03/G-04/G-05/G-06/G-07/H-01/H-02/X-01/X-02/X-03/X-04/S-01/S-02（13/40）、Mapping最终PASS 0/40；WP独立终核40/40（按Sources.md 40个唯一WP去重纠偏）；产品完整PASS 0/40；真实普通用户旅程未完成。最新§10.6.315—§10.6.327完成G-03/G-04/G-05/G-06/G-07/H-01/H-02/X-01/X-02/X-03/X-04/S-01/S-02 Mapping独立终核，均为PARTIAL_WITH_FINDINGS；G-03保留GL-015关系争议及GL-003责任拆分，G-04保留EXP-019布局偏好持久化缺失、MOH-016 Live Hint未接及断连恢复未验证，G-05保留Live Envelope/目标端重授权/Agent投影/专业ExecutionReceipt/ReturnAnchor未连接、pause/stop/cancel缺失及events拒绝响应缓存问题，G-06保留通用Input/Loading/Error共享原语缺失与H-16未执行，G-07确认GL-005知识检索/身份/分页遗漏、GL-008 Actor竞态、GL-009 401私有缓存清理缺陷及GL-007生产游标未验证，H-01确认Live知识卡/present_connections/逐专题状态未连接及HOM-002入口/loading工程缺口，H-02确认HOM-005三类知识视图/同一对象跨视图连续性设计缺口、HOM-008 A线设计已补齐但H-18门未解除，X-01确认Live关系/时间表达未接通、逐边证据验证器未集成、H13仍OPEN；API-015当前已有publicAgentContext注入代码但运行配置/正向结果未验证，X-02确认只有WATCH→EXP→WATCH有限真实路径、H-12全量状态持久化HOLD、H-10数据库Owner/RLS/GRANT未验证，EXP-009已纠正归X-01直接、EXP-024为class7无直接边，X-03确认explore_sessions RLS开但0 Policy/FORCE=false、anon/authenticated广泛GRANT含TRUNCATE，实际应用连接角色NOT_VERIFIED，X-04确认生产历史空间主张/证据为0、PostGIS未安装、H-18持续阻断S1—S4，S5原图未连接，S-01确认U0与U2—U4来自不同Project、U1未持久化、STD-B02/B05及其WP责任未闭合，S-02确认Owner路径源码与RLS Policy存在但Membership/Grant均0行、ACTIVE守卫未统一、应用连接角色未验证。
 
-**当前断点纪律：** 40个唯一WP已完成独立终核，但任何PARTIAL/HOLD/DEFER均未提升为产品PASS。按Owner最新A16授权，当前继续完成40项Mapping独立终核、跨组根因去重与真实普通用户旅程证据审计；不得将历史Batch-20施工线提前启动，也不得以历史作品拼接替代同一Project/Root/Work/Revision真实旅程。下一项唯一Mapping断点：S-03。
+**当前断点纪律：** 40个唯一WP已完成独立终核，但任何PARTIAL/HOLD/DEFER均未提升为产品PASS。按Owner最新A16授权，当前继续完成40项Mapping独立终核、跨组根因去重与真实普通用户旅程证据审计；不得将历史Batch-20施工线提前启动，也不得以历史作品拼接替代同一Project/Root/Work/Revision真实旅程。下一项唯一Mapping断点：S-03。A17/A18独立正式任务书尚未在当前main中找到；按Owner本轮授权准备衔接输入，A16不执行A18整改。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
