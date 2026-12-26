@@ -1,0 +1,83 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-015",
+  "capability_name": "研究资产与作品修订分离",
+  "master_order": 285,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "RESEARCH_AND_WORK_TRUTH_SEPARATED_BUT_CROSS_OBJECT_IMPACT_AND_LIFECYCLE_NOT_CLOSED",
+  "root_cause_type": [
+    "E3_RESEARCH_WORK_REVISION_DEPENDENCY_AND_USER_IMPACT_PROJECTION_INCOMPLETE",
+    "E1_EXACT_REVISION_INVALIDATION_SHARED_WITH_EXP031_GAT010",
+    "E5_WITHDRAW_RESEARCH_PRESERVATION_AND_CONSUMER_BLOCK_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "S-03直接、S-04相邻，KALC §7/16/19五谓词独立，研究保存不等于作品公开、撤权精确影响而不删除无关资料。"
+  },
+  "implementation": {
+    "FE": "Studio研究资产抽屉与作品版本对比/恢复分开已有；未见跨对象影响清单/精确研究资产到作品引用与撤回反馈。",
+    "BE": "两个正文真源分别保存，generic拒绝重复canonical写；GAT-010撤销服务既有，旧Web正确HOLD，不能推导跨对象传播完成。",
+    "DATA": "asset_heads/revisions与publication.work_revisions分别存在；继承GAT-010/EXP-031的旧未精确Revision依赖根因，不另立同一整改。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch08作品修订及投稿真实，Batch14旧失效BLOCKED由GAT-010归并；86原PASS保持；未见同研究与作品撤回完整正反例。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [
+      "S-04"
+    ],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "复用已有真源、精确跨对象链接及依赖失效；验证作品下架/恢复不删研究、受影响作品阻断并保留无关资产；不要重复设计GAT-010。",
+  "holds": "PARTIAL_ADMIT_B_TARGETED_FE_BE_CROSS_OBJECT_IMPACT_AND_INDEPENDENT_GATE_REVOCATION_ENTRY_REMEDIATION_REQUIREMENTS_ONLY; KEEP_86_PASS_NO_RETEST; KEEP_G229_G_HOLD; KEEP_DATA_IMPLEMENTED; NO_CODE_OR_SCHEMA_IMPLEMENTATION_AUTHORIZATION；历史第三步：86=PASS(KEEP_EXISTING_PASS_NO_RETEST)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R16-20261226.json",
+      "blob_sha": "ad0b75ebcb77580ddd48bf87f2871317eb598053"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

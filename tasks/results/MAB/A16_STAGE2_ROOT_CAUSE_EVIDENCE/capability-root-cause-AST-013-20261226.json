@@ -1,0 +1,81 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-013",
+  "capability_name": "同意反馈资产",
+  "master_order": 287,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "CONSENTED_FEEDBACK_BASIC_OPT_IN_WITHDRAWAL_EXISTS_FULL_SCOPE_AND_REVIEWER_WORKFLOW_NOT_CLOSED",
+  "root_cause_type": [
+    "E3_CONSENT_PURPOSE_SNAPSHOT_AND_USER_CONTRIBUTION_UI_INCOMPLETE",
+    "E3_REVIEWER_OBJECT_SCOPED_REVIEW_AND_WITHDRAWAL_PROPAGATION_INCOMPLETE",
+    "E5_REAL_CONSENT_LIFECYCLE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "BASE_COMPLETE_EXTENSION_REVIEW_HOLD",
+    "conclusion": "KALC §16明确主动同意、撤回，不从浏览生成事实；B3 KNO-008进一步明确Owner Project、同意快照/Reviewer范围/P08，第二轮合同独立Reviewer未准出，保持该设计门。"
+  },
+  "implementation": {
+    "FE": "Studio/Notebook无用户明确同意范围/撤回的实际交互；资产抽屉可只读筛选，不等于主动参与。",
+    "BE": "saveRevision L280基础consent与可撤回守卫、withdrawFeedback不可变tombstone/历史redaction存在；未执行B3完整范围/Reviewer/P08传播。",
+    "DATA": "consented_feedback独立编辑资产，RESTRICTED/UNASSESSED，withdraw denied；不新建L7/Consent表，不推断普通行为可用为史实。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "隔离Playwright规格覆盖未同意拒绝、异主、并发、撤回历史redact；未重新运行，历史85触发未知；无真实贡献或撤回回执。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "等B3既定二轮复核与独立Reviewer签署；复用原资产、主动同意快照/用途/撤回、受控Reviewer、下游精确阻断，真实授权与撤回正反例，不制造历史触发。",
+  "holds": "HOLD_B3_SECOND_PASS_CONTRACT_CROSS_CHECK_AND_FORMAL_INDEPENDENT_REVIEWER_PENDING；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/withdraw/route.ts",
+      "blob_sha": "710523328c0b907aa0dab9c11c9b59a785b35f56"
+    },
+    {
+      "path": "tests/e2e/mab-m5-feedback-consent.spec.ts",
+      "blob_sha": "e93ce1718a4228ad23a935eb3a1e9383d1fffb0d"
+    },
+    {
+      "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+      "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

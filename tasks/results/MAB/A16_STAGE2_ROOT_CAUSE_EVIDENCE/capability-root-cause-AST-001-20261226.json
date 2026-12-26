@@ -1,0 +1,84 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-001",
+  "capability_name": "研究委托资产",
+  "master_order": 286,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "U0_BRIEF_ASSET_REAL_PERSISTENT_RECEIPT_VERIFIED_GENERIC_BRIEF_EDIT_NOT_TASK_CONTRACT",
+  "root_cause_type": [
+    "E3_GENERIC_BRIEF_EDIT_AND_U0_TASK_VERSION_LINK_NOT_UNIFIED",
+    "E5_CROSS_ENTRY_BRIEF_VERSION_REFERENCE_AND_LIFECYCLE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "S-03 AssetTypeShelf、KALC §16 research_brief问题/背景时空/用途预算与精确不可变身份；U0专业确认独立，设计完整。"
+  },
+  "implementation": {
+    "FE": "Studio真实U0展示Brief版本；ProjectNotebook通用title/text编辑独立，未保证结构化v2必填字段、原委托快照及新修订确认。",
+    "BE": "research-tasks Route绑定Task/Project/Brief同一谱系；generic saveRevision对research_brief只查JSON/权限/CAS、不执行v2结构校验或绑定实际Task确认，不得混同。",
+    "DATA": "已有稳定Brief与U0 Receipt，通用AssetRevision可独立保存且origin_task_snapshot未保证服务端任务真源（STD-R15）；不把普通笔记当正式委托。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch05真实U0前置Brief、同幂等回放、版本和状态复读，预算HOLD；异主拒绝。历史85触发未知保持，不否定正向局部证据。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "保留专业U0回执，通用提纲与正式Brief清楚分界；修订仅经合法用户确认与精确Task关联，并验证版本引用、取消和同源恢复。",
+  "holds": "PARTIAL_ADMIT_B_STUDIO_BRIEF_VERSION_AND_REFERENCE_PROJECTION_ONLY; KEEP_EXISTING_BACKEND_AND_DATA; HOLD_PRODUCTION_E2E；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    },
+    {
+      "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+      "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R15-20261226.json",
+      "blob_sha": "f56c5b3b581754c2f26137be245d09ce187983e7"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

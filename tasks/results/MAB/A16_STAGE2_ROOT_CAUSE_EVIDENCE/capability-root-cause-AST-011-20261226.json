@@ -1,0 +1,84 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-011",
+  "capability_name": "作品修订资产",
+  "master_order": 284,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "WORK_REVISION_HISTORY_RESTORE_PRODUCTION_VERIFIED_CANONICAL_ASSET_ENVELOPE_NOT_CLOSED",
+  "root_cause_type": [
+    "E3_WORK_REVISION_CANONICAL_STUDIO_ASSET_ENVELOPE_AND_REFERENCE_TRACE_INCOMPLETE",
+    "E5_SAME_NEW_U0_U4_AND_PUBLICATION_ELIGIBILITY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "S-04/KALC §16/19分别规定publication.work_revisions唯一正文，Studio封套引用、CAS、历史恢复和资格独立。"
+  },
+  "implementation": {
+    "FE": "Studio L1374—1564及3791—3826真实history/read/compare/restore已有，旧未接入说法已过时；13类资产抽屉未建立与作品精确修订的封套关联。",
+    "BE": "GET/POST revisions及fork现行精确Owner、CAS/历史版本；generic save拒绝work_revision，未见自动绑定到Studio AssetRevision封套的调用。",
+    "DATA": "publication.work_revisions真实正文、历史版本保持；研究资产独立；所核链未见精确来源/权利封套与Studio资产用途回执，不创建第二正文。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch08真实rev15→16→17、恢复/陈旧CAS/投稿、浏览器历史重开；rev17不具公开资格，旧Project U0/U1未确认；86历史不改。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-04"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "保留已修复排序/恢复/精确CAS；补WorkRevision与合法Studio封套及引用报告的精确关联，正反例验证完整同Project链与公开资格分离。",
+  "holds": "PARTIAL_ADMIT_B_TARGETED_FE_BE_DATA_WORK_REVISION_LIVE_HISTORY_RESTORE_AND_ENVELOPE_BINDING_REMEDIATION_REQUIREMENTS_ONLY; KEEP_86_NOT_VERIFIED; KEEP_G229_G_HOLD; KEEP_H08_HOLD; NO_CODE_OR_SCHEMA_IMPLEMENTATION_AUTHORIZATION；历史第三步：86=NOT_VERIFIED(CURRENT_SOURCE_SEARCH_EXHAUSTED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+      "blob_sha": "b46dd617f21d4af9ba22445b750313af14176693"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/fork/route.ts",
+      "blob_sha": "0d8692266e6cf2f9b10c25f23cd62973b6b67c72"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

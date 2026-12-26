@@ -1,0 +1,85 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-012",
+  "capability_name": "引用快照资产",
+  "master_order": 282,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "CITATION_SNAPSHOT_DESIGN_AND_MAPPING_RECONFIRMED_GENERIC_SAVE_NOT_TYPED_FREEZE",
+  "root_cause_type": [
+    "E2_CITATION_SNAPSHOT_TYPED_LOCATOR_VERSION_QUALIFICATION_CONTRACT_NOT_ENFORCED",
+    "E3_NO_USER_FREEZE_COMPARE_AND_REVALIDATE_SNAPSHOT_PATH",
+    "E5_CITATION_SNAPSHOT_LIVE_REUSE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "KALC §10/§16/§19规定citation_snapshot历史保存精确来源、版本、locator，消费重新验资格；S-03直接边确立，旧第7类证据缺口已有当前可回读设计。"
+  },
+  "implementation": {
+    "FE": "资产抽屉13类只读筛选，Studio作品有导演来源/研究hash；没有专用逐条精确引用快照的冻结、对照及再次消费提示。",
+    "BE": "Repository允许citation_snapshot通用任意JSON保存，仅校验可解析refs，editorial不强制来源；不等于类型字段、资格和定位冻结。",
+    "DATA": "asset_heads/revisions可承载；WorkRevision和DirectorPlan已存研究hash与facts，但非可复用的citation_snapshot精确成员/locator/当前资格决定。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch07/08真实研究hash、出处与版本链，未证明独立citation_snapshot保存与消费；无新查询。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "复用Studio资产单链、精确来源版本/locator/合法引用及当前资格，不造第二快照正文，旧快照只供历史且撤权不能复活。",
+  "holds": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    }
+  ],
+  "prior_classification": "7 证据不足，待核实"
+}

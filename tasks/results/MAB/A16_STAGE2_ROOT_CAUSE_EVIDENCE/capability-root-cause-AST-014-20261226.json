@@ -1,0 +1,81 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-014",
+  "capability_name": "资产版本与复用",
+  "master_order": 288,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "REVISION_CAS_AND_PRIVATE_BROWSE_EXIST_CROSS_PROJECT_REUSE_RECEIPT_NOT_CONNECTED",
+  "root_cause_type": [
+    "E3_ASSET_HISTORY_AND_USE_EVENT_PRODUCT_PROJECTION_INCOMPLETE",
+    "E3_CROSS_PROJECT_EXACT_REVISION_REUSE_AUTHORIZED_LINK_AND_RECEIPT_NOT_CONNECTED",
+    "E5_KAD5_TWO_TOPIC_AUTHORIZED_REUSE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "KALC §11/16/19明确不可变修订/授权引用/逐动作消费、KAD5 A→B复用真实知识增长、目标Project权限；S-03直接。"
+  },
+  "implementation": {
+    "FE": "Notebook当前/上一版可读；Studio抽屉browse/references有，未调用history/use_events，跨项目合法检索和精确授权复用未接通。",
+    "BE": "repository listAssetRevisions/assetReferenceReport/assetConsumptionDecision/recordUseEvent已实现；assets GET提供history/ref/events，POST仅save及withdraw，无实际消费/复用Route。",
+    "DATA": "asset_heads/revisions/use_events与asset_links已有真源；Owner RLS，未建立目标Project绑定的授权跨题链与use_event因果回执。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "已有局部note/collection保存、读取与隔离证据；KALC规定隋唐运河A→宋代江南B真实精确引用、知识增长未证；历史85触发未知。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "复用既有Revision、链接/use_event、Owner和逐动作权利，补当前/历史及真实跨项目用途消费与目标权限；证明A→B新知识且无授权穿透。",
+  "holds": "BLINE_ADMIT_FE_BE_DATA_TARGETED_REMEDIATION_REQUIREMENTS_ONLY；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+      "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R16-20261226.json",
+      "blob_sha": "ad0b75ebcb77580ddd48bf87f2871317eb598053"
+    },
+    {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

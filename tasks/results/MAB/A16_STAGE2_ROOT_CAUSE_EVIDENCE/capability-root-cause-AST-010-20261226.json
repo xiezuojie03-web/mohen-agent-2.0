@@ -1,0 +1,76 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-010",
+  "capability_name": "媒体选择资产",
+  "master_order": 281,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ba08d1d283b9b2889b034bf1e588a4e871753336",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "MEDIA_SELECTION_HOLD_CORRECT_BUT_NO_CANONICAL_ACTION_RIGHTS_BINDING",
+  "root_cause_type": [
+    "E3_MEDIA_SELECTION_CANONICAL_UI_AND_ACTION_RIGHTS_CHAIN_NOT_CONNECTED",
+    "E5_MEDIA_REVISION_POSITIVE_ASSIGNMENT_EXPIRY_WITHDRAWAL_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "KALC §10/§16/§19明确媒资动作权、期限、署名与原账本引用；S-03 AssetTypeShelf及作品关联保留独立权限。不缺设计。"
+  },
+  "implementation": {
+    "FE": "StudioWorkbench L2432明确媒资选择HOLD、注册候选不等于选择，用户尚无合格选择/替换持久化回执。",
+    "BE": "精确作品media-selection POST直接返回503；Repository L275拒绝generic media_selection写，防第二真源。正确保护不能替代选择链。",
+    "DATA": "public.assets原候选账本及Studio类型在；缺精确WorkRevision×asset×动作许可/期限的可回读受控选择封套。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch08真实media-selection 503，投稿rev17 publication_eligible=false且display/download/adapt/redistribute unknown；没有真实正向选择。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（原WP共享职责不能推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一责任。"
+  },
+  "disposition": "保留HOLD，复用既有媒资对象、逐动作权利和精确作品版本；合法选择/换料/到期/撤权即时阻断与未受影响分支；不生成第二账本。",
+  "holds": "PARTIAL_ADMIT_B_TARGETED_FE_BE_MEDIA_SELECTION_REMEDIATION_REQUIREMENTS_ONLY; BE_SELECTION_ROUTE_HOLD_MUST_REMAIN_FAIL_CLOSED_UNTIL_CANONICAL_BINDING_READY; NO_CODE_OR_SCHEMA_IMPLEMENTATION_AUTHORIZATION; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED；历史第三步：G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=不因该项无需单独生产验证而推断B3完整；其第四步能力级设计依据仍须逐项审查。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/media-selection/route.ts",
+      "blob_sha": "089e35df72526e89f3212539570cade242a31073"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}
