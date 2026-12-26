@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 150,
+    "remaining_capabilities": 146,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -72,10 +72,10 @@
       "EXP-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 40,
-    "total_adjudicated_count_reported": 158,
-    "total_adjudicated_with_retrievable_detailed_decision": 149,
-    "next_capability_id": "EXP-020"
+    "a16_new_root_cause_adjudications": 44,
+    "total_adjudicated_count_reported": 162,
+    "total_adjudicated_with_retrievable_detailed_decision": 153,
+    "next_capability_id": "EXP-024"
   },
   "rows": [
     {
@@ -1568,7 +1568,36 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "Trail、Transition、Branch、EvidenceContext与追加式记录规则有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DEMO_TRAIL_PRESENT; LIVE_APPEND_ONLY_TRANSITION_AND_TRAIL_NOT_IMPLEMENTED_H12_HOLD",
+        "root_cause_type": "E_LIVE_SESSION_EVENT_TRAIL_PERSISTENCE_GAP",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-020-20261226.json",
+        "wp_owner": "WP-G5-02",
+        "direct_mapping_edges": [
+          "X-02"
+        ],
+        "context_edges": [
+          "X-03",
+          "X-01",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-02"
+        ],
+        "context_dependency_ids": [
+          "X-03",
+          "X-01",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "6032b4c4eb121a2bc5dca76498425dd376c38acb"
+      }
     },
     {
       "order": 45,
@@ -1581,7 +1610,36 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "返回根对象、上一步/前进一步及branch head语义有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DEMO_BACK_FORWARD_ROOT_PRESENT; LIVE_INTERNAL_CURSOR_FOCUS_RESTORE_ABSENT_H12_HOLD",
+        "root_cause_type": "E_LIVE_INTERNAL_HISTORY_RESTORE_GAP_SHARED_H12",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-021-20261226.json",
+        "wp_owner": "WP-G5-02",
+        "direct_mapping_edges": [
+          "X-02"
+        ],
+        "context_edges": [
+          "X-03",
+          "X-01",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-02"
+        ],
+        "context_dependency_ids": [
+          "X-03",
+          "X-01",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "6032b4c4eb121a2bc5dca76498425dd376c38acb"
+      }
     },
     {
       "order": 46,
@@ -1594,7 +1652,36 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "分支创建、分叉点、独立head和恢复语义有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DEMO_FORK_SWITCH_PRESENT; LIVE_BRANCH_LIFECYCLE_INDEPENDENT_HEAD_ABSENT_H12_HOLD",
+        "root_cause_type": "E_LIVE_BRANCH_EVENT_PERSISTENCE_GAP_SHARED_H12_D03_DEFER",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-022-20261226.json",
+        "wp_owner": "WP-G5-02",
+        "direct_mapping_edges": [
+          "X-02"
+        ],
+        "context_edges": [
+          "X-03",
+          "X-01",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-02"
+        ],
+        "context_dependency_ids": [
+          "X-03",
+          "X-01",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "6032b4c4eb121a2bc5dca76498425dd376c38acb"
+      }
     },
     {
       "order": 47,
@@ -1607,7 +1694,36 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "4 设计依据部分覆盖",
       "current_strategy_design_gap": "部分覆盖：ExplorationCandidate/Transition/Trail/EvidenceContext可追踪路径；SAVE_INSIGHT明确是私人认识，不等于正式发现记录；D04有finding/present_connection产出，但缺EXP发现记录与D04/L4资产的明确映射、证据/关联/版本/状态保存合同。",
-      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE"
+      "current_strategy_code_locator": "DESIGN_BASIS_PARTIALLY_COVERED; EXACT_GAP_REQUIRES_SOURCE_TRACE",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HISTORICAL_LOGICAL_DESIGN_GAP_CORRECTED_A_LINE; LIVE_DISCOVERY_RECORD_B_LINE_HOLD; PHYSICAL_CONTRACT_NOT_RELEASED",
+        "root_cause_type": "HISTORICAL_D_LOGICAL_GAP_CORRECTED; E_LIVE_PRIVATE_RECORD_ABSENT; PHYSICAL_D3_IMPLEMENTATION_BASIS_NOT_FIXED",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-023-20261226.json",
+        "wp_owner": "WP-G5-02",
+        "direct_mapping_edges": [
+          "X-02"
+        ],
+        "context_edges": [
+          "X-03",
+          "S-03",
+          "M5-01"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-02"
+        ],
+        "context_dependency_ids": [
+          "X-03",
+          "S-03",
+          "M5-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "6032b4c4eb121a2bc5dca76498425dd376c38acb"
+      }
     },
     {
       "order": 48,
@@ -5711,10 +5827,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "EXP-020",
-    "EXP-021",
-    "EXP-022",
-    "EXP-023",
     "EXP-024",
     "EXP-025",
     "EXP-028",

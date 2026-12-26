@@ -1,0 +1,203 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audited_at": "2026-12-26",
+  "source_head": "359cf86a8229aa15aee405873c1eb6d02b9ced11",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; prior authorization retained",
+  "production": {
+    "last_verified_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "exact_source_comparison": [
+      {
+        "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+        "deployed": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "main": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/exploration-model.ts",
+        "deployed": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe",
+        "main": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/exploration/demo-exploration-repository.ts",
+        "deployed": "0443465326a9690b941338d281a4aaa3a156a3ca",
+        "main": "0443465326a9690b941338d281a4aaa3a156a3ca",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/route.ts",
+        "deployed": "4ab18df16fb223168ca88591a0dd5a97300f631b",
+        "main": "4ab18df16fb223168ca88591a0dd5a97300f631b",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+        "deployed": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab",
+        "main": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+        "deployed": "37b88bfd99fb4034b1d21d6234920f1adc7081e6",
+        "main": "37b88bfd99fb4034b1d21d6234920f1adc7081e6",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+        "deployed": "4747fa4174c3dd701c00c86be19ee4a8a016b333",
+        "main": "4747fa4174c3dd701c00c86be19ee4a8a016b333",
+        "match": true
+      }
+    ],
+    "batch15": "18/18 historical production metadata/Owner-only; explicitly no Focus/Trail/Branch/Checkpoint.",
+    "batch19": "16/16 historical WATCH origin snapshot and exact return; not internal exploration state.",
+    "database": "X-03 first pass actual Supabase snapshot: explore_sessions 3 rows, RLS enabled, 0 policies, FORCE=false; mohen_app_runtime lacks grants; current application DATABASE_URL role unverified.",
+    "new_browser_run": false,
+    "new_sql": false,
+    "new_write": false
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "49696500371c08473e07f5aa25b52e02d47eac58"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "74f41fc4c9038973331c192052d480e37c185228"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv",
+      "blob_sha": "f082542c269de97489dd690a021865d866ec5b80"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/lib/exploration-model.ts",
+      "blob_sha": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe"
+    },
+    {
+      "path": "apps/web/app/lib/exploration/demo-exploration-repository.ts",
+      "blob_sha": "0443465326a9690b941338d281a4aaa3a156a3ca"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+      "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+      "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tests/unit/stc02-exploration-model.test.ts",
+      "blob_sha": "f3b959b1f3bffe50ccb06fd1f28fcc1df9cc8a37"
+    },
+    {
+      "path": "tests/e2e/stc02-exp-session-owner-only.spec.ts",
+      "blob_sha": "80fdfd45182a06123550b68c8e0ca51156fc179e"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "c234e1f1eb65411046e30eec92d9c6ec79a8ac75"
+    },
+    {
+      "path": "tests/unit/stc06-g15-exp-session-hold.test.ts",
+      "blob_sha": "0eb387869dbe8f3231ee8101bbd490e79182a690"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json",
+      "blob_sha": "272a7bd7cecdc2cdbe9134e32393d0252170b9fe"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    }
+  ],
+  "limitations": [
+    "No new browser, SQL or test run; source SHA comparison and prior evidence only.",
+    "H-10/H-12/H-13/G229 retained; no construction, new API, migration, permission or deployment."
+  ],
+  "capability_id": "EXP-022",
+  "capability_name": "分支探索",
+  "verdict": "DEMO_FORK_SWITCH_PRESENT; LIVE_BRANCH_LIFECYCLE_INDEPENDENT_HEAD_ABSENT_H12_HOLD",
+  "root_cause_type": "E_LIVE_BRANCH_EVENT_PERSISTENCE_GAP_SHARED_H12_D03_DEFER",
+  "user_behavior": "用户在当前焦点明确另开路线，保留分叉点、独立head及主线；切换恢复对应焦点及证据，不自动发散。",
+  "design_basis": "B3 X-02、§11.4.4—5明确Branch parent/fork/head/version、创建/切换和Focus/EvidenceContext恢复，API/Persistence明确版本/幂等/回执；基本手动分支设计已有，D03高级自动分支明确延期。",
+  "engineering": [
+    "exploration-model.ts BRANCH_CREATED/BRANCH_SWITCHED使用独立BranchState和fork引用；Workbench L618—628及L1073—1090本地命令/分支显示。Live无Branch事件入口、持久fork/head及恢复；现有会话元数据不承载分支。共享EXP-020 H12服务端状态缺口，独立验收分叉、原路径保留、切换后精确焦点与证据。"
+  ],
+  "history": "衔接矩阵HOLD_LIVE_BRANCH_CREATE_SWITCH_AND_PERSISTENCE_H12，WP-G5-02仅Demo；D03高级自动分支DEFER。",
+  "wp_mapping": {
+    "primary_wp": "WP-G5-02",
+    "direct_formal40_mapping_ids": [
+      "X-02"
+    ],
+    "context_dependency_ids": [
+      "X-03",
+      "X-01",
+      "G-05"
+    ]
+  },
+  "D_E": {
+    "design": "B3 X-02、§11.4.4—5明确Branch parent/fork/head/version、创建/切换和Focus/EvidenceContext恢复，API/Persistence明确版本/幂等/回执；基本手动分支设计已有，D03高级自动分支明确延期。",
+    "engineering": [
+      "exploration-model.ts BRANCH_CREATED/BRANCH_SWITCHED使用独立BranchState和fork引用；Workbench L618—628及L1073—1090本地命令/分支显示。Live无Branch事件入口、持久fork/head及恢复；现有会话元数据不承载分支。共享EXP-020 H12服务端状态缺口，独立验收分叉、原路径保留、切换后精确焦点与证据。"
+    ],
+    "disposition": "保留现行专业HOLD/DEFER；差距供A18，不在审计整改。"
+  }
+}
