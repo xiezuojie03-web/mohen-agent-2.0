@@ -2697,3 +2697,11 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - A16累计248/308（239详细、9待补叙述、60待裁定）；关系289/308、19待核；40 Mapping最终PASS 0/40；40WP及真实旅程未完成。下一项ADM-010。
 
 - **正式顺序纠偏：** 对照308项根因底表的order字段，ADM-004（order 224）已有既存裁定，不重复；ADM-003（order 239）完成后下一项为ADM-010（order 240），已同步唯一断点。
+
+
+## 2026-12-26｜A16 ADM-010知识资产治理入口
+- 正式顺序：308项母表order 240；策略指定KEEP_EXISTING_IMPLEMENTATION_NO_NEW_TASK。
+- 当前main：AdminWorkbench接入KnowledgeChainAssets/KnowledgeAssetInspector；20个kind、六层导航、检索/分页/详情/Gate资格状态及Studio私有资产版本/来源/权利/使用信息；Operator-only API。
+- 生产只读：20类知识资产1664行；studio.asset_heads 165、asset_revisions 169、asset_links 3、use_events 438；public.assets 7、study_asset_receipts 752。
+- 裁定：实现存在；真实Operator生产E2E NOT_VERIFIED；A-01直接Mapping；不新增WP/任务。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json`；报告V1.129 §10.6.220。
+- 累计249/308（240详细、9待补、59待裁定）；下一ADM-022（order 241）。
