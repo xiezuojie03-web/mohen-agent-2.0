@@ -165,3 +165,6 @@
 
 
 - **A16 ADM-026（2026-12-26，main `052be8e0`）：** V1.123 §10.6.214；243/308（234详细、9待补叙述、65待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。B3三层运行观察设计完整；FE/BE部分实现：运行页只显示ProductionRun汇总；jobs API仅返回50条基本字段且未接入UI；逐条异常/失败/HOLD诊断、Runner/Receipt关联和迁移版本差异投影缺失。生产154条Run中68条DB状态RUNNING且全部无结束时间/metadata，67条无current_stage；不代表Runner进程仍存活。生产迁移账本65行，仓库99个时间戳SQL版本，历史版本差异待对账，不可按数量判未应用。未接入Provider/Runner/Storage/WATCH继续HOLD。直接Mapping A-01，依赖G-04/G-05；WP主责NOT_VERIFIED。下一ADM-029。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-026-20261226.json`。
+
+
+- **A16 ADM-029（2026-12-26，main `afeb410e`）：** V1.124 §10.6.215；244/308（235详细、9待补叙述、64待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。四类队列设计完整；Agent当前错误纳入32条过期委托（其中4条REVOKED控制），独立队列45个候选中33个无匹配有效ReviewerBinding；sourceTables展示与实际SQL不一致；任务只列最近8条，缺完整字段/筛选/分页；治理动作缺expected_version/evidence_refs，DB不校验版本冲突。当前生产投影Agent101（有效委托纠正后69）、Owner13、Independent92、Risk38。直接Mapping A-01，依赖G-04/G-05；WP主责NOT_VERIFIED。下一ADM-031。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-029-20261226.json`。
