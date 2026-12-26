@@ -190,3 +190,6 @@
 
 
 - **情境感知（MOH-006）**：第5类“设计完整、工程有缺陷”。Live Host读取Adapter Context，但Live提交链只传prompt/topic/project_id/idempotency_key；ContextEnvelope未进入M5，服务端无法按合同重验对象/Revision/来源/证据/rights/purpose/scope；Brief sourceRefs/dependencyRefs固定空数组、taskSnapshot无上下文引用。E1/E3/E5。G-05直接、G-04/M5-02依赖；WP唯一主责NOT_VERIFIED。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json。
+
+
+- **工作面Adapter（MOH-008）**：第1类“设计依据完整”。当前main六工作面V2 Adapter均提供Context/ReturnAnchor/订阅接口；六个subscribeTaskState均接入共享LiveTaskStore，Host实际订阅。空allowedActions符合未授权动作时的安全边界；EXP建议采纳仍需用户确认；Personal/P-02空对象引用及Demo refs标识均为诚实边界。真实浏览器六面动态E2E未验证；Studio/Admin注册清理继承MOH-001。G-04直接、C-06/G-05依赖；WP主责NOT_VERIFIED。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-008-20261226.json。
