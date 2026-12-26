@@ -1,0 +1,213 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a019ab6e382f54ae4c270905b281e5f66ddbe2b3",
+  "mapping": {
+    "id": "H-02",
+    "title": "漫游控制、对象身份与EXP返回锚点",
+    "authoritative_design": "B3 V1.73 §6.1 H-02; §11.3; §11.3.1; §11.3.3; §13.3; §14 H-02"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "372527bb90a3eff6d6303fa4425204bcd7dd3487"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-005-20261225.json",
+      "blob_sha": "feb7c2daf19e67ee0514a643b24d7e12eaff8549"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-008-20261226.json",
+      "blob_sha": "f506809bc4d8808a1c9cd6105ba535007ea38433"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-H-01-20261226.json",
+      "blob_sha": ""
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "HOM-005",
+      "HOM-008"
+    ],
+    "context_or_dependency_ids": [
+      "HOM-006",
+      "HOM-011",
+      "HOM-014",
+      "EXP-031",
+      "EXP-007",
+      "EXP-008"
+    ],
+    "unique_wp": "WP-G4-02",
+    "wp_scope": "WP-G4-02 is direct WP for HOM-005/HOM-008. Its historical READY_WITH_LIMITATIONS is not current design completion or Live acceptance. G-02 supplies legal HOME read-model data; H-01 supplies discovery-stage context; G-05 supplies Live Envelope/return context.",
+    "cross_scope": "HOM-006/HOM-007 are H-01 direct capabilities with H-02 context only. H-02 does not own recommendation service, geolocation API or new spatial data store."
+  },
+  "sub_responsibilities": [
+    {
+      "id": "H02-SR01",
+      "status": "DEMO_IMPLEMENTED_LIVE_KNOWLEDGE_TRACK_EMPTY",
+      "finding": "R4 continuous rail, loop, pause/play, hover/focus/scroll/drag temporary pause and keyboard handlers exist; Live knowledge card collection remains empty under H-01/G-02."
+    },
+    {
+      "id": "H02-SR02",
+      "status": "STATIC_AND_PARTIAL_PRODUCTION_BROWSER_VERIFIED",
+      "finding": "Manual pause/resume and prefers-reduced-motion disable automatic flow; Batch13 browser verifies HOME responsive behavior but not full keyboard/reduced-motion assistive matrix."
+    },
+    {
+      "id": "H02-SR03",
+      "status": "CONFIRMED_DESIGN_GAP_A_LINE_ONLY",
+      "finding": "Six curated topic groups are not the required spatial/map, temporal/evolution and relation/comparison knowledge view types. Formal viewType taxonomy and per-view semantics remain incomplete."
+    },
+    {
+      "id": "H02-SR04",
+      "status": "CONFIRMED_DESIGN_GAP_A_LINE_ONLY",
+      "finding": "No same TypedRef@Revision cross-view state contract preserving topic/question/source/evidence/focus/returnAnchor, nor view switching/rollback/target acceptance state machine."
+    },
+    {
+      "id": "H02-SR05",
+      "status": "DEMO_PRESENT_LIVE_KNOWLEDGE_NOT_CONNECTED",
+      "finding": "Demo HomeCard carries objectRef/source/evidence/focus; Live PublishedWork carries exact WorkRef@Revision and HOME returnAnchor; Live knowledge object identity/source/evidence transfer absent."
+    },
+    {
+      "id": "H02-SR06",
+      "status": "DEMO_ONLY_FOR_KNOWLEDGE_CARDS",
+      "finding": "Demo HOME→EXP uses typed refs/source/evidence/returnAnchor; no Live knowledge cards and no Live G-05 Envelope."
+    },
+    {
+      "id": "H02-SR07",
+      "status": "PRODUCTION_VERIFIED_LIMITED_SCOPE",
+      "finding": "HOM-010 exact WorkRef@Revision HOME→WATCH and return, target recheck, rights invalidation/restoration verified; full C-02 Envelope remains HOLD."
+    },
+    {
+      "id": "H02-SR08",
+      "status": "DEMO_ONLY_NOT_LIVE",
+      "finding": "Nearby cues are computed from focused Demo card.connections, maximum four; no Live RelationClaim/SpatialEvidenceClaim typed result."
+    },
+    {
+      "id": "H02-SR09",
+      "status": "A_LINE_DESIGN_COMPLETE_NOT_AUTHORIZED_FOR_CODE",
+      "finding": "HOM-008 current B3 V1.73 supplement specifies explicit location source/consent/precision/scope/expiry/stop, manual-first fallback and no background tracking; no geolocation/API code authorized."
+    },
+    {
+      "id": "H02-SR10",
+      "status": "A_LINE_DESIGN_COMPLETE_NOT_AUTHORIZED_FOR_CODE",
+      "finding": "HOM-008 now distinguishes curated relation, current geographic proximity and historical/cultural spatial relation with SpatialEvidenceClaim fields; older audit wording that this design is still undefined is stale."
+    },
+    {
+      "id": "H02-SR11",
+      "status": "DEMO_ONLY_LIVE_NOT_CONNECTED",
+      "finding": "Demo source/evidence/qualification labels exist; no Live nearby result has typed relation/source/evidence/qualification/rights projection."
+    },
+    {
+      "id": "H02-SR12",
+      "status": "LIMITED_PRODUCTION_VERIFIED",
+      "finding": "PublishedWork exact revision and target revalidation, rights invalidation/restoration verified; no Live knowledge object fallback because no Live knowledge cards/viewTypes."
+    },
+    {
+      "id": "H02-SR13",
+      "status": "STATIC_PRESENT_BROWSER_PARTIAL",
+      "finding": "Arrow keys, Space, Enter/Space, Escape/focus return, hover/focus pause exist; H-16 full keyboard/screen-reader remains NOT_RUN."
+    }
+  ],
+  "findings": [
+    {
+      "id": "H02-FINAL-01",
+      "type": "DESIGN_GAP",
+      "status": "CONFIRMED_D_CLASS_GAP",
+      "detail": "HOM-005 lacks the formal three knowledge view types (spatial/map, temporal/evolution, relation/comparison), per-view data/evidence/uncertainty contracts and same-object TypedRef@Revision continuity state machine."
+    },
+    {
+      "id": "H02-FINAL-02",
+      "type": "DESIGN_CORRECTION",
+      "status": "HOM008_HISTORICAL_DESIGN_GAP_CORRECTED",
+      "detail": "HOM-008 A-line supplement is complete in B3 V1.73 §11.3.3; old H02 audit statements that location consent/precision/SpatialEvidenceClaim remain undefined are stale. No B-line/code authorization."
+    },
+    {
+      "id": "H02-FINAL-03",
+      "type": "DEMO_UI_SEMANTIC_MISMATCH",
+      "status": "CONFIRMED_LIMITED_ENGINEERING_FINDING",
+      "detail": "Demo connections are untyped ID associations without relation predicate/direction/evidence, while UI labels them '附近线索'. B3 now requires the UI to identify curated association rather than imply geographic proximity. No evidence of real location lookup or actual production geographic misrepresentation; no production call was made."
+    },
+    {
+      "id": "H02-FINAL-04",
+      "type": "LIVE_CONTEXT",
+      "status": "PARTIAL",
+      "detail": "Demo object identity/return anchor exists; Live PublishedWork return exists; Live knowledge cross-view identity and HOME→EXP context handoff absent because no Live knowledge cards/Envelope."
+    },
+    {
+      "id": "H02-FINAL-05",
+      "type": "GEO_AND_HISTORICAL_SPACE",
+      "status": "NOT_AUTHORIZED_H18_HOLD",
+      "detail": "No live geolocation, spatial query or historical-space result; absence is current A-line/H-18 authorization boundary, not an E-class implementation failure."
+    },
+    {
+      "id": "H02-FINAL-06",
+      "type": "WP_TRACEABILITY",
+      "status": "DIRECT_WP_FOUND",
+      "detail": "WP-G4-02 directly owns HOM-005/HOM-008 design slice; READY_WITH_LIMITATIONS does not equal completed HOM-005 design or Live PASS."
+    },
+    {
+      "id": "H02-FINAL-07",
+      "type": "ACCESSIBILITY",
+      "status": "NOT_RUN",
+      "detail": "H-16 full keyboard/screen-reader/touch/contrast/reduced-motion remains NOT_RUN; no new browser/assistive test in this review."
+    }
+  ],
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+    "result": "26/26 checks for six topic navigation, 320px layout, Demo isolation, exact PublishedWork Work/Revision open/return and rights invalidation/restoration.",
+    "limitations": [
+      "No spatial/map, temporal/evolution or relation/comparison view validation.",
+      "No Live nearby/SpatialEvidenceClaim result.",
+      "No full C-02 Envelope handoff.",
+      "No full H-16 accessibility test.",
+      "No new browser or location API call in this review."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "HOM-005 confirmed design gap; HOM-008 design supplement completed A-line, not B-line.",
+    "engineering": "No B-line geolocation/spatial code authorized; confirmed limited Demo nearby label semantic mismatch; Live object context remains dependent on H-01/G-02/G-05.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue H-03 Mapping independent terminal review; retain HOM-005 design HOLD, HOM-008 H-18 gate and H-16 NOT_RUN."
+}
