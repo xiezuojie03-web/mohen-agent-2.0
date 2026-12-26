@@ -521,7 +521,6 @@
       "mapping_id": "S-02",
       "title": "Project/Owner/Membership",
       "direct_capability_ids": [
-        "STD-008",
         "STD-002",
         "STD-R02"
       ],
@@ -529,6 +528,7 @@
         "GL-014",
         "PER-011",
         "STD-003",
+        "STD-008",
         "STD-001",
         "STD-005",
         "STD-007",
@@ -544,8 +544,8 @@
         "XWK-014",
         "XWK-016"
       ],
-      "direct_count": 3,
-      "context_or_dependency_count": 17,
+      "direct_count": 2,
+      "context_or_dependency_count": 18,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -567,6 +567,7 @@
         "KNO-007",
         "KNO-025",
         "KNO-019",
+        "STD-008",
         "STD-I01",
         "STD-I02",
         "STD-I03",
@@ -640,7 +641,6 @@
         "PER-011",
         "PER-019",
         "PER-020",
-        "STD-008",
         "STD-C02",
         "STD-D05",
         "STD-R05",
@@ -660,8 +660,8 @@
         "XWK-018",
         "XWK-020"
       ],
-      "direct_count": 64,
-      "context_or_dependency_count": 41,
+      "direct_count": 65,
+      "context_or_dependency_count": 40,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -3687,9 +3687,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-01 owns the five-stage Studio user journey/U0-U4 presentation; S-02 supplies Project/Owner context.",
+      "basis": "B3 §11.5/11.5.11.3、S01；G1 32项核对明确继承无新任务；不另造WP，项目上下文S02依赖。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-004",
@@ -3702,24 +3702,24 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-01 owns the Studio central-stage journey; G-04 supplies the unique global Host/panel composition.",
+      "basis": "B3 §11.5强制单舞台、§11.5.11；G1覆盖表明确继承无新任务，S01主责、G04唯一Host支撑。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-008",
       "capability_name": "项目暂停/继续/停止",
       "direct_edges": [
-        "S-02"
+        "S-03"
       ],
       "context_or_dependency_edges": [
-        "S-03"
+        "S-02"
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-02 owns Project/Owner/Membership lifecycle; S-03 owns research task state and pause/continue execution context.",
+      "basis": "WP-G1-04 STD008/DLG008正式主项；B3 §11.5.11.3/4/7、S03任务恢复直接、S02 Owner/ACTIVE项目依赖（不是Project生命周期主责）。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I01",
@@ -3734,9 +3734,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns Studio research/understanding assets; M5-01 is the D/L/G knowledge chain and M5-02 the Agent reasoning dependency.",
+      "basis": "WP-G1-09正式I01/I05/I09，B3 §11.5.4/11.5.11.3、S03/M503；Claim读取须Owner/Project/Task范围，Gate读权限不等于Studio。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I02",
@@ -3751,9 +3751,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research observation/evidence asset workflow; M5-01 supplies knowledge truth/qualification chain; M5-02 supplies Agent interpretation.",
+      "basis": "策略表第5类，B3 §11.5.4/11.5.11.3、MHKA03、KALC；G1 32项与WP-G1-09正式分母未列I02；共享Claim依据可复用但精确施工责任未核，不以邻项替代。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I03",
@@ -3768,9 +3768,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns Studio research asset/analysis workflow; M5-01 owns canonical knowledge relations and X-01 is EXP relation/evidence presentation context.",
+      "basis": "策略表第5类，B3 §11.5.4及KALC；G1 32/WP-G1-09分母未列I03；专业World/Relation与证据模型存在但独立施工责任未核。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I04",
@@ -3785,9 +3785,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research analysis and evidence assets; M5-01 owns canonical D/L/G time-space objects; X-04 is EXP spatial presentation context.",
+      "basis": "策略表第5类，B3 §11.5.4/11.5.11.3；与专业时空证据/EXP切片不同，G1 32/WP-G1-09未列I04，独立责任待核。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I05",
@@ -3802,9 +3802,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research comparison assets; M5-01 owns knowledge claim/evidence truth; M5-02 provides Agent reasoning.",
+      "basis": "WP-G1-09正式I05，B3 §11.5.4/11.5.11.3；真实ClaimRevision与Evidence比较，区别WP-G1-02导演计划；不得虚构第二解释。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I06",
@@ -3818,9 +3818,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns Studio research/understanding assets; M5-01 supplies the D/L/G knowledge chain and evidence qualification.",
+      "basis": "策略表第5类，B3 §11.5.11.3/4、H1合同五母题每母题9检查；WP-G1-02仅STD-C01/C02/C03、WP-G1-09仅I01/I05/I09，I06独立施工承接待核。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I07",
@@ -3835,9 +3835,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research synthesis/experience asset workflow; M5-01 supplies knowledge and public-use boundary; M5-02 provides Agent synthesis.",
+      "basis": "策略表第5类，B3 §11.5.4/11.5.11.3及D04/L4、五母题专业合同；G1 32/WP-G1-09没有I07独立范围，正式施工承接未核。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I08",
@@ -3852,9 +3852,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns unresolved research gaps/notes; M5-01 owns knowledge maturity/claim state; X-01 is EXP-side UNKNOWN/DEFER presentation.",
+      "basis": "策略表第5类，B3 §11.5.4/11.5.11.3；WP-G1-06 STD-R14研究缺口与WP-G1-09认识概览相关但I08不在正式分母，不能自动继承。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-I10",
@@ -3869,9 +3869,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research results/evidence asset chain; M5-01 owns canonical evidence lineage; X-01 presents evidence/relation state in EXP.",
+      "basis": "策略表第5类，B3 §11.5.4—5/11.5.11.3，KALC；WP-G1-07 Asset浏览和WP-G1-09 Claim概览为共享支撑，不见I10正式独立施工范围。 保留当前专业Mapping责任边；该边不是已核WP承接。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-C02",
@@ -6188,6 +6188,25 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
+    "version": "V1.95",
+    "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
+    "scope": [
+      "STD-003",
+      "STD-004",
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "reason": "STD008正式WP-G1-04任务控制由S03直接负责，S02 Owner/ACTIVE为上下文；7个第5类认识能力的精确WP承接待核，保留现有Mapping专业切片，不冒充WP确认。"
+  },
+  "previous_current_correction": {
     "version": "V1.94",
     "source_head": "78a2f65133781fe7f46f25fa718948257589863f",
     "scope": [
@@ -6203,19 +6222,6 @@
       "PER-020"
     ],
     "reason": "PER019/020分类7不产生Mapping，撤回P03推定直接边。"
-  },
-  "previous_current_correction": {
-    "version": "V1.93",
-    "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
-    "scope": [
-      "PER-004",
-      "PER-005",
-      "PER-006",
-      "PER-007",
-      "PER-022",
-      "PER-025"
-    ],
-    "reason": "PER025正式第7类不产生新Mapping，撤回直接边；PER022无直接Mapping但有WP-G6-06且设计已OWNER_ACCEPTED。"
   },
   "prior_corrections": [
     {
@@ -6301,6 +6307,19 @@
         "EXP-027"
       ],
       "reason": "正式G5分母校准；EXP006/009主责改X01，EXP010/026撤回推定直接边，EXP007/008继续未核。"
+    },
+    {
+      "version": "V1.93",
+      "source_head": "201c39e2f7faaa950a4bea7357da5d043330ba37",
+      "scope": [
+        "PER-004",
+        "PER-005",
+        "PER-006",
+        "PER-007",
+        "PER-022",
+        "PER-025"
+      ],
+      "reason": "PER025正式第7类不产生新Mapping，撤回直接边；PER022无直接Mapping但有WP-G6-06且设计已OWNER_ACCEPTED。"
     }
   ]
 }

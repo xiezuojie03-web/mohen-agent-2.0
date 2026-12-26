@@ -13,7 +13,6 @@
     "title": "User、Project、Owner与ACTIVE Membership",
     "classification": "ADAPT_EXTEND + ADAPT",
     "direct_capability_ids": [
-      "STD-008",
       "STD-002",
       "STD-R02"
     ],
@@ -21,6 +20,7 @@
       "GL-014",
       "PER-011",
       "STD-003",
+      "STD-008",
       "STD-001",
       "STD-005",
       "STD-007",
@@ -116,5 +116,29 @@
     "Historical production snapshots are not current production verification.",
     "No Mapping PASS awarded."
   ],
-  "result": "PARTIAL_WITH_FINDINGS; 15/40 Mapping items have entered first-pass subresponsibility audit; 0/40 final full Mapping acceptance."
+  "result": "PARTIAL_WITH_FINDINGS; 15/40 Mapping items have entered first-pass subresponsibility audit; 0/40 final full Mapping acceptance.",
+  "a16_v195_capability_followon": {
+    "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
+    "scope": [
+      "STD-003",
+      "STD-004",
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "STD-003",
+      "STD-008"
+    ],
+    "crosswalk_blob": "4451ab07b81bcf032a8d26201576cf00be02afeb",
+    "verdict": "prior acceptance unchanged; 7 class5 capability-level WP scope unverified; STD008 direct S03"
+  }
 }

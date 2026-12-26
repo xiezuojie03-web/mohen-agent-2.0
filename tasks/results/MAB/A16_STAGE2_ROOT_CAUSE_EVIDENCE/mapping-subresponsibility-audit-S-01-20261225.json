@@ -314,5 +314,29 @@
   "verdict": "S01_STAGE_SHELL_AND_U0_SLICE_PRESENT; FIVE_STAGE_STATIC_UI_PRESENT; U0_PRODUCTION_VERIFIED_LIMITED; U2_ADOPTION_AND_U3_U4_PRODUCTION_SLICES_EXIST_ON_SEPARATE_PROJECT; U1_LIVE_PERSISTENCE_NOT_FOUND; NO_SINGLE_PROJECT_U0_TO_U4_CHAIN; CURRENT_CI_NO_BROWSER; S01_TO_WP_TRACE_PARTIAL",
   "browser_required_next": "Yes. A real logged-in browser run is required for one test Project/Root from U0 through U4, including U1 persist/reopen and U2 reject/return, with the same exact Project/Task/Plan/Work/Revision lineage. This must not be simulated or stitched from prior QA projects.",
   "owner_decision_required": false,
-  "next": "Continue user-journey audit at S-02/S-03/S-04 and continue stage-3 Studio collaboration root-cause work; separately complete S-01 server-side U1 persistence and same-project journey evidence when browser access is available. Do not stop other cloud read-only work."
+  "next": "Continue user-journey audit at S-02/S-03/S-04 and continue stage-3 Studio collaboration root-cause work; separately complete S-01 server-side U1 persistence and same-project journey evidence when browser access is available. Do not stop other cloud read-only work.",
+  "a16_v195_capability_followon": {
+    "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
+    "scope": [
+      "STD-003",
+      "STD-004",
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "direct_current": [
+      "STD-003",
+      "STD-004"
+    ],
+    "context_current": [],
+    "crosswalk_blob": "4451ab07b81bcf032a8d26201576cf00be02afeb",
+    "verdict": "prior acceptance unchanged; 7 class5 capability-level WP scope unverified; STD008 direct S03"
+  }
 }

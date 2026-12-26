@@ -11,8 +11,8 @@
     "section": "S-03; §11.5; §13.4—§13.5"
   },
   "mapping_relationship": {
-    "direct_count": 64,
-    "context_or_dependency_count": 41,
+    "direct_count": 65,
+    "context_or_dependency_count": 40,
     "direct_capability_ids": [
       "DLG-001",
       "DLG-002",
@@ -29,6 +29,7 @@
       "KNO-007",
       "KNO-025",
       "KNO-019",
+      "STD-008",
       "STD-I01",
       "STD-I02",
       "STD-I03",
@@ -102,7 +103,6 @@
       "PER-011",
       "PER-019",
       "PER-020",
-      "STD-008",
       "STD-C02",
       "STD-D05",
       "STD-R05",
@@ -350,5 +350,37 @@
     "Local isolated activation is not production authorization.",
     "No Mapping PASS."
   ],
-  "result": "PARTIAL_WITH_FINDINGS"
+  "result": "PARTIAL_WITH_FINDINGS",
+  "a16_v195_capability_followon": {
+    "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
+    "scope": [
+      "STD-003",
+      "STD-004",
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "direct_current": [
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "context_current": [],
+    "crosswalk_blob": "4451ab07b81bcf032a8d26201576cf00be02afeb",
+    "verdict": "prior acceptance unchanged; 7 class5 capability-level WP scope unverified; STD008 direct S03"
+  }
 }

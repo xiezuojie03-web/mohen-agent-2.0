@@ -244,5 +244,36 @@
     "没有证明19个I组件逐项在真实Studio/EXP/WATCH作品、权限、Revision和失败回退下全部运行。",
     "没有证明H3四类验证成果在同一作品/Root中全部完成。",
     "M5-03关联308能力与唯一WP施工子责任逐项映射未完成。"
-  ]
+  ],
+  "a16_v195_capability_followon": {
+    "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
+    "scope": [
+      "STD-003",
+      "STD-004",
+      "STD-008",
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "direct_current": [
+      "STD-I01",
+      "STD-I02",
+      "STD-I03",
+      "STD-I04",
+      "STD-I05",
+      "STD-I06",
+      "STD-I07",
+      "STD-I08",
+      "STD-I10"
+    ],
+    "context_current": [],
+    "crosswalk_blob": "4451ab07b81bcf032a8d26201576cf00be02afeb",
+    "verdict": "prior acceptance unchanged; 7 class5 capability-level WP scope unverified; STD008 direct S03"
+  }
 }
