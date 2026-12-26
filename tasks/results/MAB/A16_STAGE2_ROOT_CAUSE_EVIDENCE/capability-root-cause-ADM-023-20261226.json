@@ -1,0 +1,170 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-023",
+  "capability_name": "质控与治理规则",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "14afc635206dbd2f9adb36624622b833ecaea6fa",
+  "classification": "5 设计完整、工程有缺陷",
+  "verdict": "DESIGN_COMPLETE_ENGINEERING_IDEMPOTENCY_REPLAY_AND_RETIRE_ACTOR_ATTRIBUTION_GAPS; PRODUCTION_OWNER_OPERATOR_E2E_NOT_VERIFIED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_FRONTEND_IDEMPOTENCY_KEY_NOT_STABLE_AND_NO_UNKNOWN_RESULT_RECONCILIATION",
+    "E_BACKEND_OWNER_GOVERNANCE_OPERATIONS_DO_NOT_REPLAY_IDEMPOTENT_RESULTS",
+    "E_DATA_RETIRE_REVOKE_ACTOR_ATTRIBUTION_MISSING",
+    "PRODUCTION_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "result": "COMPLETE_FOR_ADM-023_SCOPE",
+    "sources": [
+      "B3 V1.73 §11.6.3 and §11.6.11",
+      "Admin governance specification V1.5 §3.6, §9.4 and §9.5",
+      "API_TOOL_CONTRACT §10.5",
+      "G0-G5_MACHINE_GATE_CONTRACT_V3.0 §105"
+    ],
+    "findings": [
+      "Owner authority for quality rules, machine-check scope and escalation rules is defined.",
+      "Machine CheckRun is separated from human decision and restricted to approved machine identities.",
+      "Scope, severity, policy version, machine-check basis/expiry, escalation triggers/targets, actor attribution, version and idempotency are defined.",
+      "No design gap is asserted; implementation does not meet the idempotency and actor/audit requirements."
+    ]
+  },
+  "engineering_findings": [
+    {
+      "id": "E-ADM023-01",
+      "layer": "FE",
+      "finding": "QualityGovernance.post generates crypto.randomUUID() on every invocation; the key is not retained across retries. On network/response failure the catch branch reports failure without source-state or operation-receipt reconciliation."
+    },
+    {
+      "id": "E-ADM023-02",
+      "layer": "BE",
+      "finding": "The route forwards idempotency_key, but issue_quality_rule only checks same active business key and returns ok without comparing key/payload; approve_machine_check returns already_approved; issue_escalation_rule returns already_active; retire_quality_rule, revoke_machine_check and retire_escalation_rule accept p_idempotency_key but do not use it. A replay after a successful mutation returns version_conflict/inactive-state error instead of the original success."
+    },
+    {
+      "id": "E-ADM023-03",
+      "layer": "DATA",
+      "finding": "quality_rules, approved_machine_checks and escalation_rules have no persisted operation key/receipt. Unique active business-key indexes prevent duplicate active rows but do not replay original results. Retirement/revocation update time and reason but do not record retired_by_user_id/revoked_by_user_id; functions do not append corresponding governance_actions."
+    }
+  ],
+  "scope_exclusions": [
+    "record_machine_check_run is not included: it checks the idempotency key and check_runs has a unique idempotency_key index.",
+    "Finding read model and full CheckRun/QualityReport aggregation remain H-13/A-07 boundaries, not folded into ADM-023.",
+    "Empty connected-project tables are not treated as production proof because production mapping is unverified."
+  ],
+  "data_observation": {
+    "project_name": "mohen-cloud",
+    "project_id": "fwrhxddcpkibsnmddcfl",
+    "region": "ap-southeast-1",
+    "project_status": "ACTIVE_HEALTHY",
+    "mode": "read_only",
+    "production_mapping": "NOT_VERIFIED; candidate context only, not confirmed production.",
+    "row_counts": {
+      "control_quality_rules": 0,
+      "control_approved_machine_checks": 0,
+      "control_escalation_rules": 0,
+      "control_check_runs": 0,
+      "control_governance_actions": 0
+    },
+    "rls": {
+      "quality_rules": {
+        "enabled": true,
+        "policy_count": 1
+      },
+      "approved_machine_checks": {
+        "enabled": true,
+        "policy_count": 1
+      },
+      "escalation_rules": {
+        "enabled": true,
+        "policy_count": 1
+      },
+      "check_runs": {
+        "enabled": true,
+        "policy_count": 3
+      },
+      "governance_actions": {
+        "enabled": true,
+        "policy_count": 1
+      }
+    },
+    "indexes": {
+      "quality_rules_active_unique": "(rule_code, policy_version) WHERE status='ACTIVE'",
+      "approved_machine_checks_active_unique": "(gate_code, check_code) WHERE status='APPROVED'",
+      "escalation_rules_active_unique": "(rule_code) WHERE status='ACTIVE'",
+      "check_runs_idempotency_unique": "(idempotency_key) WHERE idempotency_key IS NOT NULL"
+    }
+  },
+  "mapping_reconciliation": {
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "A-03"
+    ],
+    "context_or_dependency_edges": [
+      "A-02",
+      "M5-03"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "source_evidence": {
+    "github_blob_shas": {
+      "strategy_csv": "d2cc48fa7d4312360900dcbb49cec53efdfa68ff",
+      "b3_v173": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "admin_spec_v15": "aefd99cc4393798436184566b558725686fa6c75",
+      "api_tool_contract": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+      "machine_gate_contract": "46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192",
+      "quality_governance_component": "358f57a4318293d5a4d289d18675e0ddbd8f7325",
+      "quality_governance_route": "33406bfbb880422560cf670eb37e95f3d1c3a9cb",
+      "admin_quality_governance_lib": "6cfdda943b385a3bfe738f0b4dc36234b5b100aa",
+      "migration": "d3b42b0914013d2a0fdd012df256ca6f1a701963",
+      "crosswalk": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    "code_locations": [
+      "apps/web/app/admin/QualityGovernance.tsx:85-120",
+      "apps/web/app/api/admin/quality-governance/route.ts:25-145",
+      "apps/web/lib/admin-quality-governance.ts:145-323",
+      "supabase/migrations/20261211110000_admin_13_quality_rules_and_actions.sql:160-315,333-485"
+    ],
+    "design_locations": [
+      "B3 V1.73 §11.6.3 and §11.6.11",
+      "Admin governance specification V1.5 §3.6 and §9.4",
+      "API_TOOL_CONTRACT §10.5",
+      "G0-G5_MACHINE_GATE_CONTRACT_V3.0 §105"
+    ],
+    "test_inventory": "Recursive current-main tree has admin-governance-actions, admin-governance-tasks and governance-boundary unit tests; no dedicated admin-quality-governance test file was located."
+  },
+  "user_journey_impact": [
+    "Owner issues/retires a quality rule, approves/revokes a machine-check scope, or issues/retires an escalation rule.",
+    "If a request commits but its response is lost, the UI does not retain the original idempotency key or reconcile the result.",
+    "Retry may return already_approved/already_active/version_conflict despite the original action having succeeded.",
+    "Retirement/revocation records store time and reason but not the human actor."
+  ],
+  "disposition": {
+    "design": "INHERIT_COMPLETE; no design supplement required.",
+    "engineering": "B-line targeted remediation: stable per-operation idempotency key, durable operation/result replay for all six Owner governance actions, unknown-result reconciliation, and retire/revoke actor attribution.",
+    "acceptance": [
+      "Same key and same payload returns original success/receipt; same key with a different payload is rejected.",
+      "Concurrent duplicate creates cannot produce duplicate active business records.",
+      "Retire/revoke replay returns original successful outcome for same operation key; genuinely stale different operation remains 409.",
+      "UI retains key across retries and reconciles uncertain outcomes from authoritative source/receipt.",
+      "Retirement/revocation records actual actor, authority, reason, time and target object/version.",
+      "Machine CheckRun remains machine-only and retains its own idempotency behavior."
+    ],
+    "constraints": [
+      "No production writes or migrations during A16.",
+      "Reuse existing quality_rules, approved_machine_checks, escalation_rules and check_runs; no broad redesign.",
+      "Do not allow Operator/Reviewer to sign Owner-only governance rules.",
+      "Do not conflate machine Finding/CheckRun with human decision."
+    ]
+  },
+  "limitations": [
+    "Connected Supabase project is not mapped to production; zero-row counts are not production evidence.",
+    "No real Owner/Operator browser journey or production write/readback was executed.",
+    "No unique WP owner is established; retain NOT_VERIFIED.",
+    "Historical 85-item trigger state remains NOT_VERIFIED and 229-item G-class HOLD remains retained."
+  ],
+  "next_capability": "ADM-032"
+}

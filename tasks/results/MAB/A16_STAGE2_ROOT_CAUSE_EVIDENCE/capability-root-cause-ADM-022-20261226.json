@@ -122,7 +122,7 @@
     "The connected Supabase project is not proven to be the production database; its read-only counts are context only, not production proof.",
     "No production source write, Owner decision, task resume, task termination, or governance action was generated.",
     "The historical 85-item trigger state remains NOT_VERIFIED; the 229-item G-class HOLD remains retained and is not changed by this capability audit.",
-    "No precise WP or Mapping primary responsibility is asserted; these remain NOT_VERIFIED pending bidirectional crosswalk."
+    "V1.73 bidirectional crosswalk confirms A-03 direct and A-01/A-02 contextual; unique WP owner remains NOT_VERIFIED."
   ],
   "disposition": {
     "design": "A-line design clarification required: separate explicit Owner decisions from system HOLD, define holdReason-to-responsibility routing and exact source-service action contracts.",
@@ -134,5 +134,18 @@
       "Do not modify product code, database, permissions, production data, deployment or STC-06 implementation during A16."
     ]
   },
-  "next_capability": "ADM-023"
+  "next_capability": "ADM-023",
+  "mapping_reconciliation": {
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "A-03"
+    ],
+    "context_or_dependency_edges": [
+      "A-01",
+      "A-02"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  }
 }

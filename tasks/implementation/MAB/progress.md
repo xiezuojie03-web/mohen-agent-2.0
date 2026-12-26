@@ -2715,3 +2715,7 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 不把OwnerReleaseConfirmation扩大为普通发布前置；不新增OwnerDecision表/Migration/RLS/GRANT或第二治理账本；不修改代码、数据库、权限、生产数据、部署。
 - 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-022-20261226.json`；综合报告V1.130 §10.6.221；正式策略表和七类分类标准已同步；308逐ID底表已同步。
 - 累计250/308（241详细、9待补叙述、58待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实用户完整旅程未完成。下一项ADM-023（order 242）。
+
+
+- **A16 ADM-022 Mapping关系补正（2026-12-26）：** V1.73双向Crosswalk确认A-03为ADM-022直接Mapping，A-01/A-02为上下文依赖；WP唯一主责仍NOT_VERIFIED。已同步ADM-022独立证据、策略表、308底表与综合报告，纠正此前将Mapping关系也标为未确认的表述。
+- **A16 ADM-023（2026-12-26，审计起点main HEAD 14afc635206dbd2f9adb36624622b833ecaea6fa）：** 按308母表order 242完成质控与治理规则根因裁定。设计依据完整，第5类；前端每次调用重新生成幂等key、无未知结果对账；后端六个Owner治理操作未一致实现同key原结果回放；退休/撤销未保存实际操作者。机器CheckRun自身幂等与机器身份隔离正确，不纳入缺陷。连接Supabase项目相关表0行但生产映射NOT_VERIFIED，不作为生产证据。Mapping A-03直接，A-02/M5-03上下文；WP主责NOT_VERIFIED。未改代码、Schema/Migration、RLS/GRANT、生产数据或部署。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-023-20261226.json`；综合报告V1.131 §10.6.222。累计251/308（242详细、9待补、57待裁定）；下一ADM-032（order 243）。
