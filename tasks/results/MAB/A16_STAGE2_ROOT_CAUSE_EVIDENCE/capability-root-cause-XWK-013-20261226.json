@@ -1,0 +1,91 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-013",
+  "capability_name": "来源锚点与返回锚点",
+  "master_order": 308,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "G05_ANCHOR_CONTRACT_CONFIRMED_LIVE_FULL_ORIGIN_RETURN_STILL_PARTIAL",
+  "root_cause_type": [
+    "E3_LIVE_CONTEXT_ENVELOPE_RETURN_ANCHOR_AND_SOURCE_REVALIDATION_NOT_CONNECTED_SHARED_G05",
+    "E5_CROSS_SURFACE_EXACT_ANCHOR_RECOVERY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 G-05/§13.6、C-03/C-06规定TypedRef@Revision及ReturnAnchor，来源/返回锚点不授予权限；直接关系已核，历史第7类触发未知仍保留。"
+  },
+  "implementation": {
+    "FE": "HOME→WATCH精确URL与返回、WATCH→EXP最小origin/return已实证；Personal/Admin通用锚点仅基本路径，Live Host requestHandoff无实际Envelope。",
+    "BE": "专门WATCH/EXP安全解析、exact/recheck与return API已接；未复用全局Live ContextEnvelope，source/evidence/rights/qualification与锚点版本未完整绑定。",
+    "DATA": "已有局部origin_snapshot、精确版本来源，非通用持久化anchor/receipt；不新增第二真源。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch13/18/19真实局部往返及错误拒绝，非全六面。历史85触发未知不得制造。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "C-03",
+      "C-06"
+    ],
+    "wp_responsibility": "G-05跨WP责任最终待核",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "沿G05统一合同补足源端身份版本/证据与目标重验安全返回、过期/错版/撤权/取消正反例；共享MOH/其他XWK根因。",
+  "holds": "KEEP_UNVERIFIED_NO_NEW_TASK_NO_A_B_C_ADMISSION；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+      "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+      "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    }
+  ],
+  "prior_classification": "7 证据不足，待核实"
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-019",
+  "capability_name": "失败可解释与可恢复",
+  "master_order": 303,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "FAILURE_EXPLANATION_SPECIALIST_GUARDS_PRESENT_GLOBAL_EVENTS_FAILURE_SILENT",
+  "root_cause_type": [
+    "E3_LIVE_EVENT_READ_FAILURE_SILENTLY_DISCARDED_SHARED_MOH018",
+    "E3_LIVE_ENVELOPE_AND_RECOVERY_ANCHOR_NOT_CONNECTED_SHARED_G05",
+    "E5_REAL_CROSS_SURFACE_FAILURE_RECOVERY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "G-05/§13.6及C-06目标端重核、失败与未知回执分离、ReturnAnchor重入；不重做MOH-018。"
+  },
+  "implementation": {
+    "FE": "Live Host部分HOLD/错误可见；events读取失败被当null并继续投影；仅Studio能精确恢复任务，其他面缺同根任务重入。",
+    "BE": "live-task-store L228—241事件失败忽略，status正确失败关闭；真实专业任务恢复/权限护栏存在。",
+    "DATA": "真实ResearchTask/Checkpoint/Receipt独立，Live跨面统一Envelope/return锚点未持久化；不伪造事件。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "C-06 Batch04局部拒绝/重开，断网重连异常保留；未执行跨面网络失败/未知提交新验证。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "G-04",
+      "C-06"
+    ],
+    "wp_responsibility": "G-05跨WP职责，最终唯一责任待核",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "共享MOH-018/G05根因处理；正确表达部分历史/未知结果、非法缓存清除、幂等恢复与源端原位置，真实正反例。",
+  "holds": "BLINE_ADMIT_FAILURE_RECOVERY_AND_RETRY_REQUIREMENTS_ONLY；历史第三步：86=NOT_VERIFIED(CURRENT_SOURCE_SEARCH_EXHAUSTED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+      "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task.ts",
+      "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

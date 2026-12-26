@@ -1,0 +1,79 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-009",
+  "capability_name": "WATCH→Personal Space",
+  "master_order": 306,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "WATCH_PERSONAL_EXPLICIT_ACTIONS_DEFER_AND_ADAPTER_PARTIAL",
+  "root_cause_type": [
+    "E3_EXPLICIT_WATCH_SAVE_NOTE_RESUME_ACTIONS_NOT_CONNECTED_UNDER_DEFER",
+    "E5_SAME_USER_EXACT_WATCH_PERSONAL_LINK_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "C-05/W-05明确用户显式收藏/札记/继续、精确版本、Personal独立真源及Grant；原DEFER按依赖解除，不设自动行为。"
+  },
+  "implementation": {
+    "FE": "WatchGallery收藏/札记/继续体验三个按钮disabled；Personal对象API已有，不擅自开放。",
+    "BE": "WATCH Resume verifier/来源发现已有；Personal saves/notes确实存在，WATCH未接明示动作或同对象跨面回执。",
+    "DATA": "WATCH progress/Session独立；Personal只存引用，未证从WATCH真实收藏/札记落同对象后读回。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch19明确3按钮禁用；Batch17进度实证不等于收藏札记。原DEFER保持。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-05",
+      "W-05"
+    ],
+    "context_or_dependency": [
+      "W-02"
+    ],
+    "wp_responsibility": "WP-G3-04 WATCH源端，Personal目标域WP-G6共享责任",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "先核正式依赖H-09/H-10/H-14/H-15，合法适用时显式动作，exact WorkRevision、幂等、撤权拒绝、同对象Personal回读与WATCH续接。",
+  "holds": "BLINE_ADMIT_WATCH_TO_PERSONAL_ADAPTER_REQUIREMENTS_ONLY；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；79=SCOPE_ONLY_RELATION_UNRESOLVED_HOLD(KEEP_RELATION_HOLD_SCOPE_ONLY)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=B:领域03仅范围级列举，未逐项绑定生产发现。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json",
+      "blob_sha": "410e5dd099e50629bbbd9ab918c8cee5ddf61f38"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-05-20261225.json",
+      "blob_sha": "2b16bb4d55322f4ef6f080547a753c95d631e3a3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

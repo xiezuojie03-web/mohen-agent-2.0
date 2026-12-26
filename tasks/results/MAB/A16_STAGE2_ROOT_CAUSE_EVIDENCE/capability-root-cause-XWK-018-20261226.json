@@ -1,0 +1,85 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-018",
+  "capability_name": "用户数据与知识真源分离",
+  "master_order": 302,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "PERSONAL_AND_KNOWLEDGE_TRUTH_SEPARATED_LOCAL_PRODUCTION_BUT_GRANT_MIGRATION_RECOVERY_HOLDS",
+  "root_cause_type": [
+    "E5_PERSONAL_MIGRATION_PROVENANCE_AND_RECOVERY_NOT_FULLY_VERIFIED",
+    "E3_CONSUMER_GRANTEE_RESOURCE_SCOPE_GRANT_GUARD_SHARED_P02",
+    "E5_CROSS_DOMAIN_FULL_ACCESS_AND_DELETE_ISOLATION_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "WP-G6-07/KALC/P-02/M5-01完整个人数据独立、不自动进入知识真源、Agent授权与源ACL分离。"
+  },
+  "implementation": {
+    "FE": "Personal收藏/副本/删除独立；Batch12真实Reference显式动作及源不变，用户数据不自动作知识。",
+    "BE": "studio-personal-repository源权限与引用分离；P-02 current_grant_allows缺grantee/resource scope的已核局部问题，生产激活HOLD且无消费链。",
+    "DATA": "真实Reference最小标签/精确ref，Copy生产0；历史迁移账本/备份恢复证据待G7核，不据存在表宣称通过。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch12 31/31及隔离、源快照不变；未开放Grant激活或生产Copy正向。继承PER-024/P-02既有证据。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "P-02",
+      "M5-01"
+    ],
+    "context_or_dependency": [
+      "AUTH-02",
+      "S-03"
+    ],
+    "wp_responsibility": "WP-G6-07；G7迁移安全与WP-G6-01 Grant分别承接",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "保持Grant默认DENY且不放宽权限、独立个人副本与源删除边界、G7复核迁移还原/身份；真实跨域授权负例，不重复P02。",
+  "holds": "BLINE_ADMIT_PERSONAL_WORLD_SOURCE_ISOLATION_REQUIREMENTS_ONLY；历史第三步：86=PASS(KEEP_EXISTING_PASS_NO_RETEST)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-07_Studio至Personal连接合同与PersonalWorld真源隔离定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c08036e38397d64073bc8bbc3bbf4347b5a66c88"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-02-20261225.json",
+      "blob_sha": "5be1d6f98e6f93e6a2fbcfa3980ccc0f89869f89"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json",
+      "blob_sha": "92ffe061352f25ff048fedcdd2dd5242b193db44"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-02-20261225.json",
+      "blob_sha": "86236428688685f6b8811920859131a61d7ece06"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-024-20261226.json",
+      "blob_sha": "511ef9033a8013c9a486909907de238ba6dc315a"
+    },
+    {
+      "path": "packages/data-access/src/studio-personal-repository.mjs",
+      "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

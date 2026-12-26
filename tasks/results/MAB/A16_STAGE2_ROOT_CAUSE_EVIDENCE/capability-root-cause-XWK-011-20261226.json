@@ -1,0 +1,80 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-011",
+  "capability_name": "Admin→业务对象",
+  "master_order": 307,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "ADMIN_OBJECT_TASK_RETURN_CONTEXT_PARTIAL",
+  "root_cause_type": [
+    "E3_ADMIN_GENERIC_BUSINESS_OBJECT_AND_QUEUE_CONTEXT_NOT_CONNECTED",
+    "E3_LIVE_ENVELOPE_AND_EXACT_RETURN_STATE_NOT_PERSISTED",
+    "E5_REAL_GENERIC_ADMIN_OBJECT_RETURN_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 §11.6.3/.7/.9、C-04与A-02/A-03要求精确对象Revision、队列上下文、身份权限、返回位置；保持专业对象真源。"
+  },
+  "implementation": {
+    "FE": "AdminWorkbench L130—162仅选Reviewer pending work触发TypedRef，return /admin无queue/filter/selection；已发布结果WATCH入口精确。",
+    "BE": "Admin分散原领域服务且部分审计/决定；缺通用业务对象交接Envelope/Receipt；不新建第二对象/审核账本。",
+    "DATA": "当前工作区/筛选/目标上下文没有持久化整体返回，已发布指针不是通用GovernanceTask。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch09既有审核/发布/撤回；未证跨域对象、精确版本、授权变化后返回原队列状态。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-04"
+    ],
+    "context_or_dependency": [
+      "A-02",
+      "A-03"
+    ],
+    "wp_responsibility": "STC-03 Admin专业责任，能力级WP待最终核定",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "按B3复用真实业务对象与唯一G05 Envelope，权限重查、精确返回、异常不覆盖上下文；不重复C04公开结果。",
+  "holds": "BLINE_ADMIT_ADMIN_BUSINESS_OBJECT_CONTEXT_AND_RETURN_ANCHOR_REQUIREMENTS_ONLY；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；G229=G_HOLD_RETAINED(KEEP_G_HOLD_NO_RELEASE)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=G:跨域关系、来源范围或能力级证据未闭合，暂不能判定；不得推定无依赖。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json",
+      "blob_sha": "83ef182c2fea6ee386d2d43729d16030a8c4fa51"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+      "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+      "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

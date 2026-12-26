@@ -1,0 +1,84 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-008",
+  "capability_name": "WATCH→EXP",
+  "master_order": 305,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "WATCH_EXP_MINIMAL_ORIGIN_AND_RETURN_LIVE_VERIFIED_FULL_EXPLORATION_CONTEXT_NOT_CLOSED",
+  "root_cause_type": [
+    "E3_EXP_RETURN_FOCUS_TRAIL_EVIDENCE_AND_UNIFIED_ENVELOPE_INCOMPLETE",
+    "E5_FULL_WATCH_EXP_EXPLORATION_AND_BACK_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "C-03双向精确WorkRevision/chapter/timecode/Focus/Evidence及返回；不能把WATCH资格当EXP资格。"
+  },
+  "implementation": {
+    "FE": "WatchGallery真实显式按钮，EXP显示ORIGIN_VERIFIED且不冒称合格Focus；返回服务恢复精确章节。",
+    "BE": "POST/GET/return Owner-only、重核精确WorkRevision和资格、归档拒绝；WatchHandoffOrigin白名单不含完整Focus/evidence、无G05 Envelope关联。",
+    "DATA": "public.explore_sessions origin_snapshot真实持久化最小元数据；完整Trail/Branch/Checkpoint HOLD。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch19 16/16生产正向同对象、异主/错版/恶意锚点/归档负例，清理0残留；详情423保持，未证完整探索。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "C-03"
+    ],
+    "context_or_dependency": [
+      "C-02",
+      "C-05",
+      "W-01"
+    ],
+    "wp_responsibility": "WP-G5-04 EXP目标端；WATCH源端WP最终待核",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "保留最小来源/返回，按正式资格接真实EXP Focus/证据轨迹与G05上下文；不静默换版本，不扩大到C05。",
+  "holds": "BLINE_ADMIT_WATCH_TO_EXP_HANDOFF_REQUIREMENTS_ONLY；历史第三步：85=NOT_VERIFIED(TRIGGER_UNDETERMINED_KEEP_NOT_VERIFIED)；79=SCOPE_ONLY_RELATION_UNRESOLVED_HOLD(KEEP_RELATION_HOLD_SCOPE_ONLY)；HOLD=触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；A_G=B:领域03仅范围级列举，未逐项绑定生产发现。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+      "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-020",
+  "capability_name": "统一版本与依赖连续性",
+  "master_order": 304,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "EXACT_REVISION_LOCAL_CAS_EXISTS_SHARED_LEGACY_DEPENDENCY_PROPAGATION_UNVERIFIED",
+  "root_cause_type": [
+    "E1_LEGACY_UNPINNED_DOMAIN_DEPENDENCY_EDGES_SHARED_EXP031_GAT010",
+    "E3_DEPENDENCY_CHANGE_AND_CROSS_SURFACE_CURRENT_RECHECK_INCOMPLETE",
+    "E5_SAME_PROJECT_REVISION_INVALIDATION_RECOVERY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "M5-01/S-03/C-04及KALC明确精确版本、依赖闭包、当前权利、失效先阻断；不重复设计。"
+  },
+  "implementation": {
+    "FE": "Studio真实作品rev15→16→17，目标WATCH拒绝错版已有局部证；用户跨面统一依赖归因与影响未闭环。",
+    "BE": "精确CAS及独立Gate/当前validity已有；旧依赖缺双端Revision限制传播，出处快照不能自动作当前资格。",
+    "DATA": "继承EXP-031/GAT-010 Batch14生产964 edges双端pin 0、22 BLOCKED无APPLIED；不是数据完全不存在，不盲回填。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch08版本与Batch19错版返回拒绝、Batch14只读，未证同一根对象变更的精准传播/复核回执。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "M5-01"
+    ],
+    "context_or_dependency": [
+      "C-04",
+      "S-03"
+    ],
+    "wp_responsibility": "M5-01跨域主责待最终核验",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "共享EXP-031/GAT-010整改验证，合法精确依赖、作废/撤权与不受影响分支、再资格/恢复；保留历史、避免重复。",
+  "holds": "BLINE_ADMIT_REVISION_DEPENDENCY_CONTINUITY_REQUIREMENTS_ONLY；历史第三步：86=NOT_VERIFIED(CURRENT_SOURCE_SEARCH_EXHAUSTED_KEEP_NOT_VERIFIED)；79=RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD(RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=E:能力依赖关系明确，但生产身份、真实HTTP/Runtime或完整业务回执仍HOLD。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json",
+      "blob_sha": "92ffe061352f25ff048fedcdd2dd5242b193db44"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-031-20261226.json",
+      "blob_sha": "3d4d1bb4fa4be672f42f405a267c7803d736e060"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

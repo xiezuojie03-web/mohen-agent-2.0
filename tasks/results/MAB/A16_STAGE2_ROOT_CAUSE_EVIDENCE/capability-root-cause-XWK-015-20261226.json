@@ -1,0 +1,67 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-015",
+  "capability_name": "跨面状态不串用",
+  "master_order": 299,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "WATCH_OWNER_REVISION_DEVICE_ISOLATION_PROVEN_CROSS_SURFACE_RESTORE_AND_MIGRATION_RECOVERY_UNVERIFIED",
+  "root_cause_type": [
+    "E5_CROSS_SURFACE_OWNER_REVISION_AND_MODE_STATE_ISOLATION_NOT_FULLY_VERIFIED",
+    "E5_PRODUCTION_BACKUP_RECOVERY_REHEARSAL_NOT_VERIFIED",
+    "E3_SHARED_W02_W03_SUBRESPONSIBILITY_SPLIT_NOT_CLOSED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 W-03/H-04/05、C-04边界、精确Owner/WorkRevision/device及Live/Demo隔离；迁移前状态已过时，非设计缺项。"
+  },
+  "implementation": {
+    "FE": "WATCH按作品版本及设备范围恢复，Demo独立；各面状态不串用的完整实际切换未证。",
+    "BE": "W-03 repository RLS Owner+exact work/revision/device，Session与资格逐请求重核，CAS和幂等；旧行不读。",
+    "DATA": "继承W-03只读生产17列、13行无缺归属、2条legacy隔离、44 receipts、两项迁移已入账；不重新迁移。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch17实际进度、异主/错版/END；未有可验证生产备份恢复演练与完整跨面隔离回归。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "W-03"
+    ],
+    "context_or_dependency": [
+      "C-04"
+    ],
+    "wp_responsibility": "W-03/W-02相邻，唯一WP子责任待独立拆分",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "保留已证迁移及隔离；补源端/目标切换、账号/版本/设备/模式、跨面缓存隔离和备份恢复演练；明确W02行为与W03迁移责任。",
+  "holds": "BLINE_ADMIT_WATCH_SESSION_OWNER_REVISION_ISOLATION_REQUIREMENTS_ONLY；历史第三步：86=PASS(KEEP_EXISTING_PASS_NO_RETEST)；79=RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD(RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=E:能力依赖关系明确，但生产身份、真实HTTP/Runtime或完整业务回执仍HOLD。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-03-20261225.json",
+      "blob_sha": "573c572f49c54266c706f593c372971b8ec46e3c"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

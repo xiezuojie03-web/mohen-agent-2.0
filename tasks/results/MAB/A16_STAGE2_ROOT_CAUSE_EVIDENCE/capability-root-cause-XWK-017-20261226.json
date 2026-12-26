@@ -1,0 +1,90 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "XWK-017",
+  "capability_name": "作品发布与知识资格分离",
+  "master_order": 301,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "e581d7050eb0f4881ea5a655c32d2232f165c131",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "FORMAL_PUBLICATION_WATCH_CONSUMER_PURPOSE_MISMATCH_RISK_SHARED_M501",
+  "root_cause_type": [
+    "E1_FORMAL_PUBLISH_AND_WATCH_CONSUMER_PURPOSE_BINDING_MISMATCH_SHARED_M501",
+    "E5_SAME_NEW_QUALIFIED_WORK_PUBLIC_CONSUMPTION_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "M5-01/C-04/W-01明确独立Gate、精确用途/消费者/范围、审核发布不等于知识资格。"
+  },
+  "implementation": {
+    "FE": "Studio正向投稿仍publication_eligible=false，Admin已发布页面与WATCH目录独立，不能以已审标签当专业资格。",
+    "BE": "studio-formal-qualification L124 producer+m5-remediation；formalPublish绕过旧显式watch资格核查；publication-watch-sql回用ga.consumer/ga.purpose，未核目标watch消费上下文。与M5-01同根因，非已证泄漏。",
+    "DATA": "独立Gate、快照、editorial与PublishedPointer分别存；ca12新稿权利unknown正确阻断。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch08新稿投稿非公开、Batch09另一旧稿合法发布撤回，Batch20局部合法使用；不拼接，不进行新写。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "W-01",
+      "C-04",
+      "M5-01"
+    ],
+    "context_or_dependency": [],
+    "wp_responsibility": "STC-03生产发布与STC-05消费分工，WP唯一责任待最终核验",
+    "basis": "V1.73 crosswalk及既有WP/Mapping原文；最终唯一责任待独立复核。"
+  },
+  "disposition": "按独立WATCH consumer/purpose/scope/Revision/action逐请求核验，生产用途不提升公开；真实合格/拒绝与撤权正反例，归并M5-01不重复建任务。",
+  "holds": "BLINE_ADMIT_PUBLISHED_POINTER_G5_EXACT_REVISION_BINDING_REQUIREMENTS_ONLY；历史第三步：86=PASS(KEEP_EXISTING_PASS_NO_RETEST)；79=RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD(RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD)；HOLD=第三步所需能力级生产证据未完成前保持HOLD；当前第三步AUDIT_COMPLETE_WITH_HOLDS不等于该能力PASS。；A_G=E:能力依赖关系明确，但生产身份、真实HTTP/Runtime或完整业务回执仍HOLD。；原准入不改变，不执行施工。",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json",
+      "blob_sha": "92ffe061352f25ff048fedcdd2dd5242b193db44"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-01-20261225.json",
+      "blob_sha": "81759d8fd2ec84bc0b3481335c718763aba7a6b1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json",
+      "blob_sha": "83ef182c2fea6ee386d2d43729d16030a8c4fa51"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+    },
+    {
+      "path": "apps/web/lib/studio-formal-qualification.ts",
+      "blob_sha": "c2b374de0d660ab01913f583cef159fb5879a8b9"
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}
