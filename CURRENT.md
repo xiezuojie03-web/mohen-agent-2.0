@@ -2,7 +2,7 @@
 
 ## 独立只读审计｜当前有效产品设计与真实工程实现差距
 
-**A01—A15原审计已完成；A16按方案C持续执行。V1.128 §10.6.177—219：根因裁定248/308（239详细、9待补叙述、60待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-010；ADM-013—ADM-016保持第7类未裁定。**
+**A01—A15原审计已完成；A16按方案C持续执行。V1.129 §10.6.177—220：根因裁定249/308（240详细、9待补叙述、59待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-022；ADM-013—ADM-016保持第7类未裁定。**
 
 - **唯一当前有效综合审计报告：[V1.128](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 - 审计状态与唯一续接入口：[CURRENT_PRODUCT_GAP_AUDIT.md](tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md)
@@ -133,3 +133,5 @@
 
 
 - **A16 ADM-003（2026-12-26）：** V1.128 §10.6.219；248/308（239详细、9待补叙述、60待裁定）；关系289/308、19待核；Mapping首轮40/40、最终PASS 0/40。Admin已具备只读跨域审计/质量/迁移索引，但缺当前任务上下文驱动的完整事件时间线与精确Revision/Receipt关联；D类设计完整，E类投影不完整。生产只读：gate_audits 832、invalidation_events 22、production_runs 154、execution_control_events 11、D00授权事件14、research_events 581、migration账65；governance_actions/access_events/check_runs/read_quality_checks本次为0行，不推断从未发生。A-01直接、A-02上下文；WP唯一责任NOT_VERIFIED。下一ADM-004。证据：`capability-root-cause-ADM-003-20261226.json`。
+
+- **A16 ADM-010（2026-12-26）：** V1.129 §10.6.220；知识资产治理入口已实现，生产20类知识资产1664行；真实Operator E2E未验证，不新增WP。A-01直接Mapping。下一ADM-022（order 241）。证据：`capability-root-cause-ADM-010-20261226.json`。
