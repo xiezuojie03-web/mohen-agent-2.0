@@ -756,3 +756,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **Mapping关系：** A-03、C-04均直接。精确WP主责NOT_VERIFIED。
 - **当前唯一断点：ADM-001｜治理总览。** 不重复ADM-031；按当前main、B3 V1.73 Admin总览/八工作区/四队列、Admin屏幕补充、真实生产聚合数据、更新时间/来源/状态/权限/异常边界，核验总览是否真实反映当前治理对象、队列、风险和决策，是否把局部计数误呈为平台整体状态。
 - **进度：** 245/308已有根因裁定，其中236项有可回读详细裁定、9项待补叙述、63项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
+
+
+## A16当前最新根因裁定（V1.126）
+
+- **ADM-001｜治理总览：已完成根因裁定。** 结论`DESIGN_COMPLETE_ENGINEERING_OVERVIEW_RESPONSIBILITY_VIEW_GAPS_WITH_PRODUCTION_E2E_HOLD`。首屏真实数据读取、模块顺序和HOLD状态基本符合设计；但周度责任视图未按体验合同拆分Owner/Reviewer/专业Gate/Agent，当前用Agent/Independent(Gate候选)/Owner/Risk四组替代，漏掉工作级Reviewer决定、有效委托和失败ProductionRun等来源；Gate关闭时间取最早审计而非终态。近期跨域AuditEvent与OwnerReleaseConfirmation明确HOLD。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-001-20261226.json`；详见综合报告V1.126 §10.6.217。
+- **Mapping关系：** A-01直接；A-02/A-03上下文依赖。精确WP主责NOT_VERIFIED。
+- **当前唯一断点：ADM-002｜待治理工作队列。** 不重复ADM-029队列分流和ADM-001总览聚合；从Operator/Reviewer/Owner真实操作路径核对待治理任务如何进入、排序、筛选、认领、处理、回执、超时升级和关闭，逐项对照B3任务字段、来源真源、权限及状态迁移，并检查队列是否只是只读投影或能形成真实责任闭环。
+- **进度：** 246/308已有根因裁定，其中237项有可回读详细裁定、9项待补叙述、62项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
