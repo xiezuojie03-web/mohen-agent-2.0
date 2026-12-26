@@ -1,0 +1,187 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "acda705abec2cab4bc68c5bcfaea1b871c5de6d7",
+  "scope": {
+    "wp": "WP-G4-01",
+    "batch": "Batch-13 first WP",
+    "capabilities": [
+      "HOM-001",
+      "HOM-002",
+      "HOM-003",
+      "HOM-004",
+      "HOM-009",
+      "HOM-010",
+      "HOM-016"
+    ],
+    "user_journey": "Ordinary user opens HOME in LIVE mode, selects six perspectives, sees qualified history/knowledge cards or truthful topic-specific state, opens a public PublishedWork and returns to the same HOME focus."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-13.md",
+      "blob_sha": "f21364e052aed3f7971a1e9aac5d5771117ce481"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "sections": [
+        "HOME六专题/Live Feed",
+        "READY/SPARSE/EMPTY/ERROR/HOLD",
+        "PublishedWork独立投影",
+        "G4-PL present_connections"
+      ]
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "tests/unit/stc06-g13-home-feed-state.test.ts",
+      "blob_sha": "fa63a8e0e17f3ba059f436ec1abef096eeecff9f"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "246a41fb64665aea881fef2bd494aab0cdc757fa"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "5763a4f5a8631257ca6df2dd7c57e149820b9251"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": {
+    "current_main_vs_latest_production": "HomeDiscoveryStage, home-feed, read-model-bridge, home-card, home-perspectives and publication source all match latest READY production deployment.",
+    "current_main_vs_batch18": "HomeDiscoveryStage, home-feed, read-model-bridge and home-perspectives match Batch-18 production test commit. publication.ts changed after Batch-18; latest production source includes the newer full-source qualification-before-public-projection change."
+  },
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH13_HOME_26_OF_26_AND_BATCH18_C02_LIVE_HOME_WATCH_HOME_EVIDENCE"
+  },
+  "verified_positive": [
+    "Batch-13 production HOME verification passed 26/26: one currently eligible PublishedWork card was rendered, six ineligible pointers were excluded, payload contained no source content, source-display tightening/error recovery worked, six perspective switching and 320px layout were exercised, and Demo performed zero Server Action reads.",
+    "Batch-18 production browser verification passed the Live C-02 HOME→WATCH→HOME PublishedWork focus/return chain; the exact work/revision focus anchor was restored. The current HomeDiscoveryStage/home-feed/read-model-bridge/home-perspectives source matches the Batch-18 tested source.",
+    "Latest READY production deployment is commit 016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2. Current main Home source files match it.",
+    "HOM-010 PublishedWorkCardViewModel is separate from knowledge cards, derives only from listWatchEligible, and returns a minimal public WorkRef with exact work/revision; current publication code now qualifies complete persisted source content before public projection.",
+    "Demo mode remains explicitly separate, with 27 curated demo cards; no Demo cards are used to fill Live."
+  ],
+  "findings": [
+    {
+      "id": "G4-01-E1",
+      "capability": "HOM-016",
+      "type": "Topic state classification and HOLD reachability",
+      "severity": "material",
+      "finding": "home-feed sets countQualifiedCards to 0 for every topic because the current read-model has no per-card TypedRef@Revision input. home-perspectives.classifyTopicStatus returns READY only when count>0 and otherwise EMPTY; it never returns HOLD. A summary with available=true and nonempty entities/stories but no complete per-card input is explicitly classified EMPTY (the unit test locks this in), although the helper's own rule says an existing candidate with unverified identity/revision/qualification/rights is HOLD. Thus actual feed execution can emit only EMPTY or ERROR; READY/SPARSE/HOLD are unreachable under the current adapter, and an incomplete candidate summary is mislabeled as ordinary EMPTY.",
+      "responsibility": "Engineering state-machine classification gap; distinguish no candidates (EMPTY) from candidate summary lacking verified card identity/rights (HOLD); only release READY/SPARSE when exact per-card qualification data exists."
+    },
+    {
+      "id": "G4-01-E2",
+      "capability": "HOM-016",
+      "type": "Per-topic state lost in HOME UI",
+      "severity": "material",
+      "finding": "readHomeDiscoveryFeedAction returns feed.topics with per-topic status/reason, but HomeDiscoveryStage stores only feed.status in one global liveStatus state, sets liveCards to [], and does not store/render feed.topics. The same aggregate status is then used for every selected perspective. Users cannot see which of the six topics is EMPTY/HOLD/ERROR or which topics completed successfully; the UI's HOLD message says other topics completed without showing which ones.",
+      "responsibility": "Engineering user-state projection gap; preserve and render per-topic state/reason keyed by the active perspective and aggregate roam-all state."
+    },
+    {
+      "id": "G4-01-E3",
+      "capability": "HOM-003/HOM-004",
+      "type": "Live knowledge-card projection absent",
+      "severity": "limited",
+      "finding": "Current read-model bridge returns only topic summaries (counts and string entities/stories), not per-card stable object identity, exact TypedRef@Revision, sourceRefs, evidenceRefs, rights and qualification. home-feed therefore hardcodes qualifiedCardCount=0; HomeDiscoveryStage hardcodes liveCards=[]; home-card has no Live knowledge-card projection. This correctly fails closed rather than fabricating cards, but means ordinary LIVE HOME has no history/knowledge cards. Batch-13 production evidence recorded zero G5 visual_stage per-card inputs. No independent HOME implementation can safely create those objects; upstream G5 projection/qualification must supply them first.",
+      "responsibility": "Upstream G5/D05 data projection and qualification contract; keep HOLD/empty until exact per-card inputs exist, then wire a real Live card projection without creating a parallel source of truth."
+    },
+    {
+      "id": "G4-01-E4",
+      "capability": "HOM-009",
+      "type": "Present-day connection object absent",
+      "severity": "limited",
+      "finding": "read-model-bridge contains no present_connections projection; HOME cannot render the current-day connection card. G4-PL source/qualification dual gate and real present_connections object remain unavailable. This is an upstream G4-PL/knowledge projection hold, not permission to fabricate a connection or add a parallel table/API.",
+      "responsibility": "Upstream G4-PL and Knowledge/World projection; preserve HOLD until both gates and exact object references are present."
+    },
+    {
+      "id": "G4-01-E5",
+      "capability": "HOM-001/HOM-002",
+      "type": "Original production trigger evidence",
+      "severity": "limited",
+      "finding": "Batch-13 card explicitly limited HOM-001/HOM-002 to existing production evidence and prohibited manufacturing triggers. Current capability snapshot continues to mark the sixth evidence class HOLD; no new trigger was generated or queried in this review.",
+      "responsibility": "Evidence limitation; do not manufacture production trigger data. Keep NOT_VERIFIED/HOLD."
+    },
+    {
+      "id": "G4-01-E6",
+      "capability": "HOM-010",
+      "type": "Current PublishedWork positive path not freshly reverified",
+      "severity": "limited",
+      "finding": "Batch-13 production verified one eligible and six ineligible PublishedWork pointers; Batch-18 verified Live C-02 HOME→WATCH→HOME exact work/revision focus return. Current latest publication.ts changed after Batch-18 to qualify the complete persisted source row before public projection. Latest READY production deployment contains this change and current main matches it, but Batch-20 production verification covered WATCH only and no HOME-specific browser run exists for this latest publication source. The positive PublishedWork card path is implemented and has prior production evidence, but current-source HOME behavior remains NOT_RUN in this review.",
+      "responsibility": "Evidence limitation; reuse prior same-scope proofs, but run a current HOME regression only when the audit/acceptance environment permits; do not treat deployment READY as browser PASS."
+    }
+  ],
+  "user_experience_judgment": "In LIVE mode, the last HOME-specific production evidence showed one eligible public PublishedWork and zero G5 knowledge cards. PublishedWork is a separate user-authored/public work stream, not a substitute for historical/knowledge discovery. Demo's 27 sample cards are explicitly Demo and cannot count as Live content. Therefore HOME's intended history/knowledge discovery experience is not complete.",
+  "verified_limits": [
+    "No new production content query or trigger was generated for HOM-001/HOM-002; no production database query or mutation was performed.",
+    "The Batch-13 and Batch-18 browser evidence is reused only for the exact tested scenarios; Batch-20 evidence is WATCH-only, not HOME.",
+    "No code, data, schema, permissions or deployment was modified in this review."
+  ],
+  "next": "Continue with WP-G4-02, the second WP in Batch-13. No Owner decision is required."
+}
