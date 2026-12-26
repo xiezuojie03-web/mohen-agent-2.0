@@ -1,0 +1,74 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-010",
+  "capability_name": "知识资产治理入口",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "7a493562c471e465d6d17a32ad45e2b7de64f7b7",
+  "verdict": "IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "FE_BE_DATA_ENTRY_IMPLEMENTED",
+    "PRODUCTION_OPERATOR_E2E_NOT_VERIFIED"
+  ],
+  "user_task": "运营者进入Admin知识资产治理工作区，按原始资料、读取、世界、意义、证据、读模型六层浏览20类知识资产；按类型检索、分页、打开原始字段和Gate审计，区分当前有效、已失效和从未签发；另可按Project检查Studio私有资产、精确AssetRevision、来源/依赖/权利/使用记录，并区分公共图片资产与合格公开投影。",
+  "design_basis": {
+    "status": "完整继承B3 V1.73及专业合同；策略表明确NO_DESIGN_GAP，不重复补图",
+    "sources": [
+      "B3 V1.73 §11.6.1—§11.6.14，尤其§11.6.2/§11.6.5/§11.6.6/§11.6.11/§11.6.12；§13.7",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §6",
+      "API_TOOL_CONTRACT §10.5",
+      "SECURITY_ACCESS_CONTRACT §12.3",
+      "PERSISTENCE_BINDING_CONTRACT §6.5",
+      "B3-CL-ACC-001及第五步第一阶段步骤1.4第164批施工准入核验报告"
+    ],
+    "conclusion": "Admin八工作区中的知识资产治理入口、六层20类知识资产目录、资格状态、只读详情、Studio私有资产Inspector、图片台账与合格公开投影均有明确设计和既有服务落点。入口存在不等于资产审核、影响分析、权利矩阵等独立子能力已经实现；这些子能力按ADM-012/016/017等ID独立裁定。"
+  },
+  "implementation": {
+    "frontend": {
+      "apps/web/app/admin/AdminWorkbench.tsx": "active===3知识资产治理工作区已接入KnowledgeChainAssets、KnowledgeAssetInspector；另分层呈现内容原件、来源/证据、主张解释、权利、依赖、版本、影响、人工审核/存档、合格公开投影，并明确partial/not_connected。",
+      "apps/web/app/admin/KnowledgeChainAssets.tsx": "六层导航；按知识kind检索、分页、显示qualification valid/stale/unsigned、审计数量与有效Gate；支持单对象详情、原始字段与全部门审计。",
+      "apps/web/app/admin/KnowledgeAssetInspector.tsx": "按当前Operator有权访问的Studio Project读取私有资产；可按项目搜索/分页，读取精确Revision历史、source_refs、dependency_refs、use_events、references、rights_by_action、permission_scope、validation；撤回consented_feedback时要求确认、幂等键与回执核验。",
+      "apps/web/app/admin/knowledge-asset-view.ts": "明确区分存储验证与独立G0-G5资格；缺少来源/依赖或资格时显示未知/缺口，不自动补齐。"
+    },
+    "backend": {
+      "GET /api/admin/knowledge": "Operator-only；无kind返回各类型存量/资格覆盖；有kind返回分页/检索列表。",
+      "GET /api/admin/knowledge/asset": "Operator-only；按kind+id返回原始字段和全部Gate审计、当前资格。",
+      "GET /api/admin/assets": "Operator-only；图片资产台账独立读取，不冒充Studio知识资产真源。",
+      "GET /api/admin/quality-governance": "Operator/Reviewer读取既有质量规则和机审范围；其写入职责独立于知识资产目录。",
+      "apps/web/lib/admin-knowledge-assets.ts": "20个知识kind映射到既有source/evidence/world/meaning/read_model表；从control.gate_audits计算valid/stale/unsigned；不新建知识资产目录真源。"
+    },
+    "data": {
+      "20 knowledge-kind source tables": "Production read-only counts sum to 1664 rows: source.sources 58; source.source_versions 135; source.raw_items 195; source.read_runs 29; source.read_units 264; evidence.material_evidence 179; read_model.evidence_pointers 132; world.entities 106; world.events 0; world.relation_claims 89; world.changes 56; world.claim_revisions 98; meaning.findings 59; meaning.present_connections 5; meaning.open_questions 76; read_model.world_projections 21; read_model.story_seeds 46; read_model.agent_contexts 44; read_model.discovery_paths 63; read_model.map_timeline_projections 9.",
+      "Studio private assets": "studio.asset_heads 165; studio.asset_revisions 169; studio.asset_links 3; studio.use_events 438.",
+      "other sources": "public.assets 7; public.study_asset_receipts 752."
+    },
+    "authorization": "API routes enforce Operator (or Operator/Reviewer for quality governance) on server; UI separately gates private Studio Inspector to Operator. Real session/RLS/GRANT negative cases not re-run in this capability pass."
+  },
+  "mapping": {
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_edges": [],
+    "note": "B3 V1.73 crosswalk A-01 direct capability set includes ADM-010. Do not inherit A-02 merely because adjacent asset governance sub-capabilities use it; ADM-012/016/017 have their own direct-edge adjudications."
+  },
+  "wp_trace": {
+    "status": "NOT_REQUIRED_FOR_ENTRY_CAPABILITY; NO_NEW_WORK_PACKAGE",
+    "basis": "Formal strategy row prescribes KEEP_EXISTING_IMPLEMENTATION_NO_NEW_TASK_E2E_NOT_VERIFIED; 164th-batch admission report states retain existing implementation, no new task. Sub-capability gaps belong to their own capability IDs and authorized work packages."
+  },
+  "root_cause": {
+    "design": "No design root cause for the ADM-010 entry capability.",
+    "engineering": "No entry-level FE/BE/DATA omission found: six-layer navigation, 20-kind source registry, list/search/pagination/detail, Gate qualification summary and private project asset inspection are implemented. Explicitly partial/not_connected subareas (AssetReviewDecision/Archive, ImpactAssessment, global rights matrix, full claim graph) are not silently included in ADM-010; they have separate capability IDs and are not a basis to reclassify this entry as incomplete.",
+    "production": "Production data exists across all 20 configured knowledge kinds (1664 rows total; world.events currently 0), plus private Studio asset and image asset sources. This proves source data presence, not that an Operator completed the real Admin browser journey.",
+    "result": "ADM-010 capability scope is implemented; real Operator production E2E remains NOT_VERIFIED."
+  },
+  "verification_limits": [
+    "No real Operator browser session was run in this audit pass; cross-kind navigation, search, pagination, detail, source-revision correctness and role-denial behavior remain NOT_VERIFIED.",
+    "No production writes, migrations, RLS/GRANT changes, code changes or deployment were made.",
+    "ADM-012 asset-detail aggregation, ADM-016 rights matrix, ADM-017 ImpactAssessment, and ADM-018/other cross-domain governance must remain separately adjudicated."
+  ],
+  "result": "CAPABILITY_ROOT_CAUSE_ADJUDICATED_IMPLEMENTATION_PRESENT_WITH_E2E_HOLD",
+  "next": "ADM-022"
+}
