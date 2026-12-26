@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "8f7f42b5e062337db5d5e1d325f35296b964118e",
+  "source_head": "739495c3d55b757de27387b820cc2d8ab4ff13b8",
   "purpose": "将A16此前118/308根因裁定进度恢复为可逐ID核验的唯一底表，避免凭数字跳过或重复审计。",
   "source_baselines": {
     "current_b3_locator": {
@@ -89,8 +89,8 @@
     "a16_new_root_cause_adjudications": 113,
     "total_adjudicated_count_reported": 231,
     "total_adjudicated_with_retrievable_detailed_decision": 222,
-    "next_capability_id": "ADM-014",
-    "deferred_unresolved_capabilities": 1
+    "next_capability_id": "ADM-015",
+    "deferred_unresolved_capabilities": 2
   },
   "rows": [
     {
@@ -6310,11 +6310,33 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "UNRESOLVED_EVIDENCE_GAP",
+        "verdict": null,
+        "root_cause_counted": false,
+        "formal_disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-014-20261226.json",
+        "reason": "B3 A-02/STC03-A05 specifies Source/AssetRevision/Rights traceability but not full source-to-Claim lineage depth; current Inspector implements history/use_events/references. No basis to classify full-chain absence as D/E root cause.",
+        "reviewed_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-02"
+        ],
+        "candidate_mapping_ids": [],
+        "context_dependency_ids": [
+          "S-03",
+          "M5-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf"
+      }
     },
     {
       "order": 215,
@@ -7670,7 +7692,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-014",
     "ADM-015",
     "ADM-016",
     "ADM-017",
@@ -7746,9 +7767,11 @@
     "XWK-009",
     "XWK-011",
     "XWK-013",
-    "ADM-013"
+    "ADM-013",
+    "ADM-014"
   ],
   "deferred_unresolved_capability_ids": [
-    "ADM-013"
+    "ADM-013",
+    "ADM-014"
   ]
 }

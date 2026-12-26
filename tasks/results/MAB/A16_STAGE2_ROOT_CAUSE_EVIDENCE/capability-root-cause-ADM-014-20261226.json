@@ -1,0 +1,108 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "739495c3d55b757de27387b820cc2d8ab4ff13b8",
+  "capability": {
+    "id": "ADM-014",
+    "name": "知识来源追溯",
+    "user_outcome": "Operator在查看某一知识资产时，能够从该AssetRevision沿精确SourceRef/SourceVersion/Original/RawItem/ReadUnit/Locator/Evidence/ClaimRevision关系逐级回查；每条边显示对象身份、Revision、来源与权限/资格状态，断链、缺失、撤权或过期时明确停止并指出缺口，而不是只展示source_refs摘要或孤立对象列表。"
+  },
+  "disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+  "root_cause_adjudication": {
+    "status": "NOT_ADJUDICATED",
+    "root_cause_counted": false,
+    "reason": "B3 A-02/STC03-A05要求Source/AssetRevision/Rights可回查，现有Inspector已提供引用摘要、backlink、history/use_events；但全链逐级回查的精确深度、必需节点、权限与失败条件尚无ADM-014能力ID级施工合同，不能将未定义的全链要求直接裁定为工程遗漏。"
+  },
+  "design_review": {
+    "b3": "V1.73 §3.5 A-02 and §11.6.11 STC03-A05",
+    "finding": "A-02/STC03-A05明确知识资产审核、权利、存档、影响分析，要求Source/AssetRevision/Rights可回查；但没有逐级规定SourceRegistration→Original→ReadUnit/Locator→Evidence→ClaimRevision的节点、边、交互和验收。",
+    "conclusion": "A-02直接Mapping有B3责任依据；全链追溯深度仍是能力级设计证据空白，保持第7类。"
+  },
+  "mapping_recheck": {
+    "direct": [
+      "A-02"
+    ],
+    "context": [
+      "S-03",
+      "M5-01"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "B3 §11.6.11 STC03-A05 is an A-02 sub-responsibility and explicitly requires Source/AssetRevision/Rights traceability; S-03 provides source/asset lineage and M5-01 the knowledge chain."
+  },
+  "implementation": {
+    "inspector": {
+      "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+      "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464",
+      "finding": "当前Inspector真实调用history=1、use_events=1、references=1；展示source_refs/dependency_refs原始摘要、backlink summary、consumption summary、AssetRevision历史和UseEvent。不能再沿用“没有历史/引用/使用记录”的旧结论。"
+    },
+    "asset_api": {
+      "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+      "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799",
+      "finding": "Operator鉴权后读取单条知识资产原始字段及全部Gate audit；不是逐级来源链解析API。"
+    },
+    "knowledge_chain": {
+      "path": "apps/web/lib/admin-knowledge-assets.ts",
+      "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569",
+      "finding": "KnowledgeChainAssets可将source/source_version/raw_item/read_unit/material_evidence/evidence_pointer/entity/relation_claim/claim_revision等作为独立kind检索；详情读取各对象原始字段，但没有沿source_refs/claim_evidence_links自动生成逐级lineage graph。"
+    },
+    "evidence_bridge": {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "finding": "提供linkReading/linkClaim写入与原件字节校验；当前未见面向Admin Inspector的readLineage/readClaimEvidence完整回查方法或Admin API调用。"
+    }
+  },
+  "historical_correction": "旧分类快照称Inspector只显示source_refs摘要/部分backlink，未接history/use_events；当前main已有history/use_events/references读取与展示，必须作为已实现部分继承。剩余未证实的是逐级来源链解析与可交互回查。",
+  "verification_limits": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RECHECKED",
+    "owner_browser": "NOT_RUN",
+    "scope": "Read-only; no code, schema, permissions or production data changed."
+  },
+  "next_recheck_trigger": "获得ADM-014能力ID级施工合同，明确逐级链条节点/边/定位字段/权限与断链验收；或真实Owner E2E证明现有回查已经覆盖完整要求。否则继续KEEP_UNVERIFIED，不新增WP/整改任务。",
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.5 A-02; §11.6.11 STC03-A05"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第四步全平台补充_第五批C_联合能力映射与B3七类分类_20261215_V1.0.md",
+      "blob_sha": "d8c323319925dca6554a87a22e3d4657b68a6186",
+      "locator": "L80; class 7 keep unverified"
+    },
+    {
+      "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+      "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e",
+      "locator": "§3.3"
+    },
+    {
+      "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+      "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464",
+      "locator": "history/use_events/references; source_refs/dependency_refs/backlink/consumption"
+    },
+    {
+      "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+      "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799",
+      "locator": "single asset detail read; Operator auth"
+    },
+    {
+      "path": "apps/web/lib/admin-knowledge-assets.ts",
+      "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569",
+      "locator": "kind catalogue/getKnowledgeAsset"
+    },
+    {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "locator": "linkReading/linkClaim write paths"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
+      "locator": "ADM-014 direct A-02/context S-03/M5-01"
+    }
+  ]
+}
