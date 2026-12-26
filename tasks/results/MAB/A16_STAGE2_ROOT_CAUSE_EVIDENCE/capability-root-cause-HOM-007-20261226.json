@@ -1,0 +1,127 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-007",
+  "capability_name": "推荐内容发现",
+  "audited_at": "2026-12-26",
+  "source_head": "cbc1523108a9f0aa2799953750d9a620f1732869",
+  "verdict": "HISTORICAL_DESIGN_GAP_CORRECTED; EDITORIAL_DISCOVERY_DEMO_PRESENT_LIVE_SHARED_PROJECTION_GAP; RECOMMENDATION_DEFER_NO_UNAUTHORIZED_ENGINEERING_FAILURE",
+  "root_cause_type": "HISTORICAL_DESIGN_GAP_CORRECTED; D02_AUTHORIZED_DEFER_AND_SHARED_LIVE_CONTENT_LIMIT",
+  "final_adjudication": true,
+  "acceptance_status": "DEMO_CURATED_DISCOVERY_PRESENT; LIVE_PARTIAL; SEMANTIC_RECOMMENDATION_DEFER; HISTORICAL_HOLD",
+  "user_behavior": "普通用户发现内容时，应区分明确策展排序与主动要求的情境候选、经本人确认兴趣和有效授权的个性化；明确理由/证据/资格，主动接纳才变化焦点；浏览行为不推断兴趣。当前D-02仅允许既有策展发现，不应期待尚未获准语义推荐。",
+  "design_basis": {
+    "historical": "V1.39/1.42第4类设计部分覆盖，缺类别、触发、理由/证据、排序、用户控制和隐私。WP-G4-02 A线补充于2026-12-20由B3 V1.53升V1.54，当前V1.73保留§11.3.3 HOM-007明确三类、资格先硬过滤、候选非事实、接受前不改变焦点、PersonalDataGrant默认DENY、禁止行为推断、D-02 DEFER。",
+    "current_status": "ADEQUATE_FOR_APPROVED_A_LINE_AND_CURRENT_CURATED_SCOPE; implementation details for future recommendation are not authorized and must not be invented",
+    "gap": "无确认尚缺本阶段A线设计语义。将来D-02解除时需要按经批准的具体模型/排序抑制/API/状态/测试细化，不是现行可施工要求。",
+    "reference": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "scope": "B3 V1.73 §11.3.3 L645—674, §11.3.7; H-01/H-02/G-02"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+        "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+        "scope": "WP-G4-02 §1/2/4/准出；V1.53→V1.54 A线设计补齐"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e",
+        "scope": "AI独立限定PASS_WITH_LIMITATIONS"
+      },
+      {
+        "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+        "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+        "scope": "SECURITY_ACCESS_CONTRACT §12.2 PersonalDataGrant"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+        "scope": "HOM-007/008策略旧准入"
+      }
+    ]
+  },
+  "engineering": {
+    "present": "27 Demo cards/固定编辑视角、focus 和connections按明确策展ID映射，未见随机回退；现行HOME action没有用户兴趣/个性化或推荐算法调用。",
+    "gap": "Live卡片固定为空使真实策展发现无法形成具体内容；这是HOM-003/004共享供给/消费原因，不重复计；附近未标注策展类型归HOM-008实际UI标签问题。",
+    "not_failure": "没有推荐算法、API、Embedding、排序分值/曝光数据链是D-02 DEFER及A-only准入，不为当前授权工程遗漏；不将WATCH合法公开作品排序、EXP候选或Demo连接解读为语义推荐。",
+    "data_security": "无个人推荐存储/授权读取；PersonalDataGrant默认DENY、明确兴趣、用途/撤回；未经批准无个人数据访问。未访问生产个人数据/DB，无新Migration/GRANT。"
+  },
+  "mapping": {
+    "direct": [
+      "H-01",
+      "G-02"
+    ],
+    "owner": "H-01 SR11推荐内容发现；G-02合法内容共享责任",
+    "wp": "WP-G4-02唯一主责A线设计; WP-G4-01共享Live feed，不转移推荐责任"
+  },
+  "historical_hold": "85历史触发NOT_VERIFIED、G229 G_HOLD_RETAINED。原窗口日志未取得，无解除资格证据；当前没有D-02解除。",
+  "production": "Batch13现场仅证六视角与Demo/Live隔离，不证候选理由、正向Live策展或兴趣个性化；本轮只读，不调用推荐/Provider/生产行为。",
+  "D_E": {
+    "D": "历史缺失已由WP-G4-02/B3补齐。",
+    "E": "无新增独立可归责工程漏实现；共享Live逐卡缺口真实存在但不重复；D-02暂不施工。"
+  },
+  "evidence": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "scope": "B3 V1.73 §11.3.3 L645—674, §11.3.7; H-01/H-02/G-02"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+      "scope": "WP-G4-02 §1/2/4/准出；V1.53→V1.54 A线设计补齐"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e",
+      "scope": "AI独立限定PASS_WITH_LIMITATIONS"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "scope": "SECURITY_ACCESS_CONTRACT §12.2 PersonalDataGrant"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+      "scope": "HOM-007/008策略旧准入"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第三步剩余问题最终处置矩阵_20261216_V0.1.csv",
+      "blob_sha": "962d474567b5123fa6746ed92c71dfd64f640776",
+      "scope": "85/229原始限制"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "scope": "HomeDiscoveryStage L428—434/567/721—729"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+      "scope": "connections string[], Demo TypedRef"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35",
+      "scope": "27 Demo fixture only"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+      "scope": "HOME read Action six topic summaries + independent published work"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "scope": "Batch13 E1 six topic navigation zero device location; H1 Demo 27 and zero Live reads"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b",
+      "scope": "E2E definitions do not test production recommendation or location permission"
+    }
+  ],
+  "closure": "保持D-02 DEFER、G229/85；待Owner已有正式解除条件满足且经专业许可后，细化并独立验证三类来源、资格过滤、说明、用户确认、撤权/失败恢复，不读取未授权个人数据。"
+}

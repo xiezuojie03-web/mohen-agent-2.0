@@ -1,0 +1,141 @@
+{
+  "schema": "mohen.a16.capability-root-cause-audit.v1",
+  "capability_id": "HOM-008",
+  "capability_name": "附近线索发现",
+  "audited_at": "2026-12-26",
+  "source_head": "cbc1523108a9f0aa2799953750d9a620f1732869",
+  "verdict": "HISTORICAL_DESIGN_GAP_CORRECTED; DEMO_NEARBY_SEMANTIC_LABEL_GAP; LIVE_GEO_AND_HISTORICAL_SPACE_A_LINE_ONLY_H18_HOLD",
+  "root_cause_type": "HISTORICAL_DESIGN_GAP_CORRECTED; CONFIRMED_DEMO_CLUE_LABEL_SEMANTIC_MISMATCH; H18_REAL_DATA_AND_A_LINE_GATE",
+  "final_adjudication": true,
+  "acceptance_status": "DEMO_PARTIAL; LIVE_NEARBY_HOLD_NOT_AUTHORIZED; HISTORICAL_HOLD",
+  "user_behavior": "用户聚焦对象时理解线索是策展关联、当前地理邻近还是有证据历史文化空间关系；只在明确选择地点/设备授权后查找地理附近，不把现代距离/同名/地图贴合当成历史事实，来源和位置精度/失效可核，拒绝定位仍可手动选地点及保留合法非地理线索。",
+  "design_basis": {
+    "historical": "V1.39/1.42第4类部分覆盖：来源、主动授权/退出、精度/范围、失效、地理接近与历史关系缺。",
+    "current_status": "A_LINE_DESIGN_MATERIAL_COMPLETED; NO_B_LINE_AUTHORIZATION",
+    "current": "WP-G4-02于V1.54定点补充B3；V1.73 §11.3.3 HOM-008与B3-CL-HOME-NEARBY-001已区分三类，定义位置/手动优先/主动权限、范围/精度/时效、停止、不后台追踪/跨会话/外传、PersonalDataGrant独立、SpatialEvidenceClaim字段、关系谓词/方向/证据/权利资格与正反失效验收。H-02设计核定完成并不等于空间/API/生产运行完整。",
+    "limitation": "未来地理查询、生产合法空间输入/服务接口实现待授权，当前不伪造接口/半径/算法。",
+    "reference": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "scope": "B3 V1.73 §11.3.3 L645—674, §11.3.7; H-01/H-02/G-02"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+        "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+        "scope": "WP-G4-02 §1/2/4/准出；V1.53→V1.54 A线设计补齐"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e",
+        "scope": "AI独立限定PASS_WITH_LIMITATIONS"
+      },
+      {
+        "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+        "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+        "scope": "SECURITY_ACCESS_CONTRACT §12.2 PersonalDataGrant"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+        "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+        "scope": "HOM-007/008策略旧准入"
+      }
+    ]
+  },
+  "engineering": {
+    "present": "L428—434仅focused.connections映射demo:home-item，max4，无连接返回[]，没有旧原型随机补位；L721—729用户点击才openFocus。LiveCards=[]，无真实空间/附近结果。HOME无设备位置调用、附近API/query、空坐标或未授权个人读取。",
+    "confirmed_gap": "B3 §11.3.3 L623及L659规定无可验证关系凭据只能标注策展线索/继续看看；当前Demo connection只有ID字符串，无关系谓词/方向证据，L567可见“看看附近线索”与L721 aria-label“附近线索”均不说明是策展并置；Demo横幅只解释环境，不表达三类区别。标签可误解为地理附近；不声称已出现真实地理误导或位置读取。属H-02语义UI差异，不越权立即修改。",
+    "not_engineering_failure": "缺地理/历史空间服务、定位API/Schema/GRANT是A线设计限定与H-18阻断，不能当未履行B线施工；X-04/EXP API-018并非HOME附近服务。",
+    "database": "X-04既有2026-12-25生产只读证据 historical_space_claims=0, evidence links=0, spatially applicable evidence=0, PostGIS absent；98文本空间对象不是历史空间证据。时点证据，不是本轮实时查库。未访问位置或生产个人数据。",
+    "production": "Batch13 E1六视角零设备定位，只证明无调用，不证明授权正反/手动替代/真实历史空间证据返回。未新测。"
+  },
+  "mapping": {
+    "primary": "H-02",
+    "direct": [
+      "H-02"
+    ],
+    "context": [
+      "H-01"
+    ],
+    "subresponsibilities": "H02 对象附近/地理邻近/历史空间关系及用户控制；H-01共享Feed，X-04与Security仅依赖。",
+    "wp": "WP-G4-02 唯一A线主责；H-18保持HOLD"
+  },
+  "historical_hold": "85 NOT_VERIFIED、G229 G_HOLD_RETAINED；无原始窗口或资格新证据。",
+  "D_E": {
+    "D": "原D缺口已在B3定点补齐，早期H-02 JSON“仍需定义”应校为已完成设计语义/未获准代码和数据。",
+    "E": "Demo标注未能按已定义语义区分策展线索；可见但尚未运行后果验证。其余Live接口/定位/数据缺失受准入/H18限制，不虚构工程遗漏；同一Live feed缺口继承不重复。"
+  },
+  "evidence": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "scope": "B3 V1.73 §11.3.3 L645—674, §11.3.7; H-01/H-02/G-02"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+      "scope": "WP-G4-02 §1/2/4/准出；V1.53→V1.54 A线设计补齐"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e",
+      "scope": "AI独立限定PASS_WITH_LIMITATIONS"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+      "scope": "SECURITY_ACCESS_CONTRACT §12.2 PersonalDataGrant"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+      "scope": "HOM-007/008策略旧准入"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第三步剩余问题最终处置矩阵_20261216_V0.1.csv",
+      "blob_sha": "962d474567b5123fa6746ed92c71dfd64f640776",
+      "scope": "85/229原始限制"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+      "scope": "HomeDiscoveryStage L428—434/567/721—729"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c",
+      "scope": "connections string[], Demo TypedRef"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35",
+      "scope": "27 Demo fixture only"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3",
+      "scope": "HOME read Action six topic summaries + independent published work"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8",
+      "scope": "Batch13 E1 six topic navigation zero device location; H1 Demo 27 and zero Live reads"
+    },
+    {
+      "path": "tests/e2e/stc02-home-discovery.spec.ts",
+      "blob_sha": "273a14eef0c594fae3be03cff116221b7492b12b",
+      "scope": "E2E definitions do not test production recommendation or location permission"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-02-20261225.json",
+      "blob_sha": "5e38c5e947fd3d8a87bbd86fffd0b5c561feb1fe",
+      "scope": "历史H-02子责任审计；当前补正设计状态"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-04-20261225.json",
+      "blob_sha": "d280acb2a16aca543088187ab7be8e964197cd2a",
+      "scope": "历史只读生产数据0、空间证据H-18限制"
+    }
+  ],
+  "closure": "A18按原专业核定UI标签差异，不改变HOM-008 A-only；待合法空间主张和专业授权满足再做地理/历史空间正反、用户许可拒绝/撤回/失效、手动替代及不伪造历史关系验证。"
+}

@@ -272,6 +272,10 @@
     "HOM002": {
       "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json",
       "conclusion": "H01-SR01/SR14: confirmed new E gap explicit /demo action absent from HOME Live empty stage; loading rendered as EMPTY, despite B3 contract; existing about→/demo route only indirect. HOLD stays; no active WP. G-02 shared data gap unchanged."
+    },
+    "HOM007": {
+      "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-007-20261226.json",
+      "conclusion": "WP-G4-02 A-line design corrected historical gap in B3 V1.54/V1.73. Editorial/Demo present; D-02 candidate and personalization service DEFER; shared Live card projection gap remains, no authorization."
     }
   }
 }

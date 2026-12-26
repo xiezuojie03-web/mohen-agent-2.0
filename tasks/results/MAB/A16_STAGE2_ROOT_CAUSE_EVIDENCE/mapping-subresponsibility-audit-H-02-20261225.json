@@ -191,5 +191,15 @@
     "design": "HOM-005/HOM-008 A-line design only"
   },
   "verdict": "R4_DEMO_ROAM_CONTROLS_AND_DEMO_OBJECT_RETURN_ANCHOR_PRESENT; LIVE_PUBLISHED_WORK_RETURN_VERIFIED_LIMITED; HOM005_KNOWLEDGE_VIEW_TYPES_AND_HOM008_NEARBY_SEMANTICS_DESIGN_ONLY; LIVE_CROSS_VIEW_OBJECT_CONTEXT_AND_NEARBY_RELATIONS_NOT_CONNECTED",
-  "next": "Continue H-03 Mapping sub-responsibility audit; retain H-02 design-only gates and Live identity/return limitations."
+  "next": "Continue H-03 Mapping sub-responsibility audit; retain H-02 design-only gates and Live identity/return limitations.",
+  "a16_capability_adjudication_addendum": {
+    "as_of": "2026-12-26",
+    "source_head": "cbc1523108a9f0aa2799953750d9a620f1732869",
+    "HOM008": {
+      "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-008-20261226.json",
+      "design_correction": "V1.73 B3 §11.3.3 HOM-008/B3-CL-HOME-NEARBY-001 has completed the A-line design semantic supplement made by WP-G4-02 in V1.54. This corrects old wording that three types/consent/SpatialEvidenceClaim remain to be defined. Not B-line authorization or final WP PASS.",
+      "engineering": "Demo connections only, no live geolocation/spatial result; L567 and L721 label '附近线索' without explicit curated identity despite source strings having no relation predicates. UI discrepancy, no evidence of actual geo search or misrepresentation in production.",
+      "gate": "H-18/A-only,85/G229 HOLD unchanged; H-02 final not PASS"
+    }
+  }
 }
