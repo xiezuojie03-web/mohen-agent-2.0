@@ -1,0 +1,141 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "bace1eca61b4c79200301861cfab84af8f25996e",
+  "scope": {
+    "wp": "WP-G3-05",
+    "batch": "Batch-19 first WP",
+    "capabilities": [
+      "WAT-012",
+      "XWK-008"
+    ],
+    "trace_only": [
+      "WAT-013"
+    ],
+    "direction": "WATCH→EXP C-03 B-line; EXP→WATCH is outside this WP and remains separately open under WP-G5-04/XWK-005."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "blob_sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-05_C-03_EXP与WATCH目标端连接要求定点依据报告_20261220_V0.1.md",
+      "blob_sha": "9390df66010644e84c6a1f0443863fb7b5070468"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "852ee1b3eb281247822d39787464a8cf7cd2dd2e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/watch/page.tsx",
+      "blob_sha": "67a080089679d09e0ab78fcb378103b77810528a"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "tests/unit/stc06-b19-watch-handoff-personal-gates.test.ts",
+      "blob_sha": "77c6457073e45f8680210203118cb63edef8caf9"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for watch-explore-handoff, ExploreSession POST/GET/return routes, WatchGallery, WatchPage/WatchEntry, ExplorePage/ExploreWorkbench and unit test.",
+  "production_evidence": {
+    "deployment_id": "dpl_EBzcJ4Am3YSc3F7eUiRTcr63kdAv",
+    "source_commit": "dca9f2bb1827ccbc13ad91998e24ed3dd0c53472",
+    "result": "16/16 PASS",
+    "finished_at": "2026-12-24T05:43:13Z"
+  },
+  "verified_positive": [
+    "WATCH user action re-fetches current eligibility before creating an ExploreSession; the origin snapshot is restricted to sourceSurface=WATCH, exact work_id/revision_id/chapter/chapterRef, safe /watch return_anchor and handoff_key.",
+    "POST /api/explore/sessions rechecks listWatchEligible, exact PublishedPointer/Revision/chapter bounds and safe return anchor; ineligible, invalid or unavailable sources fail closed before write. handoff_key deduplicates same-owner unarchived handoffs.",
+    "Owner-only GET returns origin metadata and server-generated origin_verification; it does not grant rights or fabricate G5 Focus.",
+    "POST /api/explore/sessions/[id]/return rechecks session owner/archive state, current eligibility, exact Revision and chapter; it returns canonical WATCH URL and does not silently switch to a newer revision.",
+    "Batch-19 production 16/16 verifies exact session create, idempotent replay, owner-only metadata, EXP origin context display, exact chapter return, cross-owner 403, invalid/malicious return rejection, revision superseded and archived rejection, and cleanup with zero residual QA rows.",
+    "The implementation reuses public.explore_sessions.origin_snapshot; no new table, column, migration, second ContextEnvelope or event ledger is introduced.",
+    "EXP UI displays the verified WATCH source context but does not claim a qualified G5 focus or open the held detail endpoint; failure leaves the user on the original WATCH work/chapter."
+  ],
+  "findings": [
+    {
+      "id": "G3-05-E1",
+      "capability": "WAT-012/XWK-008",
+      "type": "WATCH→EXP C-03 B-line handoff and exact return delivered",
+      "severity": "positive",
+      "finding": "The originally disabled Live related-exploration action is now a real user-triggered WATCH→EXP session path with server qualification rechecks, idempotency, owner isolation, exact chapter/return, and 16/16 production evidence.",
+      "responsibility": "Retain this exact narrow implementation; no second session or event store."
+    },
+    {
+      "id": "G3-05-E2",
+      "capability": "WAT-013",
+      "type": "Trace-only anchor/version check; no new capability admitted",
+      "severity": "limited",
+      "finding": "Batch-19 card adds only a no-write trace check of C-03 origin anchor/version restrictions. The original WP report classifies WAT-013/XWK-013 as category 7 with no A/B/C task admission. The production tests provide relevant wrong-revision/archive/return rejection evidence, but do not authorize a new WAT-013 implementation or source-anchor store.",
+      "responsibility": "Keep trace-only; no new writes, source-anchor service or work package expansion."
+    },
+    {
+      "id": "G3-05-E3",
+      "capability": "C-03 bidirectional",
+      "type": "Reverse EXP→WATCH direction remains open",
+      "severity": "material",
+      "finding": "This WP verifies WATCH→EXP only. WP-G5-04 found EXP→WATCH XWK-005 still Demo-only; therefore C-03 must not be described as bidirectionally complete.",
+      "responsibility": "Keep EXP→WATCH under WP-G5-04/STC-02; do not duplicate WATCH→EXP."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PASS_WITH_LIMITATIONS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH19_PRODUCTION_16_OF_16"
+  },
+  "user_experience_judgment": "From a qualified WATCH work, the user can explicitly open EXP, see the exact originating work/revision/chapter, and return to that exact WATCH chapter. If the source is superseded, archived, unqualified or the return anchor is unsafe, the flow rejects without silently switching. This does not make EXP→WATCH work, and it does not unlock full EXP Focus/Trail.",
+  "verified_limits": [
+    "Batch-19 16/16 is inherited production evidence, not rerun in this review.",
+    "WAT-013 remains trace-only and is not implemented.",
+    "EXP→WATCH XWK-005 remains unconnected in Live, as independently recorded in WP-G5-04.",
+    "No production query, handoff creation, code change, migration, permission change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G3-04, the second card in Batch-19. Independently verify C-05 safe-disable behavior and XWK-009's limited Personal Adapter boundary; do not interpret disabled buttons as positive personal capability."
+}
