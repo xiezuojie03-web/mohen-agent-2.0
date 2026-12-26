@@ -187,3 +187,6 @@
 
 
 - **A16 ADM-010：** 能力级裁定完成；知识资产治理入口实现存在，生产Operator E2E保持NOT_VERIFIED；A-01直接Mapping；无新增WP。证据见综合报告V1.129 §10.6.220。累计249/308（240详细、9待补、59待裁定），下一ADM-022。
+
+
+- **情境感知（MOH-006）**：第5类“设计完整、工程有缺陷”。Live Host读取Adapter Context，但Live提交链只传prompt/topic/project_id/idempotency_key；ContextEnvelope未进入M5，服务端无法按合同重验对象/Revision/来源/证据/rights/purpose/scope；Brief sourceRefs/dependencyRefs固定空数组、taskSnapshot无上下文引用。E1/E3/E5。G-05直接、G-04/M5-02依赖；WP唯一主责NOT_VERIFIED。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json。

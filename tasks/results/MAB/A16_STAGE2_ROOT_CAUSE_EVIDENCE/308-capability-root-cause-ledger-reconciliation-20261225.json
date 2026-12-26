@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "41bb254ea735e182cda03e469c5f52deabd6da0a",
+  "source_head": "cff1aa703c0479b60441482e85eeaaad8da06844",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 50,
+    "remaining_capabilities": 49,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 140,
-    "total_adjudicated_count_reported": 258,
-    "total_adjudicated_with_retrievable_detailed_decision": 249,
-    "next_capability_id": "MOH-006",
+    "a16_new_root_cause_adjudications": 141,
+    "total_adjudicated_count_reported": 259,
+    "total_adjudicated_with_retrievable_detailed_decision": 250,
+    "next_capability_id": "MOH-008",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7712,14 +7712,44 @@
       "order": 250,
       "capability_id": "MOH-006",
       "capability_name": "情境感知",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_classification": "5 设计完整、工程有缺陷",
+      "current_strategy_design_gap": "未发现当前B3 V1.73/Experience/API/Persistence合同的设计缺项；设计已明确最小ContextEnvelope、服务端身份/权限/对象/Revision/来源证据重验、Agent Context Projection和M5 Task/Receipt/Checkpoint复用。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; E1_CONTEXT_SNAPSHOT_OMITTED; E3_HOST_TO_M5_ENVELOPE_NOT_CONNECTED; E5_E2E_NOT_RUN",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "B3_V173_AND_EXPERIENCE_API_CONTRACTS_DEFINE_MINIMUM_CONTEXT_ENVELOPE_AND_SERVER_REVALIDATION; LIVE_HOST_READS_ADAPTER_CONTEXT_BUT_DROPS_ENVELOPE_BEFORE_M5_RESEARCH_TASK_REQUEST; BRIEF_AND_TASK_SNAPSHOT_OMIT_SOURCE_EVIDENCE_CONTEXT_REFERENCES",
+        "root_cause_type": [
+          "E1_CONTEXT_ENVELOPE_AND_CONTEXT_SNAPSHOT_DATA_NOT_IMPLEMENTED_IN_LIVE_RESEARCH_TASK_PAYLOAD_AND_PERSISTED_BRIEF",
+          "E3_HOST_ADAPTER_CONTEXT_NOT_CONNECTED_TO_LIVE_M5_RUNTIME_AND_SERVER_SIDE_CONTEXT_PROJECTION",
+          "E5_NO_CURRENT_REAL_BROWSER_CROSS_WORKFACE_CONTEXT_CONTINUITY_AND_PERMISSION_NEGATIVE_VERIFICATION"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "G-04",
+          "M5-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "G-04",
+          "M5-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 251,
@@ -8570,7 +8600,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-006",
     "MOH-008",
     "MOH-009",
     "MOH-011",

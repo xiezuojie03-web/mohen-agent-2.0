@@ -1,0 +1,128 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-006",
+  "capability_name": "情境感知",
+  "master_order": 250,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "cff1aa703c0479b60441482e85eeaaad8da06844",
+  "classification": "5 设计完整、工程有缺陷",
+  "verdict": "B3_V173_AND_EXPERIENCE_API_CONTRACTS_DEFINE_MINIMUM_CONTEXT_ENVELOPE_AND_SERVER_REVALIDATION; LIVE_HOST_READS_ADAPTER_CONTEXT_BUT_DROPS_ENVELOPE_BEFORE_M5_RESEARCH_TASK_REQUEST; BRIEF_AND_TASK_SNAPSHOT_OMIT_SOURCE_EVIDENCE_CONTEXT_REFERENCES",
+  "root_cause_type": [
+    "E1_CONTEXT_ENVELOPE_AND_CONTEXT_SNAPSHOT_DATA_NOT_IMPLEMENTED_IN_LIVE_RESEARCH_TASK_PAYLOAD_AND_PERSISTED_BRIEF",
+    "E3_HOST_ADAPTER_CONTEXT_NOT_CONNECTED_TO_LIVE_M5_RUNTIME_AND_SERVER_SIDE_CONTEXT_PROJECTION",
+    "E5_NO_CURRENT_REAL_BROWSER_CROSS_WORKFACE_CONTEXT_CONTINUITY_AND_PERMISSION_NEGATIVE_VERIFICATION"
+  ],
+  "design_review": {
+    "status": "COMPLETE_FOR_MINIMUM_CONTEXT_ENVELOPE_AND_SERVER_REVALIDATION",
+    "sources": [
+      "B3 V1.73 §13.1/§13.6.1; G-04/G-05; B3-CL-ENV-001",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.3",
+      "EXPERIENCE_CONTRACT §2.3/§9.3",
+      "API_TOOL_CONTRACT §10.4",
+      "PERSISTENCE_BINDING_CONTRACT context/receipt binding"
+    ],
+    "requirements": [
+      "源工作面Adapter提供最小WorkfaceContext/ContextEnvelope：工作面、Actor/Session引用、意图、purpose、scope、object/source/evidence refs、ReturnAnchor、版本/失效信息。",
+      "ContextEnvelope不是权限凭据；服务端必须从可信Session重新派生Principal/Owner/角色，并重新核验对象、Revision、来源、证据、purpose、scope、rights和撤权状态。",
+      "Live Host将经Adapter形成的Envelope与用户意图一并交给既有M5 Root/Task/Receipt/Checkpoint，不新建第二Agent/任务引擎。",
+      "目标端只消费经服务端授权过滤的Agent Context Projection；缺失/过期/冲突/撤权引用应拒绝或UNKNOWN，不静默当作已知上下文。",
+      "任务/Brief持久化应保留必要上下文引用与可回溯版本，Receipt/Checkpoint能关联源任务和上下文快照。"
+    ],
+    "conclusion": "现行设计已定义对象、接口语义、权限重验、目标投影、失败边界及验收；当前差异属于Live Host到M5 Runtime的工程接线及上下文持久化遗漏，不是设计缺项。"
+  },
+  "implementation": [
+    {
+      "id": "I-MOH006-01",
+      "layer": "FE_ADAPTER",
+      "status": "PARTIAL",
+      "finding": "Host按pathname识别六工作面并读取Adapter.getContext；当前页面/工作面Context在浏览器Provider内形成。"
+    },
+    {
+      "id": "I-MOH006-02",
+      "layer": "FE_LIVE_SUBMISSION",
+      "status": "E3_GAP_CONFIRMED",
+      "finding": "submitUserInput将activeContext传入liveStore.previewSubmission；previewSubmission只取surface和projectRef.id，并在pending中保留text/surface/projectId/idempotencyKey，丢弃objectRefs/sourceRefs/evidenceRefs/intent/purpose/scope/returnAnchor/contextVersion。"
+    },
+    {
+      "id": "I-MOH006-03",
+      "layer": "LIVE_ENVELOPE",
+      "status": "E3_GAP_CONFIRMED",
+      "finding": "host-context创建的ContextEnvelope仅用于handoffTrail/Demo requestHandoff；Live提交链不将该Envelope序列化到M5请求。"
+    },
+    {
+      "id": "I-MOH006-04",
+      "layer": "API_BE",
+      "status": "E3_GAP_CONFIRMED",
+      "finding": "buildLiveResearchTaskBody只生成prompt/topic/project_id/idempotency_key；POST /api/studio/research-tasks仅解析prompt/topic/work_id/project_id/idempotency_key/brief，不接收ContextEnvelope，也无法重验源对象/Revision/来源/证据/purpose/scope。"
+    },
+    {
+      "id": "I-MOH006-05",
+      "layer": "DATA_PERSISTENCE",
+      "status": "E1_GAP_CONFIRMED",
+      "finding": "createResearchTask构造Brief payload时sourceRefs与dependencyRefs固定为空数组；taskSnapshot仅存task/owner/project/request_hash/prompt/topic/work_id/brief_schema，不含ContextEnvelope/源对象引用/证据/ReturnAnchor/ContextVersion。"
+    },
+    {
+      "id": "I-MOH006-06",
+      "layer": "SERVER_PERMISSION",
+      "status": "PARTIAL",
+      "finding": "ResearchTask Route从可信Session派生session.uid并验证Project Owner/ACTIVE Project；但因请求不含context refs，未执行B3要求的逐对象/Revision/来源/证据/rights/purpose/scope重新授权过滤。"
+    },
+    {
+      "id": "I-MOH006-07",
+      "layer": "E2E",
+      "status": "NOT_VERIFIED",
+      "finding": "现有Adapter单测只覆盖注册表；未见真实浏览器六工作面焦点/项目/任务切换后ContextEnvelope传递、跨Owner/撤权/过期拒绝与目标Agent投影的端到端验证。"
+    }
+  ],
+  "user_journey": {
+    "observed": "用户在Studio/WATCH/EXP等工作面打开全局墨痕并输入委托时，Host能读取当前Adapter情境，面板也能展示部分当前对象/项目；但用户确认后Live M5请求只收到文本、topic、project_id和幂等键。Agent得到Project级范围，不得到当前工作面对象、来源、证据、焦点、purpose/scope和ReturnAnchor。",
+    "required": "源面Adapter→Host形成ContextEnvelope→用户确认意图→Live请求携带Envelope→服务端可信Session重验Principal/Owner/对象Revision/来源证据/rights/purpose/scope→形成最小授权Agent Context Projection→持久化Brief/Task上下文引用→TaskReceipt/Checkpoint关联原始情境→跨面返回时重新核权。",
+    "impact": "当前用户可合理认为墨痕知道所在工作面及当前对象，但Live Agent实际仅收到prompt与Project绑定；这造成情境感知与用户可见承诺不一致。"
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "G-04",
+      "M5-02"
+    ],
+    "status": "CURRENT_V173_EDGE_RECONFIRMED"
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "G-05直接Mapping及G-04 Host/M5-02 Agent依赖已确认，但现有正式WP能力分母未证明某一WP唯一承担六工作面Adapter→Host→M5 ContextEnvelope完整接线；WP-G4-04为Host集成上下文，M5-02/STC-03-G1为Runtime依赖，仍需40WP纵向交叉核验。"
+  },
+  "production_and_test": {
+    "production_status": "HOLD/NOT_VERIFIED",
+    "evidence": "现有策略记录86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED；本轮未执行生产数据查询、浏览器或CI。",
+    "no_inference": "不因无浏览器运行判定未实现；工程遗漏由当前源码调用链与明确B3/合同要求直接证明。"
+  },
+  "source_blobs": {
+    "B3_V1.73": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "API_TOOL_CONTRACT": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "EXPERIENCE_CONTRACT": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+    "PERSISTENCE_BINDING_CONTRACT": "fcc33aacbb571e99e70afdfb83726e6b221a63ae",
+    "types.ts": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3",
+    "host-context.tsx": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+    "live-task-store.ts": "86f33c57da92145fa778c8e575a94edf1e34c817",
+    "live-task.ts": "f29db497f1fd02717ea19593bdb2f951e83d8573",
+    "MohenHost.tsx": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+    "research-tasks-route.ts": "1265e85265580e75cf5b19dc626b3af414683528",
+    "studio-research.ts": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+    "crosswalk": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+  },
+  "source_line_facts": {
+    "ContextEnvelopeV1": "types.ts:48-66; includes actor/session, intent, purpose, scope, objectRefs, sourceRefs, evidenceRefs, ReturnAnchor, contextVersion, expiresAt, invalidatedAt.",
+    "LiveHostInput": "host-context.tsx:504-538; activeContext is passed into liveStore.previewSubmission.",
+    "LiveStorePreview": "live-task-store.ts:276-320; only surface and projectRef.id are extracted; pending object stores text/surface/projectId/idempotencyKey.",
+    "LiveConfirm": "live-task-store.ts:323-395; calls buildLiveResearchTaskBody without context or envelope.",
+    "RequestBody": "live-task.ts:99-113; body only prompt/topic/project_id/idempotency_key.",
+    "API": "api/studio/research-tasks/route.ts:25-80; accepts prompt/topic/work_id/project_id/idempotency_key/brief and derives trusted session.",
+    "Persistence": "studio-research.ts:327-334; taskSnapshot lacks context refs; saveRevision sourceRefs=[] and dependencyRefs=[]."
+  },
+  "next_capability": "MOH-008"
+}

@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.138
+状态版本：V1.139
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.138](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.139](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.138是唯一持续更新的综合报告；§10.6.221—§10.6.229已连续记录ADM-022、ADM-023、ADM-032、MOH-001、MOH-003、MOH-004、MOH-005、MOH-007、MOH-002；258/308（249详细、9待补叙述、50待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-006。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
+V1.139是唯一持续更新的综合报告；§10.6.221—§10.6.230已连续记录ADM-022、ADM-023、ADM-032、MOH-001、MOH-003、MOH-004、MOH-005、MOH-007、MOH-002、MOH-006；259/308（250详细、9待补叙述、49待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-008。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -872,17 +872,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **下一唯一执行项：MOH-007｜情境摘要（308正式母表order 248）。** 不重复MOH-005。
 
 
-## A16最近完成与唯一当前断点（2026-12-26｜V1.137）
-
-- **最近完成：MOH-007｜情境摘要。** 第4类“设计依据部分覆盖”；Owner PD-04已接受，但施工级摘要对象/来源可信状态/确认纠正/范围/持久化回执合同仍需补齐（D2/D3）；现有ContextSummary部分机械投影遗漏可用来源/证据字段（E3已覆盖子集）；Live Agent Runtime仍P1-02/E-04 HOLD，不判工程遗漏。G-05直接Mapping，M5-02/G-04依赖；WP-G4-04能力级主责。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-007-20261226.json；报告V1.137 §10.6.228。
-- **MOH-005已完成：** 第5类，账号偏好持久化/Principal隔离已验证；Live音频与主动提示消费者未接通，跨设备/身份切换NOT_VERIFIED。证据见V1.137 §10.6.227。
-- **累计：** 257/308（248详细、9历史叙述待补、51待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP独立复核及真实用户完整旅程未完成。
-- **当前唯一下一项：MOH-002（308正式母表order 249）。**
 
 
-## A16最近完成与唯一当前断点（2026-12-26｜V1.138）
+## A16最近完成与唯一当前断点（2026-12-26｜V1.139）
 
-- **最近完成：MOH-002｜全局对话面板。** 第4类“设计依据部分覆盖”（D2/D3）。Owner PD-07已接受独立会话、授权上下文共享、查看/删除/保留、设备同步；B3/专业合同缺全局ConversationSession/Message施工级生命周期。Live Host已接M5 ResearchTask，但非通用多轮会话；/api/mohen/ask未接Host；Studio conversations独立。生产public.conversations有1条NULL Owner旧行，未读取内容；RLS启用。E2E规格陈旧未运行。G-04直接、G-05/M5-02依赖；WP主责NOT_VERIFIED。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-002-20261226.json；报告V1.138 §10.6.229。
-- **最近完成：MOH-007与MOH-005。** 分别见V1.138 §10.6.228/§10.6.227。
-- **累计：** 258/308（249详细、9历史叙述待补、50待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP独立复核及真实用户完整旅程未完成。
-- **当前唯一下一项：MOH-006（308正式母表order 250）。**
+- **最近完成：MOH-006｜情境感知。** 第5类“设计完整、工程有缺陷”；Live Host读取Adapter Context，但在Live M5 ResearchTask提交链丢弃ContextEnvelope，API不接收/重验，Brief/TaskSnapshot不保留上下文引用。E1/E3/E5；G-05直接、G-04/M5-02依赖；WP主责NOT_VERIFIED。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json；报告V1.139 §10.6.230。
+- **此前完成：** MOH-002 §10.6.229、MOH-007 §10.6.228、MOH-005 §10.6.227。
+- **累计：** 259/308（250详细、9历史叙述待补、49待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP独立复核及真实用户完整旅程未完成。
+- **当前唯一下一项：MOH-008（308正式母表order 251）。**
