@@ -1,0 +1,383 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "5138046f039d4250071c74e872eb2bd9175e96ff",
+  "mapping": {
+    "id": "X-02",
+    "title": "Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint",
+    "authoritative_design": "B3 V1.73 §6.1 X-02; §11.4.2—§11.4.7; EXPERIENCE_CONTRACT §9; PERSISTENCE_BINDING_CONTRACT §6.2; SECURITY_ACCESS_CONTRACT §12"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "dd7cda3b2d30a42cef9085c58796513317b3ba24"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-016-20261226.json",
+      "blob_sha": "be78483480bf1b54baffdc1769403cd13d91ef83"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-020-20261226.json",
+      "blob_sha": "ecff414b3082e6220712737333b44a96a925f072"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-021-20261226.json",
+      "blob_sha": "7dec28c71dce6b8c41e833148eafb771230ae98d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-022-20261226.json",
+      "blob_sha": "d31b17eb7eb02da7d867b54fb88c2ab3816ab5de"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-023-20261226.json",
+      "blob_sha": "7dff1c83f0d0f91bbf68c4e0c8e13c15c7fca7c0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-031-20261226.json",
+      "blob_sha": "3d4d1bb4fa4be672f42f405a267c7803d736e060"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-032-20261226.json",
+      "blob_sha": "baaf9ab2f0dcf29e78e1ccaab05359c48c059e69"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-024-20261226.json",
+      "blob_sha": "c2ca58796d0c437141eb25d7643f1e88101cf0f4"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+      "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "apps/web/lib/explore-session-meta.ts",
+      "blob_sha": "dc47fdb7dfca132576f37231b1d5a90110742ec5"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/exploration-model.ts",
+      "blob_sha": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe"
+    },
+    {
+      "path": "apps/web/app/lib/exploration/demo-exploration-repository.ts",
+      "blob_sha": "0443465326a9690b941338d281a4aaa3a156a3ca"
+    },
+    {
+      "path": "tests/e2e/stc02-exp-session-owner-only.spec.ts",
+      "blob_sha": "80fdfd45182a06123550b68c8e0ca51156fc179e"
+    },
+    {
+      "path": "tests/unit/stc02-exploration-model.test.ts",
+      "blob_sha": "f3b959b1f3bffe50ccb06fd1f28fcc1df9cc8a37"
+    },
+    {
+      "path": "tests/unit/stc06-g15-exp-session-hold.test.ts",
+      "blob_sha": "0eb387869dbe8f3231ee8101bbd490e79182a690"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "EXP-016",
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-023",
+      "EXP-032",
+      "EXP-031"
+    ],
+    "context_or_dependency_ids": [
+      "EXP-001",
+      "EXP-002",
+      "EXP-003",
+      "EXP-004",
+      "EXP-015",
+      "EXP-017",
+      "EXP-024",
+      "EXP-030",
+      "EXP-014",
+      "EXP-006",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "KNO-017",
+      "WAT-012",
+      "PER-009",
+      "PER-012",
+      "PER-013",
+      "PER-014",
+      "PER-015",
+      "PER-025",
+      "PER-008",
+      "MOH-009",
+      "XWK-004"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G5-02",
+        "capabilities": [
+          "EXP-016",
+          "EXP-020",
+          "EXP-021",
+          "EXP-022",
+          "EXP-023",
+          "EXP-032"
+        ],
+        "finding": "Six direct X-02 capabilities have primary_wp=WP-G5-02. EXP-023 is A-line logical DiscoveryRecord design; B-line physical implementation not released. EXP-032 is only Owner-only metadata restore, not full session-state restore."
+      },
+      {
+        "wp": "WP-G5-05",
+        "capabilities": [
+          "EXP-031"
+        ],
+        "finding": "EXP-031 is CROSS_CUTTING_NO_SINGLE_MAPPING at product level; X-02 owns only session invalidation/reference slice, not full producer/gate/consumer propagation."
+      },
+      {
+        "wp": "WP-G5-01",
+        "capabilities": [
+          "EXP-009"
+        ],
+        "finding": "EXP-009 is direct X-01 timeline presentation, X-02 is context only. Current 308×40 crosswalk and capability root cause correct the older X-02 subresponsibility audit's direct-edge claim."
+      },
+      {
+        "wp": null,
+        "capabilities": [
+          "EXP-024"
+        ],
+        "finding": "Class 7, no direct Mapping/WP. Keep context only; no task/implementation scope."
+      }
+    ]
+  },
+  "sub_responsibilities": [
+    {
+      "id": "X02-SR01",
+      "status": "PARTIAL_LIVE_WATCH_PATH_VERIFIED",
+      "detail": "Only WATCH→EXP starts an Owner session with exact Work/Revision/chapter/ReturnAnchor and idempotent handoff; no generic HOME/Personal Live session creation path."
+    },
+    {
+      "id": "X02-SR02",
+      "status": "APP_OWNER_CHECK_PRESENT_DB_BOUNDARY_NOT_VERIFIED",
+      "detail": "Routes check current user/owner_user_id. Historical DB snapshot: explore_sessions RLS enabled, 0 policies, FORCE=false; mohen_app_runtime lacked grants, but actual current DATABASE_URL role remains unverified. H-10 hold."
+    },
+    {
+      "id": "X02-SR03",
+      "status": "LIMITED_METADATA_ONLY",
+      "detail": "Persistent table stores session_id/owner_user_id/intent/origin_snapshot/title/archived/created_at; no persistent Focus/Candidate/Trail/Branch/Transition/ObservationState/EvidenceContext/Explore Checkpoint."
+    },
+    {
+      "id": "X02-SR04",
+      "status": "WATCH_ONLY_LIVE_ENTRY",
+      "detail": "WatchGallery starts a session and navigates with session_id; HOME has Demo/URL context only, Personal Live session create/restore absent."
+    },
+    {
+      "id": "X02-SR05",
+      "status": "IMPLEMENTED_LIMITED",
+      "detail": "ExplorePage consumes session_id and Workbench GETs Owner-only session metadata; restores intent/title/archived/createdAt/originKeys only, explicitly not Focus/Trail/Branch/Transition/Checkpoint."
+    },
+    {
+      "id": "X02-SR06",
+      "status": "DEMO_MEMORY_ONLY",
+      "detail": "Focus exists in pure exploration-model reducer but Live Workbench does not persist or restore it."
+    },
+    {
+      "id": "X02-SR07",
+      "status": "DEMO_MEMORY_ONLY",
+      "detail": "Candidate and accept/reject transitions exist in Demo reducer; no Live candidate API/table/append-only store."
+    },
+    {
+      "id": "X02-SR08",
+      "status": "DEMO_MEMORY_ONLY_H12_HOLD",
+      "detail": "Trail/back-forward exists in Demo model; no persistent Trail or Live restoration."
+    },
+    {
+      "id": "X02-SR09",
+      "status": "DEMO_MEMORY_ONLY_D03_DEFER",
+      "detail": "Branch/compare exists in Demo model; advanced multi-agent branch orchestration D-03 is DEFER; no persistent Branch schema/API."
+    },
+    {
+      "id": "X02-SR10",
+      "status": "MODEL_ONLY_NOT_PERSISTED",
+      "detail": "Transition exists only in pure reducer; no Live append-only event endpoint with event_id/idempotency_key/expected_session_version/CAS."
+    },
+    {
+      "id": "X02-SR11",
+      "status": "A_LINE_DESIGN_ONLY",
+      "detail": "EXP-023 DiscoveryRecord A-line design supplement is in B3; no B-line implementation. ObservationState is model-level only."
+    },
+    {
+      "id": "X02-SR12",
+      "status": "MODEL_ONLY_DEPENDENCY_X01_H13_G05",
+      "detail": "EvidenceContext references exist in Demo model; no persistent or per-object validated source/evidence/rights/qualification snapshot."
+    },
+    {
+      "id": "X02-SR13",
+      "status": "NOT_IMPLEMENTED_NO_SECOND_CHECKPOINT",
+      "detail": "No Explore-specific Checkpoint schema/API; B3 requires reusing G-05 authoritative Checkpoint where applicable. H-12 remains hold; do not create second Receipt/Checkpoint truth."
+    },
+    {
+      "id": "X02-SR14",
+      "status": "NOT_PERSISTED",
+      "detail": "POST /sessions/:id/query calls runResearch and returns decision/degraded/leads but does not append Trail/Transition or persist result/receipt in same session."
+    },
+    {
+      "id": "X02-SR15",
+      "status": "LIMITED_PRODUCTION_PATH_PRESENT",
+      "detail": "Owner-only /return rechecks current PublishedPointer, exact Revision, chapter and ReturnAnchor; only WATCH origin, not general internal Trail back/forward."
+    },
+    {
+      "id": "X02-SR16",
+      "status": "OWNER_ONLY_CONTINUATION_NOT_PUBLIC_SHARE",
+      "detail": "/share creates /explore?session_id; target checks owner_user_id. This is private continuation, not public/cross-user sharing."
+    },
+    {
+      "id": "X02-SR17",
+      "status": "MAPPING_EDGE_CORRECTED",
+      "detail": "EXP-009 direct X-01 timeline presentation, X-02 context for session cursor only; old direct X-02 edge claim is stale."
+    },
+    {
+      "id": "X02-SR18",
+      "status": "CROSS_CUTTING_SHARED",
+      "detail": "EXP-031 X-02 session invalidation slice only; full capability is WP-G5-05 cross-cutting."
+    }
+  ],
+  "findings": [
+    {
+      "id": "X02-FINAL-01",
+      "type": "H12_PERSISTENCE_HOLD",
+      "status": "CONFIRMED_HOLD",
+      "detail": "Live Explore has no persistent Focus/Candidate/Trail/Branch/Transition/ObservationState/EvidenceContext; only Owner-scoped session metadata and WATCH origin snapshot persist. Demo reducer state is not Live persistence."
+    },
+    {
+      "id": "X02-FINAL-02",
+      "type": "LIMITED_POSITIVE_LIVE_PATH",
+      "status": "PRODUCTION_VERIFIED_LIMITED",
+      "detail": "WATCH→EXP creates Owner session with exact Work/Revision/chapter/ReturnAnchor and idempotency; ExplorePage consumes session_id and Workbench restores metadata only. Batch19 16/16 is this narrow handoff/return path, not full exploration state."
+    },
+    {
+      "id": "X02-FINAL-03",
+      "type": "ENTRY_COVERAGE",
+      "status": "PARTIAL",
+      "detail": "Only WATCH live entry is verified; HOME and Personal Live session entry/restore not connected."
+    },
+    {
+      "id": "X02-FINAL-04",
+      "type": "H10_DATABASE_BOUNDARY",
+      "status": "NOT_VERIFIED",
+      "detail": "App-level Owner checks exist; historical database snapshot showed RLS enabled with zero policies and FORCE false, while current application connection role/GRANT is unknown. No fresh Supabase read in this review."
+    },
+    {
+      "id": "X02-FINAL-05",
+      "type": "QUERY_RESULT_PERSISTENCE",
+      "status": "CONFIRMED_NOT_PERSISTED",
+      "detail": "Session query returns runResearch result but does not append transition, trail, research result or receipt into same ExploreSession."
+    },
+    {
+      "id": "X02-FINAL-06",
+      "type": "MAPPING_EDGE_CORRECTION",
+      "status": "CONFIRMED",
+      "detail": "EXP-009 belongs direct X-01 and context X-02; EXP-024 is class7 no direct edge/WP. Current 308×40 crosswalk and capability adjudications supersede stale X-02 audit edge claims."
+    },
+    {
+      "id": "X02-FINAL-07",
+      "type": "CROSS_CUTTING_INVALIDATION",
+      "status": "NOT_VERIFIED",
+      "detail": "EXP-031 is shared; X-02 session invalidation does not prove producer/gate/other consumer propagation or preservation of unaffected valid results."
+    },
+    {
+      "id": "X02-FINAL-08",
+      "type": "STALE_METADATA_RESTORE_CONCLUSION",
+      "status": "CORRECTED",
+      "detail": "EXP-032 current code consumes session_id and restores Owner-only metadata; old statement that it does not consume session_id is stale. Full session state remains H12 hold."
+    }
+  ],
+  "production_evidence": {
+    "batch15": {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "result": "18/18 Owner-only metadata checks; own session 200; anonymous 401; other owner 403; no Focus/Trail/Branch/Checkpoint restore."
+    },
+    "batch19": {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "result": "16/16 narrow WATCH→EXP origin snapshot, exact Revision/chapter/ReturnAnchor verification, idempotency and return; not general Explore session state."
+    },
+    "database": {
+      "historical": "X-03 first-pass snapshot recorded explore_sessions 3 rows, RLS enabled, 0 policies, FORCE=false; mohen_app_runtime lacked grants. Actual current app DATABASE_URL role/GRANT is NOT_VERIFIED; no fresh Supabase query in this review."
+    },
+    "limits": [
+      "No new browser, SQL or production query in this review.",
+      "No Live Focus/Candidate/Trail/Branch/Transition/ObservationState/EvidenceContext persistence proof.",
+      "No HOME/Personal Live session start proof.",
+      "No same ExploreSession query-result/Receipt persistence proof."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "B3 X-02 persistence/event/state contracts exist; EXP-023 A-line design supplement is complete, but B-line physical implementation is not released. No new D gap confirmed.",
+    "engineering": "Owner-only metadata restore and WATCH handoff are implemented; full Live exploration state and query result persistence remain unimplemented under H-12/H-10 gates. Do not classify held/unreleased work as an unauthorized engineering omission.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue X-03 Mapping independent terminal review. Preserve H-10/H-12, correct EXP-009 to X-01 direct and EXP-024 as class7 context-only; do not initiate Batch-20."
+}
