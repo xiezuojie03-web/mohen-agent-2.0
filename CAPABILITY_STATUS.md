@@ -168,3 +168,6 @@
 
 
 - **A16 ADM-029（2026-12-26，main `afeb410e`）：** V1.124 §10.6.215；244/308（235详细、9待补叙述、64待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。四类队列设计完整；Agent当前错误纳入32条过期委托（其中4条REVOKED控制），独立队列45个候选中33个无匹配有效ReviewerBinding；sourceTables展示与实际SQL不一致；任务只列最近8条，缺完整字段/筛选/分页；治理动作缺expected_version/evidence_refs，DB不校验版本冲突。当前生产投影Agent101（有效委托纠正后69）、Owner13、Independent92、Risk38。直接Mapping A-01，依赖G-04/G-05；WP主责NOT_VERIFIED。下一ADM-031。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-029-20261226.json`。
+
+
+- **A16 ADM-031（2026-12-26，main `6f9f12ba`）：** V1.125 §10.6.216；245/308（236详细、9待补叙述、63待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。设计分离完整；正式Studio的ReviewerDecision与Operator发布虽分别执行且重验G5/rights，但数据库决策函数未强制G5 Gate signer与Reviewer/Publisher不同主体。当前10条历史snapshot和5条当前Studio指针未发现Gate signer碰撞；普通Reviewer/Publisher同人按SECURITY §14.3可允许并分别留痕，不计违规。正式审核记录将Reviewer actor存入operator_id/editorial_operator，审计角色语义不清。直接Mapping A-03、C-04；WP主责NOT_VERIFIED。下一ADM-001。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-031-20261226.json`。
