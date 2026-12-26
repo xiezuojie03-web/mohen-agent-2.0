@@ -1,0 +1,128 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-003",
+  "capability_name": "对话面板形态控制",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "475667139c0c6c612e24e6893ba2252b35c97665",
+  "classification": "1 设计依据完整",
+  "verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_MODE_CONTROLS; CROSS_SESSION_UI_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_NO_IMPLEMENTATION_GAP_FOUND_IN_REVIEWED_PANEL_MODE_CONTROLS",
+    "E2E_NOT_VERIFIED",
+    "CROSS_SESSION_DOCK_WIDTH_PREFERENCE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "result": "COMPLETE_FOR_MOH-003_SCOPE",
+    "sources": [
+      "B3 V1.73 §11.2 and stable clause B3-CL-UX-001",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4 and §2.2",
+      "EXPERIENCE_CONTRACT uiPreferences",
+      "host-state.ts"
+    ],
+    "findings": [
+      "Presentation, interaction and task state are independent axes; hiding/collapsing/muting the panel cannot alter real task state.",
+      "Docked/Overlay behavior, supported workfaces, responsive fallback, panel width range, visibility state and user control boundaries are specified.",
+      "The current implementation matches the reviewed behavior. No design or source-code defect is established for MOH-003.",
+      "Account-level preferences currently persist audioMuted/proactiveHintsEnabled; Dock mode and dock width remain root-provider session state. Cross-session persistence is explicitly NOT_VERIFIED and is not assumed to be a defect in this capability without a stricter applicable requirement."
+    ]
+  },
+  "implementation_review": [
+    {
+      "id": "I-MOH003-01",
+      "layer": "FE",
+      "finding": "MohenHostProvider keeps presentation and dockWidth state at the root provider. presentation defaults to overlay; first open on supported workfaces (EXP/Studio/WATCH) auto-docks on wide viewport (>=1100px) unless user has manually selected a mode. Home/Admin/Personal remain low-interference overlay."
+    },
+    {
+      "id": "I-MOH003-02",
+      "layer": "FE",
+      "finding": "setPresentationMode prevents docked mode below 1100px; responsive effect degrades docked to overlay when viewport narrows. setDockWidth clamps width to 320-520px; default is 400px. The Host renders Dock toggle only on supported workfaces and renders width slider only while docked."
+    },
+    {
+      "id": "I-MOH003-03",
+      "layer": "STATE",
+      "finding": "computeMohenVisibleState prioritizes user-open state (OPEN or COLLABORATING), then derives visible state from TaskReceipt, then QUIET/HINT. Panel presentation does not mutate task state; mute only controls audio and autoHint does not block user-initiated tasks."
+    },
+    {
+      "id": "I-MOH003-04",
+      "layer": "PREFERENCE",
+      "finding": "Account preference API is consumed for audioMuted and proactiveHintsEnabled. Dock mode and dockWidth are local root-provider state and survive SPA route navigation but reset on a full reload. Current evidence does not establish a failed required cross-session persistence behavior; preserve the existing NOT_VERIFIED limitation."
+    }
+  ],
+  "test_review": {
+    "e2e_spec": "tests/e2e/stc01-global-shell.spec.ts",
+    "specified_checks": [
+      "Desktop EXP docked layout and actual stage width reduction",
+      "Docked-to-overlay user toggle",
+      "Home low-interference overlay and panel width/height",
+      "Mobile overlay with dock toggle hidden"
+    ],
+    "execution_state": "NOT_VERIFIED",
+    "ci_state": "Playwright --list only; no browser execution logs. The test specification is present but does not prove runtime behavior."
+  },
+  "scope_exclusions": [
+    "MOH-003 covers panel presentation mode and visible-state controls; account preference management is separately owned by MOH-005/PD-03.",
+    "Do not infer that panel mode/width must be account-persisted solely from the generic uiPreferences snapshot field; preserve explicit NOT_VERIFIED until an applicable acceptance contract and real restore test resolve it.",
+    "No backend/data defect is asserted. Live Agent Runtime is not part of this capability."
+  ],
+  "mapping_reconciliation": {
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "G-04"
+    ],
+    "context_or_dependency_edges": [
+      "G-06"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "source_evidence": {
+    "code_locations": [
+      "apps/web/app/components/MohenHost.tsx:95-175",
+      "apps/web/app/lib/mohen/host-context.tsx:185-215,260-430,430-500",
+      "apps/web/app/lib/mohen/host-state.ts:1-90",
+      "apps/web/app/lib/mohen/preferences.ts:1-100"
+    ],
+    "design_locations": [
+      "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §1.4/§2.2",
+      "specs/EXPERIENCE_CONTRACT.md uiPreferences",
+      "B3 V1.73 §11.2; B3-CL-UX-001"
+    ],
+    "test_locations": [
+      "tests/e2e/stc01-global-shell.spec.ts:250-340"
+    ],
+    "preference_boundary": "/api/personal/preferences currently persists audioMuted/proactiveHintsEnabled and promptTypes; it does not persist dockMode or dockWidth. Host consumes account-level audio/hint preferences, while presentation/dockWidth are local root-provider state."
+  },
+  "user_journey_impact": [
+    "On EXP/Studio/WATCH desktop, opening the panel defaults to docked collaboration; user can switch to overlay and adjust width 320-520px.",
+    "On Home/Admin/Personal and on mobile, the panel stays low-interference overlay; dock control is not offered where unsupported.",
+    "Collapsing, muting or disabling proactive hints does not change TaskReceipt/task execution state; user can still initiate work.",
+    "The mode/width state persists during SPA route navigation but is not confirmed across full browser sessions; actual browser tests have not run."
+  ],
+  "disposition": {
+    "design": "INHERIT_COMPLETE; no new panel-mode design required.",
+    "engineering": "No implementation remediation established from reviewed source. Retain cross-session dock/width persistence and real browser E2E as explicit unverified conditions.",
+    "acceptance": [
+      "Run the existing desktop dock/overlay, Home overlay, and mobile fallback E2E in a real browser.",
+      "Verify the three presentation axes remain independent of TaskReceipt state and mute/autoHint behavior.",
+      "Verify docked mode only on EXP/Studio/WATCH wide viewport, width 320-520px and default 400px, with stage layout yielding space.",
+      "Determine through the existing experience-snapshot contract whether dock mode/width must survive full reload; do not infer from the audio/hint account preference store."
+    ],
+    "constraints": [
+      "No new task or code change authorized by this audit.",
+      "No new preference schema or persistence migration.",
+      "Do not convert presentation controls into task-state controls."
+    ]
+  },
+  "limitations": [
+    "No browser execution logs; E2E remains NOT_VERIFIED.",
+    "Dock mode and width are not persisted in the account preference API; cross-session preference behavior remains NOT_VERIFIED.",
+    "No unique WP owner is established; retain NOT_VERIFIED.",
+    "Historical G229 G_HOLD and A-G unresolved states remain unchanged."
+  ],
+  "next_capability": "MOH-004"
+}

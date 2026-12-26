@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "00fc78d3bf5d5400cf87c93214f44870c9f0331c",
+  "source_head": "475667139c0c6c612e24e6893ba2252b35c97665",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 55,
+    "remaining_capabilities": 54,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 135,
-    "total_adjudicated_count_reported": 253,
-    "total_adjudicated_with_retrievable_detailed_decision": 244,
-    "next_capability_id": "MOH-003",
+    "a16_new_root_cause_adjudications": 136,
+    "total_adjudicated_count_reported": 254,
+    "total_adjudicated_with_retrievable_detailed_decision": 245,
+    "next_capability_id": "MOH-004",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7487,11 +7487,43 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "1 设计依据完整",
       "current_strategy_design_gap": "QUIET/HINT/OPEN/COLLABORATING等呈现/交互状态独立；Dock/Overlay/折叠/可见状态和用户控制边界明确。",
-      "current_strategy_code_locator": "NO_DESIGN_GAP; ENGINEERING_AND_PRODUCTION_STATUS_INHERITED_SEPARATELY"
+      "current_strategy_code_locator": "NO_DESIGN_GAP; ENGINEERING_AND_PRODUCTION_STATUS_INHERITED_SEPARATELY",
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-04"
+        ],
+        "candidate_mapping_ids": [],
+        "context_dependency_ids": [
+          "G-06"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+        "reason": "V1.73 crosswalk confirms MOH-003 direct G-04 and contextual G-06."
+      },
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED_WITH_LIMITATIONS",
+        "verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_MODE_CONTROLS; CROSS_SESSION_UI_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+        "root_cause_type": [
+          "D_DESIGN_BASIS_COMPLETE",
+          "E_NO_IMPLEMENTATION_GAP_FOUND_IN_REVIEWED_PANEL_MODE_CONTROLS",
+          "E2E_NOT_VERIFIED",
+          "CROSS_SESSION_DOCK_WIDTH_PREFERENCE_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-003-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-04"
+        ],
+        "context_edges": [
+          "G-06"
+        ],
+        "adjudicated_at": "2026-12-26"
+      }
     },
     {
       "order": 246,
@@ -8407,7 +8439,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-003",
     "MOH-004",
     "MOH-005",
     "MOH-007",

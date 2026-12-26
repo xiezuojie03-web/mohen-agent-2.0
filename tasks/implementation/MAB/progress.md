@@ -2725,3 +2725,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 MOH-001（2026-12-26，审计起点main HEAD 00fc78d3bf5d5400cf87c93214f44870c9f0331c）：** 按308母表order 244完成全局在场根因裁定。根布局唯一Host和六工作面路径/Adapter声明已存在；StudioWorkbench、AdminWorkbench注册Adapter时没有cleanup，且registerWorkfaceAdapterIfAbsent遇同ID直接return不替换旧实例，路由重入后可能残留旧Project/WorkRevision/治理任务上下文；host-context会将activeContext用于Live任务ContextEnvelope。STC-01只测5条路由，缺Personal/Admin宿主与Studio/Admin重入；CI只Playwright --list，不运行浏览器。设计完整，第5类。Live Runtime不属于MOH-001。Mapping G-04直接，G-05上下文；WP主责NOT_VERIFIED。未改代码。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-001-20261226.json；综合报告V1.133 §10.6.224。累计253/308（244详细、9待补、55待裁定）；下一MOH-003（order 245）。
+
+
+- **A16 MOH-003（2026-12-26，审计起点main HEAD 475667139c0c6c612e24e6893ba2252b35c97665）：** 按308母表order 245完成对话面板形态控制根因裁定。当前Dock/Overlay/折叠/移动降级/320—520px宽度控制与B3 V1.73和产品体验合同一致；呈现/交互/任务三轴独立。账号偏好API持久化音频静音与主动提示，Dock/宽度为根Provider会话状态，跨完整会话偏好保持NOT_VERIFIED，不推断为缺陷。STC-01已有桌面Dock、Home浮层、移动端断言，但CI仅Playwright --list，真实浏览器未运行。未发现明确D/E实现缺陷，保留第1类，不新增施工任务。Mapping G-04直接、G-06上下文；WP主责NOT_VERIFIED。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-003-20261226.json；综合报告V1.134 §10.6.225。累计254/308（245详细、9待补、54待裁定）；下一MOH-004（order 246）。
