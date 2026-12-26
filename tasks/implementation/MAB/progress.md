@@ -2873,3 +2873,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.161（2026-12-26，main a4e49ced410565e25a936d6ff9471f441058ee8c）：** Batch-07两WP终核；同Root D03/G3 D04/G4独立真实Gate，但Studio L3/L4项目候选0、I09未接；受限Provider H1/H2/H3与四面板生产失败/成功并存，D1—D7/限制传递/认识绑定未闭。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch07-20261226.json`；308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核17/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-08。
+
+
+- **A16 V1.162（2026-12-26，WP-G1-08独立终核）：** PARTIAL_WITH_FINDINGS；原MAB依据READY_WITH_LIMITATIONS。当前main修订历史GET已存在（旧缺失结论过时），但WATCH Studio分支与Admin已裁决列表仍从Studio封套读取正文；生产8条封套中3条精确关联、5条unbound，7条指针中1条为Studio指针。未运行浏览器/CI/Provider，Migration Ledger本轮未重查。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-08-20261226.json`。下一WP-G1-10。
