@@ -1,0 +1,233 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audited_at": "2026-12-26",
+  "source_head": "ef7d518c74030661094588f9949948b758007c2a",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS",
+  "capability_id": "STD-005",
+  "capability_name": "项目资料抽屉",
+  "verdict": "HISTORICAL_DESIGN_LOCATOR_GAP_CLOSED_DRAWER_LIVE_PARTIAL",
+  "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+  "user_behavior": "用户在当前单舞台按需打开资料抽屉，查看本人项目来源、精确Revision、证据、权利和13类资产。",
+  "design_basis": "正式G1覆盖报告§7明确B3 V1.46已补能力级定位§3.3/11.5.10 S07/11.5.11.1—.2，不新WP，STC03/06既有责任；WP-G1-07承接R12等共享资产浏览。不得恢复早期设计未核说法。",
+  "engineering": [
+    "Workbench L1117—1152调用assets browse/references及L2476按需读取，Batch12真实Owner Studio asset browse正向范围有限；旧13类仅4种资产的历史统计不代替当前全量。Batch06 D00—G2及Batch07真实生产候选L3/L4仍0；抽屉13类真资产、每类历史/use-event、全部合法来源逐条回读未证。"
+  ],
+  "wp_mapping": {
+    "primary_wp": "NO_NEW_TASK_B3_BASIS_CORRECTED_SHARED_G1_07",
+    "direct_formal40_mapping_ids": [
+      "S-03"
+    ],
+    "context_dependency_ids": [
+      "S-02"
+    ]
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md",
+      "blob_sha": "f2de46aa0eefb34f82cc5028f2e9a4bbea5d7fa9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04本阶段必做事项复核与第四批闭环报告_20261220_V0.1.md",
+      "blob_sha": "963cb840fbf7ffbc954746d1f75eaccb5b5292f3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "d0e4119a021c6508d7b1dec443885b7210e27708"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-01-20261225.json",
+      "blob_sha": "3e689d67f0673f5a9f378a947bbfe07c2f5e44cc"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-02-20261225.json",
+      "blob_sha": "9120a7a8d4262e1e512b80b648ee634822927b23"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+      "blob_sha": "7c82c54c9dacc4037943ee5f1e9319057da55747"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-03-20261225.json",
+      "blob_sha": "17f5db14b440ea03b11e82faf65f1e428449a952"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json",
+      "blob_sha": "475c35352dce3447aca3300b425c456cbfe5818a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json",
+      "blob_sha": "f9b992500f9c66f9a950929d1aed4eed3cf207a3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/studio/page.tsx",
+      "blob_sha": "2f6e4a0365518cb4661d5fb46aec7f83648f329b"
+    },
+    {
+      "path": "specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md",
+      "blob_sha": "e3a64d198ff9d889ec38b94bbceccc31da84d7f7"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678"
+    },
+    {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/pause/route.ts",
+      "blob_sha": "251230b5a3f61d000e8f085909f07385bf05efb8"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/stop/route.ts",
+      "blob_sha": "f9e47a08aebf2d835896b8a8a170a89ab6b4ab0e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json",
+      "blob_sha": "9629f11eb8682859359d3748c2ad4d04ebea7181"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json",
+      "blob_sha": "e4ddf42f4a810c2d87a72ea344960e00cfd7f095"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-02-20261225.json",
+      "blob_sha": "f887580f0df0c6747e50593b8f525a3a5a26e5ed"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "81346f7814891d84fffb300550ba90c2ae5f0426"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+      "blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+      "blob_sha": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "apps/web/app/api/studio/projects/route.ts",
+      "blob_sha": "fce4a26173e52de66e541057a7b6666435311e27"
+    },
+    {
+      "path": "apps/web/app/api/studio/knowledge-read/route.ts",
+      "blob_sha": "5644f93237d6683d6cf92f140ea009efea35f4e9"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/studio-knowledge-read.ts",
+      "blob_sha": "342758c88e7e51a42927093e7d048aeb97cbc4be"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve-formal.ts",
+      "blob_sha": "d9e4c91f0a48cf402bcfa62e482323b0539828aa"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/knowledge-routing.mjs",
+      "blob_sha": "6346fdbe4eff2c7fe858903acb98421954e395fc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+    },
+    {
+      "path": "packages/agent-runtime/src/llm.ts",
+      "blob_sha": "a23eca35b3a4372a8f8e2a53ff0babf7f6867441"
+    },
+    {
+      "path": "apps/web/lib/studio/tool-ledger.ts",
+      "blob_sha": "78ad4ea758ef6690de5afe0ae7dce04cb2ab3e05"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "49696500371c08473e07f5aa25b52e02d47eac58"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "74f41fc4c9038973331c192052d480e37c185228"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-019-20261226.json",
+      "blob_sha": "c39a6bc5f0d2bddc8a1380dc8a22dcf7912a8642"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段独立验收_308项能力第二阶段施工衔接矩阵_20261219_V0.8.csv",
+      "blob_sha": "f082542c269de97489dd690a021865d866ec5b80"
+    }
+  ],
+  "production": {
+    "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+  },
+  "D_E": {
+    "design": "正式G1覆盖报告§7明确B3 V1.46已补能力级定位§3.3/11.5.10 S07/11.5.11.1—.2，不新WP，STC03/06既有责任；WP-G1-07承接R12等共享资产浏览。不得恢复早期设计未核说法。",
+    "engineering": [
+      "Workbench L1117—1152调用assets browse/references及L2476按需读取，Batch12真实Owner Studio asset browse正向范围有限；旧13类仅4种资产的历史统计不代替当前全量。Batch06 D00—G2及Batch07真实生产候选L3/L4仍0；抽屉13类真资产、每类历史/use-event、全部合法来源逐条回读未证。"
+    ],
+    "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+  }
+}

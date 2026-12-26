@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 293,
-    "capabilities_with_at_least_one_direct_edge": 285,
+    "current_relationship_decisions": 291,
+    "capabilities_with_at_least_one_direct_edge": 283,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -95,18 +95,20 @@
       "EXP-026",
       "PER-025",
       "PER-019",
-      "PER-020"
+      "PER-020",
+      "STD-009",
+      "STD-010"
     ],
-    "direct_mapping_edges": 369,
-    "context_or_dependency_edges": 423,
+    "direct_mapping_edges": 366,
+    "context_or_dependency_edges": 426,
     "direct_edge_capability_distribution": {
-      "0": 23,
-      "1": 215,
-      "2": 58,
+      "0": 25,
+      "1": 214,
+      "2": 57,
       "3": 10,
       "4": 2
     },
-    "multi_direct_capability_rows": 70,
+    "multi_direct_capability_rows": 69,
     "mappings_in_current_b3": 40,
     "mappings_with_at_least_one_direct_capability": 40,
     "mappings_with_zero_direct_capability": [],
@@ -584,7 +586,6 @@
         "STD-D07",
         "STD-005",
         "STD-007",
-        "STD-009",
         "STD-R01",
         "STD-R03",
         "STD-R04",
@@ -644,6 +645,7 @@
         "STD-C02",
         "STD-D05",
         "STD-R05",
+        "STD-009",
         "STD-010",
         "STD-B03",
         "ADM-013",
@@ -660,8 +662,8 @@
         "XWK-018",
         "XWK-020"
       ],
-      "direct_count": 65,
-      "context_or_dependency_count": 40,
+      "direct_count": 64,
+      "context_or_dependency_count": 41,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -686,7 +688,6 @@
         "STD-D04",
         "STD-D06",
         "STD-D07",
-        "STD-009",
         "STD-C06",
         "STD-C09",
         "STD-C13",
@@ -697,14 +698,15 @@
       "context_or_dependency_capability_ids": [
         "KNO-020",
         "KNO-021",
+        "STD-009",
         "STD-B05",
         "STD-R16",
         "ADM-007",
         "GAT-009",
         "AST-015"
       ],
-      "direct_count": 25,
-      "context_or_dependency_count": 7,
+      "direct_count": 24,
+      "context_or_dependency_count": 8,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -1103,7 +1105,6 @@
       "title": "六工作面↔唯一墨痕",
       "direct_capability_ids": [
         "GL-003",
-        "STD-010",
         "MOH-013",
         "XWK-004",
         "XWK-007",
@@ -1115,6 +1116,7 @@
         "EXP-027",
         "PER-025",
         "PER-011",
+        "STD-010",
         "MOH-008",
         "MOH-014",
         "MOH-019",
@@ -1122,8 +1124,8 @@
         "XWK-019",
         "XWK-013"
       ],
-      "direct_count": 6,
-      "context_or_dependency_count": 11,
+      "direct_count": 5,
+      "context_or_dependency_count": 12,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -4035,9 +4037,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "M5-02 owns the single Agent+Provider dual-subject collaboration; S-03 owns the research task context and G-05 the ContextEnvelope/Receipt contract.",
+      "basis": "M5-02专业双主体合同、S03任务与G05回执为依赖；策略第5类，G1 32项范围未列R05、WP精确承接待核，不能用WP-G1-02导演或WP-G4-04 Host包替代研究协作。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-C01",
@@ -4171,9 +4173,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-01 owns Studio project-entry journey; S-02 owns Project/Owner/Membership identity and scope.",
+      "basis": "B3 S01、§11.5.11.3 A；策略第1类；G1 32未将STD001单设WP，WP-G1-03承接B01/B04/B06而非STD001独立施工。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-002",
@@ -4187,9 +4189,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-02 owns Project/Root/Membership context; S-01 presents it in the Studio journey and G-05 carries minimal authorized ContextEnvelope.",
+      "basis": "G1 32明确继承无新任务；B3 S02、S01/G05依赖；不另设WP。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-005",
@@ -4202,9 +4204,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns source/material/asset shelf and 13 asset types; S-02 provides Project/Owner scope.",
+      "basis": "正式G1覆盖报告§7明确B3 V1.46已补能力级定位§3.3/11.5.10 S07/11.5.11.1—.2，不新WP，STC03/06既有责任；WP-G1-07承接R12等共享资产浏览。不得恢复早期设计未核说法。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-006",
@@ -4235,41 +4237,47 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research task/asset progress; S-02 scopes Project/Owner; G-05 supplies shared status/Receipt presentation.",
+      "basis": "B3 V1.73 §11.5.11.3 B/4/7已规定真实事件/状态、U1接受边界与独立Gate；原第4类缺口已具体补充，WP-G1-04是STD008/DLG008、WP-G1-06是R01/R14，STD007独立WP承接仍待核。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-009",
       "capability_name": "研究与作品双输出",
-      "direct_edges": [
-        "S-03",
-        "S-04"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "S-03",
+        "S-04",
         "M5-01"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns research assets, S-04 owns authored WorkRevision, and M5-01 is the single D/L/G-to-publication chain; two outputs must not create two projects.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "NOT_VERIFIED_DIRECT_EDGE_CLASS7_SCOPE",
+      "edge_kind": "NOT_VERIFIED",
+      "basis": "B3 S03/S04/M503和五阶段、Studio/KALC研究资产与WorkRevision分开，策略第7类能力级关系/运行证据待核；G1 32无STD009直接WP，当前S03/S04专业职责为上下文、不推定能力级边。",
+      "candidate_mapping_ids": [
+        "S-03",
+        "S-04",
+        "M5-01"
+      ],
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-010",
       "capability_name": "项目跨工作面交接",
-      "direct_edges": [
-        "C-06"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
+        "C-06",
         "S-02",
         "S-03"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "C-06 owns cross-workface unique Host/ContextEnvelope integration; S-02 supplies Project/Root/Membership and S-03 the research object/source context. Directional per-workface journeys remain separate.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "NOT_VERIFIED_DIRECT_EDGE_CLASS7_SCOPE",
+      "edge_kind": "NOT_VERIFIED",
+      "basis": "策略第7类，C06全局Host/Envelope与B3 S02/S03项目任务合同一般支撑；G1 32未列独立责任，撤回语义推定C06 direct。",
+      "candidate_mapping_ids": [
+        "C-06",
+        "S-02",
+        "S-03"
+      ],
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-B01",
@@ -4375,9 +4383,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns Studio research retrieval and Asset/SourceRef workflow; M5-01 supplies D/L/G knowledge chain and M5-02 Agent retrieval.",
+      "basis": "WP-G1-06主项明确R01/R14；B3 §11.5.11.3/4/7，不创建任务、不触发D00、不调用Provider，不推断全库覆盖。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-R02",
@@ -4389,9 +4397,9 @@
       "context_or_dependency_edges": [],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "Current S-02 mapping owns Project/Owner/Membership and project child-object scope; AUTH-02 provides the cross-cutting private-schema/RLS/GRANT security boundary. Both are direct responsibility edges for project-authorized research read.",
+      "basis": "B3 S02/§11.5/SECURITY，AUTH02共享安全；WP-G1-06明示排除R02，G1 32未列独立WP；保留S02/AUTH02专业责任并登记直接施工承接待核。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-R03",
@@ -4421,9 +4429,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns ResearchTask/plan decomposition and execution; M5-02 Agent planning and S-02 Project scope are dependencies.",
+      "basis": "策略第5类，B3五阶段、Brief/ResearchTask/Agent合同；G1 32未列R04，WP-G1-03只B01/B04/B06；不把结构化委托当完整计划。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-R06",
@@ -4437,9 +4445,9 @@
       ],
       "status": "CURRENT_EDGE_RECONFIRMED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "S-03 owns ResearchTask state/checkpoint; G-05 provides Receipt/Checkpoint transport and S-02 Project/Owner scope.",
+      "basis": "B3 S03/§11.5.11.3/4/7；WP-G1-04只STD008/DLG008及R15切片；R06精确施工承接未列，不把暂停控制扩张为整个状态管理。",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "current_v173_G1_scope_root_cause_reconciliation"
     },
     {
       "capability_id": "STD-R07",
@@ -6188,6 +6196,24 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
+    "version": "V1.96",
+    "source_head": "ef7d518c74030661094588f9949948b758007c2a",
+    "scope": [
+      "STD-R05",
+      "STD-001",
+      "STD-002",
+      "STD-005",
+      "STD-007",
+      "STD-009",
+      "STD-010",
+      "STD-R01",
+      "STD-R02",
+      "STD-R04",
+      "STD-R06"
+    ],
+    "reason": "STD009/010第7类无已核直接WP责任，撤回语义推定直接边。STD005 G1正式范围已补设计并不新建WP，保留当前S03专业边。"
+  },
+  "previous_current_correction": {
     "version": "V1.95",
     "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
     "scope": [
@@ -6205,23 +6231,6 @@
       "STD-I10"
     ],
     "reason": "STD008正式WP-G1-04任务控制由S03直接负责，S02 Owner/ACTIVE为上下文；7个第5类认识能力的精确WP承接待核，保留现有Mapping专业切片，不冒充WP确认。"
-  },
-  "previous_current_correction": {
-    "version": "V1.94",
-    "source_head": "78a2f65133781fe7f46f25fa718948257589863f",
-    "scope": [
-      "PER-001",
-      "PER-002",
-      "PER-003",
-      "PER-017",
-      "PER-021",
-      "PER-023",
-      "PER-024",
-      "PER-018",
-      "PER-019",
-      "PER-020"
-    ],
-    "reason": "PER019/020分类7不产生Mapping，撤回P03推定直接边。"
   },
   "prior_corrections": [
     {
@@ -6320,6 +6329,23 @@
         "PER-025"
       ],
       "reason": "PER025正式第7类不产生新Mapping，撤回直接边；PER022无直接Mapping但有WP-G6-06且设计已OWNER_ACCEPTED。"
+    },
+    {
+      "version": "V1.94",
+      "source_head": "78a2f65133781fe7f46f25fa718948257589863f",
+      "scope": [
+        "PER-001",
+        "PER-002",
+        "PER-003",
+        "PER-017",
+        "PER-021",
+        "PER-023",
+        "PER-024",
+        "PER-018",
+        "PER-019",
+        "PER-020"
+      ],
+      "reason": "PER019/020分类7不产生Mapping，撤回P03推定直接边。"
     }
   ]
 }

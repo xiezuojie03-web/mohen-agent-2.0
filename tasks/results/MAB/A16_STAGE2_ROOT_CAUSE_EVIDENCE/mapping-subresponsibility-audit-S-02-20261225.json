@@ -140,5 +140,35 @@
     ],
     "crosswalk_blob": "4451ab07b81bcf032a8d26201576cf00be02afeb",
     "verdict": "prior acceptance unchanged; 7 class5 capability-level WP scope unverified; STD008 direct S03"
+  },
+  "a16_v196_capability_followon": {
+    "source_head": "ef7d518c74030661094588f9949948b758007c2a",
+    "scope": [
+      "STD-R05",
+      "STD-001",
+      "STD-002",
+      "STD-005",
+      "STD-007",
+      "STD-009",
+      "STD-010",
+      "STD-R01",
+      "STD-R02",
+      "STD-R04",
+      "STD-R06"
+    ],
+    "direct_current": [
+      "STD-002",
+      "STD-R02"
+    ],
+    "context_current": [
+      "STD-001",
+      "STD-005",
+      "STD-007",
+      "STD-010",
+      "STD-R04",
+      "STD-R06"
+    ],
+    "crosswalk_blob": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "verdict": "prior Mapping acceptance unchanged; STD-R05 local_only correction: source discovery uses field, understand and polish not gated; STD009/010 class7 direct scope unverified"
   }
 }
