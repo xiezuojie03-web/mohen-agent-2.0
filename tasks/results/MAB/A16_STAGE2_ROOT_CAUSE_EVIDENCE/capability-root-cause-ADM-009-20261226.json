@@ -1,0 +1,194 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-009",
+  "capability_name": "公开目录管理",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "59226aa410c7717530640ac9bc2955c55b1e8dc7",
+  "verdict": "PARTIAL_IMPLEMENTATION_WITH_WATCH_CONSUMER_QUALIFICATION_BOUNDARY_GAP_AND_PRODUCTION_E2E_HOLD",
+  "root_cause_type": "ENGINEERING_QUALIFICATION_CONSUMER_BOUNDARY_GAP",
+  "scope_correction": "ADM-009 is the Admin-side public-catalog management capability. It is not identical to WATCH's public-facing catalog consumption (W-01). A-01 is the direct Mapping; A-02 and W-01 are context/dependency edges. The previous interim interpretation that treated ADM-009 itself as the WATCH gallery was incorrect and is corrected here.",
+  "user_task": "An authorized Operator must be able to inspect the currently published catalog, distinguish current eligibility and blockers, open the exact published WorkRevision in WATCH only when the WATCH consumer qualification and rights permit it, and withdraw a publication so the pointer and subsequent public consumption are removed. Scheduled publication and withdrawal history must not be presented as functional if their data sources are not connected.",
+  "design_basis": {
+    "status": "SUFFICIENT_FOR_CORE_PUBLISH_POINTER_AND_CONSUMER_BOUNDARIES; ADMIN_CATALOG_DETAIL_REMAINS_PARTIALLY_SPECIFIED",
+    "sources": [
+      "B3 V1.73 §3.4 A-01—A-04: Admin workspace and governance responsibilities.",
+      "B3 V1.73 §3.6 W-01 and §11.8.4—§11.8.6: current PublishedPointer, exact WorkRevision, G5 consumer/purpose/scope, rights and withdrawal requirements.",
+      "B3 V1.73 §11.6.6: GET /api/admin/publications, POST /api/admin/publications/{id}/unpublish and POST /api/works/{id}/publish; C-04 real Operator session plus real published work remains NOT_RUN until actually verified.",
+      "B3 V1.73 §11.8.5: Live directory uses /api/works/published and listWatchEligible; no Demo fallback."
+    ],
+    "conclusion": "The core rule that publication state alone must not authorize WATCH consumption is explicit and implementation-verifiable. The exact Admin catalogue interaction specification for scheduled items and withdrawal-history browsing is not fully located in the current B3 clauses reviewed; do not infer that those views are complete."
+  },
+  "engineering_evidence": {
+    "deployed_code_parity": {
+      "production_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+      "deployed_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "latest_main": "59226aa410c7717530640ac9bc2955c55b1e8dc7",
+      "same_blob_files": [
+        {
+          "path": "apps/web/app/admin/AdminWorkbench.tsx",
+          "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+        },
+        {
+          "path": "apps/web/app/api/admin/publications/route.ts",
+          "blob_sha": "4704373c011f4c4ab3f5c9a302b7262bdc260c84"
+        },
+        {
+          "path": "apps/web/app/api/admin/publications/[id]/unpublish/route.ts",
+          "blob_sha": "efabe210e7f9c993bfb8866a9e124060cd7b2ee6"
+        },
+        {
+          "path": "apps/web/lib/publication.ts",
+          "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+        },
+        {
+          "path": "apps/web/lib/publication-watch-sql.mjs",
+          "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+        }
+      ],
+      "conclusion": "For the five relevant files, production deployment 016ff5a and current main contain identical blobs. The newer main commits after that deployment are audit/documentation commits for the files checked; do not describe the deployment as stale for this capability's application code."
+    },
+    "admin_ui": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "findings": [
+        "Operator published-list view reads /api/admin/publications; displays title, work/revision identity, publish time and qualification status; provides a WATCH link and withdraw action.",
+        "The WATCH link is rendered for every item in the published list without being gated by qualification[work_id].state.",
+        "The scheduled-publication tab explicitly says its task-list data source is not configured (NOT_RUN).",
+        "The withdrawal-history tab explicitly says its history data source is not configured; withdrawal is only available from the current published list.",
+        "A separate all-work inventory exists and shows unpublished items and pointer counts; it is not the same view as the published catalog."
+      ]
+    },
+    "admin_api": {
+      "routes": [
+        {
+          "path": "apps/web/app/api/admin/publications/route.ts",
+          "blob_sha": "4704373c011f4c4ab3f5c9a302b7262bdc260c84",
+          "finding": "GET is Operator-only and calls listPublished; POST supports explicit run_due or publishWork."
+        },
+        {
+          "path": "apps/web/app/api/admin/publications/[id]/unpublish/route.ts",
+          "blob_sha": "efabe210e7f9c993bfb8866a9e124060cd7b2ee6",
+          "finding": "POST is Operator-only and calls unpublishWork."
+        },
+        {
+          "path": "apps/web/app/api/admin/works/inventory/route.ts",
+          "blob_sha": "364d36e8ac9d87170913a3762faa7523d597590c",
+          "finding": "Operator-only read-only inventory of all works."
+        },
+        {
+          "path": "apps/web/app/api/admin/works/qualification/route.ts",
+          "blob_sha": "6a4012a360893762e3fa28a907f841335f250157",
+          "finding": "Operator-only read-only qualification summary."
+        }
+      ],
+      "conclusion": "Core list and withdraw APIs exist. UI states for scheduled items and withdrawal history are explicit placeholders, not completed management views."
+    },
+    "watch_consumer_boundary": {
+      "publication_list_path": "apps/web/lib/publication.ts:listWatchEligible",
+      "watch_sql_path": "apps/web/lib/publication-watch-sql.mjs:STUDIO_REVISION_WATCHABLE_SQL",
+      "findings": [
+        "Legacy publication rows call requireCurrentWorkConsumerQualification(..., 'watch', content), which requires a WATCH consumer context.",
+        "Studio rows instead use STUDIO_REVISION_WATCHABLE_SQL. That SQL verifies an independent current G5 PASS, artifact binding, PUBLIC snapshot, non-withdrawn pointer and display rights, but does not constrain ga.consumer='watch' or bind the qualification to a WATCH-specific purpose/scope.",
+        "The Studio SQL calls qualification_allows with the consumer/purpose/scope stored on the G5 row itself. This can accept a producer-context G5 as if it established WATCH eligibility.",
+        "Admin qualification summary uses getWorkQualificationStatus, which explicitly searches gate_audits where consumer='watch'. Therefore the same Studio work can be shown as never qualified in Admin while the WATCH list path admits it."
+      ],
+      "production_row": {
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "studio_revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "publication_id": "b84d08d2-8097-47ad-b900-e9b5f40b50aa",
+        "snapshot_scope": "PUBLIC",
+        "snapshot_revision_matches_pointer": true,
+        "snapshot_artifact_revision_matches_current_artifact_revision": true,
+        "gate_audit_id": "e4dc50c0-9710-44e7-9296-8e9ee4ef527a",
+        "gate_consumer": "producer",
+        "gate_purpose": "data-production/m5-remediation/v1",
+        "gate_result": "PASS",
+        "gate_current_valid": true,
+        "gate_decision_origin": "independent_gate",
+        "qualification_allows_for_stored_producer_context": true,
+        "display_rights_gaps": [],
+        "withdrawn": false,
+        "qualification_summary_watch_state": "never_qualified"
+      },
+      "conclusion": "A production Studio pointer has a valid producer-context G5 and no display-right gaps, but no WATCH-consumer G5 row. The Studio WATCH SQL path can nevertheless admit it because it does not enforce the requested consumer context. This is a verified engineering qualification-boundary defect, not merely missing production evidence."
+    }
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_at_utc": "2026-12-26T00:00:00Z",
+    "pointer_counts": {
+      "total": 7,
+      "legacy_publication": 6,
+      "studio": 1
+    },
+    "legacy_published_rows": [
+      {
+        "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+        "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e",
+        "status": "published",
+        "watch_g5_rows": 0
+      },
+      {
+        "work_id": "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+        "revision_id": "23c76f13-f69c-49fb-b147-ab1d426fa59c",
+        "status": "published",
+        "watch_g5_rows": 0
+      },
+      {
+        "work_id": "4e519b72-0473-4d3e-b637-8097e24f0db0",
+        "revision_id": "a9fd72bc-e757-4c3b-bde7-7de0df48c2ab",
+        "status": "published",
+        "watch_g5_rows": 0
+      },
+      {
+        "work_id": "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+        "revision_id": "825a56c9-ccb8-45fa-a0ba-c55df6b67f04",
+        "status": "published",
+        "watch_g5_rows": 0
+      },
+      {
+        "work_id": "7818d595-feee-4860-ad0a-25052df1c763",
+        "revision_id": "34c95ef1-5af4-4f78-9873-8c35dd351f3f",
+        "status": "published",
+        "watch_g5_rows": 0
+      },
+      {
+        "work_id": "cdc6212b-1410-4c4b-b08e-db32da4edffa",
+        "revision_id": "2baa5211-a21d-498f-a87d-c7627359e15d",
+        "status": "published",
+        "watch_g5_rows": 0
+      }
+    ],
+    "studio_row": "See engineering_evidence.watch_consumer_boundary.production_row.",
+    "conclusion": "The six legacy pointer revisions have no WATCH-consumer G5 audit rows. The one Studio pointer has producer-context G5 only. These database facts do not prove a successful real Operator/browser publication journey."
+  },
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_or_dependency_edges": [
+      "A-02",
+      "W-01"
+    ],
+    "wp_owner": "NOT_VERIFIED",
+    "note": "Do not attribute W-01 consumer qualification implementation to ADM-009 as sole owner. ADM-009 owns Admin-side catalog management; W-01 is the downstream consumer dependency. Exact WP subresponsibility remains unverified."
+  },
+  "root_cause": {
+    "design": "The core PublishedPointer/WorkRevision/G5 consumer-purpose-scope/rights/withdrawal rules are explicit in B3. The Admin catalog's scheduled-publication and withdrawal-history detail is not fully specified in the B3 clauses located; keep this as a bounded design-coverage question, not an assumed complete design.",
+    "engineering": "E1: the scheduled-publication and withdrawal-history UI tabs have no connected data source. E2: the Admin UI still renders a WATCH entry link without disabling it for never_qualified items. E3: the Studio listWatchEligible path does not enforce WATCH consumer-specific qualification and can admit a producer-context G5 row. E3 is cross-cutting with W-01/KNO-025 and must be assigned to the proper WP owner rather than incorrectly assigned entirely to ADM-009.",
+    "data": "Existing PublishedPointer/snapshot/withdrawal records are the authoritative publication state; do not create a second catalog. Current seven pointers comprise six legacy and one Studio. Six legacy items have no WATCH G5 rows; Studio item has producer-only G5.",
+    "production": "True Operator-authenticated browser journey for list refresh, qualification status, publish, WATCH access, withdrawal, pointer removal and post-withdrawal blocking remains NOT_VERIFIED. Runtime logs on the latest production deployment returned no request records in the queried 30-minute window; that is not proof of no usage."
+  },
+  "verdict_limits": [
+    "Do not treat Admin published-list rows as proof of WATCH eligibility.",
+    "Do not treat the producer-context G5 as a WATCH consumer G5.",
+    "Do not treat SQL-only pointer counts as a browser journey or HTTP response.",
+    "Do not change production data, Schema, RLS/GRANT, code or deployment during A16 read-only audit."
+  ],
+  "changes_made": "Independent read-only audit evidence only; no product code, database, production data, permissions, Runtime or deployment changes."
+}
