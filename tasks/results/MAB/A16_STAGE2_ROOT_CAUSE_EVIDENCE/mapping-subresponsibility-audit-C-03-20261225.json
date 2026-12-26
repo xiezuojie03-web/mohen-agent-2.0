@@ -9,13 +9,13 @@
     "current_b3_version": "V1.73",
     "classification": "ADAPT_EXTEND + ADAPT",
     "direct_capability_ids": [
-      "EXP-026",
       "WAT-012",
       "XWK-005",
       "XWK-008"
     ],
     "context_or_dependency_capability_ids": [
       "EXP-001",
+      "EXP-026",
       "EXP-027",
       "XWK-013"
     ],
@@ -83,12 +83,13 @@
     {
       "id": "EXP-026",
       "name": "EXP与WATCH交接",
-      "direct": [
+      "direct": [],
+      "context": [
         "C-03",
-        "X-03"
+        "X-03",
+        "G-05"
       ],
-      "context": [],
-      "status": "CURRENT_EDGE_RECONFIRMED"
+      "status": "NOT_VERIFIED_NO_DIRECT_EDGE_ESTABLISHED"
     },
     {
       "id": "WAT-012",
@@ -211,5 +212,25 @@
   "product_code_change": "NONE",
   "database_or_permission_change": "NONE",
   "deployment_change": "NONE",
-  "next": "Continue C-04 in B3 §6.1 order. Keep C-03 non-passing until Live EXP→WATCH is available, exact WorkRevision/Focus/Source/evidence and ReturnAnchor survive the roundtrip, G-05 ContextEnvelope/Receipt is proven, target-side stale/revoked/archived paths are independently tested, and each direct capability has a unique WP child-responsibility trace."
+  "next": "Continue C-04 in B3 §6.1 order. Keep C-03 non-passing until Live EXP→WATCH is available, exact WorkRevision/Focus/Source/evidence and ReturnAnchor survive the roundtrip, G-05 ContextEnvelope/Receipt is proven, target-side stale/revoked/archived paths are independently tested, and each direct capability has a unique WP child-responsibility trace.",
+  "a16_v192_capability_followon": {
+    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+    "scope": [
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "EXP-013",
+      "EXP-026",
+      "EXP-027"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "EXP-026",
+      "EXP-027"
+    ],
+    "verdict": "prior Mapping acceptance unchanged; formal G5 denominator and dependency corrections only"
+  }
 }

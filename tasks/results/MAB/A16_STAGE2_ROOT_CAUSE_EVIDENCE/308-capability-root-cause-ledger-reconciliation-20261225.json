@@ -58,13 +58,13 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 136,
+    "remaining_capabilities": 127,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
     "historical_54_are_root_cause_decisions": false,
-    "current_v173_relationship_decisions": 298,
-    "current_v173_relationship_decisions_pending": 10,
+    "current_v173_relationship_decisions": 296,
+    "current_v173_relationship_decisions_pending": 12,
     "relationship_pending_ids": [
       "EXP-007",
       "EXP-008",
@@ -75,13 +75,15 @@
       "EXP-028",
       "EXP-012",
       "EXP-014",
-      "EXP-005"
+      "EXP-005",
+      "EXP-010",
+      "EXP-026"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 54,
-    "total_adjudicated_count_reported": 172,
-    "total_adjudicated_with_retrievable_detailed_decision": 163,
-    "next_capability_id": "EXP-006"
+    "a16_new_root_cause_adjudications": 63,
+    "total_adjudicated_count_reported": 181,
+    "total_adjudicated_with_retrievable_detailed_decision": 172,
+    "next_capability_id": "PER-004"
   },
   "rows": [
     {
@@ -2128,7 +2130,34 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。EXP域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_LIVE_INTEGRATED_TIME_SPACE_STAGE_INCOMPLETE",
+        "root_cause_type": "E_IMPLEMENTATION_INCOMPLETE_WITH_EXISTING_DESIGN_OR_NARROW_EVIDENCE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-006-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "X-04",
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "X-04",
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 59,
@@ -2141,7 +2170,30 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATED_SPATIAL_READONLY",
+        "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED; RELATED_IMPLEMENTATION_FACT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-007-20261226.json",
+        "wp_owner": "UNASSIGNED_CLASS7_NO_TASK",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "X-04",
+          "H-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "X-04",
+          "H-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 60,
@@ -2154,7 +2206,30 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_NO_QUALIFIED_ORIGINAL_MAP",
+        "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED; RELATED_IMPLEMENTATION_FACT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-008-20261226.json",
+        "wp_owner": "UNASSIGNED_CLASS7_NO_TASK",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "X-04",
+          "H-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "X-04",
+          "H-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 61,
@@ -2167,7 +2242,32 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "时间线、年代精度、时间口径及证据边界有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_HISTORICAL_TIMELINE_LIVE_PRESENTATION_NOT_CONNECTED",
+        "root_cause_type": "E_IMPLEMENTATION_INCOMPLETE_WITH_EXISTING_DESIGN_OR_NARROW_EVIDENCE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-009-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 62,
@@ -2180,7 +2280,30 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATION_DETAIL_HOLD",
+        "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED; RELATED_IMPLEMENTATION_FACT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-010-20261226.json",
+        "wp_owner": "UNASSIGNED_CLASS7_NO_TASK",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "X-01",
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "X-01",
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 63,
@@ -2193,7 +2316,32 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "比较对象、维度、时间口径、可比性与证据有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_LIVE_COMPARISON_NOT_CONNECTED",
+        "root_cause_type": "E_IMPLEMENTATION_INCOMPLETE_WITH_EXISTING_DESIGN_OR_NARROW_EVIDENCE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-011-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "X-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "X-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 64,
@@ -2206,7 +2354,32 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "发现/解释、未决问题、当下联系及认识边界有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_LIVE_EVIDENCE_DISCOVERY_EXPLANATION_NOT_CONNECTED",
+        "root_cause_type": "E_IMPLEMENTATION_INCOMPLETE_WITH_EXISTING_DESIGN_OR_NARROW_EVIDENCE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-013-20261226.json",
+        "wp_owner": "WP-G5-01",
+        "direct_mapping_edges": [
+          "X-01"
+        ],
+        "context_edges": [
+          "M5-02"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "X-01"
+        ],
+        "context_dependency_ids": [
+          "M5-02"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 65,
@@ -2219,7 +2392,32 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "7 证据不足，待核实",
       "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; FUTURE_TRIGGER_TIME_BOUNDARY; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_WATCH_ORIGIN_NARROW_VERIFIED",
+        "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED; RELATED_IMPLEMENTATION_FACT",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-026-20261226.json",
+        "wp_owner": "UNASSIGNED_CLASS7_NO_TASK",
+        "direct_mapping_edges": [],
+        "context_edges": [
+          "C-03",
+          "X-03",
+          "G-05"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": false,
+        "direct_mapping_ids": [],
+        "context_dependency_ids": [
+          "C-03",
+          "X-03",
+          "G-05"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 66,
@@ -2232,7 +2430,36 @@
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "HOME/WATCH来源、TypedRef、Revision、ReturnAnchor及安全回退有设计。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_PARTIAL_RETURN_ANCHOR_VERIFIED_GENERIC_LIVE_CHECKPOINT_HOLD",
+        "root_cause_type": "E_IMPLEMENTATION_INCOMPLETE_WITH_EXISTING_DESIGN_OR_NARROW_EVIDENCE",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-027-20261226.json",
+        "wp_owner": "WP-G5-04",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "context_edges": [
+          "C-01",
+          "C-03",
+          "C-06"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_dependency_ids": [
+          "C-01",
+          "C-03",
+          "C-06"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "7090d9403bc4bac4814b0888bba9c552c521a322"
+      }
     },
     {
       "order": 67,
@@ -6089,15 +6316,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "EXP-006",
-    "EXP-007",
-    "EXP-008",
-    "EXP-009",
-    "EXP-010",
-    "EXP-011",
-    "EXP-013",
-    "EXP-026",
-    "EXP-027",
     "PER-004",
     "PER-005",
     "PER-006",

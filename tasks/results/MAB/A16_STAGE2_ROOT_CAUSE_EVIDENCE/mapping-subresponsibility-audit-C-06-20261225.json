@@ -279,5 +279,24 @@
       "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-013-20261226.json",
       "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
     ]
+  },
+  "a16_v192_capability_followon": {
+    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+    "scope": [
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "EXP-013",
+      "EXP-026",
+      "EXP-027"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "EXP-027"
+    ],
+    "verdict": "prior Mapping acceptance unchanged; formal G5 denominator and dependency corrections only"
   }
 }

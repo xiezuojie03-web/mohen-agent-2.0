@@ -267,5 +267,24 @@
       "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
     ],
     "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  },
+  "a16_v192_capability_followon": {
+    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+    "scope": [
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "EXP-013",
+      "EXP-026",
+      "EXP-027"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "EXP-013"
+    ],
+    "verdict": "prior Mapping acceptance unchanged; formal G5 denominator and dependency corrections only"
   }
 }

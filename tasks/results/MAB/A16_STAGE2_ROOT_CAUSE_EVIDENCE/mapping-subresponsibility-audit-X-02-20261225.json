@@ -18,26 +18,41 @@
     ]
   },
   "direct_capability_edges": [
-    "EXP-001",
+    "EXP-016",
     "EXP-020",
     "EXP-021",
     "EXP-022",
     "EXP-023",
-    "EXP-024",
     "EXP-032",
-    "EXP-031",
-    "EXP-009"
+    "EXP-031"
   ],
   "context_or_dependency_edges": [
-    "EXP-016",
+    "EXP-001",
+    "EXP-002",
+    "EXP-003",
+    "EXP-004",
+    "EXP-015",
     "EXP-017",
-    "EXP-019",
+    "EXP-024",
     "EXP-030",
-    "EXP-027",
-    "XWK-003",
-    "G05 ContextEnvelope"
+    "EXP-014",
+    "EXP-006",
+    "EXP-009",
+    "EXP-010",
+    "EXP-011",
+    "KNO-017",
+    "WAT-012",
+    "PER-009",
+    "PER-012",
+    "PER-013",
+    "PER-014",
+    "PER-015",
+    "PER-025",
+    "PER-008",
+    "MOH-009",
+    "XWK-004"
   ],
-  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "crosswalk_blob": "7090d9403bc4bac4814b0888bba9c552c521a322",
   "capability_edge_review": [
     {
       "id": "EXP-001",
@@ -513,5 +528,27 @@
       }
     ],
     "prior_mapping_verdict_retained": true
+  },
+  "a16_v192_capability_followon": {
+    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+    "scope": [
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "EXP-013",
+      "EXP-026",
+      "EXP-027"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "EXP-006",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011"
+    ],
+    "verdict": "prior Mapping acceptance unchanged; scope corrections only"
   }
 }

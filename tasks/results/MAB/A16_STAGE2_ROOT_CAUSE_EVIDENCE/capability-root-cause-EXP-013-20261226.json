@@ -1,0 +1,245 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audited_at": "2026-12-26",
+  "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; prior holds retained",
+  "capability_id": "EXP-013",
+  "capability_name": "发现与解释呈现",
+  "verdict": "E_LIVE_EVIDENCE_DISCOVERY_EXPLANATION_NOT_CONNECTED",
+  "root_cause_type": "E_IMPLEMENTATION_INCOMPLETE_WITH_EXISTING_DESIGN_OR_NARROW_EVIDENCE",
+  "user_behavior": "用户根据真实合格对象和可追溯证据理解发现、解释、疑问或冲突。",
+  "design_basis": "B3 §11.4.9与G5 §3.2第5类、WP-G5-01；M5-02 Agent解释为依赖，不授权研究Agent额外运行。",
+  "engineering": [
+    "读模型含stories/openQuestions/conflicts/evidence，Workbench只消费检索及空间证据；Demo解释/未知不是真实Live解释；缺G5合格对象正向回执，不用EXP023保存或Studio D04证据替代。"
+  ],
+  "wp_mapping": {
+    "primary_wp": "WP-G5-01",
+    "direct_formal40_mapping_ids": [
+      "X-01"
+    ],
+    "context_dependency_ids": [
+      "M5-02"
+    ]
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-05_资料资格失效结果级降级与真实工程保障定点审查报告_20261220_V0.1.md",
+      "blob_sha": "a9bdebfd25600069c3e290956507f80c8abb435c"
+    },
+    {
+      "path": "apps/web/lib/explore-session-meta.ts",
+      "blob_sha": "dc47fdb7dfca132576f37231b1d5a90110742ec5"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "apps/web/lib/read-model-bridge.ts",
+      "blob_sha": "020b40af3123211432e81959641cc57f832bfc07"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/public-context.ts",
+      "blob_sha": "560693a9df59a2ac1f54fca22ee02702df06e7e4"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678"
+    },
+    {
+      "path": "tests/unit/stc06-g15-exp-session-hold.test.ts",
+      "blob_sha": "0eb387869dbe8f3231ee8101bbd490e79182a690"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c7648ec7144cd73c10035e2c235b8b0bef58d267"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-01-20261225.json",
+      "blob_sha": "a388425f9223229ab57800778ce03dadf664cd1a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-04-20261225.json",
+      "blob_sha": "d280acb2a16aca543088187ab7be8e964197cd2a"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSurface.tsx",
+      "blob_sha": "73ee1fa1b7b62ac35445ffc4e1c9abd9b5906f62"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/lib/relation-edge-evidence.ts",
+      "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+    },
+    {
+      "path": "packages/data-access/src/historical-space-evidence-repository.mjs",
+      "blob_sha": "ac6a24c522a231838e02b7d6fce70d7095c6ddbb"
+    },
+    {
+      "path": "apps/web/lib/spatial-evidence-view.ts",
+      "blob_sha": "28f23d834ecf88392e6a533e2304115097713c8c"
+    },
+    {
+      "path": "apps/web/app/api/explore/search/route.ts",
+      "blob_sha": "cc0773ed718b5e20750ceba93ed397a57296da19"
+    },
+    {
+      "path": "apps/web/app/studio/page.tsx",
+      "blob_sha": "2f6e4a0365518cb4661d5fb46aec7f83648f329b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json",
+      "blob_sha": "272a7bd7cecdc2cdbe9134e32393d0252170b9fe"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "49696500371c08473e07f5aa25b52e02d47eac58"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "74f41fc4c9038973331c192052d480e37c185228"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/lib/exploration-model.ts",
+      "blob_sha": "d3c00e405cb34fd1f2bf9b3c89eac5713c9b2ffe"
+    },
+    {
+      "path": "apps/web/app/lib/exploration/demo-exploration-repository.ts",
+      "blob_sha": "0443465326a9690b941338d281a4aaa3a156a3ca"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+      "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+      "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tests/unit/stc02-exploration-model.test.ts",
+      "blob_sha": "f3b959b1f3bffe50ccb06fd1f28fcc1df9cc8a37"
+    },
+    {
+      "path": "tests/e2e/stc02-exp-session-owner-only.spec.ts",
+      "blob_sha": "80fdfd45182a06123550b68c8e0ca51156fc179e"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/compare/route.ts",
+      "blob_sha": "bb5802694c04d57f1051b5d7f6477749ccde34f5"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/api/explore/entities/[id]/route.ts",
+      "blob_sha": "bcea83ab7982ecc2f18c02aca6996db25424143a"
+    },
+    {
+      "path": "apps/web/app/api/explore/relations/[id]/route.ts",
+      "blob_sha": "21db75c8aa492735b655703634525693939e8cca"
+    },
+    {
+      "path": "apps/web/app/api/explore/events/[id]/route.ts",
+      "blob_sha": "bb0b00cd4b490bdfed13fa5caa117ebab953908d"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    }
+  ],
+  "production": {
+    "history": "Existing Batch14/15/18/19 production evidence only as scoped above; no new browser/SQL/test/write."
+  },
+  "D_E": {
+    "design": "B3 §11.4.9与G5 §3.2第5类、WP-G5-01；M5-02 Agent解释为依赖，不授权研究Agent额外运行。",
+    "engineering": [
+      "读模型含stories/openQuestions/conflicts/evidence，Workbench只消费检索及空间证据；Demo解释/未知不是真实Live解释；缺G5合格对象正向回执，不用EXP023保存或Studio D04证据替代。"
+    ],
+    "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+  }
+}

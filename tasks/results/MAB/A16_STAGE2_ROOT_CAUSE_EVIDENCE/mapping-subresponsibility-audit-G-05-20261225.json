@@ -34,7 +34,7 @@
     "XWK-019",
     "XWK-013"
   ],
-  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "crosswalk_blob": "7090d9403bc4bac4814b0888bba9c552c521a322",
   "sub_responsibilities": [
     {
       "id": "G05-SR01",
@@ -313,5 +313,26 @@
       "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
     ],
     "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  },
+  "a16_v192_capability_followon": {
+    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+    "scope": [
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "EXP-013",
+      "EXP-026",
+      "EXP-027"
+    ],
+    "direct_current": [
+      "EXP-027"
+    ],
+    "context_current": [
+      "EXP-026"
+    ],
+    "verdict": "prior Mapping acceptance unchanged; formal G5 denominator and dependency corrections only"
   }
 }

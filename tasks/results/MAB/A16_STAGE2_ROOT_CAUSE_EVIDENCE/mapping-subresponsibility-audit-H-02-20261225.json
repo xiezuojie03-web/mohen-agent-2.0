@@ -23,11 +23,13 @@
   ],
   "context_or_dependency_edges": [
     "HOM-006",
-    "HOM-007",
     "HOM-011",
-    "HOM-014"
+    "HOM-014",
+    "EXP-031",
+    "EXP-007",
+    "EXP-008"
   ],
-  "crosswalk_blob": "8f338c165d00e24016be68a9b366aa669a0a1741",
+  "crosswalk_blob": "7090d9403bc4bac4814b0888bba9c552c521a322",
   "sub_responsibilities": [
     {
       "id": "H02-SR01",
@@ -201,5 +203,25 @@
       "engineering": "Demo connections only, no live geolocation/spatial result; L567 and L721 label '附近线索' without explicit curated identity despite source strings having no relation predicates. UI discrepancy, no evidence of actual geo search or misrepresentation in production.",
       "gate": "H-18/A-only,85/G229 HOLD unchanged; H-02 final not PASS"
     }
+  },
+  "a16_v192_capability_followon": {
+    "source_head": "e53e5d09f88eb281838beea4c1f6bebba8d9cdd3",
+    "scope": [
+      "EXP-006",
+      "EXP-007",
+      "EXP-008",
+      "EXP-009",
+      "EXP-010",
+      "EXP-011",
+      "EXP-013",
+      "EXP-026",
+      "EXP-027"
+    ],
+    "direct_current": [],
+    "context_current": [
+      "EXP-007",
+      "EXP-008"
+    ],
+    "verdict": "prior Mapping acceptance unchanged; formal G5 denominator and dependency corrections only"
   }
 }
