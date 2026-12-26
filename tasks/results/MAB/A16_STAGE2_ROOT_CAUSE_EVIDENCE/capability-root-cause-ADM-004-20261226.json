@@ -1,0 +1,120 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-004",
+  "capability_name": "作品治理入口",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "a83cd3dee773c9647525db0f4375226eadb3540f",
+  "verdict": "PARTIAL_IMPLEMENTATION_WITH_OWNER_RELEASE_CONFIRMATION_GAP",
+  "root_cause_type": "ENGINEERING_SERVICE_AND_PERSISTENCE_GAP",
+  "scope": "核验Admin作品治理入口中已存在的提交、Reviewer裁决、正式发布/撤回链，以及仅在明确Owner保留事项触发的OwnerReleaseConfirmation独立责任路径；不把Owner确认扩大为所有作品发布的普遍前置条件。",
+  "user_task": "作品提交后，运营者/Reviewer应在精确WorkRevision与SubmissionSnapshot上完成独立审核、退回或批准；获授权Operator按正式发布链执行发布/撤回。只有现行政策明确保留给Owner的事项，才进入独立Owner责任确认，并留下可回查的对象/修订、主体、决定、理由、证据和时间记录。",
+  "design_basis": {
+    "status": "SUFFICIENT施工级设计依据",
+    "sources": [
+      "B3 V1.73 §3.4 A-01—A-04、§3.7/C-04、§11.6.2—§11.6.14",
+      "B3 §11.6.5明确作品/发布、Owner决策、Reviewer/Gate与Operator分责及OwnerReleaseConfirmation独立记录未证实",
+      "B3 §11.6.4 P1明确OwnerReleaseConfirmation只在有效政策明确保留Owner决定时增加，不是所有发布的普遍前置条件",
+      "Admin治理对象权限与审核发布技术规范正文V1.5 §1—§6、§9.1—§9.5",
+      "Admin屏幕级施工图补充V1.0 §3.2—§3.3、§4—§6、§9",
+      "API_TOOL_CONTRACT §10.5",
+      "SECURITY_ACCESS_CONTRACT §12.3、§14",
+      "KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT §4—§7、§20"
+    ],
+    "conclusion": "未发现需要工程方自行转译的Owner责任、ReviewerDecision、专业Gate、Operator发布/撤回及精确Revision边界设计缺口。"
+  },
+  "engineering_evidence": {
+    "admin_ui": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "findings": [
+        "作品治理工作区已有Operator提交审核/已决/发布队列、Reviewer独立知识引用与媒资权利签核、发布列表及撤回入口。",
+        "界面明确标注OwnerReleaseConfirmation独立记录未接入（HOLD），并说明Owner自创作品不能生成虚假ReviewerDecision。",
+        "未发现可发起/确认/拒绝/回读OwnerReleaseConfirmation的用户操作路径。"
+      ]
+    },
+    "formal_publication_chain": {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb",
+      "findings": [
+        "formalDecide只处理APPROVED/CHANGES_REQUESTED/REJECTED，读写publication.editorial_decisions并调用publication.decide_editorial；其语义是编辑/Reviewer裁决，不是OwnerReleaseConfirmation。",
+        "formalPublish调用publication.publish_exact_revision，按精确WorkRevision与现有资格/权利条件发布；未读取或校验独立OwnerReleaseConfirmation。",
+        "formalWithdraw调用publication.withdraw_publication并移除对应PublishedPointer；没有OwnerReleaseConfirmation专属服务/Receipt。"
+      ]
+    },
+    "route": {
+      "path": "apps/web/app/api/admin/submissions/[id]/decision/route.ts",
+      "blob_sha": "92990033134d2f11bf3a1c88493a103a41ee890d",
+      "findings": [
+        "现有旧审核路由仅支持approve/reject；approve调用publishWork，reject调用rejectWork。",
+        "未发现OwnerReleaseConfirmation专属Route或与现有正式作品治理链的接续。"
+      ]
+    },
+    "production_database": {
+      "project_ref": "fwrhxddcpkibsnmddcfl",
+      "observed_at_utc": "2026-12-26T03:11:55Z",
+      "counts": {
+        "publication_works": 22,
+        "publication_work_revisions": 52,
+        "publication_editorial_decisions": 11,
+        "publication_withdrawals": 6,
+        "publication_published_pointers": 7,
+        "control_owner_reviews": 0,
+        "control_work_publication_decisions": 8
+      },
+      "legacy_decision_observation": "control.work_publication_decisions的8行decision均为approved，时间范围2026-11-07至2026-11-12；其reviewer字段/历史用途不能证明这些行是OwnerReleaseConfirmation，不将其冒充Owner独立决定。",
+      "owner_reviews_schema": "control.owner_reviews存在，列为owner_review_id/run_id/stage/object_type/object_id/decision/note/reviewed_at；当前0行。",
+      "security": "owner_reviews与work_publication_decisions均启用RLS；本次只读查询未发现这两表的pg_policies记录。未执行任何写入或权限变更。",
+      "routines": "information_schema.routines当前未发现control/publication/public中名称含owner/release/decide_editorial/work_publication的OwnerReleaseConfirmation专属函数；publication.decide_editorial存在，SECURITY DEFINER，返回jsonb。"
+    }
+  },
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "direct_edges": [
+      "A-03",
+      "C-04"
+    ],
+    "context_or_dependency_edges": [
+      "A-01",
+      "A-04"
+    ],
+    "note": "A-03承担Owner/Reviewer/Gate/Operator责任分离；C-04承担Studio→Admin→Publication→WATCH跨面链。A-01仅为导航组织上下文，A-04为身份/授权依赖。"
+  },
+  "wp_trace": {
+    "status": "NOT_VERIFIED",
+    "reason": "A-03仍有11项直接能力到精确WP施工子责任的追溯开放；当前证据不足以为ADM-004指定唯一WP主责。不得以A-03组级责任或历史WP状态推定。"
+  },
+  "root_cause": {
+    "design": "D类：未发现施工级设计缺口；Owner确认是条件触发而非普遍发布门，责任主体与对象边界明确。",
+    "engineering": "E类：OwnerReleaseConfirmation独立服务、Route/交互、持久化回执及其与正式作品治理流程的必要接续未形成；当前EditorialDecision/ReviewerDecision、work_publication_decisions和Gate记录均不能替代。",
+    "data": "owner_reviews存在但0行；work_publication_decisions 8条旧approved记录不具备可证明的OwnerReleaseConfirmation语义。未要求新增表，先核清现有真源与绑定/回执。",
+    "production": "正式提交/审核/发布/撤回对象有生产数据，但没有OwnerReleaseConfirmation正向样本或真实触发场景旅程；不能据此宣称所有发布链未实现。"
+  },
+  "verification_limits": [
+    "本轮为GitHub main源码与Supabase生产只读核验；未使用真实Operator/Owner账号执行完整浏览器旅程。",
+    "未验证哪些现行政策场景具体触发OwnerReleaseConfirmation；故不把该条件扩展到所有作品。",
+    "未确认owner_reviews是否为OwnerReleaseConfirmation唯一持久化真源；其存在不等于服务已接通。",
+    "未验证A-03精确WP子责任主责；保留NOT_VERIFIED。"
+  ],
+  "safety_boundary": [
+    "不新增Schema/Migration/RLS/GRANT，不写入生产数据，不修改产品代码或部署。",
+    "不得将Owner/Reviewer/Gate/Operator/Agent身份合并或互相代签。",
+    "不得将OwnerReleaseConfirmation作为所有发布的普遍前置条件。",
+    "在明确Owner保留事项触发时，缺少独立确认服务/持久化回执应保持HOLD；不得用EditorialDecision、G5、control.work_publication_decisions或GovernanceAction替代。"
+  ],
+  "sources": {
+    "b3_blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "strategy_table_blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+    "admin_workbench_blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+    "formal_publication_chain_blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb",
+    "decision_route_blob_sha": "92990033134d2f11bf3a1c88493a103a41ee890d",
+    "security_contract_blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+    "api_contract_blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "kalc_contract_blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7",
+    "capability_ledger_blob_sha_before_update": "9083995613a5145c6a6f07e0a258c5de8b9236e6"
+  },
+  "changes_made": "仅新增A16独立证据、更新308逐ID底表/唯一综合报告/唯一断点/能力状态与过程账；未修改产品设计、代码、数据库、权限、生产数据或部署。"
+}
