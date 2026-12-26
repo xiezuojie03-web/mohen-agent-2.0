@@ -1,0 +1,261 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "02a4322dcc01cef0bfe1424d97038e7a35c23617",
+  "mapping": {
+    "id": "X-03",
+    "title": "EXP私有会话Owner-only与Operator Grant",
+    "authoritative_design": "B3 V1.73 §6.1 X-03; SECURITY_ACCESS_CONTRACT §12; §14.3; EXPERIENCE_CONTRACT §6.3—§6.4"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json",
+      "blob_sha": "625a3f17441ca161c41644ea731dd12a36d8cfb2"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/lib/admin-access-governance.ts",
+      "blob_sha": "69d654e71795ef93885436f5cdea6a91849554fe"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/route.ts",
+      "blob_sha": "4ab18df16fb223168ca88591a0dd5a97300f631b"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/route.ts",
+      "blob_sha": "9727cb053c8b0f7a417a39fd0da7385c17ef3bab"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+      "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+    },
+    {
+      "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+      "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+    },
+    {
+      "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+      "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "PER-009",
+      "XWK-004"
+    ],
+    "context_or_dependency_ids": [
+      "EXP-020",
+      "EXP-021",
+      "EXP-022",
+      "EXP-023",
+      "EXP-024",
+      "EXP-025",
+      "EXP-032",
+      "EXP-026"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G5-02",
+        "capabilities": [
+          "EXP-020",
+          "EXP-021",
+          "EXP-022",
+          "EXP-023"
+        ],
+        "role": "X-02 functional session state; X-03 supplies shared security boundary."
+      },
+      {
+        "wp": "WP-G5-04",
+        "capabilities": [
+          "XWK-004"
+        ],
+        "role": "WATCH→EXP exact handoff object and target revalidation; X-03 supplies authorization dependency."
+      },
+      {
+        "wp": "WP-G7-02/03",
+        "capabilities": [],
+        "role": "Principal/Project/Membership/Grant, RLS/GRANT/Policy and scoped governance enforcement."
+      },
+      {
+        "wp": null,
+        "capabilities": [
+          "PER-009"
+        ],
+        "role": "Direct crosswalk edge exists, but current capability/WP evidence does not establish an independent X-03 primary WP; PER-009 is a PersonalDataGrant dependency and must not be used as OperatorGrant."
+      }
+    ],
+    "note": "X-03 is a horizontal security mapping, not a single functional WP. WP-G5-02 and WP-G5-04 do not absorb its database security responsibility."
+  },
+  "source_code_findings": [
+    "ExploreSession POST/GET/PATCH/query/return routes enforce session uid and isOwnedBy(owner_user_id); no Operator exception is currently used.",
+    "ownership.ts isOwnedBy checks exact table/id/owner_user_id.",
+    "ownership.ts canAccess accepts a generic boolean isOperator and returns owner===uid || isOperator; it does not read identity.governance_grants, action_code, purpose_code, scope, valid_until, revoked_at or audit events.",
+    "admin-access-governance.ts reads/writes governance_grants through Owner-governed services; it is not called by ExploreSession access routes.",
+    "personal.personal_data_grants is a separate consent object and cannot authorize Operator access to ExploreSession."
+  ],
+  "production_sql_snapshot": {
+    "project_name": "mohen-cloud",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "checked_date": "2026-12-26",
+    "connection_identity": {
+      "session_user": "postgres",
+      "current_user": "postgres",
+      "note": "Supabase SQL audit connection only; this is not proof of the Vercel application DATABASE_URL role."
+    },
+    "explore_sessions": {
+      "exists": true,
+      "row_count": 3,
+      "rls_enabled": true,
+      "force_rls": false,
+      "policies": [],
+      "grants": {
+        "anon": [
+          "INSERT",
+          "SELECT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "authenticated": [
+          "INSERT",
+          "SELECT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "service_role": [
+          "INSERT",
+          "SELECT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "postgres": [
+          "INSERT",
+          "SELECT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "mohen_app_runtime": []
+      },
+      "interpretation": "No policies means ordinary anon/authenticated row access is currently default-denied by RLS; however, table grants are broad, include TRUNCATE (not governed by row-level policies), FORCE RLS is false, and service_role/postgres bypass RLS. Do not infer a successful exploit path through the public Data API; treat this as a confirmed least-privilege/RLS configuration defect requiring formal remediation."
+    },
+    "roles": {
+      "anon": {
+        "bypassrls": false,
+        "superuser": false
+      },
+      "authenticated": {
+        "bypassrls": false,
+        "superuser": false
+      },
+      "mohen_app_runtime": {
+        "bypassrls": false,
+        "superuser": false
+      },
+      "service_role": {
+        "bypassrls": true,
+        "superuser": false
+      },
+      "postgres": {
+        "bypassrls": true,
+        "superuser": false
+      }
+    },
+    "governance_grants": {
+      "exists": true,
+      "row_count": 0
+    },
+    "personal_data_grants": {
+      "exists": true,
+      "row_count": 0
+    },
+    "limitations": [
+      "Actual Vercel DATABASE_URL role is not observable from the administrative Supabase SQL connection.",
+      "mohen_app_runtime has no table privileges; do not assume the application uses this role or that the app is broken without the deployed connection identity.",
+      "No production data was read beyond table count and governance object counts."
+    ]
+  },
+  "findings": [
+    {
+      "id": "X03-FINAL-01",
+      "type": "OWNER_ONLY_APP_CONTROL",
+      "status": "SOURCE_VERIFIED",
+      "detail": "ExploreSession routes are Owner-only and do not currently grant Operator bypass. This is a positive application-layer control only."
+    },
+    {
+      "id": "X03-FINAL-02",
+      "type": "RLS_POLICY_AND_GRANT_CONFIGURATION",
+      "status": "CONFIRMED_PRODUCTION_CONFIGURATION_DEFECT",
+      "detail": "public.explore_sessions has RLS enabled but zero policies, FORCE RLS false, and broad anon/authenticated grants including TRUNCATE; service_role/postgres bypass RLS. This violates least-privilege defense-in-depth; no specific public exploit path was proven."
+    },
+    {
+      "id": "X03-FINAL-03",
+      "type": "APPLICATION_DATABASE_ROLE",
+      "status": "NOT_VERIFIED",
+      "detail": "Supabase audit connection is postgres; actual Vercel DATABASE_URL role unknown. mohen_app_runtime has no table grants. Cannot assert which role current production application uses."
+    },
+    {
+      "id": "X03-FINAL-04",
+      "type": "SCOPED_OPERATOR_GRANT",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "governance_grants table/service exist, but ExploreSession routes do not consume action/purpose/scope/time/revocation/audit; generic canAccess boolean operator shortcut is not a scoped grant and is not used by current ExploreSession routes."
+    },
+    {
+      "id": "X03-FINAL-05",
+      "type": "GRANT_SEPARATION",
+      "status": "CONFIRMED_BOUNDARY",
+      "detail": "identity.governance_grants and personal.personal_data_grants are distinct and both currently have zero rows; PersonalDataGrant must not substitute for OperatorGrant."
+    },
+    {
+      "id": "X03-FINAL-06",
+      "type": "CROSS_MAPPING_RESPONSIBILITY",
+      "status": "PARTIAL",
+      "detail": "PER-009 is direct P-03/X-03, XWK-004 is direct C-06/X-03; XWK-004 functional primary remains WP-G5-04. X-03 has no independent functional WP and its security work belongs WP-G7-02/03; current WP coverage must not be inferred from the two direct edges."
+    },
+    {
+      "id": "X03-FINAL-07",
+      "type": "OWNER_ONLY_DATABASE_BOUNDARY",
+      "status": "HOLD",
+      "detail": "RLS/policy/grants and actual app connection role do not yet establish a verifiable least-privilege database boundary; H-10 remains HOLD."
+    }
+  ],
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "Security contract defines Owner-only default, scoped OperatorGrant, separate PersonalDataGrant and least privilege; no new design gap confirmed.",
+    "engineering": "Confirmed production RLS/grant configuration defect and missing ExploreSession scoped OperatorGrant consumption; actual application connection identity remains NOT_VERIFIED.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "READ_ONLY_SQL_ONLY",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue X-04 Mapping independent terminal review. Preserve H-10 HOLD; do not change grants, policies or production schema in A16."
+}
