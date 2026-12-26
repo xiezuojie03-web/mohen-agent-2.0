@@ -1,0 +1,149 @@
+{
+  "schema": "mohen.a16.wp-supplement-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "c4c757a9f6fdb9e6382b79f1c5eed672a43cd2e8",
+  "scope": {
+    "wp": "WP-G6-02",
+    "supplement_to": "A16 V1.168 §10.6.294",
+    "capabilities": [
+      "PER-003",
+      "PER-017",
+      "PER-018",
+      "PER-021",
+      "MOH-005"
+    ],
+    "reason": "A current-main and production-code recheck found a no-op note update behavior not recorded in the prior independent review."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md",
+      "blob_sha": "8e0688ef77f47d069138ecd99277938e1b10e1ee"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G6-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "b6b40679c3ce82ecc364bf78030d530d99480b3d"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "packages/data-access/src/personal-objects-repository.mjs",
+      "blob_sha": "0abff32320c8b5d938e30397f68f5608316226db",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "packages/data-access/src/personal-preferences-repository.mjs",
+      "blob_sha": "d0c1077f38004738905acfdf75771546b5d770e8",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/app/api/personal/preferences/route.ts",
+      "blob_sha": "0139c6e8110c0d34c6989839eded69f0ec8c3812",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/route.ts",
+      "blob_sha": "1bf1edbda422e071bbbcda9b95e45d9e236e9d91",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/[noteId]/route.ts",
+      "blob_sha": "e622965a19a3ee4eeb68f2b3554539717ee991a3",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "apps/web/app/api/personal/tags/route.ts",
+      "blob_sha": "6ecf268f499903db8ac39e8de1c517543a66122a",
+      "same_at_production_commit": true
+    },
+    {
+      "path": "tests/unit/stc04-personal-objects.test.mjs",
+      "blob_sha": "f92548a1b8bb79f2e9d4ef31f43e91256e6e6a5e"
+    }
+  ],
+  "production_deployment": {
+    "deployment_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "note": "All audited G6-02 application source files listed above have identical Git blob SHAs at the production deployment commit and current main."
+  },
+  "verdict": {
+    "wp_status": "PARTIAL_WITH_FINDINGS",
+    "existing_verdict_preserved": true,
+    "owner_decision_required": false,
+    "code_or_schema_change": "NONE"
+  },
+  "findings": [
+    {
+      "id": "G6-02-E6",
+      "type": "E2 engineering omission",
+      "severity": "material",
+      "finding": "personal-objects-repository.updateNote unconditionally writes row_version = row_version + 1 and updated_at = now() for every accepted PATCH, even when note_title, note_body and note_status are unchanged. No IS DISTINCT FROM/no-op branch exists. The PATCH API returns the updated note/receipt without a changed=false signal. LiveNotesManager allows Save when fields are unchanged and always reports '札记已保存（CAS 版本递增）'. This violates Batch-10 acceptance: unchanged saves must succeed without incrementing version. The behavior is in the current production deployment because the repository, route and UI file blobs match the deployed commit."
+    },
+    {
+      "id": "G6-02-E7",
+      "type": "D3 semantic/data-model boundary",
+      "severity": "limited",
+      "finding": "PersonalSpaceWorkbench displays the user tag catalogue, but personal_tags has no is_read/read_at field and the overview does not render personal_tag_assignments. Its copy '只呈现你已经读取的标签' must not be interpreted as a persisted read/unread state or evidence of which object received a tag. Current production has 8 active tags and 1 assignment."
+    },
+    {
+      "id": "G6-02-E8",
+      "type": "D1 design/engineering completeness",
+      "severity": "material",
+      "finding": "PER-021 PersonalProfile remains incomplete. PersonalSpaceWorkbench exposes account authentication summary (account id/email/roles and Principal status), not a full editable PersonalProfile. No personal profile table or /api/personal/profile route exists; API_TOOL_CONTRACT §10.1 only lists PersonalProfile as a target logical operation and states no dedicated route. Do not infer or invent profile fields; this remains an explicit capability gap pending a concrete profile contract."
+    }
+  ],
+  "verified_positive": [
+    "PER-017: GET action-notes caps at 200; the UI initially shows five and can expand to all loaded notes. Production has 7 active notes, with one Principal owning 6; all 7 have source revisions and personal.typed_ref_state reports VALID.",
+    "PER-018: expected_version CAS is enforced; omitted fields remain unchanged, explicit blank title maps to NULL, blank body is rejected. The no-op version-increment behavior is the remaining defect.",
+    "PER-003: PersonalSpaceWorkbench now displays the tag catalogue and action-note list; old 'tags not visible' finding is closed for catalogue display.",
+    "MOH-005/PD-03: Owner accepted the account-preference persistence mechanism. account_preferences and preference_change_events exist; audio_muted and proactive_hints_enabled are separate fields; save/restore is explicit and versioned; repository no-op detection avoids incrementing unchanged preference versions.",
+    "The preference manager dispatches a host-preference-changed event after save. However B3 V1.73 still marks MOHEN_HOST_RUNTIME_NOT_CONNECTED; active Host consumption and cross-workspace application are not proven. Temporary Host override behavior was not browser-tested.",
+    "PER-019/PER-020 remain trace-only/class-7; no new implementation scope or Mapping is introduced."
+  ],
+  "production_read_only": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "active_action_notes": 7,
+    "principals_with_more_than_five_notes": 1,
+    "max_notes_per_principal": 6,
+    "notes_with_source_revision": 7,
+    "notes_typed_ref_valid": 7,
+    "active_tags": 8,
+    "tag_assignments": 1,
+    "active_saves": 3,
+    "active_collections": 8,
+    "collection_items": 1,
+    "active_copies": 0,
+    "write_receipts": 178,
+    "account_preferences": 2,
+    "preference_change_events": 11,
+    "explicit_preference_events": 9,
+    "restore_events": 2,
+    "audio_muted_true": 0,
+    "proactive_hints_disabled": 0,
+    "personal_profile_table_or_route": false,
+    "rls": "All ten reviewed personal tables (account_preferences, preference_change_events, personal_action_notes, personal_tags, personal_tag_assignments, personal_saves, personal_collections, personal_collection_items, personal_copies, write_receipts) have RLS enabled and one policy each; anon/authenticated have no personal schema USAGE or direct SELECT; mohen_app_runtime has only the intended table privileges, with no direct access for anon/authenticated.",
+    "note": "Read-only aggregate/schema inspection only; no note/tag/preference content or identifiers exported; no production writes."
+  },
+  "verification_limits": {
+    "note_noop": "Confirmed by source, not executed against production; no production data mutation performed.",
+    "browser_e2e": "NOT_RUN",
+    "host_preference_consumer": "NOT_VERIFIED; B3 says Host runtime not connected.",
+    "profile_user_journey": "NOT_RUN",
+    "production_mutation": "NONE"
+  },
+  "next": "WP-G6-05 (Batch-11); no need to reopen the whole WP-G6-02 review, but carry G6-02-E6/E7/E8 into the final cross-WP root-cause merge."
+}
