@@ -2989,3 +2989,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.212（2026-12-26，C-01—C-04独立终核）：** 起点main `e85b60c75820389d11b975b4efe974cb93a7926a`；22直接边主责卡定位；HOM-014 Batch18明确第7类追溯主责，撤销旧WP未分配判断；C-01/03 Live源端缺口、C-02/03已证最小方向不等于G-05 Envelope；C-04新Project一投稿、零决定/发布/指针，旧作品历史回执不拼接，STD-D06、DLG-006设计差额及consumer/Grant范围问题继承。生产只读汇总，未新浏览器/HTTP/修改。证据与报告§10.6.343—346，Mapping终核31/40，下一C-05；禁止提前Batch-20。
+
+
+- **A16 V1.213（2026-12-26，C-05独立终核）：** 起点main `791a047a846fd905b8a2199bcc5b051be4e6f709`；2直接/5依赖、2/2唯一WP-G3-04主责；现行DEFER/NOT_CONNECTED不解除，Batch17 WATCH Resume API READY/失效/撤权/新版本/ENDED证据与F2 JOURNEY浏览器切片区别。报告§10.6.347，证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json`；Mapping终核32/40，下一C-06；未新查生产SQL或运行浏览器/HTTP/测试，无业务改动，不启动Batch-20。入口基线AGENTS 881132dbbb325204f9ea74f115a16fc1e1757fe3；CAPABILITY_STATUS cc6f493d406d730b0a0187a0986c2b132774a6e5；PLAN 53dc039b490f81c27bf9efc83575bff392551bf2；AUTHORITY_INDEX 8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66；执行协议 3c7844fe6aaba37ac99fe835ba01c72e9ae7a726；CURRENT 1732b792f77fa35337693121b767fe3af2fd0a82。

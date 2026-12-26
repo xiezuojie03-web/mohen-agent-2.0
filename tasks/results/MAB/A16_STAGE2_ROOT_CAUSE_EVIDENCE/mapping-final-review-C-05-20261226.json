@@ -1,0 +1,181 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "791a047a846fd905b8a2199bcc5b051be4e6f709",
+  "mapping_id": "C-05",
+  "title": "WATCH↔Personal Space",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "C-05",
+    "title": "WATCH↔Personal Space",
+    "direct_capability_ids": [
+      "WAT-018",
+      "XWK-009"
+    ],
+    "context_or_dependency_capability_ids": [
+      "WAT-014",
+      "PER-010",
+      "XWK-007",
+      "XWK-010",
+      "XWK-008"
+    ],
+    "direct_count": 2,
+    "context_or_dependency_count": 5,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "WAT-018",
+      "wp": "WP-G3-04",
+      "classification": "定点整改行；原DEFER仅核安全禁用",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "id": "XWK-009",
+      "wp": "WP-G3-04",
+      "classification": "定点整改；B线仅最小适配要求、NOT_CONNECTED",
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-04_W-05_C-05_WATCH至Personal适配边界定点依据报告_20261220_V0.1.md",
+      "blob_sha": "c08cc41168eded212a216fcfb6f5a2fce9ff70ab"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G6_Personal授权行为跨工作面整体闭环与准出报告_20261220_V0.1.md",
+      "blob_sha": "edad6cae082fe8dc558342f677f8ffd94c02bb63"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/personal-behavior-contract.ts",
+      "blob_sha": "675789bfacd21c338a8c6a5e435b5181da50893f"
+    },
+    {
+      "path": "apps/web/app/api/personal/saves/route.ts",
+      "blob_sha": "4ef4208d9227bad5106061dbf11199247a14a8c0"
+    },
+    {
+      "path": "apps/web/app/api/personal/action-notes/route.ts",
+      "blob_sha": "1bf1edbda422e071bbbcda9b95e45d9e236e9d91"
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/watch-sources/route.ts",
+      "blob_sha": "7e3d0421863164fbd8969351eaea74259b483cf8"
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_GRANT_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "aace2740233e6e72a1f83ddf424045e507ef3b71"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_EXPERIENCE_P03_PROD_READONLY_VERIFY_20261222.json",
+      "blob_sha": "2d74ad0e72a15359ffe0f1c818fa31f8a4343cce"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json",
+      "blob_sha": "410e5dd099e50629bbbd9ab918c8cee5ddf61f38"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-009-20261226.json",
+      "blob_sha": "76ca14be11193eb85c6811048890a28772848acc"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-W-05-20261226.json",
+      "blob_sha": "13b3bd77bd9de3fab631b02021477897a1d98d79"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-P-03-20261226.json",
+      "blob_sha": "ac54500dac07453e6d8d38187f8889fc26e99999"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-04-20261226.json",
+      "blob_sha": "65e1e71b36e153b910b3114b2b3daffdb05fc520"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-19.md",
+      "blob_sha": "1b83ce1ebf47ca5ceb18db67d2869db3644a9bbb"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "blob_sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "49f492b9d3870a7cbe970b4bb860f6d8fbf08a03"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C05-F01",
+      "type": "E3",
+      "responsibility": "WP-G3-04/W-05共享根因",
+      "detail": "WAT-018无WorkRevision/Chapter/ReturnAnchor带上下文入口；XWK-009三个显式动作disabled且合同watchEndpoint NOT_CONNECTED。安全禁用正确，非当前授权内漏做；不得因卡列定点整改或Personal服务已存在而解除DEFER。",
+      "release": "逐行为核H-03—05/H-09/10/14/15与W-02及P-02/P-03正式准入；显式动作、目标端核主体/用途/范围/Owner/精确Revision、幂等及Saved/Rejected/Revoked回执，回原章；拒绝零写入。"
+    },
+    {
+      "id": "C05-F02",
+      "type": "E5",
+      "responsibility": "WP-G6-04/P-03依赖，不新增C-05主责",
+      "detail": "原始Batch17 D3/D4/D5b证明WATCH Resume 201/READY、版本推进BLOCKED、来源display撤权404及SOURCE_INVALID、权利恢复旧索引不复活、新版本重绑READY、ENDED拒绝；F2 UI正向是JOURNEY→/personal，不是Personal→WATCH点击回原章。纠正任何把WATCH恢复整段标未证的宽泛理解，但保留同章浏览器旅程NOT_VERIFIED。",
+      "release": "在已准入条件下同一用户从Personal明示恢复精确作品/修订/章，目标端重核，刷新及撤权/删除/错版负例；不复制playhead。"
+    },
+    {
+      "id": "C05-F03",
+      "type": "HOLD/E5",
+      "responsibility": "WP-G6-01/02、P-02现行责任；W-02/03设备/Principal结构差额共享",
+      "detail": "历史Grant激活HOLD与W-05终核0 Grant事实保留；不把本人显式Personal对象动作和Agent/内部服务用途Grant混同，不从Grant默认拒绝推定异常。Batch19正向C-03与安全禁用三按钮、零被禁止写入、六次偏好GET为不同证据。",
+      "release": "逐场景按现行最小权限及Grant政策核必要授权，撤权、跨Owner、匿名、精确版本拒绝及失败状态；不得制造Grant或越权开放。"
+    }
+  ],
+  "design": "B3 V1.73 C-05、§11.9.1明确源目标、TypedRef、Receipt、行为、异常、授权验收；未新确认核心施工设计缺项；已有P-02/P-03具体差额及W-02/W-03数据与权限差额分别继承，不重复立根因。",
+  "evidence_boundary": "仅当前main源码Blob核差、历史生产回执与既有终核；本轮未新查生产SQL、未执行HTTP/浏览器/测试或业务写入。",
+  "next": "C-06",
+  "cumulative": {
+    "mapping_final_reviewed": 32,
+    "mapping_final_pass": 0,
+    "wp_final_reviewed": 40,
+    "capability_touched": 308,
+    "capability_readable": 306,
+    "capability_retained": 2,
+    "full_journey": false
+  }
+}
