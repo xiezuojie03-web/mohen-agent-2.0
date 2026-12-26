@@ -1,0 +1,151 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "a489dd67f83b0483d3da38a5d48d3c3b74727e13",
+  "capability": {
+    "id": "STD-R13",
+    "name": "研究资料与权利查看",
+    "user_outcome": "普通用户在当前Project中查看每一条已选来源及其精确SourceVersion/RawItem/PrivateOriginal绑定，辨认来源身份、取得与可得状态，并逐项核对九种动作权利、权利依据、适用范围、限制、未知项及Owner明确决定；不得把提供方提示、用户声明、原件已保存、来源已绑定或Gate资格当成许可。"
+  },
+  "verdict": "E_STUDIO_SOURCE_RIGHTS_VIEW_NOT_CONNECTED_AND_REGISTRATION_METADATA_PROJECTION_INCOMPLETE",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E3_API_SOURCE_REGISTRATION_METADATA_PROJECTION_INCOMPLETE",
+    "E1_FE_PER_SOURCE_NINE_ACTION_RIGHTS_VIEW_MISSING",
+    "E3_FE_SOURCE_IDENTITY_AND_RIGHTS_EVIDENCE_NOT_CONSUMED",
+    "DATA_RIGHTS_SNAPSHOT_AND_VALIDATION_REPOSITORY_EXIST",
+    "PRODUCTION_RIGHTS_EFFECTIVE_SCHEMA_AND_OWNER_READBACK_NOT_VERIFIED",
+    "E5_OWNER_BROWSER_END_TO_END_NOT_RUN"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§3.3 S-03",
+      "§5.2",
+      "§11.5.11.3 B",
+      "§13.6",
+      "§19.1.1—§19.1.10"
+    ],
+    "conclusion": "施工级设计完整。现行依据已规定Source/SourceVersion/RawItem/PrivateOriginal精确关系、九动作词典与四种状态、SourceVersion不可变rights_snapshot、rights_evidence、有效权利与Owner逐动作决定、permission scope、缺项/撤回/过期/冲突失败关闭、来源登记与G0—G5资格分离，以及Studio逐来源展示和真实Owner验收。没有发现需要新增产品规则或再次提交Owner决策的事项。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "AUTH-02",
+      "M5-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "S-03 owns source/asset rights and provenance; AUTH-02 enforces private access; M5-01 consumes only qualified evidence."
+  },
+  "wp_trace": {
+    "adjudicated_owner": "WP-G1-05",
+    "formal_scope": [
+      "STD-B03",
+      "STD-R13"
+    ],
+    "closeout_status": "READY_WITH_LIMITATIONS",
+    "source": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md",
+    "source_blob_sha": "b10a462b1b9c4f249902c6ec4aeaf7548bc84bc6",
+    "finding": "WP-G1-05正式范围明确包含STD-R13；其交付的是完整设计与定点整改依据，不代表代码整改、生产Schema/Storage启用、真实权利展示或Owner浏览器验收已完成。WP-G1-06为STD-R01/R14，WP-G1-07为STD-R10/R12/R15补证/R16，不应混淆责任包。"
+  },
+  "implementation_review": {
+    "studio_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "来源资料卡显示SourceRef及研究线索；leadRights只显示Provider license/rights/content-availability hints，并明确标为未核验提示；无leadRights时显示RIGHTS_UNKNOWN。研究材料覆盖区明确写逐项权利未接入。私有原件清单只消费original_id/file_name/hash/content_type/registration_state/source_version_id；未展示Source ID、RawItem、Locator、Provenance、rights_snapshot、rights_by_action、rights_evidence、permission_scope、有效Owner决定或逐动作缺项解释。资产抽屉的九动作决策针对Studio AssetRevision消费，不等同逐Source/SourceVersion的权利查看。"
+    },
+    "attachment_route": {
+      "path": "apps/web/app/api/studio/attachments/route.ts",
+      "blob_sha": "61b3f4f8f557c3f78e5bdea9e030f6d059c759bc",
+      "finding": "GET调用private-source-registration lookup并核对Project、Original、SHA、ContentType、byte_size及AssetRevision，正确投影BOUND/UNBOUND和source_version_id；但响应白名单没有返回Source/Raw/Locator/Provenance/rights snapshot/evidence/permission scope等权利查看所需字段。POST只创建私有原件，rights_status固定declared_unverified，不是权利登记或许可核验。"
+    },
+    "registration_repository": {
+      "path": "packages/data-access/src/private-source-registration-repository.mjs",
+      "blob_sha": "537a42a356d3756d5842aa0bd067f8ddf1b12a9e",
+      "finding": "lookup只读读取studio.private_source_registration，验证Source/SourceVersion/RawItem/PrivateOriginal/AssetRevision精确身份、SHA/字节、Storage引用、九动作rights snapshot/effective rights/evidence、Locator、Provenance和ContentAvailability；没有新建第二套权利真源的必要。"
+    },
+    "rights_dictionary": {
+      "path": "packages/data-access/src/rights-actions.mjs",
+      "blob_sha": "2b83bb95632da5decb016542dfe9dfb032e58eb2",
+      "finding": "唯一九动作词典为access_view、machine_read、retain、download、quote、display、adapt、redistribute、external_processing；allowed/denied/unknown/restricted；缺失或不可识别一律unknown，只有显式allowed放行。"
+    },
+    "existing_research_material_projection": {
+      "path": "apps/web/lib/studio-task-material-read.ts",
+      "blob_sha": "3d5491dfad88c26ed5c4565e58ef7cea8a7a2a4b",
+      "finding": "对已保存研究材料的当前读取重新核验Agent read用途资格和精确材料身份；这是消费端资格重核，不是向用户展示SourceVersion完整权利依据的面板。"
+    }
+  },
+  "strategy_baseline": {
+    "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+    "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+    "finding": "STD-R13历史分类为第5类工程实现缺陷、设计依据完整；B线准入限定为复用现有Source/SourceVersion/Original/Registration/Rights真源，在Studio显示九动作、rights_evidence、permission_scope、版本快照/有效权利状态和unknown/restricted/denied原因；明确不新增Schema/Migration/RLS/GRANT/Storage/权利词典或第二授权体系。"
+  },
+  "positive_evidence": {
+    "prior_wp_report": "WP-G1-05的2026-12-20报告确认设计和整改落点完整，但当时没有生产Migration Ledger、Storage bucket/策略、环境开关、RLS/GRANT或Owner读回核验。",
+    "production": "本轮未新增生产请求、数据库查询或真实Owner浏览器操作。历史Batch06的D00/G0—D02/G2局部正向回执不证明逐来源九动作权利视图已展示，也不证明当前生产rights schema/Owner readback通过。"
+  },
+  "verification_limits": {
+    "actions_this_turn": "核对当前main上的B3 V1.73、308策略总表、308×40双向crosswalk、STD-R13当前代码/API/Repository/权利词典及WP-G1-05正式范围；仅只读。",
+    "tests": "NOT_RUN",
+    "production": "NOT_RUN_THIS_TURN; migration/storage/RLS/GRANT/effective-rights live state remains NOT_VERIFIED",
+    "browser": "NOT_RUN",
+    "conclusion": "可确认的当前根因是API未把登记真源的完整权利元数据投影给Studio，且Studio未呈现逐来源九动作及依据/限制。权利底座与安全判定代码存在；生产应用状态和真实Owner浏览器行为未验证，不把缺证扩大为底座不存在。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.3 S-03; §5.2; §11.5.11.3 B; §13.6; §19.1.1—§19.1.10"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md",
+      "blob_sha": "b10a462b1b9c4f249902c6ec4aeaf7548bc84bc6",
+      "locator": "§1—§9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+      "locator": "STD-R13 row"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "capability_rows[STD-R13] and mapping_reverse_coverage[S-03]"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "locator": "source materials card; rights hints; research coverage; private source inventory; asset detail"
+    },
+    {
+      "path": "apps/web/app/api/studio/attachments/route.ts",
+      "blob_sha": "61b3f4f8f557c3f78e5bdea9e030f6d059c759bc",
+      "locator": "GET project inventory registration lookup and response projection; POST declared_unverified"
+    },
+    {
+      "path": "packages/data-access/src/private-source-registration-repository.mjs",
+      "blob_sha": "537a42a356d3756d5842aa0bd067f8ddf1b12a9e",
+      "locator": "validRegistration/lookup"
+    },
+    {
+      "path": "packages/data-access/src/rights-actions.mjs",
+      "blob_sha": "2b83bb95632da5decb016542dfe9dfb032e58eb2",
+      "locator": "RIGHTS_ACTIONS/normalizeRightsSnapshot/decideRightsAction"
+    },
+    {
+      "path": "apps/web/lib/studio-task-material-read.ts",
+      "blob_sha": "3d5491dfad88c26ed5c4565e58ef7cea8a7a2a4b",
+      "locator": "currentTaskCheckpoint/Agent read qualification revalidation"
+    }
+  ]
+}
