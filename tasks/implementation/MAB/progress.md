@@ -2992,3 +2992,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.213（2026-12-26，C-05独立终核）：** 起点main `791a047a846fd905b8a2199bcc5b051be4e6f709`；2直接/5依赖、2/2唯一WP-G3-04主责；现行DEFER/NOT_CONNECTED不解除，Batch17 WATCH Resume API READY/失效/撤权/新版本/ENDED证据与F2 JOURNEY浏览器切片区别。报告§10.6.347，证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-05-20261226.json`；Mapping终核32/40，下一C-06；未新查生产SQL或运行浏览器/HTTP/测试，无业务改动，不启动Batch-20。入口基线AGENTS 881132dbbb325204f9ea74f115a16fc1e1757fe3；CAPABILITY_STATUS cc6f493d406d730b0a0187a0986c2b132774a6e5；PLAN 53dc039b490f81c27bf9efc83575bff392551bf2；AUTHORITY_INDEX 8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66；执行协议 3c7844fe6aaba37ac99fe835ba01c72e9ae7a726；CURRENT 1732b792f77fa35337693121b767fe3af2fd0a82。
+
+
+- **A16 V1.214（2026-12-26，C-06独立终核）：** 起点main `c8e4933e78deb87e1c7ee9c54dc371ab9f940960`；5直接/12依赖，5/5唯一WP定位；MOH-013 Batch04追溯不增项、XWK-004 Batch18 A线、XWK-007 Batch12 Reference/Copy原边界，六面单Host已证但五面合法情境、Live Envelope及同Root恢复未闭合；events拒绝缓存与断连证据按G-05共享根因。报告§10.6.348；证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-06-20261226.json`；Mapping终核33/40，下一M5-01。无新生产查询/HTTP/浏览器/测试、无业务修改，不启动Batch-20。

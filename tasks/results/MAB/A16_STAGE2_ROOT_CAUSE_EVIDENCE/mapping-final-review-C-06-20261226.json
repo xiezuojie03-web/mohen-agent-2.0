@@ -1,0 +1,247 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "c8e4933e78deb87e1c7ee9c54dc371ab9f940960",
+  "mapping_id": "C-06",
+  "title": "六工作面↔唯一墨痕",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "product_complete_pass": false,
+  "relationship": {
+    "mapping_id": "C-06",
+    "title": "六工作面↔唯一墨痕",
+    "direct_capability_ids": [
+      "GL-003",
+      "MOH-013",
+      "XWK-004",
+      "XWK-007",
+      "XWK-012"
+    ],
+    "context_or_dependency_capability_ids": [
+      "HOM-013",
+      "EXP-025",
+      "EXP-027",
+      "PER-025",
+      "PER-011",
+      "STD-010",
+      "MOH-008",
+      "MOH-014",
+      "MOH-019",
+      "XWK-003",
+      "XWK-019",
+      "XWK-013"
+    ],
+    "direct_count": 5,
+    "context_or_dependency_count": 12,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_trace": [
+    {
+      "id": "GL-003",
+      "wp": "WP-G4-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "id": "MOH-013",
+      "wp": "WP-G4-04",
+      "classification": "追溯不增项；第5类现行根因不改变原准入",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "id": "XWK-012",
+      "wp": "WP-G4-04",
+      "classification": "定点整改",
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "id": "XWK-004",
+      "wp": "WP-G5-04",
+      "classification": "核补充范围；C-08 A线，不授权Live施工",
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "id": "XWK-007",
+      "wp": "WP-G6-07",
+      "classification": "核补充范围；PD-06 Reference/Copy原合同",
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    }
+  ],
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-task-sync.ts",
+      "blob_sha": "6ff1ca08d7947d8c68b3d704cb59abba51be77fe"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/types.ts",
+      "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c"
+    },
+    {
+      "path": "apps/web/lib/guard.ts",
+      "blob_sha": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+    },
+    {
+      "path": "apps/web/lib/ownership.ts",
+      "blob_sha": "0c6645b473ff2281bd07820ea1c0450dd9c8dffb"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+      "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+      "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json",
+      "blob_sha": "83fd7a6f9294a83d31600bed40d4520366b78688"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-004-20261226.json",
+      "blob_sha": "60571144eee74555fd73455e2255b3c2fbc0f607"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-007-20261226.json",
+      "blob_sha": "ff6deaf4d78bb0382b5664a95e2dce23788ee5a9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+      "blob_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-05-20261226.json",
+      "blob_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "blob_sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C06-F01",
+      "type": "E3/E5",
+      "responsibility": "WP-G4-04 G-04/G-05 共享",
+      "detail": "六面单Host及显示Live任务面板、Studio拒绝零写、其它5面缺本人ProjectRef诚实拒绝已有生产证据。仅Studio历史任务回读51 receipts/8 events/settled checkpoint；不证明六面同一任务上下文/业务调用。当前源码Blob与首轮一致，Live Envelope只走Demo、真实任务请求缺精确谱系，目标端重鉴权未接；A16不新增任务库。",
+      "release": "以合法真实情境、同一Project/Root/Task与源/证据/rights/qualification/ReturnAnchor贯通；刷新、切面、撤权、跨主体负例。"
+    },
+    {
+      "id": "C06-F02",
+      "type": "E2/E5",
+      "responsibility": "G-05 API/安全及WP-G1-04用户控制责任共享",
+      "detail": "Batch04 peer events 403 public cache-control，当前guardRoute直接返回denied未private,no-store；匿名实际401 private,no-store，未证泄露。online GET 200但sameTaskStillShown=false，reload重开恢复。getAllowedActions为空是授权HOLD，不能任意开放；Host真实暂停/停止未验。",
+      "release": "按G-05统一响应防缓存、运行恢复、用户控制权限与真实回执；不重复立根因。"
+    },
+    {
+      "id": "C06-F03",
+      "type": "E3/E5",
+      "responsibility": "WP-G5-04 C-08 A线、WP-G6-07 PD-06方向业务边，非第二Global Host",
+      "detail": "XWK-004设计已补齐原第4类差额，但Batch18 H1 Live C-07/C-08进入Studio链接0，保持A线；XWK-007 Batch12真实Reference 201精确ref无复制、未知retain Copy 403、peer 404及幂等已证，生产合法Copy/完整来源恢复仍未证；不把C-05或C-03专用路径当作通用Envelope，也不追加Mapping数。",
+      "release": "原方向授权内按各自合同验证用户确认、目标工件/精确源及回执/返回；全局交接共享G-05，不重做已有Reference。"
+    }
+  ],
+  "evidence_boundary": "本轮当前源码Blob核差及既有生产证据；未新查询生产、执行HTTP/browser/测试/写入。",
+  "next": "M5-01",
+  "cumulative": {
+    "mapping_final_reviewed": 33,
+    "mapping_final_pass": 0,
+    "wp_final_reviewed": 40,
+    "capability_touched": 308,
+    "capability_readable": 306,
+    "capability_retained": 2,
+    "full_journey": false
+  }
+}
