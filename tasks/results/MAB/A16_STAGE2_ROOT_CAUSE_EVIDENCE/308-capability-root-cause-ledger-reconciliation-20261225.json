@@ -6299,7 +6299,7 @@
           "M5-01"
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
-        "crosswalk_blob_sha": "PENDING_NEW_BLOB",
+        "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
         "reason": "A-02 B3 scope is GovernanceTask/QualityReport/ImpactAssessment/Audit index; no exact clause maps knowledge-asset search."
       }
     },
