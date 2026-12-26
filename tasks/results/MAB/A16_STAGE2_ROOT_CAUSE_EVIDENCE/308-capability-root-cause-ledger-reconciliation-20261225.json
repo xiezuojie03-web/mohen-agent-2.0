@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "f7b5844e937558b86b833dccc7d31e3626b1e256",
+  "source_head": "55c6fef7a37284f1577fed3150dd94b9e9c32db5",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 47,
+    "remaining_capabilities": 46,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 143,
-    "total_adjudicated_count_reported": 261,
-    "total_adjudicated_with_retrievable_detailed_decision": 252,
-    "next_capability_id": "MOH-011",
+    "a16_new_root_cause_adjudications": 144,
+    "total_adjudicated_count_reported": 262,
+    "total_adjudicated_with_retrievable_detailed_decision": 253,
+    "next_capability_id": "MOH-012",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7861,14 +7861,45 @@
       "order": 254,
       "capability_id": "MOH-011",
       "capability_name": "建议与用户确认",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73、AGENT_CONTRACT、MOHEN_PRODUCT_EXPERIENCE_CONTRACT、EXPERIENCE_CONTRACT及API_TOOL_CONTRACT已完整定义Agent Proposal、ExperienceAction、显式接受/拒绝、影响范围、服务端授权、幂等事件和Receipt；Live差异为Proposal生成/确认/Action执行链未接通。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; DEMO_PROPOSAL_ONLY; LIVE_TASK_PREVIEW_NOT_AGENT_PROPOSAL; LIVE_PROPOSAL_CONFIRM_ACTION_NOT_CONNECTED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "AGENT_PROPOSAL_AND_EXPLICIT_USER_CONFIRMATION_CONTRACTS_ARE_DEFINED; DEMO_ONLY_AGENT_PROPOSAL_STATE_MACHINE_EXISTS; LIVE_HOST_CONFIRMATION_IS_ONLY_A_USER_TASK_SUBMISSION_PREVIEW_NOT_AN_AGENT_PROPOSAL; NO_LIVE_AGENT_PROPOSAL_GENERATION_ACCEPT_REJECT_AUDIT_OR_ACTION_DISPATCH",
+        "root_cause_type": [
+          "E1_LIVE_AGENT_PROPOSAL_AND_CONFIRMATION_DECISION_NOT_PERSISTED_AS_DOMAIN_RECORDS",
+          "E3_M5_AGENT_PROPOSAL_OUTPUT_AND_G05_CONFIRMATION_ACTION_CHAIN_NOT_CONNECTED_TO_LIVE_HOST",
+          "E4_NO_SERVER_SIDE_ACTION_SCOPE_AUTHORIZATION_AND_CONFIRMATION_EXECUTION_BOUNDARY_FOR_AGENT_PROPOSALS",
+          "E5_NO_REAL_BROWSER_LIVE_PROPOSAL_ACCEPT_REJECT_AND_NEGATIVE_ACTION_JOURNEY_RUN"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "M5-02",
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "M5-02",
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 255,
@@ -8661,7 +8692,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-011",
     "MOH-012",
     "MOH-013",
     "MOH-014",

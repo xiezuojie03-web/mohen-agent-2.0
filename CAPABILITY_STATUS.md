@@ -196,3 +196,6 @@
 
 
 - **焦点对象识别（MOH-009）**：第5类“设计完整、工程有缺陷”。旧V1.42 C线第7类结论已被B3 V1.73 §13.1/§13.6.1和V1.73 Crosswalk的G-05直接边定点取代；六面客户端焦点引用在适用时可形成TypedRef，但Live Host→M5丢弃objectRefs/sourceRefs/evidenceRefs，API不接收Envelope，服务端无法重验，Brief/TaskSnapshot不保存回指。E1/E3/E5；与MOH-006共享接线根因。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持；不重复生产搜索。WP主责NOT_VERIFIED。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-009-20261226.json。
+
+
+- **建议与用户确认（MOH-011）**：第5类“工程实现缺陷，但设计依据完整”。B3/Agent/Experience/API合同已定义Proposal、ExperienceAction、显式接受/拒绝、影响范围、服务端授权、幂等事件与Receipt。Demo Proposal/confirmAction仅sessionStorage；Live Host的TaskConfirmation是用户研究委托预览，确认后创建M5 ResearchTask，不是Agent Proposal。Live Agent Proposal生成、用户决策事件、服务端Action授权/dispatch/Receipt未接通。E1/E3/E4/E5。Mapping M5-02/G-05直接、G-04上下文；WP主责NOT_VERIFIED。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json。

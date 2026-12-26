@@ -1,0 +1,119 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-011",
+  "capability_name": "建议与用户确认",
+  "master_order": 254,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "55c6fef7a37284f1577fed3150dd94b9e9c32db5",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "AGENT_PROPOSAL_AND_EXPLICIT_USER_CONFIRMATION_CONTRACTS_ARE_DEFINED; DEMO_ONLY_AGENT_PROPOSAL_STATE_MACHINE_EXISTS; LIVE_HOST_CONFIRMATION_IS_ONLY_A_USER_TASK_SUBMISSION_PREVIEW_NOT_AN_AGENT_PROPOSAL; NO_LIVE_AGENT_PROPOSAL_GENERATION_ACCEPT_REJECT_AUDIT_OR_ACTION_DISPATCH",
+  "root_cause_type": [
+    "E1_LIVE_AGENT_PROPOSAL_AND_CONFIRMATION_DECISION_NOT_PERSISTED_AS_DOMAIN_RECORDS",
+    "E3_M5_AGENT_PROPOSAL_OUTPUT_AND_G05_CONFIRMATION_ACTION_CHAIN_NOT_CONNECTED_TO_LIVE_HOST",
+    "E4_NO_SERVER_SIDE_ACTION_SCOPE_AUTHORIZATION_AND_CONFIRMATION_EXECUTION_BOUNDARY_FOR_AGENT_PROPOSALS",
+    "E5_NO_REAL_BROWSER_LIVE_PROPOSAL_ACCEPT_REJECT_AND_NEGATIVE_ACTION_JOURNEY_RUN"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "sources": [
+      "B3 V1.73 §11.2 WAITING_CONFIRMATION and §13.6.1",
+      "AGENT_CONTRACT Proposal[]/ExperienceAction[] output boundary",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.2-§2.4",
+      "EXPERIENCE_CONTRACT §9.2-§9.3",
+      "API_TOOL_CONTRACT action transport/authorization/receipt boundary"
+    ],
+    "requirements": [
+      "Agent Proposal and user decision are separate objects/states; proposal must not silently become user decision or executable action.",
+      "User must explicitly accept/reject/ignore proposals; impact scope and consequences are visible before confirmation.",
+      "ExperienceAction is a controlled subset of supported actions; service must return actual allowed actions and server must revalidate actor, object@revision, rights, purpose, scope and state before side effects.",
+      "Confirmation/rejection events carry event/session/actor/event_type/idempotency/expected_version/payload/authorization_refs/time and return a committed receipt; rejected actions do not continue.",
+      "Proposal/task/action/ExecutionReceipt/TaskReceipt remain distinct; simulated Demo state cannot prove Live behavior."
+    ],
+    "conclusion": "现行产品与工程合同已定义Proposal、ExperienceAction、显式用户确认/拒绝、授权边界、幂等事件和Receipt；当前差异是Live Agent Proposal及确认执行链未接入，不是设计缺项。"
+  },
+  "implementation": {
+    "demo_path": {
+      "status": "DEMO_ONLY",
+      "files": [
+        "apps/web/app/lib/mohen/demo/DemoMohenAdapter.ts",
+        "apps/web/app/lib/mohen/demo/demo-session.ts",
+        "apps/web/app/lib/mohen/demo/demo-fixtures.ts"
+      ],
+      "facts": [
+        "makeProposal从DEMO_MOHEN_SUGGESTIONS按工作面生成fixture Proposal。",
+        "confirmAction只对DemoSession中AWAITING_USER_CONFIRMATION状态执行accept/reject；状态写回sessionStorage并产生模拟消息/模拟回执。",
+        "DemoSession固定键mohen:demo-session:v1；不写Live API、Supabase、生产任务或真实Action。"
+      ]
+    },
+    "live_path": {
+      "status": "CONNECTED_TO_M5_TASK_CREATION_BUT_NOT_AGENT_PROPOSAL",
+      "facts": [
+        "MohenHost Live分支显示真实ResearchTask状态/回执，并在用户首次提交时显示TaskConfirmation。",
+        "host-context把LiveTaskStore的pendingProposal投影为Proposal类型；但live-task-store.previewSubmission根据用户输入text/surface/projectId构造的是用户委托预览，不是Agent生成Proposal。",
+        "用户确认后confirmPending调用POST /api/studio/projects（必要时）和POST /api/studio/research-tasks；这是创建用户主动委托的确认，不是采纳/拒绝Agent提出的后续动作。",
+        "Live分支没有Agent建议卡片、AgentMessage proposal输出、proposal状态恢复或Proposal accept/reject服务。"
+      ]
+    },
+    "type_and_runtime": {
+      "status": "PARTIAL",
+      "facts": [
+        "types.ts Proposal仅含proposalId/title/summary/impactScope/requiresConfirmation；ExperienceAction类型枚举存在，但未在Live Proposal流程形成服务端授权Action payload/执行回执。",
+        "packages/agent-runtime understand/select承担意图理解/材料选择，不构成已接入的Proposal生成/Action执行服务。",
+        "当前M5 ResearchTask routes提供任务创建/status/events；未发现Live Proposal生成、接受/拒绝或Action dispatch API route。",
+        "没有Live proposal/confirmation decision domain record；DemoProposal保存在sessionStorage，Live用户任务创建则有M5 idempotency，但二者不是同一业务对象。"
+      ]
+    },
+    "test": {
+      "status": "NOT_VERIFIED",
+      "facts": [
+        "tests/e2e/stc01-demo-mohen.spec.ts和tests/unit/mohen/demo-mohen-adapter.test.ts覆盖Demo建议/确认状态机。",
+        "未取得真实Live Agent Proposal、接受/拒绝、越权/过期/版本冲突及拒绝后不执行的浏览器/服务端运行证据。"
+      ]
+    }
+  },
+  "mapping": {
+    "direct": [
+      "M5-02",
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "G-04"
+    ],
+    "status": "CURRENT_V173_EDGE_RECONFIRMED",
+    "basis": "M5-02 owns Agent proposal generation; G-05 owns explicit user-confirmation/Receipt boundary; G-04 is the single Host UI."
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "M5-02与G-05分别承担Agent Proposal和用户确认边界，G-04提供唯一Host UI；尚无正式WP能力分母证据证明某一WP唯一承担Proposal生成→用户决策→服务端Action执行/Receipt全链路。WP-G4-04是Host集成上下文，M5-02/STC-03-G1是Agent运行时依赖。"
+  },
+  "constraints": {
+    "86": "NOT_VERIFIED_RETAINED",
+    "G229": "G_HOLD_RETAINED",
+    "A_G": "UNRESOLVED_RETAINED",
+    "production": "NO_LIVE_PROPOSAL_CONFIRMATION_PRODUCTION_EVIDENCE",
+    "no_code_change": true,
+    "no_runtime_or_production_change": true
+  },
+  "source_blobs": {
+    "B3_V1.73": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "AGENT_CONTRACT": "55acae846b894bedd1337c51e7bf698f04bb3610",
+    "EXPERIENCE_CONTRACT": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+    "API_TOOL_CONTRACT": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "MohenHost": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+    "host_context": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+    "live_task_store": "86f33c57da92145fa778c8e575a94edf1e34c817",
+    "DemoMohenAdapter": "6daa1dfb98761c15721b5d10ba6fc3bbf8242787",
+    "demo_session": "0730af876ba2d6e7d666694ca06daa2433444b1a",
+    "types": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+  },
+  "limitations": [
+    "本轮未运行真实浏览器/CI或生产动作；不宣称Live确认流程通过。",
+    "Live pendingConfirmation是用户研究委托预览，不是Agent Proposal；不得把M5 Task创建成功计作Agent Proposal/Action执行成功。",
+    "Demo Proposal/confirmAction仅为sessionStorage模拟，不作为Live证据。",
+    "无新Owner决策；现有B3/合同足以指导工程整改。"
+  ],
+  "next_capability": "MOH-012"
+}

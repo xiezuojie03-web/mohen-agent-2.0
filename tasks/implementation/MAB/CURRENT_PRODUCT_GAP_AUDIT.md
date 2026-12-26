@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.141
+状态版本：V1.142
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.141](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.142](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.141是唯一持续更新的综合报告；§10.6.221—§10.6.232已连续记录ADM-022、ADM-023、ADM-032、MOH-001、MOH-003、MOH-004、MOH-005、MOH-007、MOH-002、MOH-006、MOH-008、MOH-009；261/308（252详细、9待补叙述、47待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-009。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
+V1.142是唯一持续更新的综合报告；§10.6.221—§10.6.233已连续记录ADM-022、ADM-023、ADM-032、MOH-001、MOH-003、MOH-004、MOH-005、MOH-007、MOH-002、MOH-006、MOH-008、MOH-009、MOH-011；262/308（253详细、9待补叙述、46待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一MOH-009。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -878,9 +878,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 
 
-## A16最近完成与唯一当前断点（2026-12-26｜V1.141）
 
-- **最近完成：MOH-009｜焦点对象识别。** 第5类“设计完整、工程有缺陷”；V1.73 G-05直接Mapping已明确TypedRef/Revision/来源证据绑定和服务端重验，但Live Host→M5链丢弃焦点引用、服务端不接收/重验、Brief/TaskSnapshot无回指。与MOH-006共享接线根因。旧V1.42 C线第7类结论按新基线定点取代；86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。WP主责NOT_VERIFIED。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-009-20261226.json；报告V1.141 §10.6.232。
-- **此前完成：** MOH-008 §10.6.231、MOH-006 §10.6.230、MOH-002 §10.6.229、MOH-007 §10.6.228、MOH-005 §10.6.227。
-- **累计：** 261/308（252详细、9历史叙述待补、47待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP独立复核及真实用户完整旅程未完成。
-- **当前唯一下一项：MOH-011（308正式母表order 253）。**
+
+## A16最近完成与唯一当前断点（2026-12-26｜V1.142）
+
+- **最近完成：MOH-011｜建议与用户确认。** 第5类“工程实现缺陷，但设计依据完整”；Demo有Proposal/确认状态机，Live pendingConfirmation只是用户研究委托预览，确认后创建M5 ResearchTask，不是Agent Proposal。Live Agent Proposal、接受/拒绝事件、服务端Action授权/dispatch/Receipt未接通。Mapping M5-02/G-05直接、G-04上下文；WP主责NOT_VERIFIED。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json；报告V1.142 §10.6.233。
+- **此前完成：** MOH-009 §10.6.232、MOH-008 §10.6.231、MOH-006 §10.6.230、MOH-002 §10.6.229、MOH-007 §10.6.228、MOH-005 §10.6.227。
+- **累计：** 262/308（253详细、9历史叙述待补、46待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP独立复核及真实用户完整旅程未完成。
+- **当前唯一下一项：MOH-012（308正式母表order 255）。**
