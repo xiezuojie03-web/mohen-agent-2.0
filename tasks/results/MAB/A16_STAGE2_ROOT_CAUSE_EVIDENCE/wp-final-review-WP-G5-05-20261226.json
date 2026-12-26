@@ -1,0 +1,150 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "9088c767afde56f699eed4f0ed441f83515ca61e",
+  "scope": {
+    "wp": "WP-G5-05",
+    "batch": "Batch-14 third WP",
+    "capabilities": [
+      "EXP-031"
+    ],
+    "user_journey": "When one source/claim/revision/qualification/right changes, only truly dependent result faces are blocked or downgraded, unaffected valid results remain consumable, the event is traceable and idempotent, and recovery/recheck restores only newly qualified content."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-14.md",
+      "blob_sha": "d72b6c1a58f2817f181377ac12daa51239bd434f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-05_资料资格失效结果级降级与真实工程保障定点审查报告_20261220_V0.1.md",
+      "blob_sha": "a9bdebfd25600069c3e290956507f80c8abb435c"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-05_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "e9b648a8ca7c1116d0f706a6824c119caa1b5412"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "packages/data-access/src/invalidation.mjs",
+      "blob_sha": "18c2d46f8e22b0fb7bdd10b3a222ae48a235a99a"
+    },
+    {
+      "path": "supabase/migrations/202610170800_invalidation_events.sql",
+      "blob_sha": "274f3ce277e9d199e128584867e316a5f5224ba0"
+    },
+    {
+      "path": "supabase/migrations/202610170700_dependency_edges_align.sql",
+      "blob_sha": "f269eb30680c3c46dc9a82b282a254b16729c4af"
+    },
+    {
+      "path": "apps/web/lib/gate-revoke.ts",
+      "blob_sha": "9950e3935a6f9e75d80e88bae01062251eb0064b"
+    },
+    {
+      "path": "apps/web/app/api/admin/rights/invalidate/route.ts",
+      "blob_sha": "31ed334f976e107d0308de9d63e2aa5656713cb8"
+    },
+    {
+      "path": "apps/web/app/api/admin/assets/[id]/invalidation-requests/route.ts",
+      "blob_sha": "54a1d3781f500a4f676d84d6f967354e9456c7c6"
+    },
+    {
+      "path": "tests/data-production/invalidation.test.mjs",
+      "blob_sha": "f9e91a2d35af5c362c9a03b5b9eb303ce1688250"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/retrieve.ts",
+      "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "verified_positive": [
+    "The pure computePreciseInvalidation helper builds a reverse dependency index using typed refs and optional versions; unknown/missing dependency fails closed rather than treating it as no dependency or globally clearing content.",
+    "The helper returns affected publication revisions, purpose/scope/consumer faces, suspension requests and independent recheck requests. It does not itself claim that the request has been applied.",
+    "Batch-16 production 34/34 verifies request-time WATCH publication eligibility: a rights display restriction immediately removes the affected work from the public directory and detail endpoint; restoring rights restores it without republishing.",
+    "Batch-19 production verifies WATCH-origin EXP handoff rechecks exact work/revision/chapter and current eligibility, rejects superseded revisions, and preserves 423/qualification boundaries. These are consumer-level rechecks, not invalidation event propagation.",
+    "Current gate-revoke wrapper intentionally returns INDEPENDENT_GATE_REVOCATION_REQUIRED/503 until an exact independent Reviewer-bound revocation service is available; it does not permit an Operator to fabricate a Gate revocation."
+  ],
+  "findings": [
+    {
+      "id": "G5-05-E1",
+      "capability": "EXP-031",
+      "type": "No applied invalidation event processor/result-level propagation",
+      "severity": "material",
+      "finding": "computePreciseInvalidation is a pure calculation helper. For a known dependency match it still returns disposition=BLOCKED plus suspension/recheck requests; it does not write or process an event, update downstream Publication/EXP/WATCH result state, or mark APPLIED. The control.invalidation_events migration only creates a record table; current application revocation routes call a compatibility wrapper that always returns HOLD/503. The Batch-14 production snapshot had 22 events all BLOCKED; BLOCKED is not propagation complete.",
+      "responsibility": "Cross-cutting engineering/independent Gate service gap; implement the already-authorized event processing path with auditable per-result disposition and retry idempotency; do not let Operator bypass Reviewer."
+    },
+    {
+      "id": "G5-05-E2",
+      "capability": "EXP-031",
+      "type": "Domain dependency edges are not revision-pinned",
+      "severity": "material",
+      "finding": "Production world.dependency_edges had 964 rows; from_claim_revision_id=0 and to_claim_revision_id=0, so all edges are object-level/unpinned. The migration added exact revision columns but existing rows were not bound. The pure helper can match versioned refs only when the trusted reverse index has them; current production cannot compute a reliable revision-level impact closure.",
+      "responsibility": "Data/engineering evidence gap; do not weak-match names or latest revisions; create new exact revision edges only from authoritative source evidence and preserve LEGACY_UNPINNED."
+    },
+    {
+      "id": "G5-05-E3",
+      "capability": "EXP-031",
+      "type": "BLOCKED events do not prove downstream or partial-consumption behavior",
+      "severity": "material",
+      "finding": "Of the 22 production invalidation events, all were BLOCKED. Twenty linked to Gate requests had empty affected_publication_revisions and dependency_paths; two P08 sample-trial rows are synthetic test samples, not real business propagation. No event proves a single affected result is downgraded while unrelated valid results remain, nor recovery after requalification. Batch-16/19 prove selected consumers recheck rights/qualification at request time, but not cross-surface event processing.",
+      "responsibility": "Cross-surface runtime/acceptance gap; test one precise source/revision change with at least one affected and one unaffected result, then verify event, EXP, WATCH, caches, recovery and idempotent retry."
+    },
+    {
+      "id": "G5-05-E4",
+      "capability": "EXP-031",
+      "type": "Gate revocation service intentionally unavailable",
+      "severity": "limited",
+      "finding": "apps/web/lib/gate-revoke.ts returns INDEPENDENT_GATE_REVOCATION_REQUIRED for all calls; both admin invalidation routes therefore return 503. This is a deliberate Reviewer-bound safety gate, not permission to revoke by Operator. It means no current app-level revocation action can complete the event chain.",
+      "responsibility": "Independent Gate Reviewer service/authorization prerequisite; keep blocked until exact audit ID, request ID, Reviewer identity and signed reason are verified."
+    }
+  ],
+  "scope_resolutions": [
+    "Batch-16 per-request publication rights revalidation and Batch-19 WATCH→EXP exact source revalidation are real positive consumer safeguards; they do not resolve EXP-031 event-level dependency propagation.",
+    "Do not treat the 22 BLOCKED events, 2 P08 sample-trial rows, 964 unpinned dependency edges or blocked_count as APPLIED or completed propagation.",
+    "Do not treat Gate dependency_snapshot as world.dependency_edges domain dependency closure.",
+    "No X-05, second dependency graph, second qualification truth source or new event table is created; EXP-031 remains CROSS_CUTTING_NO_SINGLE_MAPPING."
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH14_EVENT_SNAPSHOT_AND_BATCH16_34_OF_34_PLUS_BATCH19_HANDOFF_EVIDENCE"
+  },
+  "user_experience_judgment": "The user can receive some current per-request safety behavior in WATCH and the WATCH→EXP handoff, but the platform cannot yet prove that a single source/rights/revision change is propagated to every affected dependent result while preserving unrelated valid results and restoring only requalified content. The invalidation chain remains blocked, not complete.",
+  "verified_limits": [
+    "Batch-14 production read-only evidence: 22 invalidation events, all BLOCKED; 20 Gate-associated events had empty affected_publication_revisions/dependency_paths; two P08 rows were sample-trial data.",
+    "Batch-14 production dependency_edges: 964 rows, 0 from_revision and 0 to_revision bindings.",
+    "Batch-16 34/34 and Batch-19 production evidence are consumer-specific rights/qualification rechecks; they do not exercise invalidation_events/APPLIED.",
+    "No production query, event mutation, Gate revocation, data update, code/schema/permission/deployment change was performed in this review."
+  ],
+  "next": "Continue with WP-G5-02, the first WP in Batch-15. Keep Gate revocation blocked and do not treat consumer rechecks as event propagation."
+}
