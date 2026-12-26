@@ -1,0 +1,221 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "5880785e505efc2aedb08e3c5b52b57130aa3f64",
+  "mapping": {
+    "id": "H-01",
+    "title": "HOME策展式发现舞台与公开作品入口",
+    "authoritative_design": "B3 V1.73 §6.1 H-01; §11.3; §13.3; §13.6.1"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-H-01-20261225.json",
+      "blob_sha": "f9e198393fb31db11fe7dd8c45097c7a3141c622"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-001-20261226.json",
+      "blob_sha": "330104789bdc31569a98b15bdfde22c08aa83454"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json",
+      "blob_sha": "d33affe73ce5f83596615929173f8f59a66ac64d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-010-20261226.json",
+      "blob_sha": "832ddb74a2d4b7cbfceec8e470bbbe2021191b9d"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+      "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_EXP_HOME统一卡片与多尺度舞台定点审查报告_20261220_V0.1.md",
+      "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "apps/web/lib/home-perspectives.ts",
+      "blob_sha": "4243e35d207ea3f6aff79ed87bccee39e6d5ff43"
+    },
+    {
+      "path": "apps/web/lib/home-card.ts",
+      "blob_sha": "59a51e3ef9d40b43d03e0cf62a138982f41e328c"
+    },
+    {
+      "path": "apps/web/lib/home-demo-fixtures.ts",
+      "blob_sha": "d5c63eb8e2d792868053a52635a10d09c765bd35"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "HOM-001",
+      "HOM-002",
+      "HOM-003",
+      "HOM-004",
+      "HOM-006",
+      "HOM-007",
+      "HOM-009",
+      "HOM-010",
+      "HOM-016"
+    ],
+    "context_or_dependency_ids": [
+      "HOM-005",
+      "HOM-008",
+      "HOM-011",
+      "HOM-012",
+      "HOM-015",
+      "EXP-031",
+      "XWK-003"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G4-01",
+        "capabilities": [
+          "HOM-003",
+          "HOM-004",
+          "HOM-009",
+          "HOM-010",
+          "HOM-016"
+        ],
+        "status": "DIRECT_WP_FOUND"
+      },
+      {
+        "wp": "WP-G4-02",
+        "capabilities": [
+          "HOM-006",
+          "HOM-007"
+        ],
+        "status": "DESIGN_ONLY_OR_DEFER"
+      },
+      {
+        "wp": null,
+        "capabilities": [
+          "HOM-001",
+          "HOM-002"
+        ],
+        "status": "HISTORICAL_HOLD_ONLY_NO_ACTIVE_UNIQUE_WP"
+      }
+    ],
+    "dependencies": "G-02 supplies qualified per-card knowledge projection; G-05 owns load/error/recovery context and full C-02 Envelope; W-01 owns G5 qualification consumer identity. Do not assign these shared root causes twice to H-01."
+  },
+  "findings": [
+    {
+      "id": "H01-FINAL-01",
+      "type": "LIVE_KNOWLEDGE_CARD_PROJECTION",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "home-feed returns six topic summaries and a separate PublishedWork list, not per-card qualified knowledge objects. HomeDiscoveryStage explicitly sets liveCards=[]; HOM-003/004 knowledge card content and TypedRef@Revision/source/evidence/rights/qualification fields cannot render in Live."
+    },
+    {
+      "id": "H01-FINAL-02",
+      "type": "PRESENT_CONNECTIONS",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "present_connections and per-item L4 FindingRevision/G4 purpose=PL are Demo-only; no Live projection from L5 plus item-level evidence."
+    },
+    {
+      "id": "H01-FINAL-03",
+      "type": "TOPIC_STATUS_DETAIL",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Server returns feed.topics with per-topic READY/SPARSE/EMPTY/HOLD/ERROR and counts/reason, but HomeDiscoveryStage only stores aggregate feed.status and discards topic details."
+    },
+    {
+      "id": "H01-FINAL-04",
+      "type": "DEMO_VS_LIVE",
+      "status": "CONFIRMED_BOUNDARY",
+      "detail": "27 curated Demo cards and R4 continuous rail/roam/pause/keyboard interactions exist only in Demo. Live does not read Demo fixtures and shows zero Demo banner; Demo rail is not Live discovery."
+    },
+    {
+      "id": "H01-FINAL-05",
+      "type": "PUBLIC_WORK_MINIMAL_CARD",
+      "status": "LIMITED_SCOPE_PRODUCTION_VERIFIED",
+      "detail": "HOM-010 PublishedWork cards are separate from knowledge cards, use minimal metadata and exact WorkRef@Revision; Batch13 showed 7 published, 1 eligible, 6 ineligible, 1 rendered. HOME→WATCH open/return and rights invalidation/restoration verified. This does not prove independent WATCH consumer qualification; shared M5/W-01 consumer binding defect remains."
+    },
+    {
+      "id": "H01-FINAL-06",
+      "type": "HOM001_HISTORICAL_HOLD",
+      "status": "HOLD_RETAINED",
+      "detail": "Static value expression exists; no independent D/root FE defect established. Shared Live knowledge projection and present_connections remain; original historical trigger evidence unavailable. Batch13 cannot reconstruct the historical trigger window."
+    },
+    {
+      "id": "H01-FINAL-07",
+      "type": "HOM002_ENTRY_AND_LOADING",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "Live empty HOME has no explicit /demo entry action although existing /demo route exists; loading state can be presented as empty before first feed settles. Shared knowledge-card gap is already attributed to G-02/HOM003/004 and must not be double-counted. HOM-002 remains historical production-evidence HOLD and has no active unique WP."
+    },
+    {
+      "id": "H01-FINAL-08",
+      "type": "SEMANTIC_HIERARCHY_AND_RECOMMENDATION",
+      "status": "AUTHORIZED_DESIGN_ONLY_OR_DEFER",
+      "detail": "HOM-006 semantic hierarchy and HOM-007 explainable/context recommendations remain A-line design-only/D-02 DEFER; Demo visual scale and curated relations are not Live semantics or recommendation service. Missing code is not an engineering defect under current authorization."
+    },
+    {
+      "id": "H01-FINAL-09",
+      "type": "FULL_C02_HANDOFF",
+      "status": "HOLD",
+      "detail": "Exact PublishedWork WorkRef@Revision HOME→WATCH and return anchor are verified; full C-02 ContextEnvelope/target acceptance/Live cross-face handoff remains separate G-05/STC-05 HOLD."
+    },
+    {
+      "id": "H01-FINAL-10",
+      "type": "WP_TRACEABILITY",
+      "status": "PARTIAL",
+      "detail": "WP-G4-01 covers five Live projection/status capabilities; WP-G4-02 covers HOM006/007 design slices; HOM001/002 remain historical HOLD with no active unique WP. New HOM002 E findings need formal A18 responsibility assignment; do not start construction in A16."
+    }
+  ],
+  "production_evidence": {
+    "batch13": {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "result": "26/26 browser checks PASS; 7 published works, 1 eligible, 6 ineligible, 1 Live public work card; 0 Live knowledge cards; 27 Demo cards; no Demo banner in Live; exact Work/Revision WATCH open/return and rights invalidation/restoration; 320px no overflow."
+    },
+    "batch20": {
+      "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+      "result": "Independent PG/production qualification probe rechecked one Studio-published item and six legacy rejected; confirms current code-defined eligibility result, not independent WATCH consumer qualification."
+    },
+    "limits": [
+      "No current HOME browser was run during this review.",
+      "Batch13 does not prove positive Live G5 knowledge browsing, present_connections, per-topic status rendering, semantic hierarchy, recommendation or full C-02 handoff.",
+      "HOM001/002 original historical trigger evidence remains unavailable.",
+      "A single eligible work card does not prove independent consumer=watch qualification."
+    ]
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "No confirmed design gap for current admitted scope; HOM006/007 remain design-only/defer.",
+    "engineering": "Live knowledge-card/present_connections/topic-detail projection absent; HOM002 explicit Demo entry and loading-state distinction absent.",
+    "hold": "HOM001/002 historical evidence HOLD retained; full C-02 handoff and shared G5 consumer qualification remain separate.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue H-02 Mapping independent terminal review. Preserve H-01 PARTIAL_WITH_FINDINGS; no Batch-20 construction."
+}
