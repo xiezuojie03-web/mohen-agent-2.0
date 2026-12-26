@@ -1,0 +1,81 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "8f7f42b5e062337db5d5e1d325f35296b964118e",
+  "capability": {
+    "id": "ADM-013",
+    "name": "知识资产检索",
+    "user_outcome": "Operator能在Admin知识工作区按知识类型和关键词检索资产，查看结果、分页并打开详情；若还要求按来源、对象关系、权利动作、消费者/用途等复合检索，必须先有能力ID级施工设计说明具体字段、过滤语义、授权范围和验收标准。"
+  },
+  "disposition": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+  "root_cause_adjudication": {
+    "status": "NOT_ADJUDICATED",
+    "root_cause_counted": false,
+    "reason": "现有证据不能确认ADM-013所需检索范围超出当前类型/关键词/分页/详情能力；策略表第7类明确未完成能力级B3审查，禁止按语义相似推定设计缺项或工程遗漏。"
+  },
+  "evidence_review": {
+    "historical_classification": {
+      "path": "tasks/results/MAB/MAB_第四步全平台补充_第五批C_联合能力映射与B3七类分类_20261215_V1.0.md",
+      "blob_sha": "d8c323319925dca6554a87a22e3d4657b68a6186",
+      "locator": "L79",
+      "finding": "明确第7类证据不足待核实；未取得ADM-013能力ID级精确条款/关系边；不得按主题相似推定。"
+    },
+    "current_b3": {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§3.5 A-02; §11.6.11 STC03-A05",
+      "finding": "B3 A-02的明确范围为GovernanceTask/QualityReport/ImpactAssessment/Audit索引，不是明确的知识资产检索规范。§11.6.11 STC03-A05涉及知识资产审核、权利、存档和影响分析，是施工责任子项，不等同Mapping A-02直接边。B3未找到ADM-013能力ID级条款或复合检索条件定义。"
+    },
+    "pdw_source": {
+      "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+      "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e",
+      "locator": "§3.3; lines 80,155,223",
+      "finding": "较上位Admin设计描述当前账号有权访问的项目资产、资产列表/分页/检索、来源/依赖/权利/验证/使用记录；未将来源/实体关系/消费者动作复合过滤定义为ADM-013必需验收项。"
+    },
+    "current_ui": {
+      "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+      "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e",
+      "finding": "知识链资产页有六层/类型分组、kind筛选、关键词检索、分页和详情打开。"
+    },
+    "current_api": {
+      "path": "apps/web/app/api/admin/knowledge/route.ts",
+      "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604",
+      "finding": "Operator鉴权；支持kind/q/limit/offset与kind count。"
+    },
+    "query_service": {
+      "path": "apps/web/lib/admin-knowledge-assets.ts",
+      "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569",
+      "finding": "listKnowledgeAssets按选定kind与labelExpr关键词ILIKE过滤，分页读取并附资格/审计状态；未见跨kind的source_ref/entity_ref/relation_type/consumer/action联合检索。"
+    },
+    "private_asset_inspector": {
+      "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+      "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464",
+      "finding": "另有当前Operator可访问Project范围内的私有资产检查器，支持history/use_events/references；其范围不是全平台跨Owner私有资产目录。"
+    },
+    "other_api": {
+      "path": "apps/web/app/api/admin/assets/route.ts",
+      "blob_sha": "b0e65aa6615e0cce2c50ebef0264cacb57e849c2",
+      "finding": "另一资产API支持kind/status/q过滤，不能据此推出未设计的复合检索需求。"
+    }
+  },
+  "mapping_recheck": {
+    "previous_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "previous_direct_edge": "A-02",
+      "previous_status": "CURRENT_EDGE_RECONFIRMED"
+    },
+    "exact_scope": "Crosswalk将ADM-013直接挂A-02，但B3 §3.5 A-02明确定义为GovernanceTask/QualityReport/ImpactAssessment/Audit索引；未找到把知识资产检索纳入A-02的能力级条款。PDW-04的项目资产搜索描述不能自动证明A-02直接Mapping。",
+    "disposition": "A-02保留为候选Mapping，不作为已验证直接边；S-03/M5-01仅保留上下文/依赖关系。关系状态改为RELATION_SCOPE_NOT_VERIFIED。"
+  },
+  "current_implementation_verdict": "现有类型/关键词/分页/详情功能已实现；缺少复合过滤这一事实成立，但其是否构成ADM-013的产品缺口没有能力级设计依据。不能裁定DESIGN_GAP、ENGINEERING_OMISSION或PASS。",
+  "verification_limits": {
+    "tests": "NOT_RUN",
+    "production": "NOT_RECHECKED",
+    "owner_browser": "NOT_RUN",
+    "scope": "Read-only; no code, schema, permissions or production data changed."
+  },
+  "next_recheck_trigger": "仅当出现ADM-013能力ID级B3施工条款、Owner批准的具体检索维度/授权边界、或可验证Mapping范围时重新裁定；否则继续第7类KEEP_UNVERIFIED，不新建WP或整改任务。"
+}

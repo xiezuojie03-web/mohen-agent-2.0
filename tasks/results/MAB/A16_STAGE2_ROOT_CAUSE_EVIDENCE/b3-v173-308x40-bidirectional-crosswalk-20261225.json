@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 291,
-    "capabilities_with_at_least_one_direct_edge": 283,
+    "current_relationship_decisions": 290,
+    "capabilities_with_at_least_one_direct_edge": 282,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -97,13 +97,14 @@
       "PER-019",
       "PER-020",
       "STD-009",
-      "STD-010"
+      "STD-010",
+      "ADM-013"
     ],
-    "direct_mapping_edges": 366,
+    "direct_mapping_edges": 365,
     "context_or_dependency_edges": 426,
     "direct_edge_capability_distribution": {
-      "0": 25,
-      "1": 214,
+      "0": 26,
+      "1": 213,
       "2": 57,
       "3": 10,
       "4": 2
@@ -735,7 +736,6 @@
       "mapping_id": "A-02",
       "title": "GovernanceTask/QualityReport/ImpactAssessment/Audit索引",
       "direct_capability_ids": [
-        "ADM-013",
         "ADM-014",
         "ADM-015",
         "ADM-016",
@@ -762,9 +762,12 @@
         "ADM-032",
         "XWK-011"
       ],
-      "direct_count": 9,
+      "direct_count": 8,
       "context_or_dependency_count": 15,
-      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+      "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE",
+      "candidate_capability_ids": [
+        "ADM-013"
+      ]
     },
     {
       "mapping_id": "A-03",
@@ -4699,18 +4702,18 @@
     {
       "capability_id": "ADM-013",
       "capability_name": "知识资产检索",
-      "direct_edges": [
-        "A-02"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
         "S-03",
         "M5-01"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "A-02 owns Admin knowledge-asset governance/search view; S-03 owns asset/source lineage and M5-01 the D/L/G chain.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "RELATION_SCOPE_NOT_VERIFIED",
+      "edge_kind": "CONTEXT_ONLY_DIRECT_CANDIDATE_UNVERIFIED",
+      "basis": "B3 §3.5 A-02 explicitly covers GovernanceTask/QualityReport/ImpactAssessment/Audit index; no capability-level clause proves ADM-013 Knowledge Asset Search is a direct A-02 responsibility. PDW-04 §3.3 supports project asset listing/search but does not establish the A-02 direct edge. Keep A-02 candidate; S-03/M5-01 remain context only.",
+      "candidate_mapping_ids": [
+        "A-02"
+      ],
+      "source": "A16_ADM013_MAPPING_SCOPE_RECHECK"
     },
     {
       "capability_id": "ADM-014",
@@ -6196,6 +6199,14 @@
     "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
+    "version": "V1.97",
+    "source_head": "8f7f42b5e062337db5d5e1d325f35296b964118e",
+    "scope": [
+      "ADM-013"
+    ],
+    "reason": "撤回ADM-013→A-02未经能力级条款证明的直接边。B3 §3.5 A-02范围是GovernanceTask/QualityReport/ImpactAssessment/Audit索引；PDW-04项目资产搜索描述不能证明A-02直接关系。保留A-02候选、S-03/M5-01上下文依赖；ADM-013仍第7类KEEP_UNVERIFIED，不归类设计缺口或工程遗漏。"
+  },
+  "previous_current_correction": {
     "version": "V1.96",
     "source_head": "ef7d518c74030661094588f9949948b758007c2a",
     "scope": [
@@ -6212,25 +6223,6 @@
       "STD-R06"
     ],
     "reason": "STD009/010第7类无已核直接WP责任，撤回语义推定直接边。STD005 G1正式范围已补设计并不新建WP，保留当前S03专业边。"
-  },
-  "previous_current_correction": {
-    "version": "V1.95",
-    "source_head": "06170a62ae13421521e0756dfd7b71afeb2480bd",
-    "scope": [
-      "STD-003",
-      "STD-004",
-      "STD-008",
-      "STD-I01",
-      "STD-I02",
-      "STD-I03",
-      "STD-I04",
-      "STD-I05",
-      "STD-I06",
-      "STD-I07",
-      "STD-I08",
-      "STD-I10"
-    ],
-    "reason": "STD008正式WP-G1-04任务控制由S03直接负责，S02 Owner/ACTIVE为上下文；7个第5类认识能力的精确WP承接待核，保留现有Mapping专业切片，不冒充WP确认。"
   },
   "prior_corrections": [
     {
@@ -6346,6 +6338,24 @@
         "PER-020"
       ],
       "reason": "PER019/020分类7不产生Mapping，撤回P03推定直接边。"
+    },
+    {
+      "version": "V1.96",
+      "source_head": "ef7d518c74030661094588f9949948b758007c2a",
+      "scope": [
+        "STD-R05",
+        "STD-001",
+        "STD-002",
+        "STD-005",
+        "STD-007",
+        "STD-009",
+        "STD-010",
+        "STD-R01",
+        "STD-R02",
+        "STD-R04",
+        "STD-R06"
+      ],
+      "reason": "STD009/010第7类无已核直接WP责任，撤回语义推定直接边。STD005 G1正式范围已补设计并不新建WP，保留当前S03专业边。"
     }
   ]
 }
