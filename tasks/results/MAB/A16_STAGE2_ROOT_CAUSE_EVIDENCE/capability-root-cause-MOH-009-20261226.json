@@ -1,0 +1,130 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-009",
+  "capability_name": "焦点对象识别",
+  "master_order": 252,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "f7b5844e937558b86b833dccc7d31e3626b1e256",
+  "classification": "5 设计完整、工程有缺陷",
+  "verdict": "CURRENT_B3_V173_G05_AND_CROSSWALK_ESTABLISH_DIRECT_FOCUS_OBJECT_BINDING; SIX_WORKFACE_CLIENT_ADAPTERS_IDENTIFY_FOCUS_REFS_WHERE_AVAILABLE; LIVE_HOST_DROPS_REFS_BEFORE_M5_AND_SERVER_CANNOT_REVALIDATE_OR_PERSIST_FOCUS_OBJECT; OLD_C_LINE_CLASS7_SUPERSEDED_BY_NEW_AUTHORITY_BASELINE",
+  "root_cause_type": [
+    "E1_FOCUS_OBJECT_SOURCE_EVIDENCE_AND_REVISION_REFERENCES_NOT_PERSISTED_IN_LIVE_TASK_BRIEF_SNAPSHOT",
+    "E3_HOST_TO_M5_CONTEXT_ENVELOPE_FOCUS_OBJECT_REFS_NOT_TRANSMITTED_AND_SERVER_OBJECT_REVALIDATION_NOT_CONNECTED",
+    "E5_REAL_BROWSER_FOCUS_OBJECT_ACCURACY_REVISION_AND_CROSS_OWNER_NEGATIVE_JOURNEY_NOT_RUN"
+  ],
+  "historical_reconciliation": {
+    "prior_report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百八十八批MOH-009焦点对象识别C线证据缺口复核报告_20261218_V0.1.md",
+    "prior_baseline": "B3 V1.42; report concluded no capability-specific clause and no verified mapping edge; retained category 7/C-only.",
+    "current_change": "B3 V1.73 now defines ContextEnvelopeV1 objectRefs/sourceRefs/evidenceRefs/TypedRefV1/ReturnAnchorV1 and server-side revalidation; current V1.73 crosswalk has direct G-05 edge plus X-02/S-03 context edges.",
+    "decision": "Reopen only the affected capability-level B3/Mapping/FE/BE evidence. The earlier no-evidence finding was accurate for its baseline but is no longer current; do not repeat exhausted production searches."
+  },
+  "design_review": {
+    "status": "COMPLETE_FOR_FOCUS_OBJECT_BINDING_AND_SERVER_REVALIDATION",
+    "sources": [
+      "B3 V1.73 §13.1/§13.6.1; G-05; HOME-07",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.3",
+      "EXPERIENCE_CONTRACT §9.3",
+      "API_TOOL_CONTRACT §10.4",
+      "PERSISTENCE_BINDING_CONTRACT"
+    ],
+    "requirements": [
+      "工作面Adapter应从当前焦点生成精确TypedRefV1，标识dataMode/type/id/revision/sourceSurface；可修订Live对象必须携带revision。",
+      "ContextEnvelope objectRefs/sourceRefs/evidenceRefs应与用户确认的意图/范围一并传给唯一M5 Runtime。",
+      "TypedRef不是权限凭证；服务端必须重新派生可信Principal/Owner/Session并重验对象Owner、Revision、状态、来源、证据、rights、purpose、scope和撤权状态。",
+      "仅允许服务端验证通过的焦点对象与证据进入Agent Context Projection；DEMO/MOCK/PREVIEW refs不得当作Live对象。",
+      "Brief/TaskSnapshot/Receipt/Checkpoint应保留必要的对象与Revision回指，支持后续恢复/跨面返回时重新核权。"
+    ],
+    "conclusion": "现行设计已有对象身份、精确Revision、来源/证据引用、服务端重验、Agent投影和持久化回指要求；缺口在Live调用链未传递和执行这些要求。"
+  },
+  "implementation": {
+    "source_side_focus": [
+      {
+        "surface": "HOME",
+        "file": "apps/web/app/components/HomeDiscoveryStage.tsx:250-333",
+        "status": "PARTIAL_IMPLEMENTED",
+        "finding": "当前焦点卡片可提供对象TypedRef；Live published work使用work_id/revision_id；Demo焦点保持dataMode=DEMO；可提供source/evidence refs和ReturnAnchor。"
+      },
+      {
+        "surface": "EXP",
+        "file": "apps/web/app/explore/ExploreWorkbench.tsx:363-423",
+        "status": "PARTIAL_IMPLEMENTED",
+        "finding": "当前FocusState提供subjectRef/sourceRevision及来源/证据和ReturnAnchor；Demo数据模式显式保留，不伪装Live。"
+      },
+      {
+        "surface": "STUDIO",
+        "file": "apps/web/app/studio/StudioWorkbench.tsx:364-386",
+        "status": "PARTIAL_IMPLEMENTED",
+        "finding": "当前Project/WorkRevision可形成TypedRef；对象识别限于当前选中项目/修订。"
+      },
+      {
+        "surface": "ADMIN",
+        "file": "apps/web/app/admin/AdminWorkbench.tsx:138-152,277",
+        "status": "PARTIAL_IMPLEMENTED",
+        "finding": "选中治理作品时传递workId/revisionId；未选中时为空；不把未选中的其他治理对象推断为焦点。"
+      },
+      {
+        "surface": "WATCH",
+        "file": "apps/web/app/watch/WatchGallery.tsx:134-169",
+        "status": "PARTIAL_IMPLEMENTED",
+        "finding": "选中已发布作品时提供LIVE work/revision TypedRef及ReturnAnchor。"
+      },
+      {
+        "surface": "PERSONAL",
+        "file": "apps/web/app/personal/PersonalSpaceWorkbench.tsx:347-350",
+        "status": "EMPTY_BY_DOMAIN_BOUNDARY",
+        "finding": "当前typedObjectRefs为空；P-02个人对象服务尚未接线，不把个人资料/札记/偏好臆造为焦点对象。"
+      }
+    ],
+    "live_transfer": {
+      "status": "NOT_CONNECTED",
+      "finding": "host-context.tsx将activeContext交给liveStore.previewSubmission；live-task-store.ts只提取surface与projectRef.id，pending不保留typedObjectRefs/sourceRefs/evidenceRefs/ReturnAnchor/contextVersion；confirmPending构造请求只传prompt/topic/project_id/idempotency_key。"
+    },
+    "server_validation": {
+      "status": "NOT_CONNECTED",
+      "finding": "POST /api/studio/research-tasks不接收ContextEnvelope/TypedRef；服务端验证可信Session和Project Owner，但没有对象ID/Revision/来源/证据可供逐对象重验。TypedRef只停留在客户端Adapter。"
+    },
+    "persistence": {
+      "status": "NOT_CONNECTED",
+      "finding": "Brief sourceRefs/dependencyRefs固定为空；taskSnapshot没有focus TypedRef、source/evidence refs或ContextVersion。"
+    }
+  },
+  "mapping": {
+    "direct": [
+      "G-05"
+    ],
+    "context_or_dependency": [
+      "X-02",
+      "S-03"
+    ],
+    "status": "CURRENT_V173_EDGE_RECONFIRMED",
+    "basis": "G-05 owns ContextEnvelope focus-object binding; X-02 provides EXP Focus/Claim/Source; S-03 supplies Studio project/research asset context."
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "G-05直接Mapping与X-02/S-03依赖已确认，但现有正式WP能力分母尚未证明某一WP唯一承担六工作面焦点识别、服务端对象重验与M5持久化完整责任；WP-G4-04为Host上下文候选，M5-02/STC-03-G1为Runtime依赖。"
+  },
+  "shared_root_cause": {
+    "capability": "MOH-006",
+    "evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json",
+    "shared_issue": "Live Host不传ContextEnvelope导致当前焦点对象Refs无法进入M5、服务端不能重验、Brief/TaskSnapshot无对象引用。",
+    "deduplication": "MOH-006覆盖全局情境传递/服务端Projection；MOH-009覆盖焦点对象身份、Revision与来源证据绑定。共用同一Host→M5接线整改，不重复创建第二套工程任务。"
+  },
+  "status_constraints": {
+    "86": "NOT_VERIFIED",
+    "G229": "G_HOLD_RETAINED",
+    "A_G": "UNRESOLVED",
+    "E2E": "NOT_VERIFIED",
+    "production_search": "CURRENT_SOURCE_SEARCH_EXHAUSTED; DO_NOT_REPEAT"
+  },
+  "limitations": [
+    "本轮未运行浏览器/CI或生产查询；不重复2026-12-18已耗尽的第三步生产搜索。",
+    "HOME/EXP的Demo refs明确标记DEMO；不能当作Live对象或证据。",
+    "Personal空焦点反映P-02未接线，不据此推断个人对象已实现。",
+    "当前M5 Live task path已接通，但ContextEnvelope未传递；不将任务存在等同焦点对象授权识别。",
+    "WP唯一主责仍待40WP纵向复核。"
+  ],
+  "next_capability": "MOH-011"
+}

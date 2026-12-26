@@ -193,3 +193,6 @@
 
 
 - **工作面Adapter（MOH-008）**：第1类“设计依据完整”。当前main六工作面V2 Adapter均提供Context/ReturnAnchor/订阅接口；六个subscribeTaskState均接入共享LiveTaskStore，Host实际订阅。空allowedActions符合未授权动作时的安全边界；EXP建议采纳仍需用户确认；Personal/P-02空对象引用及Demo refs标识均为诚实边界。真实浏览器六面动态E2E未验证；Studio/Admin注册清理继承MOH-001。G-04直接、C-06/G-05依赖；WP主责NOT_VERIFIED。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-008-20261226.json。
+
+
+- **焦点对象识别（MOH-009）**：第5类“设计完整、工程有缺陷”。旧V1.42 C线第7类结论已被B3 V1.73 §13.1/§13.6.1和V1.73 Crosswalk的G-05直接边定点取代；六面客户端焦点引用在适用时可形成TypedRef，但Live Host→M5丢弃objectRefs/sourceRefs/evidenceRefs，API不接收Envelope，服务端无法重验，Brief/TaskSnapshot不保存回指。E1/E3/E5；与MOH-006共享接线根因。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持；不重复生产搜索。WP主责NOT_VERIFIED。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-009-20261226.json。

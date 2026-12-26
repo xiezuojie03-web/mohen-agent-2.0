@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "0ec814f7ac6e331269c76126315f8245541c7a0a",
+  "source_head": "f7b5844e937558b86b833dccc7d31e3626b1e256",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 48,
+    "remaining_capabilities": 47,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 142,
-    "total_adjudicated_count_reported": 260,
-    "total_adjudicated_with_retrievable_detailed_decision": 251,
-    "next_capability_id": "MOH-009",
+    "a16_new_root_cause_adjudications": 143,
+    "total_adjudicated_count_reported": 261,
+    "total_adjudicated_with_retrievable_detailed_decision": 252,
+    "next_capability_id": "MOH-011",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7798,14 +7798,45 @@
       "order": 252,
       "capability_id": "MOH-009",
       "capability_name": "焦点对象识别",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; PRODUCTION_RUNTIME_EVIDENCE_MISSING; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_classification": "5 设计完整、工程有缺陷",
+      "current_strategy_design_gap": "B3 V1.73 §13.1/§13.6.1、G-05及当前V1.73 Crosswalk已明确焦点对象TypedRef/Revision/来源证据绑定、服务端Principal/Owner/对象/Revision/rights/purpose/scope重验及M5投影/持久化要求；设计完整。旧V1.42 C线第7类结论已被新基线定点取代。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; E1_FOCUS_REFS_NOT_PERSISTED; E3_HOST_TO_M5_FOCUS_REFS_NOT_CONNECTED; E5_E2E_NOT_RUN",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "CURRENT_B3_V173_G05_AND_CROSSWALK_ESTABLISH_DIRECT_FOCUS_OBJECT_BINDING; SIX_WORKFACE_CLIENT_ADAPTERS_IDENTIFY_FOCUS_REFS_WHERE_AVAILABLE; LIVE_HOST_DROPS_REFS_BEFORE_M5_AND_SERVER_CANNOT_REVALIDATE_OR_PERSIST_FOCUS_OBJECT; OLD_C_LINE_CLASS7_SUPERSEDED_BY_NEW_AUTHORITY_BASELINE",
+        "root_cause_type": [
+          "E1_FOCUS_OBJECT_SOURCE_EVIDENCE_AND_REVISION_REFERENCES_NOT_PERSISTED_IN_LIVE_TASK_BRIEF_SNAPSHOT",
+          "E3_HOST_TO_M5_CONTEXT_ENVELOPE_FOCUS_OBJECT_REFS_NOT_TRANSMITTED_AND_SERVER_OBJECT_REVALIDATION_NOT_CONNECTED",
+          "E5_REAL_BROWSER_FOCUS_OBJECT_ACCURACY_REVISION_AND_CROSS_OWNER_NEGATIVE_JOURNEY_NOT_RUN"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-009-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "G-05"
+        ],
+        "supporting_mapping_edges": [
+          "X-02",
+          "S-03"
+        ],
+        "shared_root_cause": "MOH-006",
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "G-05"
+        ],
+        "context_or_dependency_ids": [
+          "X-02",
+          "S-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 253,
@@ -8630,7 +8661,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-009",
     "MOH-011",
     "MOH-012",
     "MOH-013",
