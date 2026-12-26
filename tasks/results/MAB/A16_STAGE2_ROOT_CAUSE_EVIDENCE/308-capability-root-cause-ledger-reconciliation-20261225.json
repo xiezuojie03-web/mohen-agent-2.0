@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 63,
+    "remaining_capabilities": 62,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 127,
-    "total_adjudicated_count_reported": 245,
-    "total_adjudicated_with_retrievable_detailed_decision": 236,
-    "next_capability_id": "ADM-001",
+    "a16_new_root_cause_adjudications": 128,
+    "total_adjudicated_count_reported": 246,
+    "total_adjudicated_with_retrievable_detailed_decision": 237,
+    "next_capability_id": "ADM-002",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7129,11 +7129,38 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "B3设计依据完整。ADM域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73与MOHEN_PRODUCT_EXPERIENCE_CONTRACT §6.9、Admin屏幕级补充V1.0 §3.1—§3.3已明确治理总览首屏模块、数据来源/未知状态、Owner/Reviewer/专业Gate/Agent周视角及交付边界；未发现D类设计缺口。",
+      "current_strategy_code_locator": "OVERVIEW_REAL_DB_READS_AND_HONEST_HOLD_STATES; WEEKLY_VIEW_GROUPS_AGENT_INDEPENDENT_GATE_OWNER_RISK_MISMATCH_REQUIRED_OWNER_REVIEWER_GATE_AGENT; REVIEWER_AND_DELEGATION_SOURCES_OMITTED; GATE_CLOSE_TIME_USES_FIRST_AUDIT",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DESIGN_COMPLETE_ENGINEERING_OVERVIEW_RESPONSIBILITY_VIEW_GAPS_WITH_PRODUCTION_E2E_HOLD",
+        "root_cause_type": "E_ENGINEERING_WEEKLY_RESPONSIBILITY_GROUP_AND_EVENT_COVERAGE_GAPS",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-001-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "A-01"
+        ],
+        "context_or_dependency_edges": [
+          "A-02",
+          "A-03"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-01"
+        ],
+        "context_or_dependency_ids": [
+          "A-02",
+          "A-03"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+      }
     },
     {
       "order": 238,
@@ -8153,7 +8180,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-001",
     "ADM-002",
     "ADM-003",
     "ADM-010",
