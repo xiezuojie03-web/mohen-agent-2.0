@@ -1,0 +1,89 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "fb57bed94abd4ce06d5681bcd7247169ada0cf33",
+  "capability": {
+    "id": "ADM-028",
+    "name": "治理动作确认"
+  },
+  "verdict": "PARTIAL_IMPLEMENTATION_WITH_CONFIRMED_ENGINEERING_DEFECTS",
+  "root_cause_type": [
+    "NO_CONFIRMED_DESIGN_GAP",
+    "E1_FE_CONFIRM_DIALOG_AND_IMPACT_PREVIEW_NOT_IMPLEMENTED",
+    "E3_BE_EXPECTED_VERSION_NOT_ENFORCED",
+    "E3_BE_IDEMPOTENCY_REPLAY_PAYLOAD_NOT_COMPARED",
+    "E3_BE_TASK_REF_NOT_BOUND_TO_SOURCE_OBJECT",
+    "E2E_PRODUCTION_ACTION_JOURNEY_NOT_VERIFIED"
+  ],
+  "design": {
+    "b3": "V1.73 §3.5 A-02/A-03; §11.6.3; §11.6.5; §11.6.7",
+    "admin_screen": "Admin屏幕级施工图补充 V1.0 §4 DecisionPanel/ConfirmDialog",
+    "api": "API_TOOL_CONTRACT §10.5",
+    "requirement": "Before a governance action, show exact target object@revision, actor and authority, impact scope, reason and evidence, expectedVersion and idempotency. High-impact actions require a second explicit confirmation. The server must re-read and validate the object/version/authority; only the corresponding source service receipt may establish business effect. An append-only governance ledger entry alone does not mean the source object changed."
+  },
+  "admission_boundary": {
+    "report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md",
+    "verdict": "ADMIT_B_LINE_CONFIRM_DIALOG_AND_IMPACT_PREVIEW_REUSE_EXISTING_ACTION_AND_SOURCE_SERVICES; NO_NEW_SCHEMA",
+    "permitted": "Implement FE two-stage confirmation and impact preview; validate current source object/revision/authority at confirmation time; reuse existing idempotency and source services.",
+    "held": "No new confirmation/preview Schema; no direct source business write from the Admin ledger; do not treat RECORDED_NOT_ROUTED as business success."
+  },
+  "implementation": {
+    "frontend": {
+      "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+      "blob_sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f",
+      "finding": "UI takes action kind/decision and reason, then POSTs immediately. There is no impact preview, no second confirmation dialog, no expected_version in payload, and a fresh random idempotency key is generated for each click. The UI correctly labels non-observe rereview actions RECORDED_NOT_ROUTED and does not claim the source object changed."
+    },
+    "backend": {
+      "route": "apps/web/app/api/admin/governance/actions/route.ts",
+      "route_blob_sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4",
+      "finding": "Route enforces Operator/Reviewer session, action-kind and source-table allowlists, source UUID, task_ref nonblank, reason and decision-code shape. It accepts expected_version and passes it to the database function, but does not compare it to current source state."
+    },
+    "database": {
+      "function": "control.record_governance_action",
+      "security_definer": true,
+      "execute_roles": [
+        "postgres",
+        "mohen_app_runtime"
+      ],
+      "confirmed_defects": [
+        "Idempotency replay checks only whether the key already exists; it returns ok without comparing the prior action payload to the retry payload or returning a conflict.",
+        "p_expected_version is accepted and stored in governance_actions.expected_version but never validated against the source object's current version.",
+        "p_task_ref is only checked for nonblank text and is not verified to match the source row/object ID.",
+        "The UI generates a new random idempotency key on each submit and omits expected_version, so client retries/double clicks do not reuse a stable key."
+      ],
+      "correct_guards": [
+        "current database actor must equal p_actor",
+        "active user and operator/reviewer or configured Owner role is required",
+        "source table must be one of seven allowlisted source tables",
+        "source row must exist",
+        "reason and action kind/decision code are validated",
+        "non-observe rereview decisions are explicitly RECORDED_NOT_ROUTED"
+      ]
+    },
+    "data": {
+      "table": "control.governance_actions",
+      "finding": "Append-only action ledger stores action, source, object_revision, actor, reason, evidence, expected_version, effect_state and idempotency_key. It is not a substitute for source-object mutation or a source-service receipt. No new confirmation table is authorized or required."
+    }
+  },
+  "production_snapshot": {
+    "queried_at": "2026-12-26",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "governance_actions_rows": 0,
+    "interpretation": "The function and table exist in production, but the governance action ledger currently has no rows. No real production confirmation/impact-preview/action/retry/replay journey can be claimed."
+  },
+  "mapping": {
+    "direct": [
+      "A-03"
+    ],
+    "context": [
+      "A-02",
+      "G-05"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "responsibility_audit": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-03-20261225.json",
+    "relation": "A-03 owns confirmation and separation of Owner/Reviewer/Gate responsibilities; A-02 stores the governance object/action record; G-05 supplies action Receipt/Checkpoint context. A-03 audit says full 11 capability→WP→exact subresponsibility tracing remains open; no single WP owner is inferred."
+  },
+  "formal_ruling": "Design basis is complete. The FE action panel submits immediately without the admitted second confirmation and impact preview, omits expected_version and generates a new idempotency key for every click. The production database function has confirmed integrity defects: expected_version is stored but not checked; idempotency replay does not compare payloads; task_ref is not bound to the source object. Existing authorization/source-table/reason checks and RECORDED_NOT_ROUTED semantics are correct and must be preserved. No new schema is authorized. Production governance_actions is empty, so the real user journey remains NOT_VERIFIED. This is a confirmed engineering defect, not a design gap; it must be corrected using the existing action ledger and source services before any claim of completion."
+}
