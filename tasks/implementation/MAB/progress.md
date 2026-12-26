@@ -2641,3 +2641,5 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
   5. **R-12 辅助技术与真机/缩放限制（阻断 R-12 与最终签收）**：真实读屏 NOT_VERIFIED、真机触屏 NOT_VERIFIED、200% 缩放局部可见性观察未闭合。责任：前端工作面 Owner 与具备真实读屏/真机环境的执行环境。解除信号：在具备 NVDA/VoiceOver 等真实读屏与触屏真机环境按 R4 逐场景实测并记录 URL/部署 ID/角色/视口。复验入口：R4 对照场景与 Batch-04 视口/键盘探针。
   6. **其他授权/数据前置限制**：W-04/R-08 生产正向媒资字节 200（受原件字节本地/G5 限制）、R-05/R-07 Membership/Grant 生产有效正例（0 行，第 6 类）与 H-13 治理报告对象、R-10 EXP Live H-12、R-11 生产正向导出真实下载与真实删除（隔离库已验、生产仅只读）及 Grant 生产激活 HOLD、H-16。均已在判定矩阵逐项写明责任方/解除信号/复验入口；不因局部通过抵销。
 - 判定：**Batch-20 未整卡准出，不提交 Owner 最终签收，阶段 C 未关闭**。状态保持 **`STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`**。Batch-20 为最后一张卡，按 README `card-close`「必验动作存在真实阻断时停止后续 Batch」，无下一张 Batch 可开始；后续动作是各阻断项按解除信号由原责任链/Owner 正式授权解除后，回到 Batch-20 定点补验（不重跑已验证未受影响的范围）。
+
+- **A16 STD-R07（2026-12-26，起始main `7b20b665116867619dc82aba13daf97b80bffc9d`）：** V1.97 §10.6.188；221/308（212详细、9待补叙述、87待裁定）；291/308关系决定、17待核；下一STD-R08。B3设计完整；当前main确认登记真源/Commons与SHL绑定链存在，但attachments GET丢弃登记元数据，Studio未投影完整Source/Version/Raw/Locator/权利证据，普通上传仅存PrivateOriginal且缺少显式来源补全路径；UNBOUND本身保持正确安全边界。直接Mapping S-03、上下文M5-01；WP-G1-05/06均未明确STD-R07，主责待核。只读审计，未运行测试/E2E或新增生产验证。

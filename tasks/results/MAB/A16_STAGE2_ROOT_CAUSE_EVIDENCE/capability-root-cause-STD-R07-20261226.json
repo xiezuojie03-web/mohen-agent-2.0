@@ -1,0 +1,168 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "7b20b665116867619dc82aba13daf97b80bffc9d",
+  "capability": {
+    "id": "STD-R07",
+    "name": "来源资料登记",
+    "user_outcome": "用户能够辨识来源身份与版本，查看原件、来源、定位、来源证明和权利边界，并确认材料是否真正绑定为正式来源；未绑定材料不得进入D00。"
+  },
+  "verdict": "E_SOURCE_REGISTRATION_METADATA_PROJECTION_INCOMPLETE_AND_MANUAL_BINDING_PATH_ABSENT",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_CONFIRMED_FE_API_GAP",
+    "WP_SCOPE_TRACE_UNVERIFIED",
+    "E2E_NOT_RUN"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§3.3",
+      "§5.1",
+      "§5.2",
+      "§7—§8",
+      "§19.1.1—§19.1.10"
+    ],
+    "conclusion": "施工级设计依据完整。KNO-001明确Source/SourceVersion/RawItem/PrivateOriginal/AcquisitionAttempt身份与精确关系、逐动作权利、来源登记状态、失败关闭、权限、异常恢复和真实运行验收；来源登记不等于原件获取成功或G0资格。既有步骤1.4准入报告进一步把本能力的B线整改限定为既有登记元数据API与Studio投影，并明确普通上传保持UNBOUND、只有用户明确提供来源身份/版本/原始定位/来源证明/逐动作权利后才可进入BOUND。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "M5-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "adjudicated_owner": "UNVERIFIED_CLASS5_WP_SCOPE",
+    "legacy_candidate_scope": [
+      "WP-G1-05",
+      "WP-G1-06"
+    ],
+    "wp_g1_05_formal_scope": [
+      "STD-B03",
+      "STD-R13"
+    ],
+    "wp_g1_06_formal_scope": [
+      "STD-R01",
+      "STD-R14"
+    ],
+    "finding": "现有G1正式覆盖矩阵及WP-G1-05/WP-G1-06各自闭环报告均未将STD-R07列为明确的WP主责能力。不得仅凭旧策略/批次指针把WP-G1-05或WP-G1-06认定为本能力唯一责任包；WP施工责任映射待第三阶段/跨组完整性复核定点澄清。"
+  },
+  "implementation_review": {
+    "registration_repository": {
+      "path": "packages/data-access/src/private-source-registration-repository.mjs",
+      "blob_sha": "537a42a356d3756d5842aa0bd067f8ddf1b12a9e",
+      "finding": "lookup()只读调用studio.private_source_registration并验证Original/Project/Source/SourceVersion/RawItem/AssetRevision、SHA、byte_size、Storage引用、rights snapshot/evidence、Locator、Provenance及ContentAvailability；该Repository不是创建/修改来源登记的写接口。"
+    },
+    "provider_adapters": [
+      {
+        "path": "apps/web/lib/studio-commons-acquisition.ts",
+        "blob_sha": "755b7a2df885d80b387729ebef80d25ed15d1105",
+        "finding": "Commons适配器在受控事务中写入Source/SourceVersion/RawItem，更新ResearchTask checkpoint，再通过登记Repository精确回读。"
+      },
+      {
+        "path": "apps/web/lib/studio-shl-acquisition.ts",
+        "blob_sha": "732acbc38599a82a6f5c72973cf1888d55d15863",
+        "finding": "上海图书馆适配器执行相同的私有原件、Source/SourceVersion/RawItem绑定与登记回读。当前仅这两类明确适配路径有直接证据，不代表通用Provider覆盖。"
+      }
+    ],
+    "attachment_route": {
+      "path": "apps/web/app/api/studio/attachments/route.ts",
+      "blob_sha": "61b3f4f8f557c3f78e5bdea9e030f6d059c759bc",
+      "finding": "POST仅调用private-original workflow完成私有原件reserve/上传/字节读回/AssetRevision finalize，返回rights_status=declared_unverified；不创建Source/SourceVersion/RawItem。GET虽调用完整登记lookup，但返回字段只包含registration_state与source_version_id等有限元数据，丢弃source_id/raw_item_id/provider/title/source_type/carrier_type/original_locator/provenance/content_availability/rights snapshot/evidence及artifact revision。"
+    },
+    "studio_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "当前私有来源状态类型和GET响应仅消费original_id/file_name/sha256/content_type/registration_state/source_version_id；界面显示文件名/类型及BOUND/UNBOUND和D00选择。手动上传只收文件、Project、idempotency_key与rights_declared声明，没有用户提供来源身份/版本/Locator/来源证明并完成登记的交互。D00选择只允许BOUND原件。"
+    },
+    "migration": {
+      "path": "supabase/migrations/20261107230000_mab_m2_private_source_registration_source_revision.sql",
+      "blob_sha": "fde949cb561fd720b72ad3bc14a970aa65dbc92f",
+      "finding": "private_source_registration为精确绑定读取函数；生产是否应用该Migration不能由仓内文件证明。"
+    }
+  },
+  "confirmed_engineering_findings": [
+    {
+      "layer": "BE/API",
+      "finding": "登记真源已可完整读取并验证，但attachments GET的响应白名单丢弃了B线要求的来源登记元数据，造成API到Studio的登记信息投影不完整。"
+    },
+    {
+      "layer": "FE",
+      "finding": "Studio数据类型和界面未承载Source/SourceVersion/RawItem及Provider/Title/SourceType/CarrierType/Locator/Provenance/ContentAvailability/权利快照与证据等字段，用户无法在资料抽屉核对正式来源登记内容。"
+    },
+    {
+      "layer": "FE/BE",
+      "finding": "通用附件上传只产生PrivateOriginal/AssetRevision并正确保持UNBOUND；现有用户流程没有后续显式提供来源身份、版本、Locator、来源证明及逐动作权利并完成既有登记绑定的路径。该UNBOUND安全状态本身不是缺陷，缺陷是没有可用的受控补全路径。"
+    }
+  ],
+  "preserved_correct_boundaries": [
+    "不得自动将普通上传原件登记为Source；未获用户明确来源信息与证据时继续UNBOUND。",
+    "STORED_VERIFIED不等于BOUND；BOUND不等于G0/G1—G5资格通过。",
+    "不得把rights_declared=true解释为任何逐动作许可；缺失权利保持unknown/deny。",
+    "不新增Source/SourceVersion/RawItem/Registration/Provider表或第二套登记系统；不新增Migration/RLS/GRANT/Storage，不自动扩大Provider。"
+  ],
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+    "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f",
+    "conclusion": "存在一条真实生产D00—D02/G0—G2运行，包含精确original_id/source_id/source_version_id/raw_item_id及独立Gate回执；证明既有受支持来源绑定/生产路径有局部正向实例，但不证明通用上传绑定、完整Studio元数据投影或所有Provider路径通过。"
+  },
+  "verification_limits": {
+    "actions_this_turn": "只读检查main源码、设计、策略、Mapping关系、WP报告及既有生产证据；未运行测试/E2E、未登录浏览器、未查询或写入生产数据库、未执行Storage/Provider/Runtime/部署操作。",
+    "tests": "既有隔离测试文件不等于本轮执行；本轮NOT_RUN。",
+    "production": "继承Batch06单条既有生产回执；本轮没有新增生产验证。",
+    "conclusion": "工程缺陷由当前main代码的明确字段丢弃与缺失用户交互直接证实；真实Owner浏览器E2E范围仍NOT_VERIFIED。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§19.1.1—§19.1.10"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十八批1项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "cc846ae6250d976788fcc844d2db49102cacd4af",
+      "locator": "§3—§5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "§2—§3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md",
+      "blob_sha": "b10a462b1b9c4f249902c6ec4aeaf7548bc84bc6",
+      "locator": "§2—§8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+      "blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325",
+      "locator": "§2—§4"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+      "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+      "locator": "STD-R07 row"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "capability_rows[STD-R07]"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f",
+      "locator": "source binding + G0/G2 receipt"
+    }
+  ]
+}
