@@ -1,0 +1,210 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "ad3f442aae471f9979e88eb67437275d54469ead",
+  "scope": {
+    "wp": "WP-G6-06",
+    "batch": "Batch-12 second WP",
+    "capabilities": [
+      "PER-022",
+      "PER-023"
+    ],
+    "dependencies": [
+      "B3 §11.7.13 Owner PD-02/PD-08",
+      "P-03 six-table Personal Experience domain",
+      "XWK-007 personal_copies",
+      "G7 RLS/GRANT/backup/restore",
+      "Personal object and relationship lifecycle"
+    ]
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "blob_sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-06_Personal数据导出删除与跨对象关系清理定点设计审查报告_20261220_V0.1.md",
+      "blob_sha": "b4df14117966b2bb8f179193e80b38a6173eb38f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G6-06_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "6f0e9c6a36820bb8afc509a535533c97bb239be5"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "sections": [
+        "§11.7.4.4",
+        "§11.7.4.6",
+        "§11.7.13"
+      ]
+    },
+    {
+      "path": "packages/data-access/src/personal-export-package.mjs",
+      "blob_sha": "b2e768ca4abb43f26763e30310e076d9b0daeb72"
+    },
+    {
+      "path": "packages/data-access/src/personal-export-repository.mjs",
+      "blob_sha": "4eb79a574b235e949fb4033e39715e8c0e9b7edc"
+    },
+    {
+      "path": "packages/data-access/src/personal-deletion-repository.mjs",
+      "blob_sha": "4fad4a1a5da0917fd31eb0952e2d093232296d63"
+    },
+    {
+      "path": "packages/data-access/src/personal-objects-repository.mjs",
+      "blob_sha": ""
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/api/personal/exports/route.ts",
+      "blob_sha": "e3fcb4008fd6b80dfe51bb0c4b15990f5393485f"
+    },
+    {
+      "path": "apps/web/app/api/personal/deletions/route.ts",
+      "blob_sha": "e9cdddfae93f7fe96cdb22db3c67e868934e8704"
+    },
+    {
+      "path": "apps/web/app/api/personal/collections/[collectionId]/route.ts",
+      "blob_sha": "0fdc5bd1d90e3ac978ba1efbb666aed83bb14c4f"
+    },
+    {
+      "path": "apps/web/app/api/personal/tags/[tagId]/route.ts",
+      "blob_sha": "71c3f0dede0caf5ed2f672c3df24fa85101a28aa"
+    },
+    {
+      "path": "supabase/migrations/20261222130000_stc06_personal_data_rights_export_delete.sql",
+      "blob_sha": "86bcf39fab4fd750aff59880d8bbcb589ff65501"
+    },
+    {
+      "path": "supabase/migrations/20261222170000_stc06_personal_p03_export_delete.sql",
+      "blob_sha": "a5e5f74e6be2711ff5bba90247e540e41a65a701"
+    },
+    {
+      "path": "supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql",
+      "blob_sha": "97a6486150b3fe884421749d471eb9e8ec094e78"
+    },
+    {
+      "path": "tests/unit/stc06-g12-personal-export-delete.test.ts",
+      "blob_sha": "32c9474a33d7bfa3def19dc4ba15849c81082110"
+    },
+    {
+      "path": "tests/unit/stc06-g12-export-delete-hold.test.ts",
+      "blob_sha": "bc03bc1a242d0293cd0ab18a851bcfc646f6936f"
+    },
+    {
+      "path": "tests/unit/stc06-12-p03-export-delete.test.ts",
+      "blob_sha": "3376a98ed851e0789ee212a18dc7257e60491962"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_P03_EXPORT_DELETE_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "b23116210b07acf54a87d2aae645704125c463d7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_DATA_RIGHTS_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": ""
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261224_PRE_BATCH12.json",
+      "blob_sha": "b1fb2b6ec3b1906f249bd8ce8dfefb6d54de67e6"
+    }
+  ],
+  "production_deployment": {
+    "deployment_id": "dpl_5jssUg9jJisL3owbW7WxRJTF4SNC",
+    "source_commit": "da021284fe5d32d0f06e1c513d742b560b153f6c",
+    "verdict": "DEPLOY_SOURCE_VERIFIED",
+    "comparison": "Current main and production deployment source blobs match for PersonalSpaceWorkbench, export/delete repositories and routes, P-03 migration and Batch-12 migration."
+  },
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "browser_e2e": "REUSED_BATCH12_PRODUCTION_QA_31_OF_31_AND_ISOLATED_PERSONAL_RIGHTS_17_OF_17_P03_8_OF_8",
+    "fresh_production_query": "READ_ONLY_COMPLETED",
+    "production_export_or_delete": "NONE"
+  },
+  "verified_positive": [
+    "B3 §11.7.13 now marks PER-022/PER-023 OWNER_ACCEPTED under PD-02/PD-08; the historical 2026-12-20 proposal/PENDING state is stale and must not be sent back to Owner.",
+    "Current export categories include profile, preferences, saves, collections, action_notes, tags, grants, source_references, personal_experience (six P-03 tables) and personal_copies; package is ZIP+Manifest with integrity digest, 7-day expiry, private token download, revoke, receipts and 25 MiB size cap.",
+    "Current deletion service provides ITEM/PERSONAL_SPACE preview, digest-bound confirmation, grant revocation before controlled deletion, hold handling, export package purge, partial/blocked/failed/retry receipts and controlled SECURITY DEFINER deletion.",
+    "P-03 isolated verification passed 8/8, including six-table export and deletion preview/hold behavior. Personal rights isolated verification passed 17/17. Batch-12 production QA preview/browser/API verification passed 31/31, including personal_copies export category and deletion preview count.",
+    "P-03 six tables are included in export and deletion: interest_topics, interest_candidates, interest_relations, resume_items, journeys, domain_events. Batch-12 migration extends PERSONAL_SPACE deletion to personal_copies without touching Studio source objects.",
+    "Production Batch-12 migration is applied; production migration ledger has 65 rows with latest 20261224120000. RLS is enabled on export/deletion, P-03 and personal_copies tables. Runtime has SELECT/INSERT/UPDATE but no DELETE; no direct table grants to anon/authenticated/service_role.",
+    "Fresh production aggregate-only query: export requests 0, export receipts 0, deletion requests 0, deletion receipts 0, active holds 0. P-03 row counts: interest_topics 4, interest_candidates 2, interest_relations 2, resume_items 17, journeys 5, domain_events 199; personal_copies 0. No personal content or identity values were read.",
+    "No pg_cron extension or cron.job table exists. Repository has no scheduled personal export cleanup route; expiry cleanup is called lazily from list/get/credential/download paths."
+  ],
+  "findings": [
+    {
+      "id": "G6-06-E1",
+      "capability": "PER-022/PER-023",
+      "type": "Orphan Personal relationship lifecycle and export",
+      "severity": "material",
+      "finding": "Export manifest explicitly excludes soft-deleted Personal objects, but export repository loads all personal_collection_items and personal_tag_assignments by Principal without joining/filtering active parent Collection/Tag/target. Current deleteCollection and deleteTag only soft-delete the parent; deleteTag does not remove tag_assignments despite B3 §11.7.4.6 requiring Tag deletion to unlink associations. removeSave also leaves target tag assignments. ZIP collections/tags/source_references can therefore contain orphan relations whose parent object is excluded. Preview counts the same unfiltered relation rows. This violates cross-object relation cleanup and makes the exported Personal graph internally inconsistent.",
+      "responsibility": "Engineering relationship lifecycle/export query gap; unlink associations on object deletion or explicitly export a labeled tombstone/history model, and ensure preview/Manifest semantics agree."
+    },
+    {
+      "id": "G6-06-E2",
+      "capability": "PER-022",
+      "type": "Export expiry cleanup is lazy, not scheduled",
+      "severity": "material",
+      "finding": "cleanupExpiredInTx is invoked by listExports/getExport; credential and download paths also purge only when called. No pg_cron extension/job table exists and no scheduled cleanup route was found. A READY export package can therefore remain in package_bytes beyond its 7-day expires_at indefinitely if the Principal does not revisit or attempt to download it, contrary to B3 §11.7.13 temporary-copy cleanup and the UI promise that it clears on expiry.",
+      "responsibility": "Engineering retention/cleanup scheduling gap; implement a reliable scheduled purge with receipt, plus request-time fail-closed expiry."
+    },
+    {
+      "id": "G6-06-E3",
+      "capability": "PER-023/XWK-007",
+      "type": "Personal Copy hold scope and deletion behavior",
+      "severity": "material",
+      "finding": "CONTENT_HOLD_SCOPES and production data_hold_flags.scope CHECK allow ALL/SAVES/COLLECTIONS/ACTION_NOTES/TAGS/PREFERENCES/EXPORTS/EXPERIENCE but no COPIES. Batch-12 deletion function deletes all personal_copies unconditionally after other categories, independent of skipCategories. Thus there is no category-level hold for Personal Copies; only ALL can block them, and a partial hold on other categories does not preserve copies. The function/preview must map copies to an explicit hold category or add a COPIES scope and apply it consistently.",
+      "responsibility": "Engineering hold-scope/deletion mismatch; make Copy retention scope explicit and ensure preview, hold evaluation and SECURITY DEFINER deletion all agree."
+    },
+    {
+      "id": "G6-06-E4",
+      "capability": "PER-023",
+      "type": "Deletion preview and receipt omit Personal Copy impact",
+      "severity": "material",
+      "finding": "Server preview computes estimatedDeletions.copies and willProcess.copies, but LiveDeletionManager does not render the copies count. sourceObjects.detail still says the Personal domain has no registered Copy storage even though personal_copies table/migration/function exist. Deletion history UI shows only saves/collections/notes/tags/preferences counts and omits P-03 six-table counts and copies. The user cannot see the full Personal deletion impact or verify the actual result.",
+      "responsibility": "Engineering user disclosure/receipt presentation gap; display Copy and P-03 counts, remove stale no-Copy message, and show all per-table deletion results."
+    },
+    {
+      "id": "G6-06-E5",
+      "capability": "PER-022",
+      "type": "Unknown export commit result and retry idempotency",
+      "severity": "material",
+      "finding": "LiveExportManager generates a fresh idempotency_key inside every createExport click and does not retain the key for an uncertain retry. On network exception it reports '未生成可下载包' and does not refresh the export list. If the server committed the ZIP but the response was lost, the next click uses a new key and can create a duplicate export package while the UI falsely reports that no package was generated.",
+      "responsibility": "Engineering client retry/reconciliation gap; persist one idempotency key per user export intent, reconcile export list/receipt after unknown outcome, and only create a new request after the prior outcome is known."
+    },
+    {
+      "id": "G6-06-E6",
+      "capability": "PER-022/PER-023",
+      "type": "Post-Batch12 backup/restore evidence",
+      "severity": "limited",
+      "finding": "The only current backup restore drill is explicitly PRE_BATCH12, with 64 migration rows/latest 20261223123000. Batch-12 migration 20261224120000 subsequently added personal_copies and changed the PERSONAL_SPACE deletion function; current production migration ledger has 65 rows/latest 20261224120000. Thus the prior restore drill proves P-03 tables before Batch-12, but does not prove restore of personal_copies and the final post-Batch12 schema/function set.",
+      "responsibility": "Evidence limitation; a post-Batch12 isolated backup/restore drill is required before claiming recovery coverage for Copy."
+    },
+    {
+      "id": "G6-06-E7",
+      "capability": "PER-022/PER-023",
+      "type": "Production positive export/delete evidence",
+      "severity": "limited",
+      "finding": "Batch-12 production probe verifies authenticated preview and fail-closed/read boundaries only. Fresh production aggregate query found zero export requests/receipts, zero deletion requests/receipts and zero active holds. Batch-12 policy explicitly prohibited real production export/delete, so no production ZIP download or user-level deletion was executed. Isolated positive paths are verified, but production positive lifecycle remains unverified.",
+      "responsibility": "Evidence limitation; do not execute real production export/delete without separate explicit authorization; keep product complete PASS blocked."
+    }
+  ],
+  "verified_limits": [
+    "B3 §11.7.13 is OWNER_ACCEPTED under PD-02/PD-08; no Owner decision is required to continue technical audit.",
+    "Backup drill before Batch-12 covered 153 tables and 64 migrations with exact restore compare, but not the later personal_copies migration.",
+    "Production query was aggregate-only; no personal titles, note bodies, source payloads, export bytes, deletion content or identity values were inspected.",
+    "No production export, download, deletion, hold mutation, migration, code, permission, Storage or deployment operation was performed in this review."
+  ],
+  "next": "Continue with Batch-13 first WP-G4-01; preserve WP-G6-06 PARTIAL_WITH_FINDINGS and do not repeat existing 17/17, 8/8 or 31/31 test scopes."
+}
