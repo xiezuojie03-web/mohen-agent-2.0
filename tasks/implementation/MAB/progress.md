@@ -2903,3 +2903,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.167（2026-12-26，WP-G6-02独立终核）：** 当前结论PARTIAL_WITH_FINDINGS；PER-003 Live概览九面板与R4六块基线漂移；PER-017支持展开已加载札记但全量历史可达未验证；PER-018已有精确修订关联CRUD/CAS但本轮未做真实浏览器回归；PER-021无独立PersonalProfile；MOH-005账号级偏好已持久化（旧结论过时），但音频/Live主动提示消费者未接通；PER-019/020维持Class 7 trace-only/HOLD。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-02-20261226.json`；唯一综合报告§10.6.294；WP独立终核23/40，产品完整PASS 0/40；下一WP-G6-03。未修改代码、DB、权限、生产数据或部署；本轮未运行测试/浏览器，未执行新生产查询。
+
+
+- **A16 V1.168（2026-12-26，WP-G6-03独立终核）：** PARTIAL_WITH_FINDINGS。PER-004兴趣主线/关系与时间视图及用户主动写入已接通；PER-005同Owner ACTIVE主题关系CRUD具CAS/幂等约束；PER-006 Agent候选生成仍受G2 HOLD，候选界面仅显示证据引用数量，缺可核查依据详情；PER-007候选决定API限制PENDING且仅ACCEPT转正式兴趣，但真实生产浏览器回执未验证；KNO-008主动参与边界保持安全。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-03-20261226.json`；唯一报告§10.6.295；WP独立终核24/40，产品完整PASS 0/40；下一WP-G6-05。未运行测试/浏览器/新生产查询，未修改代码、DB、权限或部署。
