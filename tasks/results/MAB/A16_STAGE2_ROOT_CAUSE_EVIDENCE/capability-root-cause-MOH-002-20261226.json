@@ -1,0 +1,118 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-002",
+  "capability_name": "全局对话面板",
+  "master_order": 249,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "41bb254ea735e182cda03e469c5f52deabd6da0a",
+  "classification": "4 设计依据部分覆盖",
+  "verdict": "OWNER_PD07_ACCEPTED_BUT_GLOBAL_CONVERSATION_SESSION_MESSAGE_LIFECYCLE_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_CONTRACT; LIVE_HOST_IS_CONNECTED_TO_M5_RESEARCH_TASKS_NOT_TO_A_CONTINUOUS_CONVERSATION_STORE; STUDIO_CONVERSATIONS_AND_SYNC_ASK_ARE_SEPARATE_CAPABILITIES",
+  "root_cause_type": [
+    "D2_SYSTEM_DESIGN_INCOMPLETE_GLOBAL_SESSION_SCOPE_AND_USER_LIFECYCLE_NOT_SPECIFIED",
+    "D3_CONTRACT_PERSISTENCE_API_RETENTION_PAGINATION_SYNC_DELETE_AND_CROSS_WORKFACE_REFERENCE_BINDINGS_INCOMPLETE",
+    "E5_CURRENT_E2E_SPEC_STALE_RELATIVE_TO_LIVE_TASK_CONNECTED_HOST_AND_NO_CURRENT_MULTI_TURN_CONVERSATION_JOURNEY_RUN",
+    "PARTIAL_IMPLEMENTATION_LIVE_HOST_SUBMITS_M5_RESEARCH_TASKS_BUT_DOES_NOT_PROVIDE_GENERAL_CONVERSATION_HISTORY"
+  ],
+  "owner_decision": {
+    "id": "MAB-OWNER-PD-20261216-01 §PD-07",
+    "accepted": [
+      "统一Agent身份；按用户及工作上下文拥有独立会话，不强制全局单一会话。",
+      "用户仅查看有权访问的会话；默认不跨Project共享完整历史。",
+      "跨面共享仅限用户授权的必要摘要/明确历史引用，范围、来源和接收方可识别。",
+      "普通会话支持查看、删除及保留控制；治理/安全审计与普通聊天历史分离。",
+      "历史消息不升级为长期偏好、确认事实或授权指令。",
+      "设备同步、恢复、删除传播和跨面引用须在会话/持久化合同定义。"
+    ]
+  },
+  "design_gaps": [
+    "全局ConversationSession/Message对象、Session scope（surface/project/task）、生命周期和状态机。",
+    "何时创建/继续会话、跨面引用、Agent身份与会话隔离。",
+    "Message角色/类型/来源/时间/顺序/引用/附件/状态/失败重试及AgentMessage与TaskEvent映射。",
+    "会话列表、分页、单会话读取、追加、重命名/归档/删除、恢复、并发版本API合同。",
+    "唯一持久化真源、Owner/Principal/Project权限、跨Project拒绝、设备同步、缓存失效和删除传播。",
+    "保留策略、删除回执、审计分离、异常恢复。",
+    "同步Q&A与异步ResearchTask的选择规则、回执和切换体验。",
+    "多轮对话、刷新/重登录/跨设备恢复、授权引用、删除及越权负例验收。"
+  ],
+  "implementation_findings": [
+    "Live Host已接入M5 ResearchTask：用户确认后调用/api/studio/projects（必要时）和/api/studio/research-tasks，读取status/events并投影TaskReceipt；这是研究委托/任务链，不是通用多轮ConversationSession。",
+    "/api/mohen/ask存在，调用runResearch同步返回decision；未接入MohenHost，不写ConversationSession/Message。",
+    "/api/studio/conversations POST创建并绑定session.uid；GET按owner读取。fine-capabilities.ts有append helper，但无全局Host调用或独立append route。",
+    "live-task.ts把原始prompt与ResearchEvent合成为有限面板消息/状态文本，不是持久化的通用多轮会话。"
+  ],
+  "production_database": {
+    "table": "public.conversations",
+    "columns": [
+      "conversation_id uuid NOT NULL",
+      "title text NOT NULL",
+      "messages jsonb NOT NULL",
+      "created_at timestamptz NOT NULL",
+      "updated_at timestamptz NOT NULL",
+      "owner_user_id uuid NULL"
+    ],
+    "rls_enabled": true,
+    "force_rls": false,
+    "policies": [
+      "k3_conversations_boundary: mohen_app_runtime ALL; owner_user_id=control.current_app_user_id()",
+      "k3_conversations_owner: mohen_app_runtime ALL; same predicate"
+    ],
+    "runtime_privileges": {
+      "select": true,
+      "insert": true,
+      "update": true,
+      "delete": false
+    },
+    "metadata_counts": {
+      "total_rows": 1,
+      "null_owner_rows": 1,
+      "attributed_owner_rows": 0
+    },
+    "interpretation": "只查Schema/策略/权限/计数，未读title/messages。NULL Owner旧行不可猜测归属或纳入用户历史。"
+  },
+  "mapping": {
+    "direct": [
+      "G-04"
+    ],
+    "context_or_dependency": [
+      "G-05",
+      "M5-02"
+    ],
+    "status": "CURRENT_V173_EDGE_RECONFIRMED"
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "G-04直接Mapping与全局Host职责明确，但WP-G4-04能力分母不含MOH-002；M5-02/STC-03-G1为Agent/ResearchTask依赖。未找到证明某个现有WP承担全局ConversationSession/Message完整生命周期的正式能力分母。"
+  },
+  "e2e": {
+    "status": "STALE_SPEC_NOT_RUN",
+    "finding": "STC-01仍期待Live面板显示未接通且输入不发送；当前MohenHost显示已接入真实研究任务，确认后走M5 ResearchTask。规格陈旧，本轮未运行浏览器/CI。"
+  },
+  "source_blobs": {
+    "B3_V1_73": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "OWNER_PD07": "6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b",
+    "AGENT_CONTRACT": "55acae846b894bedd1337c51e7bf698f04bb3610",
+    "EXPERIENCE_CONTRACT": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+    "API_TOOL_CONTRACT": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "PERSISTENCE_BINDING_CONTRACT": "fcc33aacbb571e99e70afdfb83726e6b221a63ae",
+    "MohenHost": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+    "host_context": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+    "live_task": "f29db497f1fd02717ea19593bdb2f951e83d8573",
+    "fine_capabilities": "ab5a52d6ea9d8cb7f185edcbdc1df64fa7b21620",
+    "studio_conversations_post": "255966e73d04cd665fcd0cf0f7fc6f5e2c37f8f7",
+    "studio_conversations_get": "e8c0fa2eaec0346ae7364ab392120629e4dd5e18",
+    "mohen_ask": "0fd4c7a3a240be869c2abd3b60201d0d6f8c30fd",
+    "e2e": "8107f3a2a913a419b837594f49aced4dbf662079",
+    "crosswalk": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+  },
+  "limitations": [
+    "未读取public.conversations任何消息/标题正文；只查询列、RLS、策略、权限和NULL Owner计数。",
+    "未运行浏览器/CI；E2E规格与Live Task代码不一致。",
+    "未验证真实Provider多轮自然语言对话；M5任务事件投影不等于Agent聊天回复。",
+    "未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。",
+    "40WP/40Mapping最终责任复核未完成。"
+  ],
+  "next_capability": "MOH-006"
+}
