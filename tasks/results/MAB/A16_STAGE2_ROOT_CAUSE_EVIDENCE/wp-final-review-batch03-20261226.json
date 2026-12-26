@@ -1,0 +1,223 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "source_head": "69925fdcb7f4bde9c34ee4f4eb30eb27306aea62",
+  "date": "2026-12-26",
+  "scope": "Batch-03 two WP independent audit; cumulative 8/40, no product-wide PASS",
+  "sources": [
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "94bdfabe5c120d59130925534ddb44f42cadd995"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-06_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "d2c64477b755c1ca1b75d8935f7167696157121a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-04_Storage原件对象映射与备份恢复定点审查报告_20261220_V0.1.md",
+      "blob_sha": "4665a8b371fc1b4ab9ddff945753c3a0023a7e28"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G7-06_Vercel部署源包与部署安全定点审查报告_20261220_V0.1.md",
+      "blob_sha": "9c769ccf96bfcd186c5012e4fc3d020fd8b15abc"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-03.md",
+      "blob_sha": "15c7715c12e3c449c5a2bd78c0d7fb250b2fd6da"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_CLOUD_OBJECT_CACHE_VERIFY_20261223.json",
+      "blob_sha": "bb285f5e076e1b820a636c3973b6c2a3b95fbe4f"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_DEPLOY_SOURCE_VERIFY_20261223.json",
+      "blob_sha": "b526029e2097d709af986faa3354e7e3d13963cd"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_KNO019_HANDOFF_20261223.json",
+      "blob_sha": "068488199598aa1ab5358148c13a19711ccdc109"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_STORAGE_INVENTORY_20261223.json",
+      "blob_sha": "053da1e2ec21599db2fbdb18a593b556335bd5a2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_ORIGINAL_RESTORE_DRILL_20261223_BATCH03.json",
+      "blob_sha": "980e3b7fe4b45548e8c3272db5799788829046e0"
+    },
+    {
+      "path": ".vercelignore",
+      "blob_sha": "fbea2b38476ed04e822c9b8e21be2ba45ef52687"
+    },
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1"
+    },
+    {
+      "path": "apps/web/next.config.mjs",
+      "blob_sha": "f3dd8397654f2e3295d2ccdde5b1599a83f8cb28"
+    },
+    {
+      "path": "packages/data-access/src/private-original-repository.mjs",
+      "blob_sha": "432a24b9686345e47e74c521080b1b8aa943cb5f"
+    },
+    {
+      "path": "packages/data-access/src/private-original-storage.mjs",
+      "blob_sha": "27fd5a177484768dc7bef9e0dd4366b7385604b5"
+    },
+    {
+      "path": "scripts/deploy-source-package.mjs",
+      "blob_sha": "877114e1ce70139178daab7f23633ce1bc1a99ba"
+    },
+    {
+      "path": "scripts/lib/deploy-source-package.mjs",
+      "blob_sha": "4010af7a55212bba176e0cea37e484612908fde7"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH20_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "943f735659edc849288e5e8e8b4f26d0286bda98"
+    },
+    {
+      "path": "vercel.json",
+      "blob_sha": "87056607badcfceb2dddb95864942180b10c438f"
+    }
+  ],
+  "fresh_production_readonly": {
+    "project": "fwrhxddcpkibsnmddcfl",
+    "operation": "SELECT aggregate only; no bytes accessed or objects written",
+    "queries": [
+      {
+        "query": "SELECT state,count(*) AS n FROM studio.private_originals GROUP BY state ORDER BY state;",
+        "result": [
+          {
+            "state": "PENDING",
+            "n": 6
+          },
+          {
+            "state": "STORED_VERIFIED",
+            "n": 95
+          }
+        ]
+      },
+      {
+        "query": "SELECT b.id,b.public,b.file_size_limit,count(o.id) AS bucket_object_count FROM storage.buckets b LEFT JOIN storage.objects o ON o.bucket_id=b.id WHERE b.id='mohen-private-originals' GROUP BY b.id,b.public,b.file_size_limit;",
+        "result": [
+          {
+            "id": "mohen-private-originals",
+            "public": false,
+            "file_size_limit": 10485760,
+            "bucket_object_count": 12
+          }
+        ]
+      }
+    ],
+    "bucket_scope_note": "用正式Batch-03证据的bucket_id mohen-private-originals核对；无权字节不获取。"
+  },
+  "rows": [
+    {
+      "wp": "WP-G7-04",
+      "revisions": "REV-G7-04-01—07",
+      "primary": [
+        "KNO-001",
+        "KNO-019"
+      ],
+      "support": [
+        "KNO-002",
+        "KNO-003",
+        "DLG-001",
+        "DLG-002",
+        "DLG-003"
+      ],
+      "card_mapping_refs": [
+        "AUTH-02"
+      ],
+      "actual_mapping_scope": [
+        "AUTH-02",
+        "S-03"
+      ],
+      "context": [
+        "W-04",
+        "M5-01"
+      ],
+      "original_disposition": "原件与视觉材料身份/恢复，仅继承核差；禁止无权私有内容消费。",
+      "design": "B3 §11.8.7.2 AUTH-02/§19.13—14原件身份、图像版本/locator/描绘对象及许可、恢复后资格重验。",
+      "engineering": "private-original-repository/storage校验同主、精确SHA/字节，media代理同主绑定、display权利与哈希失败关闭；仅完整原件，不证明独立裁切、VisualObjectRevision与VisualCorrespondenceClaim完整。",
+      "production": "历史Batch-03原件98（92 STORED_VERIFIED、6 PENDING），90字节可恢复/哈希通过，2 STORED_VERIFIED无字节、9云对象读取通过，单物理盘异分区非异盘。2026-12-26新鲜SQL为101记录（95 STORED_VERIFIED/6 PENDING），真实bucket mohen-private-originals private、12个对象元数据。此增量仅账/对象数，不重新获取字节或证明相互对应。",
+      "verdict": "PARTIAL_ORIGINAL_RESTORE_VERIFIED_MISSING_BYTES_AND_VISUAL_IDENTITY_HOLD",
+      "remaining": "历史2个缺字节未证恢复；需精确ID、合法对象字节、异盘及独立恢复同一时点证据；当前95条状态不冒充95字节验证。KNO-019全模型、裁切身份及真实撤权正负例未证。",
+      "capability_bridge": [
+        {
+          "id": "KNO-001",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "KNO-019",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "W-04"
+          ]
+        },
+        {
+          "id": "KNO-002",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "KNO-003",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "DLG-001",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "DLG-002",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": []
+        },
+        {
+          "id": "DLG-003",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": []
+        }
+      ]
+    },
+    {
+      "wp": "WP-G7-06",
+      "revisions": "REV-G7-06-01—07",
+      "primary": [],
+      "support": [],
+      "card_mapping_refs": [],
+      "actual_mapping_scope": [],
+      "context": [
+        "AUTH-02",
+        "M5-01"
+      ],
+      "original_disposition": "无主核ID独立部署保障；旧污染源包禁止复用，不扩大为全平台禁发。",
+      "design": "B3 §13.8获准部署源清单、构建输出、函数tracing、敏感路径零命中、失败关闭与回滚；独立云服务/主站版本分别核。",
+      "engineering": ".vercelignore和源包脚本明确allowlist、sha256清单及敏感检查；当前主站源码机制保持，非验证每个独立服务实际版本。",
+      "production": "Batch-03旧污染包未复用，新包921源+393构建、0缺/额外/敏感命中、别名回滚测试与HTTP回读；Batch-20再次938源+407构建、0缺/额外/敏感，部署016ff5a1别名已验证。函数产物二进制不可公开取回，tracing/路径证据不等于二进制逐字节检查。",
+      "verdict": "NARROW_MAIN_SITE_DEPLOY_SOURCE_VERIFICATION_DELIVERED",
+      "remaining": "旧包HOLD不再阻断当前合格主站部署机制；独立服务部署权限、动态运行、每次新部署清单仍分别核验，不宣称本轮新的部署验证或产品安全全通过。",
+      "capability_bridge": []
+    }
+  ],
+  "limits": "Storage metadata is not byte hash evidence; latest deployment evidence is prior 2026-12-24 readback, no redeploy or new Vercel test."
+}
