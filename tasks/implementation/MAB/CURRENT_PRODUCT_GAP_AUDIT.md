@@ -732,3 +732,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - **Mapping关系：** A-02直接；C-04上下文依赖。精确WP主责NOT_VERIFIED。ADM-014/015/016/017仍是详情页应导航的独立能力，不能由ADM-012重复实现。
 - **当前唯一断点：ADM-026｜平台运行观察。** 不重复ADM-004/009/011/012；按当前main、B3 V1.73、Admin屏幕补充§3.8、API_TOOL §10.5、运行状态三层（配置就绪/服务健康/ProductionRun-Runner-Receipt）以及生产运行/Runtime证据纵向核验。
 - **进度：** 242/308已有根因裁定，其中233项有可回读详细裁定、9项待补叙述、66项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
+
+
+## A16当前最新根因裁定（V1.123）
+
+- **ADM-026｜平台运行观察：已完成根因裁定。** 结论`DESIGN_COMPLETE_ENGINEERING_PARTIAL_WITH_PRODUCTION_OPERATOR_E2E_HOLD`。三层运行观察设计完整；当前页面只显示ProductionRun聚合计数，jobs API仅返回50条基本字段且未接入UI；缺逐条异常/失败/HOLD诊断、Runner/Receipt关联和迁移版本差异投影。生产154条Run中68条仍为DB状态RUNNING且全部无结束时间/无metadata，67条无current_stage；不能据此断言Runner进程仍存活。生产迁移账本65行、仓库99个时间戳SQL版本，存在历史版本差异需对账，不能按数量推断未应用。未接入服务继续HOLD，不得虚报健康。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-026-20261226.json`；详见综合报告V1.123 §10.6.214。
+- **Mapping关系：** A-01直接；G-04/G-05上下文依赖。精确WP主责NOT_VERIFIED。
+- **当前唯一断点：ADM-029｜四类治理队列分流。** 不重复ADM-026；按当前main、B3 V1.73 §11.6.2—§11.6.4、Admin屏幕补充§3.1—§3.3、真实四队列数据源、primary_queue唯一归属、任务身份/状态/责任/迁移/回执/权限及生产记录纵向核验。
+- **进度：** 243/308已有根因裁定，其中234项有可回读详细裁定、9项待补叙述、65项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
