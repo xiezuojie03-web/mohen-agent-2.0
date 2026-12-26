@@ -1,0 +1,195 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "686564517e82d711c24f9cf27bea6cb83d73f70b",
+  "mapping": {
+    "id": "G-06",
+    "title": "Token、共享原语与可访问性",
+    "authoritative_design": "B3 V1.73 §6.1 G-06; §2.2; §2.3; §11.2; B3-CL-UX-001; B3-CL-PDW-001; MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.3—§1.4"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-06-20261225.json",
+      "blob_sha": "962def5925a8cdf671fe4f70903f748e0cc00a8b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-018-20261225.json",
+      "blob_sha": "9a9d44636d5263c3e037c8744a94f88eaf67345a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json",
+      "blob_sha": "9235cf8e6c6f8c7e15b33ce82114ff7335aa3d0b"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/components/mohen/MohenShared.tsx",
+      "blob_sha": "1cac894ca68056d4b28633a600dfd212a45b9925"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "tests/unit/stc01-global-tokens.test.ts",
+      "blob_sha": "303ce224534c4a0fef8192237a7c2a3463666bc2"
+    },
+    {
+      "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+      "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "GL-018"
+    ],
+    "context_or_dependency_ids": [
+      "GL-002",
+      "EXP-019",
+      "MOH-003",
+      "MOH-004"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G4-05",
+        "responsibility": "GL-018 font enlargement design-only slice; navigation/accessibility sub-scope. Does not prove all shared primitives or H-16."
+      },
+      {
+        "wp": "WP-G4-04",
+        "responsibility": "Global Host shared primitives and focus/Hint/Panel consumers."
+      },
+      {
+        "wp": "WP-G4-01",
+        "responsibility": "HOME shared component consumption."
+      },
+      {
+        "wp": "WP-G4-02",
+        "responsibility": "EXP shared component consumption."
+      }
+    ],
+    "gap": "No complete G06-SR01—SR10 to unique primary WP/child acceptance mapping. WP-G4-05 PASS_WITH_LIMITATIONS/READY_WITH_LIMITATIONS is not full G-06 Mapping PASS."
+  },
+  "sub_responsibilities": [
+    {
+      "id": "G06-SR01",
+      "status": "STATIC_AND_UNIT_TESTED",
+      "finding": "13 formal color tokens in five-ui.css match experience contract values; unit test checks all 13."
+    },
+    {
+      "id": "G06-SR02",
+      "status": "PARTIAL_STATIC",
+      "finding": "UI/editorial font families and radii are defined; spacing is expressed in direct values rather than a complete named spacing-token scale. No full consumption audit."
+    },
+    {
+      "id": "G06-SR03",
+      "status": "STATICALLY_RECONFIRMED",
+      "finding": "RootLayout imports global five-ui.css; workface CSS does not redefine global .mo-* selectors; local experience CSS uses separate prefixed component classes."
+    },
+    {
+      "id": "G06-SR04",
+      "status": "PARTIAL_IMPLEMENTATION",
+      "finding": "Shared Button and Empty-related styles exist; generic reusable shared Input/Loading/Error components are absent. Host/search inputs are component-specific."
+    },
+    {
+      "id": "G06-SR05",
+      "status": "STATIC_PARTIAL_BROWSER_NOT_RUN",
+      "finding": "Global :focus-visible, Escape and focus-return code exist; no full keyboard traversal/focus-order/return browser receipt."
+    },
+    {
+      "id": "G06-SR06",
+      "status": "STATIC_PARTIAL_H16_NOT_RUN",
+      "finding": "MohenMark/Hints/Panel and MobilePrimaryNav expose selected ARIA labels/status/live-region semantics; no six-workface screen-reader, heading/label, touch-target execution."
+    },
+    {
+      "id": "G06-SR07",
+      "status": "STATIC_AND_UNIT_TESTED",
+      "finding": "prefers-reduced-motion CSS exists and static unit test asserts it; no actual browser/device preference run."
+    },
+    {
+      "id": "G06-SR08",
+      "status": "NOT_VERIFIED",
+      "finding": "StatusBadge pairs text and tone; no contrast ratio test or browser visual inspection."
+    },
+    {
+      "id": "G06-SR09",
+      "status": "DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+      "finding": "GL-018 A−/A+/reset and 100/125/150/175/200% font scale are design-only; no FE/BE/DATA code authorized. Absence of control is not engineering omission."
+    },
+    {
+      "id": "G06-SR10",
+      "status": "PARTIAL_CSS_NOT_BROWSER_VERIFIED",
+      "finding": "CSS desktop/tablet/mobile breakpoints exist; 320/768/900/1279/1280/1440 and 200% reflow browser matrix not executed; H-16 NOT_RUN."
+    }
+  ],
+  "findings": [
+    {
+      "id": "G06-FINAL-01",
+      "type": "SHARED_COMPONENT_IMPLEMENTATION",
+      "status": "CONFIRMED_PARTIAL_ENGINEERING",
+      "detail": "Generic shared Input/Loading/Error primitives are missing; button/empty/focus-visible/reduced-motion baseline exists. This is a partial shared-primitives implementation, not proof of a specific user-visible failure."
+    },
+    {
+      "id": "G06-FINAL-02",
+      "type": "ACCESSIBILITY_VALIDATION",
+      "status": "NOT_RUN",
+      "detail": "H-16 keyboard traversal/focus return, screen-reader, touch targets, contrast, real reduced-motion, responsive and 200% reflow tests remain NOT_RUN."
+    },
+    {
+      "id": "G06-FINAL-03",
+      "type": "FONT_SCALE_AUTHORIZATION",
+      "status": "DESIGN_ONLY_BOUNDARY",
+      "detail": "GL-018 font enlargement is admitted only for design; missing UI/code is not an E-class defect and must not be implemented without authorization."
+    },
+    {
+      "id": "G06-FINAL-04",
+      "type": "WP_TRACEABILITY",
+      "status": "PARTIAL_NOT_VERIFIED",
+      "detail": "WP-G4-05 owns GL-018 design slice; shared primitives and six-workface H-16 validation span WP-G4-05/G4-04/G4-01/G4-02 without complete subresponsibility-to-WP acceptance mapping."
+    },
+    {
+      "id": "G06-FINAL-05",
+      "type": "SPACING_TOKEN_CONSUMPTION",
+      "status": "NOT_FULLY_AUDITED",
+      "detail": "No full named spacing-token scale or complete token-consumption audit; do not turn this limited finding into an assumed product failure."
+    }
+  ],
+  "evidence_status": {
+    "unit": "Existing CI run 51731205451 success; unit test job success for static token/focus/reduced-motion assertions.",
+    "browser": "NOT_RUN in G-06 mapping audit.",
+    "screen_reader": "NOT_RUN.",
+    "keyboard": "NOT_RUN.",
+    "touch_target": "NOT_RUN.",
+    "contrast": "NOT_RUN.",
+    "reduced_motion_device": "NOT_RUN.",
+    "responsive_viewports": "NOT_RUN.",
+    "h16": "NOT_RUN"
+  },
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "No confirmed design gap for currently admitted scope; GL-018 font-scale is sufficiently specified but design-only.",
+    "engineering": "Shared generic Input/Loading/Error primitives are partially absent; do not misclassify font-scale UI absence as engineering omission.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue G-07 Mapping independent terminal review. Keep H-16 NOT_RUN; preserve G-06 as PARTIAL_WITH_FINDINGS."
+}
