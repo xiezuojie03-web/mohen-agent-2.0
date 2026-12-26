@@ -1,0 +1,275 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "02fa11c1f29491f1b95ac11327977683da2bb71a",
+  "mapping": {
+    "id": "G-03",
+    "title": "全局桌面/移动导航、账户身份入口与页尾",
+    "authoritative_design": "B3 V1.73 §6.1 G-03; §2.2; §2.3; §11.2"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-03-20261225.json",
+      "blob_sha": "632bda5046d973e5f56a884fe8499f64a79273d9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-02-20261225.json",
+      "blob_sha": "5be1d6f98e6f93e6a2fbcfa3980ccc0f89869f89"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-015-20261225.json",
+      "blob_sha": "b4240d01637410f017e7b3aabcd8d7af07f0e9e5"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-010-20261225.json",
+      "blob_sha": "1bf65bae689e4353379ed8bcc45057f16877a9c8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+      "blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-04.md",
+      "blob_sha": "054b60d2d15e267f40944e0fa9438afc2380252b"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+      "blob_sha": "db45bf23ae059e58934fb85e4fc0f048955fc599"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/GlobalNav.tsx",
+      "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+    },
+    {
+      "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+      "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1"
+    },
+    {
+      "path": "apps/web/app/components/GlobalFooter.tsx",
+      "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/api/session/me/route.ts",
+      "blob_sha": "fa8f798101e3fcdfa6f14977888768fe9424c20c"
+    },
+    {
+      "path": "apps/web/app/api/auth/me/route.ts",
+      "blob_sha": "fa441966c3785603fdc9995ae0ec71231435b71b"
+    },
+    {
+      "path": "apps/web/app/register/page.tsx",
+      "blob_sha": "774b19462f83397455a75754cfa4f526936100a3"
+    },
+    {
+      "path": "apps/web/app/api/auth/logout/route.ts",
+      "blob_sha": "f811a9078ee1a4e915a3a373b45f442032161de8"
+    },
+    {
+      "path": "tests/e2e/stc01-global-shell.spec.ts",
+      "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+    }
+  ],
+  "capability_trace": [
+    {
+      "id": "GL-001",
+      "mapping_edges": [
+        "G-01",
+        "G-03"
+      ],
+      "finding": "G-03 retains global navigation/account/footer subresponsibility; G-01 owns root-shell one-time assembly."
+    },
+    {
+      "id": "GL-002",
+      "mapping_edges": [
+        "G-03"
+      ],
+      "finding": "Direct G-03 navigation responsibility confirmed; desktop/tablet/mobile layouts have Batch-04 production viewport evidence."
+    },
+    {
+      "id": "GL-003",
+      "mapping_edges": [
+        "G-03",
+        "G-04",
+        "G-05",
+        "C-06"
+      ],
+      "finding": "Multi-mapping direct edges remain; Batch-04 WP-G4-04 owns Host/context and WP-G4-05 does not list GL-003 as primary. G-03 route-indication child responsibility is not yet uniquely closed against the shared Host/context slice."
+    },
+    {
+      "id": "GL-004",
+      "mapping_edges": [
+        "G-03"
+      ],
+      "finding": "Direct G-03 responsive navigation responsibility confirmed."
+    },
+    {
+      "id": "GL-010",
+      "mapping_edges": [
+        "G-03"
+      ],
+      "finding": "AccountStatus projection/display direct G-03; AUTH-01 supplies trusted identity context. Current code reads public.users.status for valid DB accounts and omits it for env-admin."
+    },
+    {
+      "id": "GL-011",
+      "mapping_edges": [
+        "AUTH-01"
+      ],
+      "context": [
+        "G-03"
+      ],
+      "finding": "Registration/login lifecycle remains AUTH-01; G-03 is visible account-entry/UI context. Batch-04 invite test was intercepted and did not prove a real successful registration."
+    },
+    {
+      "id": "GL-012",
+      "mapping_edges": [
+        "AUTH-01"
+      ],
+      "context": [
+        "G-03"
+      ],
+      "finding": "Session revocation lifecycle remains AUTH-01; G-03 logout UI reports cookie-only vs server revocation. Production run had server_revoked=false; this is not server-side revocation PASS."
+    },
+    {
+      "id": "GL-013",
+      "mapping_edges": [
+        "A-04"
+      ],
+      "context": [
+        "AUTH-01",
+        "A-03"
+      ],
+      "finding": "ProductLevel application/approval responsibility belongs A-04, not G-03."
+    },
+    {
+      "id": "GL-015",
+      "mapping_edges": [
+        "G-03"
+      ],
+      "context": [
+        "AUTH-01"
+      ],
+      "finding": "Current V1.73 crosswalk direct edge is retained as authoritative for now, but capability root-cause evidence defines Personal Control/PersonalDataGrant visibility and identifies WP-G6-01 as unique primary WP; G-03 audit and P-02 audit disagree on semantic mapping. Do not silently move edge to P-02; mark disputed pending explicit 308×40 reconciliation."
+    },
+    {
+      "id": "GL-016",
+      "mapping_edges": [
+        "G-05"
+      ],
+      "context": [
+        "G-04"
+      ],
+      "finding": "ReturnAnchor/Checkpoint/Receipt belongs G-05; not G-03 direct."
+    },
+    {
+      "id": "GL-018",
+      "mapping_edges": [
+        "G-06"
+      ],
+      "context": [
+        "G-01"
+      ],
+      "finding": "Accessibility primitives belong G-06; G-03 only shares shell context."
+    }
+  ],
+  "verified": [
+    "RootLayout mounts one GlobalNav, GlobalFooter, MobilePrimaryNav and MohenHost under one MohenHostProvider.",
+    "GlobalNav desktop workface links are HOME/EXP/Studio/WATCH; Admin link is a role-based presentation affordance only; account menu provides Personal Space.",
+    "MobilePrimaryNav contains exactly five items HOME/EXP/Studio/WATCH/Personal; no Admin item.",
+    "five-ui.css contains the 768–1279px compact tablet rule and <=767px mobile bottom navigation rule.",
+    "GlobalFooter provides actual /about anchors for about/help/rights/privacy.",
+    "/api/session/me and /api/auth/me project account_status from public.users.status for valid active database accounts; env-admin does not fabricate account_status; GlobalNav displays it and does not display ProductLevel.",
+    "Registration UI submits invite_code and only reveals the field after invalid_invite; this is UI behavior, not proof of a real successful invite registration.",
+    "Logout UI distinguishes server_revoked from cookie_only; current production evidence explicitly showed server_revoked=false and afterLogoutAuthenticated=false."
+  ],
+  "production_evidence": {
+    "file": "tasks/results/MAB/STC06_BATCH04_NAV_ACCOUNT_PROD_VERIFY_20261223.json",
+    "captured_at": "2026-12-23T03:19:51.366Z",
+    "viewports": [
+      1440,
+      1360,
+      1280,
+      1024,
+      900,
+      820,
+      768,
+      767,
+      390,
+      320
+    ],
+    "observed": "No horizontal overflow; one root nav and one Host; 4 desktop links from 768px upward; five mobile items at <=767px; anonymous user has no Admin link; QA user sees Admin/Personal and active AccountStatus; Escape returns focus; logout returns server_revoked=false and subsequent unauthenticated state.",
+    "limitations": [
+      "200% zoom: two large container focus stops are not fully inside viewport (allFocusInViewport=false); no screen-reader test.",
+      "Reduced-motion behavior not executed.",
+      "Registration was intercepted; request/field behavior was observed but no real successful registration.",
+      "No production environment read proving MOHEN_REVOCABLE_SESSIONS_ENABLED or revocation migration state; the observed logout was cookie-only."
+    ]
+  },
+  "findings": [
+    {
+      "id": "G03-FINAL-01",
+      "type": "MAPPING_RELATIONSHIP_CONFLICT",
+      "status": "OPEN",
+      "detail": "GL-015 current direct edge G-03 conflicts with capability-level semantics and WP-G6-01 ownership; P-02 audit currently does not list GL-015 as direct. Preserve current edge as disputed; no silent reassignment."
+    },
+    {
+      "id": "G03-FINAL-02",
+      "type": "WP_CHILD_RESPONSIBILITY",
+      "status": "OPEN",
+      "detail": "GL-003 spans G-03/G-04/G-05/C-06 in the 308×40 crosswalk; WP-G4-04 carries Host/context and WP-G4-05 does not include GL-003 as primary. G-03's route-indication/navigation child responsibility and unique primary WP still need explicit resolution."
+    },
+    {
+      "id": "G03-FINAL-03",
+      "type": "PRODUCTION_LIMITATION",
+      "status": "OPEN",
+      "detail": "Logout production evidence is cookie-only (server_revoked=false); actual server revocation enablement and migration provenance remain unverified under AUTH-01."
+    },
+    {
+      "id": "G03-FINAL-04",
+      "type": "REGISTRATION_LIMITATION",
+      "status": "OPEN",
+      "detail": "Invite-code field behavior was intercepted, not a real registration success; lifecycle belongs AUTH-01."
+    },
+    {
+      "id": "G03-FINAL-05",
+      "type": "ACCESSIBILITY_LIMITATION",
+      "status": "OPEN",
+      "detail": "200% zoom leaves two container focus stops not fully visible; screen-reader and reduced-motion execution absent. No claim of accessibility PASS."
+    },
+    {
+      "id": "G03-FINAL-06",
+      "type": "DESIGN_DOCUMENT_FACT_DRIFT",
+      "status": "OPEN",
+      "detail": "B3 §2.2 current-implementation narrative still carries the obsolete 901–1279 desktop-layout and account-status-missing snapshot, while current main code and Batch-04 evidence supersede those facts. This is implementation-fact documentation drift, not a confirmed design gap."
+    }
+  ],
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "wp_related_review": "WP-G4-05 remains PARTIAL_NAV_ACCOUNT_UI_VERIFIED_REVOCATION_ACCESSIBILITY_APPLICATION_AND_RETURN_HOLD; WP-G4-04 carries Host/context responsibilities.",
+    "root_cause_classification": "No new G-03 design root cause confirmed; known limitations remain separately assigned to AUTH-01/A-04/G-05/G-06. Mapping/WP responsibility and evidence limits remain open.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue the next unfinished Mapping independent terminal review from the authoritative B3 §6.1 sequence; retain G-03 as PARTIAL_WITH_FINDINGS and do not enter Batch-20."
+}
