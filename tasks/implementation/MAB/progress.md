@@ -2651,3 +2651,5 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - **A16 STD-R10（2026-12-26，起始main `4fb4b383d4e836ff4a3879dd6d107caede2f5dcf`）：** V1.100 §10.6.191；224/308（215详细、9待补叙述、84待裁定）；291/308关系决定、17待核；下一STD-R11。纠正旧结论：Studio观察/笔记编辑器与CAS修订已实现，ResearchRead自动L1笔记也已接入；Batch06真实浏览器验证创建/刷新回读。当前确认的根因是编辑现有自动阅读笔记时未恢复原件选择、未继承ReadUnit/Locator/Evidence/Raw引用，可能默认首个BOUND原件并丢失精确追溯；WP-G1-07主责明确。直接Mapping S-03、上下文M5-01。只读审计，未运行测试/E2E或新增生产验证。
 
 - **A16 STD-R11（2026-12-26，起始main `902a924e7627608f0eff86e2b1d9ac049b8071ee`）：** V1.101 §10.6.192；225/308（216详细、9待补叙述、83待裁定）；291/308关系决定、17待核；下一STD-R12。B3设计完整；evidence-bridge写入支持/反驳/语境化关系和数据表已存在，但没有私有ClaimRevision-Evidence读取API；Studio仅显示sourceRef与泛化缺口提示，明确Claim关系图NOT_CONNECTED，未形成支持/反证并列比较。直接Mapping S-03、上下文M5-01/X-01；WP唯一主责未明确。旧7条supports样本不推断反证不存在。只读审计，未运行测试/E2E或新增生产查询。
+
+- **A16 STD-R12（2026-12-26，起始main `80adc87e405d4bdb55f3b6fbb63308885b5584d5`）：** V1.102 §10.6.193；226/308（217详细、9待补叙述、82待裁定）；291/308关系决定、17待核；下一STD-R13。纠正旧结论：13类Asset分类浏览、检索、筛选、分页、当前Revision、引用与九动作视图已接通，Batch06有浏览器/API局部正向证据；当前剩余FE缺口是history与use_events后端虽有API/Repository，Studio未调用或展示。WP-G1-07主责明确。直接Mapping S-03、上下文M5-01。只读审计，未运行测试/E2E或新增生产操作。

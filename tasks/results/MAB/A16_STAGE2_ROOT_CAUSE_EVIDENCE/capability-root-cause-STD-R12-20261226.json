@@ -1,0 +1,125 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "80adc87e405d4bdb55f3b6fbb63308885b5584d5",
+  "capability": {
+    "id": "STD-R12",
+    "name": "研究资产分类查看",
+    "user_outcome": "用户在当前Project中按13类资产分类、检索、分页浏览，打开精确当前Revision，查看来源/依赖引用、历史修订与实际使用记录，并核对权利/资格状态；不把空结果解释为全库无资产或允许消费。"
+  },
+  "verdict": "E_ASSET_SHELF_CONNECTED_BUT_HISTORY_AND_USE_EVENT_UI_NOT_WIRED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "FE_ASSET_BROWSE_SEARCH_FILTER_PAGINATION_CONNECTED",
+    "BE_DATA_ASSET_READ_APIS_EXIST",
+    "FE_HISTORY_READBACK_MISSING",
+    "FE_USE_EVENT_READBACK_MISSING",
+    "PRODUCTION_API_PARTIAL_POSITIVE",
+    "BROWSER_E2E_LIMITED",
+    "WP_G1_07_CONFIRMED"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§11.5.11.3",
+      "§11.5.11.4",
+      "§11.5.11.5",
+      "§11.5.11.6",
+      "§11.5.11.7",
+      "§13.6"
+    ],
+    "conclusion": "设计完整：13类Asset统一分类入口、Owner/Project范围检索、筛选/分页、当前Revision、历史、引用、实际使用事件和九动作消费决策；专属DirectorPlan/MediaSelection/WorkRevision保持各自真源。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "M5-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "adjudicated_owner": "WP-G1-07",
+    "scope": [
+      "STD-R10",
+      "STD-R12",
+      "STD-R15补证部分",
+      "STD-R16"
+    ],
+    "closeout_status": "READY_WITH_LIMITATIONS",
+    "finding": "WP-G1-07明确承接STD-R12的13类Asset浏览/分类查看，并已有施工依据、第二阶段闭环报告与第三阶段独立技术复核。"
+  },
+  "implementation_review": {
+    "studio_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "当前资产抽屉已连接13类资产列表、标题/标识检索、kind筛选、cursor分页、当前Revision与epistemic class展示、精确Revision详情、references报告及九动作消费决策。assetDetail状态只保存references；openAssetDetail只调用references=1；全文未发现history=1或use_events=1请求，也无历史修订/实际使用事件的显示组件。"
+    },
+    "api": {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "finding": "GET已分别支持browse、精确revision、history=1、references=1、use_events=1；浏览查询具备q/kind/cursor/limit；私有响应no-store。"
+    },
+    "repository": {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "finding": "Repository具备listAssets browse、listAssetRevisions、assetReferenceReport、listRevisionUseEvents、九动作assetConsumptionDecision；Owner/Project transaction与当前revision/引用真源已存在。"
+    },
+    "ui_api_mismatch": "StudioWorkbench注释声称已接history/use_events，但实际状态类型、openAssetDetail及整个文件没有对应调用；这是注释与真实接线不一致，不得把注释当成实现证据。"
+  },
+  "positive_evidence": {
+    "browser_path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+    "browser_blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568",
+    "browser_finding": "真实浏览器确认资产抽屉中的reading_note筛选结果、观察编辑表单、成果归档表单和九动作权利视图；没有历史/实际使用事件视图的浏览器验证。",
+    "http_path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+    "http_blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+    "http_finding": "生产HTTP已验证browse 200、cursor下一页、kind filter、references 200、九动作decision、use_events接口200；use_event_count=0。没有历史修订history=1的本轮回执，也没有证明Studio UI接通history/use_events。"
+  },
+  "verification_limits": {
+    "actions_this_turn": "只读核对当前main Studio UI/API/Repository、B3、WP-G1-07文件及既有Batch06生产回执；未运行测试/E2E、未新增浏览器登录、未查询/写入生产数据库。",
+    "tests": "NOT_RUN。",
+    "production": "继承2026-12-23已有HTTP与浏览器证据；未新增生产操作。",
+    "conclusion": "分类浏览、检索、分页、当前Revision和引用/九动作有代码及局部生产证据；历史与使用事件只有后端API/Repository，Studio前端未接通。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§11.5.11.3—§11.5.11.7、§11.5.11.4"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "226b915c9329a66500b023123dc4caa41438f922",
+      "locator": "§1—§4"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+      "blob_sha": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30",
+      "locator": "§1—§4"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-07_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "a6b0be5e2d4f3c93ecff13796dfe8ae6163b1c4e",
+      "locator": "§1—§3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+      "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568",
+      "locator": "drawer/rightsView/filteredReadingNotes"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+      "locator": "browse/pagination/kindFilter/references/useEvents"
+    }
+  ]
+}
