@@ -1,0 +1,146 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "95b539159ebcf6b4ed0f31a3037f65f5c950c71a",
+  "scope": {
+    "wp": "WP-G5-04",
+    "batch": "Batch-18 second WP",
+    "capabilities": [
+      "EXP-027",
+      "XWK-001",
+      "XWK-004",
+      "XWK-005"
+    ],
+    "trace_only": [
+      "EXP-025",
+      "EXP-026",
+      "STD-010"
+    ],
+    "co_work": [
+      "XWK-008"
+    ]
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-18.md",
+      "blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+      "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "14f35ae60da6fd9c48d713cee379071740fd84ea"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+      "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060"
+    },
+    {
+      "path": "apps/web/lib/watch-explore-handoff.ts",
+      "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+    },
+    {
+      "path": "apps/web/app/studio/page.tsx",
+      "blob_sha": "2f6e4a0365518cb4661d5fb46aec7f83648f329b"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/route.ts",
+      "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for ExplorePage, ExploreWorkbench, explore-entry, watch-explore-handoff, Studio page/Workbench, research-tasks route and studio-research.",
+  "verified_positive": [
+    "XWK-008 WATCH→EXP is independently delivered by Batch-19 WAT-012: owner-scoped session creation, exact Work/Revision/Chapter, idempotency, target qualification recheck, precise /watch return and fail-closed behavior; production verification passed 16/16. This is the reverse direction of C-03 and must not be substituted for EXP→WATCH.",
+    "ExplorePage accepts bounded HOME/WATCH navigation fields and rejects unsafe return paths; URL does not self-declare DEMO/LIVE or carry permissions. Live Watch-origin may use session_id metadata and server-side origin verification; this is not a HOME C-01 implementation.",
+    "EXP Live continues to use read-only search/spatial endpoints and does not auto-dispatch Studio tasks. The existing Studio U0 path requires login, explicit project_id, structured brief and idempotency key; task/brief/receipt persistence remains server-owned.",
+    "C-08 design in B3 separates EXP→Studio from C-07 HOME→Studio; no new X-05 or second event/envelope ledger is needed."
+  ],
+  "findings": [
+    {
+      "id": "G5-04-E1",
+      "capability": "XWK-001/C-01",
+      "type": "HOME TypedRef is parsed but not consumed as a Live EXP focus",
+      "severity": "material",
+      "finding": "ExplorePage parses from=home/object/objectType/revision/source/evidence/topic/focus, but ExploreWorkbench only passes originEntry into the local Demo repository. In LIVE mode, the workbench renders live search/spatial results and does not resolve/revalidate origin.objectRef, sourceRefs or evidenceRefs into a qualified Live focus. The Home Live knowledge-card source is currently empty (WP-G4-03), so no real HOME C-01 roundtrip exists.",
+      "responsibility": "EXP target integration gap; accept a typed, versioned source envelope in Live, resolve it against qualified knowledge/rights, preserve return anchor and fail closed on stale/unsupported refs."
+    },
+    {
+      "id": "G5-04-E2",
+      "capability": "XWK-005/C-03",
+      "type": "EXP→WATCH WorkRevision handoff exists only in DEMO",
+      "severity": "material",
+      "finding": "ExploreWorkbench builds WatchHref from linkForExpObject and buildWatchHref, but this path belongs to the Demo exploration object. The Live branch returns ExplorePresentation with live search/spatial content and does not expose a qualified Live WorkRevision→WATCH action. WatchEntry can accept and recheck exact Work/Revision, but no Live EXP source action reaches it.",
+      "responsibility": "EXP Live source gap; only emit a WATCH handoff when a real qualified WorkRevision exists, with exact chapter/return anchor; do not turn a Demo object into a WorkRevision."
+    },
+    {
+      "id": "G5-04-E3",
+      "capability": "XWK-004/C-08",
+      "type": "EXP→Studio U0 source envelope and explicit confirmation are not connected",
+      "severity": "material",
+      "finding": "ExploreWorkbench has no Studio entry/StudioHref and no C-08 origin context. StudioPage only accepts demo and d00TaskId; StudioWorkbench has no EXP origin_context prefill. research-tasks POST accepts prompt/brief/topic/work_id/project_id/idempotency_key but no origin_context; studio-research requestHash and persisted research_brief use sourceRefs=[] and dependencyRefs=[] and do not bind an EXP source TypedRef/Revision/ReturnAnchor. Existing Studio U0 works independently, but does not prove C-08.",
+      "responsibility": "EXP source integration gap; add only the B3 C-08 origin envelope and bind it to the existing U0 confirmation/Brief fingerprint/TaskReceipt. Do not create a second task or event ledger; no Project/Task before explicit confirmation."
+    },
+    {
+      "id": "G5-04-E4",
+      "capability": "XWK-008/C-03",
+      "type": "WATCH→EXP is positive but is a separate direction",
+      "severity": "limited",
+      "finding": "Batch-19 16/16 verifies WATCH→EXP with session handoff and return. It does not close XWK-005 EXP→WATCH, and does not prove HOME→EXP C-01. Keep the directionality explicit.",
+      "responsibility": "Reuse Batch-19 evidence only for XWK-008; do not duplicate its implementation or overstate C-03 as bidirectionally complete."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH19_WATCH_TO_EXP_PRODUCTION_16_OF_16"
+  },
+  "user_experience_judgment": "In Live EXP, a user can search and inspect spatial evidence, and a WATCH user can enter EXP through the separately verified WATCH→EXP session path. But HOME-origin Live focus is not consumed, EXP cannot send a Live qualified work to WATCH, and EXP cannot prefill a Studio U0 brief.",
+  "verified_limits": [
+    "Batch-19 16/16 is inherited production evidence for WATCH→EXP only, not rerun in this review.",
+    "No production/browser test exists in the cited evidence for Live HOME→EXP, Live EXP→WATCH or EXP→Studio C-08.",
+    "Studio direct U0 production evidence is a separate entry path, not C-08.",
+    "No production query, task creation, U0 confirmation, code change, permission change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G3-05, the first WP in Batch-19. Audit the WATCH→EXP consumer handoff and exact return behavior only for its assigned cross-cutting responsibility; reuse the directionality findings."
+}

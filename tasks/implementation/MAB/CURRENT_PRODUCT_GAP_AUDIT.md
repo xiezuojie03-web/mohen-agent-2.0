@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.184
+状态版本：V1.185
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16持续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -12,9 +12,9 @@
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-**当前有效摘要：** 308项能力已核验（306项有可回读裁定、2项明确保留）；308×40双向结构一致（289项关系证实、19项明确保留）；40项Mapping首轮核验40/40、最终PASS 0/40；WP独立终核38/40、产品完整PASS 0/40；真实普通用户旅程未完成。最新§10.6.311完成WP-G4-03：HOME→WATCH最小WorkRef/ReturnAnchor生产往返通过；HOME→EXP无合格Live知识卡；HOME→Studio C-07仍受GL-013局部HOLD且origin_context未接；完整C-02 ContextEnvelope未证明。WP-G4-03为PARTIAL_WITH_LIMITATIONS；下一WP-G5-04。
+**当前有效摘要：** 308项能力已核验（306项有可回读裁定、2项明确保留）；308×40双向结构一致（289项关系证实、19项明确保留）；40项Mapping首轮核验40/40、最终PASS 0/40；WP独立终核39/40、产品完整PASS 0/40；真实普通用户旅程未完成。最新§10.6.312完成WP-G5-04：WATCH→EXP反向连接由Batch19 16/16验证；HOME→EXP Live TypedRef未被Live Workbench消费，EXP→WATCH仅Demo链接，EXP→Studio C-08无origin_context/U0来源接入。WP-G5-04为PARTIAL_WITH_FINDINGS；下一WP-G3-05。
 
-**当前断点纪律：** 不重做Batch-13已验证的HOME→WATCH 26/26；不将Batch-19 WATCH→EXP C-03移作HOME→EXP C-01，也不将Studio直接U0移作HOME→Studio C-07。C-01等待合格Live知识卡，C-07保持GL-013局部HOLD。Batch-18第二张卡WP-G5-04继续。
+**当前断点纪律：** 不重做Batch-19已验证的WATCH→EXP XWK-008；不得将其视为EXP→WATCH XWK-005已通过。C-01 Live焦点、C-03 Live源链接、C-08 Studio U0来源接入仍是本包明确缺口。Batch-19从WP-G3-05继续。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
