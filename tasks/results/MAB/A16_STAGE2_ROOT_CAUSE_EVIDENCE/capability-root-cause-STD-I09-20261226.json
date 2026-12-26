@@ -1,0 +1,204 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "aac9d3ca7dbe76e71126201c229885c18abbbe48",
+  "capability": {
+    "id": "STD-I09",
+    "name": "认识方向选择",
+    "user_outcome": "普通用户在Studio认识工作面中，基于当前Project/Task范围内真实存在的ClaimRevision与Evidence，选择本次研究/创作要继续采用、继续检验、暂缓或退回补证的认识方向；每项选择必须绑定精确ClaimRevision IDs、Evidence snapshot、Project/Task/Actor/理由/时间/幂等Key，并能刷新恢复及在上游版本、权利、资格或证据失效时提示过期。该选择不裁决史实、不修改ClaimRevision、不签发G3/G4。"
+  },
+  "verdict": "E_STUDIO_CLAIM_RECOGNITION_READ_COMPARE_AND_I09_U2_RECEIPT_NOT_CONNECTED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE_WITH_WP_G1_09_FINITE_EXPERIENCE_CONTRACT",
+    "E1_STUDIO_I01_I05_I09_RECOGNITION_WORKFACE_NOT_CONNECTED",
+    "E3_NO_OWNER_PROJECT_TASK_SCOPED_CLAIM_REVISION_EVIDENCE_READ_PROJECTION",
+    "E3_NO_DURABLE_I09_CLAIM_EVIDENCE_BOUND_U2_DECISION_RECEIPT",
+    "E1_UGATE_U2_CURRENTLY_DERIVED_FROM_DIRECTORPLAN_ADOPTION_NOT_I09_RECOGNITION_DECISION",
+    "DATA_CLAIM_REVISION_AND_EVIDENCE_LINK_TRUTH_EXISTS_BUT_STUDIO_READ_PATH_ABSENT",
+    "PRODUCTION_RLS_GRANT_AND_OWNER_E2E_NOT_RECHECKED"
+  ],
+  "design_review": {
+    "baseline": "B3 V1.73 plus WP-G1-09 finite Studio recognition experience contract",
+    "sections": [
+      "B3 §3.3 M5-03",
+      "B3 §11.5.11.3 C",
+      "B3 §13.6",
+      "WP-G1-09 V1.0 §2—§6",
+      "WP-G1-09/10 cross-package V0.1 §2.2—§2.4"
+    ],
+    "conclusion": "设计边界已明确：I01当前认识概览、I05真实多解释证据比较、I09用户认识方向选择；与DirectorPlan导演A/B选择分离，与D04/G4正式解释/资格分离。U2需有独立ClaimRevision/Evidence快照绑定回执；无需新增Owner决策。"
+  },
+  "mapping_trace": {
+    "direct": [
+      "S-03",
+      "M5-03"
+    ],
+    "context": [
+      "M5-02",
+      "M5-01"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "S-03 owns Studio recognition and research assets; M5-03 owns Agent understanding proposal; M5-02/M5-01 are proposal and qualified knowledge-chain dependencies."
+  },
+  "wp_trace": {
+    "owner": "WP-G1-09",
+    "scope": [
+      "STD-I01",
+      "STD-I05",
+      "STD-I09"
+    ],
+    "status": "READY_WITH_LIMITATIONS",
+    "basis": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md",
+    "basis_blob_sha": "d0e4119a021c6508d7b1dec443885b7210e27708",
+    "cross_package": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_10跨包影响核验与本阶段准出补充报告_20261220_V0.1.md",
+    "cross_package_blob_sha": "8e7d56a7944a32b6c36d1bf2bb569260d1121256",
+    "finding": "G1映射报告明确I01/I05/I09合并为WP-G1-09；WP-G1-02只负责STD-C01/C02/C03导演Plan/H1/H2，不承接I09。"
+  },
+  "implementation": {
+    "recognition_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "认识首屏只呈现ResearchTask携带的materials/snippet/sourceRef/year及字符串gaps；界面明确写明主张—证据关系图与持久化Claim读取链NOT_CONNECTED。没有I01 ClaimRevision概览、I05支持/反证/未知比较，也没有I09认识方向选择控件/回执。"
+    },
+    "research_read": {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "finding": "readStudioResearchProject读取Owner Project的Asset/PrivateOriginal/ReadUnit/MaterialEvidence并形成RESEARCH_LEAD材料；没有world.claim_revisions、claim_evidence_links、Entity/Relation或Provenance受控读取。knowledge-read与research-read API源码亦未包含ClaimRevision读取。"
+    },
+    "evidence_bridge": {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "finding": "当前evidence bridge提供bind/link Claim与Evidence的写入路径；没有面向Studio Owner/Project/Task的ClaimRevision/Evidence读取投影。"
+    },
+    "gate_state": {
+      "path": "apps/web/lib/studio-ugates.ts",
+      "blob_sha": "de9446ae0fbf045981122188c72015a0016f0131",
+      "finding": "UGateInputs仅有directionAdopted/directionReturned；U2状态由directionAdopted决定confirmed。StudioWorkbench把directionAdopted设为adoptedPlanId!==null；directionReturned仅是本地React状态。"
+    },
+    "gate_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "U2 gate展示的adoptedPlanId来自DirectorPlan A/B选择。取消比较只调用setDirectionReturned(true)，没有服务端I09事件；“返回研究补证”按钮只切换stage。由此DirectorPlan导演选择被用于显示U2已确认，但它不能替代I09认识方向选择。"
+    },
+    "director_plan": {
+      "path": "apps/web/app/api/studio/director-plans/[id]/select/route.ts",
+      "blob_sha": "a3e239b041c51a6e2092355c9b728da6484f4293",
+      "finding": "DirectorPlan A/B选择是另一条真实服务端链：校验A/B、guardRoute、可选Delegation Grant，选择后读回比较selected/beats/研究快照及Project/Delegation/Root绑定并返回。它只证明导演方向选择；没有ClaimRevision IDs/Evidence snapshot/认识理由/I09 event，不能当I09回执。"
+    },
+    "director_service": {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843",
+      "finding": "selectDirectorPlan更新public.director_plans.selected与beats；这是DirectorPlan自身状态，不是Claim/认识选择真源。"
+    },
+    "claim_schema": {
+      "migrations": [
+        "supabase/migrations/20261107240000_mab_m5_claim_revision_artifact_read_policy.sql",
+        "supabase/migrations/20261114210000_mab_m5_claim_revision_artifact_revision.sql",
+        "supabase/migrations/20261122190000_artifact_revision_claim_revision.sql"
+      ],
+      "blobs": [
+        "f6ff17b87fee075522b48a38046b59504aadc52d",
+        "68610fcf5667686c292cd1f5a73330f7377b7fac",
+        "7d099590ef74e2c91eedbf3d274814202005859d"
+      ],
+      "finding": "既有world.claim_revisions/claim_evidence_links与Artifact映射、W07受约束私有候选写入路径存在；Gate Authority/机器Signer读取策略不等于Studio Owner/Project读取授权。W07写入不是通用Claim读取API。"
+    }
+  },
+  "tests": {
+    "ugate_unit": {
+      "path": "tests/unit/stc03-studio-ugates.test.ts",
+      "blob_sha": "e788879206b24a4b38b0a6e0c440c3754e14085c",
+      "finding": "测试明确以directionAdopted=true判定U2 confirmed；没有独立I09 Claim/Evidence选择输入。源码未在本轮执行。"
+    },
+    "research_read_unit": {
+      "path": "tests/unit/studio-research-read.test.ts",
+      "blob_sha": "83e5604ba0b0ea06ce0b097c6501614eff83018a",
+      "finding": "测试覆盖Project Asset/Original/ReadUnit/MaterialEvidence读取，不覆盖ClaimRevision/Evidence图读取。源码未在本轮执行。"
+    },
+    "runtime": "NOT_RUN",
+    "owner_browser": "NOT_RUN",
+    "production": "NOT_RECHECKED"
+  },
+  "historical_production_boundary": "WP-G1-09第三阶段AI复核记录2026-12-21曾只读观察到mohen_app_runtime无world Claim/Evidence SELECT、97条ClaimRevision与7条Evidence links；该数据是历史快照，不是本轮生产查询，不能冒充当前生产状态。",
+  "verification_limits": {
+    "production": "NOT_RECHECKED; current RLS/GRANT/Claim rows/qualification remain NOT_VERIFIED",
+    "browser": "No real Owner flow from Claim overview → evidence comparison → I09 choose/defer/return → refresh restore → upstream invalidation was run.",
+    "scope": "Read-only current-main audit; no code, schema, migration, permission or production data changed."
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "V1.73 §3.3 M5-03; §11.5.11.3 C; §13.6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "V1.1 rows STD-I01/I05/I09; WP-G1-09 mapping; distinction from WP-G1-02"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "d0e4119a021c6508d7b1dec443885b7210e27708",
+      "locator": "§1—§9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_10跨包影响核验与本阶段准出补充报告_20261220_V0.1.md",
+      "blob_sha": "8e7d56a7944a32b6c36d1bf2bb569260d1121256",
+      "locator": "§2.1—§2.4; DirectorPlan/I09 separation; WorkRevision precise refs"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-09_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "0371afdf9bc88ba7156064ea5de141551021127",
+      "locator": "§1—§7; historical production snapshot only"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "STD-I09 direct/context edges"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "locator": "recognition stage; NOT_CONNECTED; U2 state derived from adoptedPlanId"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "locator": "Owner Project material read; no ClaimRevision read"
+    },
+    {
+      "path": "apps/web/lib/studio-ugates.ts",
+      "blob_sha": "de9446ae0fbf045981122188c72015a0016f0131",
+      "locator": "UGateInputs and deriveUGates U2"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/[id]/select/route.ts",
+      "blob_sha": "a3e239b041c51a6e2092355c9b728da6484f4293",
+      "locator": "DirectorPlan A/B select readback only"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843",
+      "locator": "selectDirectorPlan updates selected/beats"
+    },
+    {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "locator": "Claim-Evidence write bridge, no Studio read projection"
+    },
+    {
+      "path": "tests/unit/stc03-studio-ugates.test.ts",
+      "blob_sha": "e788879206b24a4b38b0a6e0c440c3754e14085c",
+      "locator": "U2 unit test binds directionAdopted to confirmed"
+    },
+    {
+      "path": "tests/unit/studio-research-read.test.ts",
+      "blob_sha": "83e5604ba0b0ea06ce0b097c6501614eff83018a",
+      "locator": "Asset/Original/ReadUnit/MaterialEvidence only"
+    }
+  ]
+}

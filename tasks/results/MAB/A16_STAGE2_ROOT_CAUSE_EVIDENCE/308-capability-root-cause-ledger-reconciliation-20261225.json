@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "5953a914b333a2e9d584645a2a779223a3a7d224",
+  "source_head": "aac9d3ca7dbe76e71126201c229885c18abbbe48",
   "purpose": "将A16此前118/308根因裁定进度恢复为可逐ID核验的唯一底表，避免凭数字跳过或重复审计。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 80,
+    "remaining_capabilities": 79,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -85,10 +85,10 @@
       "STD-010"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 110,
-    "total_adjudicated_count_reported": 228,
-    "total_adjudicated_with_retrievable_detailed_decision": 219,
-    "next_capability_id": "STD-I09"
+    "a16_new_root_cause_adjudications": 111,
+    "total_adjudicated_count_reported": 229,
+    "total_adjudicated_with_retrievable_detailed_decision": 220,
+    "next_capability_id": "STD-R15"
   },
   "rows": [
     {
@@ -6058,11 +6058,39 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整。STD域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_code_locator": "REPO_PATH_LOCATED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "E_STUDIO_CLAIM_RECOGNITION_READ_COMPARE_AND_I09_U2_RECEIPT_NOT_CONNECTED",
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I09-20261226.json",
+        "wp_owner": "WP-G1-09",
+        "direct_mapping_edges": [
+          "S-03",
+          "M5-03"
+        ],
+        "context_edges": [
+          "M5-02",
+          "M5-01"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03",
+          "M5-03"
+        ],
+        "context_dependency_ids": [
+          "M5-02",
+          "M5-01"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35"
+      }
     },
     {
       "order": 206,
@@ -7565,7 +7593,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "STD-I09",
     "STD-R15",
     "STD-R16",
     "ADM-013",
