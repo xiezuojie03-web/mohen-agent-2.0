@@ -153,3 +153,6 @@
 
 
 - **A16 ADM-004（2026-12-26，main `a83cd3dee773c9647525db0f4375226eadb3540f`）：** V1.119 §10.6.210；239/308（230详细、9待补叙述、69待裁定）。设计依据完整；作品提交/Reviewer裁决/发布撤回已有局部链路，OwnerReleaseConfirmation仅在政策明确保留Owner责任时触发，但独立服务/交互/持久化回执未接通；生产`owner_reviews`为0行，8条旧`work_publication_decisions`不能冒充Owner确认。直接Mapping A-03/C-04，依赖A-01/A-04；精确WP主责NOT_VERIFIED。下一ADM-009。证据`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json`。
+
+
+- **A16 ADM-009（2026-12-26，main `59226aa4`）：** V1.120 §10.6.211；240/308（231详细、9待补叙述、68待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。Admin公开目录列表与Operator发布/撤回API存在，但定时发布/下架历史视图未接数据源；Admin仍对`never_qualified`作品显示WATCH入口。Studio WATCH目录SQL未强制`consumer='watch'`，生产唯一Studio指针只有producer G5，却可能通过该路径进入WATCH；6条legacy指针均无WATCH G5。相关生产部署与当前main核对的五个文件Blob一致。直接Mapping A-01，依赖A-02/W-01；精确WP主责NOT_VERIFIED；真实Operator生产浏览器旅程HOLD。下一ADM-011。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-009-20261226.json`。
