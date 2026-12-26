@@ -1,0 +1,224 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "aaec012f3388dc97168921646ec00e598de5a222",
+  "capability": {
+    "id": "STD-R15",
+    "name": "研究暂停、继续和补证",
+    "user_outcome": "普通用户可以在安全检查点主动暂停/停止同一研究任务、理解系统HOLD与用户决定的区别、在条件满足后继续原任务；同时可将新增观察/证据材料以不可变AssetRevision精确绑定原ResearchTask/Checkpoint/Source/Version/Raw/Dependency，随后能在同一研究脉络中辨认补证前后状态和回执，而不覆盖旧材料或把观察笔记冒充合格证据。"
+  },
+  "verdict": "E_RESEARCH_PAUSE_STOP_AND_SUPPLEMENT_ASSET_REVISION_PARTIAL_WORKFLOW_NOT_END_TO_END",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E1_PAUSE_STOP_UI_AND_EVENT_TIMELINE_PARTIALLY_CONNECTED_BUT_ONLY_SYSTEM_HOLD_CHECKPOINTS_ACTIONABLE",
+    "E3_PAUSE_STOP_RECEIPT_MISSING_USER_REASON_AND_NO_ACTIVE_RUN_SAFE_CHECKPOINT_REQUEST",
+    "E3_SUPPLEMENT_ASSET_ORIGIN_TASK_SNAPSHOT_IS_CLIENT_GENERATED_AND_INCOMPLETE",
+    "E3_ASSET_REPOSITORY_DOES_NOT_VERIFY_ORIGIN_TASK_OWNER_PROJECT_BINDING",
+    "E3_SUPPLEMENT_REVISION_NOT_REINTEGRATED_INTO_ORIGINAL_RESEARCH_TASK_OR_BEFORE_AFTER_RESULT",
+    "E1_SUPPLEMENT_EVIDENCE_REFERENCE_ONLY_BINDS_ORIGINAL_AND_SOURCE_VERSION_NOT_RAW_READUNIT_LOCATOR",
+    "E5_NO_DEDICATED_PAUSE_STOP_OR_SUPPLEMENT_END_TO_END_TEST_EXECUTED"
+  ],
+  "design_review": {
+    "baseline": "B3 V1.73 §11.5.11.3 B, §11.5.11.4, §11.5.11.7 and WP-G1-04/WP-G1-07 finite contracts",
+    "conclusion": "设计完整。STD-R15必须按两个责任切片审计：暂停/继续由WP-G1-04复用ResearchTask/Checkpoint/Event/Receipt；补证AssetRevision由WP-G1-07复用AssetHead/Revision/Link/UseEvent与Task/Source真源。不得混成新任务系统、第二资产库或新增状态枚举；不自动退款、不删除历史、不把观察升级为证据资格。"
+  },
+  "mapping_trace": {
+    "direct": [
+      "S-03"
+    ],
+    "context": [
+      "S-02",
+      "G-05"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "S-03 owns Studio source/asset/research linkage; S-02 is the research task lifecycle context; G-05 is qualification/consumer boundary."
+  },
+  "wp_trace": {
+    "split_owner": [
+      {
+        "wp": "WP-G1-04",
+        "responsibility": "ResearchTask pause/stop/continue, user state, events and D00-D05 recovery",
+        "source": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob_sha": "cea5e8d4b07f5cc45c777df48eb0dc2d8505a50c",
+        "closeout": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04本阶段必做事项复核与第四批闭环报告_20261220_V0.1.md",
+        "closeout_blob_sha": "963cb840fbf7ffbc954746d1f75eaccb5b5292f3"
+      },
+      {
+        "wp": "WP-G1-07",
+        "responsibility": "supplement observation/evidence AssetRevision and original Task/Checkpoint snapshot binding",
+        "source": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob_sha": "226b915c9329a66500b023123dc4caa41438f922",
+        "closeout": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+        "closeout_blob_sha": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30"
+      }
+    ],
+    "finding": "正式能力映射明确拆分；不能把R15整体归给单一WP。两包READY_WITH_LIMITATIONS只代表施工依据准出。"
+  },
+  "implementation": {
+    "pause_stop": {
+      "paths": [
+        "apps/web/app/api/studio/research-tasks/[id]/pause/route.ts",
+        "apps/web/app/api/studio/research-tasks/[id]/stop/route.ts"
+      ],
+      "blobs": [
+        "251230b5a3f61d000e8f085909f07385bf05efb8",
+        "f9e47a08aebf2d835896b8a8a170a89ab6b4ab0e"
+      ],
+      "finding": "当前main已有Owner-only pause/stop API；服务端setResearchTaskUserState写checkpoint.userState/userStateAt/userStateBy并追加user_paused/user_stopped事件，CAS、幂等；STOPPED为不可续跑终态。旧报告“无暂停/停止入口”已过时。"
+    },
+    "pause_limit": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "UI只在currentResearch.status==='hold'时显示暂停/停止按钮；运行中的ResearchTask不能提交“到下一个安全Checkpoint暂停/停止”的请求。Route/service也只接受status=hold。API无reason字段，事件只有Actor/状态/时间/previous state/terminal，无用户暂停/停止原因。"
+    },
+    "resume": {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+      "finding": "resumeResearchTask绑定Owner、Checkpoint、预算、Receipt、CAS；STOPPED拒绝恢复；PAUSED续跑时清除用户暂停标记并追加resumed事件。只支持原合同允许的HOLD恢复，未知执行先对账。"
+    },
+    "event_timeline": {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c",
+      "finding": "事件API按Owner/ACTIVE Project范围读取；Studio真实ResearchEvent时间线已接入，并随taskId/status/userState变化重读。旧报告“Studio未消费Events API”已过时。"
+    },
+    "asset_api": {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "finding": "当前POST已透传origin_task_id与origin_task_snapshot；旧报告“Route未透传”已过时。"
+    },
+    "asset_builder": {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1",
+      "finding": "用户可保存reading_note/evidence_note；source refs仅private_original与source_version@SHA；originTaskSnapshot由客户端构造，内容仅schema/task_id/project_id/status，不含精确Checkpoint/Prompt/Gap/来源/证据快照或hash。没有RawItem/ReadUnit/Locator精确锚点。"
+    },
+    "asset_repository": {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "finding": "saveRevision只对originTaskId做UUID校验、对originTaskSnapshot做JSON对象校验；验证Studio Project ACTIVE、Source/Dependency refs可解析及CAS/幂等，但没有查询public.research_tasks校验Task Owner/Project/ACTIVE状态或Checkpoint快照与传入snapshot一致。"
+    },
+    "reintegration": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "submitObservationEdit保存AssetRevision后仅刷新Asset列表并展示Revision回执；没有向原ResearchTask追加补证事件、把新Revision引用写回原Checkpoint/材料集，或触发原Task重评/补证前后对照。appendResearchMessage仅对done Task提交新问题并重新runResearch，不接受AssetRevision引用，不能替代补证接续。"
+    },
+    "data_boundary": {
+      "finding": "ResearchTask/Checkpoint/Event/Receipt及13类Asset/Revision/Link/UseEvent真源存在；未新增Schema/Migration。当前保存的新AssetRevision属于UNASSESSED观察/证据笔记，不等于D00—D05或G0—G5资格通过。"
+    }
+  },
+  "tests": {
+    "observation_unit": {
+      "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+      "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab",
+      "finding": "测试只验证客户端构造的最小Task snapshot字段和POST透传，不验证服务器端Task/Owner/Project一致性或Checkpoint精确绑定；未执行。"
+    },
+    "asset_routes_unit": {
+      "path": "tests/unit/studio-asset-routes.test.ts",
+      "blob_sha": "a6c8a8c245fc1e349fec67868aae0e6042f1562d",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    "resume_unit": {
+      "path": "tests/unit/mab-hp08-research-resume.test.ts",
+      "blob_sha": "6770ad582560426950f7b1f7b1aa59a9546db765",
+      "finding": "覆盖resume预算/CAS/失败恢复，不覆盖pause/stop专门路由或用户原因回执；未执行。"
+    },
+    "resume_integration": {
+      "path": "tests/integration/research-resume.integration.ts",
+      "blob_sha": "748ebe6f7ea51050cb1456c151d74cd4b5e829d5",
+      "finding": "隔离DB恢复并发/Receipt失败测试源码存在；未执行。"
+    },
+    "runtime": "NOT_RUN",
+    "owner_browser": "NOT_RUN",
+    "production": "NOT_RECHECKED"
+  },
+  "verification_limits": {
+    "production": "Current production RLS/GRANT, Storage, task/asset rows and runtime event persistence not re-read.",
+    "browser": "No real Owner flow from active research→pause request→hold→resume/stop, or evidence supplement→refresh→same-task re-evaluation/before-after comparison was run.",
+    "scope": "Read-only current-main audit; no code, schema, migration, permissions or production data changed."
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "V1.73 §11.5.11.3 B; §11.5.11.4; §11.5.11.7"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "cea5e8d4b07f5cc45c777df48eb0dc2d8505a50c",
+      "locator": "§1—§7"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "226b915c9329a66500b023123dc4caa41438f922",
+      "locator": "§3—§6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "STD-R15 split cross-reference: G1-04 pause/continue, G1-07 supplement AssetRevision"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "STD-R15 direct/context edges"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+      "locator": "resumeResearchTask/setResearchTaskUserState/appendResearchMessage"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "locator": "pause/stop controls/events timeline/observation save"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc",
+      "locator": "origin_task_id/snapshot POST pass-through"
+    },
+    {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1",
+      "locator": "buildOriginTaskSnapshot/buildSourceRefs/buildObservationWriteRequest"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823",
+      "locator": "saveRevision originTask validation and persistence"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/pause/route.ts",
+      "blob_sha": "251230b5a3f61d000e8f085909f07385bf05efb8",
+      "locator": "Owner-only pause route"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/stop/route.ts",
+      "blob_sha": "f9e47a08aebf2d835896b8a8a170a89ab6b4ab0e",
+      "locator": "Owner-only stop route"
+    },
+    {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+      "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c",
+      "locator": "Owner-scoped ResearchEvent read"
+    },
+    {
+      "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+      "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab",
+      "locator": "client snapshot shape and route pass-through test source"
+    },
+    {
+      "path": "tests/unit/mab-hp08-research-resume.test.ts",
+      "blob_sha": "6770ad582560426950f7b1f7b1aa59a9546db765",
+      "locator": "resume unit test source, not run"
+    },
+    {
+      "path": "tests/integration/research-resume.integration.ts",
+      "blob_sha": "748ebe6f7ea51050cb1456c151d74cd4b5e829d5",
+      "locator": "isolated DB resume integration source, not run"
+    }
+  ]
+}
