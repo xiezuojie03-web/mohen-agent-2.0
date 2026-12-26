@@ -1,0 +1,175 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-001",
+  "capability_name": "全局在场",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "00fc78d3bf5d5400cf87c93214f44870c9f0331c",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "DESIGN_COMPLETE_SINGLE_GLOBAL_HOST_PRESENT_BUT_STUDIO_ADMIN_ADAPTER_LIFECYCLE_STALE; SIX_WORKFACE_BROWSER_E2E_NOT_VERIFIED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_STUDIO_ADMIN_ADAPTER_REGISTRATION_NOT_CLEANED_UP_OR_REPLACED",
+    "E_GLOBAL_HOST_CONTEXT_CAN_RETAIN_STALE_PROJECT_REVISION_REFS_AFTER_ROUTE_REENTRY",
+    "E_E2E_COVERAGE_MISSES_ADMIN_PERSONAL_AND_REENTRY",
+    "E_CI_ONLY_LISTS_PLAYWRIGHT_SPECS_WITHOUT_BROWSER_EXECUTION"
+  ],
+  "design_review": {
+    "result": "COMPLETE_FOR_MOH-001_SCOPE",
+    "sources": [
+      "B3 V1.73 §11.2 and §13.6.1",
+      "C-06 Workface Adapter Contract V2",
+      "PDW-00 §9.2",
+      "R4 shell baseline"
+    ],
+    "findings": [
+      "One global Mohen host mounted once in root layout is defined.",
+      "Six workface IDs and path-to-surface mapping are defined: home, exp, studio, watch, personal, admin.",
+      "Each workface provides typed context, allowed actions, return anchor and task-state subscription through the adapter contract.",
+      "The host uses the current workface adapter; registration is local UI context, not an authority credential or event/receipt.",
+      "No design gap is asserted; defect is lifecycle of two adapters and incomplete browser verification."
+    ]
+  },
+  "source_findings": [
+    {
+      "id": "E-MOH001-01",
+      "layer": "FE",
+      "finding": "Root layout mounts one MohenHostProvider and one MohenHost. surfaceFromPathname maps /, /explore, /studio, /watch, /personal and /admin. All six workface components have adapter registrations."
+    },
+    {
+      "id": "E-MOH001-02",
+      "layer": "FE",
+      "finding": "Home, Explore, Watch and Personal unregister their adapter in effect cleanup. StudioWorkbench and AdminWorkbench register with registerWorkfaceAdapterIfAbsent inside useEffect(...,[]) but do not return unregister cleanup."
+    },
+    {
+      "id": "E-MOH001-03",
+      "layer": "FE",
+      "finding": "registerWorkfaceAdapterIfAbsent returns immediately when an adapter ID already exists; it does not replace the adapter. The registry is module-scoped and survives client route transitions. Re-entering Studio/Admin therefore leaves the first component instance's adapter closures registered; their refs can retain previous Project/WorkRevision or Admin task/workspace context."
+    },
+    {
+      "id": "E-MOH001-04",
+      "layer": "FE",
+      "finding": "MohenHostProvider resolves activeAdapter from the registry and activeContext from activeAdapter.getContext(); submitUserInput uses activeContext when constructing the live task context/ContextEnvelope. A stale Studio adapter can pass stale project/revision references into the host context. This is a context integrity defect; no cross-Owner authorization bypass or production write is established."
+    },
+    {
+      "id": "E-MOH001-05",
+      "layer": "TEST/CI",
+      "finding": "STC-01 SHELL_ROUTES covers only /, /explore, /studio, /watch and /about. It does not assert the host on /personal or /admin and has no route re-entry/context freshness test. Separate Personal/Admin checks do not assert the global host. CI runs Playwright --list only, not a browser."
+    }
+  ],
+  "scope_exclusions": [
+    "This capability adjudicates global host presence and workface context adapter lifecycle only.",
+    "Live Agent Runtime/provider completion is not a MOH-001 requirement; the current E2E spec explicitly expects an honest offline/unsent state and no /api/mohen request. Do not classify that separate runtime boundary as a MOH-001 defect.",
+    "No backend/data defect is asserted; the confirmed defect is client-side adapter lifecycle and test coverage."
+  ],
+  "implementation_state": {
+    "root_layout": "CONFIRMED_SINGLE_INSTANCE",
+    "host_component": "CONFIRMED_GLOBAL_RENDER",
+    "surface_path_mapping": [
+      "home:/",
+      "exp:/explore",
+      "studio:/studio",
+      "watch:/watch",
+      "personal:/personal",
+      "admin:/admin"
+    ],
+    "workface_adapter_registrations": {
+      "home": "REGISTER_AND_CLEANUP",
+      "exp": "REGISTER_AND_CLEANUP",
+      "studio": "REGISTER_IF_ABSENT_NO_CLEANUP",
+      "watch": "REGISTER_IF_ABSENT_AND_CLEANUP",
+      "personal": "REGISTER_IF_ABSENT_AND_CLEANUP",
+      "admin": "REGISTER_IF_ABSENT_NO_CLEANUP"
+    },
+    "registry_semantics": "registerWorkfaceAdapterIfAbsent returns if registry already has id; no replacement. unregisterWorkfaceAdapter deletes id and notifies subscribers.",
+    "context_consumption": "MohenHostProvider.activeContext reads activeAdapter.getContext(); submitUserInput uses activeContext for the live task context and ContextEnvelope."
+  },
+  "test_and_ci": {
+    "e2e_spec": "tests/e2e/stc01-global-shell.spec.ts",
+    "shell_routes": [
+      "/",
+      "/explore",
+      "/studio",
+      "/watch",
+      "/about"
+    ],
+    "missing_presence_routes": [
+      "/personal",
+      "/admin"
+    ],
+    "missing_reentry_cases": [
+      "Studio unmount/re-enter with changed Project/WorkRevision",
+      "Admin unmount/re-enter with changed task/workspace",
+      "cross-workface route transition and registry cleanup"
+    ],
+    "ci_step": "pnpm exec playwright test --config=playwright.mab.config.ts --list",
+    "ci_result": "SPEC_LIST_ONLY; no browser or HTTP acceptance execution."
+  },
+  "mapping_reconciliation": {
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "G-04"
+    ],
+    "context_or_dependency_edges": [
+      "G-05"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "source_evidence": {
+    "code_locations": [
+      "apps/web/app/layout.tsx:20-60",
+      "apps/web/app/components/MohenHost.tsx:1-110",
+      "apps/web/app/lib/mohen/host-context.tsx:1-90,215-330,451-575",
+      "apps/web/app/lib/mohen/adapter-contract.ts:35-110",
+      "apps/web/app/components/HomeDiscoveryStage.tsx:245-355",
+      "apps/web/app/explore/ExploreWorkbench.tsx:350-440",
+      "apps/web/app/studio/StudioWorkbench.tsx:350-390",
+      "apps/web/app/watch/WatchGallery.tsx:120-175",
+      "apps/web/app/personal/PersonalSpaceWorkbench.tsx:330-375",
+      "apps/web/app/admin/AdminWorkbench.tsx:125-170"
+    ],
+    "test_ci_locations": [
+      "tests/e2e/stc01-global-shell.spec.ts:1-240",
+      "CI Playwright isolated specifications parse step"
+    ],
+    "design_locations": [
+      "B3 V1.73 §11.2 and §13.6.1",
+      "C-06 Workface Adapter Contract V2",
+      "PDW-00 §9.2",
+      "R4 shell baseline"
+    ]
+  },
+  "user_journey_impact": [
+    "The global seal is source-mounted on every route, but after leaving and re-entering Studio/Admin the host can still read the first adapter instance's context.",
+    "A user can therefore see or submit a stale Project/WorkRevision context in the global host after a route re-entry; service-side authorization remains authoritative, and no unauthorized write is proven.",
+    "Automated browser checks do not cover the global host on Personal/Admin or the stale-context re-entry path, and CI does not run a browser."
+  ],
+  "disposition": {
+    "design": "INHERIT_COMPLETE; no new global-host design required.",
+    "engineering": "B-line targeted fix: give all six adapters explicit lifecycle cleanup or safe replace/update semantics; prevent stale closure retention; add browser assertions for host uniqueness and current context across all six workfaces and route re-entry.",
+    "acceptance": [
+      "Exactly one .mohen-host__seal and one host panel instance on all six workfaces.",
+      "Each adapter is registered on mount and removed/replaced on unmount; re-entry always reads the current component refs/context.",
+      "Switching Studio Project/WorkRevision and Admin task/workspace then leaving/re-entering never exposes old refs.",
+      "No stale adapter remains after route transition; registry count and activeSurface match current route.",
+      "Playwright runs in a real browser for all six routes and route re-entry; CI result is an actual execution, not --list parsing.",
+      "Live runtime remains separately governed; offline/unsent states remain honest."
+    ],
+    "constraints": [
+      "No new backend endpoint or persistence for this capability.",
+      "No authorization derived from adapter context; server revalidates identity/Owner/Project.",
+      "Do not claim Live Agent Runtime completion from global entry presence."
+    ]
+  },
+  "limitations": [
+    "No real browser execution was performed in this A16 turn.",
+    "CI only runs Playwright --list; no actual browser E2E evidence.",
+    "No WP unique owner is established; retain NOT_VERIFIED.",
+    "No production-side data is applicable to this FE-only capability."
+  ],
+  "next_capability": "MOH-003"
+}
