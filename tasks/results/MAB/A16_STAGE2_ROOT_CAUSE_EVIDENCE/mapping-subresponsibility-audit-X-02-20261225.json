@@ -396,5 +396,17 @@
       "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json"
     ],
     "updated_crosswalk_sha": "e41c1826a3d7a014e3e205d80979fb4bffc698ee"
+  },
+  "a16_v188_capability_followon": {
+    "audited_head": "52012b85393188130df05808d894287d5e9b7d36",
+    "note": "EXP016 direct X02/WP-G5-02; transient multi-level state incomplete, EXP015 related dependency no direct. EXP017/019 G04 stable Host under WP-G5-02, persisted state not closed.",
+    "evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-015-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-016-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-017-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-018-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-019-20261226.json"
+    ],
+    "crosswalk_blob": "74f41fc4c9038973331c192052d480e37c185228"
   }
 }

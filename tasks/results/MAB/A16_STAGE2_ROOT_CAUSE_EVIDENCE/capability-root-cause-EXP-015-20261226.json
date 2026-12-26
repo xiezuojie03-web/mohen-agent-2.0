@@ -1,0 +1,140 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "EXP-015",
+  "capability_name": "证据面板状态控制",
+  "audited_at": "2026-12-26",
+  "source_head": "52012b85393188130df05808d894287d5e9b7d36",
+  "verdict": "RELATED_DRAWER_UI_PRESENT; CAPABILITY_LEVEL_FORMAL_MAPPING_AND_WP_UNVERIFIED; HOLD_RETAINED",
+  "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED; RELATED_LOCAL_FE_FACT",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; prior authorization retained",
+  "user_behavior": "用户在EXP舞台主动查看当前焦点的依据与原件，按需打开、关闭，关闭后仍保持舞台/路径，证据随合法焦点同步。",
+  "design_basis": "B3 §11.4.2证据抽屉默认关闭、按需展开、Focus变化同步、关闭保留舞台/路径；§11.4.9及EXP规范定义来源/Revision/权利；一般合同明确。但第37批和G5现行范围§3.2将本能力列为第7类缺能力ID级直接证据、精确条款、可核Mapping且不入WP，不能只用一般UI合同强判独立D/E或擅自派工。撤回先前X-01直接关系推定。",
+  "wp_mapping": {
+    "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+    "direct_formal40_mapping_ids": [],
+    "context_dependency_ids": [
+      "X-01",
+      "G-04",
+      "X-02"
+    ]
+  },
+  "engineering": [
+    "ExploreWorkbench L115 evidenceOpen默认false，ExplorePresentation aria-controls/aria-expanded、独立抽屉 role=dialog/aria-modal=false、显隐开关和Escape路径；本地操作存在，非持久化。",
+    "组件关闭后未见显式焦点回归到触发按钮，键盘焦点恢复需实测；不因静态观察宣称所有浏览器均失败。Live证据内容依赖未核验证据与合格对象焦点，不能将Demo/静态抽屉当正式来源核验。"
+  ],
+  "production": {
+    "current_deploy": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "exact_source_comparison": [
+      {
+        "path": "apps/web/app/explore/ExplorePresentation.tsx",
+        "main": "5dc40dfcc6592f93a6bce062365be307aa9a81f7",
+        "deployed": "5dc40dfcc6592f93a6bce062365be307aa9a81f7",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/preferences.ts",
+        "main": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+        "deployed": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/five-ui.css",
+        "main": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "deployed": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore.css",
+        "main": "6402c7f31c5a9f221525da2365504148fcfce5be",
+        "deployed": "6402c7f31c5a9f221525da2365504148fcfce5be",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/host-state.ts",
+        "main": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+        "deployed": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/layout.tsx",
+        "main": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "deployed": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "match": true
+      }
+    ],
+    "historical": "Batch15历史生产18/18仅会话元数据/Owner守卫；原JSON明确EXP-016/017/019仅本地状态/SPA，无跨刷新/设备偏好存储。Batch04六面唯一Host、EXP shell hostCount=1/hasSecondChat=0，缺本人项目时诚实拒绝，不证明布局尺寸/可访问性/跨刷新；Batch14浏览器真实EXP降级显示与无虚假几何。 未发现EXP-015能力ID级独立生产显隐、焦点同步验收或跨刷新证据。",
+    "new_browser_run": false,
+    "new_sql": false,
+    "new_write": false
+  },
+  "history": "第37批KEEP_UNVERIFIED_NO_NEW_TASK/HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING/KEEP_G229_G_HOLD；沿第7类保留，无独立A/B/C施工授权。",
+  "D_E": {
+    "design": "B3 §11.4.2证据抽屉默认关闭、按需展开、Focus变化同步、关闭保留舞台/路径；§11.4.9及EXP规范定义来源/Revision/权利；一般合同明确。但第37批和G5现行范围§3.2将本能力列为第7类缺能力ID级直接证据、精确条款、可核Mapping且不入WP，不能只用一般UI合同强判独立D/E或擅自派工。撤回先前X-01直接关系推定。",
+    "engineering": [
+      "ExploreWorkbench L115 evidenceOpen默认false，ExplorePresentation aria-controls/aria-expanded、独立抽屉 role=dialog/aria-modal=false、显隐开关和Escape路径；本地操作存在，非持久化。",
+      "组件关闭后未见显式焦点回归到触发按钮，键盘焦点恢复需实测；不因静态观察宣称所有浏览器均失败。Live证据内容依赖未核验证据与合格对象焦点，不能将Demo/静态抽屉当正式来源核验。"
+    ],
+    "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "c234e1f1eb65411046e30eec92d9c6ec79a8ac75"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十七批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "3034ffeb93fcf077329a983751b900fb836df8b5"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-01-20261225.json",
+      "blob_sha": "83d5bd26f9c4894985af4cdcaf89073adbecb3de"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-02-20261225.json",
+      "blob_sha": "11a4191efa6ad6b9c1f12766432a0c7b207b0196"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-04-20261225.json",
+      "blob_sha": "6881b8c5c04f5b4ba2a5fbc846afdca243d8812e"
+    },
+    {
+      "path": "apps/web/app/explore.css",
+      "blob_sha": "6402c7f31c5a9f221525da2365504148fcfce5be"
+    }
+  ],
+  "limitations": [
+    "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+    "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+  ],
+  "closure": "Detailed adjudication recorded, not final acceptance."
+}

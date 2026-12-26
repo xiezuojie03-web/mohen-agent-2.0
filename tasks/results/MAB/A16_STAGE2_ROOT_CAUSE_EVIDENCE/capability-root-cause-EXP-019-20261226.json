@@ -1,0 +1,156 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "EXP-019",
+  "capability_name": "用户布局偏好保持",
+  "audited_at": "2026-12-26",
+  "source_head": "52012b85393188130df05808d894287d5e9b7d36",
+  "verdict": "UI_PREFERENCES_LOGICAL_CONTRACT_PRESENT; SPA_STATE_PARTIAL; DISTINCT_LAYOUT_PREFERENCE_PERSISTENCE_AND_RESTORE_ABSENT",
+  "root_cause_type": "E_LAYOUT_PREFERENCE_PERSISTENCE_RESTORE_GAP; EXISTING_HOLD; SHARED_HOST_DEPENDENCY",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; prior authorization retained",
+  "user_behavior": "用户调整墨痕停靠/显隐/尺寸/位置后，在追问、回退和体验快照恢复时仍保留最新偏好，语义状态恢复不能覆盖用户最新Layout。",
+  "design_basis": "EXPERIENCE_CONTRACT §2明确uiPreferences四字段独立于语义状态，历史快照恢复保留用户最新UI偏好；B3-CL-HOST-001与WP-G5-02 EXP019只准现有Root SPA状态继承，持久化专业边界HOLD。现有逻辑设计与D/E范围足以判定执行缺口，但未授权新增偏好真源；独立完整API/persistence/restore专业合同是否充分仍待授权限定，不把无实现当新设计缺项。",
+  "wp_mapping": {
+    "primary_wp": "WP-G5-02",
+    "direct_formal40_mapping_ids": [
+      "G-04"
+    ],
+    "context_dependency_ids": [
+      "G-06"
+    ]
+  },
+  "engineering": [
+    "Host context useState(open=false,presentation=overlay,dockWidth=400)，root provider跨SPA可保留，页面抽屉local state；无跨刷新/设备layout保存与读取。窄屏效应将presentation设overlay，用户手动docked后userPresentationRef仍true，恢复宽屏是否恢复偏好未验，静态有条件覆盖风险；不得视为已通过。",
+    "personal.account_preferences及Host preferences.ts只读audioMuted/proactiveHintsEnabled/promptTypes/rowVersion等，非dock/visibility/size/position；不能把已实现账号提示偏好冒充EXP布局偏好；禁止第二真源。"
+  ],
+  "production": {
+    "current_deploy": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "exact_source_comparison": [
+      {
+        "path": "apps/web/app/explore/ExplorePresentation.tsx",
+        "main": "5dc40dfcc6592f93a6bce062365be307aa9a81f7",
+        "deployed": "5dc40dfcc6592f93a6bce062365be307aa9a81f7",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/preferences.ts",
+        "main": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+        "deployed": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/five-ui.css",
+        "main": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "deployed": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore.css",
+        "main": "6402c7f31c5a9f221525da2365504148fcfce5be",
+        "deployed": "6402c7f31c5a9f221525da2365504148fcfce5be",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/host-state.ts",
+        "main": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+        "deployed": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/layout.tsx",
+        "main": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "deployed": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "match": true
+      }
+    ],
+    "historical": "Batch15历史生产18/18仅会话元数据/Owner守卫；原JSON明确EXP-016/017/019仅本地状态/SPA，无跨刷新/设备偏好存储。Batch04六面唯一Host、EXP shell hostCount=1/hasSecondChat=0，缺本人项目时诚实拒绝，不证明布局尺寸/可访问性/跨刷新；Batch14浏览器真实EXP降级显示与无虚假几何。 Batch10生产preferences GET 200只证账号提示偏好读取、未修改数据，无布局持久化。",
+    "new_browser_run": false,
+    "new_sql": false,
+    "new_write": false
+  },
+  "history": "第41批PARTIAL_ADMIT_B_EXISTING_ROOT_HOST_PREFERENCE_RETENTION_ONLY/HOLD_CROSS_REFRESH_USER_UI_PREFERENCE_PERSISTENCE；G229及专业持久化授权保持。",
+  "D_E": {
+    "design": "EXPERIENCE_CONTRACT §2明确uiPreferences四字段独立于语义状态，历史快照恢复保留用户最新UI偏好；B3-CL-HOST-001与WP-G5-02 EXP019只准现有Root SPA状态继承，持久化专业边界HOLD。现有逻辑设计与D/E范围足以判定执行缺口，但未授权新增偏好真源；独立完整API/persistence/restore专业合同是否充分仍待授权限定，不把无实现当新设计缺项。",
+    "engineering": [
+      "Host context useState(open=false,presentation=overlay,dockWidth=400)，root provider跨SPA可保留，页面抽屉local state；无跨刷新/设备layout保存与读取。窄屏效应将presentation设overlay，用户手动docked后userPresentationRef仍true，恢复宽屏是否恢复偏好未验，静态有条件覆盖风险；不得视为已通过。",
+      "personal.account_preferences及Host preferences.ts只读audioMuted/proactiveHintsEnabled/promptTypes/rowVersion等，非dock/visibility/size/position；不能把已实现账号提示偏好冒充EXP布局偏好；禁止第二真源。"
+    ],
+    "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "c234e1f1eb65411046e30eec92d9c6ec79a8ac75"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第四十一批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "da8da6f5283a7679619c9121c68b1fa9a8128d2b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-04-20261225.json",
+      "blob_sha": "6881b8c5c04f5b4ba2a5fbc846afdca243d8812e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-06-20261225.json",
+      "blob_sha": "962def5925a8cdf671fe4f70903f748e0cc00a8b"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/preferences.ts",
+      "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json",
+      "blob_sha": "f47c4be3c5740eba7624eadab2229beb234418ef"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-state.ts",
+      "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+    }
+  ],
+  "limitations": [
+    "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+    "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+  ],
+  "closure": "Detailed adjudication recorded, not final acceptance."
+}

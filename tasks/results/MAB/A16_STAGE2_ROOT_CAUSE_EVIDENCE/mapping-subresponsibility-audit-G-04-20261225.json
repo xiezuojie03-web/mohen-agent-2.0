@@ -306,5 +306,17 @@
     "production_database": "No new direct DB query; uses stored production evidence."
   },
   "verdict": "LIVE_M5_HOST_TASK_INTEGRATION_PRODUCTION_VERIFIED_FOR_STUDIO_WITH_SIX_SURFACE_CONTEXT_AND_REFUSAL_BOUNDARIES; EXP019_LAYOUT_PERSISTENCE_AND_MOH016_LIVE_HINTS_MISSING; G05_ENVELOPE_HANDOFF_AND_CROSS_SURFACE_CREATION_NOT_YET_VERIFIED",
-  "next": "Continue G-05 sub-responsibility audit; recheck live reconnect anomaly and events denial cache header under G-05/route ownership; map G-04 capabilities and WP scope."
+  "next": "Continue G-05 sub-responsibility audit; recheck live reconnect anomaly and events denial cache header under G-05/route ownership; map G-04 capabilities and WP scope.",
+  "a16_v188_capability_followon": {
+    "audited_head": "52012b85393188130df05808d894287d5e9b7d36",
+    "note": "EXP017/019 explicit WP-G5-02 EXP-side scope; G04 direct Host contract; local SPA layout only, no layout persistence; no new Host.",
+    "evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-015-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-016-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-017-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-018-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-019-20261226.json"
+    ],
+    "crosswalk_blob": "74f41fc4c9038973331c192052d480e37c185228"
+  }
 }

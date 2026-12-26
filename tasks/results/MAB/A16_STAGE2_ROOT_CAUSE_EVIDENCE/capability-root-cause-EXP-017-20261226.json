@@ -1,0 +1,164 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "EXP-017",
+  "capability_name": "双组件独立布局",
+  "audited_at": "2026-12-26",
+  "source_head": "52012b85393188130df05808d894287d5e9b7d36",
+  "verdict": "CORE_UNIQUE_HOST_DOCK_OVERLAY_AND_REFLOW_IMPLEMENTED; RESPONSIVE_GEOMETRY_ACCEPTANCE_NOT_VERIFIED; PREFERENCE_PERSISTENCE_SEPARATE",
+  "root_cause_type": "HISTORICAL_E_CORE_PARTIALLY_CORRECTED; E_VALIDATION_LIMIT; SHARED_EXP019_HOLD",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; prior authorization retained",
+  "user_behavior": "用户可保持视觉舞台主体，同时按需唤起全局墨痕、桌面停靠并列或浮层；各自布局独立，不生成第二Agent或固定三栏。",
+  "design_basis": "B3-CL-HOST-001、§11.4.2/8、§11.10及WP-G5-02 EXP017明确唯一Host、独立状态轴、尺寸320–520、默认400、窄屏覆盖、六宽度验收；G-04为唯一Host合同直接边，EXP侧唯一明确WP-G5-02，不将WP-G4-04误作EXP-017直接范围或新Mapping；无新D。",
+  "wp_mapping": {
+    "primary_wp": "WP-G5-02",
+    "direct_formal40_mapping_ids": [
+      "G-04"
+    ],
+    "context_dependency_ids": [
+      "X-02"
+    ]
+  },
+  "engineering": [
+    "RootLayout单MohenHost provider/instance；host-context openPanel默认宽视口并列（用户手动选择后优先）、useState width400/320–520 clamp、>=1100且适用surface/open，窄屏转overlay，body dock状态和CSS margin-right让位；G04独立任务与面板状态。",
+    "证据和路径为独立辅助抽屉而非第二Agent。两抽屉固定右侧且z-index50/55，和dock Host右侧可能覆盖交互；仅静态布局风险，不声称已复现遮挡。六宽度/同时打开/焦点返回实际几何验收仍缺，布局持久化另归EXP019。"
+  ],
+  "production": {
+    "current_deploy": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "exact_source_comparison": [
+      {
+        "path": "apps/web/app/explore/ExplorePresentation.tsx",
+        "main": "5dc40dfcc6592f93a6bce062365be307aa9a81f7",
+        "deployed": "5dc40dfcc6592f93a6bce062365be307aa9a81f7",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/preferences.ts",
+        "main": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+        "deployed": "30e11039f1ca559f53049ef5efd67217556b3bf0",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/five-ui.css",
+        "main": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "deployed": "3e9ac91492be00c5493b9d4a6f0b0353db553c07",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore.css",
+        "main": "6402c7f31c5a9f221525da2365504148fcfce5be",
+        "deployed": "6402c7f31c5a9f221525da2365504148fcfce5be",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/lib/mohen/host-state.ts",
+        "main": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+        "deployed": "048c167eeab815a7aea884a4a2d3e48ce0caea3e",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/layout.tsx",
+        "main": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "deployed": "0461e4d696323d2177c0bdd64f49b6aba4672880",
+        "match": true
+      }
+    ],
+    "historical": "Batch15历史生产18/18仅会话元数据/Owner守卫；原JSON明确EXP-016/017/019仅本地状态/SPA，无跨刷新/设备偏好存储。Batch04六面唯一Host、EXP shell hostCount=1/hasSecondChat=0，缺本人项目时诚实拒绝，不证明布局尺寸/可访问性/跨刷新；Batch14浏览器真实EXP降级显示与无虚假几何。 Batch04历史证明EXP唯一Host实际可见，不证明320—520调节、全部宽度、覆盖与恢复。",
+    "new_browser_run": false,
+    "new_sql": false,
+    "new_write": false
+  },
+  "history": "第39批有限B线仅现有Dock/Overlay/舞台让位FE验证；不新增拖拽/第二Host或用户持久化。G229/H12/HOLD不释放。",
+  "D_E": {
+    "design": "B3-CL-HOST-001、§11.4.2/8、§11.10及WP-G5-02 EXP017明确唯一Host、独立状态轴、尺寸320–520、默认400、窄屏覆盖、六宽度验收；G-04为唯一Host合同直接边，EXP侧唯一明确WP-G5-02，不将WP-G4-04误作EXP-017直接范围或新Mapping；无新D。",
+    "engineering": [
+      "RootLayout单MohenHost provider/instance；host-context openPanel默认宽视口并列（用户手动选择后优先）、useState width400/320–520 clamp、>=1100且适用surface/open，窄屏转overlay，body dock状态和CSS margin-right让位；G04独立任务与面板状态。",
+      "证据和路径为独立辅助抽屉而非第二Agent。两抽屉固定右侧且z-index50/55，和dock Host右侧可能覆盖交互；仅静态布局风险，不声称已复现遮挡。六宽度/同时打开/焦点返回实际几何验收仍缺，布局持久化另归EXP019。"
+    ],
+    "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G5_EXP对象空间Trail范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "eb6a99a603553397b13686176b39f2360f0e1b74"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "c234e1f1eb65411046e30eec92d9c6ec79a8ac75"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json",
+      "blob_sha": "0bfcfc8260220c49145497a096be8fc6684538b6"
+    },
+    {
+      "path": "apps/web/app/explore/ExplorePresentation.tsx",
+      "blob_sha": "5dc40dfcc6592f93a6bce062365be307aa9a81f7"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "specs/EXPERIENCE_CONTRACT.md",
+      "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十九批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "a4d07647a84242e3118952da8efde6fcec1677c0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-04-20261225.json",
+      "blob_sha": "6881b8c5c04f5b4ba2a5fbc846afdca243d8812e"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "apps/web/app/five-ui.css",
+      "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+    },
+    {
+      "path": "apps/web/app/explore.css",
+      "blob_sha": "6402c7f31c5a9f221525da2365504148fcfce5be"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-state.ts",
+      "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/preferences.ts",
+      "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+    },
+    {
+      "path": "tests/unit/mohen/host-state.test.ts",
+      "blob_sha": "92a11f85dba760177898f69a0399f5802c76dd8c"
+    }
+  ],
+  "limitations": [
+    "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+    "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+  ],
+  "closure": "Detailed adjudication recorded, not final acceptance."
+}

@@ -68,8 +68,8 @@
   "summary": {
     "capability_rows": 308,
     "unique_capability_ids": 308,
-    "current_relationship_decisions": 305,
-    "capabilities_with_at_least_one_direct_edge": 297,
+    "current_relationship_decisions": 304,
+    "capabilities_with_at_least_one_direct_edge": 296,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
@@ -83,13 +83,14 @@
     "not_verified_no_direct_edge": [
       "EXP-007",
       "EXP-008",
-      "EXP-003"
+      "EXP-003",
+      "EXP-015"
     ],
-    "direct_mapping_edges": 389,
-    "context_or_dependency_edges": 378,
+    "direct_mapping_edges": 388,
+    "context_or_dependency_edges": 381,
     "direct_edge_capability_distribution": {
-      "0": 11,
-      "1": 219,
+      "0": 12,
+      "1": 218,
       "2": 66,
       "3": 10,
       "4": 2
@@ -349,8 +350,6 @@
         "EXP-001",
         "EXP-002",
         "EXP-004",
-        "EXP-015",
-        "EXP-016",
         "EXP-018",
         "EXP-028",
         "EXP-030",
@@ -364,6 +363,8 @@
       ],
       "context_or_dependency_capability_ids": [
         "EXP-003",
+        "EXP-015",
+        "EXP-016",
         "EXP-009",
         "KNO-012",
         "KNO-016",
@@ -376,14 +377,15 @@
         "STD-R11",
         "STD-R14"
       ],
-      "direct_count": 15,
-      "context_or_dependency_count": 12,
+      "direct_count": 13,
+      "context_or_dependency_count": 14,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
       "mapping_id": "X-02",
       "title": "Candidate/Focus/Claim/Source/Trail/Branch/Transition/Checkpoint",
       "direct_capability_ids": [
+        "EXP-016",
         "EXP-020",
         "EXP-021",
         "EXP-022",
@@ -398,6 +400,7 @@
         "EXP-002",
         "EXP-003",
         "EXP-004",
+        "EXP-015",
         "EXP-017",
         "EXP-006",
         "EXP-010",
@@ -414,8 +417,8 @@
         "MOH-009",
         "XWK-004"
       ],
-      "direct_count": 8,
-      "context_or_dependency_count": 19,
+      "direct_count": 9,
+      "context_or_dependency_count": 20,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -1937,32 +1940,55 @@
     {
       "capability_id": "EXP-015",
       "capability_name": "证据面板状态控制",
-      "direct_edges": [
-        "X-01"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
-        "G-04"
+        "X-01",
+        "G-04",
+        "X-02"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "X-01 owns evidence panel state and fail-closed UNKNOWN; G-04 provides the shared Host surface. Capability-level design maturity remains evidence-insufficient.",
-      "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "status": "NOT_VERIFIED_DIRECT_EDGE_CLASS7_SCOPE",
+      "edge_kind": "UNRESOLVED_DIRECT_EDGE_CONTEXT_ONLY",
+      "basis": "G5 formal scope §3.2 class7 explicitly no verified capability Mapping/WP; B3 general evidence drawer requirements and current local component exist, but no ability-ID assignment. X-01/G-04/X-02 contextual leads.",
+      "candidate_mapping_ids": [
+        "X-01",
+        "G-04",
+        "X-02"
+      ],
+      "source": "V1.87 follow-on capability-level WP trace",
+      "previous_a16_tentative_relation": {
+        "direct_edges": [
+          "X-01"
+        ],
+        "context_or_dependency_edges": [
+          "G-04"
+        ],
+        "basis": "X-01 owns evidence panel state and fail-closed UNKNOWN; G-04 provides the shared Host surface. Capability-level design maturity remains evidence-insufficient."
+      }
     },
     {
       "capability_id": "EXP-016",
       "capability_name": "叙事面板状态控制",
       "direct_edges": [
-        "X-01"
+        "X-02"
       ],
       "context_or_dependency_edges": [
+        "X-01",
         "G-04"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
+      "status": "CURRENT_EDGE_RECONFIRMED_WP_SCOPE_CORRECTED",
       "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "X-01 owns EXP stage/panel state; G-04 provides Host presentation. Server-side recovery state remains unimplemented.",
+      "basis": "WP-G5-02 formal eight-capability scope owns EXP-016 panel/session state; X-02 and B3 §11.4.2/6, X-01 visual stage and G-04 Host dependencies; no duplicate direct.",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "V1.87 follow-on capability-level WP trace",
+      "previous_a16_tentative_relation": {
+        "direct_edges": [
+          "X-01"
+        ],
+        "context_or_dependency_edges": [
+          "G-04"
+        ],
+        "basis": "X-01 owns EXP stage/panel state; G-04 provides Host presentation. Server-side recovery state remains unimplemented."
+      }
     },
     {
       "capability_id": "EXP-017",
@@ -6079,19 +6105,18 @@
     "Every Mapping currently has at least one direct capability edge, but reverse coverage completeness still requires reading each Mapping responsibility in full and checking whether all sub-responsibilities, dependencies, failure paths and acceptance conditions are represented by the capability set.",
     "The crosswalk still requires multi-to-many edge review, overlap/conflict analysis, 40 WP traceability and current code/production evidence verification.",
     "2026-12-26 HOM-013/XWK-003 correction: C-07 exists as a directional contract in B3 §3.7 but not in the unique 40 Mapping registry §6.1. Both have no direct edge within the formal 40; C-06 is context only. 306/308 relationship decisions still hold; this is a confirmed formal-index coverage gap, not a 41st Mapping, not closure or re-audit of XWK-003.",
-    "2026-12-26 EXP-001/002/004 X-01 explicitly primary in formal WP-G5-01 and G5 §3.1; X-02/M5-02 dependency-only at this capability boundary. EXP-003 class7 G5 §3.2 explicitly no verified Mapping/WP; earlier M5-02 direct inferred edge withdrawn. Current verified relationship decisions 305/308, pending EXP-003/007/008; 40 fixed Mapping IDs unchanged."
+    "2026-12-26 EXP-001/002/004 X-01 explicitly primary in formal WP-G5-01 and G5 §3.1; X-02/M5-02 dependency-only at this capability boundary. EXP-003 class7 G5 §3.2 explicitly no verified Mapping/WP; earlier M5-02 direct inferred edge withdrawn. Current verified relationship decisions 305/308, pending EXP-003/007/008; 40 fixed Mapping IDs unchanged.",
+    "2026-12-26 EXP-015 class7 formal G5 §3.2 excludes verified direct Mapping/WP; prior X-01 inferred direct withdrawn. EXP-016 direct X-02/WP-G5-02 under formal eight-capability scope, X-01/G-04 dependency. EXP-017/019 G-04 shared Host stable clause and WP-G5-02 explicit EXP-side capability scope retained; no new Mapping. 304/308 relation decisions, pending EXP-003/007/008/015."
   ],
   "current_correction": {
-    "audited_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+    "audited_head": "52012b85393188130df05808d894287d5e9b7d36",
     "affected_ids": [
-      "EXP-001",
-      "EXP-002",
-      "EXP-003",
-      "EXP-004"
+      "EXP-015",
+      "EXP-016"
     ],
-    "wp": "WP-G5-01; EXP-003 no WP",
-    "previous_crosswalk_blob": "38e9654b80c8015ce889a24a34b74fd3dbb91bf1",
-    "reason": "Restore formal WP-G5-01 unique X-01 responsibility; remove unsupported EXP003 direct edge, retain history and evidence limits."
+    "wp": "WP-G5-02; EXP-015 none",
+    "previous_crosswalk_blob": "e41c1826a3d7a014e3e205d80979fb4bffc698ee",
+    "reason": "Preserve explicit class7 and formal WP scope."
   },
   "previous_current_correction": {
     "audited_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
@@ -6103,5 +6128,19 @@
     "wp": "WP-G4-03",
     "previous_crosswalk_blob": "0243b59de762c9ab84967d6bb4f266b90df5b646",
     "reason": "Restore explicit directional C-07 and distinguish it from C-06 technical Host. Preserve 40 fixed Mapping IDs; index defect for A18."
-  }
+  },
+  "prior_corrections": [
+    {
+      "audited_head": "6471e9597f01068f992deed05f0d4ac1fc655627",
+      "affected_ids": [
+        "EXP-001",
+        "EXP-002",
+        "EXP-003",
+        "EXP-004"
+      ],
+      "wp": "WP-G5-01; EXP-003 no WP",
+      "previous_crosswalk_blob": "38e9654b80c8015ce889a24a34b74fd3dbb91bf1",
+      "reason": "Restore formal WP-G5-01 unique X-01 responsibility; remove unsupported EXP003 direct edge, retain history and evidence limits."
+    }
+  ]
 }
