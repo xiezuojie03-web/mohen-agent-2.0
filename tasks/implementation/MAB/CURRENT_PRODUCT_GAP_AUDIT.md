@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.182
+状态版本：V1.183
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16持续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -12,9 +12,9 @@
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-**当前有效摘要：** 308项能力已核验（306项有可回读裁定、2项明确保留）；308×40双向结构一致（289项关系证实、19项明确保留）；40项Mapping首轮核验40/40、最终PASS 0/40；WP独立终核36/40、产品完整PASS 0/40；真实普通用户旅程未完成。最新§10.6.309完成WP-G3-02：Batch17生产39/39验证保存/恢复/CAS/幂等/结束/继续；但当前device_scope字符串模型与B3 scope_type/scope_ref不一致，WatchGallery所有设备固定default。WP-G3-02为PARTIAL_WITH_FINDINGS；下一WP-G6-04。
+**当前有效摘要：** 308项能力已核验（306项有可回读裁定、2项明确保留）；308×40双向结构一致（289项关系证实、19项明确保留）；40项Mapping首轮核验40/40、最终PASS 0/40；WP独立终核37/40、产品完整PASS 0/40；真实普通用户旅程未完成。最新§10.6.310完成WP-G6-04：JOURNEY/WATCH Personal Resume创建、持久化、目标端重核与SOURCE_INVALID恢复边界有生产/隔离证据；EXP/STUDIO按Checkpoint未就绪保持SOURCE_NOT_READY。WP-G6-04为PASS_WITH_LIMITATIONS；下一WP-G4-03。
 
-**当前断点纪律：** 不重做Batch-17已验证的进度保存、手动切章、CAS、幂等、END_SESSION和显式继续；保留device scope与B3不一致这一实质缺口。Batch-17第二张卡WP-G6-04继续。
+**当前断点纪律：** 不重做Batch-17已验证的Personal Resume创建/恢复、WATCH来源重核、失效不复活和Owner隔离；EXP/STUDIO继续SOURCE_NOT_READY，WATCH device_scope限制继承WP-G3-02。Batch-18从WP-G4-03继续。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 

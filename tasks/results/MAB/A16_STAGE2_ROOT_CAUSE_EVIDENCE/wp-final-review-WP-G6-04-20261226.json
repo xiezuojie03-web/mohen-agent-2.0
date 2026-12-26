@@ -1,0 +1,143 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "808df5985bc7d5550d85d9413c359b089c073951",
+  "scope": {
+    "wp": "WP-G6-04",
+    "batch": "Batch-17 second WP",
+    "capabilities": [
+      "PER-008",
+      "PER-009",
+      "PER-010",
+      "PER-011",
+      "XWK-010"
+    ],
+    "trace_only": [
+      "PER-025"
+    ],
+    "user_journey": "A user opens Personal Space, creates a resume index from a supported Journey or WATCH checkpoint, returns later, and the target service rechecks current owner, exact revision, source qualification and checkpoint version. Unsupported EXP/STUDIO sources remain visibly unavailable rather than fabricating a resume."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-17.md",
+      "blob_sha": "2ceb5cd1f4107212576417f0b83c3a361a39de85"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-04_PersonalResume与来源工作面Checkpoint适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "7843f9cbf3d926386133d8bc9aa56b6ece0051c2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G6-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "902ac7e1e01c3570d4393b6a47f6292b720dba23"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+      "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_17_PERSONAL_RESUME_WATCH_PROD_VERIFY_20261222.json",
+      "blob_sha": "9f74066b87a13c80b56ac4256872a8bddb8467c9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_PERSONAL_RESUME_WATCH_ISOLATED_VERIFY_20261222.json",
+      "blob_sha": "63c9960808e080dfc7e3c0aafcbf3ef3a1d9a780"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+      "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+    },
+    {
+      "path": "packages/data-access/src/personal-experience-repository.mjs",
+      "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+    },
+    {
+      "path": "apps/web/lib/personal-resume-source-registry.ts",
+      "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+    },
+    {
+      "path": "apps/web/lib/watch-resume-source.ts",
+      "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/route.ts",
+      "blob_sha": "ad284c8c4e4e8458c6f0c7dca22a6adedd3955f2"
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/[resumeItemId]/recover/route.ts",
+      "blob_sha": "465700bc05b4a37bcd75eb36295f79d053b43614"
+    },
+    {
+      "path": "apps/web/app/api/personal/resume/watch-sources/route.ts",
+      "blob_sha": "7e3d0421863164fbd8969351eaea74259b483cf8"
+    },
+    {
+      "path": "supabase/migrations/20261222140000_stc06_personal_experience_p03.sql",
+      "blob_sha": "b55c5e9534d3e60dac0609dbf79461b692815f67"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production Blob match for PersonalSpaceWorkbench, LiveRegionPanels, PersonalExperienceRepository, PersonalResume source registry, WATCH adapter, WATCH source route and P-03 migration.",
+  "verified_positive": [
+    "The LIVE Personal Space uses LiveResumePanel in LiveRegionPanels; the older ResumePanel is Demo-only and is not used as evidence for Live. PersonalSpaceWorkbench fetches /api/personal/resume, /api/personal/resume/watch-sources and /api/personal/journeys.",
+    "PER-008 Resume index is persisted in personal.resume_items with principal-scoped RLS, exact TypedRef/source revision, CheckpointRef, minimal recovery summary, next step, return anchor, row_version, lifecycle status and unique source/checkpoint dedupe; it does not copy source playhead or source content.",
+    "JOURNEY and WATCH adapters are enabled. JOURNEY rechecks the same personal.journeys aggregate and exact row_version. WATCH uses the formal WatchResumeVerifier, current listWatchEligible, the owner-scoped WatchSessionRepository, exact work/revision/device_scope/watchSessionVersion, and does not directly query public.watch_sessions.",
+    "Batch-17 production verification passed 39/39, including Journey/Watch READY, EXP/STUDIO SOURCE_NOT_READY, Watch source rights/qualification invalidation to SOURCE_INVALID, no automatic resurrection after rights restore, new progress row rebind, same-ref dedupe, peer isolation and test cleanup.",
+    "Dedicated Personal Resume WATCH production verification passed 16/16: source list, wrong revision rejection, create exact checkpoint reference without playhead/chapter, recover READY and exact Watch return anchor; UI displayed the enabled Watch source and READY result.",
+    "Isolated integration verification passed 9/9: non-owner rejection, idempotency/dedupe, version change, rights revoke, no resurrection, missing checkpoint, source-only delete and RLS/runtime behavior.",
+    "EXP and STUDIO adapters are explicitly disabled with SOURCE_NOT_READY because their formal Session/Checkpoint services are not yet verified. The UI explains that the source is not restorable; it does not infer from URL, HOME card or guessed task ID.",
+    "Recovery is target-side revalidation. The list is a Personal Resume index; the UI explicitly tells users that each recovery rechecks Owner/Principal, Revision, qualification and revocation. SOURCE_INVALID is persisted after failed source verification. Resume index COMPLETED is its own user-controlled index status, not source-task completion."
+  ],
+  "findings": [
+    {
+      "id": "G6-04-E1",
+      "capability": "PER-009/PER-011",
+      "type": "EXP and STUDIO resume are not enabled",
+      "severity": "limited",
+      "finding": "EXP and STUDIO remain SOURCE_NOT_READY because their formal Session/Checkpoint services have not passed the required source contract. This is the correct fail-closed boundary, not an implementation defect in the supported Journey/Watch adapters; it means Personal Resume currently supports only JOURNEY and WATCH.",
+      "responsibility": "Keep adapters disabled until WP-G5-02/Studio source Checkpoint prerequisites pass; do not create URL-based or guessed checkpoints."
+    },
+    {
+      "id": "G6-04-E2",
+      "capability": "PER-010/XWK-010",
+      "type": "WATCH resume inherits the WAT-010 device-scope limitation",
+      "severity": "limited",
+      "finding": "The Personal Resume WATCH Checkpoint stores and rechecks device_scope. Current Watch UI uses the shared default scope; WP-G3-02 independently found the implementation does not meet B3 server-generated scope_type/scope_ref. Personal Resume correctly binds to the available scope but cannot create per-device separation that the source service does not provide.",
+      "responsibility": "Inherit G3-02-E1; do not duplicate or repair the same scope root cause inside Personal Resume."
+    },
+    {
+      "id": "G6-04-E3",
+      "capability": "PER-025",
+      "type": "Seventh source category not implemented",
+      "severity": "limited",
+      "finding": "Batch-17 explicitly treats PER-025 as trace-only; no approved seventh source adapter or Checkpoint contract is defined for this card. No extra source category is created.",
+      "responsibility": "No implementation in this WP; revisit only when the source type and Checkpoint contract are formally defined."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PASS_WITH_LIMITATIONS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH17_39_OF_39_PLUS_PERSONAL_RESUME_16_OF_16_AND_ISOLATED_9_OF_9"
+  },
+  "user_experience_judgment": "Personal Space can create and resume Journey and WATCH items with exact source references and target-side revalidation. If WATCH rights or revision eligibility is lost, recovery is blocked and the index becomes SOURCE_INVALID; restoring rights does not revive the old index, while a new progress row may create a new one. EXP/STUDIO show unavailable until formal Checkpoints exist.",
+  "verified_limits": [
+    "Batch-17 39/39, dedicated Personal Resume 16/16 and isolated 9/9 are inherited evidence, not rerun in this review.",
+    "Personal Resume GET lists stored index state; actual source readiness is checked on the recovery action, and the UI tells the user each recovery rechecks eligibility.",
+    "WATCH resume uses the current shared default device_scope and inherits WP-G3-02's scope model limitation.",
+    "No production query, resume create/recover, rights change, migration, code change, permission change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G4-03, the first WP in Batch-18. Audit HOME-origin handoff to EXP/WATCH/Studio and exact target-side focus/return behavior, reusing the verified source and consumer evidence."
+}
