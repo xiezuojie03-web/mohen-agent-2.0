@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 60,
+    "remaining_capabilities": 59,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 130,
-    "total_adjudicated_count_reported": 248,
-    "total_adjudicated_with_retrievable_detailed_decision": 239,
-    "next_capability_id": "ADM-010",
+    "a16_new_root_cause_adjudications": 131,
+    "total_adjudicated_count_reported": 249,
+    "total_adjudicated_with_retrievable_detailed_decision": 240,
+    "next_capability_id": "ADM-022",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7257,11 +7257,38 @@
       "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_EDGE_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "1 设计依据完整",
       "current_strategy_design_gap": "B3设计依据完整；FE/BE/DATA均有实现证据，E2E未验证单独保留。",
-      "current_strategy_code_locator": "NO_DESIGN_GAP; ENGINEERING_AND_PRODUCTION_STATUS_INHERITED_SEPARATELY"
+      "current_strategy_code_locator": "NO_DESIGN_GAP; ENGINEERING_AND_PRODUCTION_STATUS_INHERITED_SEPARATELY",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+        "root_cause_type": [
+          "D_DESIGN_BASIS_COMPLETE",
+          "FE_BE_DATA_ENTRY_IMPLEMENTED",
+          "PRODUCTION_OPERATOR_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+        "wp_owner": "NOT_REQUIRED_FOR_ENTRY_CAPABILITY; KEEP_EXISTING_IMPLEMENTATION_NO_NEW_TASK",
+        "direct_mapping_edges": [
+          "A-01"
+        ],
+        "context_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "A-01"
+        ],
+        "candidate_mapping_ids": [],
+        "context_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+        "reason": "Crosswalk A-01 directly lists ADM-010; no A-02 edge inferred for this entry capability."
+      }
     },
     {
       "order": 241,
@@ -8242,7 +8269,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-010",
     "ADM-022",
     "ADM-023",
     "ADM-032",
