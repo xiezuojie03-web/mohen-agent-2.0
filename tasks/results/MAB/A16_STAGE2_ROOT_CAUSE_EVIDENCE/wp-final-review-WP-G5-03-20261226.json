@@ -1,0 +1,121 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "a6aafcfd473adf6c71f58531b0933525ad5d9d8e",
+  "scope": {
+    "wp": "WP-G5-03",
+    "batch": "Batch-14 second WP",
+    "capabilities": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "related_gate": "H-18",
+    "user_journey": "A user opens Live Explore spatial evidence, reads textual place/space claims and their source/version/rights/qualification status, and only sees map geometry or visual narrative when the required evidence and validation gates are satisfied."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-14.md",
+      "blob_sha": "d72b6c1a58f2817f181377ac12daa51239bd434f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-03_历史空间证据S1-S5定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c7648ec7144cd73c10035e2c235b8b0bef58d267"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G5-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "8a147d0ca48fc9aa0dc1918b068110ef125d1300"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "packages/data-access/src/historical-space-evidence-repository.mjs",
+      "blob_sha": "ac6a24c522a231838e02b7d6fce70d7095c6ddbb"
+    },
+    {
+      "path": "apps/web/lib/spatial-evidence-view.ts",
+      "blob_sha": "28f23d834ecf88392e6a533e2304115097713c8c"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSpatialPanel.tsx",
+      "blob_sha": "50b5ff8e79a948e87df7735fb3931af10a8293c3"
+    },
+    {
+      "path": "apps/web/app/api/explore/spatial/route.ts",
+      "blob_sha": "19124b16f255e4f94f9e213fd6173afc74f8c378"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    },
+    {
+      "path": "tests/unit/stc02-spatial-evidence-view.test.ts",
+      "blob_sha": "414ae9a14bd7959567769d92b732e2e0dcf7a463"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production source Blob match for historical-space-evidence-repository, spatial-evidence-view, ExploreSpatialPanel, spatial API route and ExploreWorkbench.",
+  "verified_positive": [
+    "The spatial evidence repository deliberately separates textual location, spatial relation claims and geometry; it never marks geometryRenderable true.",
+    "Missing physical fields are explicit: method_ref, valid_extent, control_basis, spatial_reference, epistemic_status, rights_and_qualification_refs and claim_provenance.",
+    "Evidence is explicitly marked sourceVersion pinned/unpinned, spatialApplicability missing/recorded-not-validated, rights raw-not-evaluated and qualification NOT_VERIFIED.",
+    "The summary emits explicit gaps for no historical-space claims, no spatially applicable evidence, PostGIS absent, and geometry validation/reconstruction not implemented.",
+    "ExploreSpatialPanel renders status, evidence and gaps; it does not draw unsupported geometry. This is correct fail-closed behavior under H-18."
+  ],
+  "findings": [
+    {
+      "id": "G5-03-E1",
+      "capability": "S1-S4",
+      "type": "No production historical-space claim/evidence to support a positive spatial experience",
+      "severity": "limited",
+      "finding": "Batch-14 production snapshot recorded historical_space_claims=0, claim_evidence=0, material_evidence.spatial_applicability non-null=0 across 179 rows, PostGIS not installed and no G5 agent/visual_stage qualification. API returns NO_SPATIAL_CLAIMS and explicit gaps; S1-S4 remain BLOCKED_REAL_DATA. This is an upstream evidence/data readiness limitation, not a reason to fabricate a spatial claim.",
+      "responsibility": "Upstream historical-space source/evidence and G5 qualification; preserve BLOCKED_REAL_DATA until source/version/claim/evidence/applicability/rights/qualification fields are present."
+    },
+    {
+      "id": "G5-03-E2",
+      "capability": "S5",
+      "type": "Original visual media and visual narrative not connected",
+      "severity": "limited",
+      "finding": "No eligible original visual media source, exact revision, locator, spatial applicability, rights and qualification evidence was present in the Batch-14 production snapshot. ExploreWorkbench passes only spatialEvidence into ExploreSpatialPanel and discards the API-018 visuals projection, so S5 visual narrative is not available in Live.",
+      "responsibility": "Upstream original media/visual evidence contract and existing API-018 UI integration; do not use generic images or Demo visuals as historical evidence."
+    },
+    {
+      "id": "G5-03-E3",
+      "capability": "H-18",
+      "type": "Geometry validation/reconstruction not implemented",
+      "severity": "limited",
+      "finding": "Repository explicitly sets geometryRenderable=false for every claim and labels geometry validation/map projection NOT_IMPLEMENTED; PostGIS absent and required physical control fields missing. No map geometry is rendered. This is the correct safety gate, but it means spatial map experience is not complete.",
+      "responsibility": "H-18 evidence/engineering gate; no geometry until method, valid extent, control basis, spatial reference, epistemic status, rights/qualification refs and claim provenance are verified."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_LIMITATIONS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH14_PRODUCTION_READONLY_20_OF_20_AND_SPATIAL_VIEW_UNIT_TESTS"
+  },
+  "user_experience_judgment": "In Live Explore, the spatial panel can honestly explain why no spatial claim or map is available, but the user cannot yet explore verified historical place/space relationships or visual narratives. The absence of geometry is correct; the absence of source claims/evidence and S5 media keeps the capability incomplete.",
+  "verified_limits": [
+    "Batch-14 production verification passed 20/20 for the safe empty/no-geometry paths; it did not verify a positive spatial claim or visual narrative.",
+    "The spatial view unit test covers blocked/empty evidence behavior; no positive production claim/evidence/geometry path exists to verify.",
+    "No production data query, content request, map rendering, code, schema, permission, Storage or deployment change was made in this review."
+  ],
+  "next": "Continue with WP-G5-05, the third WP in Batch-14. Preserve S1-S4 BLOCKED_REAL_DATA and H-18 no-geometry boundary."
+}
