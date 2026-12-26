@@ -1,0 +1,245 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-012",
+  "capability_name": "知识资产详情",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "cc49e1366b5514967a242f6142b755215cbd1fa5",
+  "verdict": "DESIGN_PARTIALLY_COVERED_AND_ENGINEERING_DETAIL_AGGREGATION_GAP_WITH_PRODUCTION_E2E_HOLD",
+  "root_cause_type": "D4_DESIGN_COVERAGE_GAP_PLUS_E_PARTIAL_IMPLEMENTATION",
+  "scope": "Admin-side canonical knowledge asset detail view. Distinguish it from ADM-011 list, from the Studio-private AssetRevision inspector, and from ADM-014 source trace, ADM-015 relation view, ADM-016 rights matrix and ADM-017 invalidation impact. ADM-012 should aggregate and navigate to those authorities, not duplicate their services or create another asset store.",
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "direct_edges": [
+      "A-02"
+    ],
+    "context_or_dependency_edges": [
+      "C-04"
+    ],
+    "mapping_basis": "A-02 directly owns governance record/AssetReviewDecision/ImpactAssessment/Audit index semantics; C-04 is adjacent Studio→Admin→WATCH flow and is not a direct detail-view owner.",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "design_basis": {
+    "classification": "4_DESIGN_BASIS_PARTIALLY_COVERED",
+    "sources": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "clauses": [
+          "§3.4 A-02",
+          "§3.7 C-04",
+          "§11.6.6",
+          "§11.6.13"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "clauses": [
+          "§3.4 knowledge asset governance screen sequence",
+          "§9 ADM-V06"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/MAB_六项B3设计依据分类冲突定点复核与统一裁决报告_20261215_V0.2.md",
+        "blob_sha": "d0463abe6784a39f38703b4cb3d66f336cdb04a0",
+        "clauses": [
+          "§3.1 ADM-012"
+        ]
+      },
+      {
+        "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+        "note": "Defines Studio 13 asset kinds, AssetRevision, source_refs, dependency_refs, rights_by_action, permission_scope and UseEvent semantics; it is not itself the Admin canonical D/L/G AssetDetail aggregation contract."
+      }
+    ],
+    "covered": [
+      "Admin screen sequence: identity → content/original → source/evidence → claims/interpretation/epistemic state → rights → dependencies/backlinks → version history → impact → review/archive.",
+      "A-02 defines GovernanceTask/QualityReport/ImpactAssessment/Audit index and preserves AssetReviewDecision/ImpactAssessment/AuditEvent as separate objects.",
+      "C-04 requires exact WorkRevision, separate reviewer/owner/Gate identities and revalidation at WATCH consumption.",
+      "KALC defines object semantics, rights and immutable revision relationships for Studio assets."
+    ],
+    "missing": [
+      "No located authoritative AssetDetail field matrix that binds each displayed field to its authoritative table/service and exact object/revision.",
+      "No complete Source → SourceVersion → RawItem/original locator → ReadRun → ReadUnit → MaterialEvidence → EvidencePointer → ClaimRevision aggregation and navigation contract.",
+      "No explicit required/nullable/unknown semantics for each relationship, especially when links are absent or only partially populated.",
+      "No field-level rights_by_action + permission_scope + consumer/purpose/scope display contract for canonical D/L/G objects.",
+      "No complete dependency/backlink/UseEvent/version-diff display and failure/permission/expired-qualification acceptance contract.",
+      "No explicit boundary contract saying ADM-012 summarizes and deep-links to ADM-014 source trace, ADM-015 relation view, ADM-016 rights matrix and ADM-017 invalidation impact without duplicating them."
+    ],
+    "conclusion": "The Admin screen supplement is a useful screen-level outline, but not the requested field-level, source-bound, version-bound, permission-aware AssetDetail construction contract. B3 A-02 and C-04 do not fill those details. KALC object semantics alone do not define the Admin read model. D4 remains."
+  },
+  "engineering_evidence": {
+    "canonical_detail_api": {
+      "route": {
+        "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+        "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+      },
+      "data_module": {
+        "path": "apps/web/lib/admin-knowledge-assets.ts",
+        "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+      },
+      "implementation": [
+        "getKnowledgeAsset(kind,id) selects t.* and a display label from one whitelisted table row.",
+        "It separately selects GateAudit fields: gate_code, result, decision_origin, consumer, signed_at, current, artifact_revision and live_revision.",
+        "It does not join SourceVersion/RawItem/ReadRun/ReadUnit/MaterialEvidence/EvidencePointer/ClaimRevision/RelationClaim or build a versioned dependency graph.",
+        "GateAudit detail omits purpose_namespace, purpose_code, purpose_version, allowed_scope and reviewer binding identity.",
+        "The returned qualification is valid/stale/unsigned based on the object’s GateAudit rows; it is not a complete consumer/purpose/scope rights decision."
+      ]
+    },
+    "canonical_detail_ui": {
+      "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+      "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e",
+      "findings": [
+        "The detail panel prints Gate code/result/decision_origin/consumer/signed time/currentness and a fingerprint mismatch note.",
+        "It then renders JSON.stringify(detail.payload) as raw JSON; it does not render structured source, original locator, ReadUnit, Evidence, Claim, rights, dependency or UseEvent aggregates.",
+        "The component is a useful list/detail shell but does not implement the required AssetDetail aggregation."
+      ]
+    },
+    "private_studio_inspector": {
+      "component": {
+        "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+        "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+      },
+      "routes": [
+        {
+          "path": "apps/web/app/api/studio/projects/route.ts",
+          "blob_sha": "fce4a26173e52de66e541057a7b6666435311e27"
+        },
+        {
+          "path": "apps/web/app/api/studio/assets/route.ts",
+          "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+        }
+      ],
+      "findings": "This inspector provides richer private AssetRevision rights/reference/use-event/history information but is Project-owner scoped through signed DB session token and mohen_app_runtime RLS. It is not a global detail view for canonical public Source/ReadUnit/MaterialEvidence/Claim objects and cannot be counted as completing ADM-012."
+    },
+    "admin_workbench_states": {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684",
+      "states": {
+        "identity_and_asset_revision": "LIVE",
+        "content_and_original": "PARTIAL",
+        "source_and_evidence_chain": "PARTIAL",
+        "claim_interpretation_and_epistemic_state": "PARTIAL",
+        "rights_matrix": "NOT_CONNECTED",
+        "dependencies_and_backlinks": "PARTIAL",
+        "version_history_and_diff": "PARTIAL",
+        "impact_assessment": "NOT_CONNECTED",
+        "manual_review_and_archive": "NOT_CONNECTED",
+        "qualified_public_projection": "LIVE_READ_ONLY"
+      },
+      "conclusion": "The screen itself explicitly reports multiple detail layers as PARTIAL/NOT_CONNECTED; do not let the live list or private Studio inspector mask those gaps."
+    },
+    "source_health_route": {
+      "page": {
+        "path": "apps/web/app/admin/sources/page.tsx",
+        "blob_sha": "ca9f9f9885c071d460f66ce63eb0cf8b1c5a5e6d"
+      },
+      "api": {
+        "path": "apps/web/app/api/admin/sources/route.ts",
+        "blob_sha": "8efcfbf189988fa2d757f3003b57b55418c1c614"
+      },
+      "finding": "/admin/sources is an API/manual-source health probe list, not an asset-specific Source/SourceVersion/RawItem detail or evidence chain viewer."
+    },
+    "conclusion": "A partial canonical detail exists (single raw row + Gate audit) and a separate private Studio inspector exists. The structured cross-object canonical AssetDetail aggregator and field-level UI are not implemented in the current main code checked."
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_on": "2026-12-26; exact SQL execution timestamp not returned",
+    "table_counts": {
+      "sources": 58,
+      "source_versions": 135,
+      "raw_items": 195,
+      "read_runs": 29,
+      "read_units": 264,
+      "material_evidence": 179,
+      "evidence_pointers": 132,
+      "claim_revisions": 98,
+      "relation_claims": 89
+    },
+    "relationship_coverage": {
+      "sources": {
+        "with_locator": 58,
+        "with_rights_by_action": 58,
+        "with_rights_evidence": 58
+      },
+      "source_versions": {
+        "with_source_id": 135,
+        "with_rights_snapshot": 135,
+        "with_checksum": 135
+      },
+      "raw_items": {
+        "with_source_version": 195,
+        "with_storage_ref": 195,
+        "with_checksum": 195
+      },
+      "read_runs": {
+        "with_raw_item": 12,
+        "without_raw_item": 17,
+        "with_input_hash": 29,
+        "with_status": 29
+      },
+      "read_units": {
+        "with_read_run": 264,
+        "with_locator": 264,
+        "with_payload_ref": 264
+      },
+      "material_evidence": {
+        "with_source_id": 179,
+        "with_source_version": 12,
+        "with_raw_item": 12,
+        "with_reading_unit": 12
+      },
+      "evidence_pointers": {
+        "with_evidence_id": 132,
+        "with_display_locator": 132,
+        "with_display_excerpt": 132
+      },
+      "claim_revisions": {
+        "with_evidence_snapshot": 0,
+        "with_nonempty_upstream_refs": 8,
+        "with_supersedes": 0
+      },
+      "relation_claims": {
+        "with_subject": 89,
+        "with_object": 89,
+        "with_time_or_space": 89
+      }
+    },
+    "interpretation": "The source and read-unit layers have substantial populated data, but relationship coverage is uneven: 17/29 read_runs lack raw_item_id; only 12/179 material_evidence rows bind source_version/raw_item/reading_unit; only 8/98 claim revisions have non-empty upstream_refs and none have evidence_snapshot_id. The detail view must surface these as explicit missing/unbound links and not infer 'no evidence/no dependency'."
+  },
+  "access_and_runtime": {
+    "isOperator": {
+      "path": "apps/web/lib/auth.ts",
+      "blob_sha": "1d774d82cbe3fd8919125783f417d4663281b5f8",
+      "finding": "isOperator resolves the signed session, then verifies active public.users roles include operator; API is not an unauthenticated public list."
+    },
+    "private_owner_rls": "Studio private AssetRevision routes use signed session DB token and transaction-scoped mohen_app_runtime; owner RLS remains the access boundary.",
+    "runtime_identity": "Vercel DATABASE_URL runtime database identity was not independently observed. SQL connector's own postgres session is not evidence of application runtime identity.",
+    "operator_e2e": "NOT_VERIFIED; no authenticated Operator browser/HTTP receipt for opening an exact canonical asset and following source/evidence/claim/rights/dependency links."
+  },
+  "root_cause": {
+    "design": "D4 remains: the current screen supplement specifies the broad sequence but lacks the field-level, authoritative-source, exact-revision, null/unknown, permission, failure and acceptance contract for the canonical AssetDetail aggregation.",
+    "engineering": "E partial: the canonical detail API returns one raw object row and a reduced GateAudit projection; the UI renders raw JSON. The richer KnowledgeAssetInspector covers only Project-owner Studio-private AssetRevision, not canonical formal knowledge objects. The required aggregation and structured detail interactions are missing.",
+    "data": "Underlying source/version/raw-item/read-unit/evidence/claim/relation tables and fields exist, but production relationship coverage is uneven as enumerated above. The detail must distinguish absent, unbound, unknown, restricted and genuinely empty; no data repair was performed.",
+    "production": "Real Operator browser/HTTP E2E remains NOT_VERIFIED. Code presence, SQL row counts and the source-health probe do not prove the end-to-end detail view."
+  },
+  "a_line_supplement_required": {
+    "status": "REQUIRED_BEFORE_B_LINE",
+    "required_contract": [
+      "Asset/AssetRevision identity, exact revision, lifecycle and epistemic state.",
+      "Payload summary and safe original/source locator, with exact Source/SourceVersion/RawItem/ReadUnit references.",
+      "Evidence/ClaimRevision/RelationClaim summaries and exact backlinks; explicit missing/unbound/unknown state.",
+      "Qualification freshness and full consumer/purpose/scope context.",
+      "rights_by_action and permission_scope with unknown/denied/restricted handling.",
+      "Dependency refs, UseEvent, version history and diff summary.",
+      "Audit and actor/authorization scope; fail-closed, permission-denied, stale-revision and unavailable-service states.",
+      "For each field: authoritative table/service, revision binding, required/nullable/unknown semantics, access rule, error/empty state and acceptance case.",
+      "Explicit navigation boundary to ADM-014 source trace, ADM-015 relation view, ADM-016 rights matrix and ADM-017 invalidation impact; no duplicate source of truth or new Schema."
+    ],
+    "boundary": "A-line design supplement only. No B-line engineering admission until A-line supplement and independent review pass. No new asset/evidence/relation/rights/impact Schema, Migration, RLS/GRANT, Storage or production data changes."
+  },
+  "changes_made": "Read-only audit evidence only; no product code, database, production data, permissions, Runtime or deployment changes."
+}
