@@ -1,0 +1,167 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "HOM-015",
+  "capability_name": "HOME与WATCH情境交接",
+  "audited_at": "2026-12-26",
+  "source_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
+  "verdict": "C02_SHARED_LIVE_WORKREF_AND_RETURN_PRODUCTION_VERIFIED_LIMITED; SHARED_TARGET_GAPS_AND_FORMAL_ENVELOPE_NOT_CLOSED",
+  "root_cause_type": "HISTORICAL_SHARED_E_CORRECTED; SHARED_C02_E_TARGET_AND_RECEIPT_ACCEPTANCE_LIMIT; HOLD_RETAINED",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; retain prior authorizations and applicable HOLD",
+  "user_behavior": "用户从HOME同一张公开作品卡进入WATCH，返回时回到原主题、卡片、焦点和漫游位置；权限/修订失效后不得恢复旧授权。",
+  "design_basis": "B3 V1.73 §3.7、§11.3.7、§11.9.1、WP-G4-03 §5、历史第32批明确HOM-015继承HOM-012/C-02相同WorkRef和ReturnAnchor；该情境契约满足源端对象、返回、拒绝、失效要求；不新建第二套连接。目标端同源安全锚点与HOME来源绑定细化/验证有待确认，不将一般安全检查缺少from绑定误称开放重定向。",
+  "wp_mapping": {
+    "primary_wp": "WP-G4-03",
+    "direct_formal40_mapping_ids": [
+      "C-02"
+    ],
+    "dependency_mapping_ids": [
+      "H-01"
+    ],
+    "subresponsibility": "C02-02/04/06/07; reuse same C-02, no duplicate"
+  },
+  "engineering": [
+    "Batch13修复共享HOM010/012来源缺失；publishedWorkWatchHref带精确WorkRef和return/focus/phase；WatchGallery提供returnAnchor。现有源端返回与恢复对真实作品局部可用。",
+    "watch-entry.ts safeReturnAnchor拒绝外域、协议相对、控制字符、反斜杠、超长，但不限制from=home必须返回HOME；如手工构造其他站内路径可以通过；现行B3目标为返回原HOME；该目标端异常绑定未实测，不声称已发现外域漏洞。",
+    "共享C02-05缺失Revision匹配和G5 watch消费者绑定问题沿HOM012/M5-01；不重复登记。完整ContextEnvelope/Receipt和持续任务语义没有生产贯通证据；普通跳转返回不证明完整上下文。"
+  ],
+  "production": {
+    "deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "source_comparison": [
+      {
+        "path": "apps/web/app/watch/WatchGallery.tsx",
+        "main": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+        "deploy": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/watch-entry.ts",
+        "main": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+        "deploy": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore/page.tsx",
+        "main": "1b12f843f2c470f6b4db75210e80b41595467707",
+        "deploy": "1b12f843f2c470f6b4db75210e80b41595467707",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+        "main": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "deploy": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/explore-entry.ts",
+        "main": "62dc41079ca9a3a28e068590a98fa174f8839060",
+        "deploy": "62dc41079ca9a3a28e068590a98fa174f8839060",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/studio/page.tsx",
+        "main": "2f6e4a0365518cb4661d5fb46aec7f83648f329b",
+        "deploy": "2f6e4a0365518cb4661d5fb46aec7f83648f329b",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/studio/StudioWorkbench.tsx",
+        "main": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+        "deploy": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/studio-research.ts",
+        "main": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+        "deploy": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/studio/research-tasks/route.ts",
+        "main": "1265e85265580e75cf5b19dc626b3af414683528",
+        "deploy": "1265e85265580e75cf5b19dc626b3af414683528",
+        "match": true
+      }
+    ],
+    "prior_batch18": "2026-12-24 05:05–05:07 UTC；15项生产检查通过，范围以原JSON为准。",
+    "new_browser_run": false,
+    "new_db_query": false,
+    "new_production_actions": false,
+    "evidence": "Batch13同一作品精确往返、权利收紧拒绝和恢复；Batch18 C02_live_home_watch_home_inherited_chain_holds证明同一work/revision、activeId等于focusedWorkCard，先遭读取公开作品失败，reload成功；不能称错误恢复已全部闭合。无新浏览器/生产请求。"
+  },
+  "historical_hold": "第32批G229 HOLD、继承上游HOM012，限B线ReturnAnchor维护。历史源端缺口被Batch13/18部分修复；不扩展到全部WATCH、正式跨面Receipt或独立G5资格。",
+  "D_E": {
+    "design": "B3 V1.73 §3.7、§11.3.7、§11.9.1、WP-G4-03 §5、历史第32批明确HOM-015继承HOM-012/C-02相同WorkRef和ReturnAnchor；该情境契约满足源端对象、返回、拒绝、失效要求；不新建第二套连接。目标端同源安全锚点与HOME来源绑定细化/验证有待确认，不将一般安全检查缺少from绑定误称开放重定向。",
+    "engineering": [
+      "Batch13修复共享HOM010/012来源缺失；publishedWorkWatchHref带精确WorkRef和return/focus/phase；WatchGallery提供returnAnchor。现有源端返回与恢复对真实作品局部可用。",
+      "watch-entry.ts safeReturnAnchor拒绝外域、协议相对、控制字符、反斜杠、超长，但不限制from=home必须返回HOME；如手工构造其他站内路径可以通过；现行B3目标为返回原HOME；该目标端异常绑定未实测，不声称已发现外域漏洞。",
+      "共享C02-05缺失Revision匹配和G5 watch消费者绑定问题沿HOM012/M5-01；不重复登记。完整ContextEnvelope/Receipt和持续任务语义没有生产贯通证据；普通跳转返回不证明完整上下文。"
+    ],
+    "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "936d23ff0320e1669f6e2efdcab383949db9cc35"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "5763a4f5a8631257ca6df2dd7c57e149820b9251"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十二批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "7950460de1cc66c7933c5b24b6b112b69db8186c"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-02-20261225.json",
+      "blob_sha": "874fa705faeeaf1f2e192bd86069c18e67676100"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "tests/unit/stc05-watch-entry.test.ts",
+      "blob_sha": "31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4"
+    },
+    {
+      "path": "tests/unit/stc06-b13-home-public-work-cards.test.ts",
+      "blob_sha": "8c0847a1b859c9f808858fed70afd2c1bc2bd983"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    }
+  ],
+  "limitations": [
+    "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+    "No final PASS or claim that different objects form a full journey.",
+    "Code-reviewed missing validation is not proof of a new production exploit/event."
+  ],
+  "closure": "Adjudication complete; implementation and final journey acceptance remain open."
+}

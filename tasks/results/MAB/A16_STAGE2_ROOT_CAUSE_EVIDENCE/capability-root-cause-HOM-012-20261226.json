@@ -1,0 +1,169 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "HOM-012",
+  "capability_name": "WATCH观看入口",
+  "audited_at": "2026-12-26",
+  "source_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
+  "verdict": "LIVE_EXACT_WORKREF_SOURCE_LINK_CORRECTED; SHARED_C02_TARGET_EXACT_REVISION_AND_WATCH_QUALIFICATION_DEFECTS_RETAINED",
+  "root_cause_type": "HISTORICAL_E_SOURCE_IMPLEMENTATION_CORRECTED; SHARED_E_TARGET_VALIDATION_AND_G5_DEFECTS; HOLD_RETAINED",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; retain prior authorizations and applicable HOLD",
+  "user_behavior": "普通用户在HOME发现独立正式公开作品卡，主动点击进入该作品的精确修订，而不是进入WATCH首页或以知识对象代替作品。",
+  "design_basis": "B3 V1.73 §3.7 C-02、§11.3.5/7、§11.9.1及§6.1、WP-G4-03 §5；对象、明确点击、精确WorkRef、发布指针/rights重核、源卡与目标权威分离、无合格卡时不显示入口、拒绝和返回已达到该源端能力施工级要求，无新增D。",
+  "wp_mapping": {
+    "primary_wp": "WP-G4-03",
+    "direct_formal40_mapping_ids": [
+      "C-02"
+    ],
+    "dependency_mapping_ids": [
+      "H-01"
+    ],
+    "subresponsibility": "C02-01/02 as source; C02-03/05 WATCH target and C02-07 trace separately"
+  },
+  "engineering": [
+    "HomeDiscoveryStage L817/L856使用publishedWorkWatchHref；HOM-010独立Live公开作品集合提供精确work_id/revision_id；Demo链接保持独立。WP历史缺口已由Batch13源端实施修复。",
+    "watch-entry.ts parseWatchEntry合法格式校验但允许revisionId=null；WatchGallery L191仅当revision存在才比较。from=home缺失/无效revision可能匹配当前其他修订；C02-05现存E缺口主责WATCH目标端/W-01/WP-G3-01，不重复归责HOME源端。",
+    "HOM-010及M5-01已裁定：Studio发布候选SQL用Gate自身producer consumer/purpose，不能证明独立目标watch资格；Batch13、18、20目录事实不能替代该资格。",
+    "B3目标端WatchEntryAccepted/Unavailable/HOLD及G-05统一Envelope/Receipt跨面正式链未取得完整证据；不得用URL点击等价Receipt。"
+  ],
+  "production": {
+    "deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "source_comparison": [
+      {
+        "path": "apps/web/app/watch/WatchGallery.tsx",
+        "main": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+        "deploy": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/watch-entry.ts",
+        "main": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+        "deploy": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore/page.tsx",
+        "main": "1b12f843f2c470f6b4db75210e80b41595467707",
+        "deploy": "1b12f843f2c470f6b4db75210e80b41595467707",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+        "main": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "deploy": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/explore-entry.ts",
+        "main": "62dc41079ca9a3a28e068590a98fa174f8839060",
+        "deploy": "62dc41079ca9a3a28e068590a98fa174f8839060",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/studio/page.tsx",
+        "main": "2f6e4a0365518cb4661d5fb46aec7f83648f329b",
+        "deploy": "2f6e4a0365518cb4661d5fb46aec7f83648f329b",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/studio/StudioWorkbench.tsx",
+        "main": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+        "deploy": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/studio-research.ts",
+        "main": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+        "deploy": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/studio/research-tasks/route.ts",
+        "main": "1265e85265580e75cf5b19dc626b3af414683528",
+        "deploy": "1265e85265580e75cf5b19dc626b3af414683528",
+        "match": true
+      }
+    ],
+    "prior_batch18": "2026-12-24 05:05–05:07 UTC；15项生产检查通过，范围以原JSON为准。",
+    "new_browser_run": false,
+    "new_db_query": false,
+    "new_production_actions": false,
+    "evidence": "Batch13 26项生产检查：唯一当前代码合格作品的正向精确链接及临时权利收紧后失效、恢复；Batch18同一work/revision往返再次有证；Batch20目录/原文比较有证但消费者语义缺口仍在。在新生产动作未执行的情况下不声称缺Revision场景已复现。"
+  },
+  "historical_hold": "第29批有限B线源端适配，G229与85 HOLD不释放；WP-G4-03历史READY_WITH_LIMITATIONS只证明依据。独立卡的历史E遗漏已修复；源端非全链准出。",
+  "D_E": {
+    "design": "B3 V1.73 §3.7 C-02、§11.3.5/7、§11.9.1及§6.1、WP-G4-03 §5；对象、明确点击、精确WorkRef、发布指针/rights重核、源卡与目标权威分离、无合格卡时不显示入口、拒绝和返回已达到该源端能力施工级要求，无新增D。",
+    "engineering": [
+      "HomeDiscoveryStage L817/L856使用publishedWorkWatchHref；HOM-010独立Live公开作品集合提供精确work_id/revision_id；Demo链接保持独立。WP历史缺口已由Batch13源端实施修复。",
+      "watch-entry.ts parseWatchEntry合法格式校验但允许revisionId=null；WatchGallery L191仅当revision存在才比较。from=home缺失/无效revision可能匹配当前其他修订；C02-05现存E缺口主责WATCH目标端/W-01/WP-G3-01，不重复归责HOME源端。",
+      "HOM-010及M5-01已裁定：Studio发布候选SQL用Gate自身producer consumer/purpose，不能证明独立目标watch资格；Batch13、18、20目录事实不能替代该资格。",
+      "B3目标端WatchEntryAccepted/Unavailable/HOLD及G-05统一Envelope/Receipt跨面正式链未取得完整证据；不得用URL点击等价Receipt。"
+    ],
+    "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "936d23ff0320e1669f6e2efdcab383949db9cc35"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "5763a4f5a8631257ca6df2dd7c57e149820b9251"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二十九批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "a4632839c1e78cb100c4d5340d211f4acd723f57"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-02-20261225.json",
+      "blob_sha": "874fa705faeeaf1f2e192bd86069c18e67676100"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/watch-entry.ts",
+      "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+    },
+    {
+      "path": "tests/unit/stc05-watch-entry.test.ts",
+      "blob_sha": "31ddfb23bac4f5d172bdd37a9c2d4e171aeed2c4"
+    },
+    {
+      "path": "tests/unit/stc06-b13-home-public-work-cards.test.ts",
+      "blob_sha": "8c0847a1b859c9f808858fed70afd2c1bc2bd983"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+      "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+    }
+  ],
+  "limitations": [
+    "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+    "No final PASS or claim that different objects form a full journey.",
+    "Code-reviewed missing validation is not proof of a new production exploit/event."
+  ],
+  "closure": "Adjudication complete; implementation and final journey acceptance remain open."
+}

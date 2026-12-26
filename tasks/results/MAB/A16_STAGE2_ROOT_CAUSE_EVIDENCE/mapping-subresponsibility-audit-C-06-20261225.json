@@ -271,5 +271,13 @@
     "未完成六工作面同一Project/Root/Task生产正向旅程。",
     "未取得Live ContextEnvelope在M5任务/Brief/Checkpoint中的持久化谱系证据。",
     "未完成308能力—40Mapping—唯一WP施工子责任逐项归因。"
-  ]
+  ],
+  "a16_v186_capability_followon": {
+    "audited_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
+    "note": "Correct earlier crosswalk direct HOM-013/XWK-003 edges: B3 §3.7 C-07 and WP-G4-03 explicitly own directional source; C-06 dependency only. C-07 absent §6.1 formal40 index. No 41st Mapping added; prior C-06 findings preserved.",
+    "evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-013-20261226.json",
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+    ]
+  }
 }

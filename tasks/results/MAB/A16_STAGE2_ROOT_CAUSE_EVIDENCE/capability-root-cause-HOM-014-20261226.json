@@ -1,0 +1,179 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "capability_id": "HOM-014",
+  "capability_name": "HOME与EXP情境交接",
+  "audited_at": "2026-12-26",
+  "source_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
+  "verdict": "C01_CONTRACT_AND_SCOPE_RECONFIRMED; HOM014_UNALLOCATED_WP_SUBRESPONSIBILITY; LIVE_FOCUS_CONTEXT_NOT_CONNECTED; ORIGINAL_E00_HOLD_RETAINED",
+  "root_cause_type": "D_WP_CAPABILITY_ALLOCATION_AND_AUDITABLE_HANDOFF_DETAIL_GAP; SHARED_E_LIVE_SOURCE_AND_EXP_TARGET_GAP; HISTORICAL_TRIGGER_HOLD",
+  "final_adjudication": true,
+  "acceptance_status": "NOT_FINAL_PASS; retain prior authorizations and applicable HOLD",
+  "user_behavior": "用户在HOME明确将当前知识对象、问题、精确修订、来源/证据、焦点和视角/轨道情境带入EXP；返回恢复同对象及原位置，失效时明确拒绝而非静默替代。",
+  "design_basis": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；但WP-G4-03正式能力清单仅HOM-011/XWK-001等，不包括HOM-014，未查得其他唯一WP能力ID承接。确认D责任遗漏及G-05实际可回读Live交接Receipt细化限制，不推定已获准E00触发。",
+  "wp_mapping": {
+    "primary_wp": "UNASSIGNED_HOM014_SPECIFIC_SCOPE; WP-G4-03_C01_SOURCE_NEAREST_NOT_ASSIGNED",
+    "direct_formal40_mapping_ids": [
+      "C-01"
+    ],
+    "dependency_mapping_ids": [
+      "H-02"
+    ],
+    "subresponsibility": "C01-02/03/04/05/06 with C01-07 unallocated; C01 source/EXP target split"
+  },
+  "engineering": [
+    "HOME只投影Live主题/公开作品，无合格Live知识卡；Demo卡构造object/source/evidence等URL。ExplorePage解析；Live ExploreWorkbench explicitly将引用呈为未核验、未绑定焦点，未重核逐对象Revision/rights，使C01缺真实发起/绑定。",
+    "EXP通用只读检索不是交入对象重新鉴权。Batch18真实生产环境的Live注入测试仅验证保留未核验引用、安全降级、detail 423及anon search 401；使用demo命名空间作为未验证参考而非真实知识对象。Demo D1/D2/D3/D4正负和锚点恢复不替代Live；H-12未解除。",
+    "C01/G-05唯一Envelope/Receipt贯通未取得；不把已有URL/返回证明扩展为正式生产链。"
+  ],
+  "production": {
+    "deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+    "source_comparison": [
+      {
+        "path": "apps/web/app/watch/WatchGallery.tsx",
+        "main": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+        "deploy": "6fde5833854fdfbcc06014b9fc87b286de100e0c",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/watch-entry.ts",
+        "main": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+        "deploy": "cfac7739d2fe78c7b2685e7f2f86099b76852378",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore/page.tsx",
+        "main": "1b12f843f2c470f6b4db75210e80b41595467707",
+        "deploy": "1b12f843f2c470f6b4db75210e80b41595467707",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+        "main": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "deploy": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/explore-entry.ts",
+        "main": "62dc41079ca9a3a28e068590a98fa174f8839060",
+        "deploy": "62dc41079ca9a3a28e068590a98fa174f8839060",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/studio/page.tsx",
+        "main": "2f6e4a0365518cb4661d5fb46aec7f83648f329b",
+        "deploy": "2f6e4a0365518cb4661d5fb46aec7f83648f329b",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/studio/StudioWorkbench.tsx",
+        "main": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+        "deploy": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+        "match": true
+      },
+      {
+        "path": "apps/web/lib/studio-research.ts",
+        "main": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+        "deploy": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+        "match": true
+      },
+      {
+        "path": "apps/web/app/api/studio/research-tasks/route.ts",
+        "main": "1265e85265580e75cf5b19dc626b3af414683528",
+        "deploy": "1265e85265580e75cf5b19dc626b3af414683528",
+        "match": true
+      }
+    ],
+    "prior_batch18": "2026-12-24 05:05–05:07 UTC；15项生产检查通过，范围以原JSON为准。",
+    "new_browser_run": false,
+    "new_db_query": false,
+    "new_production_actions": false,
+    "evidence": "Batch18 L1/L2真实环境验证安全降级，D1/D2/D3/D4 Demo同ID/轨道、旧锚点、错误证据或修订拒绝；没有真实Live知识卡同对象进入/返回的生产回执。当前EXP目标相关Blob一致；未发新请求或伪造历史触发。"
+  },
+  "historical_hold": "第31批第7类证据不足、E00待触发，不能以C-01泛合同自行解除；当前后续B3/WP和C01逐子责任证据支持范围关系，但能力ID级WP未派定、原触发仍缺。保持HOLD，不重分类为主动工程施工。",
+  "D_E": {
+    "design": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；但WP-G4-03正式能力清单仅HOM-011/XWK-001等，不包括HOM-014，未查得其他唯一WP能力ID承接。确认D责任遗漏及G-05实际可回读Live交接Receipt细化限制，不推定已获准E00触发。",
+    "engineering": [
+      "HOME只投影Live主题/公开作品，无合格Live知识卡；Demo卡构造object/source/evidence等URL。ExplorePage解析；Live ExploreWorkbench explicitly将引用呈为未核验、未绑定焦点，未重核逐对象Revision/rights，使C01缺真实发起/绑定。",
+      "EXP通用只读检索不是交入对象重新鉴权。Batch18真实生产环境的Live注入测试仅验证保留未核验引用、安全降级、detail 423及anon search 401；使用demo命名空间作为未验证参考而非真实知识对象。Demo D1/D2/D3/D4正负和锚点恢复不替代Live；H-12未解除。",
+      "C01/G-05唯一Envelope/Receipt贯通未取得；不把已有URL/返回证明扩展为正式生产链。"
+    ],
+    "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+  },
+  "source_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "936d23ff0320e1669f6e2efdcab383949db9cc35"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-03_HOME跨工作面源端适配定点审查报告_20261220_V0.1.md",
+      "blob_sha": "d3bcffb6f8d4d6d58a34143aee392d5ce0c3a2ba"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+      "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "5763a4f5a8631257ca6df2dd7c57e149820b9251"
+    },
+    {
+      "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+      "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+    },
+    {
+      "path": "apps/web/app/actions/home-feed.ts",
+      "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第三十一批1项施工准入核验报告_20261217_V0.1.md",
+      "blob_sha": "0206fdf53e9e531ae92eeaf8f19eb4d81b114937"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-01-20261225.json",
+      "blob_sha": "ce71cb369d3921121c49b9f4c8c95a165db18ba1"
+    },
+    {
+      "path": "apps/web/app/explore/page.tsx",
+      "blob_sha": "1b12f843f2c470f6b4db75210e80b41595467707"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreSurface.tsx",
+      "blob_sha": "73ee1fa1b7b62ac35445ffc4e1c9abd9b5906f62"
+    },
+    {
+      "path": "tests/e2e/stc02-c01-home-exp-journey.spec.ts",
+      "blob_sha": "0acf9a7ec3576afa0f27031fbf8c3e0bfdf0617a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百一十三批XWK-001_HOME_EXP交接准入核验报告_20261218_V0.1.md",
+      "blob_sha": "f757eb71376a573a20d96b2ad6177692f729d8e1"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-01_LiveExploreStage时空比较与关系证据读取定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c4bae722a664bcc2113045f670781f8e6e4394b6"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-02_ExploreSessionTrailBranchTransitionCheckpoint与Owner会话定点审查报告_20261220_V0.1.md",
+      "blob_sha": "556b8b3dc9f36e6dd1925888a8f8a54a383f4ae8"
+    },
+    {
+      "path": "apps/web/lib/explore-entry.ts",
+      "blob_sha": "62dc41079ca9a3a28e068590a98fa174f8839060"
+    },
+    {
+      "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+      "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+    }
+  ],
+  "limitations": [
+    "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+    "No final PASS or claim that different objects form a full journey.",
+    "Code-reviewed missing validation is not proof of a new production exploit/event."
+  ],
+  "closure": "Adjudication complete; implementation and final journey acceptance remain open."
+}

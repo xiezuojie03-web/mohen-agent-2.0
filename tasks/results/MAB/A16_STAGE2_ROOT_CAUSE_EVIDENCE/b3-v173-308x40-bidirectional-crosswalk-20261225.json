@@ -69,24 +69,26 @@
     "capability_rows": 308,
     "unique_capability_ids": 308,
     "current_relationship_decisions": 306,
-    "capabilities_with_at_least_one_direct_edge": 300,
+    "capabilities_with_at_least_one_direct_edge": 298,
     "confirmed_no_direct_edge": [
       "KNO-008",
       "KNO-009",
       "KNO-020",
       "KNO-011",
       "KNO-023",
-      "PER-022"
+      "PER-022",
+      "HOM-013",
+      "XWK-003"
     ],
     "not_verified_no_direct_edge": [
       "EXP-007",
       "EXP-008"
     ],
-    "direct_mapping_edges": 392,
-    "context_or_dependency_edges": 368,
+    "direct_mapping_edges": 390,
+    "context_or_dependency_edges": 373,
     "direct_edge_capability_distribution": {
-      "0": 8,
-      "1": 222,
+      "0": 10,
+      "1": 220,
       "2": 66,
       "3": 10,
       "4": 2
@@ -228,6 +230,7 @@
         "GL-006",
         "GL-009",
         "HOM-016",
+        "HOM-013",
         "EXP-002",
         "EXP-003",
         "EXP-028",
@@ -252,12 +255,13 @@
         "MOH-013",
         "MOH-019",
         "MOH-016",
+        "XWK-003",
         "XWK-005",
         "XWK-006",
         "XWK-012"
       ],
       "direct_count": 16,
-      "context_or_dependency_count": 30,
+      "context_or_dependency_count": 32,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -312,12 +316,13 @@
         "HOM-011",
         "HOM-008",
         "HOM-012",
+        "HOM-013",
         "HOM-015",
         "EXP-031",
         "XWK-003"
       ],
       "direct_count": 9,
-      "context_or_dependency_count": 7,
+      "context_or_dependency_count": 8,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -1054,27 +1059,27 @@
       "title": "六工作面↔唯一墨痕",
       "direct_capability_ids": [
         "GL-003",
-        "HOM-013",
         "EXP-025",
         "PER-025",
         "STD-010",
         "MOH-013",
-        "XWK-003",
         "XWK-004",
         "XWK-007",
         "XWK-012"
       ],
       "context_or_dependency_capability_ids": [
+        "HOM-013",
         "EXP-027",
         "PER-011",
         "MOH-008",
         "MOH-014",
         "MOH-019",
+        "XWK-003",
         "XWK-019",
         "XWK-013"
       ],
-      "direct_count": 10,
-      "context_or_dependency_count": 7,
+      "direct_count": 8,
+      "context_or_dependency_count": 9,
       "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
     },
     {
@@ -1763,17 +1768,28 @@
     {
       "capability_id": "HOM-013",
       "capability_name": "Studio创作入口",
-      "direct_edges": [
-        "C-06"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
-        "S-01"
+        "S-01",
+        "C-06",
+        "H-01",
+        "G-05"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "C-06 owns six-workface unique Host integration; S-01 owns Studio Workbench five-stage target. Directional HOME→Studio business handoff still requires exact object/intent/receipt validation.",
+      "status": "CURRENT_C07_CONTRACT_OUTSIDE_FORMAL40_RECONFIRMED",
+      "edge_kind": "NO_DIRECT_FORMAL40_EDGE_WITH_NORMATIVE_C07_CONNECTION",
+      "basis": "B3 V1.73 §3.7 C-07 (explicit XWK-003/HOM-013) and §11.3.7, U0, WP-G4-03; C-07 is a central directional source contract but absent from unique 40 Mapping register §6.1. C-06 is Host dependency ONLY; S-01 target, H-01 source, G-05 context. No extra 41st Mapping or reassignment; responsibility-register consistency issue retained.",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "V1.85 follow-on capability-level correction",
+      "previous_a16_tentative_relation": {
+        "direct_edges": [
+          "C-06"
+        ],
+        "context_or_dependency_edges": [
+          "S-01"
+        ],
+        "basis": "C-06 owns six-workface unique Host integration; S-01 owns Studio Workbench five-stage target. Directional HOME→Studio business handoff still requires exact object/intent/receipt validation."
+      },
+      "external_normative_connection": "C-07"
     },
     {
       "capability_id": "HOM-014",
@@ -5707,18 +5723,29 @@
     {
       "capability_id": "XWK-003",
       "capability_name": "HOME→Studio",
-      "direct_edges": [
-        "C-06"
-      ],
+      "direct_edges": [],
       "context_or_dependency_edges": [
         "S-01",
-        "H-01"
+        "H-01",
+        "C-06",
+        "G-05"
       ],
-      "status": "CURRENT_EDGE_RECONFIRMED",
-      "edge_kind": "DIRECT_OR_DIRECT_PLUS_CONTEXT",
-      "basis": "C-06 is the cross-workface technical Host edge; S-01 is the Studio target and H-01 the HOME source. No dedicated directional HOME→Studio business contract is present; exact object/intent/Receipt remains a design gap.",
+      "status": "CURRENT_C07_CONTRACT_OUTSIDE_FORMAL40_RECONFIRMED",
+      "edge_kind": "NO_DIRECT_FORMAL40_EDGE_WITH_NORMATIVE_C07_CONNECTION",
+      "basis": "B3 V1.73 §3.7 C-07 (explicit XWK-003/HOM-013) and §11.3.7, U0, WP-G4-03; C-07 is a central directional source contract but absent from unique 40 Mapping register §6.1. C-06 is Host dependency ONLY; S-01 target, H-01 source, G-05 context. No extra 41st Mapping or reassignment; responsibility-register consistency issue retained.",
       "candidate_mapping_ids": [],
-      "source": "current_v173_new_relationship_search"
+      "source": "V1.85 follow-on capability-level correction",
+      "previous_a16_tentative_relation": {
+        "direct_edges": [
+          "C-06"
+        ],
+        "context_or_dependency_edges": [
+          "S-01",
+          "H-01"
+        ],
+        "basis": "C-06 is the cross-workface technical Host edge; S-01 is the Studio target and H-01 the HOME source. No dedicated directional HOME→Studio business contract is present; exact object/intent/Receipt remains a design gap."
+      },
+      "external_normative_connection": "C-07"
     },
     {
       "capability_id": "XWK-004",
@@ -5999,6 +6026,18 @@
     "EXP-007/EXP-008 remain NOT_VERIFIED with no direct edge established.",
     "KNO-008, KNO-009, KNO-011, KNO-020, KNO-023 and PER-022 have no direct Mapping edge in the current relationship decision; their status is dependency-only or explicit no-direct-owner, not a forced mapping.",
     "Every Mapping currently has at least one direct capability edge, but reverse coverage completeness still requires reading each Mapping responsibility in full and checking whether all sub-responsibilities, dependencies, failure paths and acceptance conditions are represented by the capability set.",
-    "The crosswalk still requires multi-to-many edge review, overlap/conflict analysis, 40 WP traceability and current code/production evidence verification."
-  ]
+    "The crosswalk still requires multi-to-many edge review, overlap/conflict analysis, 40 WP traceability and current code/production evidence verification.",
+    "2026-12-26 HOM-013/XWK-003 correction: C-07 exists as a directional contract in B3 §3.7 but not in the unique 40 Mapping registry §6.1. Both have no direct edge within the formal 40; C-06 is context only. 306/308 relationship decisions still hold; this is a confirmed formal-index coverage gap, not a 41st Mapping, not closure or re-audit of XWK-003."
+  ],
+  "current_correction": {
+    "audited_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
+    "affected_ids": [
+      "HOM-013",
+      "XWK-003"
+    ],
+    "b3_section": "§3.7 C-07; §6.1; §11.3.7; §3.3 U0",
+    "wp": "WP-G4-03",
+    "previous_crosswalk_blob": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+    "reason": "Restore explicit directional C-07 and distinguish it from C-06 technical Host. Preserve 40 fixed Mapping IDs; index defect for A18."
+  }
 }

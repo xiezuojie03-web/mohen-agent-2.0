@@ -128,3 +128,5 @@
 - **职责边界**：本文件只做能力判定（结论式），不记录施工过程。施工记录统一在 `tasks/implementation/MAB/progress.md`（追加式过程证据账）；`LOCAL-BUILD-LEDGER.md`仅作历史追溯。
 - 本文件不复制原始证据全文；施工过程细节查progress，能力判定以本文件为准。
 - 能力状态变化时原位更新本文件对应条目，并在progress留痕。
+
+- **A16 HOM-012/013/014/015（2026-12-26，main `340ab61e`）：** V1.86 §10.6.113—116；149/308（140详细、9待补、159待裁定）。C02真实源端及返回有Batch13/18生产局部证据，目标精确Revision绑定、消费者资格及Envelope仍未闭合；C07正式合同及WP-G4-03存在，GL013局部HOLD、源/目标origin_context未接、40索引与C06直接边纠正；C01 Live知识卡/目标重核未接，HOM014具体WP范围未承接，保留第7类E00。下一EXP-001；Mapping首轮40/40、最终PASS 0/40；WP最终复核未完。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/` 下四个capability-root-cause-HOM-01*-20261226.json。

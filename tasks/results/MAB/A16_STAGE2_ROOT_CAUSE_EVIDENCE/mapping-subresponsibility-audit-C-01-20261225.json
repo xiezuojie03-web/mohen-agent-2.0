@@ -143,5 +143,12 @@
   "product_code_change": "NONE",
   "database_or_permission_change": "NONE",
   "deployment_change": "NONE",
-  "next": "Continue C-02 per B3 §6.1 after recording C-01; retain C-01 as non-passing until Live per-card knowledge TypedRef/source/evidence projection, target revalidation/focus, same-object return, Envelope/Receipt trace, and WP allocation are independently evidenced."
+  "next": "Continue C-02 per B3 §6.1 after recording C-01; retain C-01 as non-passing until Live per-card knowledge TypedRef/source/evidence projection, target revalidation/focus, same-object return, Envelope/Receipt trace, and WP allocation are independently evidenced.",
+  "a16_v186_capability_followon": {
+    "audited_head": "340ab61ee26e3fcc88100eb13efff4aea9061c1d",
+    "note": "HOM-014 direct C01 scope and C01-07 capability WP assignment gap confirmed; Batch18 production proves limited Live fail-closed and Demo same object/return, NOT Live eligible knowledge card. E00 remains.",
+    "evidence": [
+      "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-014-20261226.json"
+    ]
+  }
 }
