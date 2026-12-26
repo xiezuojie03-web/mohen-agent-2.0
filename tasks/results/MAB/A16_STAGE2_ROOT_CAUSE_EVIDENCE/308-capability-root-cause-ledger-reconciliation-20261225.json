@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "bf40cd1b4c906298fe37c2e2f649a7aabb52f516",
+  "source_head": "ec3ffe6d18b12c24b927931cdf2e9096a878ae23",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 45,
+    "remaining_capabilities": 44,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 145,
-    "total_adjudicated_count_reported": 263,
-    "total_adjudicated_with_retrievable_detailed_decision": 254,
-    "next_capability_id": "MOH-013",
+    "a16_new_root_cause_adjudications": 146,
+    "total_adjudicated_count_reported": 264,
+    "total_adjudicated_with_retrievable_detailed_decision": 255,
+    "next_capability_id": "MOH-014",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7950,14 +7950,44 @@
       "order": 256,
       "capability_id": "MOH-013",
       "capability_name": "跨面上下文交接",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; PRODUCTION_RUNTIME_EVIDENCE_MISSING; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
+      "current_strategy_design_gap": "B3 V1.73 §3.7 C-06、§11.9.1—2、§13.1/§13.6.1及Experience/API §10.4定义唯一ContextEnvelope、TypedRef@Rev、ReturnAnchor、目标鉴权、接收结果、失效及恢复；V1.73 Crosswalk确证C-06直接边，旧第7类依据缺失已解除。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; LIVE_GLOBAL_ENVELOPE_HANDOFF_NOT_CONNECTED; SPECIALIST_WATCH_EXP_ROUNDTRIP_VERIFIED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "CURRENT_C06_DESIGN_AND_MAPPING_CONFIRMED; GLOBAL_LIVE_HANDOFF_EXPLICITLY_DISABLED_AND_ENVELOPE_ONLY_DEMO; SPECIALIST_WATCH_EXP_ROUNDTRIP_PRODUCTION_VERIFIED_NOT_GLOBAL_HOST",
+        "root_cause_type": [
+          "E1_LIVE_GLOBAL_HANDOFF_CONTEXT_AND_RECEIPT_LINEAGE_OMITTED",
+          "E3_GLOBAL_HOST_HANDOFF_TARGET_REAUTHORIZATION_AND_RETURN_NOT_CONNECTED",
+          "E5_REAL_SIX_WORKFACE_HANDOFF_JOURNEY_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "C-06"
+        ],
+        "supporting_mapping_edges": [
+          "G-05",
+          "G-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "C-06"
+        ],
+        "context_or_dependency_ids": [
+          "G-05",
+          "G-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 257,
@@ -8724,7 +8754,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "MOH-013",
     "MOH-014",
     "MOH-015",
     "MOH-017",

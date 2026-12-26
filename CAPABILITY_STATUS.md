@@ -201,3 +201,5 @@
 - **建议与用户确认（MOH-011）**：第5类“工程实现缺陷，但设计依据完整”。B3/Agent/Experience/API合同已定义Proposal、ExperienceAction、显式接受/拒绝、影响范围、服务端授权、幂等事件与Receipt。Demo Proposal/confirmAction仅sessionStorage；Live Host的TaskConfirmation是用户研究委托预览，确认后创建M5 ResearchTask，不是Agent Proposal。Live Agent Proposal生成、用户决策事件、服务端Action授权/dispatch/Receipt未接通。E1/E3/E4/E5。Mapping M5-02/G-05直接、G-04上下文；WP主责NOT_VERIFIED。86=NOT_VERIFIED、G229=G_HOLD、A_G=UNRESOLVED保持。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json。
 
 - **受授权动作执行（MOH-012）**：第5类“工程实现缺陷，但设计依据完整”。Studio专业pause/stop/resume及Owner隔离、事件/幂等已真实生产验证；全局Host仅研究委托创建与状态/事件读取，服务端next_allowed_actions未投影已有专业控制、Host无后续动作派发及同源回执链。E3/E5；G-05/AUTH-02直接，AUTH-01/M5-02依赖；WP主责NOT_VERIFIED。86、G229、A_G保留。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-012-20261226.json。
+
+- **跨面上下文交接（MOH-013）**：旧第7类调整第5类。全局Host requestHandoff仅Demo，Envelope来源为DemoSession；Live跨面共享内存任务状态不等于正式情境交接。WATCH→EXP→原WATCH 16/16局部生产已验，不能重做也不能外推C-06。 E1/E3/E5；C-06直接、G-05/G-04依赖，WP主责NOT_VERIFIED；86/G229/A_G保持；不自动准入施工。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json。

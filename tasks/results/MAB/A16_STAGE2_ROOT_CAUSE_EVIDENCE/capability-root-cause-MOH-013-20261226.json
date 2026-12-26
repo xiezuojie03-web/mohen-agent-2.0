@@ -1,0 +1,89 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-013",
+  "capability_name": "跨面上下文交接",
+  "master_order": 256,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "ec3ffe6d18b12c24b927931cdf2e9096a878ae23",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "CURRENT_C06_DESIGN_AND_MAPPING_CONFIRMED; GLOBAL_LIVE_HANDOFF_EXPLICITLY_DISABLED_AND_ENVELOPE_ONLY_DEMO; SPECIALIST_WATCH_EXP_ROUNDTRIP_PRODUCTION_VERIFIED_NOT_GLOBAL_HOST",
+  "root_cause_type": [
+    "E1_LIVE_GLOBAL_HANDOFF_CONTEXT_AND_RECEIPT_LINEAGE_OMITTED",
+    "E3_GLOBAL_HOST_HANDOFF_TARGET_REAUTHORIZATION_AND_RETURN_NOT_CONNECTED",
+    "E5_REAL_SIX_WORKFACE_HANDOFF_JOURNEY_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 V1.73 §3.7 C-06、§11.9.1—2、§13.1/§13.6.1及Experience/API §10.4定义唯一ContextEnvelope、TypedRef@Rev、ReturnAnchor、目标鉴权、接收结果、失效及恢复；V1.73 Crosswalk确证C-06直接边，旧第7类依据缺失已解除。"
+  },
+  "implementation": {
+    "global_host": {
+      "status": "DEMO_ONLY_HANDOFF",
+      "facts": [
+        "host-context.tsx L450-454 Envelope唯一来源是DemoSession.handoffTrail；L543-573 requestHandoff遇Live直接return。",
+        "Demo Envelope含actor、工作面、对象、intent、scope、ReturnAnchor、expiry，但sourceRefs/evidenceRefs固定空；仅appendDemoHandoff到sessionStorage。",
+        "MohenHost L342-380交接UI仅Demo；目标导航router.push(SURFACE_PATHS[targetSurface])；returnToOrigin仅读当前Demo envelope.path。Live无真实目标消费、授权重验、交接接收/失败回执。",
+        "全局唯一Host与LiveTaskStore已接真实任务创建/状态，模块级singleton跨面状态共享不是业务上下文交接，不证明目标接收及恢复。"
+      ]
+    },
+    "specialist_path": {
+      "status": "LOCAL_PRODUCTION_PASS",
+      "facts": [
+        "watch-explore-handoff.ts复用public.explore_sessions.origin_snapshot、白名单/sourceSurface/ReturnAnchor/handoff_key；return route guardRoute ownerOnly并重验当前资格、精确Revision、章节和未归档。",
+        "Batch-19生产测试原始JSON verdict=true，16条checks全部pass；B1真实WATCH→EXP，B2经/return恢复同一WorkRevision/章节，H4幂等，H5异主拒绝，H6/H7错版或章节拒绝，H8恶意锚点拒绝，H9/H10过期/归档拒绝。证据只覆盖已准入C-03窄路径，不是C-06全局Agent交接。"
+      ]
+    },
+    "test": {
+      "status": "NOT_RUN",
+      "facts": [
+        "C-06首轮Mapping证据PARTIAL_WITH_FINDINGS；现有六工作面Host唯一性/Studio拒绝与恢复局部证据保留。完整六面交接、目标重验、回执、刷新/撤权及失败未验证；未新运行浏览器/CI/生产。"
+      ]
+    }
+  },
+  "mapping": {
+    "status": "CURRENT_V173_EDGE_RECONFIRMED",
+    "direct": [
+      "C-06"
+    ],
+    "context_or_dependency": [
+      "G-05",
+      "G-04"
+    ],
+    "basis": "Crosswalk已有CURRENT_EDGE_RECONFIRMED，不增加关系统计；C-06全局唯一Host集成，G-05封套/回执，G-04唯一UI。"
+  },
+  "wp": {
+    "primary": "NOT_VERIFIED",
+    "reason": "WP-G4-04明确承接GL-003/017、XWK-012；提供Host交接上下文；WP-G3-05/WP-G3-04为C-03局部链；未见MOH-013唯一WP正式能力分母，保留40WP复核。"
+  },
+  "constraints": {
+    "86": "NOT_VERIFIED_RETAINED",
+    "G229": "G_HOLD_RETAINED",
+    "A_G": "UNRESOLVED_RETAINED",
+    "no_code_change": true,
+    "no_runtime_or_production_change": true
+  },
+  "source_blobs": {
+    "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+    "specs/EXPERIENCE_CONTRACT.md": "9d001366ffaf8a262abc7883cc5885e0e15bc495",
+    "specs/API_TOOL_CONTRACT.md": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+    "apps/web/app/components/MohenHost.tsx": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab",
+    "apps/web/app/lib/mohen/host-context.tsx": "1e2c63c077afd696c0e83ddf566be2450e13d4fa",
+    "apps/web/app/lib/mohen/types.ts": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3",
+    "apps/web/app/lib/mohen/demo/demo-session.ts": "0730af876ba2d6e7d666694ca06daa2433444b1a",
+    "apps/web/app/lib/mohen/live-task-store.ts": "86f33c57da92145fa778c8e575a94edf1e34c817",
+    "apps/web/lib/watch-explore-handoff.ts": "7f62a60c162a6fdf045caf3df819d136cd11fffb",
+    "apps/web/app/api/explore/sessions/[id]/return/route.ts": "4747fa4174c3dd701c00c86be19ee4a8a016b333",
+    "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json": "c414198e7525216273cb75f2c6856e5bd39a6f7a",
+    "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json": "1c0f84d6d5c5755e65e6c3094de67137acbe138c",
+    "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+  },
+  "limitations": [
+    "分类更新仅A16根因裁定，不自动准入施工、不解除原历史C线安全限制。",
+    "与MOH-006、MOH-009同一Envelope断点及XWK-012交叉复核时统一去重。"
+  ],
+  "next_capability": "MOH-014"
+}
