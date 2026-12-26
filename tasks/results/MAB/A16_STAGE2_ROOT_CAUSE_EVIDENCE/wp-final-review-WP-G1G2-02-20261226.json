@@ -1,0 +1,255 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "bd86579b75d3a411321375486fccb1a8efb71e6a",
+  "scope": {
+    "wp": "WP-G1G2-02",
+    "capabilities": [
+      "STD-D07",
+      "ADM-004",
+      "ADM-005",
+      "ADM-006",
+      "ADM-007",
+      "ADM-008",
+      "ADM-031",
+      "DLG-009"
+    ],
+    "dlg009_scope": "FE-1—FE-4 are already included in WP-G1G2-02; DLG-009 is not a separate work package. Reuse the shared object chain and WP-G7-05 evidence only for the shared connection boundary."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "blob_sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-10.md",
+      "blob_sha": "31a45305df53142a0b1cd16b75b754ff5ab823a6"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/README.md",
+      "blob_sha": "8b753fc9b80a8029bed646210282921b615703ca"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md",
+      "blob_sha": "ef5d800bc5f86c237e39831bb4b4a5237a21a4a0"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1G2-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "41411c6f41b28df397adb062be3800f481b99ea5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_DLG-009跨工作面候选正式成果投影范围补充_20261219_V1.0.md",
+      "blob_sha": "ad863b0df23dbe0629cdfa3a337ce66dc2de8a06"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段ADM-004_OwnerReleaseConfirmation独立治理问题专项追溯与处置依据报告_20261219_V1.0.md",
+      "blob_sha": "a5c5a507eea60027bbd4edfa929dd55f1bc8b60c"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_G2工作包准出核验矩阵与共享对象登记_20261220_V1.0.md",
+      "blob_sha": "f2de46aa0eefb34f82cc5028f2e9a4bbea5d7fa9"
+    },
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/decisions/route.ts",
+      "blob_sha": "7f7a09f3a2d093610a462a9e5bae4df47d821b29"
+    },
+    {
+      "path": "apps/web/app/api/works/[id]/publish/route.ts",
+      "blob_sha": "c353bd1f2a9a5c37033633e093249db9ecdd2dba"
+    },
+    {
+      "path": "apps/web/app/api/admin/publications/[id]/unpublish/route.ts",
+      "blob_sha": "efabe210e7f9c993bfb8866a9e124060cd7b2ee6"
+    },
+    {
+      "path": "apps/web/lib/gate-review.ts",
+      "blob_sha": "01f4afcc9dafdbef3ab59f58851a79c8ba5025e6"
+    },
+    {
+      "path": "apps/web/lib/formal-publication-chain.ts",
+      "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/admin-work-revision-compare.ts",
+      "blob_sha": "0d138f871da5aa9684657d6983de3763dc5cf0d9"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "apps/web/lib/work-publish-qualification.ts",
+      "blob_sha": "144fd429667c0b5a119623386b531054d8ba5ea8"
+    },
+    {
+      "path": "apps/web/lib/studio-formal-qualification.ts",
+      "blob_sha": "c2b374de0d660ab01913f583cef159fb5879a8b9"
+    },
+    {
+      "path": "packages/data-access/src/work-qualification-reader.mjs",
+      "blob_sha": "dd4e631208edcfdb624d11c7c8bde7949bc8449e"
+    },
+    {
+      "path": "apps/web/lib/kad1-policy.mjs",
+      "blob_sha": "b895f371fdfd1f5fa977cf1960fd9fb93205121f"
+    },
+    {
+      "path": "apps/web/app/api/works/route.ts",
+      "blob_sha": "6364147ef414231bd208b61d64705dc02efd290c"
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "prior_mab_stage2_basis": "READY_WITH_LIMITATIONS",
+    "prior_ai_review": "PASS_WITH_LIMITATIONS (historical, superseded by this current-main recheck)",
+    "design_basis": "COMPLETE_FOR_SCOPE",
+    "engineering": "PARTIAL",
+    "product_complete_pass": false,
+    "owner_decision_required": false
+  },
+  "root_causes": [
+    {
+      "id": "G1G2-E1",
+      "type": "E1 engineering authorization",
+      "severity": "material",
+      "finding": "Publish and unpublish API routes authorize by the global operator role. The database functions validate actor presence, exact revision/current Gate/rights and self-review constraints, but do not check a project/object/action/purpose/time-bounded GovernanceGrant. Production identity.governance_grants and identity.project_memberships both contain zero rows. The required scoped operator authorization is therefore not evidenced or enforced by the current route/DB path."
+    },
+    {
+      "id": "G1G2-E2",
+      "type": "E2 engineering qualification",
+      "severity": "critical",
+      "finding": "The formal Studio publish branch in publication.ts intentionally bypasses requireIndependentWorkPublicationG5 and calls formalPublish directly. The Watch read SQL then calls qualification_allows with ga.consumer (the stored Gate consumer) instead of requiring consumer='watch'. In production the one active Studio pointer has a producer G5, no Watch-bound work_revision_binding/qualification_refs were found, yet the current STUDIO_REVISION_WATCHABLE_SQL predicate returns one row. This permits a producer-context Gate to satisfy the Watch read predicate and does not meet DLG-009 FE-4 consumer-specific qualification."
+    },
+    {
+      "id": "G1G2-E3",
+      "type": "E3 engineering/user-state",
+      "severity": "material",
+      "finding": "AdminWorkbench states that Owner-authored works must use a separate Owner responsibility confirmation path. The current ADM-004 V1.1 policy decision says no current policy specifies a mandatory OwnerReleaseConfirmation trigger; Owner=Creator does not automatically trigger it. The UI wording therefore overstates a conditional future mechanism and can mislead users/operators. No default Owner gate or OwnerReleaseConfirmation service should be added."
+    },
+    {
+      "id": "G1G2-E4",
+      "type": "E4 source-of-truth consistency",
+      "severity": "inherited",
+      "finding": "Formal Admin/Watch paths read the Studio work_revisions envelope content while KALC §19.1 and the G2 contract specify publication.work_revisions as the unique body source and the Studio row as an envelope/reference. Three currently mapped production envelope/body pairs have identical title/content, but the dual read source remains and can diverge. This is inherited from WP-G1-08 and must be cross-referenced, not duplicated as a new root cause."
+    },
+    {
+      "id": "G1G2-E5",
+      "type": "E5 journey verification",
+      "severity": "material",
+      "finding": "Current production has one exact formal object chain and the current Watch SQL predicate returns one row, but that predicate is not consumer-specific as required above. No current-turn browser/API E2E was run to prove the same user/work/revision journey across Studio, Admin and WATCH, including withdrawal/revocation and refresh."
+    }
+  ],
+  "verified_positive": [
+    "AdminWorkbench and API-062 now support CHANGES_REQUESTED; the historical 2026-12-21 finding that the route/UI only accepted approved/rejected is stale.",
+    "Admin exact two-Revision comparison UI/API now exists; formal source inconsistency is inherited from WP-G1-08.",
+    "ADM-004 final V1.1 confirms conditional OwnerReleaseConfirmation only when a future valid policy explicitly triggers it; no current trigger, no default Owner gate and no Owner decision hold.",
+    "Formal publication/withdrawal functions and one unified PublishedPointer table exist; no second publication service or pointer is needed.",
+    "The G2 chain tables checked in production now have RLS enabled and policies; anon/authenticated have no schema USAGE or direct SELECT on these tables. The historical RLS-disabled snapshot for these tables is stale."
+  ],
+  "production_read_only": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "studio_submission_snapshots": 8,
+    "publication_editorial_decisions": 11,
+    "publication_snapshots": 10,
+    "published_pointers": 7,
+    "pointer_by_source_schema": {
+      "publication_legacy": 6,
+      "studio_formal": 1
+    },
+    "publication_withdrawals": 6,
+    "studio_work_revisions": 8,
+    "studio_work_revisions_with_formal_revision_id": 3,
+    "publication_work_revisions": 52,
+    "formal_envelope_body_pairs": 3,
+    "exact_title_content_matches": 3,
+    "content_divergences": 0,
+    "formal_submissions_mapped_through_studio_envelope_to_publication_body": 3,
+    "editorial_decisions_exact_submission_snapshot": 11,
+    "publication_snapshots_exact_decision_and_submission": 10,
+    "active_formal_pointer_exact_snapshot": 1,
+    "active_formal_pointer_approved_decision": 1,
+    "active_formal_pointer_exact_submission_snapshot": 1,
+    "active_formal_pointer_current_g5": 1,
+    "active_formal_pointer_g5_consumer": "producer",
+    "active_formal_pointer_watch_bound_g5": 0,
+    "active_formal_pointer_watch_qualification_refs": 0,
+    "current_studio_watchable_sql_predicate_rows": 1,
+    "work_publication_decisions_legacy": 8,
+    "work_publication_decisions_machine_reviewer": 7,
+    "g5_audits_total": 10,
+    "g5_audits_current_qualification_valid": 3,
+    "g5_audits_invalid": 7,
+    "g5_audits_machine_signed": 10,
+    "identity_governance_grants": 0,
+    "identity_project_memberships": 0,
+    "control_owner_reviews": 0,
+    "control_governance_actions": 0,
+    "rls": {
+      "control_gate_audits": {
+        "enabled": true,
+        "policies": 4
+      },
+      "control_governance_actions": {
+        "enabled": true,
+        "policies": 1
+      },
+      "publication_editorial_decisions": {
+        "enabled": true,
+        "policies": 2
+      },
+      "publication_publication_snapshots": {
+        "enabled": true,
+        "policies": 2
+      },
+      "publication_published_pointers": {
+        "enabled": true,
+        "policies": 1
+      },
+      "publication_withdrawals": {
+        "enabled": true,
+        "policies": 2
+      },
+      "publication_work_revisions": {
+        "enabled": true,
+        "policies": 2
+      },
+      "studio_submission_snapshots": {
+        "enabled": true,
+        "policies": 2
+      },
+      "studio_work_revisions": {
+        "enabled": true,
+        "policies": 3
+      },
+      "anon_authenticated_schema_usage": false,
+      "anon_authenticated_direct_select": false
+    },
+    "note": "Read-only production SELECTs and policy metadata only; no personal content exported. Counts do not establish browser/API E2E."
+  },
+  "verification_limits": {
+    "current_turn_browser_e2e": "NOT_RUN",
+    "current_turn_production_http": "NOT_RUN",
+    "unit_tests": "Source reviewed; not executed in this audit.",
+    "production_mutation": "NONE",
+    "code_or_schema_change": "NONE",
+    "deployment_change": "NONE"
+  },
+  "next": "WP-G6-01 (Batch-10 first card). DLG-009 is not a separate work package and is already contained in WP-G1G2-02."
+}
