@@ -1,0 +1,139 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "902a924e7627608f0eff86e2b1d9ac049b8071ee",
+  "capability": {
+    "id": "STD-R11",
+    "name": "证据与反证对照",
+    "user_outcome": "对同一精确ClaimRevision，逐条并列查看支持、反驳、语境化证据，比较来源独立性/冲突、时间与空间适用范围、定位与权利状态；明确区分“未发现反证”和“没有反证”，不自动裁决或晋级。"
+  },
+  "verdict": "E_SUPPORT_COUNTEREVIDENCE_COMPARISON_VIEW_AND_PRIVATE_CLAIM_EVIDENCE_READ_API_MISSING",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_WRITE_RELATION_BRIDGE_EXISTS",
+    "E_PRIVATE_CLAIM_EVIDENCE_READ_API_MISSING",
+    "E_FE_COMPARISON_VIEW_MISSING",
+    "DATA_RELATION_TYPES_EXIST",
+    "PRODUCTION_COUNTEREVIDENCE_NOT_VERIFIED",
+    "WP_SCOPE_TRACE_UNVERIFIED"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§11.5.11.3 C",
+      "§19.7.4—§19.7.10"
+    ],
+    "conclusion": "设计完整：按精确ClaimRevision聚合Evidence，支持/反驳/语境化关系独立呈现，逐条回溯ReadUnit/Locator/Quote/Source，比较来源冲突、时空适用边界与不确定性；未发现反证不等于不存在反证；候选保持UNASSESSED，不自动评分、裁决、Gate晋级或混入G5。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "M5-01",
+      "X-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "adjudicated_owner": "UNVERIFIED_CLASS5_WP_SCOPE",
+    "finding": "G1 32项正式覆盖矩阵未列STD-R11；WP-G1-02覆盖STD-C01/C02/C03，WP-G1-07覆盖STD-R10/R12/R15补证/R16，均未把STD-R11列为唯一主责。步骤1.4准入报告已形成B线要求，但未在当前正式WP覆盖中找到唯一承接包。"
+  },
+  "implementation_review": {
+    "studio_ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "认识面板展示材料snippet、sourceRef文字、适用年份及通用反证/限制提示；当缺口为空时显示“墨痕未报出反证；不等于不存在”。该诚实提示不是逐ClaimRevision支持/反驳/语境化证据对照；界面还明确显示主张—证据关系图与持久化Claim读取链NOT_CONNECTED。"
+    },
+    "evidence_bridge": {
+      "path": "packages/data-access/src/evidence-bridge-repository.mjs",
+      "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
+      "finding": "linkClaim支持精确ClaimRevision与supports/contradicts/contextualizes写入；linkReading支持ReadUnit到Evidence的byte-range/quote/HMAC关联；Repository无私有候选Evidence/ClaimRevision读取方法。"
+    },
+    "schema": {
+      "path": "supabase/migrations/20261102145410_mab_m2_evidence_bridge.sql",
+      "blob_sha": "2026eee38c139d2befc22904e12b7d1726b1a65f",
+      "finding": "既有world.claim_evidence_links.claim_revision_id/support_type和evidence.read_unit_evidence_links结构可保存三类关系与定位；Migration存在不证明生产已完整部署或数据已回填。"
+    },
+    "lineage": {
+      "path": "packages/data-access/src/lineage-read-repository.mjs",
+      "blob_sha": "48a29a8e45e06256e470d350d447e54e1acc77e4",
+      "finding": "只从G5 PASS Evidence Pointer读取已发布证据；这是正确发布隔离，不能扩权作为私有UNASSESSED候选证据的Studio查询。"
+    },
+    "research_read": {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "finding": "按Project读取已有ReadUnit/evidence refs并生成reading_note/材料候选；不按ClaimRevision聚合supports/contradicts/contextualizes，也不构成比较读模型。"
+    },
+    "api_surface": {
+      "finding": "当前Studio API树没有私有ClaimRevision-Evidence对照读取端点；/api/studio/research-read返回Project材料快照，/api/studio/assets references返回Asset引用报告，均不是证据与反证对照服务。"
+    }
+  },
+  "confirmed_engineering_findings": [
+    {
+      "layer": "FE",
+      "finding": "主张卡显示材料来源和泛化缺口，不展示逐条支持/反驳证据，不呈现来源冲突与时空适用边界，也没有从ClaimRevision点击回到精确Evidence/ReadUnit/Locator的交互。"
+    },
+    {
+      "layer": "BE",
+      "finding": "写入侧支持三类关系，但缺少Owner/Project范围内按精确ClaimRevision读取、聚合并回溯私有候选Evidence的API/Repository。"
+    },
+    {
+      "layer": "DATA",
+      "finding": "关系表和类型存在；缺少统一冲突组/比较结论/适用边界聚合读模型。不得因此新增平行证据库或新表。"
+    }
+  ],
+  "production_evidence": {
+    "historical_strategy_observation": "旧策略表记录一份生产样本的7条claim_evidence_links均为supports。",
+    "treatment": "该样本不是本日生产查询；只能说明当时样本中观察到的关系类型，不得推断生产中不存在contradicts/contextualizes，也不得补造反证。",
+    "batch06_path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+    "batch06_blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+    "limitation": "Batch06证明reading_note/引用报告与部分依赖回读，但verified_original_bindings=0且display因RIGHT_NOT_ALLOWED阻断；不证明完整ClaimRevision—Evidence—ReadUnit—原件链或支持/反驳对照。"
+  },
+  "verification_limits": {
+    "actions_this_turn": "只读检查当前main UI、API、Repository、Migration、B3、Mapping/WP矩阵和既有生产回执；未运行测试/E2E、未查询/写入生产数据库、未执行Gate/部署。",
+    "tests": "NOT_RUN；既有测试源码不等于本轮执行。",
+    "production": "没有新增生产查询；旧样本7条supports不作为当前全量事实。",
+    "conclusion": "当前main直接证明FE对照视图和私有ClaimRevision证据读取API未接通；生产反证覆盖及Owner完整旅程仍NOT_VERIFIED。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§11.5.11.3 C、§19.7.4—§19.7.10"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百四十二批1项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "[fetch exact blob pending]",
+      "locator": "§2—§5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "§2—§3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-07_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "a6b0be5e2d4f3c93ecff13796dfe8ae6163b1c4e",
+      "locator": "§1—§3"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+      "locator": "assetReadback/rights view"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "capability_rows[STD-R11]"
+    }
+  ]
+}
