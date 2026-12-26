@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.114
+状态版本：V1.115
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -8,11 +8,11 @@
 
 ## 唯一当前有效综合审计报告
 
-**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.114](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
+**[《墨痕2.0当前有效产品设计与真实工程实现差距终结性审计报告》V1.115](../../results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)**
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.114是唯一持续更新的综合报告；§10.6.177—205完成STD-R05/001/002/005/007/009/010/R01/R02/R04/R06/R07/R08/R09/R10/R11/R12/R13/R14/I09/R15/R16及ADM-013/ADM-014/ADM-015/ADM-016证据保留裁定、ADM-017/ADM-019/ADM-020根因裁定；234/308（225详细、9待补叙述、74待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-024. 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
+V1.115是唯一持续更新的综合报告；§10.6.177—206完成此前已登记裁定并新增ADM-024根因裁定；235/308（226详细、9待补叙述、73待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。下一ADM-025。 逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`；独立证据同目录。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -674,3 +674,10 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - 308能力根因裁定记录现为121/308；其中112项有可回读详细裁定（前序109项+GL-001/GL-004/GL-006），9项MOH-010/STD-006/STD-B01—B06/STD-R03待补叙述，187项待裁定。下一项按308母表顺序为GL-007。
 - 唯一逐ID底表：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json；独立证据：capability-root-cause-GL-006-20261225.json；综合报告V1.62 §10.6.88。
 - Batch-04生产回执未记录部署commit SHA，本轮未重新运行浏览器。40项Mapping首轮覆盖40/40、最终PASS仍0/40；当前V1.73关系决定306/308，EXP-007/008仍NOT_VERIFIED。
+
+## A16当前最新根因裁定（V1.115）
+
+- **ADM-024｜质量问题追踪：已完成根因裁定。** 结论`PARTIAL_IMPLEMENTATION_WITH_AUTHORIZED_HOLD`：设计依据完整；FE Finding逐项读模型、BE查询/分派/人工处置/复核服务和DATA独立Finding对象未形成。第一阶段准入明确只允许只读CheckRun/QualityReport详情，Finding实体与人工处置/复核仍HOLD；该范围的缺失不冒充未经授权的工程遗漏。生产只读查询发现规则、批准机审范围、CheckRun、治理动作和读质量检查均为0行；RLS已启用，机器写入权限受限；E2E NOT_VERIFIED。
+- ADM-024直接Mapping为A-02、上下文依赖A-03已由当前V1.73 Crosswalk确认；A-02九项直接能力的精确WP子责任分配仍未完整建立，不推定WP主责。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-024-20261226.json`；详见综合报告V1.115 §10.6.206。
+- 当前唯一断点：**ADM-025｜治理记录**。不重复ADM-024；继续按当前main、B3 V1.73、308项母表、Mapping/WP/代码/数据/权限/生产证据和真实用户行为纵向核验。
