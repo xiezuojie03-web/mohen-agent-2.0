@@ -1,0 +1,90 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "2e3b77a35fc8ab0d9b54a1c41fb384e727434992",
+  "capability": {
+    "id": "ADM-027",
+    "name": "异常诊断与恢复"
+  },
+  "verdict": "PARTIAL_IMPLEMENTATION_WITH_AUTHORIZED_RECOVERY_HOLD",
+  "root_cause_type": [
+    "NO_CONFIRMED_DESIGN_GAP",
+    "E1_FE_PER_RUN_DIAGNOSTIC_DETAIL_AND_NEXT_STEP_GUIDANCE_INCOMPLETE",
+    "E3_BE_JOB_DETAIL_AND_ERROR_CONTEXT_READ_SERVICE_INCOMPLETE",
+    "RECOVERY_EXECUTION_EXPLICITLY_HELD_BY_ADMISSION",
+    "NO_AUTHORIZED_RECOVERY_ENGINE_OR_RECOVERY_RECEIPT"
+  ],
+  "design": {
+    "b3": "V1.73 §3.5 A-02; §11.6.3; §11.6.6; §11.6.13—§11.6.14",
+    "admin_screen": "Admin屏幕级施工图补充 V1.0 §3.8; Admin技术规范 V1.5 §9.1工作区08",
+    "api": "API_TOOL_CONTRACT §10.5; current production-run and invalidation source contracts",
+    "requirement": "Separate configuration readiness, real service health, task execution and receipts. Show real exception objects, source, timestamps, error context and allowed next step; do not infer process health from configuration or DB ping; do not treat unknown as failed or successful; recovery must use the responsible existing service and return a real receipt."
+  },
+  "admission_boundary": {
+    "report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md",
+    "verdict": "PARTIAL_ADMIT_B_READ_ONLY_DIAGNOSTIC_AND_NEXT_STEP_GUIDANCE; HOLD_RECOVERY_EXECUTION_AND_NEW_ENGINE",
+    "permitted": "Read-only diagnostic view, source/error/update-time display and authorized next-step guidance.",
+    "held": "Recovery execution, new Runner/Registry/Incident/RecoveryAttempt engine, automatic retry, or writing source business state. Governance action ledger is not a recovery receipt."
+  },
+  "implementation": {
+    "frontend": {
+      "path": "apps/web/app/admin/ExecutionReadiness.tsx",
+      "blob_sha": "ad12f55cff1ad85c46c7a3115a2960fa552fe303",
+      "finding": "Shows configuration readiness, a single database round-trip health probe, NOT_CONNECTED/HOLD services, aggregate production_runs counts and migration ledger. It does not provide per-run diagnostic detail, exact failure reason/evidence, responsible owner, recovery preconditions or a concrete allowed next action beyond refreshing the summary."
+    },
+    "backend": {
+      "runtime_service": "apps/web/lib/admin-platform-runtime.ts",
+      "runtime_blob_sha": "d6a918946f5db85d16142aec41a86e9dec70a1b5",
+      "metrics_route": "apps/web/app/api/admin/metrics/route.ts",
+      "metrics_blob_sha": "e01690d1cd9e9566e8941429030381f4552881dc",
+      "jobs_route": "apps/web/app/api/admin/jobs/route.ts",
+      "jobs_blob_sha": "05ff6efa2fc974fdc9f2fb4307e806e919b87c89",
+      "finding": "Runtime service probes only select 1 against the database; lists provider, runner, storage and WATCH consumer as NOT_CONNECTED because no real health source exists; aggregates RUNNING/HOLD/FAILED/PASS and timestamps from control.production_runs. /api/admin/jobs returns at most 50 run_id/status/current_stage/started_at rows only. No detailed per-run failure/error/evidence/receipt view or recovery action API was found."
+    },
+    "data": {
+      "finding": "control.production_runs and control.invalidation_events are existing source records. No unified incident/recovery-attempt engine or durable recovery receipt was found. This absence is within the explicit no-new-engine / recovery-HOLD boundary, not permission to add a parallel execution system."
+    }
+  },
+  "production_snapshot": {
+    "queried_at": "2026-12-26",
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "production_runs_by_status": {
+      "FAILED": {
+        "rows": 16,
+        "latest_started_at": "2026-11-14T06:34:53Z",
+        "latest_finished_at": "2026-11-18T05:24:48Z"
+      },
+      "HOLD": {
+        "rows": 55,
+        "latest_started_at": "2026-12-22T10:13:41Z",
+        "latest_finished_at": "2026-12-22T10:13:47Z"
+      },
+      "PASS": {
+        "rows": 15,
+        "latest_started_at": "2026-12-23T10:48:09Z",
+        "latest_finished_at": "2026-12-23T12:05:35Z"
+      },
+      "RUNNING": {
+        "rows": 68,
+        "latest_started_at": "2026-11-13T06:58:56Z",
+        "oldest_started_at": "2026-11-07T08:01:46Z"
+      }
+    },
+    "total_rows": 154,
+    "interpretation": "Production has 68 records still marked RUNNING, whose latest start is 2026-11-13 and oldest start is 2026-11-07. Without Runner heartbeat/receipt evidence the platform cannot establish whether those processes are actually alive; do not call them live or failed. 55 HOLD, 16 FAILED and 15 PASS are real stored states."
+  },
+  "mapping": {
+    "direct": [
+      "A-02"
+    ],
+    "context": [
+      "G-05",
+      "G-04"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "relation": "Current V1.73 crosswalk marks A-02 direct and G-05/G-04 context/dependencies. The A-02 mapping audit does not establish exact WP-to-subresponsibility ownership for its direct capabilities; no WP owner is inferred."
+  },
+  "formal_ruling": "Design is sufficiently explicit. Current implementation provides a truthful but coarse read-only operational summary: configuration, DB-only health, explicit NOT_CONNECTED states and production-run counts. It lacks per-run diagnostic detail and actionable next-step guidance needed to diagnose an actual exception. The existing jobs endpoint only returns run ID/status/current stage/start time. Recovery execution and any new recovery engine are explicitly held by the existing admission; that absence is an authorized boundary, not an unauthorized engineering omission. Production has 68 RUNNING rows with old start times but no Runner heartbeat, so actual process liveness is UNKNOWN. Root cause is partial read-only diagnostics plus an authorized recovery hold; E2E diagnosis-to-recovery is NOT_VERIFIED. No production writes or recovery attempts were performed."
+}
