@@ -1,6 +1,6 @@
 # 当前有效产品设计与真实工程实现差距终结性审计｜唯一状态入口
 
-状态版本：V1.161
+状态版本：V1.162
 更新日期：2026-12-26（UTC+8）
 审计性质：A01—A15成果继承；A16继续按方案C真实普通用户体验主线与308/40/40纵向追溯，只更新审计证据/报告/状态，不做STC-06施工。
 唯一仓库：`xiezuojie03-web/mohen-agent-2.0`
@@ -12,7 +12,7 @@
 
 **历史过程研究输入：[V1.1](../../results/MAB/墨痕2.0_历次审计设计整改工程施工与验收反复过程及根因研究_20261225_V1.1.md)**（已完成；仅对影响A16裁定的具体历史因果空白定点补证）。
 
-V1.161是唯一持续更新的综合报告；§10.6.288：308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核17/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-08。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch07-20261226.json`。以下历史记录不替代当前断点。
+V1.161是唯一持续更新的综合报告；§10.6.289：308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核17/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-10。证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch07-20261226.json`。以下历史记录不替代当前断点。
 
 ## 历史校准基线、首轮结果与当前A16执行状态
 
@@ -981,3 +981,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 ## A16最近完成与唯一当前断点（2026-12-26｜V1.161）
 
 308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核17/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-08。
+
+
+## A16最近完成与唯一当前断点（2026-12-26｜V1.162）
+
+- 最近完成：WP-G1-08独立终核，结论PARTIAL_WITH_FINDINGS；原MAB依据READY_WITH_LIMITATIONS，产品/工程未PASS。
+- 当前生产：8条Studio封套、3条formal_revision_id同Work精确关联、5条unbound；Publication正文52条；Studio提交快照8条；Publication快照10条；发布指针7条（6条Publication Revision指针、1条Studio Revision指针）。WATCH SQL与Admin已裁决列表仍读取Studio封套正文，需定点整改；本轮未做浏览器/CI/Provider验证。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-08-20261226.json`。
+- 下一唯一断点：WP-G1-10，继续Batch-08剩余工作包；既有308能力及Mapping/跨组关系已完成项继承，不重做。
