@@ -118,7 +118,6 @@
   },
   "production_data": {
     "project_ref": "fwrhxddcpkibsnmddcfl",
-    "observed_at_utc": "2026-12-26T00:00:00Z",
     "pointer_counts": {
       "total": 7,
       "legacy_publication": 6,
@@ -163,7 +162,8 @@
       }
     ],
     "studio_row": "See engineering_evidence.watch_consumer_boundary.production_row.",
-    "conclusion": "The six legacy pointer revisions have no WATCH-consumer G5 audit rows. The one Studio pointer has producer-context G5 only. These database facts do not prove a successful real Operator/browser publication journey."
+    "conclusion": "The six legacy pointer revisions have no WATCH-consumer G5 audit rows. The one Studio pointer has producer-context G5 only. These database facts do not prove a successful real Operator/browser publication journey.",
+    "observed_on": "2026-12-26; SQL connector did not return an exact execution timestamp"
   },
   "mapping": {
     "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
