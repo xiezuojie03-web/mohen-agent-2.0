@@ -2694,4 +2694,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 生产Supabase只读：gate_audits 832、invalidation_events 22、production_runs 154、execution_control_events 11、D00 authorization events 14、research_events 581、migration ledger 65；governance_actions/access_events/check_runs/read_quality_checks本次观察0行。
 - 结论：D类无施工级设计缺口；E类任务级事件投影不完整。只读跨域索引已存在，但缺当前task_ref/精确Revision/before-after/Receipt完整链；不同域事件不拼接因果关系。A-01直接、A-02上下文；WP唯一子责任NOT_VERIFIED。
 - 未修改代码、Schema/Migration、RLS/GRANT、生产数据、Runtime或部署；真实Operator浏览器旅程未执行，保持NOT_VERIFIED。
-- A16累计248/308（239详细、9待补叙述、60待裁定）；关系289/308、19待核；40 Mapping最终PASS 0/40；40WP及真实旅程未完成。下一项ADM-004。
+- A16累计248/308（239详细、9待补叙述、60待裁定）；关系289/308、19待核；40 Mapping最终PASS 0/40；40WP及真实旅程未完成。下一项ADM-010。
+
+- **正式顺序纠偏：** 对照308项根因底表的order字段，ADM-004（order 224）已有既存裁定，不重复；ADM-003（order 239）完成后下一项为ADM-010（order 240），已同步唯一断点。
