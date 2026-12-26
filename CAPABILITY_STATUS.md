@@ -159,3 +159,6 @@
 
 
 - **A16 ADM-011（2026-12-26，main `7e660360`）：** V1.121 §10.6.212；241/308（232详细、9待补叙述、67待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。Admin知识资产列表UI、Operator-only API、20类表注册表、搜索/分页/详情/资格审计读取均存在；生产20类对象表共1,664行（KALC 13类1,320行＋7类支撑对象344行），另有7条独立公共图片资产。未发现ADM-011列表范围明确设计缺口或工程遗漏；真实Operator生产浏览器/HTTP E2E仍未验证，不PASS。20张表RLS均启用、anon/authenticated无直接SELECT；Vercel运行时身份仍待真实请求核验。直接Mapping A-01，依赖A-02/S-03；精确WP主责NOT_VERIFIED。下一ADM-012。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-011-20261226.json`。
+
+
+- **A16 ADM-012（2026-12-26，main `cc49e136`）：** V1.122 §10.6.213；242/308（233详细、9待补叙述、66待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。ADM-012为D4设计依据部分覆盖＋E部分实现：当前Admin详情API只返回单行raw payload与简化GateAudit，UI显示raw JSON；缺正式D/L/G对象的Source/RawItem/ReadUnit/Evidence/Claim/Relation/Rights/Dependency聚合。Studio私有AssetRevision Inspector不能替代正式知识详情。生产数据关系覆盖不均，真实Operator E2E未验证。A线AssetDetail字段级合同及独立复核通过前不得进入B线。直接Mapping A-02，依赖C-04；WP主责NOT_VERIFIED。下一ADM-026。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-012-20261226.json`。
