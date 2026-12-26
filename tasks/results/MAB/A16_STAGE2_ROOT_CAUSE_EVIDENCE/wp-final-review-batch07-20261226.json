@@ -1,0 +1,715 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "source_head": "a4e49ced410565e25a936d6ff9471f441058ee8c",
+  "date": "2026-12-26",
+  "scope": "Batch-07 two independent WP review determinations cumulative 17/40",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "tasks/implementation/MAB/PLAN.md",
+      "blob_sha": "53dc039b490f81c27bf9efc83575bff392551bf2"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+      "blob_sha": "3c7844fe6aaba37ac99fe835ba01c72e9ae7a726"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-07.md",
+      "blob_sha": "fb017f2b87ec1acab5aa134e351f5f4e278de329"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+      "blob_sha": "ee144c394fbd7a72914bd0a64207255d5217428c"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "d0e4119a021c6508d7b1dec443885b7210e27708"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "c850fe4db3da6829e76af0ad93ce35538eda5fcb"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-09_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "0371afdf9bc88ba7156064902df6b16445e51ab8"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "f36ea4514d30bcf2e72e3453dfc8828b8c11e1e8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "apps/web/lib/studio-creation.ts",
+      "blob_sha": "5a8b61ff32ba4b68747d01b3935dc97a033a10f7"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/route.ts",
+      "blob_sha": "45582f76de5b97a16d11161023d1c3ce7a9fcbb5"
+    },
+    {
+      "path": "apps/web/app/api/studio/director-plans/[id]/select/route.ts",
+      "blob_sha": "a3e239b041c51a6e2092355c9b728da6484f4293"
+    },
+    {
+      "path": "specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md",
+      "blob_sha": "e3a64d198ff9d889ec38b94bbceccc31da84d7f7"
+    },
+    {
+      "path": "supabase/migrations/20261122190000_artifact_revision_claim_revision.sql",
+      "blob_sha": "7d099590ef74e2c91eedbf3d274814202005859d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I01-20261226.json",
+      "blob_sha": "8d5980f5605a966a3e30fbc87123317b29797320"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I05-20261226.json",
+      "blob_sha": "9730bdac9816e3ba41c3250130519f5296bb450e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I09-20261226.json",
+      "blob_sha": "dabdc3225e698e0f68bdac67ddd6804bced17909"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-009-20261226.json",
+      "blob_sha": "3b7a597ffa3a67f3634ce55fb3edeb31f47887a4"
+    }
+  ],
+  "rows": [
+    {
+      "wp": "WP-G1-09",
+      "revisions": "正式卡无单独REV编号",
+      "primary": [
+        "KNO-004",
+        "KNO-005",
+        "KNO-010",
+        "KNO-012",
+        "KNO-013",
+        "KNO-014",
+        "KNO-015",
+        "KNO-016",
+        "KNO-017",
+        "KNO-018",
+        "DLG-004",
+        "DLG-005",
+        "AST-005",
+        "AST-006",
+        "AST-007",
+        "GAT-004",
+        "GAT-005",
+        "STD-I01",
+        "STD-I02",
+        "STD-I03",
+        "STD-I04",
+        "STD-I05",
+        "STD-I06",
+        "STD-I07",
+        "STD-I08",
+        "STD-I09",
+        "STD-I10"
+      ],
+      "card_mapping_refs": [
+        "S-03",
+        "S-04",
+        "M5-03"
+      ],
+      "verdict": "PARTIAL_PROTOCOL_D03_G3_D04_G4_VERIFIED_STUDIO_RECOGNITION_AND_EVIDENCE_COMPARISON_HOLD",
+      "original_disposition": "27主核；合法来源/证据继承G1-05/G1-07；确认各层资格，禁止为读Claim放宽全库权限。",
+      "design": "B3 S-03/S-04/M5-03及§19.19—21规定D03/L3世界主张/G3、D04/L4有界发现/G4独立签发、真实Studio认识概览、多解比较、证据回查、I09独立认识选择；I02/03/04/06/07/08/10施工级追溯部分仍需补齐，不由通用合同自动判完备。",
+      "engineering": "W07窄私有Claim写入与独立Gate存在，studio-research-read仍只Owner项目Asset/Original/ReadUnit/MaterialEvidence而非受权ClaimRevision/Evidence完整读取；Studio L3/L4候选结构、关系/时空、正反证、多解释、当下联系和认识方向回执未接全，不能用DirectorPlan.selected替代I09。AST005—007 kind可保存但类型专属字段及编辑、比较工作流未完整。",
+      "production": "Batch-07在Batch-06同Root ca12b00c…/0b287f41…run 7ce6a081上D03/G3、D04/G4真实独立有效签发；ClaimRevision UNASSESSED与明确supports链、D04 bounded_interpretive_finding candidate及反面/缺证；不提升为史实。既有生产权限快照无app_runtime/authenticated/anon/public读取Claim/links，权利未扩；Studio project L3/L4 candidates各0，与正式协议级成果非同一对象。原97条仅7有直接证据关联为12月旧快照，不冒充当前。",
+      "remaining": "合法作用域精确Claim/Evidence读模型和跨主拒绝、关系/时间空间及不确定性、多解释与证据对照、五母题/当下连接、认识选择I09持久化与撤权降级；真实普通用户同Root U1→U2仍未闭，禁止借用另一项目Gate。",
+      "capability_bridge": [
+        {
+          "id": "KNO-004",
+          "direct": [
+            "M5-01",
+            "M5-02"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.9",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-005",
+          "direct": [
+            "M5-01",
+            "M5-02"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.9",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-010",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-012",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03",
+            "X-01"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-013",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-014",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-015",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-016",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03",
+            "X-01"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-017",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03",
+            "X-02"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "KNO-018",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03",
+            "X-04"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.8",
+            "detail": ""
+          }
+        },
+        {
+          "id": "DLG-004",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.6",
+            "detail": ""
+          }
+        },
+        {
+          "id": "DLG-005",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.6",
+            "detail": ""
+          }
+        },
+        {
+          "id": "AST-005",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "SPACETIME_CANDIDATE_KIND_EXISTS_BUT_TYPED_PERIOD_LOCATION_PRECISION_PAYLOAD_AND_EDITOR_NOT_CONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-005-20261226.json"
+        },
+        {
+          "id": "AST-006",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "RELATION_HYPOTHESIS_KIND_EXISTS_BUT_SUBJECT_PREDICATE_OBJECT_TIME_COUNTEREVIDENCE_EDITOR_NOT_CONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-006-20261226.json"
+        },
+        {
+          "id": "AST-007",
+          "direct": [
+            "S-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "HUMANISTIC_INSIGHT_EDITORIAL_KIND_EXISTS_BUT_COMPARISON_PRESENT_LINK_AND_COMPETING_INTERPRETATION_NOT_STRUCTURED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-007-20261226.json"
+        },
+        {
+          "id": "GAT-004",
+          "direct": [
+            "M5-01"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.14",
+            "detail": ""
+          }
+        },
+        {
+          "id": "GAT-005",
+          "direct": [
+            "M5-01",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-02"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.14",
+            "detail": ""
+          }
+        },
+        {
+          "id": "STD-I01",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "E_LIVE_CLAIM_READ_SCOPE_AND_RECOGNITION_OVERVIEW_UNCONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I01-20261226.json"
+        },
+        {
+          "id": "STD-I02",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_FACT_INTERPRETATION_PRESENTATION_PARTIAL",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I02-20261226.json"
+        },
+        {
+          "id": "STD-I03",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "X-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_RELATION_AND_CHANGE_RECOGNITION_UNCONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I03-20261226.json"
+        },
+        {
+          "id": "STD-I04",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "X-04"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_SPATIOTEMPORAL_ANALYSIS_UNCONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I04-20261226.json"
+        },
+        {
+          "id": "STD-I05",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "E_HISTORICAL_ALTERNATIVE_INTERPRETATION_COMPARISON_NOT_CONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I05-20261226.json"
+        },
+        {
+          "id": "STD-I06",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_H1_MOTIF_CHECK_EXECUTION_PARTIAL",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I06-20261226.json"
+        },
+        {
+          "id": "STD-I07",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "M5-02"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_PRESENT_DAY_CONNECTION_NOT_CONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I07-20261226.json"
+        },
+        {
+          "id": "STD-I08",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "X-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_QUESTION_LIFECYCLE_PARTIAL",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I08-20261226.json"
+        },
+        {
+          "id": "STD-I09",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-02",
+            "M5-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "E_STUDIO_CLAIM_RECOGNITION_READ_COMPARE_AND_I09_U2_RECEIPT_NOT_CONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I09-20261226.json"
+        },
+        {
+          "id": "STD-I10",
+          "direct": [
+            "S-03",
+            "M5-03"
+          ],
+          "dependency": [
+            "M5-01",
+            "X-01"
+          ],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "D_SCOPE_TRACE_GAP_E_RECOGNITION_EVIDENCE_BACKLINK_NOT_CONNECTED",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I10-20261226.json"
+        }
+      ],
+      "actual_mapping_scope": [
+        "M5-01",
+        "M5-02",
+        "S-03",
+        "M5-03"
+      ],
+      "context": [
+        "X-01",
+        "X-02",
+        "X-04"
+      ]
+    },
+    {
+      "wp": "WP-G1-02",
+      "revisions": "正式卡无单独REV编号",
+      "primary": [
+        "AST-009",
+        "STD-C01",
+        "STD-C02",
+        "STD-C03",
+        "STD-C04"
+      ],
+      "card_mapping_refs": [
+        "S-04",
+        "M5-03"
+      ],
+      "verdict": "PARTIAL_DIRECTOR_PLAN_H1_H2_H3_PRODUCTION_RECEIPTS_VERIFIED_STRUCTURED_D1_D7_AND_RECOGNITION_BINDING_HOLD",
+      "original_disposition": "5定点；C01共享G7-01/G7-03，D1—D7正式定义已由现行合同确定，不重开Owner决策。",
+      "design": "B3 S-04/M5-03、H1_H2_H3_AND_COMPONENTS_CONTRACT §2/3：历史理解、导演七取舍与H3节拍分工，H1限制、A/B同维比较、精确研究Snapshot和U2选择，H2表现调整不改历史知识。",
+      "engineering": "当前studio-creation generateDirectorPlansFromFacts有H1真实限制字段，但H2 motifLine未带完整limitations，prompt仍仅要求2—3条directorDecisions自由文本，不是D1—D7逐项证据/代价/风险；generateBeats只输入angle/points与编号facts，未明确传入D1—D7/限制。严格编号别名确定性解析既有事实、截断JSON拒绝；director-plan/selected+beats及快照回读真实，AST009规范AssetRevision历史/采纳谱系仍不完整。",
+      "production": "Batch-07独立受限真实Provider委托 1 USD 上限，记录实际0.007808；H1 M4限制4项、H2同研究快照两案、H3首失败因溯源字符错拒绝，修正严格编号后A四章、原字符串4章全一致；面板首败截断JSON拒绝，后四面板成功及同选案/研究hash回读。两次失败回执和费用保留。真实API/服务回读不是普通用户同Root一贯UI；旧材料/认识候选未填充，不以导演A/B当认识I09。",
+      "remaining": "补H1限制传递、七项逐项取舍/依据/适用范围/风险可核、同维A/B比较和选择理由、H3精确继承，采纳拒绝/改选CAS/恢复历史及AST009规范资产谱系；不重做已验证Provider尝试或扩大权限。下游D05/G5/WATCH资格另核。",
+      "capability_bridge": [
+        {
+          "id": "AST-009",
+          "direct": [
+            "S-04"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "ADJUDICATED",
+          "prior_verdict": "DIRECTOR_AB_H3_REAL_RECEIPTS_EXIST_BUT_CANONICAL_ASSET_REVISION_HISTORY_AND_SELECTION_PROVENANCE_INCOMPLETE",
+          "prior_evidence": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-009-20261226.json"
+        },
+        {
+          "id": "STD-C01",
+          "direct": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.10",
+            "detail": ""
+          }
+        },
+        {
+          "id": "STD-C02",
+          "direct": [
+            "S-04"
+          ],
+          "dependency": [
+            "S-03"
+          ],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.10",
+            "detail": ""
+          }
+        },
+        {
+          "id": "STD-C03",
+          "direct": [
+            "S-04",
+            "M5-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.10",
+            "detail": ""
+          }
+        },
+        {
+          "id": "STD-C04",
+          "direct": [
+            "S-04",
+            "M5-03"
+          ],
+          "dependency": [],
+          "prior_root_cause_status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+          "prior_verdict": null,
+          "prior_evidence": {
+            "status": "PRIOR_ROOT_CAUSE_ADJUDICATION_RECORDED",
+            "source_report": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+            "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+            "source_section": "§10.6.10",
+            "detail": ""
+          }
+        }
+      ],
+      "actual_mapping_scope": [
+        "S-04",
+        "S-03",
+        "AUTH-02",
+        "M5-03"
+      ],
+      "context": []
+    }
+  ],
+  "limits": "Current main static and historical production evidence. No fresh paid call or production mutation. Independent Gate is not Studio UI; director A/B is not I09.",
+  "next": "WP-G1-08"
+}
