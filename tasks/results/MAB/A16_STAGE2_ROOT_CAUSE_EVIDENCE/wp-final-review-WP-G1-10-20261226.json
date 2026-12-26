@@ -1,0 +1,171 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "date": "2026-12-26",
+  "reviewed_at": "2026-12-26T15:33:00+08:00",
+  "scope": "WP-G1-10 independent terminal review; AST-010, STD-C05, STD-C06; Batch-08 remaining work package",
+  "source_head": "1a858efd2e71654bfcb53eace55c169cd6474935",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+    },
+    {
+      "path": "CAPABILITY_STATUS.md",
+      "blob_sha": "b18c07d9700eb082545ef916b15f53f6d654af93"
+    },
+    {
+      "path": "tasks/implementation/MAB/PLAN.md",
+      "blob_sha": "53dc039b490f81c27bf9efc83575bff392551bf2"
+    },
+    {
+      "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+      "blob_sha": "8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66"
+    },
+    {
+      "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+      "blob_sha": "3c7844fe6aaba37ac99fe835ba01c72e9ae7a726"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-08.md",
+      "blob_sha": "4e873ad433107c2ae0420604d17c41ecc1f2a97e"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-10_视觉叙事与MediaSelection共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "de11660cf5da32f5ea44032073fa05d83314f55f"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-10_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "66fe0ffeb4ae9af7a3d7d6b3a029db7bf2b2e610"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/media-candidates/route.ts",
+      "blob_sha": "a0271bf0e9b57cd2019f4c0e79bcfa72b1c933d6"
+    },
+    {
+      "path": "apps/web/app/api/studio/works/[id]/media-selection/route.ts",
+      "blob_sha": "089e35df72526e89f3212539570cade242a31073"
+    },
+    {
+      "path": "apps/web/lib/studio-director.ts",
+      "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/lib/studio-creation.ts",
+      "blob_sha": "5a8b61ff32ba4b68747d01b3935dc97a033a10f7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "packages/data-access/src/rights-actions.mjs",
+      "blob_sha": "2b83bb95632da5decb016542dfe9dfb032e58eb2"
+    },
+    {
+      "path": "tests/unit/studio-media-boundary.test.ts",
+      "blob_sha": "0f8b8784f2933b5d79c75a30e54bc069e4e6aeb3"
+    }
+  ],
+  "mapping": {
+    "card_mapping_refs": [
+      "S-04",
+      "M5-03"
+    ],
+    "shared_dependency": "STD-C06 reuses WP-G7-01/WP-G7-03; do not duplicate shared rights/asset systems."
+  },
+  "verdict": {
+    "wp": "WP-G1-10",
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "original_mab_basis": "READY_WITH_LIMITATIONS",
+    "design_basis": "COMPLETE_FOR_SCOPE",
+    "engineering": "PARTIAL",
+    "product_complete_pass": false,
+    "owner_decision_required": false
+  },
+  "findings": [
+    {
+      "id": "G1-10-E1",
+      "type": "engineering/user-experience",
+      "severity": "material",
+      "finding": "The media-candidates API returns REGISTERED_CANDIDATES with selection_state=HOLD and a reason, but StudioWorkbench consumes only body.assets and renders a generic '画面候选素材' list with title/license/author. It drops the backend HOLD/state/reason and does not display per-item current action rights or stable identity; this can make a registration catalogue look like selectable media."
+    },
+    {
+      "id": "G1-10-E2",
+      "type": "engineering/integration",
+      "severity": "material",
+      "finding": "selectMediaCandidates reads public.assets rows where status='verified' and returns only title/license/author/intended_use. It does not return stable Asset/AssetRevision/Source typed references, Work/Beat binding, or a current rights snapshot."
+    },
+    {
+      "id": "G1-10-E3",
+      "type": "engineering/integration",
+      "severity": "material",
+      "finding": "The media-selection POST remains a deliberate 503/HOLD fail-closed route; no media_selection AssetHead/AssetRevision rows exist in production. The generic Asset repository supports the media_selection kind, but no specific user selection persistence path is connected."
+    },
+    {
+      "id": "G1-10-E4",
+      "type": "experience",
+      "severity": "material",
+      "finding": "The main Studio preview renders beats[0] only; later beats are listed as text rather than receiving their own per-Beat media/rights/selection view."
+    },
+    {
+      "id": "G1-10-E5",
+      "type": "boundary",
+      "severity": "limitation",
+      "finding": "generateWorkPanels creates text visual-style and soundtrack plans only and is blocked when external processing is not authorized. These texts are not actual media and must not be treated as selected/generated media."
+    }
+  ],
+  "design_review": "B3 V1.73 S-04 and M5-03 provide sufficient construction-level requirements for per-Beat media references, exact WorkRevision/DirectorPlan/Source/AssetRevision binding, action-specific rights, explicit user selection, CAS/idempotency/readback, and honest HOLD states. No new design gap or Owner product decision was found. The historical independent review used B3 V1.69 and is superseded by this current-main V1.73 recheck.",
+  "code_review": {
+    "candidates_route": "Guarded by publication.works; returns REGISTERED_CANDIDATES + selection_state=HOLD + reason; cache-control no-store.",
+    "selection_route": "Guarded by publication.works; POST returns 503/HOLD and performs no write.",
+    "ui": "Loads media-candidates GET and renders only asset title/license/author; ignores state, selection_state, reason, and per-action rights. No media-selection POST call found in StudioWorkbench.",
+    "preview": "Primary preview uses beats[0]; full beat list exists separately.",
+    "asset_repository": "media_selection is an existing generic AssetKind; repository documents private persistence only, and formal references/reuse/publication require separate authorized services.",
+    "rights": "Nine-action dictionary treats absent/unknown/restricted/denied as non-permission; only explicit allowed permits an action."
+  },
+  "production_read_only": {
+    "supabase_project_ref": "fwrhxddcpkibsnmddcfl",
+    "verified_public_assets": 7,
+    "verified_asset_kinds": {
+      "photo": 6,
+      "scan_page": 1
+    },
+    "verified_with_nonempty_rights_by_action": 1,
+    "explicitly_display_allowed": 1,
+    "explicitly_adapt_allowed": 0,
+    "explicitly_download_allowed": 0,
+    "explicitly_external_processing_allowed": 0,
+    "verified_with_source_id": 1,
+    "verified_with_original_id": 1,
+    "verified_with_content_sha256": 1,
+    "studio_media_selection_asset_heads": 0,
+    "studio_media_selection_asset_revisions": 0,
+    "studio_work_revisions": 8,
+    "studio_work_revisions_with_formal_revision_id": 3,
+    "publication_work_revisions": 52,
+    "rls": {
+      "studio_asset_heads": true,
+      "studio_asset_revisions": true,
+      "asset_heads_policy": "project-scoped owner policy",
+      "asset_revisions_policy": "actor/current-user, project asset-head, delegation and execution-receipt checks"
+    },
+    "note": "Read-only SELECTs only; counts do not establish media bytes, UI behavior, rights for actions not explicitly allowed, or an end-to-end media selection."
+  },
+  "verification_limits": {
+    "unit_tests": "Source reviewed; not executed in this audit.",
+    "browser_e2e": "NOT_RUN",
+    "production_http": "NOT_RUN",
+    "provider_or_media_download_generation_playback": "NOT_RUN",
+    "schema_migration_permission_write_deployment": "NOT_RUN",
+    "production_mutation": "NONE"
+  },
+  "next": "DLG-009 scope determination: read current G2 work-package organization and ADM-004 closeout evidence, then decide whether DLG-009 and existing WP-G1G2-02 are the same shared candidate/publication chain. Do not create a duplicate work package, redo ADM-004, or jump to G3-G7."
+}
