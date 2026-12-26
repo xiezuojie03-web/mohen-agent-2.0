@@ -89,5 +89,5 @@
     "没有事件记录不证明没有业务事件；无法关联的来源不得推断因果关系。"
   ],
   "result": "CAPABILITY_ROOT_CAUSE_ADJUDICATED_WITH_VALIDATION_LIMITATIONS; WP_MAPPING_PRODUCTION_JOURNEY_NOT_PASSED",
-  "next": "ADM-004"
+  "next": "ADM-010"
 }
