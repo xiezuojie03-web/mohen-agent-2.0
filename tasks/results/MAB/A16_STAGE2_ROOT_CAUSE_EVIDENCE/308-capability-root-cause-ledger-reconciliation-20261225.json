@@ -6371,7 +6371,7 @@
           "S-03"
         ],
         "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
-        "crosswalk_blob_sha": "PENDING_NEW_BLOB",
+        "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
         "reason": "A-02 broad Admin asset governance/impact scope does not define the required typed knowledge relation graph."
       }
     },

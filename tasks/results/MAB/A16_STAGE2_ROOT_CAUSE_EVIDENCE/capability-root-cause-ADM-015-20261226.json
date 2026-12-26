@@ -31,7 +31,8 @@
     "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
     "crosswalk_blob_sha": "9b8628dccacb9683536dbe220ba1a6bebe6cc7bf",
     "status": "RELATION_SCOPE_NOT_VERIFIED",
-    "basis": "A-02 owns broad governance asset review/impact, but no exact clause maps the full typed knowledge-relation graph to A-02; M5-01/S-03 remain contextual truth sources."
+    "basis": "A-02 owns broad governance asset review/impact, but no exact clause maps the full typed knowledge-relation graph to A-02; M5-01/S-03 remain contextual truth sources.",
+    "corrected_crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
   },
   "implementation": {
     "admin_workface": {
@@ -97,6 +98,11 @@
       "path": "packages/data-access/src/evidence-bridge-repository.mjs",
       "blob_sha": "fe5de842b9c0fb24dcb10b2ff237e89e633494dd",
       "locator": "linkReading/linkClaim"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+      "locator": "V1.98 correction: ADM-015 direct edge withdrawn pending exact scope"
     }
   ]
 }
