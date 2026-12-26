@@ -1,0 +1,193 @@
+{
+  "schema": "mohen.a16.capability-root-cause-evidence.v1",
+  "audit_id": "A16",
+  "capability_id": "ADM-011",
+  "capability_name": "知识资产列表",
+  "adjudicated_at": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head_before_artifact": "7e6603605560dc861052bc70af6328c4fd6df4ab",
+  "verdict": "IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+  "root_cause_type": "PRODUCTION_EVIDENCE_GAP_ONLY_FOR_LIST_CAPABILITY",
+  "scope": "Assess ADM-011's Admin knowledge-asset listing capability only. Do not absorb the wider Knowledge Asset Governance workspace (rights matrix, impact assessment, AssetReviewDecision/archive, complete source/evidence/claim/epistemic detail) into this list capability; those are separate capabilities and remain visibly partial/not-connected where applicable.",
+  "design_basis": {
+    "status": "SUFFICIENT_FOR_LIST_SCOPE",
+    "sources": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+        "clauses": [
+          "§3.4 A-01—A-04",
+          "§11.6.6",
+          "§11.6.13"
+        ]
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "clauses": [
+          "§3.4 Knowledge Asset Governance",
+          "§4 shared components",
+          "§5 state/exception semantics",
+          "§9 ADM-V06"
+        ]
+      },
+      {
+        "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+        "note": "B3 identifies KALC as the semantic owner of 13 canonical knowledge asset classes and AssetRevision."
+      }
+    ],
+    "conclusion": "For ADM-011's list task, the design requires an identifiable knowledge-asset workspace, distinction between canonical assets/read models and Studio private assets, visible qualification state, and honest empty/error/HOLD handling. The broader screen-level governance layers are not silently declared complete by this list verdict."
+  },
+  "engineering_evidence": {
+    "ui": {
+      "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+      "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e",
+      "findings": [
+        "Six layers: 原始资料、读取、世界、意义、证据、读模型.",
+        "Layer/kind selection, search, page size 20, previous/next pagination, explicit loading/error/empty states.",
+        "Rows show object kind/ID, metadata, qualification label, gate-audit count and current gate codes.",
+        "Detail view reads the full row and all gate audits, showing gate code/result/decision origin/consumer/sign time/currentness and content fingerprint mismatch.",
+        "The UI explicitly distinguishes unsigned assets from signed-but-stale assets; it does not require a Gate before an asset can appear in the list."
+      ]
+    },
+    "api": {
+      "list_route": {
+        "path": "apps/web/app/api/admin/knowledge/route.ts",
+        "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604",
+        "finding": "Operator-only GET; without kind returns counts; with kind accepts q/limit/offset and returns all rows including unsigned objects."
+      },
+      "detail_route": {
+        "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+        "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799",
+        "finding": "Operator-only GET for exact kind/id; returns raw source row plus gate audit detail; no writes or Gate signing."
+      },
+      "data_module": {
+        "path": "apps/web/lib/admin-knowledge-assets.ts",
+        "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569",
+        "finding": "Static whitelist of 20 table-backed kinds; safe server-side query construction; counts, paginated list, audit aggregation and exact detail reader."
+      },
+      "legacy_public_image_list": {
+        "path": "apps/web/app/api/admin/assets/route.ts",
+        "blob_sha": "b0e65aa6615e0cce2c50ebef0264cacb57e849c2",
+        "data_module_blob": "109866ebe21121f14dbfb9698b50ae06ef98b02f",
+        "finding": "Separate Operator-only public image asset list supports kind/status/q filters; do not merge it with the 13 canonical knowledge asset classes."
+      }
+    },
+    "private_asset_separation": {
+      "component_blob": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464",
+      "routes": [
+        {
+          "path": "apps/web/app/api/studio/projects/route.ts",
+          "blob_sha": "fce4a26173e52de66e541057a7b6666435311e27"
+        },
+        {
+          "path": "apps/web/app/api/studio/assets/route.ts",
+          "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+        }
+      ],
+      "finding": "Studio private AssetRevision inspection is separate from canonical knowledge-list queries. It derives identity from the authenticated session, passes a signed DB session token, and uses a transaction-scoped mohen_app_runtime/owner RLS path; it is not a global Operator dump of private Studio assets."
+    },
+    "deployment_parity": {
+      "production_deployment": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+      "deployed_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "checked_files_identical_to_main": [
+        {
+          "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+          "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+        },
+        {
+          "path": "apps/web/app/api/admin/knowledge/route.ts",
+          "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+        },
+        {
+          "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+          "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+        },
+        {
+          "path": "apps/web/lib/admin-knowledge-assets.ts",
+          "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+        },
+        {
+          "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+          "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+        }
+      ],
+      "conclusion": "The knowledge-list UI, API and data module checked are present in the current READY production deployment; do not classify the absence of a current browser receipt as a deployment mismatch."
+    }
+  },
+  "production_data": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "observed_on": "2026-12-26; exact SQL execution timestamp not returned",
+    "all_20_registry_tables_exist": true,
+    "canonical_13_asset_rows_total": 1320,
+    "supporting_7_reading_evidence_and_read_model_rows_total": 344,
+    "all_20_registry_rows_total": 1664,
+    "canonical_asset_kinds": {
+      "source": 58,
+      "source_version": 135,
+      "raw_item": 195,
+      "read_unit": 264,
+      "material_evidence": 179,
+      "entity": 106,
+      "event": 0,
+      "relation_claim": 89,
+      "change": 56,
+      "claim_revision": 98,
+      "finding": 59,
+      "present_connection": 5,
+      "open_question": 76
+    },
+    "supporting_kinds": {
+      "read_run": 29,
+      "evidence_pointer": 132,
+      "world_projection": 21,
+      "story_seed": 46,
+      "agent_context": 44,
+      "discovery_path": 63,
+      "map_timeline_projection": 9
+    },
+    "qualification_aggregate": {
+      "objects_with_any_current_valid_gate_in_listed_kinds": 22,
+      "note": "The UI's aggregate is any currently valid independent gate for the object; it is not a statement that every consumer/purpose/scope is authorized. The detail view exposes the gate consumer. No consumer-specific PASS should be inferred from this aggregate."
+    },
+    "legacy_public_assets": {
+      "verified": 7,
+      "total": 7
+    },
+    "access_posture": {
+      "all_20_knowledge_tables_rls_enabled": true,
+      "policy_count_range": "1–3 per table",
+      "anon_direct_select": false,
+      "authenticated_direct_select": false,
+      "note": "The SQL connector's own session was postgres; that is not evidence of the Vercel runtime DB role. Runtime identity and real Operator HTTP authorization remain to be checked in an authenticated production journey."
+    }
+  },
+  "mapping": {
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "direct_edges": [
+      "A-01"
+    ],
+    "context_or_dependency_edges": [
+      "A-02",
+      "S-03"
+    ],
+    "wp_owner": "NOT_VERIFIED",
+    "note": "A-01 owns the Admin knowledge-asset workspace; A-02 governs records; S-03 owns canonical asset/source lineage. Do not promote S-03 dependency into direct Mapping ownership."
+  },
+  "root_cause": {
+    "design": "No design gap identified for the ADM-011 list scope. The Admin screen supplement separately specifies the wider knowledge-asset governance workspace; its non-list modules must be audited under their own capability IDs.",
+    "engineering": "No list-specific code omission identified in the current main/deployed code checked. The canonical list contains 13 asset classes plus 7 supporting read/reading/evidence/read-model kinds, clearly grouped into six layers; it supports counts, type/layer selection, search, pagination, empty/error states, row-level qualification labels and exact detail/audit retrieval.",
+    "data": "All 20 registry tables exist and contain 1,664 rows; the 13 canonical classes account for 1,320 rows and 7 supporting kinds account for 344. Seven separate public image assets are marked verified. No data write was performed.",
+    "production": "No authenticated Operator browser/HTTP E2E receipt was available for opening the knowledge workspace, checking per-kind totals, searching/paging, opening unsigned/stale details and confirming session/role rejection. The queried 30-minute Vercel runtime-log window contained no /api/admin/knowledge log records; this does not establish that the feature is unused or broken."
+  },
+  "verdict_limits": [
+    "Do not call ADM-011 PASS: production Operator E2E is still unverified.",
+    "Do not treat the 22-object any-current-gate aggregate as consumer-specific eligibility.",
+    "Do not fold the broader rights/impact/AssetReviewDecision/archive gaps into ADM-011 list capability.",
+    "Do not treat the SQL connector's postgres role as proof of the Vercel application runtime identity.",
+    "Do not modify code, Schema/Migration, RLS/GRANT, production data, Storage or deployment during A16 read-only audit."
+  ],
+  "changes_made": "Read-only audit evidence only; no product code, database, production data, permissions, Runtime or deployment changes."
+}
