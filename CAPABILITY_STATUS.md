@@ -174,3 +174,9 @@
 
 
 - **A16 ADM-001（2026-12-26，main `7bb8d0de`）：** V1.126 §10.6.217；246/308（237详细、9待补叙述、62待裁定）；289/308关系决定、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实旅程未完成。总览首屏、真实DB数据、失败/未知状态与未接入HOLD基本诚实；周度责任视图不符合体验合同§6.9：实际Agent/Independent(Gate候选)/Owner/Risk，缺工作级Reviewer组，Gate与Reviewer合并，遗漏有效委托、失败ProductionRun及OwnerReview来源。Gate关闭时间取首条审计而非终态。近期跨域AuditEvent与OwnerReleaseConfirmation明确HOLD。直接Mapping A-01，依赖A-02/A-03；WP主责NOT_VERIFIED。下一ADM-002。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-001-20261226.json`。
+
+
+## A16增量状态｜2026-12-26
+
+- ADM-003任务治理与迁移轨迹：能力级根因裁定完成（D类设计依据完整；E类只读跨域索引尚未形成任务级完整迁移时间线）。生产只读计数与证据见综合报告V1.128 §10.6.219及独立证据JSON。A-01直接Mapping、A-02上下文；WP唯一施工子责任、真实Operator旅程与Mapping最终验收均NOT_VERIFIED。不得将空事件表推断为业务事件未发生。
+- A16当前：248/308（239详细、9历史裁定待补叙述、60待裁定）；关系决定289/308、19待核；40 Mapping最终PASS 0/40；40 WP及真实完整用户旅程未完成。下一项ADM-004。
