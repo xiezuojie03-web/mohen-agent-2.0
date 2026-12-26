@@ -1,0 +1,142 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "ef45bd756afcd03d24069be44026cbc783b9b55c",
+  "scope": {
+    "wp": "WP-G3-03",
+    "batch": "Batch-16 second WP",
+    "capabilities": [
+      "W-04",
+      "WAT-020"
+    ],
+    "user_journey": "When a WATCH item references private media or source metadata, each action is checked independently; missing bytes or revoked rights degrade to same-Revision approved text/narration, then stop, without broken images, cross-revision fallback, public URLs or cached bytes."
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-16.md",
+      "blob_sha": "8f6af6dec08880b925c448a6a33ea6a3d6440b33"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G3-03_W-04私有媒资降级与逐请求权利核验定点依据报告_20261220_V0.1.md",
+      "blob_sha": "68d9ea750c0763c92a2a8d73f318ca163e3cf596"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G3-03_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "536793a11fa5d8ce8f2bf320bae6f6ce296cc5f6"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "49f25dd1046a91c8d76b35dbc538465471555423"
+    },
+    {
+      "path": "packages/data-access/src/rights-actions.mjs",
+      "blob_sha": "2b83bb95632da5decb016542dfe9dfb032e58eb2"
+    },
+    {
+      "path": "packages/data-access/src/private-original-storage.mjs",
+      "blob_sha": "27fd5a177484768dc7bef9e0dd4366b7385604b5"
+    },
+    {
+      "path": "apps/web/app/api/works/media/[assetId]/route.ts",
+      "blob_sha": "dc4898eab6b3ee42c268d18e8dbccfac9f4c38c1"
+    },
+    {
+      "path": "apps/web/app/watch/WatchGallery.tsx",
+      "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+    },
+    {
+      "path": "apps/web/lib/publication.ts",
+      "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+    },
+    {
+      "path": "apps/web/lib/publication-watch-sql.mjs",
+      "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+    },
+    {
+      "path": "tests/e2e/private-original-http.spec.ts",
+      "blob_sha": "8009e267cfe8feb30577f0fc5f2aaddf799e0ad1"
+    },
+    {
+      "path": "tests/unit/rights-actions.test.ts",
+      "blob_sha": "f652e87a97557c7da5463dae0563439675061779"
+    }
+  ],
+  "latest_production_deployment": {
+    "deployment_id": "dpl_87rJ6U8Hp8PHYBKxxC25fuq1BFYB",
+    "state": "READY",
+    "target": "production",
+    "source_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2"
+  },
+  "source_comparison": "Current main and latest READY production source Blob match for rights-actions, private-original-storage, WATCH media route and WatchGallery.",
+  "verified_positive": [
+    "rights-actions.mjs defines nine distinct rights actions; missing, unknown, restricted and denied all fail closed. Consumer mapping distinguishes watch→display, agent→access_view and evidence_on_demand→quote.",
+    "The private media route rechecks current WATCH eligibility, asset verified state, display=allowed, original STORED_VERIFIED state, SHA equality, allowed image MIME, Owner/Project binding, and reads bytes through the private server-side Storage helper with SHA/length verification. Failure is 404/no-store.",
+    "The private Storage helper never exposes service credentials or object keys, reads from a private bucket server-side, and verifies bytes/hash/length.",
+    "Batch-16 production 34/34 verifies the media route's negative refusal paths and source rights recheck; no public storage path or private URL is exposed.",
+    "No-store and per-request checks are present; this is a sound safety foundation."
+  ],
+  "findings": [
+    {
+      "id": "G3-03-E1",
+      "capability": "WAT-020",
+      "type": "Source URL/metadata shown without access_view permission",
+      "severity": "material",
+      "finding": "WatchGallery.mediaEvidence renders provenance.source_url as an external link and displays source metadata, but the UI does not call decideRightsAction(...,'access_view') or receive an independently checked access_view result. rights-actions defines watch→display, agent→access_view, evidence_on_demand→quote; display=allowed cannot be inferred as access_view or quote. The last direct production aggregate snapshot (2026-12-20) recorded public.assets access_view missing 7/7 and quote missing 7/7; Batch-16 did not revalidate these action counts.",
+      "responsibility": "Rights/action integration gap; hide source URL and restricted source metadata unless access_view is explicitly allowed. Keep display permission separate for image bytes; quote only when an actual quote/evidence-on-demand action occurs."
+    },
+    {
+      "id": "G3-03-E2",
+      "capability": "W-04/WAT-020",
+      "type": "No same-Revision graceful fallback when media bytes fail",
+      "severity": "material",
+      "finding": "WatchGallery.parseMedia admits items from content metadata (rights_status=cleared/license/src), then renders an image; there is no image onError state to remove a broken image or switch to same-Revision independently approved text/narration. The server media route correctly returns 404 when the Storage object is missing or SHA/length fails, but the UI does not implement the required same-Revision fallback-then-stop behavior. It must never use another revision or external source URL as a media fallback.",
+      "responsibility": "WATCH UI degradation gap; implement per-item failure state and exact same-Revision text/narration fallback only after its own qualification/rights check, otherwise stop."
+    },
+    {
+      "id": "G3-03-E3",
+      "capability": "W-04",
+      "type": "Storage metadata and real bytes are inconsistent",
+      "severity": "material",
+      "finding": "The 2026-12-20 production snapshot found 91/97 private_originals STORED_VERIFIED but 83 had no matching Bucket object metadata; 6 were PENDING. One current published media reference had display=allowed but no Bucket object match. Batch-16 2026-12-24 again found the only display=allowed asset had no Bucket object and no eligible published work; no real legal media HTTP 200 sample exists. STORED_VERIFIED DB state is not proof of object existence or readable bytes.",
+      "responsibility": "Storage migration/backend evidence gap; do not repair statuses or claim media available until exact object, hash, byte length and HTTP readback are verified."
+    },
+    {
+      "id": "G3-03-E4",
+      "capability": "W-04/H-10",
+      "type": "public.assets least-privilege/RLS and runtime role not verified",
+      "severity": "material",
+      "finding": "The last direct DB snapshot found public.assets RLS enabled with zero policies, broad table grants to anon/authenticated/service_role and no table GRANT for mohen_app_runtime; DATABASE_URL actual runtime role and MOHEN_PRIVATE_ORIGINAL_LOCAL_FS production value were not verified. The public media route queries public.assets and studio.private_originals through queryRows, so application-side filters do not substitute for DB least privilege and verified runtime identity.",
+      "responsibility": "Persistence/DB/Security verification; keep H-10/H-16 boundary until runtime role, RLS/GRANT and storage backend are proven. No secret or role was read in this review."
+    },
+    {
+      "id": "G3-03-E5",
+      "capability": "W-04",
+      "type": "Complex media formats deferred",
+      "severity": "limited",
+      "finding": "The media route supports image/jpeg, image/png and image/webp only. Complex audio/video/stream/subtitle/map/time media remains D-01 DEFER and must not be represented as supported.",
+      "responsibility": "Explicit deferred scope; no implementation expansion."
+    }
+  ],
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_db_queries": "NONE",
+    "production_mutation": "NONE",
+    "browser_e2e": "REUSED_BATCH16_NEGATIVE_MEDIA_34_OF_34_AND_ISOLATED_RIGHTS_TESTS"
+  },
+  "user_experience_judgment": "A user can receive a secure media URL only when current WATCH eligibility, display permission, asset/original state, hash and owner/project checks pass. However, the current production sample is unavailable; when the image request returns 404 the UI has no same-Revision text/narration fallback and may leave a broken image. The source URL panel is not independently gated by access_view. Therefore media safety is partly implemented, but the complete degradation and per-action rights experience is not.",
+  "verified_limits": [
+    "The 2026-12-20 production rights snapshot is historical and was not re-queried in this review; it showed access_view missing 7/7, quote missing 7/7, display allowed 1 and display missing 6.",
+    "Batch-16 2026-12-24 production verification found the single display-allowed asset had no Bucket object; no legal media HTTP 200 sample was available.",
+    "The private-original-http E2E is isolated/local synthetic and default-skipped; it is not a WATCH production media route test.",
+    "No production DB query, media request, Storage write, status repair, rights change, RLS/GRANT change, code change or deployment was performed in this review."
+  ],
+  "next": "Proceed to WP-G3-02, the first WP in Batch-17. Reuse Batch-16/17 evidence and focus on WATCH session/progress integration beyond this private-media path."
+}
