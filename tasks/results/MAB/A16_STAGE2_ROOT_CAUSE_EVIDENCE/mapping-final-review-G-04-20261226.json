@@ -1,0 +1,234 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "13e8abdce223216ea9bda2e8ff28b849d2a1ddff",
+  "mapping": {
+    "id": "G-04",
+    "title": "唯一全局MohenHost、Mark/Hint/Panel",
+    "authoritative_design": "B3 V1.73 §6.1 G-04; §11.2; §13.6.1; §2.2—§2.5"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-04-20261225.json",
+      "blob_sha": "7756ad7e5313e46afefefd227f373beffddf74d7"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-019-20261226.json",
+      "blob_sha": "c39a6bc5f0d2bddc8a1380dc8a22dcf7912a8642"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-016-20261226.json",
+      "blob_sha": "3cbdc5c2eb249cbe4c4e5d61e258379260cd28ff"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+      "blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+      "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+      "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+    },
+    {
+      "path": "apps/web/app/components/MohenHost.tsx",
+      "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-context.tsx",
+      "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+      "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-state.ts",
+      "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/live-task-store.ts",
+      "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/host-task-sync.ts",
+      "blob_sha": "6ff1ca08d7947d8c68b3d704cb59abba51be77fe"
+    },
+    {
+      "path": "apps/web/app/lib/mohen/preferences.ts",
+      "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+    },
+    {
+      "path": "tests/unit/stc06-live-host-integration.test.ts",
+      "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "GL-003",
+      "EXP-017",
+      "EXP-019",
+      "STD-006",
+      "MOH-001",
+      "MOH-003",
+      "MOH-004",
+      "MOH-005",
+      "MOH-002",
+      "MOH-008",
+      "MOH-019",
+      "MOH-016"
+    ],
+    "context_or_dependency_ids": [
+      "GL-016",
+      "GL-017",
+      "EXP-015",
+      "EXP-016",
+      "EXP-018",
+      "EXP-014",
+      "EXP-005",
+      "DLG-007",
+      "STD-004",
+      "STD-C05",
+      "STD-C09",
+      "ADM-027",
+      "ADM-026",
+      "MOH-007",
+      "MOH-011",
+      "MOH-013",
+      "MOH-014",
+      "MOH-015",
+      "MOH-017",
+      "MOH-018",
+      "MOH-020",
+      "XWK-012",
+      "XWK-019"
+    ],
+    "cross_mapping_responsibility": [
+      {
+        "capability": "GL-003",
+        "mappings": [
+          "G-03",
+          "G-04",
+          "G-05",
+          "C-06"
+        ],
+        "split": "G-03 navigation/current-route presentation; G-04 unique Host/adapter presentation; G-05 Envelope/Receipt/Checkpoint; C-06 six-workface integration. Do not collapse to one broad Host responsibility."
+      },
+      {
+        "capability": "EXP-019",
+        "mappings": [
+          "G-04"
+        ],
+        "primary_wp": "WP-G5-02",
+        "split": "G-04 owns Host-side SPA presentation state; WP-G5-02 is capability's primary WP for EXP-side layout preference behavior. No cross-refresh persistence or new preference store is authorized."
+      },
+      {
+        "capability": "MOH-016",
+        "mappings": [
+          "G-04"
+        ],
+        "primary_wp": "NOT_VERIFIED",
+        "split": "Live proactive Hint generation belongs G-04 direct mapping, but current capability evidence has not established a unique primary WP."
+      },
+      {
+        "capability": "GL-016",
+        "mappings": [
+          "G-05"
+        ],
+        "split": "ReturnAnchor/Checkpoint/Receipt; not G-04 direct."
+      }
+    ]
+  },
+  "verified": [
+    "RootLayout mounts one MohenHostProvider and one MohenHost; Host remains a single root instance rather than per-workface instances.",
+    "The shared live task store is a singleton with one subscription source; Live task state reuses existing Studio Project/ResearchTask routes and does not create a second task/receipt database.",
+    "Batch-04 production evidence records one Host/Nav/MobileNav/Seal on six workfaces; Studio shows a real confirmation proposal and rejection produces zero Studio write requests; five other workfaces without a bound personal ProjectRef refuse and preserve input.",
+    "Batch-04 production evidence records QA status/events reads 200, peer 403 and anonymous 401; a real task has 51 receipts and 8 events, while the Host truthfully displays WAITING_INPUT because rights/state are not yet complete.",
+    "Demo/Live separation and network guard exist; Demo fixtures and simulated receipts are not Live execution evidence.",
+    "Host adapter contract returns empty allowedActions in current boundary; this is a deliberate authorization boundary, not permission to infer actions from context."
+  ],
+  "findings": [
+    {
+      "id": "G04-FINAL-01",
+      "type": "CROSS_WORKFACE_LIVE_TASK_LIMITATION",
+      "status": "OPEN",
+      "detail": "Only Studio with a bound ProjectRef can initiate the current Live task. HOME/EXP/WATCH/Personal/Admin correctly refuse and preserve input; this is safe behavior but not a completed six-workface user journey. Cross-face same-task handoff/allowed action remains incomplete."
+    },
+    {
+      "id": "G04-FINAL-02",
+      "type": "LAYOUT_PREFERENCE_PERSISTENCE",
+      "status": "CONFIRMED_ENGINEERING_LIMITATION",
+      "detail": "presentation/dockWidth are React useState in root provider and survive SPA route transitions only; no cross-refresh/device persistence/restore. EXP-019 primary WP is WP-G5-02; G-04 is Host-side direct Mapping. Do not create a second preference source or exceed existing authorization."
+    },
+    {
+      "id": "G04-FINAL-03",
+      "type": "LIVE_HINT_GENERATION",
+      "status": "CONFIRMED_PARTIAL_DESIGN_AND_ENGINEERING",
+      "detail": "MOH-016 hint generation is Demo-only in current Host; D2/D3 trigger/dedup/delivery lifecycle remains partially specified; Live candidate generation/dispatch is absent; primary WP not verified. Do not treat account preference read/write as Hint generation."
+    },
+    {
+      "id": "G04-FINAL-04",
+      "type": "RUNTIME_RECOVERY",
+      "status": "NOT_VERIFIED",
+      "detail": "Batch-04 offline→online probe reported sameTaskStillShown=false, while later reload restored same task/Checkpoint/Brief. Exact reconnect transition needs targeted browser evidence."
+    },
+    {
+      "id": "G04-FINAL-05",
+      "type": "G05_SCOPE_BOUNDARY",
+      "status": "CONFIRMED_SCOPE_BOUNDARY",
+      "detail": "Live ContextEnvelope/handoffTrail is not implemented in G-04 provider and remains Demo-only; B3 assigns Envelope/Receipt/Checkpoint to G-05. Do not attribute G-05 design/engineering work to G-04."
+    },
+    {
+      "id": "G04-FINAL-06",
+      "type": "AUTHORIZATION_BOUNDARY",
+      "status": "INTENTIONAL_HOLD",
+      "detail": "Six adapters currently return empty allowedActions; this is an explicit safe state pending P1-02/E-04 authority and must not be called a defect or silently opened."
+    },
+    {
+      "id": "G04-FINAL-07",
+      "type": "CACHE_CONTROL_CROSS_OWNER_DENIAL",
+      "status": "ROUTE_OWNER_FOLLOWUP",
+      "detail": "Batch-04 peer-denied events response had public cache-control while QA 200 response was private,no-store. This is a G-05/events Route security/cache responsibility, not a G-04 Host UI authorization defect."
+    },
+    {
+      "id": "G04-FINAL-08",
+      "type": "WP_RESPONSIBILITY_TRACEABILITY",
+      "status": "PARTIAL",
+      "detail": "WP-G4-04 is the Host/shared adapter main WP, but G-04 direct Mapping also includes EXP-019 (primary WP-G5-02) and MOH-016 (unique primary WP not verified); GL-003 is split across G-03/G-04/G-05/C-06. A single WP-G4-04 PASS cannot close the Mapping."
+    },
+    {
+      "id": "G04-FINAL-09",
+      "type": "DOCKED_OVERLAY_BROWSER_VALIDATION",
+      "status": "NOT_VERIFIED",
+      "detail": "Source and unit/E2E specifications describe overlay/docked and 320–520px width behavior, but Batch-04 production evidence primarily validates single Host and cross-face context/refusal, not the complete dock/overlay interaction geometry across required viewport conditions."
+    }
+  ],
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "wp_related_review": "WP-G4-04 remains PARTIAL_SINGLE_HOST_AND_M5_TASK_READBACK_VERIFIED_CONTEXT_CONVERSATION_ACTIONS_AND_SIX_SURFACE_HOLD; no WP result is upgraded by this Mapping review.",
+    "root_cause_classification": "No new blanket design root cause. Confirmed engineering limitations remain EXP-019 persistence and MOH-016 Live Hint connection; D2/D3 partial specification for MOH-016. Intentional authorization HOLD and G-05 scope boundaries are not engineering omissions.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue G-05 Mapping independent terminal review. Preserve G-04 as PARTIAL_WITH_FINDINGS; do not start Batch-20."
+}
