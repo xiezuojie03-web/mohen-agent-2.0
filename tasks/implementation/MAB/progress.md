@@ -2867,3 +2867,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.159（2026-12-26，main 764d3e35c4b9cf87fc64510e5041deda47852a2c）：** Batch-05两WP终核；真实API U0/Brief/幂等和浏览器重开/约束失效；只读知识查询真实但0合格结果；local_only budget HOLD已settle llm-understand成本1，不能称零执行；缺口关闭证据绑定和自然语言主线仍未闭。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch05-20261226.json`；308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核13/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-05。
+
+
+- **A16 V1.160（2026-12-26，main 46f4a6620509bbbab9dc4ccd97f9a144f97d4168）：** Batch-06两WP终核；上传字节与局部D00/G0—D02/G2独立Gate旧生产正例、权利拒绝与单次受限委托；资产CAS/真实collection及分层浏览器保留，注册元数据/UNBOUND补全/locator/九动作来源视图及完整资产工作流未闭；禁止拼接Root。证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch06-20261226.json`；308能力已核验（306有可回读裁定、2保留）；308×40双向结构一致（289证实关系、19明确保留）；WP独立终核15/40、产品完整PASS 0/40；Mapping首轮40/40、最终PASS 0/40；真实旅程未完成。下一WP-G1-09。
