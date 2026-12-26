@@ -1,0 +1,249 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "81dbc5510d30f6c24c621cfb984ba17c00fc4fb4",
+  "mapping": {
+    "id": "S-01",
+    "title": "Studio五阶段用户旅程与U0—U4决策关口",
+    "authoritative_design": "B3 V1.73 §6.1 S-01; §11.5; §11.5.11; EXPERIENCE_CONTRACT §5.1"
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-01-20261225.json",
+      "blob_sha": "9fa5ae050026c5621a277c29d980e3e94f0cda65"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-001-20261226.json",
+      "blob_sha": "ca20a97d9bef66fd7c212dac184d1630d5425e02"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-003-20261226.json",
+      "blob_sha": "de5b9c24466dfc97470e244bea1894c4c0c05d7f"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-004-20261226.json",
+      "blob_sha": "b743e02f8a0539f1133133f61dee4e37b7e1510a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-008-20261226.json",
+      "blob_sha": "e0e6c5c7212d8a20236ba812baa814ade140a380"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R05-20261226.json",
+      "blob_sha": "68adfb88e700f93ab99675e8da729a97048d984b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-009-20261226.json",
+      "blob_sha": "abb83abd1a779f2ac2c0f1ccf08ca800dd318ea1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-010-20261226.json",
+      "blob_sha": "f17242316b631db38c0dcf55404cd45aaa32cd04"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/lib/studio-ugates.ts",
+      "blob_sha": "de9446ae0fbf045981122188c72015a0016f0131"
+    },
+    {
+      "path": "tests/e2e/stc03-studio-five-stages.spec.ts",
+      "blob_sha": "3f17de93c0bd3bcf40adc3d0cbfb548cde8ab674"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+      "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH05_BROWSER_PROD_VERIFY_20261223.json",
+      "blob_sha": "e4ddf42f4a810c2d87a72ea344960e00cfd7f095"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+      "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+    }
+  ],
+  "relationship": {
+    "direct_capability_ids": [
+      "STD-003",
+      "STD-004",
+      "STD-001",
+      "STD-B01",
+      "STD-B02",
+      "STD-B03",
+      "STD-B04",
+      "STD-B05",
+      "STD-B06"
+    ],
+    "context_or_dependency_ids": [
+      "HOM-013",
+      "EXP-025",
+      "PER-025",
+      "PER-011",
+      "STD-002",
+      "STD-006",
+      "XWK-003",
+      "XWK-004"
+    ],
+    "wp_traceability": [
+      {
+        "wp": "WP-G1-03",
+        "capabilities": [
+          "STD-B01",
+          "STD-B04",
+          "STD-B06"
+        ],
+        "scope": "Structured Brief, constraint snapshot, U0 receipt and start ordering; production verified for U0 slice, not full S-01."
+      },
+      {
+        "wp": "WP-G1-05",
+        "capabilities": [
+          "STD-B03"
+        ],
+        "scope": "Source/original/acquisition/rights chain; qualified-source block remains."
+      },
+      {
+        "wp": null,
+        "capabilities": [
+          "STD-B02",
+          "STD-B05"
+        ],
+        "scope": "Dedicated WP not established. WP-G1-02 DirectorPlan/H1/H2 is not B02 clarification; WP-G1-08 WorkRevision/Fork is not B05 Brief revision lifecycle."
+      },
+      {
+        "wp": "KEEP_IMPLEMENTED_NO_NEW_TASK",
+        "capabilities": [
+          "STD-001",
+          "STD-003",
+          "STD-004"
+        ],
+        "scope": "Inherited existing entry/stage/Host baseline; no new WP inferred."
+      },
+      {
+        "wp": "WP-G1-04",
+        "capabilities": [
+          "STD-008"
+        ],
+        "scope": "Direct S-03 only; context to S-01, not a direct S-01 edge."
+      }
+    ]
+  },
+  "user_journey_evidence": [
+    {
+      "slice": "U0",
+      "project": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+      "task": "c43a9519-4f0f-45f3-ba53-9efa757a5598",
+      "result": "PASS_LIMITED_SLICE",
+      "facts": "Real structured Brief v2, exact U0 Receipt, Receipt precedes research_started, idempotent replay returns same Task/Receipt, constraint change returns 409, logged-in browser reopen reads back exact Receipt. Project is budget HOLD and lacks qualified original/material chain."
+    },
+    {
+      "slice": "U2 / D03 / D04 / H3",
+      "project": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+      "root": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+      "result": "PASS_LIMITED_ADOPTION_SLICE",
+      "facts": "Same Project/Root/Run has G3/G4 independent audits, DirectorPlan A/B, selected direction readback and H3 four beats. Reject/return route has only mock evidence."
+    },
+    {
+      "slice": "U3 / U4",
+      "project": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+      "work": "667253ab-c080-4434-ab47-d626636116aa",
+      "result": "PASS_LIMITED_U2_TO_U4_SLICE",
+      "facts": "Exact WorkRevision rev15—17, CAS conflict, fork restore, formal SubmissionSnapshot, browser reopen U2—U4. publication_eligible=false; media-selection 503/HOLD; this project's U0/U1 remain pending."
+    }
+  ],
+  "findings": [
+    {
+      "id": "S01-FINAL-01",
+      "type": "SAME_PROJECT_U0_TO_U4",
+      "status": "NOT_VERIFIED",
+      "detail": "U0 evidence is Project b62fa88e; U2-U4 evidence is different Project ca12b00c. Batch08 explicitly says its Task was created before U0 persistence and U0/U1 remain pending. Do not concatenate two projects into a successful U0—U4 journey."
+    },
+    {
+      "id": "S01-FINAL-02",
+      "type": "U1_EVIDENCE_ACCEPTANCE",
+      "status": "CONFIRMED_ENGINEERING_OMISSION",
+      "detail": "StudioWorkbench evidenceAccepted is local useState(false); Live click calls setEvidenceAccepted(true), while only Demo writes demo gate marks. No Live U1 API/ResearchEvent/persistent Receipt was found; refresh/reopen durability is unproven."
+    },
+    {
+      "id": "S01-FINAL-03",
+      "type": "U0_MULTI_TURN_CLARIFICATION",
+      "status": "PARTIAL_NOT_CONNECTED",
+      "detail": "'询问墨痕当前情境' opens the global Host but does not prove multi-turn clarification appended to the same ResearchTask with durable conversation/decision context."
+    },
+    {
+      "id": "S01-FINAL-04",
+      "type": "BRIEF_REVISION_LIFECYCLE",
+      "status": "PARTIAL_NOT_VERIFIED",
+      "detail": "U0 fingerprint detects constraint change and invalidates old Receipt; full saved Brief revision history/compare/restore/rebind-to-same-task lifecycle is not demonstrated."
+    },
+    {
+      "id": "S01-FINAL-05",
+      "type": "SOURCE_ORIGINAL_QUALIFICATION",
+      "status": "BLOCKED",
+      "detail": "WP-G1-05 source/original/acquisition/rights chain is segmented; qualified original and current rights/qualification block further research on U0 project."
+    },
+    {
+      "id": "S01-FINAL-06",
+      "type": "U2_REJECT_RETURN",
+      "status": "NOT_VERIFIED",
+      "detail": "Direction adoption has real production evidence; reject/return-to-research only has mocked route test."
+    },
+    {
+      "id": "S01-FINAL-07",
+      "type": "U3_U4_PUBLICATION",
+      "status": "LIMITED",
+      "detail": "Exact Revision and formal SubmissionSnapshot are real; publication_eligible=false due unknown media rights and production-only knowledge purpose. Submission is not Admin approval or public publication."
+    },
+    {
+      "id": "S01-FINAL-08",
+      "type": "CI_BROWSER",
+      "status": "NOT_RUN",
+      "detail": "Current CI run 51770999589 only executes Playwright --list specification parsing; it does not run Chromium/browser tests."
+    },
+    {
+      "id": "S01-FINAL-09",
+      "type": "WP_TRACEABILITY",
+      "status": "PARTIAL",
+      "detail": "WP-G1-03 covers B01/B04/B06, WP-G1-05 covers B03; B02/B05 dedicated WP not established; STD001/003/004 inherited. WP-G1-02 and WP-G1-08 cannot be stretched to cover them."
+    },
+    {
+      "id": "S01-FINAL-10",
+      "type": "MAPPING_EDGE_CORRECTION",
+      "status": "CONFIRMED",
+      "detail": "STD-008 belongs direct S-03/WP-G1-04, not S-01. STD-R05 belongs M5-02 local_only correction; STD-009/010 class7 with no direct mapping/WP."
+    }
+  ],
+  "verdict": {
+    "mapping_independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "mapping_pass": false,
+    "product_complete_pass": false,
+    "design": "No new D gap adjudicated in this Mapping pass; B02/B05 user-facing scope must remain tied to existing B3/strategy evidence, not inferred from adjacent WP names.",
+    "engineering": "U1 Live persistence absent; B02 same-task multi-turn clarification and B05 full Brief revision lifecycle not proven/connected.",
+    "holds": "Qualified source chain, U0 budget hold, U2 reject-return, U4 publication qualification remain distinct gates.",
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "production_queries": "NONE",
+    "production_mutations": "NONE",
+    "code_or_design_mutations": "NONE"
+  },
+  "next": "Continue S-02 Mapping independent terminal review. Preserve same-Project U0—U4 NOT_VERIFIED; do not restart or concatenate historical Projects."
+}
