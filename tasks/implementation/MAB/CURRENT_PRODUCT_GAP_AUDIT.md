@@ -773,3 +773,15 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - ADM-002证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-002-20261226.json`。不重复ADM-029四队列根因；Agent task-bound ledger仍HOLD。
 - 当前累计247/308（238详细、9待补叙述、61待裁定）；关系289/308（19待核）；Mapping首轮40/40、最终PASS 0/40；40WP独立复核与真实用户完整旅程未完成。
 - **下一唯一执行项：ADM-003｜任务治理与迁移轨迹。** 按308母表/策略表原始顺序继续，读取该ID策略行、B3条款、相关WP/Mapping、代码/数据权限和现有生产证据；不重复ADM-002或ADM-029。
+
+
+## A16｜ADM-003任务治理与迁移轨迹（2026-12-26）
+
+- 能力根因：`PARTIAL_READ_ONLY_CROSS_DOMAIN_RECORD_INDEX_WITH_TASK_LINEAGE_AND_MIGRATION_PROJECTION_GAPS`；D类未发现施工级设计缺口，E类为任务级事件聚合/详情投影不完整。
+- 当前已实现：GovernanceLedger签核记录筛选/分页；GovernanceRecordsIndex跨域审计、QualityReport计数、Migration账本只读索引；records/audits API只读。
+- 当前缺口：跨域索引最多60条，缺当前任务上下文、完整task_ref/精确Revision/before-after/Receipt关联；质量索引仅计数；Migration账本不是业务任务状态迁移；不能把时间相邻事件拼为同一因果链。
+- 生产只读观察：gate_audits 832、invalidation_events 22、production_runs 154、execution_control_events 11、D00 authorization events 14、research_events 581、schema_migrations 65；governance_actions/access_events/check_runs/read_quality_checks本次观察为0行（不推断从未发生）。
+- Mapping：A-01直接，A-02上下文；其他引用不升级为直接边。WP唯一施工子责任NOT_VERIFIED（WP-G1G2-02/09仅组级线索）。
+- 约束：只读复用既有源；缺失关联UNKNOWN/NOT_CONNECTED；不新增TaskEvent/AgentEvent表、Migration、RLS/GRANT或第二审计服务；不写生产数据。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-003-20261226.json`；综合报告§10.6.219。
+- 下一项唯一断点：**ADM-004｜作品治理入口**。
