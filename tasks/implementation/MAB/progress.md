@@ -2705,3 +2705,13 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 生产只读：20类知识资产1664行；studio.asset_heads 165、asset_revisions 169、asset_links 3、use_events 438；public.assets 7、study_asset_receipts 752。
 - 裁定：实现存在；真实Operator生产E2E NOT_VERIFIED；A-01直接Mapping；不新增WP/任务。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json`；报告V1.129 §10.6.220。
 - 累计249/308（240详细、9待补、59待裁定）；下一ADM-022（order 241）。
+
+
+## 2026-12-26｜A16 ADM-022 Owner决策事项根因裁定
+- 审计起点main HEAD：`3c8e08e7200c1540e7e0ec333fc0e783f69bd339`；按308项正式母表order 241执行，未重复ADM-010/ADM-003/ADM-002。
+- 复核B3 V1.73 §11.6.2—§11.6.4、§11.6.14，Admin治理规范V1.5 §4—§6、§9.3、§9.5，SECURITY_ACCESS_CONTRACT §14.3.1，以及AdminWorkbench、GovernanceTaskActions、projectGovernanceTasks、治理动作Route和数据库函数。
+- 根因裁定：第4类设计依据部分覆盖（D2：research_tasks HOLD进入Owner队列缺holdReason责任判别和源服务动作合同）；工程根因是全部HOLD被硬编码标为Owner决定、通用动作仅写治理账本、Owner-only会话被Route角色门槛挡住、expectedVersion未对源对象校验、没有业务Receipt。
+- 连接Supabase mohen-cloud只读观察：owner_reviews 0；research_tasks 75（DONE 62/HOLD 13）；HOLD原因research_prerequisites 12、budget 1；13项均有owner_user_id、无work_id，checkpoint无owner_decision_required；work_publication_decisions 8条均approved；governance_actions 0。该项目ACTIVE_HEALTHY但生产身份映射未确认，以上不作为生产证据。
+- 不把OwnerReleaseConfirmation扩大为普通发布前置；不新增OwnerDecision表/Migration/RLS/GRANT或第二治理账本；不修改代码、数据库、权限、生产数据、部署。
+- 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-022-20261226.json`；综合报告V1.130 §10.6.221；正式策略表和七类分类标准已同步；308逐ID底表已同步。
+- 累计250/308（241详细、9待补叙述、58待裁定）；关系决定289/308、19待核；Mapping首轮40/40、最终PASS 0/40；40WP及真实用户完整旅程未完成。下一项ADM-023（order 242）。

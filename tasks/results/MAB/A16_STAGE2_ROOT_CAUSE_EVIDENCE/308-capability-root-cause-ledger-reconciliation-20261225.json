@@ -3,8 +3,8 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "a83cd3dee773c9647525db0f4375226eadb3540f",
-  "purpose": "将A16此前118/308根因裁定进度恢复为可逐ID核验的唯一底表，避免凭数字跳过或重复审计。",
+  "source_head": "3c8e08e7200c1540e7e0ec333fc0e783f69bd339",
+  "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
       "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308-capability-locator-scan-20261225.json",
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 59,
+    "remaining_capabilities": 58,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 131,
-    "total_adjudicated_count_reported": 249,
-    "total_adjudicated_with_retrievable_detailed_decision": 240,
-    "next_capability_id": "ADM-022",
+    "a16_new_root_cause_adjudications": 132,
+    "total_adjudicated_count_reported": 250,
+    "total_adjudicated_with_retrievable_detailed_decision": 241,
+    "next_capability_id": "ADM-023",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -7299,9 +7299,23 @@
       "historical_54_mapping_retrace": false,
       "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
       "historical_v142_mapping_refs": "",
-      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "B3设计依据完整。ADM域对应产品行为、业务规则、数据、权限、异常恢复与专业合同均有明确覆盖；FE/BE/DATA至少一层仍有第二步工程差异。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_classification": "4 设计依据部分覆盖",
+      "current_strategy_design_gap": "Owner队列、任务详情/决策面板通用字段、身份/权限/版本/幂等和审计回执要求已有定义；但B3 §11.6.14将所有research_tasks HOLD纳入Owner队列，未定义holdReason/Owner决策必要性判别，也未将研究任务HOLD映射到Owner决定、Studio补充或Agent对账的源服务动作/状态迁移/Receipt。属于设计依据部分覆盖。",
+      "current_strategy_code_locator": "DESIGN_PARTIAL_COVERAGE; OWNER_QUEUE_HOLD_FALSE_ATTRIBUTION; SOURCE_WRITEBACK_MISSING; PRODUCTION_E2E_NOT_VERIFIED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "DESIGN_PARTIAL_COVERAGE_WITH_ENGINEERING_OWNER_QUEUE_FALSE_ATTRIBUTION_AND_NO_OWNER_DECISION_SOURCE_WRITEBACK; PRODUCTION_E2E_NOT_VERIFIED",
+        "root_cause_type": [
+          "D2_OWNER_QUEUE_HOLD_REASON_AND_RESPONSIBILITY_ROUTING_CONTRACT_PARTIALLY_SPECIFIED",
+          "E_OWNER_QUEUE_FALSE_OWNER_ATTRIBUTION_AND_NO_SOURCE_SERVICE_WRITEBACK",
+          "PRODUCTION_DATABASE_MAPPING_AND_OWNER_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-022-20261226.json",
+        "wp_owner": "NOT_VERIFIED",
+        "direct_mapping_edges": [],
+        "context_edges": [],
+        "adjudicated_at": "2026-12-26"
+      }
     },
     {
       "order": 242,
@@ -8269,7 +8283,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "ADM-022",
     "ADM-023",
     "ADM-032",
     "MOH-001",
