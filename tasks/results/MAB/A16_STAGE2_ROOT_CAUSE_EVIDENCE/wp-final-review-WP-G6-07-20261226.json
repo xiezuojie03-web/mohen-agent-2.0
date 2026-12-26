@@ -1,0 +1,163 @@
+{
+  "schema": "mohen.a16.wp-final-review.v1",
+  "reviewed_date": "2026-12-26",
+  "timezone": "UTC+8",
+  "source_head": "1b392199449c6f4a540c14785bd7a7f26b1c6340",
+  "latest_main_at_recording": "7297e51830d79f6cd60dbf664129c3c64e02672c",
+  "latest_main_change_since_audit": "Progress-only receipt for WP-G6-05 supplement; no product code/source file changed.",
+  "scope": {
+    "wp": "WP-G6-07",
+    "batch": "Batch-12 first WP",
+    "capabilities": [
+      "XWK-007",
+      "XWK-018"
+    ],
+    "dependencies": [
+      "WP-G1-05 Studio Project资产/Revision/rights",
+      "WP-G6 Personal主体与Reference/Copy",
+      "G7 Migration/RLS/GRANT/备份恢复",
+      "Knowledge/World真源隔离"
+    ]
+  },
+  "sources": [
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-12.md",
+      "blob_sha": "69da6813cbcb3f937f1fa1090e0704aa6a4a0af1"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-07_Studio至Personal连接合同与PersonalWorld真源隔离定点审查报告_20261220_V0.1.md",
+      "blob_sha": "c08036e38397d64073bc8bbc3bbf4347b5a66c88"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G6-07_AI辅助独立技术复核记录_20261221_V0.1.md",
+      "blob_sha": "dc0675c410bc483076a41a6ebc8856ba57f1e92c"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "sections": [
+        "§11.7.14",
+        "§11.7.4",
+        "§11.7.8"
+      ]
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+      "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+    },
+    {
+      "path": "apps/web/app/api/personal/studio-refs/route.ts",
+      "blob_sha": "96c03c1fbd6afb94151beed39f0607d50ba609e7"
+    },
+    {
+      "path": "apps/web/app/api/personal/copies/route.ts",
+      "blob_sha": "ffe25c764b8ac5b77fa325d5bfc48d218bdc8dc8"
+    },
+    {
+      "path": "packages/data-access/src/studio-personal-repository.mjs",
+      "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691"
+    },
+    {
+      "path": "packages/data-access/src/personal-objects-repository.mjs",
+      "blob_sha": "0abff32320c8b5d938e30397f68f5608316226db"
+    },
+    {
+      "path": "packages/data-access/src/rights-actions.mjs",
+      "blob_sha": "2b83bb95632da5decb016542dfe9dfb032e58eb2"
+    },
+    {
+      "path": "supabase/migrations/20261224120000_stc06_batch12_studio_personal_connection.sql",
+      "blob_sha": "97a6486150b3fe884421749d471eb9e8ec094e78"
+    },
+    {
+      "path": "tests/unit/stc06-g12-studio-personal-connection.test.ts",
+      "blob_sha": "55ad0f9cc319e1771d0e9a304ec5177064bda2c9"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_STUDIO_PERSONAL_ISOLATED_VERIFY_20261224.json",
+      "blob_sha": "72e887f72313afa097778e4904e2db0dd5dee5cc"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+      "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH12_DEPLOY_SOURCE_VERIFY_20261224.json",
+      "blob_sha": "a739e5e9ca6ea014dfdf14f621ca893cd82cf91d"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261224_PRE_BATCH12.json",
+      "blob_sha": "b1fb2b6ec3b1906f249bd8ce8dfefb6d54de67e6"
+    }
+  ],
+  "production_deployment": {
+    "deployment_id": "dpl_5jssUg9jJisL3owbW7WxRJTF4SNC",
+    "source_commit": "da021284fe5d32d0f06e1c513d742b560b153f6c",
+    "verdict": "DEPLOY_SOURCE_VERIFIED",
+    "comparison": "Current main and production deployment source have identical blobs for StudioWorkbench, PersonalSpaceWorkbench, Studio reference API, Copy API, StudioPersonalRepository, PersonalObjectsRepository and Batch-12 migration."
+  },
+  "verdict": {
+    "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+    "product_complete_pass": false,
+    "owner_decision_required": false,
+    "tests_executed_in_this_review": false,
+    "browser_e2e": "REUSED_BATCH12_PRODUCTION_QA_31_OF_31_AND_ISOLATED_15_OF_15",
+    "fresh_production_query": "READ_ONLY_COMPLETED",
+    "production_mutation": "NONE"
+  },
+  "verified_positive": [
+    "Studio offers two explicit user actions: Reference and Copy; default Reference stores an exact TypedRef@Revision and does not copy source text, while Copy requires a distinct explicit action.",
+    "The server API derives Principal from the trusted Session, rejects client owner override, accepts only studio_research_collection/studio_reading_note and requires exact UUID source/revision.",
+    "Repository checks current Project owner, exact source kind and exact revision; Copy requires rights_by_action.retain explicitly allowed and creates a separate personal_copies asset with provenance and rights snapshot.",
+    "Personal Collection/Save/Copy remain in the personal schema; migration does not write Studio, Knowledge or World truth tables. Isolated test confirms source Studio heads/revisions/counts/hash/rights/content unchanged after Personal operations.",
+    "Isolated verification passed 15/15, including exact revision, explicit Copy, unknown retain denial, peer isolation, source revision change, revocation visibility, soft-delete and export/delete inclusion.",
+    "Production Batch-12 browser/API probe passed 31/31. It verified authenticated Reference, exact TypedRef@Revision, owner override rejection, cross-owner rejection, stale revision 409, idempotent replay and Copy fail-closed 403 when retain was unknown.",
+    "Production migration ledger contains 20261224120000_stc06_batch12_studio_personal_connection. personal_saves/personal_copies/typed_ref_registry have RLS enabled. personal_saves and personal_copies have principal-self policies. Runtime has SELECT/INSERT/UPDATE but no DELETE; anon/authenticated/service_role have no direct table grants. assert_typed_ref and typed_ref_state are executable only by mohen_app_runtime.",
+    "Fresh production aggregate-only query: personal_saves 15 total/3 active; 12 studio_reading_note rows are REMOVED and soft-deleted; 3 active rows are work_revision references. personal_copies has 0 rows/0 active. No personal content was read."
+  ],
+  "findings": [
+    {
+      "id": "G6-07-E1",
+      "capability": "XWK-007",
+      "type": "Reference read-time revalidation",
+      "severity": "material",
+      "finding": "B3 §11.7.14 requires each Reference read to recheck source Project visibility, Owner/Membership, exact Revision, rights and consumer purpose. The deployed typed_ref_state(source_type,source_id,source_revision) function checks Studio Project owner visibility and whether the referenced Revision is current, but does not read rights_by_action/content_state/access_state and has no consumer-purpose input. personal-objects-repository uses this function for PersonalSave/CollectionItem/Note reads; studio-personal-repository uses it for Copy reads. Therefore the implementation proves owner/revision revalidation, not the complete per-read rights/purpose contract.",
+      "responsibility": "Engineering authorization/revalidation gap; extend the source adapter so current rights/access and consumer purpose are checked on every read, fail closed and preserve exact Revision."
+    },
+    {
+      "id": "G6-07-E2",
+      "capability": "XWK-007",
+      "type": "Copy source-rights enforcement",
+      "severity": "material",
+      "finding": "Application createConnection checks only rights.actions.retain === allowed for Copy; loadStudioSource selects content_state/access_state but does not evaluate them or require access_view/consumer-purpose permission. More importantly, the SECURITY DEFINER enforce_personal_copy_write trigger calls assert_typed_ref (type/owner/revision checks) and then validates only NEW.rights_snapshot->>'retain' = 'allowed'; it does not fetch or compare the actual Studio asset_revision rights_by_action. Since mohen_app_runtime has INSERT on personal_copies, a direct runtime write could submit a forged rights_snapshot with retain=allowed for a source whose actual retain is unknown/denied. Existing isolated direct-write negative test covers non-allowed snapshots but does not prove forged-allowed snapshot is rejected. No production write or exploit attempt was made.",
+      "responsibility": "Engineering/database integrity gap; database-side Copy trigger must derive or compare source rights from the authoritative Studio revision, and the application path must enforce current access/read purpose as required by B3."
+    },
+    {
+      "id": "G6-07-E3",
+      "capability": "XWK-007",
+      "type": "Production Copy positive evidence",
+      "severity": "limited",
+      "finding": "Production Copy was correctly denied with 403 SOURCE_RIGHTS_NOT_ALLOWED because the tested Studio source had retain=unknown. This is correct fail-closed behavior, not a defect. Isolated test contains a positive retain=allowed Copy (VALID) but production has zero personal_copies rows; no production positive Copy path is established.",
+      "responsibility": "Evidence/eligibility limitation; do not create or modify production sources to manufacture a positive Copy sample."
+    },
+    {
+      "id": "G6-07-E4",
+      "capability": "XWK-018",
+      "type": "Production retained Reference evidence",
+      "severity": "limited",
+      "finding": "Production test explicitly created and then soft-deleted two Studio reading-note references. Fresh query shows 12 Studio reading-note saves all REMOVED/deleted, while the 3 active saves are work_revision references. Thus the production browser proved a transient QA Reference action, but there is no currently active retained Studio Reference row. This is not a product defect; it limits evidence of ongoing use.",
+      "responsibility": "Evidence limitation; preserve audit receipts and do not manufacture user data."
+    }
+  ],
+  "verified_limits": [
+    "XWK-018 domain separation is structurally supported: Personal writes remain in personal schema, Studio sources remain Studio-owned, and no Knowledge/World source table writes are introduced by the Batch-12 migration.",
+    "The current Personal Copy table is principal-scoped by RLS; Runtime has no DELETE privilege and user-level cleanup is handled by the controlled SECURITY DEFINER deletion function.",
+    "The Batch-12 production verification did not perform a real PERSONAL_SPACE deletion or export of real user data; it only verified preview/eligibility and the explicit Copy fail-closed branch.",
+    "No code, schema, migration, RLS/GRANT, production data, export/delete operation or deployment was modified by this A16 review."
+  ],
+  "next": "Proceed to WP-G6-06, the second WP in Batch-12, respecting its prohibition on real production export/deletion; use isolated test objects and production read-only evidence only."
+}

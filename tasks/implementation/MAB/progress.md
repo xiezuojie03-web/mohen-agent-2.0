@@ -2918,3 +2918,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.171（2026-12-26，WP-G6-05补充复核）：** 追加§10.6.298：服务端同key重放虽经Batch-11 QA验证，但Live客户端每次尝试重新生成Idempotency-Key，未知结果重试无法重放；生产只读聚合发现8个Journey事件aggregate ID中3个无Journey行，78 events/74 receipts且无直接receipt关联；unresolved_questions仅展示、无用户操作闭环。WP-G6-05仍PARTIAL_WITH_FINDINGS，计数不变25/40。下一WP-G6-07（Batch-12第一张卡）。无生产写入。
+
+
+- **A16 V1.172（2026-12-26，WP-G6-07独立终核）：** PARTIAL_WITH_FINDINGS。当前main与Batch-12生产部署代码Blob一致；生产浏览器/API 31/31、隔离库15/15正向/拒绝证据继承。新增E类缺陷：typed_ref_state仅检查Project Owner可见性与当前Revision，不检查rights_by_action/content/access状态或consumer purpose；Copy应用层仅检查retain，未评估access_view/当前状态；SECURITY DEFINER Copy触发器仅验证调用方NEW.rights_snapshot.retain=allowed，未回查Studio真源rights_by_action，Runtime有INSERT权限，存在伪造allowed快照缺口。生产Copy 0行；personal_saves 15行/3活动，12条studio_reading_note均REMOVED，3条活动为work_revision；RLS/GRANT本人隔离与Runtime无DELETE已核。证据tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-07-20261226.json；唯一报告§10.6.299；WP独立终核26/40，产品完整PASS 0/40；下一WP-G6-06。未执行生产Copy/导出/删除或任何生产写入，未修改代码/Schema/权限/部署；复用既有Batch-12生产31/31和隔离15/15。
