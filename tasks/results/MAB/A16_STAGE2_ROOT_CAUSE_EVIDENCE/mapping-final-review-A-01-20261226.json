@@ -1,0 +1,228 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "source_head": "d22b6c39f1a99e4e5fde2a04be8e309485948eb2",
+  "mapping": "A-01",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "source_files": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-01-20261225.json",
+      "sha": "a8e8163b1ed30816e3410e4699c9e3cf22928460"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1G2-02-20261226.json",
+      "sha": "4a6b540376fe87db677ff5820175c8018a284752"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+      "sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Sources.md",
+      "sha": "885d55d184c9d8c608ef7e9ae10d6801bda44446"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+      "sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+    },
+    {
+      "path": "apps/web/lib/admin-workspaces.ts",
+      "sha": "c211cbb27c9228dec4991d83d45f87d4bd103f7f"
+    },
+    {
+      "path": "apps/web/lib/admin-governance-tasks.ts",
+      "sha": "2aa6f680d31f068c4d495a4101b1e071475d7633"
+    },
+    {
+      "path": "apps/web/lib/admin-overview.ts",
+      "sha": "d0ddf17b2e8a7331a00a34e36adb74e60e47c982"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+      "sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f"
+    },
+    {
+      "path": "apps/web/app/api/admin/overview/route.ts",
+      "sha": "962403cee69a6fb076912659c95889106dfd4b13"
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/actions/route.ts",
+      "sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4"
+    },
+    {
+      "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+      "sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+    },
+    {
+      "path": "apps/web/app/api/admin/knowledge/route.ts",
+      "sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+    },
+    {
+      "path": "apps/web/app/api/admin/publications/route.ts",
+      "sha": "4704373c011f4c4ab3f5c9a302b7262bdc260c84"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-009-20261226.json",
+      "sha": "9eebecf4c23c82e6ca1ad0bac2ec9a7dd5b62dc1"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-011-20261226.json",
+      "sha": "9a6a3997d291e4c54b33bbefaf44d3694bb2d092"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-001-20261226.json",
+      "sha": "e46b6ffcc9c3ccb42142378bc486385dbeae2b67"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-002-20261226.json",
+      "sha": "2aaf86b2573a4c157504c3f9f46547f95c8769b8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-003-20261226.json",
+      "sha": "e2b8362747ce1ad1bc3bf612c666e8d2e898b842"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+      "sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-026-20261226.json",
+      "sha": "bef14c20f635fc96aea853324cbd1d4113394883"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-029-20261226.json",
+      "sha": "118efd7ef0097958b4fe0d34db21e724d141ea0e"
+    }
+  ],
+  "relations": {
+    "mapping_id": "A-01",
+    "title": "Admin八工作区/四队列导航组织",
+    "direct_capability_ids": [
+      "ADM-005",
+      "ADM-009",
+      "ADM-011",
+      "ADM-026",
+      "ADM-029",
+      "ADM-001",
+      "ADM-002",
+      "ADM-003",
+      "ADM-010"
+    ],
+    "context_or_dependency_capability_ids": [
+      "ADM-004",
+      "ADM-022"
+    ],
+    "direct_count": 9,
+    "context_or_dependency_count": 2,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE"
+  },
+  "wp_matches": [
+    {
+      "id": "ADM-010",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "继承核差",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-005",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "核补充范围",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-026",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-029",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-001",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-002",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-003",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    }
+  ],
+  "unverified_wp": [
+    "ADM-009",
+    "ADM-011"
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "research_hold": 13,
+    "delegations_total": 33,
+    "governance_actions": 0,
+    "production_running": 68,
+    "invalidation_blocked": 22,
+    "owner_review_pending": 0,
+    "production_running_stale": 68,
+    "delegations_active_window": 1,
+    "delegations_expired_or_unknown": 32,
+    "gate_candidates_pending_or_hold": 45
+  },
+  "findings": [
+    {
+      "type": "E3",
+      "finding": "32 expired/unknown delegations are included in agent queue with incorrect in-window wait text; 68 stale RUNNING rows projected agent, not risk workflow",
+      "release": "expired delegation status accurately projected and stale runs reconciled/assigned to actual risk service"
+    },
+    {
+      "type": "E1/E3",
+      "finding": "Queue card lacks exact-object detail navigation and return anchor; action only appends ledger or recorded-not-routed; 0 production actions",
+      "release": "source detail/identity/version/evidence, filtered return anchor, actual action receipt; not duplicate truth"
+    },
+    {
+      "type": "E3",
+      "finding": "13 research HOLD tasks unconditionally attributed Owner, zero pending owner_reviews. Cross-reference ADM-022 existing root cause",
+      "release": "reason-specific responsible actor and original business action/receipt; no default owner release gate"
+    },
+    {
+      "type": "E5",
+      "finding": "Historical Batch09 18/18 read endpoints and unique host/navigation; no current all queues/detail/action E2E",
+      "release": "authorized real operator path and role-negative matrix"
+    }
+  ],
+  "limits": "No new browser, write, test, mutation, provider, deployment; ADM-009 Admin catalog vs WATCH dependency; ADM-011 listing exists and separate from other governance tasks; both lack explicit batch primary row, do not guess WP.",
+  "next": "A-02"
+}
