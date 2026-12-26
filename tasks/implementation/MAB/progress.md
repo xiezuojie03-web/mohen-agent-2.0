@@ -2728,3 +2728,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 MOH-003（2026-12-26，审计起点main HEAD 475667139c0c6c612e24e6893ba2252b35c97665）：** 按308母表order 245完成对话面板形态控制根因裁定。当前Dock/Overlay/折叠/移动降级/320—520px宽度控制与B3 V1.73和产品体验合同一致；呈现/交互/任务三轴独立。账号偏好API持久化音频静音与主动提示，Dock/宽度为根Provider会话状态，跨完整会话偏好保持NOT_VERIFIED，不推断为缺陷。STC-01已有桌面Dock、Home浮层、移动端断言，但CI仅Playwright --list，真实浏览器未运行。未发现明确D/E实现缺陷，保留第1类，不新增施工任务。Mapping G-04直接、G-06上下文；WP主责NOT_VERIFIED。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-003-20261226.json；综合报告V1.134 §10.6.225。累计254/308（245详细、9待补、54待裁定）；下一MOH-004（order 246）。
+
+
+- **A16 MOH-004（2026-12-26，审计起点main HEAD 40ae8b3db85b9717f9bec7b3eba42c96455c4b3a）：** 按308母表order 246完成面板尺寸调整根因裁定。Dock默认400px、范围320—520px；setDockWidth clamp与同一CSS变量驱动Host宽度/舞台margin-right，浮动面板约410px且max-height 70vh；支持工作面与窄屏降级符合B3。未发现明确设计/工程实现缺陷，保留第1类、不新增施工任务。STC-01只验证初始几何、滑杆存在和min/max，未拖动滑杆验证动态几何；CI仅Playwright --list，真实浏览器未运行。跨会话尺寸偏好NOT_VERIFIED。Mapping G-04直接、G-06上下文；WP主责NOT_VERIFIED。独立证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-004-20261226.json；综合报告V1.135 §10.6.226。累计255/308（246详细、9待补、53待裁定）；下一MOH-005（order247）。

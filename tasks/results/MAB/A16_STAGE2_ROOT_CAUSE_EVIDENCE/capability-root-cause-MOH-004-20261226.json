@@ -1,0 +1,116 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "MOH-004",
+  "capability_name": "面板尺寸调整",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "40ae8b3db85b9717f9bec7b3eba42c96455c4b3a",
+  "classification": "1 设计依据完整",
+  "verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_SIZE_CONTROLS; CROSS_SESSION_SIZE_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_NO_IMPLEMENTATION_GAP_FOUND_IN_REVIEWED_SIZE_CONTROLS",
+    "E2E_NOT_VERIFIED",
+    "CROSS_SESSION_DOCK_WIDTH_PREFERENCE_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "result": "COMPLETE_FOR_MOH-004_SCOPE",
+    "sources": [
+      "B3 V1.73 §11.2 and stable clause B3-CL-UX-001",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4",
+      "EXPERIENCE_CONTRACT uiPreferences"
+    ],
+    "findings": [
+      "Floating panel width/height and docked panel width, breakpoint, stage displacement and user adjustment range are defined.",
+      "The width control is restricted to Docked mode; floating/mobile remain fixed overlay sizes.",
+      "No design or implementation defect is established in the reviewed size-control path.",
+      "Cross-session persistence of dock width/size remains NOT_VERIFIED; do not infer pass or defect without the applicable snapshot/persistence acceptance."
+    ]
+  },
+  "implementation_review": [
+    {
+      "id": "I-MOH004-01",
+      "layer": "FE",
+      "finding": "MohenHost renders the width slider only when docked; input range min=320, max=520, step=8, value=host.dockWidth. setDockWidth clamps values to 320-520px."
+    },
+    {
+      "id": "I-MOH004-02",
+      "layer": "FE",
+      "finding": "MohenHostProvider updates CSS variable --mohen-dock-width when docked; five-ui.css uses that variable for host width and stage margin-right, so the width changes both panel and stage geometry."
+    },
+    {
+      "id": "I-MOH004-03",
+      "layer": "FE",
+      "finding": "Default dock width is 400px; floating panel has fixed ~410px width and max-height 70vh; Docked mode is only available on EXP/Studio/WATCH desktop workfaces and automatically falls back to Overlay below 1100px."
+    },
+    {
+      "id": "I-MOH004-04",
+      "layer": "TEST",
+      "finding": "STC-01 checks default 400px actual panel width and matching stage reduction, slider visibility and min/max. It does not currently move the slider and assert the resulting width/stage geometry; CI only parses the Playwright spec list and no browser execution log is available."
+    }
+  ],
+  "scope_exclusions": [
+    "MOH-004 covers panel sizing and stage displacement, not account-level preference management.",
+    "Do not infer dock width persistence from the generic uiPreferences field; preserve cross-session size persistence as NOT_VERIFIED pending an explicit restore test.",
+    "No backend/data defect is asserted in this FE-only capability."
+  ],
+  "mapping_reconciliation": {
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "direct_mapping_edges": [
+      "G-04"
+    ],
+    "context_or_dependency_edges": [
+      "G-06"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+    "wp_owner": "NOT_VERIFIED"
+  },
+  "source_evidence": {
+    "code_locations": [
+      "apps/web/app/components/MohenHost.tsx:165-180",
+      "apps/web/app/lib/mohen/host-context.tsx:195-210,280-292,475-482",
+      "apps/web/app/five-ui.css:1753-1785"
+    ],
+    "design_locations": [
+      "B3 V1.73 §11.2; B3-CL-UX-001",
+      "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4",
+      "EXPERIENCE_CONTRACT uiPreferences"
+    ],
+    "test_locations": [
+      "tests/e2e/stc01-global-shell.spec.ts:260-305"
+    ],
+    "test_finding": "Existing test asserts 400px initial dock width, actual stage reduction, slider presence and min/max; it does not drag/change slider and verify new geometry. CI is spec-list-only, no browser run."
+  },
+  "user_journey_impact": [
+    "On supported desktop workfaces, opening the Host in Docked mode gives a 400px panel and reduces the stage by the same width.",
+    "User can adjust the panel width within 320-520px; the panel and stage margin use the same CSS variable, preserving side-by-side layout.",
+    "On floating/mobile surfaces the panel uses the fixed overlay size and does not expose the Dock slider.",
+    "Width persists across SPA route navigation because state is root-provider scoped; full browser-session persistence is not verified."
+  ],
+  "disposition": {
+    "design": "INHERIT_COMPLETE; no new size-control design required.",
+    "engineering": "No implementation remediation established in the reviewed width-control path. Improve E2E to exercise the slider and verify resulting panel/stage geometry; keep cross-session preference and browser execution unverified.",
+    "acceptance": [
+      "Real browser opens Dock on EXP at 400px and confirms matching stage reduction.",
+      "Drag slider to minimum, midpoint and maximum; panel width and stage margin update together and remain within 320-520px.",
+      "Dock/Overlay toggle preserves correct geometry; floating/mobile remain fixed and do not show Dock slider.",
+      "Confirm full-session size preference behavior against the ExperienceSnapshot contract; do not mark persistence PASS without a real restore test."
+    ],
+    "constraints": [
+      "No new code or preference schema authorized by this audit.",
+      "No new account preference store; reuse existing UI state/contract until a verified requirement demands otherwise.",
+      "No task-state mutation from panel sizing."
+    ]
+  },
+  "limitations": [
+    "No browser execution logs; E2E remains NOT_VERIFIED.",
+    "Slider interaction itself is not asserted in the current E2E spec.",
+    "Cross-session Dock width/size persistence remains NOT_VERIFIED.",
+    "No unique WP owner is established; retain NOT_VERIFIED.",
+    "Historical G229 G_HOLD and A-G unresolved states remain unchanged."
+  ],
+  "next_capability": "MOH-005"
+}
