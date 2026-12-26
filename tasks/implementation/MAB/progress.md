@@ -2643,3 +2643,5 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 判定：**Batch-20 未整卡准出，不提交 Owner 最终签收，阶段 C 未关闭**。状态保持 **`STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`**。Batch-20 为最后一张卡，按 README `card-close`「必验动作存在真实阻断时停止后续 Batch」，无下一张 Batch 可开始；后续动作是各阻断项按解除信号由原责任链/Owner 正式授权解除后，回到 Batch-20 定点补验（不重跑已验证未受影响的范围）。
 
 - **A16 STD-R07（2026-12-26，起始main `7b20b665116867619dc82aba13daf97b80bffc9d`）：** V1.97 §10.6.188；221/308（212详细、9待补叙述、87待裁定）；291/308关系决定、17待核；下一STD-R08。B3设计完整；当前main确认登记真源/Commons与SHL绑定链存在，但attachments GET丢弃登记元数据，Studio未投影完整Source/Version/Raw/Locator/权利证据，普通上传仅存PrivateOriginal且缺少显式来源补全路径；UNBOUND本身保持正确安全边界。直接Mapping S-03、上下文M5-01；WP-G1-05/06均未明确STD-R07，主责待核。只读审计，未运行测试/E2E或新增生产验证。
+
+- **A16 STD-R08（2026-12-26，起始main `4bbcf801164a050b6dbb2220b2dbe66a2879ea08`）：** V1.98 §10.6.189；222/308（213详细、9待补叙述、86待裁定）；291/308关系决定、17待核；下一STD-R09。B3 §19.5设计完整；Studio仅有BOUND原件/页码输入和D00/D01生产触发，缺少Reader/预览/定位草稿/覆盖与恢复面板；D01 Worker窄支持C01文本与C02页码，Repository有字节/SHA/HMAC持久化；research-read仅回读既有ReadUnit。继承单条真实D00/G0、D01/G1、D02/G2生产PASS，不扩张为用户阅读旅程通过。直接Mapping S-03、上下文M5-01；WP唯一主责未明确。只读审计，未运行测试/E2E或新增生产验证。

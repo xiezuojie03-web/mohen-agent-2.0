@@ -1,0 +1,166 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "4bbcf801164a050b6dbb2220b2dbe66a2879ea08",
+  "capability": {
+    "id": "STD-R08",
+    "name": "原件与读取定位",
+    "user_outcome": "用户能在当前项目中安全打开已绑定原件，按真实载体阅读和定位，查看原貌/候选结果、方法版本、质量与未识别区域，并在刷新后回到同一原件和定位；正式ReadUnit只能由授权Worker写入。"
+  },
+  "verdict": "E_READER_AND_LOCATOR_WORKSPACE_NOT_CONNECTED_C01_C02_NARROW_D01_WORKER_ONLY",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E_CONFIRMED_FE_UI_GAP",
+    "E_PARTIAL_BE_C01_C02",
+    "E_C03_C08_NOT_CONNECTED_IN_CURRENT_D01_PATH",
+    "WP_SCOPE_TRACE_UNVERIFIED",
+    "PRODUCTION_NARROW_POSITIVE",
+    "FULL_USER_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "current_b3": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§3.3",
+      "§5.1",
+      "§5.2",
+      "§19.5.1—§19.5.10"
+    ],
+    "conclusion": "施工级设计完整。KNO-002明确ReadRun/ReadUnit与ProductionRun、Task、SourceVersion、RawItem、G0方法计划、输入指纹和Receipt的精确关系；C01—C08载体读取工作区、原貌/候选结果并列、定位锚点、方法版本、质量画像、异常与恢复；正式ReadUnit须经真实ProductionRun、G0/D01授权和Worker字节Attestation，不能由浏览器伪造。定位草稿与正式ReadUnit、L1与L2、ReadUnit与Evidence/G1必须分离。"
+  },
+  "mapping_trace": {
+    "direct_mapping_edges": [
+      "S-03"
+    ],
+    "context_dependency_edges": [
+      "M5-01"
+    ],
+    "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "current_edge_status": "CURRENT_EDGE_RECONFIRMED"
+  },
+  "wp_trace": {
+    "adjudicated_owner": "UNVERIFIED_CLASS5_WP_SCOPE",
+    "g1_32_capability_scope_excludes": "STD-R08",
+    "related_wp_reports": [
+      "WP-G1-05",
+      "WP-G1-06",
+      "WP-G1-07"
+    ],
+    "finding": "G1 32项覆盖报告未列STD-R08；WP-G1-05正式范围STD-B03/R13，WP-G1-06正式范围STD-R01/R14，WP-G1-07范围STD-R10/R12/R15/R16。第一阶段步骤1.4报告只准入Studio原件阅读/预览与定位交互，没有形成可核验的唯一WP主责映射。不得将相邻来源登记、知识检索或资产工作包语义推定为STD-R08主责。"
+  },
+  "implementation_review": {
+    "studio_workbench": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "页面只有正式生产输入：选择BOUND原件、填写page_number并请求D00/D01生产；没有原件阅读器/预览、文本选区、扫描页浏览、定位草稿、ReadRun/ReadUnit详情、方法/质量/覆盖/恢复面板。/api/studio/research-read仅用于把已有ReadUnit回读成研究材料，并非交互式Reader或ReadUnit写入界面。"
+    },
+    "d01_worker": {
+      "path": "pipelines/data-production/workers/private-evidence-stage.mjs",
+      "blob_sha": "e2ef35a2e713ba790a1079bf31fc92432dd7508a",
+      "finding": "D01 worker在真实Stage授权、精确Source/Version/Raw/Original绑定及G0批准方法计划后，分别执行readScannedPage(C02)或draftTextReading(C01)，写入ReadRun/ReadUnit并提交G1候选；不等于Studio阅读工作区。"
+    },
+    "private_text_repository": {
+      "path": "packages/data-access/src/private-text-reading-repository.mjs",
+      "blob_sha": "8ff1140b6e5b8bf5089727d2946ab965a57005ba",
+      "finding": "已支持utf8_byte_range/v1、原件SHA/字节、精确quote/quote SHA、SourceVersion/RawItem和HMAC Attestation；正式写入要求真实runId/Worker授权。Worker当前全篇文本路径仅支持非空UTF-8且不超过32KiB。"
+    },
+    "private_scanned_page_repository": {
+      "path": "packages/data-access/src/private-scanned-page-reading-repository.mjs",
+      "blob_sha": "1ffd57d5472e2f5d79ca2bbdb049fad9b8ffb7af",
+      "finding": "已支持scanned_page/v1和page_number，并校验原件/page SHA、SourceVersion/RawItem与HMAC Attestation；没有bbox/crop/layout text-box坐标字段。"
+    },
+    "production_route": {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/production/route.ts",
+      "blob_sha": "cb60f34bab99aae016b338c2992c1290f75e3cd4",
+      "finding": "Studio提交的是已绑定Original与page_number的生产输入；逐阶段一次性授权，正式D01经既有ProductionRun/Worker推进，不是浏览器直接写ReadUnit。"
+    },
+    "research_read": {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c",
+      "finding": "读取现存readings并生成reading_note候选；没有调用Repository.save创建新的ReadRun/ReadUnit。"
+    },
+    "private_adapter": {
+      "path": "pipelines/data-production/adapters/private-evidence-adapters.mjs",
+      "blob_sha": "cf2a375cece64384c9418766e077ff891cc058be",
+      "finding": "D00后只把text/plain映射verified_utf8_full/v1，把image/jpeg/png/webp映射scanned_page/v1；当前私有D01路径只接C01/C02。"
+    }
+  },
+  "confirmed_findings": [
+    {
+      "layer": "FE",
+      "finding": "B3 §19.5.6要求的Reader/预览/定位工作区未接入Studio；现有页码输入仅是D00生产参数，不是用户阅读和定位体验。"
+    },
+    {
+      "layer": "BE",
+      "finding": "当前D01私有Worker窄范围支持C01全篇UTF-8文本（≤32KiB）和C02扫描页页码；未见C03—C08在该Worker/Adapter链路接通。"
+    },
+    {
+      "layer": "DATA",
+      "finding": "ReadRun/ReadUnit持久化、SHA/字节/引用校验及HMAC Worker Attestation已有；正式写入与真实ProductionRun/G0/D01授权绑定，不能因缺少前端而绕过。"
+    },
+    {
+      "layer": "READ_MODEL",
+      "finding": "research-read读取既有L1记录并生成reading_note候选；不能代替Reader、定位草稿、ReadUnit写入或G1资格。"
+    }
+  ],
+  "production_evidence": {
+    "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+    "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f",
+    "at": "2026-12-23T10:59:00Z",
+    "conclusion": "单条真实生产运行已取得D00/G0、D01/G1、D02/G2独立PASS，绑定Project/RootTask/Original/SourceVersion/Source及页码；证明窄C01/C02生产链存在正向实例，不证明Reader UI、定位草稿、C03—C08、完整恢复或全用户旅程通过。"
+  },
+  "prior_admission": {
+    "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十九批1项施工准入核验报告_20261218_V0.1.md",
+    "blob_sha": "7ebc6c3180e9e9d830be5398d4f5fa20e245b4c3",
+    "scope": "ADMIT_B_LINE_STUDIO_ORIGINAL_READER_AND_LOCATOR_PREVIEW; formal ReadUnit only under real ProductionRun/G0/D01 authority; HOLD bbox/OCR and research-stage formal writes."
+  },
+  "verification_limits": {
+    "actions_this_turn": "只读核对B3、当前main源码、策略/工作包映射、既有生产回执；未运行测试/E2E、未登录浏览器、未查询/写入生产数据库、未读取真实原件、未执行Worker/Provider/Gate/部署。",
+    "tests": "NOT_RUN；测试源码不等于执行证据。",
+    "production": "继承2026-12-23单条D00-D02/G0-G2生产回执；本轮没有新增生产验证。",
+    "conclusion": "FE缺口由当前StudioWorkbench中缺少Reader/Locator交互直接证实；后端只确认C01/C02窄Worker；真实Owner完整阅读/定位旅程仍NOT_VERIFIED。"
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§19.5.1—§19.5.10"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百三十九批1项施工准入核验报告_20261218_V0.1.md",
+      "blob_sha": "7ebc6c3180e9e9d830be5398d4f5fa20e245b4c3",
+      "locator": "§3—§5"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G1_StudioWorkbench32项能力与既有工作包覆盖映射核对报告_20261219_V1.0.md",
+      "blob_sha": "095a07ac0d0cf2b103db6a4ea5de141551021127",
+      "locator": "§2—§3"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-05本阶段必做事项复核与第五批闭环报告_20261220_V0.1.md",
+      "blob_sha": "b10a462b1b9c4f249902c6ec4aeaf7548bc84bc6",
+      "locator": "§2"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+      "blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325",
+      "locator": "§2"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "blob_sha": "f26d0ad4673eb2704212a6412592785500a5238f",
+      "locator": "D00/G0, D01/G1, D02/G2 stage_handoff"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d",
+      "locator": "boundOriginal + reading_note assets"
+    }
+  ]
+}
