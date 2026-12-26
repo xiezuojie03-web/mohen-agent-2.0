@@ -708,3 +708,11 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 
 - **ADM-004｜作品治理入口：已完成根因裁定。** 结论`PARTIAL_IMPLEMENTATION_WITH_OWNER_RELEASE_CONFIRMATION_GAP`：设计依据完整；作品提交、Reviewer裁决、正式发布/撤回已有分散服务，但仅在政策明确保留Owner责任时触发的OwnerReleaseConfirmation独立服务、交互和持久化回执未接通。不得把Owner确认扩大为所有发布的普遍前置条件；`control.owner_reviews`生产0行，旧`work_publication_decisions`的8条approved记录不能冒充Owner确认。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json`；详见综合报告V1.119 §10.6.210。
 - **当前唯一断点：ADM-009｜作品列表。** 不重复ADM-004；继续按当前main、B3 V1.73、308项母表、Mapping/WP/代码/数据/权限/生产证据及普通用户实际行为纵向核验。
+
+
+## A16当前最新根因裁定（V1.120）
+
+- **ADM-009｜公开目录管理：已完成根因裁定。** 结论`PARTIAL_IMPLEMENTATION_WITH_WATCH_CONSUMER_QUALIFICATION_BOUNDARY_GAP_AND_PRODUCTION_E2E_HOLD`。Admin已发布列表、Operator列表/撤回API及PublishedPointer数据链存在；但Studio WATCH资格SQL未强制`consumer='watch'`，可将producer上下文G5当作WATCH资格；Admin仍对`never_qualified`作品显示WATCH入口。定时发布与下架历史视图仍无数据源，真实Operator生产浏览器旅程未验证。六条legacy指针无WATCH G5；唯一Studio指针只有producer G5，且Admin资格读模型将其判为`never_qualified`。相关生产部署与当前main五个关键文件Blob一致，不能归因于未部署。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-009-20261226.json`；详见综合报告V1.120 §10.6.211。
+- **Mapping关系：** A-01直接；A-02/W-01上下文依赖。精确WP主责仍NOT_VERIFIED；W-01消费者资格缺陷不得全部转嫁ADM-009。
+- **当前唯一断点：ADM-011｜知识资产列表。** 不重复ADM-004/ADM-009；继续按当前main、B3 V1.73、308项母表、Mapping/WP/代码/数据/权限/生产证据及普通用户实际行为纵向核验。
+- **进度：** 240/308已有根因裁定，其中231项有可回读详细裁定、9项待补叙述、68项待裁定；V1.73关系决定289/308、19项待核；Mapping首轮40/40，最终PASS 0/40。
