@@ -784,4 +784,4 @@ STC-06施工状态仍以根目录CURRENT.md及PLAN.md为准。
 - Mapping：A-01直接，A-02上下文；其他引用不升级为直接边。WP唯一施工子责任NOT_VERIFIED（WP-G1G2-02/09仅组级线索）。
 - 约束：只读复用既有源；缺失关联UNKNOWN/NOT_CONNECTED；不新增TaskEvent/AgentEvent表、Migration、RLS/GRANT或第二审计服务；不写生产数据。
 - 独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-003-20261226.json`；综合报告§10.6.219。
-- 下一项唯一断点：**ADM-004｜作品治理入口**。
+- 下一项唯一断点：**ADM-010｜知识资产治理入口**。
