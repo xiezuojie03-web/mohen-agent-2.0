@@ -2998,3 +2998,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.215（2026-12-26，M5-01/02/03、AUTH-01/02、G-01/02独立终核）：** 起点main `a1b17069d0cbdd3fe433280f8952ab5240bae7ad`；83条直接边均定位唯一主责卡。报告§10.6.349—355，七份独立JSON证据；Mapping终核40/40（均PARTIAL_WITH_FINDINGS），最终PASS 0/40；下一跨组根因去重，再审计完整普通用户旅程。继承生产历史切片、未新查生产SQL、运行HTTP/浏览器/测试；无产品修改或授权变化、不启动Batch-20。入口基线AGENTS.md 881132dbbb325204f9ea74f115a16fc1e1757fe3；CAPABILITY_STATUS.md cc6f493d406d730b0a0187a0986c2b132774a6e5；tasks/implementation/MAB/PLAN.md 53dc039b490f81c27bf9efc83575bff392551bf2；tasks/implementation/MAB/AUTHORITY_INDEX.md 8a46b3c1a03e8b93bccc464ae0e7df58ff4f4c66；tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md 3c7844fe6aaba37ac99fe835ba01c72e9ae7a726；CURRENT.md b21d69ae3fa9d93a8c6cb8557cc4024eb17443a3。
+
+
+- **A16 V1.216（2026-12-26，跨组去重首批）：** 起点main `cbb876b12580a121055ca035263bd4672cb44534`；40 Mapping findings条目216条、首批12组共同责任/约束与41条原发现引用，175条未归并、复合残余待核，不等于根因总数。报告§10.6.356与证据`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/cross-group-root-cause-dedup-review-20261226.json`；同步纠正状态入口后续顺序旧33/40断点。下一跨组去重剩余项；无新生产查询、业务改动或施工。
