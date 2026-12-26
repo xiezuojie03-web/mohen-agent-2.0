@@ -1,0 +1,105 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "GAT-010",
+  "capability_name": "资格撤销与下游阻断",
+  "master_order": 273,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "bfefc0498af53e62cde6b52e7ca7c54a6aa4a28f",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "INDEPENDENT_REVOKE_HANDLER_AND_VALIDITY_GUARDS_EXIST; LEGACY_WEB_DENIES_CORRECTLY; DOWNSTREAM_REVISION_PROPAGATION_AND_REVIEWER_PRODUCT_PATH_NOT_VERIFIED",
+  "root_cause_type": [
+    "E3_REVIEWER_EXACT_REVOCATION_PRODUCT_PATH_NOT_CONNECTED",
+    "E1_LEGACY_UNPINNED_DOMAIN_DEPENDENCY_EDGES_LIMIT_PRECISE_PROPAGATION",
+    "E5_PRODUCTION_EXACT_REVOKE_AND_DOWNSTREAM_RECHECK_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "Gate V3.1正文§5、B3 §19.15.8/M5-01/AUTH-02及KALC规定先阻断、精确Revision×purpose×scope×consumer×权利、独立Reviewer撤销及重审，设计完整。"
+  },
+  "implementation": {
+    "FE": "Admin Gate审计只读、Operator不能代专业Reviewer；未见独立Reviewer精确audit_id/理由/影响与重签产品路径。旧Web撤销Route返回INDEPENDENT_GATE_REVOCATION_REQUIRED/503，安全降级不能当撤销完成，也不应放开。",
+    "BE": "独立revocation handler要求可信Reviewer、精确audit_id、幂等request_id、理由并提交authorityRepository.revoke，返回blocked_count且不伪造event ID；P08纯函数只计算影响不签发REVOKED。现行读取Guard安全降级可复用。",
+    "DATA": "继承Batch14生产只读22失效事件全BLOCKED、无APPLIED（20直接Gate类、2 P08），964 dependency_edges双端Revision绑定均0；不能把直接资格删除当领域传播完成。与EXP-031共享精确依赖根因，不重做或盲回填。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "86既有本地PASS保留，Batch14没有真实单条失效，本轮无新撤销。Batch06 signer健康/正向签发局部证据不证明撤销；W-01/W-04适用消费重验不等于同一撤销因果闭环。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "M5-01",
+      "AUTH-02"
+    ],
+    "context_or_dependency": [
+      "W-01",
+      "W-04"
+    ],
+    "primary_wp": "NOT_VERIFIED",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一能力级责任。"
+  },
+  "disposition": "复用独立服务和资格真源，补合法Reviewer入口与同一audit/request/影响、精确Revision依赖及逐消费者阻断/合法未受影响分支、旧缓存拒绝和独立重签恢复；不让Owner/Agent/Operator替代Reviewer、不重新签发历史。",
+  "holds": "86 PASS_NO_RETEST; 85 NO; 79 NO; G229 G_HOLD; A_G G; E00; E2E NOT_VERIFIED; no new B admission",
+  "source_blobs": [
+    {
+      "path": "specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md",
+      "blob_sha": "46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192"
+    },
+    {
+      "path": "apps/web/lib/gate-revoke.ts",
+      "blob_sha": "9950e3935a6f9e75d80e88bae01062251eb0064b"
+    },
+    {
+      "path": "apps/web/app/api/governance/gates/revoke/route.ts",
+      "blob_sha": "f94ceac7b2d9117edff6502712a1595c6c8d0102"
+    },
+    {
+      "path": "pipelines/data-production/orchestrator/independent-gate-revocation-handler.mjs",
+      "blob_sha": "c47b5ca35de3697e26669b46aa281908bb32b5ee"
+    },
+    {
+      "path": "packages/data-access/src/gate-stage-qualification.mjs",
+      "blob_sha": "7e120c7a33b13615cd88d41e7d65698cc656670d"
+    },
+    {
+      "path": "packages/data-access/src/invalidation.mjs",
+      "blob_sha": "18c2d46f8e22b0fb7bdd10b3a222ae48a235a99a"
+    },
+    {
+      "path": "tests/data-production/invalidation.test.mjs",
+      "blob_sha": "f9e91a2d35af5c362c9a03b5b9eb303ce1688250"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+      "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+      "blob_sha": "73aca05832c6181f92eaf739e1162c827cac02bc"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-031-20261226.json",
+      "blob_sha": "3d4d1bb4fa4be672f42f405a267c7803d736e060"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十九批GAT-009_GAT-010用途对象修订绑定与资格撤销下游阻断双项B线整改要求准入核验报告_20261218_V0.1.md",
+      "blob_sha": "30d81611eb0dbe8a20af7b55d793a501a8de9398"
+    },
+    {
+      "path": "apps/web/app/admin/AdminWorkbench.tsx",
+      "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

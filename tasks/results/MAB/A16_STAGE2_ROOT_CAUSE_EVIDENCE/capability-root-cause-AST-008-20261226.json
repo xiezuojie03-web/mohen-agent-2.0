@@ -1,0 +1,108 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-008",
+  "capability_name": "研究集合资产",
+  "master_order": 280,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "bfefc0498af53e62cde6b52e7ca7c54a6aa4a28f",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "RESEARCH_COLLECTION_REAL_ARCHIVE_WITH_SOURCE_DEPENDENCY_AND_TASK_SNAPSHOT_VERIFIED; GENERAL_MEMBER_INDEX_SELECTION_ORDER_AND_RESTORE_INCOMPLETE",
+  "root_cause_type": [
+    "E3_COLLECTION_GENERAL_MEMBER_INDEX_VERSION_SELECTION_ORDER_RESTORE_NOT_COMPLETE",
+    "E5_COLLECTION_CROSS_L_REUSE_AND_INVALIDATION_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 research_collection为跨L引用索引，版本化、逐项验权、不复制/批量晋级子项。"
+  },
+  "implementation": {
+    "FE": "主Studio L1307—1343/4347—4365真实用户主动归档，选一原件或前10 BOUND原件、最多当前观察修订；无一般多成员跨L对象选择/排序/精确成员版本编辑恢复；旧Notebook仅title/text。",
+    "BE": "buildResearchCollectionWriteRequest L109—139透传原件/source refs、dependency refs及Task快照；Repository解析refs但未强制集合成员非空/完整有序索引，editorial空源允许；普通资产保存不是完整集合合同。",
+    "DATA": "Batch06生产200 research_collection revision、origin_task_id/snapshot一致、2源1依赖，非法Task ID 400；真实既有存储保留，不重建集合真源。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch06浏览器真实归档rev1回执，刷新后再编辑未在单次连续会话完成；跨L成员选择、逐项撤权及复用尚未实证。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一能力级责任。"
+  },
+  "disposition": "继承归档写入，完善既有跨L成员索引、顺序/精确版本/来源及逐项回读验权和失效，不复制子项、不自动晋级。",
+  "holds": "G229 G_HOLD; E2E NOT_VERIFIED; B targeted requirements only",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+      "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+    },
+    {
+      "path": "tests/data-production/studio-asset-repository.integration.mjs",
+      "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+    },
+    {
+      "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+      "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+      "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+      "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_id": "A16",
+  "capability_id": "AST-003",
+  "capability_name": "阅读笔记资产",
+  "master_order": 275,
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "baseline_head": "bfefc0498af53e62cde6b52e7ca7c54a6aa4a28f",
+  "classification": "5 工程实现缺陷，但设计依据完整",
+  "verdict": "AUTOMATIC_L1_READING_NOTE_AND_MANUAL_OBSERVATION_REVISIONS_VERIFIED; LEGACY_NOTEBOOK_AND_MANUAL_LOCATOR_METHOD_PROJECTION_INCOMPLETE",
+  "root_cause_type": [
+    "E3_LEGACY_NOTEBOOK_DROPS_SOURCE_REFS_AND_STRUCTURED_L1_PROJECTION",
+    "E3_MANUAL_READING_NOTE_EDITOR_NOT_STRUCTURED_L1_METHOD_LOCATOR",
+    "E5_FULL_READING_NOTE_REVISION_LOCATOR_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "status": "COMPLETE",
+    "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 reading_note保存L1 read_unit、页/图幅、方法/疑字/识读限制；不改正式L1。"
+  },
+  "implementation": {
+    "FE": "主Studio资料抽屉支持reading_note编辑；旧ProjectNotebook L86—95只发title/text无refs，必被来源guard拒；主Studio L1247—1306/4218—4235绑定BOUND原件/CAS，但编辑只有title/body及原件选择，未呈现精确读取单元、locator、疑字/方法且编辑旧note时未恢复绑定原件。",
+    "BE": "studio-research-read L151—182已按ReadUnit物化reading_note带locator/uncertainty并关联真实源；studio-observation-archive L80—100手动写原件与SourceVersion/hash及Task snapshot，但缺结构化L1 locator/ReadUnit/method。Repository禁止无引用。",
+    "DATA": "Batch06真实reading_note source_refs/依赖、CAS rev1/2、原正文不可变、幂等与无来源400/悬空409；部分revision_check UNVERIFIED，非完整每项精确修订验收。"
+  },
+  "production_and_test": {
+    "status": "INHERITED_PARTIAL_EVIDENCE_E2E_NOT_VERIFIED",
+    "facts": "Batch06生产HTTP和浏览器观察回执/刷新可见，浏览器rev2未单会话完成、401/503留存。既有真实能力保留，未新验证完整阅读单元编辑。",
+    "new_runtime_test": "NOT_RUN"
+  },
+  "mapping": {
+    "direct": [
+      "S-03"
+    ],
+    "context_or_dependency": [],
+    "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+    "basis": "V1.73已核crosswalk；共享WP不推定唯一能力级责任。"
+  },
+  "disposition": "保留自动L1读笔记和主Studio真实保存；补旧Notebook引用和结构化手动编辑、恢复准确源/方法/locator、CAS/撤权/引用回读，并确保无来源安全拒绝。",
+  "holds": "G229 G_HOLD; E2E NOT_VERIFIED; current B remediation admission only",
+  "source_blobs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+      "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+    },
+    {
+      "path": "packages/data-access/src/studio-asset-repository.mjs",
+      "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+    },
+    {
+      "path": "apps/web/app/api/studio/assets/route.ts",
+      "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+    },
+    {
+      "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+      "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+    },
+    {
+      "path": "apps/web/lib/studio-observation-archive.ts",
+      "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+    },
+    {
+      "path": "apps/web/lib/studio-research-read.ts",
+      "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+    },
+    {
+      "path": "tests/data-production/studio-asset-repository.integration.mjs",
+      "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+    },
+    {
+      "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+      "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+      "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+      "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+      "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+    }
+  ],
+  "prior_classification": "5 工程实现缺陷，但设计依据完整"
+}

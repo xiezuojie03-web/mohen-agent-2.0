@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "repository": "xiezuojie03-web/mohen-agent-2.0",
   "branch": "main",
-  "source_head": "4898589d4580d5b720d678d37b5c573b22bf7a91",
+  "source_head": "bfefc0498af53e62cde6b52e7ca7c54a6aa4a28f",
   "purpose": "A16唯一308项能力逐ID根因裁定底表；保留历史裁定来源，登记当前main证据、逐项裁定与剩余断点。",
   "source_baselines": {
     "current_b3_locator": {
@@ -58,7 +58,7 @@
     "prior_adjudication_ids_reconciled": 118,
     "prior_adjudication_ids_with_full_prior_report_sections": 109,
     "prior_adjudication_ids_requiring_narrative_reconciliation": 9,
-    "remaining_capabilities": 37,
+    "remaining_capabilities": 29,
     "ids_missing_from_current_308_master": 0,
     "duplicate_prior_ids": 0,
     "historical_54_retraced": 54,
@@ -87,10 +87,10 @@
       "ADM-015"
     ],
     "mapping_first_pass": "40/40 complete; final PASS remains 0/40",
-    "a16_new_root_cause_adjudications": 153,
-    "total_adjudicated_count_reported": 271,
-    "total_adjudicated_with_retrievable_detailed_decision": 262,
-    "next_capability_id": "GAT-010",
+    "a16_new_root_cause_adjudications": 161,
+    "total_adjudicated_count_reported": 279,
+    "total_adjudicated_with_retrievable_detailed_decision": 270,
+    "next_capability_id": "AST-010",
     "deferred_unresolved_capabilities": 4
   },
   "rows": [
@@ -8465,105 +8465,299 @@
       "order": 273,
       "capability_id": "GAT-010",
       "capability_name": "资格撤销与下游阻断",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": false,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "设计依据完整；FE/BE/DATA至少一层仍有工程缺口，进入工程整改；第三步状态原样继承。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "Gate V3.1正文§5、B3 §19.15.8/M5-01/AUTH-02及KALC规定先阻断、精确Revision×purpose×scope×consumer×权利、独立Reviewer撤销及重审，设计完整。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; INDEPENDENT_REVOKE_HANDLER_AND_VALIDITY_GUARDS_EXIST; LEGACY_WEB_DENIES_CORRECTLY; DOWNSTREAM_REVISION_PROPAGATION_AND_REVIEWER_PRODUCT_PATH_NOT_VERIFIED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "INDEPENDENT_REVOKE_HANDLER_AND_VALIDITY_GUARDS_EXIST; LEGACY_WEB_DENIES_CORRECTLY; DOWNSTREAM_REVISION_PROPAGATION_AND_REVIEWER_PRODUCT_PATH_NOT_VERIFIED",
+        "root_cause_type": [
+          "E3_REVIEWER_EXACT_REVOCATION_PRODUCT_PATH_NOT_CONNECTED",
+          "E1_LEGACY_UNPINNED_DOMAIN_DEPENDENCY_EDGES_LIMIT_PRECISE_PROPAGATION",
+          "E5_PRODUCTION_EXACT_REVOKE_AND_DOWNSTREAM_RECHECK_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GAT-010-20261226.json",
+        "primary_wp": "NOT_VERIFIED",
+        "direct_mapping_edges": [
+          "M5-01",
+          "AUTH-02"
+        ],
+        "supporting_mapping_edges": [
+          "W-01",
+          "W-04"
+        ],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "M5-01",
+          "AUTH-02"
+        ],
+        "context_or_dependency_ids": [
+          "W-01",
+          "W-04"
+        ],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 274,
       "capability_id": "AST-002",
       "capability_name": "来源锚点资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 source_anchor要求L0来源版本、原件页/图幅locator及持有/展示分权。旧7类经现行设计及直接S-03边校准。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; SOURCE_ANCHOR_PRIVATE_ORIGINAL_CREATION_VERIFIED_NARROW_PATH; GENERIC_TYPED_SAVE_DOES_NOT_ENFORCE_LOCATOR_VERSION_AND_RIGHTS_SEMANTICS",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "SOURCE_ANCHOR_PRIVATE_ORIGINAL_CREATION_VERIFIED_NARROW_PATH; GENERIC_TYPED_SAVE_DOES_NOT_ENFORCE_LOCATOR_VERSION_AND_RIGHTS_SEMANTICS",
+        "root_cause_type": [
+          "E3_GENERIC_SOURCE_ANCHOR_SAVE_LACKS_TYPE_SPECIFIC_LOCATOR_VERSION_VALIDATION",
+          "E5_SOURCE_ANCHOR_LOCATOR_RIGHTS_AND_REUSE_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-002-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 275,
       "capability_id": "AST-003",
       "capability_name": "阅读笔记资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "reading_note具备L1 read_unit、页/图幅、识读方法/限制和来源锚点，资产身份/生命周期/合法引用/禁止事项完整。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 reading_note保存L1 read_unit、页/图幅、方法/疑字/识读限制；不改正式L1。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; AUTOMATIC_L1_READING_NOTE_AND_MANUAL_OBSERVATION_REVISIONS_VERIFIED; LEGACY_NOTEBOOK_AND_MANUAL_LOCATOR_METHOD_PROJECTION_INCOMPLETE",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "AUTOMATIC_L1_READING_NOTE_AND_MANUAL_OBSERVATION_REVISIONS_VERIFIED; LEGACY_NOTEBOOK_AND_MANUAL_LOCATOR_METHOD_PROJECTION_INCOMPLETE",
+        "root_cause_type": [
+          "E3_LEGACY_NOTEBOOK_DROPS_SOURCE_REFS_AND_STRUCTURED_L1_PROJECTION",
+          "E3_MANUAL_READING_NOTE_EDITOR_NOT_STRUCTURED_L1_METHOD_LOCATOR",
+          "E5_FULL_READING_NOTE_REVISION_LOCATOR_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-003-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 276,
       "capability_id": "AST-004",
       "capability_name": "证据笔记资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
-      "current_strategy_classification": "7 证据不足，待核实",
-      "current_strategy_design_gap": "未完成能力级B3审查",
-      "current_strategy_code_locator": "CAPABILITY_LEVEL_B3_CLAUSE_UNRESOLVED; MAPPING_RELATION_UNESTABLISHED; CAPABILITY_LEVEL_B3_BASIS_UNVERIFIED; 未完成能力级设计依据判定; 未建立可验证关系；保持待核实，不等于无依赖"
+      "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 evidence_note须保存L2原句/定位/声音/转引/反证；未过Gate不得事实化。旧7类经S-03直接边及具体合同校准。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; EVIDENCE_NOTE_KIND_AND_BOUND_ORIGINAL_WRITE_PATH_PRESENT; L2_QUOTE_LOCATOR_VOICE_CONFLICT_FIELDS_NOT_ENFORCED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "EVIDENCE_NOTE_KIND_AND_BOUND_ORIGINAL_WRITE_PATH_PRESENT; L2_QUOTE_LOCATOR_VOICE_CONFLICT_FIELDS_NOT_ENFORCED",
+        "root_cause_type": [
+          "E3_EVIDENCE_NOTE_TYPE_SPECIFIC_L2_FIELD_AND_SOURCE_LOCATOR_GAP",
+          "E5_EVIDENCE_NOTE_EXACT_SOURCE_AND_CONFLICT_LIVE_JOURNEY_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-004-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 277,
       "capability_id": "AST-005",
       "capability_name": "时空候选资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "spacetime_candidate保存原纪年、精度、地名、替代定位与推断边界；地图几何不被当成事实，资产类型和生命周期完整。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 spacetime_candidate要求原纪年、精度、地名与替代定位、推断边界；地图几何非事实。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; SPACETIME_CANDIDATE_KIND_EXISTS_BUT_TYPED_PERIOD_LOCATION_PRECISION_PAYLOAD_AND_EDITOR_NOT_CONNECTED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "SPACETIME_CANDIDATE_KIND_EXISTS_BUT_TYPED_PERIOD_LOCATION_PRECISION_PAYLOAD_AND_EDITOR_NOT_CONNECTED",
+        "root_cause_type": [
+          "E3_SPACETIME_ASSET_TYPED_PAYLOAD_AND_USER_AUTHORING_NOT_CONNECTED",
+          "E5_SPACETIME_CANDIDATE_LIVE_SAVE_READ_GATE_SEPARATION_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-005-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 278,
       "capability_id": "AST-006",
       "capability_name": "关系假设资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "relation_hypothesis定义主客体、谓词/方向、时间、证据和反证；未过G3不得事实化，类型/生命周期完整。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 relation_hypothesis须主客/谓词方向、时间、证据和反证；未G3不得事实化。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; RELATION_HYPOTHESIS_KIND_EXISTS_BUT_SUBJECT_PREDICATE_OBJECT_TIME_COUNTEREVIDENCE_EDITOR_NOT_CONNECTED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "RELATION_HYPOTHESIS_KIND_EXISTS_BUT_SUBJECT_PREDICATE_OBJECT_TIME_COUNTEREVIDENCE_EDITOR_NOT_CONNECTED",
+        "root_cause_type": [
+          "E3_RELATION_HYPOTHESIS_TYPED_AUTHORING_AND_PAYLOAD_ENFORCEMENT_GAP",
+          "E5_RELATION_HYPOTHESIS_SAVE_AND_GATE_SEPARATION_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-006-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 279,
       "capability_id": "AST-007",
       "capability_name": "人文洞察资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "humanistic_insight定义L4比较口径、当下连接和竞争解释；编辑选择不等于G4认证，资产生命周期和引用边界完整。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 humanistic_insight保留L4比较口径、当下连接、竞争解释；编辑选择非G4。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; HUMANISTIC_INSIGHT_EDITORIAL_KIND_EXISTS_BUT_COMPARISON_PRESENT_LINK_AND_COMPETING_INTERPRETATION_NOT_STRUCTURED",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "HUMANISTIC_INSIGHT_EDITORIAL_KIND_EXISTS_BUT_COMPARISON_PRESENT_LINK_AND_COMPETING_INTERPRETATION_NOT_STRUCTURED",
+        "root_cause_type": [
+          "E3_HUMANISTIC_INSIGHT_TYPED_AUTHORING_AND_PAYLOAD_ENFORCEMENT_GAP",
+          "E5_LIVE_HUMANISTIC_INSIGHT_SAVE_AND_G4_SEPARATION_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-007-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 280,
       "capability_id": "AST-008",
       "capability_name": "研究集合资产",
-      "prior_root_cause_status": "PENDING_A16_ROOT_CAUSE_ADJUDICATION",
+      "prior_root_cause_status": "A16_ROOT_CAUSE_ADJUDICATED",
       "prior_root_cause_source": null,
       "historical_54_mapping_retrace": true,
-      "current_v173_relation_status": "CURRENT_V173_MAPPING_RETRACE_REQUIRED",
+      "current_v173_relation_status": "CURRENT_V173_RELATION_RECONFIRMED",
       "historical_v142_mapping_refs": "S-03",
       "current_strategy_classification": "5 工程实现缺陷，但设计依据完整",
-      "current_strategy_design_gap": "research_collection是带版本的跨L引用索引，不复制子项、不批量晋级资格，逐项验权/失效规则完整。",
-      "current_strategy_code_locator": "REPO_PATH_LOCATED"
+      "current_strategy_design_gap": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 research_collection为跨L引用索引，版本化、逐项验权、不复制/批量晋级子项。",
+      "current_strategy_code_locator": "A16_ROOT_CAUSE_ADJUDICATED; RESEARCH_COLLECTION_REAL_ARCHIVE_WITH_SOURCE_DEPENDENCY_AND_TASK_SNAPSHOT_VERIFIED; GENERAL_MEMBER_INDEX_SELECTION_ORDER_AND_RESTORE_INCOMPLETE",
+      "a16_root_cause_adjudication": {
+        "status": "ADJUDICATED",
+        "verdict": "RESEARCH_COLLECTION_REAL_ARCHIVE_WITH_SOURCE_DEPENDENCY_AND_TASK_SNAPSHOT_VERIFIED; GENERAL_MEMBER_INDEX_SELECTION_ORDER_AND_RESTORE_INCOMPLETE",
+        "root_cause_type": [
+          "E3_COLLECTION_GENERAL_MEMBER_INDEX_VERSION_SELECTION_ORDER_RESTORE_NOT_COMPLETE",
+          "E5_COLLECTION_CROSS_L_REUSE_AND_INVALIDATION_E2E_NOT_VERIFIED"
+        ],
+        "evidence_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-008-20261226.json",
+        "primary_wp": "NOT_VERIFIED（WP-G1-07仅共享责任，不推定唯一AST主责）",
+        "direct_mapping_edges": [
+          "S-03"
+        ],
+        "supporting_mapping_edges": [],
+        "adjudicated_at": "2026-12-26"
+      },
+      "current_relation_reconciled_by_crosswalk": {
+        "verified": true,
+        "direct_mapping_ids": [
+          "S-03"
+        ],
+        "context_or_dependency_ids": [],
+        "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json"
+      }
     },
     {
       "order": 281,
@@ -8963,14 +9157,6 @@
     }
   ],
   "remaining_capability_ids": [
-    "GAT-010",
-    "AST-002",
-    "AST-003",
-    "AST-004",
-    "AST-005",
-    "AST-006",
-    "AST-007",
-    "AST-008",
     "AST-010",
     "AST-012",
     "AST-009",
