@@ -1,0 +1,170 @@
+{
+  "schema": "mohen.a16.capability-root-cause.v1",
+  "audit_date": "2026-12-26",
+  "repository": "xiezuojie03-web/mohen-agent-2.0",
+  "branch": "main",
+  "source_head": "5953a914b333a2e9d584645a2a779223a3a7d224",
+  "capability": {
+    "id": "STD-R14",
+    "name": "研究缺口识别",
+    "user_outcome": "普通用户能看懂每项研究缺口的类型、缺失条件、精确影响对象、责任、阻断性、状态、依据和合法下一步；补证后仅以匹配原缺失条件且仍有效的证据关闭，证据/资格/权利/版本失效或缺口复发时重开。U1接受证据边界不等于关闭缺口。"
+  },
+  "verdict": "E_STRUCTURED_GAP_PROJECTION_PARTIAL_LIFECYCLE_AND_STUDIO_REVIEW_WORKFLOW_INCOMPLETE",
+  "root_cause_type": [
+    "D_DESIGN_BASIS_COMPLETE",
+    "E1_FE_GAP_REVIEW_READ_ONLY_SUMMARY_WITHOUT_PER_GAP_DETAIL_OR_ACTION",
+    "E3_GAP_PROVENANCE_AND_EXACT_AFFECTED_OBJECT_BINDING_LOST",
+    "E3_GAP_CLOSURE_EVIDENCE_NOT_MATCHED_TO_EACH_MISSING_CONDITION",
+    "E3_DECISION_GAPS_HAVE_NO_QUALIFIED_CLOSURE_PATH",
+    "DATA_CHECKPOINT_AND_RESEARCH_EVENT_PARTIAL_LIFECYCLE_EXIST",
+    "E5_TEST_SOURCE_EXISTS_BUT_NOT_EXECUTED_AND_OWNER_E2E_NOT_VERIFIED"
+  ],
+  "design_review": {
+    "baseline": "B3 V1.73",
+    "stable_clause_ids": [
+      "B3-CL-STUDIO-001",
+      "B3-CL-ACC-001"
+    ],
+    "sections": [
+      "§11.5.11.3 B",
+      "§11.5.11.4—§11.5.11.7",
+      "§13.6"
+    ],
+    "conclusion": "设计完整：研究舞台须呈现真实研究事件、来源/材料/证据、缺口争议、权利边界和合法下一步；U1明确接受证据边界但不关闭缺口或解除Gate/权利HOLD。WP-G1-06已形成结构化投影、精确引用、状态历史、补证关闭/重开及不新增Gap表的施工依据；无需新增Owner决策。"
+  },
+  "mapping_trace": {
+    "direct": [
+      "S-03"
+    ],
+    "context": [
+      "M5-01",
+      "X-01"
+    ],
+    "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+    "crosswalk_blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+    "status": "CURRENT_EDGE_RECONFIRMED",
+    "basis": "S-03 owns research gap/observation assets; M5-01 owns claim maturity; X-01 provides EXP uncertainty presentation context."
+  },
+  "wp_trace": {
+    "owner": "WP-G1-06",
+    "scope": [
+      "STD-R01",
+      "STD-R14"
+    ],
+    "status": "READY_WITH_LIMITATIONS",
+    "closeout": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+    "closeout_blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325",
+    "basis": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md",
+    "basis_blob_sha": "ecd436e1d04070dcf19db1957e5ecbcfdf936381",
+    "finding": "WP准出只表示第二阶段整改依据闭环，不代表真实体验通过。"
+  },
+  "implementation": {
+    "structured_projection": {
+      "path": "apps/web/lib/mohen-agent/research-gaps.ts",
+      "blob_sha": "8370bca9f439e86fd82ad04adca5f8a3a5b2b1e0",
+      "positive": "稳定gap_id、八类GapKind、checkpoint投影、opened/closed/reopened历史；研究恢复时读取旧投影；条件复发或关闭引用失效会重开；recordGapEvents追加ResearchEvent。",
+      "gap": "decisionGaps统一转DECISION_GAP，research责任、非阻断、泛化next_action；缺少材料评分/risk/discovery的独立typed来源与精确对象绑定。"
+    },
+    "ui": {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "finding": "Studio显示OPEN/RESOLVED、statement、kind、blocking、responsibility、next_action、close_evidence；未显示missing_condition、affected_refs、history、打开/关闭/重开时间、关闭basis；无逐项展开/依据回查/补证重核交互。"
+    },
+    "closure": {
+      "finding": "gapCloseEvidenceForRoute只生成QUALIFIED_L5_REF/FORMAL_GATE_REF，READ_BACK没有生成路径；ROUTE_SATISFIABLE_GAP_KINDS不含DECISION_GAP，故决策/证据缺口没有关闭路径。路由缺口关闭只检查可满足类别和证据数组非空，未逐项匹配missing_condition/affected_refs，同一组引用可能复用于多个缺口。"
+    },
+    "research": {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678",
+      "finding": "risk guards、decision.gaps、discoveryGaps、knowledgeRoute缺口合并为decision.gaps文本，投影层无法还原原始来源类别。"
+    },
+    "score": {
+      "path": "apps/web/lib/mohen-agent/material-score.ts",
+      "blob_sha": "3061bc9c911166fb422f455c61c9792df216b530",
+      "finding": "GapReport提供聚合统计与missing/nextQueries，但未接入逐项Gap投影。"
+    },
+    "persistence": {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+      "finding": "ResearchTask.checkpoint保存gapProjection，research_events记录opened/closed/reopened；复用既有真源，无新Gap表。"
+    },
+    "auth": {
+      "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+      "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5",
+      "finding": "静态Route具Session与Task Owner检查；生产RLS/GRANT/部署状态及真实Owner正反向体验未重查。"
+    }
+  },
+  "tests": {
+    "unit": {
+      "path": "tests/unit/stc06-batch05-research-gaps.test.ts",
+      "blob_sha": "a41868d69cdec04463738ea4feaf534b4e82fda5",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    "integration": {
+      "path": "tests/integration/research-resume.integration.ts",
+      "blob_sha": "748ebe6f7ea51050cb1456c151d74cd4b5e829d5",
+      "status": "SOURCE_ONLY_NOT_RUN"
+    },
+    "runtime": "NOT_RUN",
+    "owner_browser": "NOT_RUN",
+    "production": "NOT_RUN"
+  },
+  "historical_correction": "2026-12-18/20报告的字符串列表、无gap_id/无状态历史结论属于当时快照；当前main已有结构化投影、事件和部分关闭/重开代码，本轮不沿用旧结论。",
+  "verification_limits": {
+    "production": "NOT_RECHECKED; RLS/GRANT, qualification/read-model and event persistence remain NOT_VERIFIED",
+    "browser": "No real Owner journey from discovery through per-gap review, supplementation, close/reopen and U1 was run.",
+    "scope": "Read-only review; no product code, schema, migration, permission or production data changed."
+  },
+  "evidence_refs": [
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "locator": "§11.5.11.3 B; §11.5.11.4—§11.5.11.7"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md",
+      "blob_sha": "ecd436e1d04070dcf19db1957e5ecbcfdf936381",
+      "locator": "§4.2; §5.3—§5.4; §6—§9"
+    },
+    {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+      "blob_sha": "21a6838b33f6e4240a3680a0df64c20712130325",
+      "locator": "§1—§8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "1570f3b22984e56114a8b00a2b914bded9641e35",
+      "locator": "STD-R14/S-03 crosswalk"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research-gaps.ts",
+      "blob_sha": "8370bca9f439e86fd82ad04adca5f8a3a5b2b1e0",
+      "locator": "gapIdFor/buildGapCandidates/gapCloseEvidenceForRoute/reconcile"
+    },
+    {
+      "path": "apps/web/lib/studio-research.ts",
+      "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2",
+      "locator": "projectGapState/recordGapEvents/resumeResearchTask"
+    },
+    {
+      "path": "apps/web/app/studio/StudioWorkbench.tsx",
+      "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d",
+      "locator": "StructuredGapView/restore/list rendering"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/research.ts",
+      "blob_sha": "10e565c455a2ac57e1da5248909c33bdc7395678",
+      "locator": "risk guards/decision/discovery/route gap merge"
+    },
+    {
+      "path": "apps/web/lib/mohen-agent/material-score.ts",
+      "blob_sha": "3061bc9c911166fb422f455c61c9792df216b530",
+      "locator": "GapReport"
+    },
+    {
+      "path": "tests/unit/stc06-batch05-research-gaps.test.ts",
+      "blob_sha": "a41868d69cdec04463738ea4feaf534b4e82fda5",
+      "locator": "unit source, not run"
+    }
+  ]
+}
