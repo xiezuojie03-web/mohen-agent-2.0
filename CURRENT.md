@@ -1,8 +1,8 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-**A16持续审计｜V1.206，§10.6.331。** 308/308能力已触达（306项根因裁定可回读，ADM-013/015明确保留）；308×40结构364直接边、426上下文/依赖边，289关系证实、19保留；WP独立终核40/40；Mapping首轮40/40，独立终核16/40（均PARTIAL_WITH_FINDINGS），最终PASS 0/40；产品完整PASS 0/40；真实普通用户完整旅程未完成。 下一唯一执行项：A-02 Mapping独立终核。禁止提前恢复Batch-20施工，A17复核及A18整改按正式审计入口衔接。
+**A16持续审计｜V1.207，§10.6.332。** 308/308能力已触达（306项根因裁定可回读，ADM-013/015明确保留）；308×40结构364直接边、426上下文/依赖边，289关系证实、19保留；WP独立终核40/40；Mapping首轮40/40，独立终核17/40（均PARTIAL_WITH_FINDINGS），最终PASS 0/40；产品完整PASS 0/40；真实普通用户完整旅程未完成。 下一唯一执行项：A-03 Mapping独立终核。禁止提前恢复Batch-20施工，A17复核及A18整改按正式审计入口衔接。
 
-- [唯一综合审计报告V1.206](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)
+- [唯一综合审计报告V1.207](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)
 - [唯一审计状态和续接入口](tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md)
 - 下列STC-06及A16历史断点仅保留证据，不构成现行授权。
 
@@ -10,7 +10,7 @@
 
 ## 当前断点
 
-**A16当前审计断点（2026-12-26；核验起点main d22b6c39f1a99e4e5fde2a04be8e309485948eb2）：** V1.206 §10.6.331，A-01 PARTIAL_WITH_FINDINGS；7/9唯一WP、ADM-009/011待证；下一唯一Mapping A-02，G-01/G-02待回补。禁止提前Batch-20。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json。
+**A16当前审计断点（2026-12-26；核验起点main 038eac583db5480d692b46d76016e1a3f3378096）：** V1.207 §10.6.332，A-02 PARTIAL_WITH_FINDINGS；7直接/15依赖/2候选，7/7唯一WP；下一A-03，G-01/G-02待回补。禁止提前Batch-20。证据：tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-02-20261226.json。
 
 **A16历史审计断点（2026-12-25；main HEAD核验起点 `6d495cb2727745118e2723e008cd6cd25ef82a75`）：** 唯一综合报告V1.80 §10.6.106。308项能力根因裁定139/308（130项详细裁定、9项历史叙述待补、169项待裁定）；40项Mapping首轮子责任核验40/40、最终PASS 0/40；40个WP独立状态复核未完成。HOM-011确认HOME Live源端与EXP目标对象重核/ContextEnvelope未汇合；WP-G4-03仅拥有源端，目标端WP责任待最终追溯。下一项唯一能力断点：**HOM-016**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。A16只读审计不绕过G5或制造Live对象；继续按308母表顺序执行。
 

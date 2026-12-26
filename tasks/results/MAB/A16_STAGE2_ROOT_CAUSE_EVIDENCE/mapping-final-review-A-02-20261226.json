@@ -1,0 +1,240 @@
+{
+  "schema": "mohen.a16.mapping-final-review.v1",
+  "date": "2026-12-26",
+  "source_head": "038eac583db5480d692b46d76016e1a3f3378096",
+  "mapping": "A-02",
+  "verdict": "PARTIAL_WITH_FINDINGS",
+  "mapping_pass": false,
+  "source_files": [
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+      "sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1G2-02-20261226.json",
+      "sha": "4a6b540376fe87db677ff5820175c8018a284752"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+    },
+    {
+      "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+      "sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+    },
+    {
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+    },
+    {
+      "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+      "sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+    },
+    {
+      "path": "apps/web/lib/admin-governance-records.ts",
+      "sha": "554d83eadebf986d21168e6e1309dd66389d067e"
+    },
+    {
+      "path": "apps/web/lib/admin-quality-governance.ts",
+      "sha": "6cfdda943b385a3bfe738f0b4dc36234b5b100aa"
+    },
+    {
+      "path": "apps/web/app/admin/GovernanceRecordsIndex.tsx",
+      "sha": "23e7206402eb7fbca46e6136cb018f634bb0c472"
+    },
+    {
+      "path": "apps/web/app/admin/QualityGovernance.tsx",
+      "sha": "358f57a4318293d5a4d289d18675e0ddbd8f7325"
+    },
+    {
+      "path": "apps/web/app/admin/GovernanceTaskActions.tsx",
+      "sha": "13d5087e5528d2c96d9492f3ae024fbbe244b56f"
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/actions/route.ts",
+      "sha": "5b743beb997aee8a69d5569e4101ff20ecc176e4"
+    },
+    {
+      "path": "apps/web/app/api/admin/quality-governance/route.ts",
+      "sha": "33406bfbb880422560cf670eb37e95f3d1c3a9cb"
+    },
+    {
+      "path": "apps/web/app/api/admin/governance/records/route.ts",
+      "sha": "ddc10d696c96b010320b275084406e970b4e806e"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-013-20261226.json",
+      "sha": "ea9549bfd811bee811d202bb34499c71497ed0d9"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-014-20261226.json",
+      "sha": "e190619989c3b1dff0d3e491dbfd1abf29b69a6b"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json",
+      "sha": "033b04f92e9e9c1a7b319a7d3293115924b28728"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-016-20261226.json",
+      "sha": "d0a6fcc077eb318b783e6527c8fc88535510f5bd"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-017-20261226.json",
+      "sha": "f407948040fceba285eb8435adc1998b35915d54"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-024-20261226.json",
+      "sha": "a98f54577dd2ba636516a02786511068c7ae113a"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-025-20261226.json",
+      "sha": "a0a1ed711b7c6316cba3dd83b8f16391abd59472"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-027-20261226.json",
+      "sha": "6e7dc2c36839a93bdb67815dfc6d7d7fa5afb46d"
+    },
+    {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-012-20261226.json",
+      "sha": "e2b46f20eb8f5f0fdba5772a0cc564f1bd5ecb21"
+    }
+  ],
+  "relations": {
+    "mapping_id": "A-02",
+    "title": "GovernanceTask/QualityReport/ImpactAssessment/Audit索引",
+    "direct_capability_ids": [
+      "ADM-014",
+      "ADM-016",
+      "ADM-017",
+      "ADM-024",
+      "ADM-025",
+      "ADM-027",
+      "ADM-012"
+    ],
+    "context_or_dependency_capability_ids": [
+      "ADM-007",
+      "ADM-019",
+      "ADM-028",
+      "ADM-005",
+      "ADM-009",
+      "ADM-011",
+      "ADM-029",
+      "ADM-001",
+      "ADM-002",
+      "ADM-003",
+      "ADM-010",
+      "ADM-022",
+      "ADM-023",
+      "ADM-032",
+      "XWK-011"
+    ],
+    "direct_count": 7,
+    "context_or_dependency_count": 15,
+    "reverse_edge_presence_status": "HAS_DIRECT_CAPABILITY_EDGE",
+    "candidate_capability_ids": [
+      "ADM-013",
+      "ADM-015"
+    ]
+  },
+  "wp_matches": [
+    {
+      "id": "ADM-012",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "核补充范围",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-024",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-027",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "定点整改",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-014",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "追溯不增项",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-016",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "追溯不增项",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-017",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "追溯不增项",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    },
+    {
+      "id": "ADM-025",
+      "wp": "WP-G1G2-02",
+      "path": "tasks/results/MAB/STC-06/Batch-09.md",
+      "category": "追溯不增项",
+      "sha": "037d3247b52e65a518724d95be04e991b9111f54"
+    }
+  ],
+  "production_readonly": {
+    "project_ref": "fwrhxddcpkibsnmddcfl",
+    "check_runs": 0,
+    "gate_audits": 832,
+    "access_events": 0,
+    "owner_reviews": 0,
+    "quality_rules": 0,
+    "action_function": [
+      {
+        "signature": "control.record_governance_action(uuid,text,text,uuid,text,text,text,text,jsonb,text,text)",
+        "definition": "CREATE OR REPLACE FUNCTION control.record_governance_action(p_actor uuid, p_task_ref text, p_source_table text, p_source_id uuid, p_object_revision text, p_action_kind text, p_decision_code text, p_reason text, p_evidence_refs jsonb, p_expected_version text, p_idempotency_key text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\ndeclare\n  v_roles text[];\n  v_exists boolean := false;\n  v_effect text := 'RECORDED';\n  v_note text;\n  v_action uuid;\nbegin\n  if control.current_app_user_id() is distinct from p_actor then return 'forbidden'; end if;\n  select roles into v_roles from public.users where user_id = p_actor and status = 'active';\n  if v_roles is null then return 'forbidden'; end if;\n  if not (v_roles && array['operator','reviewer']::text[]) and not identity.current_actor_is_owner() then\n    return 'operator_required';\n  end if;\n  if p_reason is null or length(btrim(p_reason)) < 2 then return 'reason_required'; end if;\n  if p_task_ref is null or btrim(p_task_ref) = '' then return 'task_ref_required'; end if;\n\n  if p_action_kind not in ('DISPATCH','OBSERVE','RECEIPT','REREVIEW_DECISION') then return 'invalid_action_kind'; end if;\n\n  -- 源对象白名单：只认这七张真实业务表的真实行，不接受客户端自报表名。\n  case p_source_table\n    when 'control.production_runs' then\n      select exists(select 1 from control.production_runs where run_id = p_source_id) into v_exists;\n    when 'studio.delegations' then\n      select exists(select 1 from studio.delegations where delegation_id = p_source_id) into v_exists;\n    when 'control.gate_candidates' then\n      select exists(select 1 from control.gate_candidates where candidate_id = p_source_id) into v_exists;\n    when 'control.owner_reviews' then\n      select exists(select 1 from control.owner_reviews where owner_review_id = p_source_id) into v_exists;\n    when 'public.research_tasks' then\n      select exists(select 1 from public.research_tasks where task_id = p_source_id) into v_exists;\n    when 'control.invalidation_events' then\n      select exists(select 1 from control.invalidation_events where invalidation_event_id = p_source_id) into v_exists;\n    when 'control.gate_audits' then\n      select exists(select 1 from control.gate_audits where gate_audit_id = p_source_id) into v_exists;\n    else\n      return 'source_table_not_allowed';\n  end case;\n  if not v_exists then return 'source_not_found'; end if;\n\n  if p_idempotency_key is not null then\n    select action_id into v_action from control.governance_actions where idempotency_key = p_idempotency_key limit 1;\n    if v_action is not null then return 'ok'; end if;\n  end if;\n\n  if p_action_kind = 'REREVIEW_DECISION' then\n    if p_decision_code is null or p_decision_code not in\n       ('observe','request_evidence','reject_revision','restrict_publication','stop_publication') then\n      return 'invalid_decision_code';\n    end if;\n    if p_decision_code = 'observe' then\n      v_effect := 'RECORDED';\n      v_note := '观察：只记录决定，不改对象状态与可见性（体验合同 §6.8）。';\n    else\n      -- 真正的业务效果必须由对应责任主体在各自服务里执行：\n      -- 驳回修订=新修订与复审、限制/停止公开=Operator 下架、补证=Studio 补证；\n      -- 管理台不代签、不代下架，故本节如实记为「已记录、未落地业务效果」。\n      v_effect := 'RECORDED_NOT_ROUTED';\n      v_note := case p_decision_code\n        when 'request_evidence' then '要求补证已记录；补证入口在 Studio 创作侧，本批未接线，对象状态未变。'\n        when 'reject_revision' then '驳回修订已记录；新修订须由 Studio 创建并经新快照/复审，管理台不代改作品状态。'\n        when 'restrict_publication' then '限制公开范围已记录；公开范围变更须由 Operator 在发布治理服务中执行，管理台不代下架。'\n        else '停止公开已记录；下架须由 Operator 在发布治理服务中执行，管理台不代下架。'\n      end;\n    end if;\n  elsif p_action_kind = 'DISPATCH' then\n    v_effect := 'RECORDED';\n    v_note := '派发已记录为责任分派；源对象状态未变，队列投影仍依真实状态。';\n  elsif p_action_kind = 'RECEIPT' then\n    v_effect := 'RECORDED';\n    v_note := '回执已记录；不改变源对象状态。';\n  else\n    v_effect := 'RECORDED';\n    v_note := '观察：只记录决定，不改对象状态与可见性（体验合同 §6.8）。';\n  end if;\n\n  insert into control.governance_actions (\n    action_kind, task_ref, source_table, source_id, object_revision, actor_user_id, actor_role,\n    decision_code, reason, evidence_refs, expected_version, effect_state, effect_note, idempotency_key)\n  values (\n    p_action_kind, btrim(p_task_ref), p_source_table, p_source_id, p_object_revision, p_actor,\n    array_to_string(v_roles, ','), p_decision_code, btrim(p_reason),\n    coalesce(p_evidence_refs, '[]'::jsonb), p_expected_version, v_effect, v_note, p_idempotency_key)\n  returning action_id into v_action;\n  return 'ok';\nend $function$\n"
+      }
+    ],
+    "escalation_rules": 0,
+    "governance_actions": 0,
+    "impact_named_tables": 0,
+    "invalidation_events": 22,
+    "read_quality_checks": 0,
+    "impact_named_functions": 0,
+    "approved_machine_checks": 0,
+    "migration_20261211110000": 0
+  },
+  "findings": [
+    {
+      "type": "D2/D3",
+      "finding": "ADM-014/016/017/012 design partial; ImpactAssessment closure rules incomplete, exact evidence/decision semantics need completion; ADM-013/015 retained class7 without direct edge."
+    },
+    {
+      "type": "E3",
+      "finding": "QualityReport groups by metric/code/result only, no precise object/revision/evidence drilldown; zero check rows; ImpactAssessment named tables/routines zero; no source-level risk closure."
+    },
+    {
+      "type": "E2",
+      "finding": "record_governance_action dedup key alone returns ok, expected_version only recorded, task_ref nonempty not linked to source; UI random retry key and absent expected version. No actual production rows."
+    },
+    {
+      "type": "E4/E5",
+      "finding": "Governance tables exist but migration 20261211110000 absent in current ledger; provenance not reconciled; no new browser/action integration tests."
+    }
+  ],
+  "limits": "Read-only SELECT; no function execution, migration, role change, write, deployment, browser. Count is current exact metadata not product PASS. Seven direct WP matching, candidate ADM-013/015 not counted.",
+  "next": "A-03"
+}
