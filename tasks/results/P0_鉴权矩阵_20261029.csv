@@ -34,6 +34,7 @@
 /api/admin/submissions/[id]/decision,protected,yes,n/a,OK
 /api/admin/submissions/batch,protected,yes,n/a,OK
 /api/admin/users,protected,yes,n/a,OK
+/api/admin/users/[id]/detail,protected,yes,n/a,OK
 /api/admin/users/[id]/status,protected,yes,n/a,OK
 /api/admin/works/compare,protected,yes,n/a,OK
 /api/admin/works/inventory,protected,yes,n/a,OK

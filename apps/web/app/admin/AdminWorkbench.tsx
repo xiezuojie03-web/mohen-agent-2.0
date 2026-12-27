@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProductionRelationSummary } from "../../lib/read-model-bridge";
 import type { AdminOverview } from "../../lib/admin-overview";
+import type { AdminUserDetail } from "../../lib/admin-user-detail";
 import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
@@ -196,6 +197,11 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   const [userClass, setUserClass] = useState<"all" | "real" | "test" | "machine" | "probe">("all");
   const [userStatus, setUserStatus] = useState<"all" | "active" | "disabled">("all");
   const [userPage, setUserPage] = useState(0);
+  // ADM-019：选中账号的只读聚合详情投影（复用 public.users 与 identity 真源，不写任何行）。
+  const [userDetailFor, setUserDetailFor] = useState<string | null>(null);
+  const [userDetail, setUserDetail] = useState<AdminUserDetail | null>(null);
+  const [userDetailError, setUserDetailError] = useState<string | null>(null);
+  const [userDetailLoading, setUserDetailLoading] = useState(false);
 
   // 已发布作品（operator）：接 /api/admin/publications
   const [published, setPublished] = useState<PublishedWork[]>([]);
@@ -598,6 +604,28 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
     await refreshDecided();
     // 发布后立即重读已发布列表，保证「进入观看」链接与发布结果是同一次真实状态转换。
     if (canViewPublished) await refreshPublished();
+  }
+
+  async function loadUserDetail(userId: string) {
+    setUserDetailLoading(true);
+    setUserDetailError(null);
+    setUserDetailFor(userId);
+    setUserDetail(null);
+    try {
+      const res = await apiFetch(`/api/admin/users/${userId}/detail`);
+      const json = (await res.json()) as { ok?: boolean; detail?: AdminUserDetail; reason?: string };
+      if (res.ok && json.ok && json.detail) {
+        setUserDetail(json.detail);
+      } else {
+        setUserDetail(null);
+        setUserDetailError("用户聚合详情暂不可用；未改动任何账户、权限或会话。");
+      }
+    } catch {
+      setUserDetail(null);
+      setUserDetailError("用户聚合详情暂不可用；未改动任何账户、权限或会话。");
+    } finally {
+      setUserDetailLoading(false);
+    }
   }
 
   async function toggleUserStatus(userId: string, status: "active" | "disabled") {
@@ -2136,8 +2164,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
               <AdminLayer
                 order={1}
                 title="Principal（自然人／系统主体身份）"
-                state="not_connected"
-                note="本页没有独立 Principal 读取路径（H-14 领域）：账号列表是 Account，不是 Principal。二者不得互相冒充；身份映射服务接入前如实显示为未接入。"
+                state="partial"
+                note="账号列表是 Account，不是 Principal，二者不得互相冒充；选中账号的「查看详情」只读展示 identity 真源里的经验证 Principal 映射，缺少映射就显示未关联、不按邮箱推断，本页仍未接入独立 Principal 列表。"
               />
 
               <AdminLayer
@@ -2211,6 +2239,13 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                   <span className="admin__badge">{u.status === "active" ? "正常" : "已停用"}</span>
                                   <button
                                     className="admin__send"
+                                    onClick={() => void loadUserDetail(u.user_id)}
+                                    disabled={userDetailLoading}
+                                  >
+                                    {userDetailFor === u.user_id && userDetail ? "已选详情" : "查看详情"}
+                                  </button>
+                                  <button
+                                    className="admin__send"
                                     onClick={() => void toggleUserStatus(u.user_id, u.status === "active" ? "disabled" : "active")}
                                   >
                                     {u.status === "active" ? "禁用" : "启用"}
@@ -2250,6 +2285,76 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                       </>
                     )}
                   </>
+                )}
+                {userDetailFor && (
+                  <div className="admin__asset" aria-label="用户聚合详情" style={{ marginTop: 10 }}>
+                    <div className="admin__asset-head">
+                      <span className="admin__asset-title">用户聚合详情（只读）</span>
+                      <span className="admin__asset-meta">候选账号 {userDetailFor}</span>
+                    </div>
+                    {userDetailLoading ? (
+                      <div className="admin__asset-meta">读取中…</div>
+                    ) : userDetailError ? (
+                      <div className="admin__asset-meta">{userDetailError}</div>
+                    ) : userDetail ? (
+                      <>
+                        <div className="admin__asset-meta">
+                          账户 {userDetail.user.email || "（无邮箱）"} · 状态 {userDetail.user.status === "active" ? "正常" : userDetail.user.status}
+                          {" · "}角色 {userDetail.user.roles.length ? userDetail.user.roles.join(" / ") : "无"}
+                          {" · "}注册于 {userDetail.user.created_at ?? "（未记录）"}
+                        </div>
+                        <div className="admin__asset-meta">
+                          Principal 映射：{userDetail.identity.state === "VERIFIED_LINK" ? "已关联（经验证）" : userDetail.identity.state === "NOT_LINKED" ? "未关联" : userDetail.identity.state === "UNVERIFIED_LINK_ONLY" ? "未关联（仅有未验证映射）" : "不可读"}
+                          {userDetail.identity.principals.length > 0
+                            ? ` · ${userDetail.identity.principals.length} 条映射（${userDetail.identity.principals.map((p) => `${p.link_status}${p.verified_at ? ` · 验证于 ${p.verified_at}` : ""}`).join("；")}）`
+                            : " · 不按邮箱推断"}
+                          {` · ${userDetail.identity.note}`}
+                        </div>
+                        <div className="admin__asset-meta">
+                          账户与会话：会话下限 {userDetail.session.session_not_before ?? "不可读"}
+                          {" · "}撤销记录 {userDetail.session.revocation_count == null ? "不可读" : `${userDetail.session.revocation_count} 条`}
+                          {" · "}最近撤销 {userDetail.session.latest_revoked_at ?? "无"}
+                          {userDetail.session.note ? ` · ${userDetail.session.note}` : ""}
+                        </div>
+                        <div className="admin__asset-meta">
+                          项目成员：{userDetail.memberships.state === "LIVE" ? `${userDetail.memberships.rows.length} 条` : "不可读"}
+                          {userDetail.memberships.rows.length > 0
+                            ? `（${userDetail.memberships.rows.map((m) => `${m.role_code}@${m.project_id} · ${m.status}${m.valid_until ? ` · 至 ${m.valid_until}` : ""}`).join("；")}）`
+                            : userDetail.memberships.note ? ` · ${userDetail.memberships.note}` : " · 无记录"}
+                        </div>
+                        <div className="admin__asset-meta">
+                          治理授权：{userDetail.grants.state === "LIVE" ? `${userDetail.grants.rows.length} 条` : "不可读"}
+                          {userDetail.grants.rows.length > 0
+                            ? `（${userDetail.grants.rows.map((g) => `${g.action_code} · ${g.status}${g.valid_until ? ` · 至 ${g.valid_until}` : ""}`).join("；")}）`
+                            : userDetail.grants.note ? ` · ${userDetail.grants.note}` : " · 无记录"}
+                        </div>
+                        <div className="admin__asset-meta">
+                          权限申请：{userDetail.requests.state === "LIVE" ? `${userDetail.requests.rows.length} 条` : "不可读"}
+                          {userDetail.requests.rows.length > 0
+                            ? `（${userDetail.requests.rows.map((r) => `${r.action_code} · ${r.status}`).join("；")}）`
+                            : userDetail.requests.note ? ` · ${userDetail.requests.note}` : " · 无记录"}
+                          {" ｜ "}邀请：{userDetail.invites.state === "LIVE" ? `${userDetail.invites.rows.length} 条` : "不可读"}
+                          {userDetail.invites.rows.length > 0
+                            ? `（${userDetail.invites.rows.map((i) => `${i.action_code} · ${i.status}${i.matched_by === "invite_email" ? " · 按邀请邮箱匹配" : ""}`).join("；")}）`
+                            : ""}
+                        </div>
+                        <div className="admin__asset-meta">
+                          审计事件：{userDetail.events.state === "LIVE" ? `${userDetail.events.rows.length} 条` : "不可读"}
+                          {userDetail.events.rows.length > 0
+                            ? `（${userDetail.events.rows.slice(0, 5).map((e) => `${e.event_type}${e.occurred_at ? ` · ${e.occurred_at}` : ""}`).join("；")}）`
+                            : userDetail.events.note ? ` · ${userDetail.events.note}` : " · 无记录"}
+                        </div>
+                        <div className="admin__asset-meta">
+                          ProductLevel：{userDetail.productLevel.state === "NOT_CONNECTED" ? "未接入" : "未接入"}
+                          {` · ${userDetail.productLevel.note}`}
+                        </div>
+                        <div className="admin__asset-meta">
+                          撤销入口（仅指向既有授权动作，本页不新增写服务）：{userDetail.actionRoutes.map((a) => `${a.label} → ${a.route}${a.action ? `（${a.action}）` : ""}`).join("；")}
+                        </div>
+                        <div className="admin__asset-meta">{userDetail.note} · 读取于 {userDetail.readAt}</div>
+                      </>
+                    ) : null}
+                  </div>
                 )}
               </div>
               </AdminLayer>
