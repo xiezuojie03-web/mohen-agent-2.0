@@ -5,6 +5,11 @@ import Link from "next/link";
 import type { AgentDecision, Material } from "@mohen/agent-runtime";
 import { humanEpistemic } from "../experience/jinze-water-net/humanLabels";
 import type { Beat, DirectorPlan, WorkPanels, H1Finding } from "../../lib/studio-creation";
+import {
+  compareDirectorDecisions,
+  normalizeDirectorDecisions,
+  type DirectorDecision,
+} from "../../lib/director-decisions";
 import { STAGE_LABELS, deriveActiveStage, deriveUGates } from "../../lib/studio-ugates";
 import {
   normalizeResearchBrief,
@@ -430,15 +435,79 @@ interface StudioRevisionView {
 
 // 修订内容快照与持久化 content.plan 的规范字段保持一致；恢复/改稿/确认共用同一口径，
 // 避免重开后因可选字段差异被误判成“内容已变化”。
-function snapshotPlan(plan: unknown): Pick<DirectorPlan, "angle" | "points" | "cover" | "directorDecisions"> | null {
+// directorDecisions 可能是 D1—D7 结构化对象数组或旧版自由文本数组，原样保留比较口径。
+function snapshotPlan(plan: unknown): { angle: string; points: string[]; cover: string; directorDecisions: unknown[] } | null {
   if (!plan || typeof plan !== "object" || Array.isArray(plan)) return null;
   const p = plan as Record<string, unknown>;
   return {
     angle: typeof p.angle === "string" ? p.angle : "",
     points: Array.isArray(p.points) ? p.points as string[] : [],
     cover: typeof p.cover === "string" ? p.cover : "",
-    directorDecisions: Array.isArray(p.directorDecisions) ? p.directorDecisions as string[] : [],
+    directorDecisions: Array.isArray(p.directorDecisions) ? p.directorDecisions : [],
   };
+}
+
+// WP-G1-02 / STD-C03：D1—D7 同维比较。结构化方案逐项并列取舍/依据/代价/风险/范围；
+// 旧版自由文本或缺失不冒充结构，显式按 UNKNOWN/未按 D1—D7 核验处理。
+function DirectorDecisionComparison({ planA, planB }: { planA: DirectorPlan; planB: DirectorPlan }) {
+  const rows = compareDirectorDecisions(
+    planA.directorDecisions as DirectorDecision[] | undefined,
+    planB.directorDecisions as DirectorDecision[] | undefined,
+  );
+  const legacyLines = (value: DirectorPlan["directorDecisions"]): string[] | null => {
+    if (!Array.isArray(value) || !value.length || normalizeDirectorDecisions(value)) return null;
+    return value.every((item) => typeof item === "string") ? value as string[] : null;
+  };
+  const legacyA = legacyLines(planA.directorDecisions);
+  const legacyB = legacyLines(planB.directorDecisions);
+  const cell = (decision: DirectorDecision | null, unknownFields: string[]) => {
+    if (!decision) return <span className="is-unknown">UNKNOWN（未提供结构化取舍）</span>;
+    const field = (label: string, key: "basis" | "cost" | "risk" | "scope") => (
+      <span key={key}>{label}：{unknownFields.includes(key)
+        ? <span className="is-unknown">UNKNOWN</span>
+        : String(decision[key])}；</span>
+    );
+    return (
+      <>
+        <strong>{decision.applicable ? decision.choice : "不适用"}</strong>
+        <br />
+        {field("依据", "basis")}{field("代价", "cost")}{field("风险", "risk")}{field("范围", "scope")}
+      </>
+    );
+  };
+  return (
+    <section className="studio__comparison" aria-label="A/B 导演七项取舍同维比较（D1—D7）">
+      <p className="studio__drawer-note">
+        同一研究快照下按 D1—D7 同字段比较两方案；缺依据/代价/风险/范围显示 UNKNOWN，未提供结构化取舍按 UNKNOWN 处理，不以自由文本冒充结构。取舍不签知识资格，也不开启媒体权利。
+      </p>
+      <table className="studio__decision-table">
+        <thead>
+          <tr>
+            <th scope="col">项</th>
+            <th scope="col">方案 A</th>
+            <th scope="col">方案 B</th>
+            <th scope="col">差异</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.code}>
+              <th scope="row">{row.code} {row.name}<br /><small>{row.field}</small></th>
+              <td>{cell(row.a, row.unknown_a)}</td>
+              <td>{cell(row.b, row.unknown_b)}</td>
+              <td>{row.differs ? "有差异" : "相同"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {legacyA && (
+        <p className="studio__drawer-note">方案 A 为旧版自由文本取舍（未按 D1—D7 结构化，无法同维比较）：{legacyA.join("；")}</p>
+      )}
+      {legacyB && (
+        <p className="studio__drawer-note">方案 B 为旧版自由文本取舍（未按 D1—D7 结构化，无法同维比较）：{legacyB.join("；")}</p>
+      )}
+    </section>
+  );
 }
 
 function revisionSnapshotValue(title: string, brief: string, plan: unknown, beats: Beat[]): string {
@@ -3689,6 +3758,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                     两套方案基于同一份 H1 研究结论；以下为共用证据边界，不是已签发史实。
                   </p>
                   <dl className="studio__facts">
+                    <div><dt>适用母题</dt><dd>{plans.finding?.motifCodes?.length ? plans.finding.motifCodes.join("、") : <span className="is-unknown">未提供</span>}</dd></div>
                     <div><dt>历史问题</dt><dd>{plans.finding?.historicalQuestion || <span className="is-unknown">未提供</span>}</dd></div>
                     <div><dt>认识增量</dt><dd>{plans.finding?.understandingDelta || <span className="is-unknown">未提供</span>}</dd></div>
                     <div><dt>支持范围</dt><dd>{plans.finding?.supportScope || <span className="is-unknown">未提供</span>}</dd></div>
@@ -3717,7 +3787,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   <dl className="studio__facts">
                     <div><dt>叙事主线</dt><dd>{plans.planA.motif || <span className="is-unknown">未提供</span>}</dd></div>
                     <div><dt>画面取向</dt><dd>{plans.planA.cover || <span className="is-unknown">未提供</span>}</dd></div>
-                    <div><dt>导演取舍</dt><dd>{plans.planA.directorDecisions?.length ? plans.planA.directorDecisions.join("；") : <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>导演取舍</dt><dd>{normalizeDirectorDecisions(plans.planA.directorDecisions)
+                      ? "已按 D1—D7 结构化，见下方同维比较"
+                      : plans.planA.directorDecisions?.length
+                        ? "旧版自由文本取舍（未按 D1—D7 结构化）"
+                        : "未提供"}</dd></div>
                   </dl>
                 </button>
                 <button
@@ -3736,10 +3810,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   <dl className="studio__facts">
                     <div><dt>叙事主线</dt><dd>{plans.planB.motif || <span className="is-unknown">未提供</span>}</dd></div>
                     <div><dt>画面取向</dt><dd>{plans.planB.cover || <span className="is-unknown">未提供</span>}</dd></div>
-                    <div><dt>导演取舍</dt><dd>{plans.planB.directorDecisions?.length ? plans.planB.directorDecisions.join("；") : <span className="is-unknown">未提供</span>}</dd></div>
+                    <div><dt>导演取舍</dt><dd>{normalizeDirectorDecisions(plans.planB.directorDecisions)
+                      ? "已按 D1—D7 结构化，见下方同维比较"
+                      : plans.planB.directorDecisions?.length
+                        ? "旧版自由文本取舍（未按 D1—D7 结构化）"
+                        : "未提供"}</dd></div>
                   </dl>
                 </button>
               </div>
+              <DirectorDecisionComparison planA={plans.planA} planB={plans.planB} />
               </div>
             )}
             {previewPlan && plans && <div className="studio__plan-preview" aria-label="方案比较预览">

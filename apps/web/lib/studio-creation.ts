@@ -5,6 +5,12 @@
 import { readProductionRelationSummary } from "./read-model-bridge";
 import { runResearch } from "./mohen-agent/research";
 import {
+  DIRECTOR_DECISION_DEFS,
+  DIRECTOR_DECISION_UNKNOWN,
+  normalizeDirectorDecisions,
+  type DirectorDecision,
+} from "./director-decisions";
+import {
   createStudioDispatcherDeps,
   dispatchAuthorizedCall,
   dispatchWithGrant,
@@ -36,8 +42,8 @@ export interface DirectorPlan {
   cover: string;
   /** 适用母题（H1→H2 时由 LLM 填充；兼容旧调用可选） */
   motif?: string;
-  /** D1-D7 导演取舍（H2，可选） */
-  directorDecisions?: string[];
+  /** D1-D7 导演取舍（H2）：结构化七项；兼容旧版自由文本 string[]（不满足结构化完备性，不得同维比较） */
+  directorDecisions?: Array<DirectorDecision | string>;
 }
 
 export interface Beat {
@@ -53,12 +59,47 @@ export interface Beat {
 // Structural validation only: this does not attest historical meaning or G qualification.
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(nonempty);
+
+/** D1—D7 取舍合法性：缺省、旧版自由文本（不校验完备性）或严格七项结构化三者之一。 */
+function validDirectorDecisions(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (strings(value)) return true;
+  return normalizeDirectorDecisions(value) !== null;
+}
+
 function validPlan(value: unknown): value is DirectorPlan {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const p = value as Partial<DirectorPlan>;
   return nonempty(p.angle) && strings(p.points) && p.points.length > 0 && nonempty(p.cover)
     && (p.motif === undefined || (typeof p.motif === "string" && Object.hasOwn(MOTIFS, p.motif)))
-    && (p.directorDecisions === undefined || strings(p.directorDecisions));
+    && validDirectorDecisions(p.directorDecisions);
+}
+
+/** 命中严格七项结构时按 D1—D7 规范顺序输出；旧版自由文本或缺省原样保留（不得被当成结构化）。 */
+function normalizePlan(plan: DirectorPlan): DirectorPlan {
+  const structured = normalizeDirectorDecisions(plan.directorDecisions);
+  return structured ? { ...plan, directorDecisions: structured } : plan;
+}
+
+/** H1 限制（含结构化 finding 或显式限制数组）的规范化列表：只收非空字符串，不猜补。 */
+export function findingLimitations(value: unknown): string[] {
+  const source = value && typeof value === "object" && !Array.isArray(value)
+    ? (value as { limitations?: unknown }).limitations
+    : value;
+  return Array.isArray(source) ? source.filter(nonempty).map((item) => item.trim()) : [];
+}
+
+/** H2 取舍的提示/回执行：结构化用 D1—D7 逐项（缺项标 UNKNOWN），旧版自由文本加显式标记。 */
+export function directorDecisionLines(decisions: unknown): string[] {
+  const structured = normalizeDirectorDecisions(decisions);
+  if (structured) {
+    const names = new Map<string, string>(DIRECTOR_DECISION_DEFS.map((d) => [d.code, `${d.name}（${d.field}）`]));
+    return structured.map((item) => (item.applicable
+      ? `${item.code} ${names.get(item.code) ?? ""}：${item.choice}｜依据：${item.basis}｜代价：${item.cost}｜风险：${item.risk}｜范围：${item.scope}`
+      : `${item.code} ${names.get(item.code) ?? ""}：不适用｜依据：${item.basis}｜代价：${item.cost}｜风险：${item.risk}｜范围：${item.scope}`));
+  }
+  if (strings(decisions)) return decisions.map((line, index) => `旧版自由文本取舍 ${index + 1}（未按 D1—D7 结构化）：${line}`);
+  return [];
 }
 
 /** No current director adapter verifies per-source external_processing rights,
@@ -192,7 +233,7 @@ ${Object.values(MOTIFS).map((m) => `${m.code} ${m.name}：${m.question}`).join("
 export function parseDirectorCandidates(value: unknown): {planA: DirectorPlan; planB: DirectorPlan} | null {
   const parsed = value as {planA?: unknown; planB?: unknown} | null;
   if (!validPlan(parsed?.planA) || !validPlan(parsed?.planB)) return null;
-  return {planA: parsed.planA, planB: parsed.planB};
+  return {planA: normalizePlan(parsed.planA), planB: normalizePlan(parsed.planB)};
 }
 
 /** H1→H2：先识别母题（H1），再生成 A/B 导演方案（H2，D1-D7 导演取舍）。
@@ -207,10 +248,18 @@ export async function generateDirectorPlansFromFacts(
 
   const finding = await identifyMotifs(facts, brief, auth);
   if (!finding) return null;
-  const motifLine = `适用母题：${finding.motifCodes.join("、")}\n历史问题：${finding.historicalQuestion}\n认识增量：${finding.understandingDelta}\n支持范围：${finding.supportScope}`;
+  const limitsLine = finding.limitations.length
+    ? finding.limitations.join("；")
+    : "（H1 未给出限制：按未知保留，不得补为已证或可外推）";
+  const motifLine = `适用母题：${finding.motifCodes.join("、")}\n历史问题：${finding.historicalQuestion}\n认识增量：${finding.understandingDelta}\n支持范围：${finding.supportScope}\n限制：${limitsLine}`;
 
-  const system = `你是墨痕的创作编导（H2）。基于给定的真实历史材料和 H1 认识增量，为一部短纪录片式作品生成两个不同的讲故事方案（A/B）。
-铁律（违反即作废）：1. 只能使用「真实材料」里出现的事实，禁止新增任何年份、地名、人物、关系、事件；2. 方案A与方案B的差异必须来自叙事角度/结构（导演取舍 D1-D7：视角、故事顺序、主要焦点、节奏），不是换措辞；3. 每个方案给出 angle（一句话角度）、points（3条结构要点）、cover（封面画面建议）、motif（一个母题代码）、directorDecisions（2-3条导演取舍）。4. 只输出 JSON：{"planA":{"angle":"...","points":["..."],"cover":"...","motif":"M1","directorDecisions":["..."]},"planB":{...}}，不要多余文字。`;
+  const decisionSpec = DIRECTOR_DECISION_DEFS.map((d) => `${d.code} ${d.name}（${d.field}）`).join("、");
+  const decisionExample = DIRECTOR_DECISION_DEFS.map((d) => `{"code":"${d.code}","applicable":true,"choice":"...","basis":"...","cost":"...","risk":"...","scope":"..."}`).join(",");
+  const system = `你是墨痕的创作编导（H2）。基于给定的真实历史材料、H1 认识增量和 H1 限制，为一部短纪录片式作品生成两个不同的讲故事方案（A/B）。
+铁律（违反即作废）：1. 只能使用「真实材料」里出现的事实，禁止新增任何年份、地名、人物、关系、事件；2. 方案A与方案B的差异必须来自叙事角度/结构（导演取舍 D1-D7：作品承诺与发现选择、入口与钩子、展开与揭示顺序、情绪与节奏、表现与声画调度、收束、方案比较与修改），不是换措辞；3. 必须遵守上面列出的 H1 限制，不得越界外推或把候选写成史实；4. 每个方案给出 angle（一句话角度）、points（3条结构要点）、cover（封面画面建议）、motif（一个母题代码 M1—M5）、directorDecisions（固定七项 D1—D7 的结构化取舍数组，顺序 D1—D7）。
+directorDecisions 规则：每项为 {"code","applicable","choice","basis","cost","risk","scope"}；basis 必须引用 H1 发现/限制或真实材料；cost（代价）、risk（风险）、scope（适用范围与不适用范围）缺依据时写 "${DIRECTOR_DECISION_UNKNOWN}"，禁止编造；某项不适用于本方案时 applicable 为 false 且 choice 为空字符串，原因写在 basis；若没有生成真实替代方案，在 D7 明确写为单候选，不得伪造对照；不给数值评分。
+5. 只输出 JSON：{"planA":{"angle":"...","points":["..."],"cover":"...","motif":"M1","directorDecisions":[${decisionExample}]},"planB":{...}}，不要多余文字。
+D1—D7 是固定七项（${decisionSpec}），缺项、重复、序号不是 D1—D7 或七项之外的内容一律作废。`;
 
   const user = `真实材料：\n${facts.map((f) => "- " + f).join("\n")}\n\n${motifLine}\n\n委托：${brief}`;
   const text = await callLlm(system, user, 0.7, auth, "llm_director_h2");
@@ -274,14 +323,24 @@ export function parseBeatCandidates(value: unknown, facts: string[]): Beat[] | n
   return normalized;
 }
 
-/** H3：生成章节 + 旁白（基于选定方案 + 真实材料），带导演时码与溯源 */
-export async function generateBeats(plan: DirectorPlan, facts: string[], auth?: unknown): Promise<Beat[] | null> {
+/** H3：生成章节 + 旁白（基于选定方案 + 真实材料），带导演时码与溯源。
+ * context.limitations 为同一快照 H1 的限制，必须传入并保留（缺限制按未知处理，不猜补）。 */
+export async function generateBeats(
+  plan: DirectorPlan,
+  facts: string[],
+  auth?: unknown,
+  context?: { limitations?: string[] }
+): Promise<Beat[] | null> {
   if (directorExternalProcessingBlocker(auth)) return null;
   if (!validPlan(plan) || !strings(facts) || !facts.length) return null;
+  if (context?.limitations !== undefined && (!Array.isArray(context.limitations) || !context.limitations.every(nonempty)))
+    return null;
+  const limitations = context?.limitations?.length ? context.limitations.join("；") : "";
+  const decisionLines = directorDecisionLines(plan.directorDecisions);
   const system = `你是墨痕的创作编导。基于给定的真实历史材料和一个选定的讲故事方案，生成这部短作品的分镜章节。
-铁律：1. 只能使用材料里的事实，禁止新增任何年份、地名、人物、关系、事件；2. 每章给出 title（标题）、narration（旁白，2-3句话，纪录片口吻，只讲有据内容）、visual（画面建议，1句，基于材料里的对象）、directorTimecodeMs（导演时码，毫秒，从0递增，各章间隔约5000-15000）、provenanceRefs（每项必须是「真实材料」编号列表中的编号字符串，如 "[0]" 或 "[1]"；服务端据此精确解析为该条完整原文事实，禁止抄写整条原文、截断、改写或自编标识符）；3. 共 3-5 章；时码是播放时间，不是历史年代。4. 只输出 JSON：{"beats":[{"title":"...","narration":"...","visual":"...","directorTimecodeMs":0,"provenanceRefs":["[0]"]}]}，不要多余文字。`;
+铁律：1. 只能使用材料里的事实，禁止新增任何年份、地名、人物、关系、事件；2. 每章给出 title（标题）、narration（旁白，2-3句话，纪录片口吻，只讲有据内容）、visual（画面建议，1句，基于材料里的对象）、directorTimecodeMs（导演时码，毫秒，从0递增，各章间隔约5000-15000）、provenanceRefs（每项必须是「真实材料」编号列表中的编号字符串，如 "[0]" 或 "[1]"；服务端据此精确解析为该条完整原文事实，禁止抄写整条原文、截断、改写或自编标识符）；3. 共 3-5 章；时码是播放时间，不是历史年代。4. 必须继承选定方案的 H2 七项导演取舍（D1—D7）与 H1 限制，不得改变历史意义或越界补证；缺依据处保留未知。5. 只输出 JSON：{"beats":[{"title":"...","narration":"...","visual":"...","directorTimecodeMs":0,"provenanceRefs":["[0]"]}]}，不要多余文字。`;
 
-  const user = `真实材料：\n${facts.map((f, i) => `[${i}] ${f}`).join("\n")}\n\n选定方案：${plan.angle}\n结构要点：${plan.points.join("；")}`;
+  const user = `真实材料：\n${facts.map((f, i) => `[${i}] ${f}`).join("\n")}\n\n选定方案：${plan.angle}\n结构要点：${plan.points.join("；")}\n适用母题：${plan.motif ?? "未提供"}\n\nH1 限制（同一快照，必须遵守）：${limitations || "未提供限制（按未知保留，不得补为已证）"}\n\nH2 导演七项取舍（D1—D7，下游同版本继承）：\n${decisionLines.length ? decisionLines.join("\n") : "未提供结构化 D1—D7（按未知保留，不得据此宣称已确认）"}`;
   const text = await callLlm(system, user, 0.7, auth, "llm_director_h3");
   if (!text) return null;
   return parseBeatCandidates(parseJson(text), facts);

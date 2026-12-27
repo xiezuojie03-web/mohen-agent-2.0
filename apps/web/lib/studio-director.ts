@@ -209,7 +209,12 @@ export async function selectDirectorPlan(
   if (!row) return null;
   const plan = which === "A" ? readJsonColumn<DirectorPlan>(row.plan_a, {} as DirectorPlan) : readJsonColumn<DirectorPlan>(row.plan_b, {} as DirectorPlan);
   const facts = readJsonColumn<string[]>(row.facts, []);
-  const beats = await generateBeats(plan, facts, auth);
+  // 同一行、同一快照的 H1 限制随 H2 取舍一起传给 H3（缺限制按空列表如实传递，不猜补）。
+  const finding = readJsonColumn<Partial<H1Finding>>(row.finding, {});
+  const limitations = Array.isArray(finding.limitations)
+    ? finding.limitations.filter((item): item is string => typeof item === "string" && item.trim().length > 0).map((item) => item.trim())
+    : [];
+  const beats = await generateBeats(plan, facts, auth, { limitations });
   if (!beats) return null;
   await run(
     `update public.director_plans
