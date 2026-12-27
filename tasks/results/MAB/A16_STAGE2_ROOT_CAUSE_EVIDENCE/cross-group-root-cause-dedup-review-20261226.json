@@ -31869,5 +31869,967 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第171项STD-C01（GL/HOM/EXP/DLG/KNO/WAT/PER及STD首批170/308已反查）；核剩余138能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_STD_02": {
+    "date": "2026-12-27",
+    "source_head": "d39909aae0e9a3a4f1dc856abdc6bfd93670cd04",
+    "method": "正式母表171—191行21能力，6当前详细原件按main读取、8继承V1.17 §10.6.10/15原行、7历史九项校准JSON精确行；现行B3、H1/H2/H3与C-04独立终核定点回读，责任及历史正证交付；不复测产品。",
+    "summary": {
+      "reviewed": 21,
+      "cumulative": 191,
+      "total": 308,
+      "remaining": 117,
+      "precise_scope_or_calibration": 3,
+      "final_root_cause_count": null
+    },
+    "source_contract": {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "anchors": [
+        "§11.5.11.3 C/D/E",
+        "§11.5.3",
+        "S-01/S-02/S-03/S-04/M5-03"
+      ]
+    },
+    "professional_contract": {
+      "path": "specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md",
+      "blob_sha": "e3a64d198ff9d889ec38b94bbceccc31da84d7f7",
+      "anchors": [
+        "§1 H1 45项",
+        "§2 D1—D7",
+        "§3 H3"
+      ]
+    },
+    "historical_reconciliation": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+      "blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e"
+    },
+    "specific_mapping": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-C-04-20261226.json",
+      "blob_sha": "d62ad0a23a04d74ae9717a6a8ef491913d46ac08"
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "records": [
+      {
+        "order": 171,
+        "capability_id": "STD-C01",
+        "name": "导演方案生成",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C01 导演方案生成 | B3-CL-STUDIO-001、§6.1 S-03/S-04、§5.2 | \\`director-plans/route.ts\\`校验Session、Project、Delegation、Grant、项目来源和ResearchSnapshot；studio-creation生成H1/H2 A/B方案；Batch-08同一Work绑定DirectorPlan并保存Revision 15 | 生成、A/B持久化、项目/委托/研究快照绑定已有真实代码和单次生产证据；仍需验证来源修订/rights的全量绑定、Provider失败后刷新恢复和新项目全U0链。**不是“导演引擎不存在”；B线局部生产链已证，完整E2E仍受限。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "S04-F01",
+          "WP-G1-02-S6-01",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "A/B导演生成持久化已有窄证，项目级snapshot缺Root/Task及全来源权利，H1/H2限制传播独立；不重建导演引擎。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 172,
+        "capability_id": "STD-C04",
+        "name": "H3联合节拍",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C04 H3联合节拍 | B3-CL-STUDIO-001、§19.21.2—.3、S-04 | H3生成3—5个beats，校验标题/旁白/画面、递增导演时码和provenanceRefs是否来自输入facts；Batch-08作品有4 beats | 节拍结构和来源引用存在，但缺Claim/Evidence语义支持、反证/冲突、历史时序与作品顺序区分、H1必要理解覆盖、H2意图一致性及联合编辑确认。**A线节拍语义验收部分覆盖；B线逐Beat证据审查和联合确认不足。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04",
+            "M5-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "M5-03-finding-2.a",
+          "M5-03-finding-2.b",
+          "WP-G1-02-S6-01",
+          "STD-C03-S6-01"
+        ],
+        "adjudication_handoff": "H3已有beats/时码/来源字符串，专业合同定义协同与四项验证；逐Beat合法证据及H1必要理解/H2意图、异材料和局部修改复现不由字符串代替。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C04-S6-01",
+            "type": "D3/E3校准",
+            "problem": "当前H1/H2/H3 §3已明四项验证与协同修改方法；旧'语义验收部分覆盖'仅指逐Beat具体机器字段、H1/H2传递及依据校验不全，不重新定义H3专业方法。",
+            "responsibility": "G1-02/M5-03专业接线、Studio创作与证据服务",
+            "acceptance": "以既有合同定点核精确Beat/source/claim/evidence、支持反证及历史时序/作品顺序分离，H1必要理解和D1—D7限制；验收四类协同，不把H3建为独立Gate。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 173,
+        "capability_id": "STD-C07",
+        "name": "作品结构编辑",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C07 作品结构编辑 | B3-CL-STUDIO-001、§5.2、S-04 | WorkRevision保存beats数组并支持CAS；当前StudioWorkbench没有可核实的Beat拖拽/结构编辑控件，当前main树未找到独立reorder-beats Route | 后端修订结构可承载beats，但用户端结构编辑入口/重排动作没有当前正向证据。**B线FE缺口；不得把局部rewrite-beat等同结构重排。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "S04-F03.a",
+          "WP-G1-10-S6-IND-04"
+        ],
+        "adjudication_handoff": "B3明确章节排序和选中单元编辑，已有beats CAS承载不等真实重排操作。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C07-S6-01",
+            "type": "E1/E3",
+            "problem": "B3 §11.5.11.3 D第3/6明确可排序章节卡、章节排序；原核验无控件/专用路由，不能仅因无特定路由断全BE缺，确认用户重排与持久化接线差额。",
+            "responsibility": "Studio创作编辑及S-04既有WorkRevision服务；具体WP索引待核",
+            "acceptance": "显式同精确Revision的章节/Beat顺序调整，保存为新Revision、CAS冲突保留草稿、证据/权利引用不移错；复用已批准接口，不强建reorder路由。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 174,
+        "capability_id": "STD-C11",
+        "name": "版本保存",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C11 版本保存 | B3-CL-STUDIO-001、§6.1 S-04、§11.5.11.3 | Studio保存入口、revisions Route、commitWorkRevision、CAS、幂等、不可变Revision和资格封套分离存在；Batch-08真实Revision 15→16→17、冲突409、Fork恢复及正式投稿200 | **本能力的保存/CAS/不可变修订链已取得真实生产正向证据**，不能继续把“版本保存未实现”作为当前根因。剩余限制是更多用户/项目、权限、断线恢复和Owner场景的广泛E2E覆盖；原策略表第5类分类应在最终分类校准时重新审视，不在本节擅自改写。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "S04-F03.a",
+          "S04-F03.b",
+          "WP-G1-08-S6-IND-03",
+          "RC-REVIEW-20"
+        ],
+        "adjudication_handoff": "历史真实保存CAS不可变版本正证保留；后续可缺expected_revision_no、restore key具体漏洞及正文消费责任不消除；不重复声明保存未实现。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 175,
+        "capability_id": "STD-D01",
+        "name": "交付预检",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D01 交付前检查 | B3-CL-STUDIO-001、§3.3、§5.2 | Studio有本地交付预检与状态提示；服务端submitOwnedWork仍执行Owner、Active Project、精确Revision、来源/权利和资格检查 | 本地预检不是服务端签名PreflightSnapshot，也未完整绑定每项检查所依据的精确Revision/Gate/权利版本。**B线预检证据与服务端回执关联不足。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "M5-01",
+            "W-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-11",
+          "RC-SHARED-02"
+        ],
+        "adjudication_handoff": "本地预检与服务端逐项资格/精确版本回执不等，明确合同需具可核验绑定。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-D01-S6-01",
+            "type": "D3/E3候选",
+            "problem": "B3 §11.5.11.3 E明确逐项检查、精确Revision、权利/资格和内容变更重验；现有本地预检未形成完整服务端依据/结果的关联。是否必须另有签名PreflightSnapshot或独立对象须按专业现行接口核定，不擅建第二预检真源。",
+            "responsibility": "Studio DeliveryPreflight与已有Submission/Gate/rights唯一服务；待核WP精确承接",
+            "acceptance": "同精确Revision各项结果及可读原因、权利/资格变更使旧预检无效，服务端再次核验及失败回执；仅按批准对象/签名要求。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 176,
+        "capability_id": "STD-D04",
+        "name": "受控提交",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D04 受控正式提交 | Mapping S-03/S-04、B3-CL-STUDIO-001、§11.5.11.3 | submitOwnedWork要求Owner本人、Active Project和精确WorkRevision；Batch-08同一新Work正式投稿返回200并创建SubmissionSnapshot | 正式投稿动作和Owner/Revision边界有真实生产证据；但该快照publication_eligible=false，说明提交成功不等于公开发布。**受控投稿路径在本次指定链路通过；公开消费仍受G5/权利阻断。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "S-04",
+            "AUTH-02"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-19",
+          "RC-SHARED-02",
+          "RC-SHARED-11"
+        ],
+        "adjudication_handoff": "指定新Work投稿200及快照正证，publication_eligible=false并非发布，精确Consumer和后续回执另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 177,
+        "capability_id": "STD-D06",
+        "name": "交付结果回执",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D06 交付结果回执 | B3-CL-STUDIO-001、§3.4、§11.6.3 | Admin DecidedWork读取decision_id、operator、notes、SubmissionSnapshot、冻结内容hash、Revision、GateAudit和rights_gaps；Batch-09真实回读通过 | 后端/管理端有正式回执对象，但Studio未完整展示交付结果、退回原因、快照版本、资格状态和后续动作。**B线Studio回执消费缺口。** |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04",
+            "C-04",
+            "M5-01"
+          ],
+          "context": [
+            "A-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-11",
+          "STD-D05-S6-01"
+        ],
+        "adjudication_handoff": "后端/管理回执存在，STD-D06正式A线设计授权：Studio提交后状态/主体/时间/理由/精确Revision/恢复/下一步不足；B线未授权。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 178,
+        "capability_id": "STD-D07",
+        "name": "发布状态与作品状态区分",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D07 作品状态与发布状态分离 | B3-CL-STUDIO-001、§3.4、§11.6.3、§11.6.6 | WorkRevision、SubmissionSnapshot、EditorialDecision、PublishedPointer、Withdrawal分离；Batch-09对同一既有合格作品验证WATCH GET 200，撤回后GET 404 | 后端状态机和Admin/Watch端已有真实生产证据；Studio未完整显示“草稿/已投稿/审核中/已发布/已撤回”与对应Revision/Pointer关系。**B线Studio状态呈现和继续工作体验缺口；发布/撤回本身不是未实现。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "S-04",
+            "C-04",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "C-04-FR1.a",
+          "RC-SHARED-11",
+          "RC-SHARED-02",
+          "WP-G1G2-02-S6-IND-03"
+        ],
+        "adjudication_handoff": "明确作品修订/审核决定/发布指针/撤回分离，历史发布撤回正证；STD-D07按原限定准入，与D06 A线回读设计不混同，不增Owner默认门或第二状态账。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 179,
+        "capability_id": "STD-001",
+        "name": "创作项目入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-001-20261226.json",
+        "source_blob_sha": "ca20a97d9bef66fd7c212dac184d1630d5425e02",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PROJECT_ENTRY_AND_U0_RECEIPT_NARROW_PRODUCTION_VERIFIED",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 S01、§11.5.11.3 A；策略第1类；G1 32未将STD001单设WP，WP-G1-03承接B01/B04/B06而非STD001独立施工。",
+            "engineering": [
+              "Workbench L586—600 ensureProject以同尝试ID请求避免重复底稿、L1592—1600绑定project和委托指纹；Project Route Session；Batch05真实Owner U0先于研究、同键重放同task/receipt、peer404。现有A16阶段1重复委托形成不同Project仍是入口端幂等缺口，区分源码尝试ID与真实重复操作，不将窄回执扩张为全旅程。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "KEEP_EXISTING_ENTRY_WP_TRACE_UNVERIFIED",
+            "direct_formal40_mapping_ids": [
+              "S-01"
+            ],
+            "context_dependency_ids": [
+              "S-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-03",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "真实入口U0持久化窄正证，重载重复Project/Task归幂等/未知回执；不新设入口WP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 180,
+        "capability_id": "STD-002",
+        "name": "项目上下文保持",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-002-20261226.json",
+        "source_blob_sha": "a9f2135f14560bf24cb2e1b029c70c29b56a799a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PROJECT_CONTEXT_PRESENT_CROSS_TASK_AND_ROOT_BINDING_GAP",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "G1 32明确继承无新任务；B3 S02、S01/G05依赖；不另设WP。",
+            "engineering": [
+              "Workbench L626—709按project查task/works，取该project匹配task；Batch05浏览器重开回读精确Project/Task/Brief/U0，但同project同时回读既有另一作品Revision/Plan，不能证明它与当前task/Root同谱系。通用LIVE Envelope、跨切换竞态与全ACTIVE guard仍待证（S02），不认定串写已发生。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "KEEP_IMPLEMENTED_NO_NEW_TASK",
+            "direct_formal40_mapping_ids": [
+              "S-02"
+            ],
+            "context_dependency_ids": [
+              "S-01",
+              "G-05"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-02"
+          ],
+          "context": [
+            "S-01",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "S04-F01",
+          "S02-FINAL-03",
+          "S02-FINAL-02",
+          "RC-REVIEW-23.a"
+        ],
+        "adjudication_handoff": "Project重开正证不证明当前Root/Task与旧Work/Plan同谱系，精确绑定/切换竞态/ACTIVE守门；不声称已经串写。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 181,
+        "capability_id": "STD-005",
+        "name": "项目资料抽屉",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-005-20261226.json",
+        "source_blob_sha": "1b2d83bfd0aec25118ee7c0169b77d7bcb5266a1",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_DESIGN_LOCATOR_GAP_CLOSED_DRAWER_LIVE_PARTIAL",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "正式G1覆盖报告§7明确B3 V1.46已补能力级定位§3.3/11.5.10 S07/11.5.11.1—.2，不新WP，STC03/06既有责任；WP-G1-07承接R12等共享资产浏览。不得恢复早期设计未核说法。",
+            "engineering": [
+              "Workbench L1117—1152调用assets browse/references及L2476按需读取，Batch12真实Owner Studio asset browse正向范围有限；旧13类仅4种资产的历史统计不代替当前全量。Batch06 D00—G2及Batch07真实生产候选L3/L4仍0；抽屉13类真资产、每类历史/use-event、全部合法来源逐条回读未证。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "NO_NEW_TASK_B3_BASIS_CORRECTED_SHARED_G1_07",
+            "direct_formal40_mapping_ids": [
+              "S-03"
+            ],
+            "context_dependency_ids": [
+              "S-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-07-S6-03",
+          "WP-G1-09-S6-01"
+        ],
+        "adjudication_handoff": "B3 V1.46能力级定位已补，已有asset browse；13类合法来源、History/UseEvent投影及专属资产区分欠，避免重新判设计缺或新WP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 182,
+        "capability_id": "STD-006",
+        "name": "唯一全局墨痕对话",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-006",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-006",
+            "chain_ids": [
+              "C01",
+              "C02",
+              "C06"
+            ],
+            "findings": [
+              "A16-S1-F08",
+              "A16-S1-F01"
+            ],
+            "wp_scope": "WP-G1-03；全局Host共享WP-G4-04",
+            "root_type": "E",
+            "root": "唯一Host真实M5入口已接，22秒中止等待、第二次约35秒完成；重载pending丢失、进度与恢复指引不足。",
+            "acceptance": "同一委托在等待/刷新后可安全查询原任务并显示真实状态，不重复启动。",
+            "current_direct_edges": [
+              "G-04"
+            ],
+            "current_context_edges": [
+              "G-05",
+              "M5-02",
+              "S-01"
+            ],
+            "relation_basis": "G-04 owns the one global Host; G-05 owns ContextEnvelope/Receipt and M5-02 Agent+Provider; S-01 is the Studio stage context. No second Studio Agent/dialogue truth.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-05",
+            "M5-02",
+            "S-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-03",
+          "RC-REVIEW-23.a",
+          "RC-REVIEW-38",
+          "G04-FINAL-04.a"
+        ],
+        "adjudication_handoff": "唯一Host真实M5调用有；等待/刷新pending、同任务恢复与用户指引缺，归G1-03及G4-04，不能建第二对话入口。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 183,
+        "capability_id": "STD-007",
+        "name": "研究进展与状态",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-007-20261226.json",
+        "source_blob_sha": "1d418017fe9ee9dff22b5fd80e7d22ca1b23389a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_DESIGN_PARTIAL_CLOSED_PROGRESS_EVENT_PRESENT_WITH_STATUS_GAPS",
+          "root_cause_type": "D_IMPLEMENTATION_SCOPE_TRACE_UNVERIFIED; E_RELATED_IMPLEMENTATION_FINDINGS",
+          "D_E": {
+            "design": "B3 V1.73 §11.5.11.3 B/4/7已规定真实事件/状态、U1接受边界与独立Gate；原第4类缺口已具体补充，WP-G1-04是STD008/DLG008、WP-G1-06是R01/R14，STD007独立WP承接仍待核。",
+            "engineering": [
+              "Workbench L919—962读事件API，L3125—3167真实事件时间线/回执摘要，L3170—3180逐项权利/G资格仍明示未接。Batch01真实状态/事件、Batch05浏览器重开见HOLD和gap；A16阶段1 U0投影矛盾、长任务等待与重载缺陷保留，不能把真实事件存在视为全部进度正确。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS4_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03"
+            ],
+            "context_dependency_ids": [
+              "S-02",
+              "G-05"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": [
+            "S-02",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "S01-FINAL-02",
+          "WP-G1-06-S6-03",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b",
+          "WP-G1-03-S6-03"
+        ],
+        "adjudication_handoff": "B3已定义真实事件/状态/独立Gate，旧类4泛设计缺过时；真实事件已有、逐项权利/G资格和U0状态错投影、长任务重载尚欠；独立WP承接未证。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 184,
+        "capability_id": "STD-009",
+        "name": "研究与作品双输出",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-009-20261226.json",
+        "source_blob_sha": "abb83abd1a779f2ac2c0f1ccf08ca800dd318ea1",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_UNVERIFIED_RESEARCH_AND_WORK_OUTPUTS_RELATED_PRODUCTION_PARTIAL",
+          "root_cause_type": "D_IMPLEMENTATION_SCOPE_TRACE_UNVERIFIED; E_RELATED_IMPLEMENTATION_FINDINGS",
+          "D_E": {
+            "design": "B3 S03/S04/M503和五阶段、Studio/KALC研究资产与WorkRevision分开，策略第7类能力级关系/运行证据待核；G1 32无STD009直接WP，当前S03/S04专业职责为上下文、不推定能力级边。",
+            "engineering": [
+              "Batch06/07同一Run有G0—G4、Batch08同作品U2—U4/Revision与投稿，但项目L3/L4候选0且publication_eligible=false；A16最新真实委托未达合格L0，不能拼多个项目或把自动快照等同用户主动研究保存。撤回能力级直接边，保留共享专业职责及证据。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS7_WP_SCOPE",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "S-03",
+              "S-04",
+              "M5-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03",
+            "S-04",
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "S01-FINAL-10",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "第7类保留，不把不同Project的G0—G4与U2—U4拼成用户主导双输出，通用资产/正文分别已有。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 185,
+        "capability_id": "STD-010",
+        "name": "项目跨工作面交接",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-010-20261226.json",
+        "source_blob_sha": "f17242316b631db38c0dcf55404cd45aaa32cd04",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_UNVERIFIED_CROSS_SURFACE_PROJECT_HANDOFF_HOLD",
+          "root_cause_type": "D_IMPLEMENTATION_SCOPE_TRACE_UNVERIFIED; E_RELATED_IMPLEMENTATION_FINDINGS",
+          "D_E": {
+            "design": "策略第7类，C06全局Host/Envelope与B3 S02/S03项目任务合同一般支撑；G1 32未列独立责任，撤回语义推定C06 direct。",
+            "engineering": [
+              "Batch18仅部分HOME/EXP/WATCH返回和Host局部验证，Batch12 Studio→Personal精确Reference正向但非项目跨面交接；C08/通用Live Envelope/Checkpoint及Studio精确源端未接。保持既有HOLD。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS7_WP_SCOPE",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "C-06",
+              "S-02",
+              "S-03"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "C-06",
+            "S-02",
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "S01-FINAL-10",
+          "RC-REVIEW-23.a",
+          "RC-REVIEW-24"
+        ],
+        "adjudication_handoff": "第7类项目交接未证，不把Studio→Personal精确Reference或其他工作面返回代替，保留C08/Live Envelope及原许可。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 186,
+        "capability_id": "STD-B01",
+        "name": "结构化委托",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-B01",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-B01",
+            "chain_ids": [
+              "C04",
+              "C05"
+            ],
+            "findings": [
+              "A16-S1-F03",
+              "A16-S1-F06"
+            ],
+            "wp_scope": "WP-G1-03",
+            "root_type": "E",
+            "root": "Brief v2八字段四约束保存not_specified/system_default；Host确认前未形成可读结构化呈现，U0投影矛盾。",
+            "acceptance": "用户可查看与修改字段，未指定不代填，以精确确认修订验证。",
+            "current_direct_edges": [
+              "S-01"
+            ],
+            "current_context_edges": [
+              "S-02"
+            ],
+            "relation_basis": "S-01 owns the Studio commission stage and U0 entry; S-02 supplies Project/Owner scope.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-02",
+          "WP-G1-03-S6-03"
+        ],
+        "adjudication_handoff": "八字段四约束底层可存，确认前的可编辑结构和真实U0投影差额，不重复建Brief模型。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 187,
+        "capability_id": "STD-B02",
+        "name": "委托澄清",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-B02",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-B02",
+            "chain_ids": [
+              "C03"
+            ],
+            "findings": [
+              "A16-S1-F01",
+              "A16-S1-F02"
+            ],
+            "wp_scope": "WP-G1-03",
+            "root_type": "E",
+            "root": "decision.clarifyQuestion非空但界面未显示；后端理解与用户答复链未闭合。",
+            "acceptance": "从同一任务答复/纠正并持久化，追问与确认回执可回读。",
+            "current_direct_edges": [
+              "S-01"
+            ],
+            "current_context_edges": [
+              "M5-02",
+              "G-05"
+            ],
+            "relation_basis": "S-01 owns the commission clarification stage; M5-02 provides Agent proposal and G-05 carries context/confirmation Receipt. Creator remains decision owner.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "M5-02",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-01",
+          "WP-G1-03-S6-02",
+          "S01-FINAL-03"
+        ],
+        "adjudication_handoff": "真实非空clarifyQuestion未显示，用户答复纠正与同任务持久化；不把Agent理解当用户确认。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 188,
+        "capability_id": "STD-B03",
+        "name": "来源与材料指定",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-B03",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-B03",
+            "chain_ids": [
+              "C07"
+            ],
+            "findings": [
+              "A16-S1-F04"
+            ],
+            "wp_scope": "WP-G1-05（来源与Original；S-01委托阶段共享WP-G1-03）",
+            "root_type": "E_WITH_RETAINED_DESIGN_BOUNDARY",
+            "root": "阶段1仅诚实空态，不判未实现。阶段2真实选择LOC但没有受支持获取入口；来源选择仅写checkpoint，LOC/Wikisource无适配器且普通上传缺注册绑定；已确认部分接线缺陷。形式化D00交接的施工级设计完整性保留，不强定D/E。",
+            "acceptance": "明确合法材料指定、候选/原件/权利分离；支持渠道才可获取，非法或未知保持HOLD；同一项目见真实接收。",
+            "current_direct_edges": [
+              "S-01"
+            ],
+            "current_context_edges": [
+              "S-03"
+            ],
+            "relation_basis": "S-01 owns commission source/material constraints; S-03 owns formal source/original/rights intake and asset registration.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [
+              "§10.6.21",
+              "§10.6.22"
+            ],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-05-S6-01",
+          "WP-G1-05-S6-02",
+          "WP-G1-05-S6-03"
+        ],
+        "adjudication_handoff": "LOC真实选择后未支持获取，上传/注册/合法权利/D00接收分责任；阶段1诚实空态非缺陷，支持渠道/正式接收合同若缺才补设计，不自动开未授权Provider。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 189,
+        "capability_id": "STD-B04",
+        "name": "成本与范围约束",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-B04",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-B04",
+            "chain_ids": [
+              "C04"
+            ],
+            "findings": [
+              "A16-S1-F03"
+            ],
+            "wp_scope": "WP-G1-03",
+            "root_type": "E",
+            "root": "默认预算16与external_processing=allowed未在确认前明示；实际后续外发资格为false，区分默认约束与当前授权。",
+            "acceptance": "用户可看/确认预算、范围、外发约束并验证精确Brief版本；默认不冒充用户授权。",
+            "current_direct_edges": [
+              "S-01"
+            ],
+            "current_context_edges": [
+              "S-02"
+            ],
+            "relation_basis": "S-01 owns commission scope/cost constraints; S-02 owns Project/Owner context. No budget approval authority is inferred.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-02",
+          "RC-REVIEW-39.a"
+        ],
+        "adjudication_handoff": "默认预算/外发约束未在确认前明示；实际外发授权false，不把默认allowed当许可，local_only执行另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 190,
+        "capability_id": "STD-B05",
+        "name": "委托保存与修订",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-B05",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-B05",
+            "chain_ids": [
+              "C04",
+              "C05"
+            ],
+            "findings": [
+              "A16-S1-F05"
+            ],
+            "wp_scope": "WP-G1-03",
+            "root_type": "E",
+            "root": "不可变research_brief首版保存真源成立；用户修订/确认新版本缺闭环；重载后再次提交形成两个项目/任务，不能据同文一概判所有新项目非法。",
+            "acceptance": "修订与确认绑定、恢复/重复提交按既定幂等语义对账，不误阻合法新委托。",
+            "current_direct_edges": [
+              "S-01"
+            ],
+            "current_context_edges": [
+              "S-04"
+            ],
+            "relation_basis": "S-01 owns commission-stage save/continue; S-04 provides immutable DirectorPlan/WorkRevision version semantics where applicable.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-01",
+          "WP-G1-03-S6-03",
+          "S01-FINAL-04"
+        ],
+        "adjudication_handoff": "首版Brief已存；精确修订/确认与同Task恢复未知回执，重载重复Project是证据，但不把同文合法新任务判非法。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 191,
+        "capability_id": "STD-B06",
+        "name": "委托确认与启动",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "source_section": "rows STD-B06",
+        "original": {
+          "reconciled_row": {
+            "capability_id": "STD-B06",
+            "chain_ids": [
+              "C02",
+              "C05",
+              "C06"
+            ],
+            "findings": [
+              "A16-S1-F05",
+              "A16-S1-F06"
+            ],
+            "wp_scope": "WP-G1-03",
+            "root_type": "E",
+            "root": "两任务真实U0持久化先于research_started，Studio同页却待确认；重载后重复项目/任务各14回执10事件。",
+            "acceptance": "全局Host、Studio同一精确U0回执投影一致；重复请求恢复原任务，未确认不得启动。",
+            "current_direct_edges": [
+              "S-01"
+            ],
+            "current_context_edges": [
+              "S-02",
+              "G-05"
+            ],
+            "relation_basis": "S-01 owns Creator confirmation/start in the five-stage journey; S-02 validates Project/Owner scope and G-05 records action Receipt.",
+            "original_stage1_report_section": "§10.6.20第5节",
+            "additional_stage2_sections": [],
+            "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+            "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+          },
+          "prior_report_section": "§10.3.1",
+          "prior_report_blob_sha": "6f89356bf2d8428ad36c65bbc023c85633d6d363"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-02",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-03-S6-03",
+          "RC-REVIEW-38",
+          "S01-FINAL-04"
+        ],
+        "adjudication_handoff": "已证U0在research_started之前，Studio状态仍待确认；复用服务端精确U0回执投影与已登记重复启动/幂等，不能判全部U0未实现。",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第192项STD-R01（GL/HOM/EXP/DLG/KNO/WAT/PER及STD两批191/308已反查）；核剩余117能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
