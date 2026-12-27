@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 6,
-      "current_detailed": 6,
+      "batch": 7,
+      "current_detailed": 7,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 249,
-      "cumulative_detailed": 144,
+      "cumulative": 250,
+      "cumulative_detailed": 145,
       "cumulative_inherited": 105,
-      "remaining": 59,
-      "precise_scope_or_calibration": 15,
+      "remaining": 58,
+      "precise_scope_or_calibration": 20,
       "retained": []
     },
     "current_crosswalk": {
@@ -37296,9 +37296,171 @@
           }
         ],
         "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_GAPS_AND_PRIMARY_WP_UNRESOLVED"
+      },
+      {
+        "order": 250,
+        "capability_id": "MOH-006",
+        "name": "情境感知",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-006-20261226.json",
+        "source_blob_sha": "37f16110330d0efb1b1bc201b2e60f4ca3c2786a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "B3_V173_AND_EXPERIENCE_API_CONTRACTS_DEFINE_MINIMUM_CONTEXT_ENVELOPE_AND_SERVER_REVALIDATION; LIVE_HOST_READS_ADAPTER_CONTEXT_BUT_DROPS_ENVELOPE_BEFORE_M5_RESEARCH_TASK_REQUEST; BRIEF_AND_TASK_SNAPSHOT_OMIT_SOURCE_EVIDENCE_CONTEXT_REFERENCES",
+          "root_cause_type": [
+            "E1_CONTEXT_ENVELOPE_AND_CONTEXT_SNAPSHOT_DATA_NOT_IMPLEMENTED_IN_LIVE_RESEARCH_TASK_PAYLOAD_AND_PERSISTED_BRIEF",
+            "E3_HOST_ADAPTER_CONTEXT_NOT_CONNECTED_TO_LIVE_M5_RUNTIME_AND_SERVER_SIDE_CONTEXT_PROJECTION",
+            "E5_NO_CURRENT_REAL_BROWSER_CROSS_WORKFACE_CONTEXT_CONTINUITY_AND_PERMISSION_NEGATIVE_VERIFICATION"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "M5-02"
+          ]
+        },
+        "current_code_facts": [
+          "ContextEnvelopeV1 type carries source/target surface, Actor/Session, intent, purpose/scope, objectRefs, sourceRefs, evidenceRefs, ReturnAnchor, contextVersion, expiry and invalidation; B3 §13.1 also requires rightsRefs and qualificationRefs, which are absent from current type (shared G05-SR01 finding).",
+          "submitUserInput passes activeContext to liveStore.previewSubmission, but previewSubmission extracts only surface and projectRef.id. Its pending state stores text/surface/projectId/newProjectId/idempotencyKey, not the context or Envelope.",
+          "confirmPending calls buildLiveResearchTaskBody with text/projectId/idempotencyKey only. The request body contains prompt/topic/project_id/idempotency_key; no envelope, typed refs, source/evidence, purpose/scope or return anchor.",
+          "POST /api/studio/research-tasks derives trusted session.uid and verifies Project ownership, but its accepted input does not include ContextEnvelope and it cannot revalidate source/Revision/rights/qualification/purpose/scope.",
+          "createResearchTask builds Brief payload with sourceRefs=[] and dependencyRefs=[]; taskSnapshot omits ContextEnvelope, source/evidence refs, ReturnAnchor and ContextVersion.",
+          "Current G-05 subresponsibility audit identifies SR01 Envelope field semantics, SR02 Live source Envelope, SR03 server validation and SR04 target-side reauthorization as incomplete; M5 task/Receipt portions are only partially production verified."
+        ],
+        "root_cause_reconciliation": {
+          "design": "Preserve design complete. B3 V1.73 §13.1/§13.6.1, B3-CL-ENV-001, MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.3, EXPERIENCE_CONTRACT §2.3/§9.3, API_TOOL_CONTRACT §10.4 and PERSISTENCE_BINDING_CONTRACT define minimum ContextEnvelope, trusted server revalidation, Agent Context Projection and M5 Task/Receipt/Checkpoint reuse.",
+          "engineering": "Confirm E1/E3: Live Host Adapter context is dropped before M5 request; API does not receive/validate Envelope; Brief and task snapshot omit source/evidence/context references. ContextEnvelopeV1 also lacks rightsRefs/qualificationRefs as a shared G05-SR01 type defect; keep that shared finding distinct, not duplicate.",
+          "boundary": "Do not create a second Agent/Task/Envelope store. Do not treat ContextEnvelope as an authorization token; derive Principal/Owner from trusted Session and revalidate each object/Revision/source/evidence/rights/qualification/purpose/scope."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-006-S6-01",
+            "type": "E3_LIVE_HOST_TO_M5_ENVELOPE_DROPPED",
+            "problem": "The Host passes activeContext to previewSubmission, but liveStore keeps only text/surface/projectId/idempotencyKey; confirmed M5 request drops all other context.",
+            "responsibility": "Engineering under G-05 direct responsibility; exact primary WP not verified. Candidate implementation domains include Host integration and M5 ResearchTask source/persistence; no single WP assignment is proven.",
+            "acceptance": "Carry versioned minimal Envelope through pending confirmation and M5 request; preserve exact typed object/source/evidence refs, purpose/scope and ReturnAnchor; no client authority claims."
+          },
+          {
+            "id": "MOH-006-S6-02",
+            "type": "E1_BRIEF_AND_TASK_SNAPSHOT_CONTEXT_NOT_PERSISTED",
+            "problem": "Brief sourceRefs/dependencyRefs are fixed empty and taskSnapshot omits context refs/version/return anchor.",
+            "responsibility": "Engineering/data persistence under G-05; reuse existing M5 Brief/Task snapshot and receipts, no new context database.",
+            "acceptance": "Persist only server-validated minimum refs and snapshot version in existing Brief/Task/Checkpoint chain; Receipt links original context snapshot and task lineage."
+          },
+          {
+            "id": "MOH-006-S6-03",
+            "type": "E3_SERVER_CONTEXT_REVALIDATION_NOT_POSSIBLE_FROM_REQUEST",
+            "problem": "ResearchTask route verifies Session and Project Owner but request carries no source/object refs, so it cannot perform B3-required object/Revision/source/evidence/rights/qualification/purpose/scope revalidation.",
+            "responsibility": "Engineering API/permission under G-05; trusted Session remains authority; no client-supplied Actor/Owner/Grant.",
+            "acceptance": "Server derives Principal and validates every TypedRef@Revision, source/evidence, rights, qualification, purpose/scope, expiry/revocation; stale/unauthorized/conflicting refs reject or return UNKNOWN."
+          },
+          {
+            "id": "MOH-006-S6-04",
+            "type": "MAPPING_EDGE_AND_WP_SCOPE_RECONCILIATION",
+            "problem": "MOH-006 root-cause JSON lists G-04 as contextual dependency, but current 308 ledger/crosswalk confirms only direct G-05 and context M5-02; G-04 is not a confirmed current edge. Root cause WP field is NOT_VERIFIED.",
+            "responsibility": "A17/A18 reconcile root-cause relationship annotation with current crosswalk and exact G05-SR/WP scope. Do not retain G-04 as confirmed or infer WP-G4-04 primary.",
+            "acceptance": "Current relationship set matches authoritative 308×40 crosswalk; each G05-SR maps to a formal WP item/owner or remains explicitly unresolved."
+          },
+          {
+            "id": "MOH-006-S6-05",
+            "type": "E5_CROSS_WORKFACE_AND_PERMISSION_VERIFICATION_NOT_RUN",
+            "problem": "No real browser proof of six-workface context transfer, exact revision, cross-owner, expiry, revocation and target-side reauthorization.",
+            "responsibility": "Verification after design-preserving engineering work, under eventual primary WP; currently no unique WP.",
+            "acceptance": "Browser E2E covers six workfaces, same Project/Root/Task, exact TypedRef@Revision, source/evidence, purpose/scope, stale/expired/revoked/forbidden/cross-owner negative cases and refresh/return recovery."
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "NOT_VERIFIED",
+          "candidate_wps": [
+            "WP-G4-04",
+            "WP-G1-03",
+            "WP-G1-04",
+            "WP-G7-02/03"
+          ],
+          "status": "NO_UNIQUE_PRIMARY_WP_PROVEN",
+          "evidence": "G-05 is direct and cross-cutting; its subresponsibility audit identifies multiple candidate WPs and states no single WP represents G-05 overall. MOH-006 root-cause JSON lists G-04 as support, but the current 308 ledger/crosswalk does not; M5-02 is contextual Agent dependency, not a primary WP."
+        },
+        "verification_limits": [
+          "No browser/E2E/production SQL/HTTP was run in this Stage-6 pass.",
+          "Production status remains HOLD/NOT_VERIFIED; existing root-cause proof is current-main static call-chain evidence, not a runtime PASS.",
+          "ContextEnvelopeV1 rightsRefs/qualificationRefs omission is separately tracked as shared G05-SR01; do not duplicate as a second root cause.",
+          "No code, API, schema, migration, RLS/GRANT, production data, Runtime, Provider or deployment changed."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "37f16110330d0efb1b1bc201b2e60f4ca3c2786a"
+          },
+          {
+            "name": "ledger",
+            "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+          },
+          {
+            "name": "types",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "name": "hostContext",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "name": "liveStore",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "name": "liveTask",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "name": "apiRoute",
+            "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+          },
+          {
+            "name": "studioResearch",
+            "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+          },
+          {
+            "name": "host",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "name": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "name": "apiContract",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "name": "experience",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "name": "persistence",
+            "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+          },
+          {
+            "name": "g5sub",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "name": "g5final",
+            "blob_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4"
+          },
+          {
+            "name": "m502final",
+            "blob_sha": "70b4769d63f77af03463054b84b63de7a88a1efd"
+          }
+        ],
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_AND_MAPPING_WP_RECONCILIATION; E5_NOT_VERIFIED"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第250项MOH-006（已反查249/308，剩余59项）。MOH-002已确认PD-07全局ConversationSession/Message生命周期D2/D3设计缺口，Live Host当前仅接M5 ResearchTask，Studio conversations与同步ask独立；生产NULL Owner旧行不得猜测归属；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第251项MOH-008（已反查250/308，剩余58项）。MOH-006确认设计完整、Live Host→M5 Envelope丢失及Brief/Task快照缺失E1/E3；服务端无法重验来源/Revision/rights/purpose/scope；G-04关系注记与当前crosswalk不一致，唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第250项MOH-006（已反查249/308，剩余59项）。MOH-002已确认PD-07全局ConversationSession/Message生命周期D2/D3设计缺口，Live Host当前仅接M5 ResearchTask，Studio conversations与同步ask独立；生产NULL Owner旧行不得猜测归属；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第251项MOH-008（已反查250/308，剩余58项）。MOH-006确认设计完整、Live Host→M5 Envelope丢失及Brief/Task快照缺失E1/E3；服务端无法重验来源/Revision/rights/purpose/scope；G-04关系注记与当前crosswalk不一致，唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }

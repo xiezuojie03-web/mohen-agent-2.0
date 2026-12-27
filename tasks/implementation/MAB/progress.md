@@ -3116,3 +3116,12 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - E2E仍断言旧Live未接通/输入不发送，与当前M5 Task接线不一致，规格陈旧，本轮未运行。WP-G4-04正式能力分母不含MOH-002；G05/M5-02是上下文依赖，唯一主责WP未证。
 - 交付状态：REVIEWED_WITH_CONFIRMED_D2_D3_GAPS_AND_PRIMARY_WP_UNRESOLVED；能力反查累计249/308，详细原件144、继承105，剩余59；下一项MOH-006。
 - 本轮未读取生产消息正文；未运行浏览器/CI/多轮/删除/分页/跨设备测试；未修改代码、API、Schema、Migration、RLS/GRANT、生产数据、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-006情境感知交付反查（2026-12-27）
+
+- 起始main HEAD：81a5567a4f7db69e3f27562b9fc36af09387b14c。
+- MOH-006原根因证据Blob：37f16110330d0efb1b1bc201b2e60f4ca3c2786a；308母表Blob：8cefd90a6887f200b9843c3c4352923ade8ab54b；308×40交叉表Blob：5a7d02d5dea74ee4b10a004204ab57c2743cdfe9；B3 V1.73 Blob：a26e9eb907580c9a52a76c218a410aeec38a49ba；API_TOOL_CONTRACT Blob：275da5be7b21dd9a5b6d95efdc9ee92b2a49658f；PERSISTENCE_BINDING_CONTRACT Blob：fcc33aacbb571e99e70afdfb83726e6b221a63ae。
+- 当前main源码：ContextEnvelopeV1 bd7d17e7fa853dbd29bd402d7fea7bf2034930a3；Host Context 1e2c63c077afd696c0e83ddf566be2450e13d4fa；LiveTaskStore 86f33c57da92145fa778c8e575a94edf1e34c817；LiveTask request builder f29db497f1fd02717ea19593bdb2f951e83d8573；ResearchTask API 1265e85265580e75cf5b19dc626b3af414683528；StudioResearch persistence 729d4f064ebe7aa9dd0fe905d0d81973c558cea2。
+- 结论：B3/Experience/API/Persistence设计完整；Host把activeContext传给previewSubmission，但LiveTaskStore只保留text/surface/projectId/idempotencyKey，确认时M5请求只有prompt/topic/project_id/idempotency_key；API无法重验来源/Revision/rights/purpose/scope；Brief sourceRefs/dependencyRefs为空，taskSnapshot无上下文。E1/E3确认。
+- 共享G05-SR01 ContextEnvelopeV1缺rightsRefs/qualificationRefs另行保留，不重复计入MOH-006。308 ledger/crosswalk当前关系仅G-05直接、M5-02上下文；根因JSON额外G-04边与crosswalk不一致，需校正。唯一主责WP未证。
+- 交付状态：REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_AND_MAPPING_WP_RECONCILIATION; E5_NOT_VERIFIED；能力反查累计250/308，详细原件145、继承105，剩余58；下一项MOH-008。
+- 本轮未运行浏览器/E2E/生产SQL/HTTP；未修改代码、API、Schema、Migration、RLS/GRANT、数据、权限、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
