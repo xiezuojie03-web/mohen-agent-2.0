@@ -3095,3 +3095,13 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 主责WP-G6-02正式能力分母包含MOH-005；WP-G4-04/G4-06为支持上下文，WP-G7-02支持身份/Session依赖。A18直接承接Live音频消费者、Live提示生产/过滤、身份切换失效和跨设备验证；不重做Preference存储/RLS/GRANT，不建第二Store。
 - 交付状态：REVIEWED_WITH_CONFIRMED_ENGINEERING_GAPS_AND_PRIMARY_WP；能力反查累计247/308，详细原件142、继承105，剩余61；下一项MOH-007。
 - 本轮未运行新浏览器/跨设备/身份切换/生产SQL/HTTP；未修改代码、Schema、Migration、RLS/GRANT、生产数据、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-007情境摘要交付反查（2026-12-27）
+
+- 起始main HEAD：ada1f97438b2d620c0f39bad6ba846c4a68b1000。
+- MOH-007原根因证据Blob：bd39c4fa7f769d6009644645614238c729a54895；308母表Blob：8cefd90a6887f200b9843c3c4352923ade8ab54b；308×40交叉表Blob：deb5986cb9b3261de26cc428e29bd8bfa92b9759；B3 V1.73 Blob：a26e9eb907580c9a52a76c218a410aeec38a49ba；产品体验合同Blob：0db641a25048096aa31cf8e557489b5d3d06a536；API_TOOL_CONTRACT Blob：275da5be7b21dd9a5b6d95efdc9ee92b2a49658f。
+- 当前main源码：WorkfaceContext类型 bd7d17e7fa853dbd29bd402d7fea7bf2034930a3；MohenHost 7703b9b3bb1be876c5893d10bb15d1bdf53833ab；ContextSummary 1cac894ca68056d4b28633a600dfd212a45b9925；Host Provider 1e2c63c077afd696c0e83ddf566be2450e13d4fa。
+- Mapping/WP：G-05终核 abc914f0ae374eb65706fd43bfa946c58801d1d4；G-05子责任 e0f293725de92872a5379710ca63f898e83fe697；M5-02终核 70b4769d63f77af03463054b84b63de7a88a1efd；M5-02子责任 d265621b778049de987b9ddb0d80fa5b3cc1f69c；WP-G4-04报告 78533583c44d6e65aa77964031e8ea8cf9fdcb93；WP-G4-04独立复核 394bda00086c9a9b7d9238958f76ef2394f1253a；WP-G5-04终核 ff0d87df890a2acd74ed82ce068fdaa0f1cfecac。
+- 结论：Owner PD-04已接受，但未转译为完整施工级版本化摘要对象/状态机/范围/持久化/审计回执/异常合同，D2/D3成立；WorkfaceContext已有source/evidence/project/task/purpose/scope/returnAnchor等字段，Host→ContextSummary仅传label/typedRefs/intent，E3成立；Live Agent Runtime/Envelope/Receipt仍P1-02/E-04 HOLD，不能判E遗漏。
+- WP校准：MOH-007原根因文件将WP-G4-04列primary，但正式WP-G4-04范围仅GL-003/GL-017/XWK-012，不含MOH-007；G-05子责任明确横跨多个WP。WP-G4-04仅Host UI候选，唯一primary未证；A17/A18须逐SR校准，不新建WP。
+- 交付状态：REVIEWED_WITH_CONFIRMED_D2_D3_AND_E3_GAPS; LIVE_RUNTIME_HOLD; PRIMARY_WP_SCOPE_UNRESOLVED；能力反查累计248/308，详细原件143、继承105，剩余60；下一项MOH-002。
+- 本轮未运行浏览器/Live Runtime/HTTP/生产SQL；未修改产品合同、代码、API、Schema、Migration、RLS/GRANT、数据、权限或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。

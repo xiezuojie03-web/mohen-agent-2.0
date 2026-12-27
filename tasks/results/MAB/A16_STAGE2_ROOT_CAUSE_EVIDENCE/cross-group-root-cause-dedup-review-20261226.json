@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 4,
-      "current_detailed": 4,
+      "batch": 5,
+      "current_detailed": 5,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 247,
-      "cumulative_detailed": 142,
+      "cumulative": 248,
+      "cumulative_detailed": 143,
       "cumulative_inherited": 105,
-      "remaining": 61,
-      "precise_scope_or_calibration": 7,
+      "remaining": 60,
+      "precise_scope_or_calibration": 11,
       "retained": []
     },
     "current_crosswalk": {
@@ -36952,9 +36952,171 @@
           }
         ],
         "handoff_status": "REVIEWED_WITH_CONFIRMED_ENGINEERING_GAPS_AND_PRIMARY_WP"
+      },
+      {
+        "order": 248,
+        "capability_id": "MOH-007",
+        "name": "情境摘要",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-007-20261226.json",
+        "source_blob_sha": "bd39c4fa7f769d6009644645614238c729a54895",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "OWNER_PD04_ACCEPTED_BUT_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_LEVEL_SUMMARY_CONTRACT; EXISTING_CONTEXTSUMMARY_IS_A_PARTIAL_MECHANICAL_PROJECTION; LIVE_AGENT_SUMMARY_CONFIRMATION_CORRECTION_AND_PERSISTENCE_NOT_CONNECTED_OR_NOT_AUTHORIZED",
+          "root_cause_type": [
+            "D2_SYSTEM_DESIGN_INCOMPLETE_PD04_NOT_TRANSLATED_INTO_VERSIONED_SUMMARY_OBJECT_AND_USER_WORKFLOW",
+            "D3_CONTRACT_INTERFACE_AND_PERSISTENCE_GAPS_FOR_PROVENANCE_CONFIDENCE_CONFIRMATION_CORRECTION_SCOPE_AND_AUDIT_RECEIPT",
+            "E3_PARTIAL_CONTEXT_PROJECTION_DROPS_AVAILABLE_SOURCE_EVIDENCE_AND_SCOPE_FIELDS_IN_USER_VISIBLE_SUMMARY",
+            "HOLD_LIVE_HOST_AGENT_RUNTIME_NOT_CONNECTED_PENDING_P1_02_E04_AUTHORIZATION",
+            "E5_SUMMARY_ACCURACY_CONFIRMATION_CORRECTION_AND_CROSS_SURFACE_JOURNEY_NOT_RUN"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "M5-02",
+            "G-04"
+          ]
+        },
+        "current_code_facts": [
+          "WorkfaceContext currently contains sourceRefs, evidenceRefs, projectRef, taskRef, intent, purpose, scope, returnAnchor and updatedAt in addition to surface/label/typedObjectRefs.",
+          "MohenHost passes only surface, label, typedObjectRefs and intent into ContextSummary. ContextSummary displays label, typed refs and intent; it does not expose source/evidence provenance, confidence, scope, or confirmation/correction state.",
+          "ContextSummary has no summary-specific versioned object, user confirm/edit/reject action, state machine, persistence record or receipt.",
+          "Demo requestHandoff builds ContextEnvelopeV1 but hardcodes sourceRefs/evidenceRefs to empty arrays. This is Demo behavior, not evidence of a Live path.",
+          "Live requestHandoff returns immediately when !isDemoMode; current Live Agent Runtime/Envelope/Receipt connection remains NOT_CONNECTED/HOLD pending P1-02/E-04 authorization.",
+          "Current code therefore provides a partial mechanical context display; it does not implement the accepted PD-04 summary lifecycle."
+        ],
+        "design_reconciliation": {
+          "owner_policy": "MAB-OWNER-PD-20261216-01 §PD-04 is accepted: distinguish Agent inference, user-confirmed and user-corrected information with source/trust state; user can confirm/edit/reject; default scope Session and related Project; cross-workface long-term preference requires notice and confirmation; temporary intent/current object must not become long-term preference.",
+          "current_contracts": "MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.2-2.3 and B3 V1.73 C-06/B3-CL-ENV-001 define a generic ContextSummary and minimal ContextEnvelope; API_TOOL_CONTRACT §10.4 defines generic Envelope/TaskReceipt transfer. They do not translate PD-04 into summary-specific fields, versioning, confirmation/correction state machine, scope, persistence, audit receipt and failure recovery.",
+          "verdict": "D2/D3 design translation gap confirmed. Existing WorkfaceContext has partial source/scope fields, but user-visible and persisted summary contract is incomplete. No implementation should invent a new schema/API before A18 completes the design."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-007-S6-01",
+            "type": "D2_D3_VERSIONED_SUMMARY_CONTRACT_MISSING",
+            "problem": "Accepted PD-04 policy is not translated into a complete summary object and user workflow.",
+            "responsibility": "Product/System/Agent experience design. A18 must define object fields, per-field provenance/evidence/trust, inference/confirmed/corrected/rejected states, versioning, session/project/cross-workface scope, consent, persistence source, audit receipt, invalidation and failure recovery.",
+            "acceptance": "施工级 design contract covers fields, state machine, actor/authority, scope, permissions, version/CAS, idempotency, receipts, persistence, conflicts, expiry, revocation, offline/denial and cross-surface acceptance."
+          },
+          {
+            "id": "MOH-007-S6-02",
+            "type": "E3_PARTIAL_USER_VISIBLE_CONTEXT_PROJECTION",
+            "problem": "WorkfaceContext contains sourceRefs/evidenceRefs/projectRef/taskRef/purpose/scope/returnAnchor/updatedAt, but Host→ContextSummary only passes surface/label/typedObjectRefs/intent.",
+            "responsibility": "Engineering after A18 design completion. Keep the existing one Host/ContextSummary; extend its projection according to the approved contract. Do not create a second summary or task truth.",
+            "acceptance": "Every approved summary field displays correct provenance/trust/scope and exact typed refs/revision; unavailable/expired/conflicting source is explicit and not shown as confirmed."
+          },
+          {
+            "id": "MOH-007-S6-03",
+            "type": "HOLD_LIVE_AGENT_RUNTIME_NOT_CONNECTED",
+            "problem": "Live requestHandoff is not connected; P1-02/E-04 authorization remains HOLD. Demo-only empty source/evidence arrays are not Live evidence.",
+            "responsibility": "Execution remains on the existing P1-02/E-04 authorization gate and G-05 Runtime/Envelope path. Do not label as E engineering omission or perform Live Runtime work before authorization.",
+            "acceptance": "After authorization only: server validates Session/Principal/Project/rights/qualification/purpose/scope; Agent proposes versioned summary; user confirms/edits/rejects; server persists version and receipt; only confirmed/corrected authorized fields enter subsequent Agent Context Projection."
+          },
+          {
+            "id": "MOH-007-S6-04",
+            "type": "WP_SCOPE_AND_PRIMARY_OWNER_RECONCILIATION",
+            "problem": "Existing root-cause JSON labels WP-G4-04 primary, but formal WP-G4-04 report denominator lists only GL-003/GL-017/XWK-012, not MOH-007. G-05 is explicitly cross-cutting with multiple candidate WPs and no single overall owner.",
+            "responsibility": "A17/A18 must reconcile exact G05-SR and MOH-007 subresponsibility to existing WP items. WP-G4-04 is a Host UI candidate, not yet a confirmed unique primary for MOH-007; M5-02 is a dependency, not automatic owner.",
+            "acceptance": "A single existing primary WP or explicit split responsibilities are evidenced by formal scope, exact SR, contract clause and acceptance owner; no new WP or silent denominator change."
+          }
+        ],
+        "wp_traceability": {
+          "candidate_primary_wps": [
+            "WP-G4-04"
+          ],
+          "status": "PRIMARY_WP_NOT_CONFIRMED_SCOPE_MISMATCH",
+          "evidence": "MOH-007 root-cause adjudication names WP-G4-04; however WP-G4-04 formal scope is GL-003/GL-017/XWK-012 only. G-05 subresponsibility audit explicitly states G-05 is cross-cutting across multiple WPs and no single WP can represent G-05 overall. Treat WP-G4-04 as Host UI candidate only; resolve exact MOH-007/G05-SR mapping in A17/A18."
+        },
+        "verification_limits": [
+          "No browser, Live Agent Runtime, HTTP, production SQL or mutation was executed in this Stage-6 pass.",
+          "P1-02/E-04 remains HOLD; Demo-only handoff and static ContextSummary do not prove Live summary workflow.",
+          "No product schema/API/persistence change is authorized before A18 design completion.",
+          "No code, API, Schema, Migration, RLS/GRANT, production data, Runtime, Provider or deployment changed."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "bd39c4fa7f769d6009644645614238c729a54895"
+          },
+          {
+            "name": "ledger",
+            "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+          },
+          {
+            "name": "shared",
+            "blob_sha": "1cac894ca68056d4b28633a600dfd212a45b9925"
+          },
+          {
+            "name": "host",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "name": "types",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "name": "hostContext",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "name": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "name": "productContract",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "name": "api",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "name": "persistence",
+            "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+          },
+          {
+            "name": "wpG404",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          },
+          {
+            "name": "wpG404Review",
+            "blob_sha": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+          },
+          {
+            "name": "g5final",
+            "blob_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4"
+          },
+          {
+            "name": "g5sub",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "name": "m502final",
+            "blob_sha": "70b4769d63f77af03463054b84b63de7a88a1efd"
+          },
+          {
+            "name": "m502sub",
+            "blob_sha": "d265621b778049de987b9ddb0d80fa5b3cc1f69c"
+          },
+          {
+            "name": "wpG504",
+            "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+          },
+          {
+            "name": "wpG504Review",
+            "blob_sha": "9f1763782f98d2e723fd054a86a118897cfabcd4"
+          }
+        ],
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_AND_E3_GAPS; LIVE_RUNTIME_HOLD; PRIMARY_WP_SCOPE_UNRESOLVED"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第248项MOH-007（已反查247/308，剩余61项）。MOH-005主责WP-G6-02已确认，保留音频输出消费者、Live主动提示/提示类型过滤及身份切换失效三项工程差额和跨设备/浏览器验证限制；不重做已验证的偏好持久化/RLS/Principal隔离，不新增第二Preference存储。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第249项MOH-002（已反查248/308，剩余60项）。MOH-007已确认PD-04设计转译缺口D2/D3、ContextSummary部分投影E3；Live Runtime保持P1-02/E-04 HOLD；WP-G4-04仅Host UI候选，唯一主责需按G05-SR与正式WP范围校准。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第248项MOH-007（已反查247/308，剩余61项）。MOH-005主责WP-G6-02已确认，保留音频输出消费者、Live主动提示/提示类型过滤及身份切换失效三项工程差额和跨设备/浏览器验证限制；不重做已验证的偏好持久化/RLS/Principal隔离，不新增第二Preference存储。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第249项MOH-002（已反查248/308，剩余60项）。MOH-007已确认PD-04设计转译缺口D2/D3、ContextSummary部分投影E3；Live Runtime保持P1-02/E-04 HOLD；WP-G4-04仅Host UI候选，唯一主责需按G05-SR与正式WP范围校准。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }
