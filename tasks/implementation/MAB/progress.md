@@ -3125,3 +3125,12 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 共享G05-SR01 ContextEnvelopeV1缺rightsRefs/qualificationRefs另行保留，不重复计入MOH-006。308 ledger/crosswalk当前关系仅G-05直接、M5-02上下文；根因JSON额外G-04边与crosswalk不一致，需校正。唯一主责WP未证。
 - 交付状态：REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_AND_MAPPING_WP_RECONCILIATION; E5_NOT_VERIFIED；能力反查累计250/308，详细原件145、继承105，剩余58；下一项MOH-008。
 - 本轮未运行浏览器/E2E/生产SQL/HTTP；未修改代码、API、Schema、Migration、RLS/GRANT、数据、权限、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-008工作面Adapter交付反查（2026-12-27）
+
+- 起始main HEAD：79bb2354cbd8892e4e959f7372daa2b15a4e6e01。
+- MOH-008原根因证据Blob：951b4933112476d2c94a5b401003cde7d377f152；308母表Blob：8cefd90a6887f200b9843c3c4352923ade8ab54b；308×40交叉表Blob：5a7d02d5dea74ee4b10a004204ab57c2743cdfe9；G-04终核Blob：d5436ac2877b7cb0882b79e0e5821a295b167f44；G-04子责任Blob：7756ad7e5313e46afefefd227f373beffddf74d7。
+- 六工作面当前main代码Blob：HOME a28b4e31c661875f9a92dc27b41c91678be424b9；EXP d611a60ec371db1a8fff2c6ca7460e8277dc2f93；STUDIO 43c39127cf0bade3b50a5b14d4a8ee36fff40c6d；ADMIN 1118621589fabe1896a39eff5ecc4f9d2b322684；PERSONAL 539f37e8e5fd7145f18b7540eaffad3bc2164945；WATCH 6fde5833854fdfbcc06014b9fc87b286de100e0c；Adapter contract 2c41a65cfed4944e86263bf01a69844c62cf670a；LiveTaskStore 86f33c57da92145fa778c8e575a94edf1e34c817；Host subscription 1e2c63c077afd696c0e83ddf566be2450e13d4fa；unit test a798dc0bd2f30ec91249b4a7df3322723a6bda36。
+- 结论：六工作面V2 Adapter均实现getContext/getAllowedActions/getReturnAnchor/subscribeTaskState；六个subscribeTaskState均接同一LiveTaskStore；Host实际订阅。空allowedActions是授权安全状态，不是缺陷。EXP建议采纳仅形成待确认候选。
+- Studio/Admin注册清理问题继承MOH-001，不重复计数。真实六工作面动态上下文/任务事件浏览器E5未验证；WP唯一主责未证，WP-G4-04仅候选。
+- 交付状态：REVIEWED_NO_CONFIRMED_GAP_WITH_E5_BROWSER_LIMIT_AND_MOH001_INHERITANCE；能力反查累计251/308，详细原件146、继承105，剩余57；下一项MOH-009。
+- 本轮未运行浏览器/CI，未修改代码、测试、合同、数据、权限、部署或STC-06施工。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。

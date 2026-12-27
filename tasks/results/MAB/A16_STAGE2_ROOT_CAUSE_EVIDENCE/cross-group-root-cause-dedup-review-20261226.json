@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 7,
-      "current_detailed": 7,
+      "batch": 8,
+      "current_detailed": 8,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 250,
-      "cumulative_detailed": 145,
+      "cumulative": 251,
+      "cumulative_detailed": 146,
       "cumulative_inherited": 105,
-      "remaining": 58,
-      "precise_scope_or_calibration": 20,
+      "remaining": 57,
+      "precise_scope_or_calibration": 21,
       "retained": []
     },
     "current_crosswalk": {
@@ -37458,9 +37458,138 @@
           }
         ],
         "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_AND_MAPPING_WP_RECONCILIATION; E5_NOT_VERIFIED"
+      },
+      {
+        "order": 251,
+        "capability_id": "MOH-008",
+        "name": "工作面Adapter",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-008-20261226.json",
+        "source_blob_sha": "951b4933112476d2c94a5b401003cde7d377f152",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CURRENT_MAIN_SIX_WORKFACE_ADAPTERS_IMPLEMENT_V2_CONTEXT_RETURN_ANCHOR_AND_SHARED_LIVE_TASK_SUBSCRIPTION; EMPTY_ALLOWED_ACTIONS_ARE_AN_AUTHORIZATION_SAFE_STATE; NO_CURRENT_FUNCTIONAL_DESIGN_OR_ENGINEERING_GAP_CONFIRMED; LIVE_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "NO_CONFIRMED_D1_D3_OR_E1_E4_DEFECT_IN_REVIEWED_ADAPTER_CONTRACT",
+            "E5_REAL_BROWSER_SIX_ADAPTER_DYNAMIC_CONTEXT_AND_TASK_SUBSCRIPTION_JOURNEY_NOT_RUN",
+            "INHERIT_MOH001_ADAPTER_REGISTRATION_CLEANUP_FINDING_WITHOUT_DUPLICATE_ADJUDICATION"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "C-06",
+            "G-05"
+          ]
+        },
+        "current_code_facts": [
+          "All six production adapters implement getContext/getAllowedActions/getReturnAnchor/subscribeTaskState. HOME and EXP register/unregister; PERSONAL and WATCH registerIfAbsent and unregister; STUDIO and ADMIN registerIfAbsent without cleanup, which is inherited MOH-001 and not duplicated here.",
+          "All six subscribeTaskState implementations call subscribeLiveTaskState(listener); Host Provider subscribes to activeAdapter.subscribeTaskState and refreshes context on task-state events.",
+          "The shared LiveTaskStore exports one listener registry and publishes state updates to subscribers; no second task/event source is created.",
+          "All six getAllowedActions currently return []; Admin and Personal are not connected to the relevant authorized domain actions. B3 requires only currently authorized and Runtime-supported actions; empty is the correct safe state, not a defect.",
+          "EXP onSuggestionAdopted only creates a pending candidate requiring user confirmation; it does not directly mutate the stage.",
+          "Unit tests verify V2 interface, registration/unregister, duplicate registration and listener notifications. Their no-op subscribe function is a test double; production adapters are connected to the shared LiveTaskStore.",
+          "No real browser log verifies dynamic focus/project/revision changes and Live Task event subscription across all six workfaces."
+        ],
+        "root_cause_reconciliation": {
+          "design": "Preserve design complete. B3 V1.73 §13.6.1 C-06/G-04/G-05 and MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.3 define six-workface Adapter, current WorkfaceContext, ReturnAnchor, safe empty allowedActions, optional suggestion adoption and shared task subscription.",
+          "engineering": "No new MOH-008-specific E1-E4 gap. Studio/Admin registration cleanup defect remains inherited from MOH-001 and must not be counted twice.",
+          "boundary": "Do not infer executable actions from experience enums; empty allowedActions is not a failure. Demo refs remain explicitly DEMO and Personal empty refs reflect P-02 not connected, not fake Live objects."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-008-S6-01",
+            "type": "E5_REAL_BROWSER_ADAPTER_AND_TASK_SUBSCRIPTION_NOT_VERIFIED",
+            "problem": "Static source confirms all six V2 Adapters and shared LiveTaskStore subscriptions, but no real browser execution verifies dynamic context changes, exact Project/Revision/ReturnAnchor updates and task-event propagation across all six workfaces.",
+            "responsibility": "Verification responsibility under G-04/C-06 and the eventual formal primary WP; current unique WP remains NOT_VERIFIED. WP-G4-04 is a Host/C-06 candidate but no formal WP denominator has been proven to own the entire six-workface Adapter journey.",
+            "acceptance": "Run six-workface browser E2E: dynamic focus/object/project/revision changes refresh getContext; exact TypedRef/ReturnAnchor; task state updates reach one Host through the same LiveTaskStore; empty allowedActions remain safe; EXP suggestion adoption requires user confirmation; Demo refs remain DEMO; Personal no-ref state remains honest. Keep MOH-001 cleanup regression separately."
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "NOT_VERIFIED",
+          "candidate_wps": [
+            "WP-G4-04"
+          ],
+          "status": "NO_SINGLE_FORMAL_WP_PROVEN",
+          "evidence": "G-04 directly owns unique Host and six Adapters; C-06/G-05 are contextual contracts. Existing WP-G4-04 is a candidate, but 40WP longitudinal coverage has not established a single primary for the full six-workface Adapter journey."
+        },
+        "verification_limits": [
+          "No real browser/CI run in this Stage-6 pass; source-level consistency only.",
+          "getAllowedActions remains empty where no current authorized Runtime action exists; do not treat as defect or invent action.",
+          "Studio/Admin registration cleanup is inherited MOH-001 and is not duplicated.",
+          "No code, test, design contract, data, permission, deployment or STC-06 change."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "951b4933112476d2c94a5b401003cde7d377f152"
+          },
+          {
+            "name": "ledger",
+            "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+          },
+          {
+            "name": "home",
+            "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+          },
+          {
+            "name": "exp",
+            "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+          },
+          {
+            "name": "studio",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "name": "admin",
+            "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+          },
+          {
+            "name": "personal",
+            "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+          },
+          {
+            "name": "watch",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          },
+          {
+            "name": "adapter",
+            "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+          },
+          {
+            "name": "liveStore",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "name": "hostContext",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "name": "unit",
+            "blob_sha": "a798dc0bd2f30ec91249b4a7df3322723a6bda36"
+          },
+          {
+            "name": "g4final",
+            "blob_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+          },
+          {
+            "name": "g4sub",
+            "blob_sha": "7756ad7e5313e46afefefd227f373beffddf74d7"
+          },
+          {
+            "name": "wpG404",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          }
+        ],
+        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_E5_BROWSER_LIMIT_AND_MOH001_INHERITANCE"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第251项MOH-008（已反查250/308，剩余58项）。MOH-006确认设计完整、Live Host→M5 Envelope丢失及Brief/Task快照缺失E1/E3；服务端无法重验来源/Revision/rights/purpose/scope；G-04关系注记与当前crosswalk不一致，唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第252项MOH-009（已反查251/308，剩余57项）。MOH-008未确认新设计/工程缺陷；六Adapter V2和共享LiveTaskStore订阅源码一致，空allowedActions为授权安全状态；真实六工作面浏览器E5未验证；Studio/Admin注册清理继承MOH-001，不重复。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第251项MOH-008（已反查250/308，剩余58项）。MOH-006确认设计完整、Live Host→M5 Envelope丢失及Brief/Task快照缺失E1/E3；服务端无法重验来源/Revision/rights/purpose/scope；G-04关系注记与当前crosswalk不一致，唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第252项MOH-009（已反查251/308，剩余57项）。MOH-008未确认新设计/工程缺陷；六Adapter V2和共享LiveTaskStore订阅源码一致，空allowedActions为授权安全状态；真实六工作面浏览器E5未验证；Studio/Admin注册清理继承MOH-001，不重复。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }
