@@ -1,0 +1,118 @@
+{
+  "schema": "mohen.stc06.batch13.home-present-connections-prod-verify.v1",
+  "verifiedAt": "2026-12-27T13:07:27.783Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/ 页面与静态 chunk、/api/works/published）并读数据库计数；不调用 Server Action、不调用 POST/PATCH/DELETE，不造数据。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_wGHFvhcAqtbspbcCem8d8sKDjc64",
+        "url": "mohen-agent-2-0-8mz4kx6sv-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "175b4d387e3fdf79f073517c371fc940ac04b49e"
+      }
+    },
+    {
+      "name": "匿名 GET /api/works/published 200、no-store 且返回合格公开作品（HOM-010 输入源不变）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "no-store",
+        "count": 1,
+        "publishedPointers": 7,
+        "keys": [
+          "works"
+        ]
+      }
+    },
+    {
+      "name": "匿名 GET / 返回 200（公开首页可达，不重定向到登录）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bytes": 13110
+      }
+    },
+    {
+      "name": "QA / 页面 200 且 HOME 客户端包含 HOM-009 pending 声明与既有 Live 诚实空态/错误文案",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 11,
+        "scripts": 11,
+        "missing": []
+      }
+    },
+    {
+      "name": "全程只读：explore_sessions / world_projections / G5 visual_stage / works / 指针 / present_connections 投影计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "exploreSessions": 3,
+          "worldProjections": 21,
+          "g5VisualStage": 0,
+          "works": 22,
+          "publishedPointers": 7,
+          "projectionsWithPresentConnections": 5
+        },
+        "after": {
+          "exploreSessions": 3,
+          "worldProjections": 21,
+          "g5VisualStage": 0,
+          "works": 22,
+          "publishedPointers": 7,
+          "projectionsWithPresentConnections": 5
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "exploreSessions": 3,
+        "worldProjections": 21,
+        "g5VisualStage": 0,
+        "works": 22,
+        "publishedPointers": 7,
+        "projectionsWithPresentConnections": 5
+      },
+      "after": {
+        "exploreSessions": 3,
+        "worldProjections": 21,
+        "g5VisualStage": 0,
+        "works": 22,
+        "publishedPointers": 7,
+        "projectionsWithPresentConnections": 5
+      }
+    },
+    "page": {
+      "status": 200,
+      "scriptSrc": 11,
+      "flightChunks": 11,
+      "scanned": 11
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-13 A18 增量仅 HOM-009 只读投影适配（新增 apps/web/lib/home-present-connections.ts，read-model-bridge 同 run/topic payload.present_connections 解析为 PENDING_G4_PL_QUALIFICATION，home-card 增加有界延展字段与 attachPresentConnections，HomeDiscoveryStage 仅声明待核验、不呈现内容）；HOM-003（G5 Live 逐卡 typed ref@revision/来源/证据/权利）与 HOM-004（Live 知识卡渲染与 WATCH C-02）在既有 read_model 字段不足时继续诚实空态/HOLD；HOM-016 逐专题 READY/EMPTY/ERROR 与原因码、HOM-010 公开作品独立最小元数据卡（listWatchEligible 复用、published_at DESC、works 计数一致）为 2026-12-24 既有实现继承；HOM-005/006/007/008 为 A 线设计补充（不写 B 线代码，D-02 DEFER、不读设备位置、H-18 保持）；HOM-001/002 为第 6 类生产证据 HOLD；生产 G5 visual_stage 当前资格计数见 raw.counts（0），present_connections 非空的投影计数见 raw.counts；未写任何业务行、未调用 Provider。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_wGHFvhcAqtbspbcCem8d8sKDjc64",
+    "url": "mohen-agent-2-0-8mz4kx6sv-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "175b4d387e3fdf79f073517c371fc940ac04b49e"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T13:07:43.257Z"
+}
