@@ -1,0 +1,258 @@
+{
+  "schema": "mohen.stc06.batch07.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T11:07:57.681Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：不写业务数据、不调用 Provider、不触发 D00/生产运行；仅匿名/缺参/409 HOLD 负向探针。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 8521902f 且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_4G8g1mFpR9zQFYrLozUxyMXhsqpL",
+        "url": "mohen-agent-2-0-8xvy8malw-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "8521902f983aa2352e3934111862ee8c3c8023e9"
+      }
+    },
+    {
+      "name": "QA 账户存在自有项目可供只读核验",
+      "pass": true,
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "匿名 POST /api/studio/director-plans → 401 且不返回 plan_id",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "匿名 POST select → 401/403/404 且不返回节拍或 selected",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "project_id 非法 → 400 project_id_invalid 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "project_id_invalid"
+      }
+    },
+    {
+      "name": "缺 brief → 400 brief_required（不进入生成或派发）",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "brief_required"
+      }
+    },
+    {
+      "name": "无 project_id → 409 project_scope_required HOLD（旧无范围入口不可创建方案）",
+      "pass": true,
+      "detail": {
+        "status": 409,
+        "reason": "project_scope_required"
+      }
+    },
+    {
+      "name": "仅 project_id → 409 HOLD external_processing_not_authorized，execution_authorized=false（不派发 Provider、不写方案）",
+      "pass": true,
+      "detail": {
+        "status": 409,
+        "reason": "external_processing_not_authorized",
+        "execution_authorized": false,
+        "missing": [
+          "CURRENT_EXTERNAL_PROCESSING_RIGHTS",
+          "CONTROLLED_PROVIDER_PURPOSE_INPUT_CONTEXT",
+          "AUTHORIZED_SPEND"
+        ]
+      }
+    },
+    {
+      "name": "select which 非法（自有方案）→ 400 which_required（不生成节拍、不写库）",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "which_required"
+      }
+    },
+    {
+      "name": "既有导演方案行保留 finding.limitations 与 research_snapshot_hash（H1 限制与快照可回读）",
+      "pass": true,
+      "detail": {
+        "count": 4,
+        "limitationsType": [
+          "array",
+          "array",
+          "array",
+          "array"
+        ]
+      }
+    },
+    {
+      "name": "生产客户端包包含 D1—D7 同维比较界面（含 UNKNOWN 与旧版自由文本标记）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 10,
+        "scripts": 12
+      }
+    },
+    {
+      "name": "全程只读：director_plans / production_runs / research_tasks 计数与方案最大更新时间前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "directorPlans": 25,
+          "directorPlansUpdated": "2026-12-23 11:17:20.99494+00",
+          "productionRuns": 154,
+          "researchTasks": 76
+        },
+        "after": {
+          "directorPlans": 25,
+          "directorPlansUpdated": "2026-12-23 11:17:20.99494+00",
+          "productionRuns": 154,
+          "researchTasks": 76
+        }
+      }
+    }
+  ],
+  "raw": {
+    "qa_projects": [
+      {
+        "id": "6a0d20bd-d649-4b25-b62a-447ed4cb672b",
+        "project_title": "STC-06 验收测试项目 20261209T03261",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "858b92f1-ccb9-4339-9ef8-830e22bd6b2b",
+        "project_title": "STC-06 验收测试项目 20261209T03305",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "f1748c26-db29-4b14-8e0c-500305b305c1",
+        "project_title": "STC-06 验收测试项目 20261209T03501",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "b2d11fd1-a613-474b-bcdf-c2b7cb63efd6",
+        "project_title": "STC-06 验收测试项目 20261209T03511",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "e050bf5c-595b-4317-978d-481006ad2543",
+        "project_title": "STC-06 验收测试项目 20261209T04041",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "447f98d4-2df5-422f-b28b-d6ae5f780846",
+        "project_title": "STC-06 验收测试项目 20261209T04282",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "71afae0f-3c30-4724-8d1e-4659299f3adb",
+        "project_title": "STC-06 验收测试项目 20261209T04354",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "3b96938a-3f01-44f8-940a-60797fef9cf4",
+        "project_title": "STC-06 D00 验收项目 2026-12-09T06:47:13.486Z",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "a09e2686-83ba-4a51-9ff1-d4d906bc0be5",
+        "project_title": "STC-06 生产链路验收项目 20261209T09372",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "10007de4-ba96-46d6-9f67-beb603399ea1",
+        "project_title": "STC-06 Live 文本链 QA 项目",
+        "lifecycle_status": "ACTIVE"
+      }
+    ],
+    "qa_plans": [
+      {
+        "plan_id": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+        "selected": "A",
+        "a_has_structured_decisions": false,
+        "b_has_structured_decisions": false,
+        "limitations_type": "array",
+        "has_snapshot_hash": true
+      },
+      {
+        "plan_id": "d0210ac4-9cec-4b6b-9d5e-5698cf8b3f66",
+        "selected": "A",
+        "a_has_structured_decisions": false,
+        "b_has_structured_decisions": false,
+        "limitations_type": "array",
+        "has_snapshot_hash": true
+      },
+      {
+        "plan_id": "2d93916e-77a8-48f7-a706-38ce897e10d8",
+        "selected": "A",
+        "a_has_structured_decisions": false,
+        "b_has_structured_decisions": false,
+        "limitations_type": "array",
+        "has_snapshot_hash": true
+      },
+      {
+        "plan_id": "a1750f0f-4224-479b-9a97-10d612d23548",
+        "selected": "A",
+        "a_has_structured_decisions": false,
+        "b_has_structured_decisions": false,
+        "limitations_type": "array",
+        "has_snapshot_hash": true
+      }
+    ],
+    "studio_page": {
+      "status": 200,
+      "scripts": 12
+    },
+    "counts": {
+      "before": {
+        "directorPlans": 25,
+        "directorPlansUpdated": "2026-12-23 11:17:20.99494+00",
+        "productionRuns": 154,
+        "researchTasks": 76
+      },
+      "after": {
+        "directorPlans": 25,
+        "directorPlansUpdated": "2026-12-23 11:17:20.99494+00",
+        "productionRuns": 154,
+        "researchTasks": 76
+      }
+    }
+  },
+  "observations": [
+    {
+      "item": "既有 QA 导演方案为本卡前生成；结构化 D1—D7 由 H2 新提示产生，需经新的受控 Provider 调用才会落库（本卡不新增费用/不触发外发），故生产侧仅核验旧方案仍可读、UI/提示已上线。",
+      "structured_in_existing_rows": false
+    },
+    {
+      "item": "本卡未新增迁移、未新增 schema/引擎；STD-I01—I10 认识工作面读取与 U2 独立回执未在本卡实现，如实保留在回执限制中。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_4G8g1mFpR9zQFYrLozUxyMXhsqpL",
+    "url": "mohen-agent-2-0-8xvy8malw-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "8521902f983aa2352e3934111862ee8c3c8023e9"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T11:08:25.550Z"
+}
