@@ -1,0 +1,226 @@
+{
+  "schema": "mohen.stc06.batch14.exp-evidence-space-invalidation-prod-verify.v1",
+  "verifiedAt": "2026-12-27T12:43:59.219Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/api/explore/search、/api/explore/spatial、/api/explore/spatial/compare、/api/explore/entities|relations|events 的 423、/explore 页面与静态 chunk）并读数据库计数；不调用 POST/PATCH/DELETE，不造材料、会话、失效事件。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_HiqgRfLCrLLFM6gcVgSaRAprep7f",
+        "url": "mohen-agent-2-0-nladhlgoz-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "68c2535f8463b6b73568a1bae903142f4aafa602"
+      }
+    },
+    {
+      "name": "匿名 GET 六个探索只读入口均 401",
+      "pass": true,
+      "detail": {
+        "/api/explore/search?q=%E6%A1%A5": 401,
+        "/api/explore/spatial": 401,
+        "/api/explore/spatial/compare": 401,
+        "/api/explore/entities/<uuid>": 401,
+        "/api/explore/relations/<uuid>": 401,
+        "/api/explore/events/<uuid>": 401
+      }
+    },
+    {
+      "name": "QA GET /api/explore/search → 200 ok、materials 数组、degraded 布尔、no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "materials": 0,
+        "degraded": true,
+        "cacheControl": "no-store"
+      }
+    },
+    {
+      "name": "客户端伪造 consumer/purpose/scope 参数不改变检索结果（参数不参与授权）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "same": true
+      }
+    },
+    {
+      "name": "缺检索词 → 400 query_required",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "query_required"
+      }
+    },
+    {
+      "name": "QA GET /api/explore/spatial → 200 ok、既有响应字段完整、无几何可渲染、private no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "private, no-store, max-age=0",
+        "available": false,
+        "timeline": null,
+        "relations": 0,
+        "visuals": 0,
+        "spatialEvidenceStatus": "NO_SPATIAL_CLAIMS",
+        "claims": 0,
+        "renderableClaims": 0,
+        "coverage": {
+          "entityCount": 0,
+          "relationCount": 0,
+          "storyCount": 0,
+          "timelineEventCount": 0,
+          "visualCount": 0,
+          "degraded": true
+        }
+      }
+    },
+    {
+      "name": "不存在主题仍诚实返回（不静默回退到全局最新投影）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "available": false,
+        "statusField": "NO_SPATIAL_CLAIMS"
+      }
+    },
+    {
+      "name": "QA GET /api/explore/spatial/compare → 200 ok 且响应键集不变（无新增比较/对齐/差分服务）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "available",
+          "coverage",
+          "ok",
+          "timeline"
+        ],
+        "available": false,
+        "timeline": null
+      }
+    },
+    {
+      "name": "QA GET entities/relations/events 详情 → 423 qualified_projection_required",
+      "pass": true,
+      "detail": {
+        "/api/explore/entities/<uuid>": {
+          "status": 423,
+          "reason": "qualified_projection_required"
+        },
+        "/api/explore/relations/<uuid>": {
+          "status": 423,
+          "reason": "qualified_projection_required"
+        },
+        "/api/explore/events/<uuid>": {
+          "status": 423,
+          "reason": "qualified_projection_required"
+        }
+      }
+    },
+    {
+      "name": "/explore 页面 200 且客户端包含 Batch-14 A18 只读视图文案（分组/逐条状态/时间线索/关系边/并置对照）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 12,
+        "scripts": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "全程只读：explore_sessions/invalidation_events/G5 agent 与 visual_stage 资格/依赖边/时间投影/空间主张 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "exploreSessions": 3,
+          "invalidationEvents": 22,
+          "g5AgentOrVisualStage": 0,
+          "dependencyEdges": 964,
+          "pinnedDependencyEdges": 0,
+          "timelineProjections": 9,
+          "historicalSpaceClaims": 0
+        },
+        "after": {
+          "exploreSessions": 3,
+          "invalidationEvents": 22,
+          "g5AgentOrVisualStage": 0,
+          "dependencyEdges": 964,
+          "pinnedDependencyEdges": 0,
+          "timelineProjections": 9,
+          "historicalSpaceClaims": 0
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "exploreSessions": 3,
+        "invalidationEvents": 22,
+        "g5AgentOrVisualStage": 0,
+        "dependencyEdges": 964,
+        "pinnedDependencyEdges": 0,
+        "timelineProjections": 9,
+        "historicalSpaceClaims": 0
+      },
+      "after": {
+        "exploreSessions": 3,
+        "invalidationEvents": 22,
+        "g5AgentOrVisualStage": 0,
+        "dependencyEdges": 964,
+        "pinnedDependencyEdges": 0,
+        "timelineProjections": 9,
+        "historicalSpaceClaims": 0
+      }
+    },
+    "page": {
+      "status": 200,
+      "scriptSrc": 12,
+      "flightChunks": 12,
+      "scanned": 12,
+      "failedChunks": [
+        [
+          "/static/chunks/webpack-5896755ede0cd897.js",
+          404
+        ],
+        [
+          "/static/chunks/91a23b3f-712a30abddb1ae63.js",
+          404
+        ],
+        [
+          "/static/chunks/2261-c75fbc820b437d5c.js",
+          404
+        ],
+        [
+          "/static/chunks/main-app-421cbb3447fcb033.js",
+          404
+        ],
+        [
+          "/static/chunks/1037-8738a9186726e31b.js",
+          404
+        ]
+      ]
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-14 A18 增量仅 FE 只读视图（新 lib/explore-live-views.ts + ExploreWorkbench LIVE 分支），不新增 API/Schema/Migration/写入，不调用 Research Agent/Provider；时间线索复用既有 GET /api/explore/spatial 的 timeline（生产为空 → 页面按「没有时间投影不补造」呈现）；关系边逐边证据状态复用既有 relations 字符串（一律 UNVERIFIED_STRING_EDGE、缺 8 项，详情 423 保留）；检索结果分组与逐条状态复用既有 GET /api/explore/search 的 materials 字段（生产 0 条/degraded 时分组为空、如实留白）；并置对照仅在页面内存、由用户选两侧与维度，两侧口径缺失标 INCOMPARABLE，不新增跨对象比较 API（BE 未准入）；EXP-001/002/003/004/005/007/008/010/012/014/015/018/028/029 按 308 准入为 HOLD/第7类/继承/既有实现（不改码）；EXP-030 的 qualified relation projection 只读服务与 EXP-031 的失效传播闭环/独立 Gate Reviewer 撤销仍为 HOLD，未实证单条失效与其余保持（未触发不计实测）。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_HiqgRfLCrLLFM6gcVgSaRAprep7f",
+    "url": "mohen-agent-2-0-nladhlgoz-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "68c2535f8463b6b73568a1bae903142f4aafa602"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T12:44:29.731Z"
+}
