@@ -1,0 +1,118 @@
+{
+  "schema": "mohen.stc06.batch17.resume-source-readiness-prod-verify.v1",
+  "verifiedAt": "2026-12-27T13:18:08.835Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/api/personal/resume、/personal 页面与静态 chunk）并读数据库计数；不调用 POST/PATCH/DELETE，不创建/恢复 Resume 条目。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy",
+        "url": "mohen-agent-2-0-osx89e2h0-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "4504369ed61bb63f4bc8c9fdc406a9d5dc98c688"
+      }
+    },
+    {
+      "name": "匿名 GET /api/personal/resume → 401",
+      "pass": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "QA GET /api/personal/resume → 200 ok 且条数与数据库真源一致",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "items": 0,
+        "db": 0,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "GET 不存在 Resume 条目 → 4xx 如实拒绝（不返回伪造条目）",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "name": "/personal 页面 200 且客户端包含 P-03-FR3.a 来源未就绪呈现文案（逐条 SOURCE_NOT_READY / 禁用恢复）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 11,
+        "scripts": 11,
+        "missing": []
+      }
+    },
+    {
+      "name": "全程只读：resume_items / watch_sessions / explore_sessions / G5 visual_stage 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "resumeItems": 0,
+          "resumeItemsAll": 17,
+          "watchSessions": 13,
+          "exploreSessions": 3,
+          "g5VisualStage": 0
+        },
+        "after": {
+          "resumeItems": 0,
+          "resumeItemsAll": 17,
+          "watchSessions": 13,
+          "exploreSessions": 3,
+          "g5VisualStage": 0
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "resumeItems": 0,
+        "resumeItemsAll": 17,
+        "watchSessions": 13,
+        "exploreSessions": 3,
+        "g5VisualStage": 0
+      },
+      "after": {
+        "resumeItems": 0,
+        "resumeItemsAll": 17,
+        "watchSessions": 13,
+        "exploreSessions": 3,
+        "g5VisualStage": 0
+      }
+    },
+    "page": {
+      "status": 200,
+      "scriptSrc": 11,
+      "flightChunks": 11,
+      "scanned": 11
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-17 A18 增量仅 FE（apps/web/app/personal/components/LiveRegionPanels.tsx 的 Resume 条目）：逐条按 describeResumeSourceSurface 判定，非就绪来源显示「来源暂不可恢复（SOURCE_NOT_READY） · 索引状态 <原状态>」、恢复按钮 disabled 并改写标签，索引运维动作保留；生产 personal.resume_items 为 0 行，本次只证到接口空列表、随机 ID 4xx 与客户端文案上线，未在生产实造成员条目（需 POST，超出只读验证边界）；PER-009（EXP 适配器）/PER-010（WATCH 适配器 HOLD）/PER-011（Studio 适配器）按 308 准入与门禁保持 SOURCE_NOT_READY；PER-025 第 7 类无新增施工；WAT-019 仅 A 线设计、WAT-017 无 A/B/C 准入、WAT-010 仅 C 线证据路径不重测、XWK-010/XWK-015 仅要求；未新增 API/Schema/Migration/写入，未调用 Provider。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy",
+    "url": "mohen-agent-2-0-osx89e2h0-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "4504369ed61bb63f4bc8c9fdc406a9d5dc98c688"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T13:18:32.267Z"
+}
