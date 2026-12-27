@@ -30853,5 +30853,1021 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第148项STD-003（GL/HOM/EXP/DLG/KNO/WAT/PER 147/308已反查）；核剩余161能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_STD_01": {
+    "date": "2026-12-27",
+    "source_head": "b79c5ef9695fda28a8dc416d26b761ec1fcce9cd",
+    "method": "正式母表148—170行23能力，13当前详细原件按main读取、10继承V1.17 §10.6.10/15逐行回读，现行B3及H1/H2/H3专业原文，逐映射已有责任及具体范围精化；不复测产品。",
+    "summary": {
+      "reviewed": 23,
+      "cumulative": 170,
+      "total": 308,
+      "remaining": 138,
+      "precise_scope_or_calibration": 8,
+      "final_root_cause_count": null
+    },
+    "source_contract": {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "anchors": [
+        "§11.5.11.3 C/D/E",
+        "§11.5.3",
+        "S-01/S-02/S-03/S-04/M5-03"
+      ]
+    },
+    "professional_contract": {
+      "path": "specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md",
+      "blob_sha": "e3a64d198ff9d889ec38b94bbceccc31da84d7f7",
+      "anchors": [
+        "§1 H1 45项",
+        "§2 D1—D7",
+        "§3 H3"
+      ]
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "records": [
+      {
+        "order": 148,
+        "capability_id": "STD-003",
+        "name": "五阶段旅程导航",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-003-20261226.json",
+        "source_blob_sha": "de5b9c24466dfc97470e244bea1894c4c0c05d7f",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "STATIC_FIVE_STAGE_NAV_PRESENT_JOURNEY_NOT_VERIFIED",
+          "root_cause_type": "E_CURRENT_IMPLEMENTATION_OR_NARROW_PRODUCTION_EVIDENCE_BOUNDARY",
+          "D_E": {
+            "design": "B3 §11.5/11.5.11.3、S01；G1 32项核对明确继承无新任务；不另造WP，项目上下文S02依赖。",
+            "engineering": [
+              "Workbench L2588—2624五tab、单tabpanel及stagePinned与activeStage分开；L2630/2961/3351/3555/3922条件面板。Batch05 U0真实局部与Batch08 U2—U4在另一Project；未找到同Project/Root连续五阶段真实回执，U1 L2996局部状态非持久。CI仅规格解析，保持旅程待验。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "KEEP_IMPLEMENTED_NO_NEW_TASK",
+            "direct_formal40_mapping_ids": [
+              "S-01"
+            ],
+            "context_dependency_ids": [
+              "S-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "S01-FINAL-02",
+          "RC-REVIEW-19",
+          "RC-REVIEW-14"
+        ],
+        "adjudication_handoff": "五阶段导航静态存在；U1本地未持久、同Root旅程未证，已实现无新独立WP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 149,
+        "capability_id": "STD-004",
+        "name": "单一中心视觉舞台",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-004-20261226.json",
+        "source_blob_sha": "b743e02f8a0539f1133133f61dee4e37b7e1510a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "SINGLE_CENTRAL_STAGE_AND_GLOBAL_HOST_PRESENT_PARTIAL_RUNTIME",
+          "root_cause_type": "E_CURRENT_IMPLEMENTATION_OR_NARROW_PRODUCTION_EVIDENCE_BOUNDARY",
+          "D_E": {
+            "design": "B3 §11.5强制单舞台、§11.5.11；G1覆盖表明确继承无新任务，S01主责、G04唯一Host支撑。",
+            "engineering": [
+              "Workbench一个主tabpanel且条件stage；额外drawer tabpanel属于按需材料抽屉非第二主舞台；useMohenHost复用，Batch04六面唯一Host、Batch08局部重开生产已有证据。但同一任务全阶段的实际中心舞台/尺寸/辅助技术及真实连续协作未最终验证。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "KEEP_IMPLEMENTED_NO_NEW_TASK",
+            "direct_formal40_mapping_ids": [
+              "S-01"
+            ],
+            "context_dependency_ids": [
+              "G-04"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-01"
+          ],
+          "context": [
+            "G-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-19",
+          "RC-REVIEW-15.a",
+          "RC-REVIEW-15.b"
+        ],
+        "adjudication_handoff": "唯一主舞台/Host已证，抽屉非第二主舞台；尺寸/辅助技术及真实连续动作不外推。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 150,
+        "capability_id": "STD-008",
+        "name": "项目暂停/继续/停止",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-008-20261226.json",
+        "source_blob_sha": "e0e6c5c7212d8a20236ba812baa814ade140a380",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_PAUSE_STOP_RESUME_DEFECT_FIXED_WITH_SAFE_CHECKPOINT_LIMIT",
+          "root_cause_type": "E_CURRENT_IMPLEMENTATION_OR_NARROW_PRODUCTION_EVIDENCE_BOUNDARY",
+          "D_E": {
+            "design": "WP-G1-04 STD008/DLG008正式主项；B3 §11.5.11.3/4/7、S03任务恢复直接、S02 Owner/ACTIVE项目依赖（不是Project生命周期主责）。",
+            "engineering": [
+              "Workbench L1770—1799、L3096—3120仅hold安全检查点可暂停/停止，真实POST、失败对账；Batch01 R2生产10/10含PAUSED幂等、同task一次恢复done（原预算4/16）、再试409，原Batch01 STOP/终态拒绝、Reconcile证据。仍不把安全检查点STOP当强制中断运行中Provider；整Project/D00—05恢复及当前UI逐动作未重验。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G1-04",
+            "direct_formal40_mapping_ids": [
+              "S-03"
+            ],
+            "context_dependency_ids": [
+              "S-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-04-S6-01",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b"
+        ],
+        "adjudication_handoff": "安全检查点停止暂停继续已有窄证，不等Provider强制中断或任意阶段同Root恢复。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 151,
+        "capability_id": "STD-I01",
+        "name": "当前认识总览",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I01-20261226.json",
+        "source_blob_sha": "8d5980f5605a966a3e30fbc87123317b29797320",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "E_LIVE_CLAIM_READ_SCOPE_AND_RECOGNITION_OVERVIEW_UNCONNECTED",
+          "root_cause_type": "E_CURRENT_IMPLEMENTATION_OR_NARROW_PRODUCTION_EVIDENCE_BOUNDARY",
+          "D_E": {
+            "design": "WP-G1-09正式I01/I05/I09，B3 §11.5.4/11.5.11.3、S03/M503；Claim读取须Owner/Project/Task范围，Gate读权限不等于Studio。",
+            "engineering": [
+              "Workbench L3373—3421仅delegation.materials、UNKNOWN、gaps且明示Claim图NOT_CONNECTED；studio-research-read不读ClaimRevision与links。Batch07 D03/G3、D04/G4独立PASS，但L3/L4项目候选0、app_runtime无Claim读取权限。不得以D门或A/B导演选择代替认识概览。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G1-09",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-01",
+          "WP-G1-09-S6-02"
+        ],
+        "adjudication_handoff": "项目内受权精确Claim/Evidence读及真实概览未接，Gate PASS不替代用户读。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 152,
+        "capability_id": "STD-I02",
+        "name": "历史事实与解释区分",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I02-20261226.json",
+        "source_blob_sha": "2fb66c0155dc7eb84469365965f896bdb5da873e",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_FACT_INTERPRETATION_PRESENTATION_PARTIAL",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.4/11.5.11.3、MHKA03、KALC；G1 32项与WP-G1-09正式分母未列I02；共享Claim依据可复用但精确施工责任未核，不以邻项替代。",
+            "engineering": [
+              "Workbench L3382—3407材料snippet全UNKNOWN，关系类别与来源纪年，非版本化事实/解释图。Batch07 D03 claim UNASSESSED与D04 candidate解释明确分离且有反例，不代表Studio逐条读取；L3/L4候选0、无AppRuntime Claim读权。保持设计到任务承接缺口、前端链工程缺口分别登记。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-01",
+          "WP-G1-09-S6-02",
+          "KNO-013-S6-01"
+        ],
+        "adjudication_handoff": "B3认识状态逻辑已明确；Studio事实/解释/推测/未知分层呈现和保存需独立验收，原WP责任索引未定而非全局认识设计缺失。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 153,
+        "capability_id": "STD-I03",
+        "name": "关系与变化梳理",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I03-20261226.json",
+        "source_blob_sha": "33ce95191e159cd6db653974ce3e7964ae1198ac",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_RELATION_AND_CHANGE_RECOGNITION_UNCONNECTED",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.4及KALC；G1 32/WP-G1-09分母未列I03；专业World/Relation与证据模型存在但独立施工责任未核。",
+            "engineering": [
+              "Workbench认识阶段材料类别非实体关系网络、变化序列；evidence-bridge可精确Claim链接，Batch07仅一项D03 Change/Claim/support陈述、相关relation helper不是Studio使用链；未证Studio项目关系与变化图、用户回查和保存。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "X-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-01",
+          "WP-G1-09-S6-02",
+          "KNO-015-S6-01",
+          "KNO-016-S6-01"
+        ],
+        "adjudication_handoff": "关系及变化对象的项目内图/序列、逐边与原件回查独立于领域生产和EXP投影；施工责任未明。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 154,
+        "capability_id": "STD-I04",
+        "name": "时空演变分析",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I04-20261226.json",
+        "source_blob_sha": "78509b828673974dbf49d8b83848b865c669cb1c",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_SPATIOTEMPORAL_ANALYSIS_UNCONNECTED",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.4/11.5.11.3；与专业时空证据/EXP切片不同，G1 32/WP-G1-09未列I04，独立责任待核。",
+            "engineering": [
+              "Workbench认识阶段只呈材料纪年及A/B取向，未接时间轴、跨地/同时代比较；EXP空间视图、历史空间Repo不等价Studio分析；Batch07 L3/L4项目候选0，未证同一项目时空分析与版本保存。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "X-04"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "X-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-01",
+          "WP-G1-09-S6-02",
+          "KNO-017-S6-01"
+        ],
+        "adjudication_handoff": "项目内时空分析与跨地/同期比较、版本回执不由EXP独立面或材料纪年代替；责任待定。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 155,
+        "capability_id": "STD-I05",
+        "name": "多种解释比较",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I05-20261226.json",
+        "source_blob_sha": "9730bdac9816e3ba41c3250130519f5296bb450e",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "E_HISTORICAL_ALTERNATIVE_INTERPRETATION_COMPARISON_NOT_CONNECTED",
+          "root_cause_type": "E_CURRENT_IMPLEMENTATION_OR_NARROW_PRODUCTION_EVIDENCE_BOUNDARY",
+          "D_E": {
+            "design": "WP-G1-09正式I05，B3 §11.5.4/11.5.11.3；真实ClaimRevision与Evidence比较，区别WP-G1-02导演计划；不得虚构第二解释。",
+            "engineering": [
+              "Workbench L3489—3530同字段A/B为导演方案；Batch07真实同snapshot A/B及D04一项有界解释、缺证/反例，非两个可比较历史解释。Studio Claim读取未接、无逐解释证据矩阵/正向用户比较，不能把U2导演采纳充当认识选择。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G1-09",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-03",
+          "WP-G1-09-S6-01",
+          "KNO-012-S6-01"
+        ],
+        "adjudication_handoff": "比较历史解释与反证、证据边界，不等导演A/B；不得造第二解释。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 156,
+        "capability_id": "STD-I06",
+        "name": "五母题认知线索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I06-20261226.json",
+        "source_blob_sha": "d8335e0c60350d60cd05dc016686d64cad6ec690",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_H1_MOTIF_CHECK_EXECUTION_PARTIAL",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.11.3/4、H1合同五母题每母题9检查；WP-G1-02仅STD-C01/C02/C03、WP-G1-09仅I01/I05/I09，I06独立施工承接待核。",
+            "engineering": [
+              "Workbench H1 finding及方案motif字段有；Batch07 H1识别M4和4 limitations，不能证明45项检查结构化执行或母题逐证据动态回查；M503-01确认H1Finding字段不含完整45项执行结构，保留专业支撑而不冒充全过程。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "M5-03-finding-1.a",
+          "WP-G1-02-S6-01"
+        ],
+        "adjudication_handoff": "H1专业合同定义45检查完整，历史M4识别和限制不是结构化逐项执行；独立认识阶段WP责任待定。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 157,
+        "capability_id": "STD-I07",
+        "name": "当下生活联系",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I07-20261226.json",
+        "source_blob_sha": "a6d13252f76d3b4c8b5f26a0946660ff5dee0026",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_PRESENT_DAY_CONNECTION_NOT_CONNECTED",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.4/11.5.11.3及D04/L4、五母题专业合同；G1 32/WP-G1-09没有I07独立范围，正式施工承接未核。",
+            "engineering": [
+              "当前Workbench材料/纪年及A/B没有证据化今日关联操作链；research.ts可处理今日联系线索，但无证据证明当代观察和历史对象的精确关联被保存/读取。Batch07 D04为有界解释且项目humanistic_insight候选0，不能凭人文文本或旅游建议替代正式回执。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "DLG-005-S6-01",
+          "RC-REVIEW-35"
+        ],
+        "adjudication_handoff": "当下生活联系需项目内今日观察与历史对象精确关联；G4-PL或旅游建议不替代认识结果。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 158,
+        "capability_id": "STD-I08",
+        "name": "未决问题与不确定性",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I08-20261226.json",
+        "source_blob_sha": "31a9409d1aed0e29f2184784ab680e7b21c39b43",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_QUESTION_LIFECYCLE_PARTIAL",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.4/11.5.11.3；WP-G1-06 STD-R14研究缺口与WP-G1-09认识概览相关但I08不在正式分母，不能自动继承。",
+            "engineering": [
+              "Workbench L3409—3421显示缺口/争议及无反证不代表不存在；真实A16阶段1的research_gap_opened和Batch07 D04 missing_evidence有历史证据；未证逐OpenQuestion对象、责任/处理状态/版本/关闭条件和补证后重评的用户闭环。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "X-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "WP-G1-06-S6-02"
+        ],
+        "adjudication_handoff": "研究Gap与认识OpenQuestion独立生命周期、证据重评与用户可见状态；保留责任索引未证。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 159,
+        "capability_id": "STD-I10",
+        "name": "认识成果与证据回查",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-I10-20261226.json",
+        "source_blob_sha": "dbd23b7d281845673aeb260221144fe19e9972bc",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_SCOPE_TRACE_GAP_E_RECOGNITION_EVIDENCE_BACKLINK_NOT_CONNECTED",
+          "root_cause_type": "D_IMPLEMENTATION_RESPONSIBILITY_TRACE_GAP; E_USER_FACING_CHAIN_PARTIAL_OR_NOT_CONNECTED",
+          "D_E": {
+            "design": "策略表第5类，B3 §11.5.4—5/11.5.11.3，KALC；WP-G1-07 Asset浏览和WP-G1-09 Claim概览为共享支撑，不见I10正式独立施工范围。",
+            "engineering": [
+              "evidence-bridge底层精确修订证据绑定；Workbench L3393—3421仅材料来源及UNKNOWN，Claim图明示未接；Batch07 D03/D04回查和H3事实编号别名精确字符串正向，非从用户认识结论点击至SourceVersion/Original的权限化回查；不能拿四章字符串当TypedRef@Revision。"
+            ],
+            "disposition": "Preserve existing HOLD/DEFER; no engineering change, no unapproved WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "S-03",
+              "M5-03"
+            ],
+            "context_dependency_ids": [
+              "M5-01",
+              "X-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/04/05/07/08 and A16 prior production evidence per item, no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-03"
+          ],
+          "context": [
+            "M5-01",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-01",
+          "WP-G1-07-S6-02"
+        ],
+        "adjudication_handoff": "用户从认识结论反查Claim/Evidence/SourceRevision/原件定位及权利，底层链接不代替使用链；共享读能力不重复实现。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 160,
+        "capability_id": "STD-C02",
+        "name": "导演方案比较",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C02 导演方案比较 | B3-CL-STUDIO-001、§5.2、S-04 | StudioWorkbench并列A/B，支持预览、选择、返回补证；两方案分别持久化于DirectorPlan | 比较仍主要展示angle/points/motif/cover/directorDecisions，缺目标受众、证据边界、成本/约束、风险、独立评分、差异解释和比较意见/快照历史。**A线比较验收定义部分覆盖；B线比较视图和决策留痕不足。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "M5-03-finding-1.b",
+          "WP-G1-02-S6-01",
+          "S04-F01"
+        ],
+        "adjudication_handoff": "B3已明确同字段A/B、角度/主线/取舍/风险/证据与选择留痕；H2 D7定义优势代价风险，旧泛比较设计缺应缩小。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C02-S6-01",
+            "type": "E1/E3及D3候选",
+            "problem": "现行B3 §11.5.11.3 C与H2 D7已经明确比较核心义务；当前仅angle/points/motif/cover/decisions，已规定风险/证据/实际差别及未选记录缺；独立评分、比较意见快照/具体字段是否为强制义务须定点核合同，不擅自增设计要求。",
+            "responsibility": "WP-G1-02导演计划与比较；Studio S-04绑定",
+            "acceptance": "同Project/Root/snapshot的两种真实有差别方案，呈现优势代价风险、证据/受众/已定义约束，保留选择及未选，不要求无批准评分体系。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 161,
+        "capability_id": "STD-C03",
+        "name": "H2导演判断",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C03 H2导演判断 | B3-CL-STUDIO-001、§6.1 S-04 | H2生成提示含D1—D7取舍要求，但当前plan结构主要以2—3条directorDecisions字符串承载；validPlan只做结构校验 | 七类导演判断没有独立字段、逐项证据、完整性/冲突校验和Owner可审查历史。**A线结构化判断合同仍不充分；B线数据/FE呈现不足。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04",
+            "M5-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "M5-03-finding-1.b",
+          "WP-G1-02-S6-01"
+        ],
+        "adjudication_handoff": "H2七项专业定义已生效，缺结构化字段、逐项执行/证据与Owner回读，不重复专业方法设计。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C03-S6-01",
+            "type": "D3/E3校准",
+            "problem": "H1_H2_H3合同§2 D1—D7完整定义；B3 §3.5 M5-03明确接线，但机械字段/完整性冲突校验和历史回执仍须核具体物理承载，现有2—3字符串不能证明执行。",
+            "responsibility": "G1-02导演生产及M5-03专业接口；Studio用户审查",
+            "acceptance": "保留专业七项定义，定点明确字段/适用与不适用、证据/限制、Owner可审查历史，已定义义务工程整改；不增加Gate。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 162,
+        "capability_id": "STD-C05",
+        "name": "视觉叙事舞台",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C05 视觉叙事舞台 | B3-CL-STUDIO-001、B3-CL-ACC-001、§5.2 | Studio有首屏预览、节拍、故事结构、画面风格、旁白和音乐面板；主预览主要呈现首个Beat文字/画面描述 | 当前是文字/面板型创作工作区，不是完整多镜头、地图、原件、时空变化和互动状态编排的视觉舞台。真实媒体生成/外部Provider受权利和专项边界限制。**B线体验实现差距；不把3D或外部媒体生成当作本次必需前置。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04",
+            "M5-03"
+          ],
+          "context": [
+            "G-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-10-S6-IND-04",
+          "M5-03-finding-3.a",
+          "M5-03-finding-3.b"
+        ],
+        "adjudication_handoff": "逐Beat视觉与媒资/证据还原缺；首Beat文字/面板非完整视觉舞台，不要求3D或未授权生成。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 163,
+        "capability_id": "STD-C08",
+        "name": "局部定向修改",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C08 局部定向修改 | B3-CL-STUDIO-001、§5.2、S-04 | rewrite-beat Route接受beat_diff结构化patch和expected_revision_no并执行CAS；Studio当前主要提供整段正文编辑保存 | Route注释称自然语言改稿，但实际输入是结构化patch；缺选区、自然语言意图解析、目标定位、局部预览、采纳/拒绝和理由留痕。Batch-08 Revision 16证明一次局部patch路径运行。**B线入口/意图处理和审阅闭环不足。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "S04-F03.a",
+          "S04-F03.b",
+          "S04-F02.a"
+        ],
+        "adjudication_handoff": "结构化patch/CAS局部正证，缺用户选区、自然语言意图到目标、预览、采纳/拒绝。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C08-S6-01",
+            "type": "E1/E3",
+            "problem": "B3 §11.5.11.3 D明确选段、局部重写、选中单元编辑、回认识判别；历史rewrite-beat仅结构patch不能替代用户指令解析与定位、局部预览和合法复核/采纳。",
+            "responsibility": "Studio创作编辑与S-04 WorkRevision既有服务；具体WP索引须与正式范围核定，不新增WP",
+            "acceptance": "选定精确Beat/Revision，明示意图/变更影响、保留旧版和未保存草稿、CAS，事实变化回认识；与C10决策记录分责。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 164,
+        "capability_id": "STD-C10",
+        "name": "修改方案采纳或拒绝",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C10 修改方案采纳或拒绝 | B3-CL-STUDIO-001、§5.2、S-04 | rewrite-decisions Route：accept仅返回\\`kept:true\\`；reject调用forkWorkRevision生成新草稿；Batch-08证明Fork恢复路径 | 没有独立采纳决策记录；缺暂缓、调整、理由、提案/目标Revision关联和决策历史。**B线决策生命周期不完整；不能把accept无状态回执称为完整用户决策留痕。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-02-S6-02",
+          "S04-F03.b"
+        ],
+        "adjudication_handoff": "accept kept:true不是决策历史；拒绝fork正证不覆盖完整修改提案生命周期。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C10-S6-01",
+            "type": "E3/D3候选",
+            "problem": "对精确提案/目标Revision的采纳决定、拒绝与历史回读差额；现批准的明确确认、不可变版本与返回路径应工程落地。暂缓/调整/理由字段及具体决策真源是否有施工合同须核，不能私造。",
+            "responsibility": "Studio创作决策及WorkRevision服务；正式WP精确范围待核",
+            "acceptance": "同proposal/target精确版本，采纳/拒绝结果、合法Fork与状态回读，按既有合同记录；无批准不增表或派新WP。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 165,
+        "capability_id": "STD-C12",
+        "name": "版本比较",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C12 版本比较 | B3-CL-STUDIO-001、B3-CL-ACC-001、§11.5.11.3 | 历史Revision读取、正文新增/删除行diff存在；Revision历史保留 | 比较仍以bodyText为主，缺Beat结构、DirectorPlan、素材/权利、证据依赖、SourceVersion和发布影响的多维差异。**A线多维比较范围部分覆盖；B线比较服务/FE呈现不完整。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "WP-G1-08-S6-IND-03",
+          "S04-F03.a"
+        ],
+        "adjudication_handoff": "历史Revision GET已有，基础正文diff不等多维版本比较。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-C12-S6-01",
+            "type": "D3/E1候选",
+            "problem": "B3 §11.5.11.3 D/组件职责、S-04已明确两精确Revision比较及引用信息；旧缺基本设计不成立。结构/Beat/DirectorPlan、证据与素材/权利、发布影响的具体比较粒度和影响输出须核；基础diff不能满足已明确的版本比较职责。与C09修改差异同源仅一责任簇，后续逐项归并。",
+            "responsibility": "Studio WorkRevision编辑/比较及G1-08现有唯一正文，专业权利/依赖协同；不自动扩大WP",
+            "acceptance": "两版本精确ID/父版、变更与未变、依附证据/权利和发布影响，已批准义务先补，缺粒度定义单列A线。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 166,
+        "capability_id": "STD-C14",
+        "name": "作品与研究资产分离",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.10",
+        "original": {
+          "source_row": "| STD-C14 作品与研究资产分离 | B3-CL-STUDIO-001、B3-CL-ACC-001、§6.1 S-03/S-04 | publication.work_revisions是唯一作品正文；studio.work_revisions为资格/发布封套；/api/studio/assets支持项目范围资产列表、Revision、引用报告、UseEvents和保存；Studio资产抽屉明确尚未接入完整列表投影 | 数据模型和API已分离研究资产与作品正文，不应判为双正文或模型不存在；缺前端资产抽屉、完整跨对象引用呈现及资产权利/消费资格说明。**数据层分离已实现；B线FE投影和用户可审查体验未完成。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "S-04"
+          ],
+          "context": [
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-20",
+          "WP-G1-07-S6-03"
+        ],
+        "adjudication_handoff": "对象模型分开却Admin/WATCH实际读取封套正文，不能用模型分离当全系统已分离。资产抽屉和引用/资格单独核。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 167,
+        "capability_id": "STD-D02",
+        "name": "阻断原因说明",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D02 阻断原因解释 | B3-CL-PDW-001、§3.3、§3.8 | API会返回具体HOLD/权限/版本/资格错误；Studio对部分本地预检有提示，但服务端异常仍有通用submission_unavailable等映射 | 服务端细粒度原因未全部映射为面向用户的可操作解释、补证入口和重试条件。**B线错误解释与恢复体验不完整。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "M5-01",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-11"
+        ],
+        "adjudication_handoff": "服务端有细粒度原因，但通用submission_unavailable使Studio不能指导补齐。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-D02-S6-01",
+            "type": "E1",
+            "problem": "B3 §11.5.11.3 E明确逐项PASS/HOLD/UNKNOWN原因、补齐阶段和失败保留；历史通用错误未映射具体可操作原因、必要重验及重试条件。",
+            "responsibility": "Studio交付面与既有Submission服务错误映射；精确WP范围待核",
+            "acceptance": "同精确Revision返回机器原因/可操作解释、指向对应补证阶段、未知不报成功、HOLD不可前端解除。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 168,
+        "capability_id": "STD-D03",
+        "name": "交付版本选择",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D03 交付版本选择 | B3-CL-STUDIO-001、§11.5.11.3 | Submission API接受精确revision_id并验证属于该Work；Studio主要提交当前修订，没有可核实的历史Revision选择/差异预览入口 | 后端精确Revision合同存在，前端没有完整的版本选择、冻结内容确认和历史版本交付体验。**B线FE缺口；不得把服务端接受revision_id等同用户可选择。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "W-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-11",
+          "WP-G1-08-S6-IND-03"
+        ],
+        "adjudication_handoff": "后端精确revision_id可接受不等用户能选版、预览、冻结确认。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-D03-S6-01",
+            "type": "E1",
+            "problem": "B3 §11.5.11.3 E已规定用户选定精确WorkRevision、身份预览、U4针对精确版授权；当前仅当前版，历史选择/差异预览尚欠。非缺全部设计，但旧版提交须遵从禁止陈旧/资格重验规则。",
+            "responsibility": "Studio交付版本选择及G1-08历史读取，Submission精确版校验",
+            "acceptance": "合法可提交精确Revision显式选择和冻结预览，旧/过期/不可提交版拒绝并显示原因，不绕过CAS/Gate。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 169,
+        "capability_id": "STD-D05",
+        "name": "返工与补改",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.15",
+        "original": {
+          "source_row": "| STD-D05 退回修改与补正 | B3-CL-STUDIO-001、§3.4、§11.6.3 | Admin正式Reviewer支持CHANGES_REQUESTED、notes、幂等决策和重新提交；Batch-09生产回执验证退回、理由留痕、重新审核及禁止自审 | Admin端退回决策已有真实生产证据；Studio端尚未把退回理由、目标Revision、逐项补正任务和重新提交状态组成连续创作者工作流。**Admin决策已建成，Studio补正闭环未完成。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-11",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "Admin退回决定正证不代表Studio创作者补正闭环。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "STD-D05-S6-01",
+            "type": "E1/E3",
+            "problem": "B3交付返回创作/补证路径与Admin CHANGES_REQUESTED正式决策已具；Studio缺目标Revision、退回理由、补正事项、重提状态的连续消费。逐项补正任务的机器合同如无需核，不能私建任务。",
+            "responsibility": "Studio交付与Admin治理回执消费，G1G2-02共享发布链",
+            "acceptance": "同Work精确被退回Revision/快照/Decision、理由、合法新Revision或补证及重提回执，保留旧决定和版本、不覆盖、不解Gate。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 170,
+        "capability_id": "STD-R05",
+        "name": "内外Agent协作",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R05-20261226.json",
+        "source_blob_sha": "68adfb88e700f93ab99675e8da729a97048d984b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "E_LOCAL_ONLY_CONSTRAINT_NOT_ENFORCED_ALL_CALLS_AND_PROVIDER_CONTROL_PARTIAL",
+          "root_cause_type": "D_IMPLEMENTATION_SCOPE_TRACE_UNVERIFIED; E_RELATED_IMPLEMENTATION_FINDINGS",
+          "D_E": {
+            "design": "M5-02专业双主体合同、S03任务与G05回执为依赖；策略第5类，G1 32项范围未列R05、WP精确承接待核，不能用WP-G1-02导演或WP-G4-04 Host包替代研究协作。",
+            "engineering": [
+              "research.ts L284直接llm-understand、L369 llm-polish未受local_only条件；L348已限制外部发现，纠正M502-02旧称字段完全未读取，但根因仍成立。Batch05 local_only Brief实际llm-understand reserve/settle成本1且预算HOLD；Batch07外部Provider获显式Delegation后H1/H2/H3局部真实协作、来源权利守门。M502-03/07/08/09对账语义、并发原子预占、同Root恢复及用户控制尚未闭合，必须分别处理。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no engineering change or new WP."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNVERIFIED_CLASS5_WP_SCOPE",
+            "direct_formal40_mapping_ids": [
+              "M5-02"
+            ],
+            "context_dependency_ids": [
+              "S-03",
+              "G-05"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch01/05/06/07/08/12/18 and prior A16 evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-02"
+          ],
+          "context": [
+            "S-03",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-39.a",
+          "RC-REVIEW-39.b",
+          "RC-REVIEW-40.a",
+          "RC-REVIEW-40.b"
+        ],
+        "adjudication_handoff": "local_only发现已守门、understand/polish漏守门；成本/失败settle/并发预占分责，动态授权历史不等所有Provider可用，R05 WP索引待定。",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第171项STD-C01（GL/HOM/EXP/DLG/KNO/WAT/PER及STD首批170/308已反查）；核剩余138能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
