@@ -1,6 +1,6 @@
 # STC-06｜MAB 一次性交付总包与本地唯一执行入口
 
-Owner另行启动后，按[AGENTS §2](../../../../AGENTS.md)、[工作协议 §6](../../../implementation/MAB/OWNER_WORKING_AGREEMENT.md)、[PLAN §3.4](../../../implementation/MAB/PLAN.md)、[执行协议 §5](../../../implementation/MAB/TASK_EXECUTION_PROTOCOL.md)执行。仅首次按 [Batch-00](Batch-00.md) 保护并同步差异。查 [CURRENT](../../../../CURRENT.md) 取唯一断点，先核 [能力快照](../../../../CAPABILITY_STATUS.md) 与本地增量。后续只开当前卡、直接条款、代码与必要回执。按ID查[原有索引](Sources.md)；A18后，原308策略表`a18_*`现行字段和19原业务卡各40WP末节“ A18 WP-… 定点工程依据”是最新审计归位的工程输入。只有正式交接且本地启动后才执行，保留原准入、原唯一顺序。[整改记录](REMEDIATION.md)仅用于追溯。
+Owner另行启动后，按[AGENTS §2](../../../../AGENTS.md)、[工作协议 §6](../../../implementation/MAB/OWNER_WORKING_AGREEMENT.md)、[PLAN §3.4](../../../implementation/MAB/PLAN.md)、[执行协议 §5](../../../implementation/MAB/TASK_EXECUTION_PROTOCOL.md)执行。仅首次按 [Batch-00](Batch-00.md) 保护并同步差异。查 [CURRENT](../../../../CURRENT.md) 取唯一断点，先核 [能力快照](../../../../CAPABILITY_STATUS.md) 与本地增量。后续只开当前卡、直接条款、代码与必要回执。按ID查[原有索引](Sources.md)；A18后，原308策略表`a18_*`现行字段和19原业务卡各40WP末节“ A18 WP-… 定点工程依据”是最新审计归位的工程输入。A18 V1.277终结技术准出后，唯一接收入口为[ENGINEERING_HANDOFF_CURRENT](../../../implementation/MAB/ENGINEERING_HANDOFF_CURRENT.md)。实际本机未同步；Owner正式启动后仅一次Batch-00差异同步，再从最早受影响Batch-01核差，保留原准入、原顺序，不重做已验证无变化的动作。[整改记录](REMEDIATION.md)仅用于追溯。
 
 ## 唯一Batch施工顺序与当前卡规则
 
