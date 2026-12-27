@@ -1,0 +1,203 @@
+{
+  "schema": "mohen.stc06.batch04.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T10:06:26.198Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "API-021/API-064/私有缓存头生产实测；仅创建 1 条 QA 测试会话并在 finally 清理，其它业务数据零写入。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 82c78b64 且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_8zHXF9ukdD4UrGFe9XRqMmsc6d7P",
+        "url": "mohen-agent-2-0-k7xejt8z7-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "82c78b6433e1a2ccf71de381540f77edcdd7e267"
+      }
+    },
+    {
+      "name": "API-021 无文章 → 404 article_not_found（不再 200/available:false）",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "body": {
+          "ok": false,
+          "article_id": "stc06-no-such-article-20261227",
+          "available": false,
+          "reason": "article_not_found"
+        }
+      }
+    },
+    {
+      "name": "API-021 超长 ID（201 字符）→ 400 invalid_article_id",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "ok": false,
+          "reason": "invalid_article_id"
+        }
+      }
+    },
+    {
+      "name": "API-064 未登录 → 401 login_required",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "ok": false,
+          "reason": "login_required"
+        }
+      }
+    },
+    {
+      "name": "API-064 非法输入（标题超 120）→ 400 invalid_title",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_title"
+      }
+    },
+    {
+      "name": "API-064 非法输入（消息超 200 条）→ 400 invalid_messages",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_messages"
+      }
+    },
+    {
+      "name": "API-064 非法输入（非法角色 system）→ 400 invalid_messages",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_messages"
+      }
+    },
+    {
+      "name": "API-064 非法输入（单条内容超 10000）→ 400 invalid_messages",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_messages"
+      }
+    },
+    {
+      "name": "API-064 非法输入（消息非数组）→ 400 invalid_messages",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_messages"
+      }
+    },
+    {
+      "name": "API-064 合法请求 → 201 且返回 conversation_id",
+      "pass": true,
+      "detail": {
+        "status": 201,
+        "body": {
+          "ok": true,
+          "conversation_id": "9c1ffb20-8f20-4415-b0c5-8cf6c0f0edb6"
+        }
+      }
+    },
+    {
+      "name": "API-064 落库 Owner 为可信会话主体（忽略请求体 owner=PEER）且标题/消息正确",
+      "pass": true,
+      "detail": {
+        "owner": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+        "title": "STC06-B04-A18 生产契约核验",
+        "msgs": 2
+      }
+    },
+    {
+      "name": "production GET 匿名 → 401 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "production GET 异主 PEER → 403 forbidden 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "production GET Owner QA → 200 且 private, no-store，resume_from_stage=null 语义保持",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "private, no-store",
+        "resume_from_stage": null
+      }
+    },
+    {
+      "name": "测试会话已清理（0 残留）",
+      "pass": true,
+      "detail": {
+        "deleted": "9c1ffb20-8f20-4415-b0c5-8cf6c0f0edb6",
+        "remaining": 0
+      }
+    }
+  ],
+  "raw": {
+    "help_articles_count_before": 0,
+    "invalid_cases": [
+      {
+        "label": "标题超 120",
+        "status": 400,
+        "reason": "invalid_title"
+      },
+      {
+        "label": "消息超 200 条",
+        "status": 400,
+        "reason": "invalid_messages"
+      },
+      {
+        "label": "非法角色 system",
+        "status": 400,
+        "reason": "invalid_messages"
+      },
+      {
+        "label": "单条内容超 10000",
+        "status": 400,
+        "reason": "invalid_messages"
+      },
+      {
+        "label": "消息非数组",
+        "status": 400,
+        "reason": "invalid_messages"
+      }
+    ],
+    "qa_conversations_after": 0
+  },
+  "deployment": {
+    "id": "dpl_8zHXF9ukdD4UrGFe9XRqMmsc6d7P",
+    "url": "mohen-agent-2-0-k7xejt8z7-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "82c78b6433e1a2ccf71de381540f77edcdd7e267"
+  },
+  "observations": [
+    {
+      "item": "public.help_articles 生产 0 行：API-021 命中 200 分支无真实文章可测（仅单测覆盖），不向生产插入文章",
+      "rows": 0
+    }
+  ],
+  "cleanup": {
+    "deleted": "9c1ffb20-8f20-4415-b0c5-8cf6c0f0edb6",
+    "remaining": 0
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T10:06:46.407Z"
+}
