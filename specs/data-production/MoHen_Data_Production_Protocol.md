@@ -436,6 +436,10 @@ S01全局配准、S02局部配准、S03锚点关联、S04空间重建、S05原�
 
 **机器状态交接顺序**：前阶段持久候选+实际ExecutionReceipt→独立Gate决定→目标服务核准入ELIGIBLE（不是额外PASS）→创建或领取具名下一阶段单一授权/attempt→真实输入读取并校验同一manifest和资格快照→该阶段保存可追溯产物与Receipt并读回→独立Gate。当前studio-production实际是每次单阶段D00或显式D01—D05 resume（各阶段独立Grant）；不得仅因“全六阶段”把范围改为全程无授权自动派发。现行Registry环境门及D00审批/同Run scope/digest、W1 lease保持。在现有Service/受控DB函数按当前版本绑定，在已有ResearchEvent/Checkpoint/专业运行与Gate记录保存交接引用及原因；无候选/资格/消费确认不得把下一阶段“已进入/成功”写入前端。传统Stage代码/物理对象只能通过当前architecture_generation和exact refs查询；历史未归属记录隔离保留，不猜修。失败按§11.8.2、已授权WP-G1-04和W1租约/对账：已知未提交可重试相同键；未知副作用先查真实Run/receipt/Gate与账本，无明确结算不重放；阶段拥有独立失败和回退，局部合法独立分支可继续，受影响依赖按版本精确重开。后续真实工程必须取得同Project/Root逐边读回链，错误Project/Run/hash/Locator/consumer/过期实际授权、撤权或无独立G以及不具开工许可的负例全部拒绝；不把历史单点证据拼成全链。
 
+### 11.8.5｜W/A/P方法与实际Registry机器承接
+
+D03/D04/D05逐方法具体输入、输出、执行版本及回执唯一增量见AGENT_PRO KAD6.3；六类型及具名publication_action/profile映射、控制传播按P5契约§9.6—9.7。复用三个stage job，不把N01—N06未证番号擅设可运行适配器；D05 P08单独控制，不以同job方法列表全开；实际P02窄分支的finding/G4必要及解释payload不作为事实目标合同。真实Registry/执行绑定/M0、授权和独立资格仍分别核。不修改机器文件、部署或生产。
+
 ### 11.9｜与外部AI、墨痕Agent和Studio的接口
 
 - 墨痕Agent是研究任务编排者和长期资产组织者，负责召回旧资产、拆解问题、选择阶段/方法、内外分工、接收回执、对比证据、整理候选、提出补证和复用建议；它不能自签G。

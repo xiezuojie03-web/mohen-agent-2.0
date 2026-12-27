@@ -122,6 +122,10 @@ WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revi
 - 源登记复用source.sources/source_versions/raw_items、studio.private_originals及资产修订/关联；重复按可信Project、来源版本识别及原件hash和请求幂等判定，不因同hash跨Project共享；没有字节/完整绑定时不创建虚假Raw指针。Reader只读精确源对象和source.read_runs/read_units、evidence.material_evidence及其已合法链接；真实读取物理与D阶段依Protocol §11.8.4、B3 §19.1/19.5/19.7。现有受控studio.persist_private_text_reading、studio.persist_private_material_observation等与专业Gate及SourceRegistration不混同；优先复用已核物理映射与受控函数，缺全H类或Locator字段按既有专业物理设计最小补足，不能另建Reader缓存真源/第二L0—L2。原件远端字节与DB非同事务，遵PENDING→STORED_VERIFIED与校验/补偿规则，未知结果先核特定对象而不重复上传/获取。
 - 每个相邻D交接引用真实Project/Root/Run、源与候选@Revision、manifest digest、Gate/qualification snapshot、实际授权及Receipt，持久在既有Run metadata/checkpoint/专业候选及Gate真源；接收状态由真实Consumer回执和后续阶段输出形成，不能用前一Gate决定代替当前执行。旧无归属/错链接记录不自动回填；物理迁移需重新匹配真实Schema与原源证据。验收两Principal、相同Root/逐阶段正反例、真实字节/版本、幂等回放和撤权依赖，未准入不执行。
 
+### 6.5.2 W/A/P执行与依赖控制物理承接（A18-W2b1）
+
+沿§6.5.1、AGENT_PRO KAD6.3保存真实method-source/implementation version、既有ProductionRun/Stage/attempt/Receipt与candidate Revision引用及执行manifest；保留现行method-binding JSON真实HOLD。六类L5优先既有read_model表及精确内容修订机制，profile与purpose/consumer/Gate各自独立。P08从world.dependency_edges真实两端版本、Gate候选dependency_snapshot及L5/实际Publication快照构造完整反向闭包（P5契约§9.7），一次变更事件沿既有control.invalidation_events持久精确分面、路径、未知原因/阻断与重审Receipt；不得按object id猜旧绑定，不以旧表字段存在宣称实际闭包已处理。未证方向/修订的旧边隔离。Admin ImpactAssessment引用同一控制事件，EXP/WATCH读端逐facet重验、缓存与恢复核同Revision资格权限。实际DDL/权限/源数据保持不变，后续受控工程按真实Catalog验收。
+
 ## 7｜全局搜索、通知与空间呈现的持久化边界（2026-12-03）
 
 GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、WorkRevision、PublishedPointer、知识资格或来源权利的真源。索引更新应引用精确对象/修订和当前公开资格；来源、权利、资格或发布指针变化时，按既有失效合同更新/移除投影，依赖未知时阻断展示。不得复制私有研究正文进入公共索引。

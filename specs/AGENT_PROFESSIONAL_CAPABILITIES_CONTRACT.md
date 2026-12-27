@@ -462,3 +462,44 @@ R0—R4.9及CAP-D01—05有效规则已经按MHKA-00/03/04/05重新分层并写�
 |status, attempt_epoch, attempt_ref, checkpoint_ref, execution_receipt_refs, blocked_reason, next_allowed_action|状态来自持久机器回执与最新检查，不凭用户界面或自然语言；attempt以W1运行租约/隔离控制，原证据与专业回执仅引用，不另造产品级Receipt|
 
 节点状态：PLANNED/WAITING_DEPENDENCY→READY（全部当前依赖、权限、输入版本、预算、方法资格确认）→CLAIMED/RUNNING→WAITING_GATE（D候选已保存但独立门未确认）→COMMITTED（目标具体输出、有效Receipt和适用Gate读回）。分支可WAITING_USER/HOLD/BLOCKED/FAILED/UNKNOWN_RECONCILIATION/PAUSED/STOPPED/SUPERSEDED；同Root下独立节点可继续，不按前一节点完成宣告整个D阶段或Root完成。缺依赖/未授权明确阻断；已完成回执只要输入和资格/权利仍匹配即复用；每个新attempt前核输入、权限和预算，未知账单或输出先对账，不盲重试。暂停停止遵已有WP-G1-04/DLG008，无新任务副作用、已合法完成资产保留；恢复须从已核Checkpoint选择确切未完成节点，禁止跳过D/G或重新创建Root。计划修订显式记录触发原因、变更/保留节点、原输入/output refs、受影响下游与用户范围确认，同一幂等键异摘要冲突。任务投影显示总节点数、已完成/阻断/未知及证据原因，若未确定计划规模不得给虚假百分比；所有必需节点确认且无未决结果才能宣称相应任务完成，不等于作品质量/产品验收。实时切面读取同一服务端计划/回执，不复制进第二Host。工程物理复用ResearchTask.checkpoint.studio/现有Workflow对象和ResearchEvents/专业产物，具体承接PERSISTENCE §6.5.1；无持久回执时严格HOLD。正反验收同一Root计划的两个独立节点、一前置依赖、真实等待Gate、范围/授权变化、超预算、重复/异摘要、崩溃迟到、部分结果保留和复起回读；现有工具/预算/状态正证继承，不声称完整计划已实现。
+
+
+## KAD6.3｜D03/D04/D05方法机器绑定与实际Registry的施工合同（A18-W2b1）
+
+**唯一运行入口不变。** 当前 production-registry.json 的六个 stage job 中，本段对应 `d03.world-construction`、`d04.humanistic-discovery`、`d05.read-model-publication`，分别关联现有executor、Skill、adapter及唯一method-binding-contract.json的63正式方法。该JSON各行method_version为来源SHA256、当前仅W07/A06/P02具私有持久化绑定；P08有确定性算法、其现行JSON仍HOLD；其他方法无可证执行绑定。Registry顶层ACTIVE_AUTHORIZED与job.enabled不等特定方法、环境、权限或Reviewer已准入。保留已实证路径、现行全部HOLD、56 BR延期和逐阶段独立授权；本节是未来工程依据，不改变两个机器文件的实际开关。不得凭空定义或启动N01—N06，若后续需要专业抽取/推理子作业，仅可在现有Stage job内登记其真实受审执行适配器，以 stage+job_id+method_id+method_version+implementation_digest 唯一识别，未取真实绑定/模型配置/许可即HOLD。
+
+**执行请求与结果：** 现有Job通过单一Runner接收`MethodInvocationV1`（逻辑结构非新运行系统）：job_id、Registry digest/architecture_generation、method_id、权威method_version（原规范SHA）、implementation_ref/digest（真实白名单模块或批准工具及配置、输出schema/version）、Project/Root/Run/Stage/attempt、Brief/Plan/node refs、request/input_digest、具体typed refs@revision、qualifications与purpose/consumer/scope、逐动作rights、依赖/规则快照、budget/authorization/lease、selected_extent、output_contract。方法选择必须与研究问题、证据完整度、原规范的适用/排除条件匹配；缺真实实施或专业输入时返回HOLD，不调用通用自由Prompt填不存在的对象。方法输出沿既有ExecutionReceipt和Stage Candidate结构：candidate refs@revision、manifest/input/output digest、typed data type和字段、支持/反证/缺失、source/extent、method/implementation version、rule/policy、authority/actual actor、费用预占/结算、next action、hold/retry reason。只有产物实际持久且校验同一digest才候选COMMITTED；独立G资格仍需另行裁决。三次现有基础设施重试上限仅同一不可变输入及已对账可重试前提；语义不重试、不拓权，同键异摘要拒绝。候选失败不自动回写历史Revision；未知结果按W1/6.2对账。
+
+每行均继承本段公共字段及现行专业规范原义，下表补具体机器输入、输出及可执行验收判据；不是新的方法体系。物理对象用既有world/meaning/read_model及其已规划Revision扩展，不按方法新建表。W/A方法输出仍须独立G3/G4签发适用用途。
+
+|D03方法|特定exact输入字段/对象|目标持久化候选/校验|
+|---|---|---|
+|W01|L2字面mentions、对象类型、名称/时间地点/同名异名/连续性证据|entity anchor + identity decision/claim revision，候选/排除与依据；同名无证不得合并|
+|W02|原文时间表达、历法/时序范围、精度、上下界及反证|time constraint/claim revision，原表达与标准值可逆；未知不可补确定日期|
+|W03|L2空间/视觉锚点、原件区域、原/后配图、位置精度、配准依据|historical_space_claim/visual_object及correspondence revision；地点/相似图不能推精准坐标|
+|W04|行为、事件字面材料、参与者/角色及发生范围|event/participation revision及来源，记载不等事实事件|
+|W05|主体/关系对象、谓词及方向、角色/范围、反证|relation_claim revision；无谓词证据的共现仅候选|
+|W06|前后状态、事件锚、时间范围、连续性/未知段|change revision，before/after及缺口；不能补造中间事件|
+|W07|精确主张拆分、material evidence及支持/反证/语境|claim_revision、claim_evidence_links，现行窄change persistence可复用；候选不自动历史事实|
+|W08|来源、版本、转载/转录/引用边与证据范围|provenance_assessment/revision及独立见证分组；未知不计独立支持|
+|W09|相互冲突的ClaimRevision、反证、相同适用范围和口径|conflict revision、竞争主张/认识状态与理由；不任意覆盖|
+|W10|变更前后revision、确切领域依赖边及当前资格引用|dependency edges/可回读world decision及重审请求，传播严格依P5 §9.6；不能代签Gate|
+
+|D04方法|特定exact输入及G3用途（依B3 §19.20.3）|FindingRevision特定输出/否定验收|
+|---|---|---|
+|A01|方向关系、参与者、relation_explain或explain_bounded|关系解释、支持/反证；不得把共现改写为关系|
+|A02|合法L2提及、身份、来源组、explain_bounded|跨源问题线索及候选；不得自动确认关系|
+|A03|事件、时序及精度、explain_bounded/change_compare|有界节律与顺序、间隔和缺失，非无证因果|
+|A04|空间关系与精度、map_anchor_link/explain_bounded|场所拓扑解释，不能创造配准坐标|
+|A05|行为时序、角色及关系方向、relation_explain/explain_bounded|行动处境、约束与反例，不造主体意图|
+|A06|制度、事件、履责角色、explain_bounded|机制解释/限制/反例；现行确定性窄输入及持久绑定非完整方法|
+|A07|图文对象、原件区域及对应主张、show_original_region、按需map_anchor_link|跨模态表征差异及来源，限定不等同一身份|
+|A08|关系类型、时间有效范围、独立来源、relation_explain等具名许可|网络结构解释及聚类依据，不能反写L3|
+|A09|before/after change、事件锚点/未知，change_compare|生成与断裂、未知段，非补全虚构历史|
+|A10|Conflict、反证/版本/同源，explain_bounded|争议模式、竞争解释，保留未决|
+|A11|可比较实体、时空/计量口径、explain_bounded/change_compare|同口径跨尺度比较与不可比项|
+|A12|历史空间/现代位置依据、连续性证据、map_anchor_link或有界explain_bounded|合格当下联系或待核线索，位置不等原物/功能延续|
+
+A方法共同输出human_question、interpretive_statement、understanding_delta与基线差异、support/counter_view、alternative、missing、scope、method combination trace；无理解增量拒绝确定解释，不自改L3；G4 BE/BC/RF/PS/PL独立。若具体审查需要新方法配置/Provider，保留真实成本和权限门，不因单Stage job存在而准入。
+
+D05按P5 §9.6—9.7实际物理/consumer/action参数与六类型候选矩阵运行；P08仅控制，必须与P01—P07分离 invocation（沿现有adapter拒MIXED_CONTROL_PUBLISH），不为其造第七L5类型。正反验收每方法至少一精确合法输入与一具体否定项；记录Registry/真实方法配置版本、Stage候选持久化/独立Gate两轴与真实可回放Receipt；当前无实现的HOLD不能被引用本表当测试PASS。W07/A06/P02等局部实现保护并以真实现行链补测，不一律重做。

@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.75**
+- 内容版本：**V1.76**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -38,6 +38,8 @@
 - **V1.74（2026-12-27，A18-W1b施工级增量）：** 在G-03及§11.7.3原位补有效等级/申请/权限、PersonalGrant消费与撤回的正式设计引用；身份请求级、产品等级与物理合同见SECURITY/API/PERSISTENCE及Admin V1.6。保护旧权限/导航及Grant生命周期证据，保留真实平台Issuer/资格政策和个人授权粒度/期限签认HOLD；40 Mapping/308母集结构不变，不声明生产权限已用。
 
 - **V1.75（2026-12-27，A18-W2a委托与研究链）**：§11.5.11.3.1补多轮Clarification、真实起点/恢复、任务计划及合法来源Reader行为；只补确切施工缺项并衔接AGENT_PRO、Protocol、KALC/API/Persistence，保护既有U0和现有局部运行证据、不新增Mapping/专业方法、未实施产品代码。
+
+- **V1.76（2026-12-27，A18-W2b1）**：§19.19/.20与§19.15/.16归位AGENT_PRO KAD6.3、P5契约§9.6—9.7及Protocol/Persistence：W/A/P实际stage job和候选/版本/回执、六类L5/action、P08精确闭包，实际HOLD局部保留。未改Registry、代码及生产。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -4705,6 +4707,8 @@ world.dependency_edges的目标字段至少包括：
 
 #### 19.16 KNO-012｜证据与反证并存：支持/反驳/语境化、来源独立性与竞争主张
 
+**A18精确依赖实施索引：** P5契约§9.6—9.7明确六类型当前物理、具名publication_action/合法真实purpose配置、W10/P08反向闭包、旧边隔离及结果级阻断回执；§19.15.8的历史22事件、964旧边不能推为当前业务传播完成。统一实际P08控制事件及Admin影响投影，不新建领域图。
+
 ##### 19.16.1 历史结论与当前生产事实
 
 第二步初轮与独立复核均为部分实现。现有world.claim_evidence_links支持supports、contradicts、contextualizes三类support_type；第三步生产观测7条候选项目链接均为supports，未见contradicts/contextualizes样本。此为当前数据覆盖观察，不代表系统绝不支持其他类型，也不代表7条支持链接已完成真实史实核验。
@@ -4924,6 +4928,8 @@ N01—N06仅是候选技术执行作业族；每个作业需在独立Registry中
 
 当前W07 persistence binding只说明可以把符合既定形状的候选写入目标对象；不证明W07方法判断、W01—W10完整研究流程或N01—N06执行已经完成。当前d03-resume-input生成的单个W07/change候选是恢复链路种子，不是完整D03研究任务。
 
+**A18 W2b1 施工级补充：** AGENT_PRO KAD6.3逐W01—W10给出精确输入/候选对象、method/implementation版本、现有stage job和真实Receipt，N编号不能虚造或运行，已知W07局部绑定保护，现行HOLD不取消。
+
 ##### 19.19.4 D03数据持久化与输出合同
 
 - 复用D03 L3八类既有/目标World对象职责：entities、events、changes、relation_claims、historical_space_claims、visual_objects、claim_evidence_links、conflicts；实体身份沿KNO-014，其他领域版本沿KNO-015—019。
@@ -5091,6 +5097,8 @@ meaning.present_connections、meaning.open_questions可作为逻辑职责，不�
 N01—N06是待定义/绑定的D04推理作业层，不得与D03同编号作业混同；每个作业需stage=D04、job_id/version、A方法映射、输入/输出Schema、模型/Provider/工具/配置、权利与隐私边界、幂等/重试、错误、成本和审计。当前没有可验证的N01—N06推理实现；没有绑定时D04任务必须HOLD，不能用自由Prompt或手工文案冒充正式方法执行。
 
 A01—A12可单法、并行、条件组合或定向补证；组合必须证明新增understanding_delta，而不是重复叠加相似解释。不同A方法的输出仍是候选Finding/线索，不能自动获得G4资格。
+
+**A18 W2b1 施工级补充：** AGENT_PRO KAD6.3逐A01—A12明确输入/G3用途与FindingRevision否定验收、D04 stage job的实际方法版本及回执；实际窄A06仍局部，不把所有N编号或资格变为启用。
 
 ##### 19.20.6 G4独立资格：五用途、审计与D05消费
 
