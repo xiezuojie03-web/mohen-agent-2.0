@@ -2,7 +2,7 @@
   "schema": "mohen.a16.cross-group-dedup-review.v1",
   "date": "2026-12-26",
   "source_head": "cbb876b12580a121055ca035263bd4672cb44534",
-  "status": "CROSS_GROUP_FINDING_AND_HISTORICAL_COVERAGE_REVIEW_RECORDED_WITH_RETAINED_LIMITATIONS",
+  "status": "A16_AUDIT_EXIT_MET_WITH_EXPLICIT_RETAINED_PRODUCT_LIMITS",
   "scope": "40 Mapping独立终核发现条目索引；先确认12组共享根因/限制，复合条目只合并指定分句，保留其余分句。非全量去重结论。",
   "summary": {
     "mapping_count": 40,
@@ -39212,7 +39212,7 @@
       }
     ]
   },
-  "next": "阶段6：152 U07动作与85 API已逐行交付终核；下一唯一项：代表性普通用户任务阶段0—5、任务/协作/作品三维与现行责任单元交叉终核，以及216发现/308/40WP/40Mapping共享根因、保留限制及审计准出五门；不重复运行未整改产品。",
+  "next": "A17独立技术复核；先补正式任务范围/输入/输出/准出；A18顺序后置；产品未通过/未验保持。历史summary/next字段作为各时点记录，当前以stage6_final_exit_review为准。",
   "stage6_handoff_capability_GAT": {
     "date": "2026-12-27",
     "source_head": "0fff1effeffb81ad90504233087982a66d144ee0",
@@ -69689,5 +69689,143 @@
       }
     ],
     "limits": "A16独立完整性终回读前保持未准出。所有原单元内容/owner/acceptance/证据源仍保留同附件各节；本索引只增加实际归并与角色顺序。No new code/DB/permission/deployment."
+  },
+  "stage6_final_exit_review": {
+    "date": "2026-12-27",
+    "pre_exit_main": "d99f157f78b4db96f8bcadc13bf9dc279cf805f9",
+    "policy": "§10.6.18 V2.1 and A16-OWNER-20261227-EXIT-01",
+    "reviewer": "AI-assisted independent completeness cross-review; not Owner or natural-person Reviewer",
+    "checks": {
+      "capability_count": 308,
+      "capability_ids": 308,
+      "current_capability_blobs": 296,
+      "exact_historical_capability_rows": 12,
+      "wp_unique": 40,
+      "wp_blob_matches": 43,
+      "mapping_sources": 40,
+      "findings_source_exact": 216,
+      "main_reports_unique": 1,
+      "history_exact": 45,
+      "wp9_exact": 9,
+      "all_units": 410,
+      "unique_units": 410,
+      "source_unit_owner_acceptance_complete": true,
+      "api_source_blob_exact": 85,
+      "action_count": 152,
+      "action_unique": 152,
+      "journey_original_sources_exact": 4,
+      "reverse_edges_check": true,
+      "audit_only_changes": true
+    },
+    "gates": [
+      {
+        "id": 1,
+        "verdict": "MET_AUDIT_COVERAGE_NOT_PRODUCT_PASS",
+        "source": "§10.6.397；journey.stage6_v21_journey_handoff",
+        "evidence": "六阶段实际/静态/他源/未运行/资格区分；三维独立结论；Studio舞台与伙伴分别查，真实任务前置阻断和下游独立差额有对应现行责任。",
+        "limit": "普通member NOT_RUN、阶段3—5未运行、作品质量NOT_VERIFIED，不要求重跑。"
+      },
+      {
+        "id": 2,
+        "verdict": "MET_AUDIT_FULL_SCOPE_WITH_EXPLICIT_RETAINED",
+        "source": "§10.6.361/393/395/396/397；stage6_final_trace_coverage；原crosswalk",
+        "evidence": "308唯一ID 306有回读根因＋2保留；296当前Blob+12历史精确行；40WP/40Mapping、364直边426上下文，281/8/19关系分立，19与2保留均逐项责任/解除；85API/152U07实际当前义务与原范围核清。",
+        "limit": "所有未证边不新增WP/派工；当前C07索引语义校准，C08不是第41 Mapping；候选范围与已有共同工程责任分立。"
+      },
+      {
+        "id": 3,
+        "verdict": "MET_TRACEABLE_RESPONSIBILITY_AND_DEDUP",
+        "source": "§10.6.394/398；stage6_cross_source_final及各原记录",
+        "evidence": "216/216原发现Blob、41+80复合分句、95剩余、45历史精确原文、9 WP回补；410唯一责任/证据单元全部关联83已有锚点族和15实施引用，D/E/候选/HOLD及独立验收保留；85/152交叉到现行责任。",
+        "limit": "83/410非确认根因数；不合并不同源对象、权限、用户动作或验收，不重建已有WP、专业合同和真源。"
+      },
+      {
+        "id": 4,
+        "verdict": "MET_EXPLICIT_LIMITS_AND_EXECUTABLE_FOLLOWUP",
+        "source": "§10.6.361—362、391、394、398及本节候选分流",
+        "evidence": "保留范围、责任专业、具体对象、证据时点及验证条件逐项定位；已确认D/E各自路线，候选有具名设计/工程落点和必要性门，不得强派；9早期D/E待分项本终核明确先设计的具体未明段、已有义务的工程段。",
+        "limit": "真实纯member、DB连接/Provider真实usage、媒资资格、个人Grant、Delivery等原产品HOLD/NOT_RUN保留。A17发现重大实质缺口仅定点退回A16，否则正式进入A18；不把后续核验当产品已通过。"
+      },
+      {
+        "id": 5,
+        "verdict": "MET_ON_VERIFIED_MAIN_READBACK",
+        "source": "本节独立回读及main提交后完整内容校验",
+        "evidence": "V1.258唯一综合报告13388行、882标题结构全量索引回读；起始治理和阶段6关键结论、矛盾旧状态及逐ID源核验；本版原位同步治理现行段、状态入口、progress与两证据附件。",
+        "limit": "最终main及本版各文件需逐字回读才能称正式签出；不冒充Owner或自然人Reviewer。"
+      }
+    ],
+    "retained_boundary": [
+      [
+        "普通member/QA、阶段3—5",
+        "普通member无受权会话，QA前置D00受阻，作品质量无对象；任务失败及下游逐项D/E已经定位。",
+        "留后续实际产品验收，同一合法身份/同一Root与修订，不重复未整改任务。"
+      ],
+      [
+        "ADM013/015与19关系",
+        "基础检索和关系目录已证窄范围;直接独立职责未证，与现有Admin/EXP/Personal/Studio共享问题不互相吞并。",
+        "A17核源和作用域；A18仅有精确施工依据及边的责任承接时独立设计或WP整改，未准入不派工。"
+      ],
+      [
+        "运行物理连接/权限/迁移及成本",
+        "MH-A11-E4-001 actual pooler未证；角色矩阵、真实迁移、独立云服务、真实Provider usage和Store权限依原精确范围。",
+        "A17核现有合同与代码/配置证据可得；本地工程运行验证不需读取秘密、不推断真实越权或全量失败。"
+      ],
+      [
+        "已有资格/权利安全拒绝",
+        "Registry local-only不排除历史独立动态授权；内容资格按Owner内容绑定，实际签发授权时效另核；C05/PersonalDataGrant及合法媒资、EXP/H13未准入。",
+        "保留原授权约束，已明确E可整改已准入段，需Owner真实保留决策按A18单列，而非假造合格输入。"
+      ],
+      [
+        "A13-E2-001与候选状态投影",
+        "指针正式发布语义独立于不可变修订物理status；旧一律同步为E2撤回，具体可见状态D候选与误读明确合同E分开。",
+        "A17核现行消费者条款与路径；A18若缺状态投影定义才补设计，否则改精确消费；不重复建立正文或双写。"
+      ],
+      [
+        "物理/字段未明确与候选",
+        "本节九组原待分拆明现有义务E和未明确且确需的D候选；其余候选具有具体对象/条款/责任和解除条件，而非无确定处理主体。",
+        "A17独立复核可纠偏，未证不晋升确认D/E；A18依现行责任顺序，先真实设计依据再工程。"
+      ]
+    ],
+    "compound_candidate_split": [
+      {
+        "id": "WP-G7-02-S6-01",
+        "routing": "D：请求级ActiveRole选择/冲突处理与具名资源动作规则若缺，归现行安全合同；E：已明确不能用operator替代具名许可，API/guard/DB定点。实际连接身份未证另E5，不能认定泄露。"
+      },
+      {
+        "id": "WP-G4-04-S6-03",
+        "routing": "D：MOH020建议决策、AST013同意/撤回、实际Actor来源各自生命周期/许可合同；E：已明确MOH011提案持久/接线/执行边界、Adapter陈旧闭包、事件错误静默；各原单元已分，不作为一个混合任务。"
+      },
+      {
+        "id": "WP-G1-04-S6-01",
+        "routing": "D：DLG008相邻D阶段具体回退/补料/恢复状态与责任；E：既有暂停停止接口及安全HOLD正证保留，按已明确同Root/Checkpoint真实恢复及投影整改，不重复做pause。"
+      },
+      {
+        "id": "WP-G1-06-S6-02",
+        "routing": "D：STD-R14如未明具体Gap关闭/重开及权利/复审条件，按精确对象补齐；E：已明来源回读和决定差额，类别/非空判关闭、READ_BACK丢失DECISION_GAP及聚合源字段独立责任。"
+      },
+      {
+        "id": "DLG-003-S6-01",
+        "routing": "D：具体D02用户可审查观察对象/逐输出审查/异常接口若未达施工级，补在材料理解专业；E：已明观察、定位、真实源回读与候选资格按D02/G2合同工程；历史单Run签发不证明全链。"
+      },
+      {
+        "id": "WP-G1-09-S6-02",
+        "routing": "D：逐I02/03/04/06/07/08/10具体用户职责、认识选择与业务语义未明的施工级字段；E：已明合法主张证据读取、比较、类型字段及独立I09持久回执；AST005—007已明类型不重做。"
+      },
+      {
+        "id": "WP-G1-07-S6-04",
+        "routing": "D：R15同任务补料/局部重算，R16成员/顺序/冻结的未明具体状态和对象；E：共同权威Task/Project/Checkpoint服务端缺核、源引用和持久回执；AST008合法集合局部证据保留。"
+      },
+      {
+        "id": "WP-G1-02-S6-02",
+        "routing": "D：若精确不可变导演采纳封套、历史理由等物理字段未明确，归AST009专业合同；E：现行已明采纳/源版本/历史恢复及权利核验，工程补消费与关联；不重造DirectorPlan正文。"
+      },
+      {
+        "id": "WP-G7-04-S6-01",
+        "routing": "D：KNO019视觉身份/裁切/对应主张精确对象交接的未明字段及Locator/权利；E：现有照片身份/来源和真实读路径及已明合法原件→精确裁切与Revision回读;未验证不可断全缺。"
+      }
+    ],
+    "audit_verdict": "A16_AUDIT_EXIT_MET_WITH_EXPLICIT_RETAINED_PRODUCT_LIMITS",
+    "product_verdict": "NOT_PASSED; 0/40; ORDINARY_MEMBER_NOT_RUN; WORK_QUALITY_NOT_VERIFIED",
+    "next": "A17 independent technical review per formal task definition and Owner authorization, followed only after A17 by A18. No STC-06 implementation or local transfer yet."
   }
 }
