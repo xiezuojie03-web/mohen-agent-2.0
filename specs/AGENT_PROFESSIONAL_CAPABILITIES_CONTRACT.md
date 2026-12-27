@@ -448,3 +448,17 @@ R0—R4.9及CAP-D01—05有效规则已经按MHKA-00/03/04/05重新分层并写�
 统一引用关系为：ContextEnvelope → Agent Context Projection → DelegationEnvelope → ExecutionReceipt / Checkpoint → Experience TaskReceipt。箭头表示经授权的引用/派生，不表示权限继承或对象合并。每一层保留自己的ID、版本、Actor、状态和审计。
 
 本合同现有63项专业方法、19个Skill、预算/工具路由及T1—T7候选验证职责继续有效；本次仅补齐对象层级映射。任何执行服务、Registry、Skill、Provider、费用或生产权限未通过真实环境验证时，仍保持原有HOLD/NOT_VERIFIED/NOT_RUN，不因本条款而激活。
+
+
+## KAD6.2｜R04子任务计划的机器执行与精确回执（A18-W2a）
+
+使用既有AgentWorkflowRequestV1 / AgentDispatchPlanV1 / DelegationEnvelope / WorkflowCheckpoint / WorkflowEvent与KAD6.1层级；不新增Plan真源。Studio计划源于已确认U0 BriefRevision与实际Project/ResearchTask/Delegation Root、原请求digest、来源/权利约束；Agent可拟计划，不能决定专业Gate或扩大用户授权。
+
+|计划字段|确定性约束|
+|---|---|
+|plan_id/revision, request_ref, project/root/task, brief_revision, plan_digest, policy_version|一条Root下可追加计划修订，不覆盖前版，输入来自真实U0或获准子任务请求；Project/Root不相同不得合并|
+|node_ref, kind, method/skill_ref@version, actor/service_ref, upstream_node_refs, exact_input_refs, output_contract_ref|DAG禁止循环/悬空、自依赖，method/job按已准入Registry或现有合法服务；节点可为只读检索、来源补证、读取/观察、正式D阶段、认识投影等；D/L/G承接见Protocol §11.8.4，不把专业Gate作为普通Agent方法|
+|purpose/scope, authorization_ref+version, rights refs, prerequisites/gate refs, budget_slice/unit, deadline|每节点必须有明确合法对象范围、期望效果和最大额度/时间；共享原工具账本预占和结算，预算分配是计划上限不是已付费、所有节点累积最大暴露不超过Root有效限制；不能自行新购工具/调用未登记Provider|
+|status, attempt_epoch, attempt_ref, checkpoint_ref, execution_receipt_refs, blocked_reason, next_allowed_action|状态来自持久机器回执与最新检查，不凭用户界面或自然语言；attempt以W1运行租约/隔离控制，原证据与专业回执仅引用，不另造产品级Receipt|
+
+节点状态：PLANNED/WAITING_DEPENDENCY→READY（全部当前依赖、权限、输入版本、预算、方法资格确认）→CLAIMED/RUNNING→WAITING_GATE（D候选已保存但独立门未确认）→COMMITTED（目标具体输出、有效Receipt和适用Gate读回）。分支可WAITING_USER/HOLD/BLOCKED/FAILED/UNKNOWN_RECONCILIATION/PAUSED/STOPPED/SUPERSEDED；同Root下独立节点可继续，不按前一节点完成宣告整个D阶段或Root完成。缺依赖/未授权明确阻断；已完成回执只要输入和资格/权利仍匹配即复用；每个新attempt前核输入、权限和预算，未知账单或输出先对账，不盲重试。暂停停止遵已有WP-G1-04/DLG008，无新任务副作用、已合法完成资产保留；恢复须从已核Checkpoint选择确切未完成节点，禁止跳过D/G或重新创建Root。计划修订显式记录触发原因、变更/保留节点、原输入/output refs、受影响下游与用户范围确认，同一幂等键异摘要冲突。任务投影显示总节点数、已完成/阻断/未知及证据原因，若未确定计划规模不得给虚假百分比；所有必需节点确认且无未决结果才能宣称相应任务完成，不等于作品质量/产品验收。实时切面读取同一服务端计划/回执，不复制进第二Host。工程物理复用ResearchTask.checkpoint.studio/现有Workflow对象和ResearchEvents/专业产物，具体承接PERSISTENCE §6.5.1；无持久回执时严格HOLD。正反验收同一Root计划的两个独立节点、一前置依赖、真实等待Gate、范围/授权变化、超预算、重复/异摘要、崩溃迟到、部分结果保留和复起回读；现有工具/预算/状态正证继承，不声称完整计划已实现。

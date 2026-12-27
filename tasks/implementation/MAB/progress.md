@@ -3249,3 +3249,8 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 ## A18-W1b｜身份、ProductLevel与个人数据Grant设计增量（2026-12-27｜V1.265）
 - 起点 b3c9f3b1783ea275c780b9677d764988127c5f13。实际更新Security、API、Persistence、Admin V1.6、产品体验及B3 V1.74六份原有正式设计：等级独立申请/决定/当前值，真实Actor/授权scope、准确Owner恢复身份，PersonalGrant申请期限/确认/精确认权物理和消费合同。正常Owner已决PD02/03/05/08不重新问；未指定平台等级批准政策及Grant范围/期限签认保留真实HOLD，未开生产注册表或批准。
 - W1共用技术机制设计已补；产品仍未通过。下一唯一A18-W2a Studio委托/研发子任务及D链/合法来源Reader。唯一综合报告§12.4；没有产品代码/生产操作或本地交接。
+
+
+## A18-W2a｜Studio委托、R04任务计划、D阶段与来源Reader（2026-12-27｜V1.266）
+- 起点 6e2aeee2dc8d10d8496c46afd42b2390dd03d7ce。B3 V1.75 §11.5.11.3.1、AGENT_PRO KAD6.2、Protocol §11.8.4、KALC §21、API §12、Persistence §6.5.1实际补齐指定身份/多轮澄清、未知回执恢复、计划/子任务生命周期与D阶段精确交接、合法原件及Reader定位。保留现有真实Brief v2/U0/作品与研究证据，不扩Registry/Provider许可。
+- W2a已完成，下一W2b认识创作/合法媒资、专业方法与D05、交付。整体A18仍不准出，无实际产品代码、生产权限、部署、费用或本地交接。

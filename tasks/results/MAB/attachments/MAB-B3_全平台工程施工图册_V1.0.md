@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.74**
+- 内容版本：**V1.75**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -36,6 +36,8 @@
 - **V1.58（2026-12-20，MAB第五步第二阶段WP-G4-05 Global Navigation/Account/Session定点核验）：** 在既有G-03与§2.2屏幕级参数表原位补齐AccountStatus展示边界、注册邀请码UI、登出撤销真实性及平板导航断点；在既有§2.3/§11.10补充全局字体缩放控制（100%—200%，仅当前应用会话状态、不新增服务端持久化）。明确ProductLevel/ManagementRole/ProjectRole/Owner/Content User/PrincipalStatus/LinkStatus分离，不重开身份架构或Owner既有裁决；GL-002仅导航呈现、不重审Admin服务端授权。未修改业务代码、API、Schema/Migration、RLS/GRANT、生产环境变量、生产数据或部署。
 
 - **V1.74（2026-12-27，A18-W1b施工级增量）：** 在G-03及§11.7.3原位补有效等级/申请/权限、PersonalGrant消费与撤回的正式设计引用；身份请求级、产品等级与物理合同见SECURITY/API/PERSISTENCE及Admin V1.6。保护旧权限/导航及Grant生命周期证据，保留真实平台Issuer/资格政策和个人授权粒度/期限签认HOLD；40 Mapping/308母集结构不变，不声明生产权限已用。
+
+- **V1.75（2026-12-27，A18-W2a委托与研究链）**：§11.5.11.3.1补多轮Clarification、真实起点/恢复、任务计划及合法来源Reader行为；只补确切施工缺项并衔接AGENT_PRO、Protocol、KALC/API/Persistence，保护既有U0和现有局部运行证据、不新增Mapping/专业方法、未实施产品代码。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -1535,6 +1537,20 @@ Creator / authenticated Session
 7. **U4：** 用户针对预检通过的精确Revision明确授权提交；U4只触发受控投稿，不代表Admin审核通过、G0—G5签发或PublishedPointer更新。
 8. **异常/回退：** 任一必要项HOLD/UNKNOWN、资格过期/内容变化、权利撤销、Revision非最新、项目权限失效、重复提交或服务超时，均禁用提交或显示未确定结果；必须可回创作/研究，不得生成“已交付”假状态。
 9. **衔接：** 将SubmissionSnapshot、精确WorkRevision、Project和必要证据引用交给既有Admin审核/资格链；审核决定、正式发布与WATCH消费继续由原M5链路承担。
+
+###### 11.5.11.3.1 A18委托、研究计划和来源Reader的具体施工行为（W2a）
+
+**U0不是新增任务系统。** 现有 `mohen.studio-research-brief.v2`、normalizeResearchBrief、API-067、ResearchTask/checkpoint、research_brief不可变AssetRevision和U0 checkpoint收据继续为真源；既有结构化Brief及U0持久化成功的真实证据继承。新增缺项决定/多轮澄清、源上下文和未知结果恢复：
+- 创建委托前在现有Brief主卡区分「新建项目」「使用已有本人项目」及触发来源（手工/合法C07、C08）。选新建由用户明确确认后沿既有Project API获真实ID，Project失败不建Task；已有项目必须核ACTIVE与Principal授权及研究scope；不能自动猜最近项目或借用Agent/Operator。新建Project请求键、实际 project_id、后续Task请求键按源确认指纹绑定；创建未知先回查原Project，同一确认不重建新的Project。回退/取消仅清尚未确认草稿，已经合法创建的项目不暗中删除。
+- 第一轮可以只给出非空question。继续复用v2字段（question≤2000、topic≤40、对象/比较列表≤20且单项≤120、普通字段≤500、验收≤1000；预算1—16现行内部单位上限，不是美元）。每个字段保留原值/已确认来源/状态: unspecified、agent_suggested、user_specified、system_default；后两者必须明确区分。候选不写正式Brief，用户可采用、改写、保留未指定或取消；只有影响相应执行合法性/验收的必填缺项阻断该子任务，不为了填满表单编造历史对象、时空、成果；明确显示空项和该空项影响。系统默认仅按已批准政策，尤其默认external_processing=allowed并非用户授权外发；缺合法实际授权时HOLD/local-only合法路径可独立继续。
+- 澄清由唯一MohenHost发送用户意图、最小焦点/来源引用和该Brief草稿版本；Studio舞台显示结构化候选、冲突/未定项和已确认值，不新建聊天区。每轮只接受指向当前draft_revision+field_key的候选补丁，显示原文来源/提出者、变化前后及影响；用户确认后更新草稿版本和canonical digest，拒绝/取消零业务写。澄清不提交正式ResearchTask、不触发D00；已U0确认后的新范围/源/预算条件变更必须由用户形成新BriefRevision/受影响分支，不能覆盖原不可变确认。现有API-068追问是done后继续研究入口（会进入runResearch且替换checkpoint当前prompt），不能用作前U0无副作用澄清；后续研究追问作为追加ResearchEvent和新子计划/Revision，保留原Brief与之前决策，权限/预算/Receipt另核。
+- 规范化指纹必须覆盖source surface、精确object@revision、research_scope、source/evidence/dependency refs、合法ReturnAnchor、明确来源偏好/权利限制、有效约束、Project/Root和确认版本；已有仅包含owner/project/work/projectScope/brief的请求hash不覆盖外部origin_context。既有Brief AssetRevision payload/引用及checkpoint.studio保存同一快照，不新增context真源。拒绝非法来源后清受影响草稿投影并可保留文本改为明确无源委托，经用户再次确认新指纹。
+- 状态：DRAFT→CLARIFYING→REVIEW_READY（规范化及必要约束可审阅）→CONFIRMING（生成稳定请求键并锁定摘要）→U0_CONFIRMED（真实Project+Task+Brief精确版+确认Receipt读回）→研究WAITING/RUNNING/HOLD。超时进UNKNOWN_COMMIT_RESULT，保留原键/指纹和草稿，刷新/重新打开通过status查询及原API同键同指纹核查，禁止再建项目/任务或二次费用；明确失败无提交才可按原键重试，修改输入须新明确确认；U0已真保存但研究未启动保留U0确认和合法启动前置，不显示研究完成。原U0 checkpoint必须先于research_started，研究结果状态另轴。按现有机制作恢复，不重复已落回执/不盲重放。
+- UI/验收：同一真实普通creator在有效授权项目，从自由问题→多轮确认（接受/拒绝/未指定项）→精确Brief及U0→刷新/断网/同键重放同对象，无重复Task、原确认不改；明确项目新建/已有、错误来源/失效Revision/预算超限/不同用户/未授权外发不执行。不引入新的实际Provider权限。R04执行计划/每子任务状态见AGENT_PRO §KAD6.2，任务/计划/Receipt按本文源身份呈现。
+
+**来源登记与阅读闭环。** 用户在现有研究资料抽屉选择「登记资料」/「查看来源」/「读取原件」。候选线索、手工合法材料及上传三路均回已有Source/SourceVersion/Raw/Original及AssetRevision；登记项目、机构/目录/版本/馆藏/定位、取得方式、rights-by-action及证据、原件校验/范围等按§19.1/19.5/19.7、KALC §21、P0.2/P0.3，不允许直接把URL、文件名或标题当作唯一身份。选择候选仅记录selected，不等于获得；只有保存真实字节且绑定完成读回才显示STORED_VERIFIED / BOUND（原件存储与来源绑定两轴）；声明版权、可访问目录、上传成功、G0/G1/G2分别展示。未明确许可的LOC/Commons等实际适配路径、已有生产HOLD不得经Reader绕过。对存储未知返回不完整状态并可继续查看合法目录，不生成虚构页码/原件。
+
+Reader使用既有单舞台和按需抽屉：页/图选择左侧/上方小导航，主区原貌，在当前选择页范围内展示独立L1技术读文和低置信/缺失区，另可切L2材料观察与引文定位；纯文本按真实UTF8 byte范围，扫描页按原页/像素坐标，其他载体只在合法已支持Adapter时显示真实定位。点击证据返回相应原件区域与读取版本；放大/滚动保持同一locator，不能用原生下载/公开Storage URL代替受控权限。无access_view等权利则不可展示原貌，即使已允许machine_read；文档与原件不一致/缺页/不支持/无权限时保留合法最小元数据和明确HOLD。用户可记观察/标疑/请求补充阅读，观察候选明确来源、用户/Agent声音、定位和资格；不自动变成史实、用户笔记或D03/G2决定。原始证据与引用不可变，修正追加新read/observation并触发受影响下游复核，不改原件。验收以同Project/Root一件合法材料从登记/真实原件、逐动作授权、D00 G0→D01 G1→D02 G2、Reader定位、错页/错SHA/无权/旧资格拒绝及真实恢复证据为准；当前仅有局部适配与生产限制，不声称整链PASS。
 
 ###### 11.5.11.4 五阶段与M5既有生产能力映射矩阵
 

@@ -115,6 +115,13 @@ WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revi
 所有新增或变更对象需定义唯一Owner、PK/关联键、版本、幂等、删除/匿名化、审计、备份/恢复和负例。DB与对象存储不共享事务，遵循本合同既有PENDING→STORED_VERIFIED及补偿/孤儿回收规则。当前所有新增字段、索引、表、RLS和迁移应用状态均NOT_VERIFIED；EXP 23项、Personal Space A—H、Admin治理对象和WATCH隔离仍需后续授权工程批次验证。
 
 
+### 6.5.1 Studio委托/计划、原件与交接的最小持久化（A18-W2a）
+
+- U0已存在research_brief不可变AssetRevision、public.research_tasks.checkpoint.studio、ResearchEvents/U0 checkpoint Receipt。新的草稿确认digest包括完整来源typed refs、约束和明确Project，保存至原Brief payload/sourceRefs/dependencyRefs与现有checkpoint，原request_hash必须覆盖；数据库不接受客户端Owner/假确认。未提交草稿可在安全当前账户/工作面状态保存（清账户切换私有状态），不创建平行任务；如需跨设备持久化草稿，优先复用原个人会话/Studio项目现有草稿服务的隔离状态，只有实证不能承载才最小扩展，确认与未确认草稿永久可区分。创建Project已提交但后续Task未知先查同一实际Project及键；不可重建/删除已有合法项目。U0既有真实Receipt仍为唯一决定前置。
+- R04 plan以Root/task和精确BriefRevision关联原已有Workflow/ResearchTask Checkpoint内AgentDispatchPlanV1及节点，节点操作/计划修订和尝试结果记录实际WorkflowEvent或现有ResearchEvents；不另加任务调度表、第二Tool账本或额外用户Receipt。当前物理字段不足时优先原受控JSON/执行控制和追加事件，规范版本/DAG/计划digest与CAS、每节点唯一(plan,revision,node,attempt)及真实ExecutionReceipt引用；对账未知时不得重建原Root。当前API068覆盖checkpoint prompt，目标保存历史事件/原Brief并将最新计划投影为指针，不覆盖原意图。
+- 源登记复用source.sources/source_versions/raw_items、studio.private_originals及资产修订/关联；重复按可信Project、来源版本识别及原件hash和请求幂等判定，不因同hash跨Project共享；没有字节/完整绑定时不创建虚假Raw指针。Reader只读精确源对象和source.read_runs/read_units、evidence.material_evidence及其已合法链接；真实读取物理与D阶段依Protocol §11.8.4、B3 §19.1/19.5/19.7。现有受控studio.persist_private_text_reading、studio.persist_private_material_observation等与专业Gate及SourceRegistration不混同；优先复用已核物理映射与受控函数，缺全H类或Locator字段按既有专业物理设计最小补足，不能另建Reader缓存真源/第二L0—L2。原件远端字节与DB非同事务，遵PENDING→STORED_VERIFIED与校验/补偿规则，未知结果先核特定对象而不重复上传/获取。
+- 每个相邻D交接引用真实Project/Root/Run、源与候选@Revision、manifest digest、Gate/qualification snapshot、实际授权及Receipt，持久在既有Run metadata/checkpoint/专业候选及Gate真源；接收状态由真实Consumer回执和后续阶段输出形成，不能用前一Gate决定代替当前执行。旧无归属/错链接记录不自动回填；物理迁移需重新匹配真实Schema与原源证据。验收两Principal、相同Root/逐阶段正反例、真实字节/版本、幂等回放和撤权依赖，未准入不执行。
+
 ## 7｜全局搜索、通知与空间呈现的持久化边界（2026-12-03）
 
 GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、WorkRevision、PublishedPointer、知识资格或来源权利的真源。索引更新应引用精确对象/修订和当前公开资格；来源、权利、资格或发布指针变化时，按既有失效合同更新/移除投影，依赖未知时阻断展示。不得复制私有研究正文进入公共索引。

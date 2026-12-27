@@ -341,3 +341,17 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 - H2 Migration `20261203104507_h2_spatial_evidence_coverage_scope.sql`修正`world.read_historical_space_evidence(text)`覆盖统计：空间适用证据与文字空间实体数量均限定在当前filtered_claims关联范围。生产Migration Ledger已登记。
 - 生产真实空间主张/关联/空间适用证据仍为0；H-18真实数据正向验收BLOCKED。不得以空数据或Fixture宣称真实业务通过。
 - 证据：H2报告§4—§8；HTTP/Chromium运行47089622117；主CI运行47089622097。
+
+
+## 12｜Studio委托/子任务计划和原件Reader接口施工绑定（A18-W2a）
+
+|既有逻辑/Route|精确请求与回读义务（原路径优先；未实现增量不冒真实Route）|
+|---|---|
+|POST /api/studio/projects；POST /api/studio/research-tasks(API-067)|明确new/existing项目确认；项目创建和任务请求各自稳定键并绑定同一用户确认digest。保留现有brief.v2、prompt旧入口及project_id/work_id/idempotency_key；补origin_context（typed object@revision, source/evidence/dependency refs, purpose, ReturnAnchor）、用户确认draft version/digest以及有效约束。服务端核真实Principal和Project/Root；回task_id, brief_asset_ref@revision, u0_receipt, status, reason/next_action。未知原键及status查同一真实回执；不同digest同键409。前U0澄清通过唯一Host的候选补丁/显式确认、不直接走API068。|
+|POST /api/studio/research-tasks/{id}/messages(API-068)|仅已存在本人合法Task后续追问，非前U0草稿澄清。request message、expected_checkpoint_version、expected_brief_revision、idempotency_key、明确新scope变化或同范围；保存原Brief/既有checkpoint历史、追加事件及子计划，回复真实Task/Receipt和状态而不是仅ok。授权/预算/状态不准入403/409；超时对账，不自动重复收费。|
+|GET .../{id}/status /events；POST .../pause、stop、resume|包含plan_id/revision/digest（若确有）、node_status/typed refs/receipt_refs、detached reason和合法next动作；事件按稳定seq或time+ID分页、private/no-store；恢复仅传可信checkpoint引用+expected_version/idempotency_key、scope变更需重新确认，不让客户端伪造输入/提高预算。|
+|source-selection/acquisition、attachments既有Route|选择仅candidate_id、task/checkpoint/expected_version与请求键回读选择引用；获取/登记需来源、locator、具体原件以及合法动作/证据、受控适配身份及授权，实际获取/登记/独立资格回执分开。已有附件上传按file/project_id/rights_declared/idempotency_key和服务器hash；登记补typed Source/Version/Raw ref、rights evidence、原件身份、用户确认摘要/版本、稳定键，保留无法绑定、目录仅线索及unknown原因，不伪造字节。原有不支持Adapter/无授权保持拒绝。|
+|Reader打开/定位/观察；已有GET attachments + POST /api/studio/research-read或等价领域服务|请求project/root、original/sourceVersion/readRun/readUnit/evidence exact refs（适用时），extent/locator schema、目的/动作、expected_revision；可信Session/Actor server解析，只返回当前合法最小原件/技术读文/观察分别及资格、定位、错误/缺失区；若已有服务无精确locator等价读取，补原服务的显式逻辑操作而非第二Reader真源/公共Storage URL。用户保存观察使用现有AssetRevision/Receipt，预览不写。|
+|POST .../{id}/production及阶段resume|现有每阶段独立批准、Registry/Run/scope、exact original/Gate/previous receipt与W1 lease，不扩大一次请求成全阶段无授权执行。返run_id / stage / authorization_ref /实际Receipt/HOLD原因，不把已排队/开始误为完成。|
+
+共同异常：AUTH_REQUIRED、PROJECT_FORBIDDEN/NOT_FOUND、BRIEF_INVALID/INCOMPLETE、REVISION_STALE/VERSION_CONFLICT、IDEMPOTENCY_CONFLICT、RIGHTS_DENIED/UNKNOWN、LOCATOR_INVALID、QUALIFICATION_INVALID、UNKNOWN_COMMIT_RESULT、HOLD/NOT_CONNECTED；区分未知与已知拒绝；API只执行和投影，实际授权按SECURITY，专业真实输出与交接按Protocol §11.8.4。既有具体Wire/错误和确认正证优先兼容，不擅改现有接口返回状态或独立Grant；缺字段在授权工程批次版本化兼容迁移，当前不部署、不执行生产。

@@ -284,3 +284,18 @@ Admin治理对象与本合同对象的关系如下：
 - 资产版本、作品版本、治理决定和公开指针必须分离。任何治理队列投影不得成为Asset/Work/WorkRevision的替代真源；任何作品运营审核不得写入或覆盖专业Gate审计。
 
 所有Admin关联必须指向精确对象和修订，保留actor、authority、decision、reason、evidence refs及时间；资产依赖或权利变化时先执行现有失效/阻断规则，治理队列不能延迟非法消费的停止。上述为设计合同，不代表Admin服务、治理数据库或审计API已在生产实现。
+
+
+## 21｜Studio合法原件登记、Reader及观察的施工级承接（A18-W2a）
+
+本节补B3 §11.5.11.3.1及§19.1/19.5/19.7的现有对象物理绑定，不建立第二原件或Reader库。现有13资产、权利词典、来源长期资产/P0.2、L0→L2专业规则仍独立权威。
+
+|操作与状态轴|真源及目标行为|
+|---|---|
+|登记目录/手动来源（IDENTIFIED/ACCESSIBLE/UNKNOWN）|现有source.sources/source_versions；登记Project/Root、机构/目录稳定标识（未知明确）、版本/馆藏、URL/locator及依赖、用户明确提交的来源元数据和rights evidence。用户可更正并新建SourceVersion，不以URL或标题合并；仅目录不得构造Raw/文件哈希，不称已获得。|
+|获取或手动上传（候选→选择→尝试→PENDING/STORED_VERIFIED/FAILED）|source-selection与source-acquisition现有路径、已有合法Commons/SHL具体Adapter；手工附件复用POST /api/studio/attachments，既有idempotency_key、rights_declared、Project权限、字节限额/MIME、服务端实际hash→studio.private_originals+AssetRevision。实际分层登记无授权不得执行网络获取。分辨Commons仅检索额度/原许可范围，未注册LOC等不推为可获取。|
+|原件绑定（UNBOUND/BOUND/STALE/FAILED）|现有studio.private_source_registration(original_id)与source sources/version/raw、不可变AssetRevision精确读回：Project/原件ID、Original/Raw/sourceVersion ID、byte_size、content_type、SHA256及原始locator、对应artifact_revision和rights snapshot/evidence。绑定仅由既有受控源登记路径和合法用户确认；若没有独立手工登记动作则在现有来源服务内补此逻辑操作，不能从前端直接INSERT或自动生成伪造版本。实际原件可有字节但UNBOUND；实际绑定不代表rights verified或G0。失败保留合法字节/独立旧绑定；部分失败查回执再补，不重复存文件或伪造关联。|
+|第一层原貌/第二层技术读文（读取状态、G1各自）|现有GET attachments Owner-RLS私有字节，studio.read_private_text_reading受控接口→source.read_runs/read_units，文本utf8 byte区间、SHA/quote hash、方法/版本、顺序、缺损；扫描页用原page_index0/pixel box、provider/native dimension及变换链，不混用单位。UI原件访问与D01 machine_read不同动作（只允许现行rights-actions判定的allowed）。请求选中页/extent、原件/读Run/Unit@revision和目的，目标核rights、G0/G1、Project/Root/Owner，返回最小显示原貌/locator、技术输出与质量不确定性。不能给开放URL或将缺失区构成全文。|
+|第三层观察/材料理解（L2/G2）|已有evidence.material_evidence及P2合法read_unit关联/源版本/精确locator，用户观察或机器候选应分声源、分类/文本范围/原文与整理、不确定性及依赖；现有observation archive/AssetRevision仅当独立用户保存明确后产生Studio研究观察资产。未证物理完整H类保持候选/HOLD；合格观察须对应D02独立G2回读，用户观察/Agent讨论不得自行创史实。|
+
+**实际消费/修改**：Reader打开先取精确OriginalID/SourceVersion或合法目录，不自动下载或OCR，逐原件/每次请求重新检查权限与字节hash；读取候选的当前G1不足仍可在相应合法研究用途展示已获准技术候选，不冒充正式L2；展示证据须定位精确页/字节/region，不可返回超许可原件。读取/原貌/引用动作在九动作（access_view,machine_read,retain,download,quote,display,adapt,redistribute,external_processing）分别明确，只允许显式allowed且当前合法权利/绑定；撤权、原件变化、ReadUnit错位、不合法第三方处理阻断相应动作和缓存，允许保留不含敏感正文的审计/合法目录。换版修正走新SourceVersion/ReadUnit/Observation Revision及实际依赖闭包，保留旧审计；D01纠错请求不能替代G1，L2证据更正不能直接回写世界事实。所有资产保存及引用走现有AssetHead/Revision/Link/UseEvent，禁止额外Observation/Original业务真源。验收明确上传成功未绑定、目录仅条目、同书异版不合并、错误hash、跨Project、display/quote未许可、区间错配、G0/G1/G2失效、原件定位返回和补证恢复，实际生产正向案例待本地工程与权利准入。

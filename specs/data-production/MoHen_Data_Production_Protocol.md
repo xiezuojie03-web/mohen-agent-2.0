@@ -421,6 +421,21 @@ S01全局配准、S02局部配准、S03锚点关联、S04空间重建、S05原�
 - D04解释/理解增量/用途变更→L4新修订→重评G4→定向重建L5/G5分面。
 - D05消费依赖/权利变化→P08先阻断→独立G5复审→新L5修订。
 
+### 11.8.4｜相邻D阶段机器承接、真实物理引用及提交边界（A18-W2a）
+
+本节不重新定义C/H/W/A/P方法或G判断，而是为已有§11.1和§11.8逐阶段明确Runner/Registry与Project/Root之间的可实施交接口径。所有边共享`handoff_ref, architecture_generation, project_id, delegation/root_task_id, production_run_id, producer(stage, job_id, method_ref@version), candidate_artifact_ref@revision, output_manifest_digest, upstream_refs@revision, gate_ref@decision_version, qualification_snapshot_ref, allowed_consumer/purpose/action/scope, rights/dependency snapshot refs, consumer_method_ref@version, execution_receipt_ref, input_digest, request_id/idempotency_key`；不同阶段任务维持同一Root及真实Run，独立生产分支有自身合法能够追溯的Run；既有Gateway/Gate合同决定合法资格。版本必须匹配实际不可变对象，不凭候选标题、old Gate ID或前端状态推断。授权实际TTL与内容资格分别依W1，专业凭据不默认由Producer持有。
+
+|交接边|输入者/精确既有产物和物理绑定|独立资格及接收确认；禁止|
+|---|---|---|
+|D00→D01|D00 L0 Source/Version/Raw＋项目原件AssetRevision、SHA256/byte_size/locator、rights evidence、source dependencies、D01 method plan。source.sources/source_versions/raw_items，studio.private_originals与受控studio.private_source_registration读取；无绑定时明确UNBOUND|G0针对具体拟读动作、区段及方法，D01选择器核当前实际原件与有界方法计划；有效读取申请/Receipt关联同Raw，来源仅目录、未知权利、未获独立阶段授权→HOLD，G0 PASS不等执行授权。|
+|D01→D02|source.read_runs/read_units，真实method_set/engine/config/version/manifests，ReadUnit精确locator、raw hash/quote hash、质量画像/允许/缺失范围；P1交接合同完整字段；C01文本、C02扫描页仅真实当前已实现范围|G1核目标H用途、定位及允许范围，D02按ReadUnitRef实际读取及保存前复核；禁止把OCR/图识别推断作史实，剩余载体/方法未验证保留HOLD。|
+|D02→D03|evidence.material_evidence精确Revision、L1 link有序范围、原文/声音、H分类和声称、mentions及依赖/反证。目标reading_units/classification/read-unit links等按B3现有目标物理映射与P2，不宣称全表已实现|G2独立签发特定材料版本/用途/范围，D03接收实际证据与任务回执，不能根据标题或字符串计重复独立来源；当前私有纯文本观察路径不代表H01—25全覆盖。|
+|D03→D04|world.entities/events/relation_claims/changes/historical_space_claims/visual_objects及world.claim_revisions、claim_evidence_links；实际以主张修订、证据引用/时空精度、竞争解释、依赖闭包与G3具体用途为消费输入|D04不修改L3事实，按有效G3及允许用途接受；失去对象修订或具体证据链HOLD，不凭共同项目或G3标题借权。|
+|D04→D05|meaning.findings/present_connections/open_questions精确修订/解释范围、竞争解释、G4及所依赖G3、适用消费者与证据/权利/范围|D05 事实/解释各自合法分支（见§13.5），将公开视觉projection/Agent上下文等候选提交G5前必要前置重验，不以解释候选覆盖世界事实。|
+|D05→合法目标消费者|read_model.world_projections/agent_contexts/story_seeds/discovery_paths/map_timeline_projections/evidence_pointers等现有对象及精确L5版本；具体六类型生产Registry映射续W2b|G5 producer候选和真正目标consumer分别核当前资格、权利、scope、purpose及依赖，消费/提交前即刻重验。P08只阻断及发独立复审，不能签G5。WATCH作品消费需独立合法精确PublishedPointer，不从L5误推公开作品权。|
+
+**机器状态交接顺序**：前阶段持久候选+实际ExecutionReceipt→独立Gate决定→目标服务核准入ELIGIBLE（不是额外PASS）→创建或领取具名下一阶段单一授权/attempt→真实输入读取并校验同一manifest和资格快照→该阶段保存可追溯产物与Receipt并读回→独立Gate。当前studio-production实际是每次单阶段D00或显式D01—D05 resume（各阶段独立Grant）；不得仅因“全六阶段”把范围改为全程无授权自动派发。现行Registry环境门及D00审批/同Run scope/digest、W1 lease保持。在现有Service/受控DB函数按当前版本绑定，在已有ResearchEvent/Checkpoint/专业运行与Gate记录保存交接引用及原因；无候选/资格/消费确认不得把下一阶段“已进入/成功”写入前端。传统Stage代码/物理对象只能通过当前architecture_generation和exact refs查询；历史未归属记录隔离保留，不猜修。失败按§11.8.2、已授权WP-G1-04和W1租约/对账：已知未提交可重试相同键；未知副作用先查真实Run/receipt/Gate与账本，无明确结算不重放；阶段拥有独立失败和回退，局部合法独立分支可继续，受影响依赖按版本精确重开。后续真实工程必须取得同Project/Root逐边读回链，错误Project/Run/hash/Locator/consumer/过期实际授权、撤权或无独立G以及不具开工许可的负例全部拒绝；不把历史单点证据拼成全链。
+
 ### 11.9｜与外部AI、墨痕Agent和Studio的接口
 
 - 墨痕Agent是研究任务编排者和长期资产组织者，负责召回旧资产、拆解问题、选择阶段/方法、内外分工、接收回执、对比证据、整理候选、提出补证和复用建议；它不能自签G。
