@@ -1,0 +1,326 @@
+{
+  "schema": "mohen.stc06.batch09.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T11:47:22.263Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只调用 GET /api/admin/users/:id/detail 与 GET /api/admin/users；不写任何业务表或 identity 行、不触发写动作。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_8Msd6mo1nDNgzVhMW3JqPe9zx89H",
+        "url": "mohen-agent-2-0-32tfqna7i-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "a0a3242c2a5d144b1ee0b5c5fd645fcff10b07bd"
+      }
+    },
+    {
+      "name": "QA 账户在生产库存在",
+      "pass": true,
+      "detail": {
+        "email": "stc06.qa@mohen.test"
+      }
+    },
+    {
+      "name": "匿名 GET 用户聚合详情 → 401 拒绝且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "cacheControl": "private, no-store, max-age=0",
+        "body": {
+          "ok": false,
+          "reason": "login_required"
+        }
+      }
+    },
+    {
+      "name": "匿名 GET /api/admin/users → 401 拒绝",
+      "pass": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "非法 id → 400 invalid_user_id 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "cacheControl": "no-store",
+        "body": {
+          "ok": false,
+          "reason": "invalid_user_id"
+        }
+      }
+    },
+    {
+      "name": "不存在的账号 → 404 not_found 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "cacheControl": "no-store",
+        "body": {
+          "ok": false,
+          "reason": "not_found"
+        }
+      }
+    },
+    {
+      "name": "QA 读取本人聚合详情 → 200 ok 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "no-store",
+        "ok": true
+      }
+    },
+    {
+      "name": "账户字段与 public.users 真值一致",
+      "pass": true,
+      "detail": {
+        "user": {
+          "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+          "email": "stc06.qa@mohen.test",
+          "username": "STC06 QA",
+          "roles": [
+            "member",
+            "creator",
+            "operator",
+            "reviewer"
+          ],
+          "status": "active",
+          "created_at": "2026-12-09 03:22:35.850591+00",
+          "session_not_before": 1796786572926
+        },
+        "db": {
+          "email": "stc06.qa@mohen.test",
+          "roles": [
+            "member",
+            "creator",
+            "operator",
+            "reviewer"
+          ],
+          "status": "active",
+          "session_not_before": "1796786572926"
+        }
+      }
+    },
+    {
+      "name": "Principal 映射状态与 identity.principal_accounts 实测行一致（不按邮箱推断）",
+      "pass": true,
+      "detail": {
+        "api": "VERIFIED_LINK",
+        "db": "VERIFIED_LINK",
+        "rows": 1,
+        "note": "Principal 映射来自 identity.principal_accounts 实测行（已验证且未解绑），不按邮箱推断。"
+      }
+    },
+    {
+      "name": "各段状态 LIVE 且行数与数据库一致（成员/授权/申请/邀请/事件/会话撤销）",
+      "pass": true,
+      "detail": {
+        "api": {
+          "identityState": "VERIFIED_LINK",
+          "sessionState": "LIVE",
+          "memberships": 0,
+          "grants": 0,
+          "requests": 0,
+          "invites": 0,
+          "events": 0,
+          "productLevel": "NOT_CONNECTED",
+          "actionRoutes": [
+            "/api/admin/access-governance#revoke-grant",
+            "/api/admin/access-governance#revoke-membership",
+            "/api/admin/access-governance#revoke-invite",
+            "/api/admin/users/:id/status#status"
+          ]
+        },
+        "db": {
+          "memberships": 0,
+          "grants": 0,
+          "requests": 0,
+          "invites": 0,
+          "events": 0,
+          "revocations": 0
+        }
+      }
+    },
+    {
+      "name": "撤销入口仅指向既有授权动作，ProductLevel 如实 NOT_CONNECTED，说明标只读",
+      "pass": true,
+      "detail": {
+        "routes": [
+          "/api/admin/access-governance#revoke-grant",
+          "/api/admin/access-governance#revoke-membership",
+          "/api/admin/access-governance#revoke-invite",
+          "/api/admin/users/:id/status#status"
+        ],
+        "productLevel": "NOT_CONNECTED",
+        "note": "用户聚合详情是只读投影：复用 public.users 与 identity 七张真源表，不新建 schema、不写任何行；读不到的段如实标 UNREADABLE，未关联的映射不猜测。"
+      }
+    },
+    {
+      "name": "运营者读取另一账号聚合详情 → 200 且邮箱与列表一致、no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "target": "8909fac2-62d1-4c93-a95b-586a95901b4a",
+        "state": "VERIFIED_LINK"
+      }
+    },
+    {
+      "name": "POST 用户聚合详情路由 → 405（无写入口）",
+      "pass": true,
+      "detail": {
+        "status": 405,
+        "body": null
+      }
+    },
+    {
+      "name": "生产客户端包包含用户聚合详情只读面板接线",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 8,
+        "scripts": 10,
+        "need": [
+          "用户聚合详情（只读）",
+          "查看详情",
+          "不按邮箱推断",
+          "/api/admin/users/",
+          "用户聚合详情暂不可用；未改动任何账户、权限或会话。",
+          "撤销入口（仅指向既有授权动作，本页不新增写服务）"
+        ]
+      }
+    },
+    {
+      "name": "全程只读：users/works/修订/principals/映射/成员/授权/申请/邀请/事件/会话撤销 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "users": 11,
+          "works": 22,
+          "pubRevisions": 52,
+          "studioRevisions": 8,
+          "principals": 4,
+          "principalAccounts": 4,
+          "memberships": 0,
+          "grants": 0,
+          "requests": 0,
+          "invites": 0,
+          "events": 0,
+          "sessionRevocations": 0
+        },
+        "after": {
+          "users": 11,
+          "works": 22,
+          "pubRevisions": 52,
+          "studioRevisions": 8,
+          "principals": 4,
+          "principalAccounts": 4,
+          "memberships": 0,
+          "grants": 0,
+          "requests": 0,
+          "invites": 0,
+          "events": 0,
+          "sessionRevocations": 0
+        }
+      }
+    }
+  ],
+  "raw": {
+    "qa": {
+      "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+      "roles": [
+        "member",
+        "creator",
+        "operator",
+        "reviewer"
+      ],
+      "status": "active"
+    },
+    "db": {
+      "expectedIdentityState": "VERIFIED_LINK",
+      "mappingRows": 1,
+      "sectionCounts": {
+        "memberships": 0,
+        "grants": 0,
+        "requests": 0,
+        "invites": 0,
+        "events": 0,
+        "revocations": 0
+      }
+    },
+    "detail": {
+      "identityState": "VERIFIED_LINK",
+      "sessionState": "LIVE",
+      "memberships": 0,
+      "grants": 0,
+      "requests": 0,
+      "invites": 0,
+      "events": 0,
+      "productLevel": "NOT_CONNECTED",
+      "actionRoutes": [
+        "/api/admin/access-governance#revoke-grant",
+        "/api/admin/access-governance#revoke-membership",
+        "/api/admin/access-governance#revoke-invite",
+        "/api/admin/users/:id/status#status"
+      ]
+    },
+    "users_count": 11,
+    "admin_page": {
+      "status": 200,
+      "scripts": 10
+    },
+    "counts": {
+      "before": {
+        "users": 11,
+        "works": 22,
+        "pubRevisions": 52,
+        "studioRevisions": 8,
+        "principals": 4,
+        "principalAccounts": 4,
+        "memberships": 0,
+        "grants": 0,
+        "requests": 0,
+        "invites": 0,
+        "events": 0,
+        "sessionRevocations": 0
+      },
+      "after": {
+        "users": 11,
+        "works": 22,
+        "pubRevisions": 52,
+        "studioRevisions": 8,
+        "principals": 4,
+        "principalAccounts": 4,
+        "memberships": 0,
+        "grants": 0,
+        "requests": 0,
+        "invites": 0,
+        "events": 0,
+        "sessionRevocations": 0
+      }
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-09 A18 准入 46 项中，本增量仅新增 ADM-019 只读用户聚合详情投影（库 + 路由 + Admin 面板）。ADM-006/007（正式 Editorial decision 路由到 formalDecide、精确双 Revision 比较）与 CHANGES_REQUESTED 接通为 2026-12-23 旧 Batch-09 既有实现（见 STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json），本增量未重复施工；ADM-001/002/003/024/026/027/029/032 只读投影与既有 Admin 组件（QualityGovernance/ExecutionReadiness/AccessGovernance/治理队列）已在位，其准入原文标 PARTIAL_ADMIT，未闭合部分（独立 Finding 实体、人工处置、Agent task-bound 事件账本、新事件账本、新风险案件 schema、恢复执行引擎、四队列 Agent 事件持久化）保持 HOLD；ADM-023 六治理操作稳定幂等 key 回放/异 payload 冲突/未知结果对账与退休操作者审计仅在 DB 函数层具备幂等，客户端回放对账未单独施工；ADM-028 统一 ConfirmDialog 影响预览、ADM-031 独立 Gate 候选签发/撤销 API 接线、DLG-009 FE-1—FE-4 屏幕级基线均未在本增量施工；仅要求/继承/HOLD/第6/7类证据缺口项（ADM-004/005/008/009/010/011/012/013—018/020/021/022/025/030、DLG-006、GAT-006—010、KNO-006/022/024/025/026、STD-D07、XWK-011）如实保持原状未写码；生产 identity.governance_grants/project_memberships 仍为 0 行，故第6类生产证据 HOLD 不变。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_8Msd6mo1nDNgzVhMW3JqPe9zx89H",
+    "url": "mohen-agent-2-0-32tfqna7i-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "a0a3242c2a5d144b1ee0b5c5fd645fcff10b07bd"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T11:47:51.896Z"
+}
