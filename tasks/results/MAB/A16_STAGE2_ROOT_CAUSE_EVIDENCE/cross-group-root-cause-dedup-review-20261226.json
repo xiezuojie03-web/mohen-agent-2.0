@@ -24089,5 +24089,1351 @@
       }
     ],
     "next": "阶段6：逐308能力正式母表（118继承、188新增详细、2明确保留）对216原Mapping发现、188既有责任/证据单元及40WP反查具体分句检查实际根因遗漏、别名、责任和依赖；随后核历史45、U07/API及既有旅程，实质疑点定点补证，最终全文/main回读裁定。不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_GL": {
+    "date": "2026-12-27",
+    "source_head": "735b44876d97ec138a3e87b2708f6ddb10d7851a",
+    "method": "正式母表第1—18行，15当前详细能力原件与main树核Blob；3继承能力原V1.17 Blob原段回读。按每项原裁定具体差额找到既有记录、边界和独立差额；检查GL005当前API合同精确义务。",
+    "summary": {
+      "reviewed": 18,
+      "total": 308,
+      "detailed_sources": 15,
+      "inherited": 3,
+      "precise_scope_or_calibration": 4,
+      "remaining": 290,
+      "final_root_cause_count": null
+    },
+    "current_api_contract": {
+      "path": "specs/API_TOOL_CONTRACT.md",
+      "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f",
+      "anchor": "§11.1 GlobalSearch服务",
+      "obligation": "逻辑filters/cursor及下一游标、公开资格和逐请求重核明确"
+    },
+    "records": [
+      {
+        "order": 1,
+        "capability_id": "GL-001",
+        "name": "全局品牌与产品入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-001-20261225.json",
+        "source_blob_sha": "ff4e470bc52d58291654edcda1203419aae0a734",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE",
+          "findings": [],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "engineering": "NO_CONFIRMED_ENGINEERING_OMISSION",
+            "data_permission": "NOT_APPLICABLE_TO_BRAND_ENTRY; business access remains separately guarded",
+            "production": "PARTIAL_VERIFIED; six-face shell presence verified, brand-click action not separately browser-recorded",
+            "test": "NO_CURRENT_TEST_FAILURE_FOUND_WITHIN_SCOPE"
+          },
+          "limitations": [
+            "Batch-04生产浏览器记录验证品牌/导航呈现与六面单壳，但未单独记录品牌Link点击后的页面URL/回退动作。",
+            "此裁定仅限GL-001品牌与HOME入口；不把GL-002导航项权限、GL-003Host对象绑定、GL-018账户状态或其他业务能力的缺口归入GL-001。",
+            "WP-G4-05历史READY_WITH_LIMITATIONS不等于该WP当前全量PASS；40个WP当前状态仍需独立复核。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73",
+            "direct_mapping_edges": [
+              "G-01",
+              "G-03"
+            ],
+            "crosswalk_status": "GL-001直接关联G-01/G-03；无待裁定关系",
+            "contract": "G-01要求共享RootLayout与统一产品入口；G-03要求全局导航品牌入口跨工作面一致，品牌点击回到HOME，不在各面重复造导航。",
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-05",
+            "unique_subresponsibility": "全局品牌/Global Navigation入口：品牌标识、产品名称、统一HOME返回链接及跨工作面导航呈现。",
+            "supporting_wp": "WP-G4-04",
+            "supporting_scope": "唯一Global Host/共享RootLayout承载；是品牌入口的共同壳层依赖，不替代WP-G4-05对品牌/导航行为的直接责任。",
+            "evidence": "WP-G4-05定点审查报告明确列GL-001 Global Navigation；WP-G4-05 AI独立复核为READY_WITH_LIMITATIONS；WP-G4-04负责共享Host/RootLayout。"
+          }
+        },
+        "existing_coverage_refs": [],
+        "adjudication_handoff": "POS：品牌入口/根布局无确认遗漏",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 2,
+        "capability_id": "GL-003",
+        "name": "当前工作面识别",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "original": {
+          "source_section": "§10.6.2",
+          "source_lines": [
+            "| GL-003 | 当前工作面识别 | WP-G4-04 / 04 | 5 | — | G-03; G-04; G-05; C-06 | G-03;G-04;G-05;C-06 | — | C-06,G-04,G-05,M5-02 | VERIFIED_EDGE_PRESENT | B3 V1.42 §3.1 G-03/G-04/G-05 and §3.7 C-06; current workface context and unique Host/Envelope. | L1797 | — | 差距：路由级当前工作面识别已存在，Host有情境Adapter底座；但任务/焦点语境的完整性依赖各Adapter与工作面实现，尚未证明全工作面一致且可解释，E2E部署回执缺失。；未决：路由级当前工作面识别已存在，Host有情境Adapter底座；但任务/焦点语境的完整性依赖各Adapter与工作面实现，尚未证明全工作面一致且可解释，E2E部署回执缺失。；`GlobalNav.tsx`和`MobilePrimar… |",
+            "| GL-003 当前工作面识别 | pathname可识别六工作面；唯一Host装配已生产验证 | 路由识别只解决“当前在哪个工作面”，不自动提供本人ProjectRef、TaskRef或权限上下文；工作面识别不能等同完整任务情境。 |",
+            "| GL-003 | B3-CL-UX-001；B3-CL-HOST-001；B3-CL-ENV-001 | §0.4 B3-CL-UX-001→第2.2节；§0.4 B3-CL-HOST-001→第1.1、2.2、3.7、6.1节；§0.4 B3-CL-ENV-001→第1.1、3.7、5.2节 |"
+          ]
+        },
+        "existing_coverage_refs": [
+          "G03-FINAL-02",
+          "RC-REVIEW-23.a",
+          "RC-SHARED-03.b"
+        ],
+        "adjudication_handoff": "当前工作面识别与导航消费分责，五面缺合法Project/Task持久上下文，已有局部识别不否认",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 3,
+        "capability_id": "GL-004",
+        "name": "响应式导航",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-004-20261225.json",
+        "source_blob_sha": "04929d5ea560e0734232802233cbcf30b879c419",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+          "findings": [],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "historical_engineering": "ENGINEERING_DEFECT_TABLET_BREAKPOINT_NOT_IMPLEMENTED",
+            "current_engineering": "CORRECTED_IN_CURRENT_MAIN",
+            "production": "BATCH04_PRODUCTION_BROWSER_VERIFIED_WITH_DEPLOYMENT_SHA_LIMITATION",
+            "data_permission": "NOT_APPLICABLE_TO_RESPONSIVE_LAYOUT",
+            "test": "RESPONSIVE_VIEWPORT_AND_KEYBOARD_NAV_FOCUS_PARTIALLY_VERIFIED; screen reader/reduced-motion belong to separate accessibility capability"
+          },
+          "limitations": [
+            "Batch-04 production browser record did not capture deployed commit SHA; current-main CSS and 2026-12-23 runtime evidence are consistent but not byte-for-byte deployment-attested.",
+            "No new browser run in this audit turn.",
+            "Screen reader and reduced-motion verification are not part of GL-004; keep them under GL-018/accessibility.",
+            "G-03 mapping findings concerning GL-015 semantic misallocation, GL-003 WP split, registration mode and session revocation are separate capabilities and are not charged to GL-004."
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 G-03 / §2.2 / §2.3 / §11.10",
+            "direct_mapping_edges": [
+              "G-03"
+            ],
+            "responsive_contract": {
+              "desktop": "≥1280px",
+              "tablet": "768—1279px",
+              "mobile": "<768px",
+              "minimum_width": "320px"
+            },
+            "design_gap_found": false,
+            "note": "桌面/平板/手机断点、移动端五项底栏及键盘焦点等已有施工级设计。"
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-05",
+            "unique_subresponsibility": "GL-004 Responsive Navigation：桌面/平板/手机导航布局、断点和五项移动底栏的前端呈现。",
+            "supporting_wp": "WP-G4-04",
+            "supporting_scope": "共享RootLayout/Global Host壳层依赖，不承担GL-004响应式导航的直接施工责任。",
+            "evidence": "WP-G4-05定点审查报告范围明确包含GL-004；历史READY_WITH_LIMITATIONS不代表当时浏览器/生产通过，Batch-04后续生产浏览器证据补齐导航行为验证。"
+          }
+        },
+        "existing_coverage_refs": [
+          "G03-FINAL-06",
+          "RC-REVIEW-37"
+        ],
+        "adjudication_handoff": "POS：历史响应式缺陷已修，不派重复任务",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 4,
+        "capability_id": "GL-006",
+        "name": "搜索反馈与恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-006-20261225.json",
+        "source_blob_sha": "dff0b0b62acd3e6a584fc271f16f756b263f6694",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED_WITH_PRODUCTION_EVIDENCE_LIMITATIONS",
+          "findings": [
+            {
+              "id": "GL006-BOUNDARY-01",
+              "type": "SCOPE_BOUNDARY",
+              "detail": "Batch-04 real hit返回的作品链接与知识结果的可点击TypedRef/Revision/资格核验属于GL-005，不在本次GL-006根因裁定范围；GL-005当前仍有知识结果身份/正向命中证据缺口。"
+            },
+            {
+              "id": "GL006-BOUNDARY-02",
+              "type": "SCOPE_BOUNDARY",
+              "detail": "搜索服务端检索覆盖、索引新鲜度、结果权限和知识材料来源正确性属于GL-005/知识检索，不因GL-006反馈状态正确而通过。"
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "historical_engineering": "ERROR/DEGRADED/EMPTY/TIMEOUT状态与重试行为未完整接线",
+            "current_engineering": "CORRECTED_IN_CURRENT_MAIN",
+            "production": "REAL_HIT_AND_DEGRADED_VERIFIED; error/retry/timeout/healthy-empty verified by intercepted production-browser responses",
+            "data_permission": "Search results qualification/rights belong GL-005 and G5; do not charge them to GL-006",
+            "test": "Production browser coverage exists, but deployment SHA and un-intercepted production error/empty cases remain unverified"
+          },
+          "limitations": [
+            "Batch-04生产记录没有部署commit SHA，不能证明与当前main源码逐字节一致。",
+            "真实生产正向命中和来源降级有证据；健康空结果、HTTP错误/重试和超时主要由生产浏览器拦截响应验证。",
+            "本轮未运行新浏览器。",
+            "GL-005结果身份、知识材料正向命中及权限验证仍单独保持未准出。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 G-07; cross-surface error/recovery context G-05",
+            "direct_mapping_edges": [
+              "G-07"
+            ],
+            "context_edges": [
+              "G-05"
+            ],
+            "requirements": [
+              "loading反馈",
+              "success/real results",
+              "healthy empty state",
+              "degraded/partial source notice",
+              "HTTP/provider error",
+              "timeout",
+              "保留查询并重试",
+              "错误不得伪装为空结果"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-06",
+            "unique_subresponsibility": "Global Search UI：查询执行反馈、加载/成功/空结果/部分降级/失败/超时状态区分、查询保留与重试。",
+            "supporting_context": "G-05统一错误与回执/恢复上下文；不替代WP-G4-06对全局搜索反馈的直接责任。",
+            "evidence": "WP-G4-06定点审查报告明确覆盖GL-006搜索反馈与恢复。"
+          }
+        },
+        "existing_coverage_refs": [
+          "G07-FINAL-01",
+          "G07-FINAL-02"
+        ],
+        "adjudication_handoff": "POS：反馈旧缺陷已修，知识搜索结果问题归GL005",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 5,
+        "capability_id": "GL-007",
+        "name": "全局通知入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-007-20261225.json",
+        "source_blob_sha": "67f094642effe3128f739c09f109cfdf513541e2",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; PRODUCTION_CURSOR_ROUNDTRIP_NOT_VERIFIED",
+          "findings": [
+            {
+              "id": "GL007-F01",
+              "type": "ACCEPTANCE_EVIDENCE_GAP",
+              "detail": "生产通知列表只有17条，默认首屏50条，未产生next_cursor；未验证真实DB/API游标从第一页到第二页再到终页的完整往返。"
+            },
+            {
+              "id": "GL007-F02",
+              "type": "AUTHORIZED_EVENT_SCOPE",
+              "detail": "当前只有studio.execution_receipts触发通知；没有历史回填和其他业务事件类别。这是B3/工作包确认的当前范围，不作为工程缺陷，但产品不能暗示所有研究/项目事件都会通知。"
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "engineering": "NO_CONFIRMED_CURRENT_IMPLEMENTATION_OMISSION",
+            "data": "当前生产QA通知17条，少于默认50条，真实next_cursor未产生；未为制造分页而向生产写入合成通知。",
+            "permission": "H2双用户/角色探针与Batch04生产账户切换均有本人隔离证据。",
+            "test": "cursor逻辑/失败恢复有单元与生产浏览器拦截响应测试；真实生产游标往返NOT_VERIFIED。",
+            "root_cause": "证据缺口来自生产数据量/未执行真实cursor roundtrip，不是已确认设计或代码缺陷。"
+          },
+          "limitations": [
+            "未执行生产写入以制造超过50条的通知样本。",
+            "H2双用户真实注册账户测试运行于隔离PG17，不是生产通知数据；生产数据库角色探针证明无Session fail-closed。",
+            "Batch04生产浏览器验证17条本人通知和换号隔离，但没有真实next_cursor。",
+            "分页、续页失败、重试、去重使用生产浏览器拦截响应和单元测试验证。",
+            "当前生产部署commit SHA未由Batch04通知回执单独记录；本轮未新跑浏览器。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 G-07; global navigation context G-03",
+            "direct_mapping_edges": [
+              "G-07"
+            ],
+            "context_edges": [
+              "G-03"
+            ],
+            "requirements": [
+              "本人Principal通知投影",
+              "可信Session与RLS双层隔离",
+              "未读数由服务端返回",
+              "单条/全部已读",
+              "稳定(created_at,id)倒序游标",
+              "续页去重",
+              "失败游标重试并保留已加载页",
+              "账户切换清空旧身份缓存",
+              "通知事件来源与范围明示"
+            ],
+            "event_scope": "当前仅studio.execution_receipts真实AFTER INSERT事件产生通知；不承诺历史回填或其他业务事件类别。",
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-06",
+            "unique_subresponsibility": "Global Notification Center：通知入口、本人列表、未读数、cursor续页、单条/全部已读、身份切换和错误恢复。",
+            "evidence": "G-07 Mapping与WP-G4-06定点审查报告明确WP-G4-06直接承接GL-007。"
+          }
+        },
+        "existing_coverage_refs": [
+          "G07-FINAL-04",
+          "G07-FINAL-07"
+        ],
+        "adjudication_handoff": "E5与当前事件授权边界",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 6,
+        "capability_id": "GL-008",
+        "name": "通知已读管理",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-008-20261225.json",
+        "source_blob_sha": "8c2b746e284aaac13cadf6a6084d617febb10096",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_DEFECT_STALE_ACTOR_MUTATION_RESPONSE_CAN_CORRUPT_CURRENT_ACCOUNT_UI_STATE",
+          "findings": [
+            {
+              "id": "GL008-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "单条已读Mutation缺少请求Actor快照及响应落地前Actor一致性检查，旧账户迟到响应可更新当前未读数。"
+            },
+            {
+              "id": "GL008-F02",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "全部已读Mutation缺少Actor一致性检查，旧账户迟到响应可将当前账户列表错误标记已读并将未读数置零。"
+            },
+            {
+              "id": "GL008-F03",
+              "type": "TEST_COVERAGE_GAP",
+              "detail": "H2/E2E只验证顺序切换，未验证单条/全部PATCH in-flight期间切换账户且旧响应迟到。"
+            },
+            {
+              "id": "GL008-F04",
+              "type": "PRODUCTION_EVIDENCE_GAP",
+              "detail": "生产已读写入后重新GET持久化回读及并发竞态均未验证。"
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "engineering": "CONFIRMED_CURRENT_FRONTEND_ENGINEERING_OMISSION",
+            "data": "read字段及user_ref模型存在，未发现Schema缺失或数据损坏证据。",
+            "permission": "API/Repository/RLS本人隔离有效，未发现服务端跨用户写入绕过。",
+            "test": "H2顺序生命周期通过；缺少mutation并发身份切换回归；生产已读写入回读未验证。",
+            "root_cause": "两种已读Mutation未绑定请求发起ActorRef，响应落地时未核验当前身份，旧账户回执可污染新账户UI。"
+          },
+          "limitations": [
+            "本轮只读审计，未修改代码、API、Repository、Schema、RLS/GRANT或生产数据。",
+            "H2顺序A→B→A测试不能覆盖异步PATCH响应竞态。",
+            "没有真实生产已读写入回执，不以隔离库测试冒充生产PASS。",
+            "未运行真实浏览器竞态测试；当前代码已足以确认缺少Actor保护，复现测试待后续授权整改。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 §6.1 G-07; WP-G4-06 §6.3",
+            "direct_mapping_edges": [
+              "G-07"
+            ],
+            "context_edges": [
+              "G-03",
+              "AUTH-01"
+            ],
+            "requirements": [
+              "本人Principal限定的单条/全部已读",
+              "PATCH成功后按服务端回执同步状态与unread_count",
+              "跨用户notification_id返回404",
+              "Session失效返回401",
+              "账户身份变化清理旧身份缓存",
+              "已读状态重新GET后保持持久化"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-06",
+            "unique_subresponsibility": "单条及全部已读动作、本人限定、服务端回执与未读数同步、跨用户拒绝、Session失效和账户切换状态隔离。",
+            "evidence": "WP-G4-06 §2/§6.3要求单条只更新当前用户指定通知、全部已读只作用当前用户、成功后按服务端回执同步状态与unread_count、跨用户ID 404、Session失效401。"
+          }
+        },
+        "existing_coverage_refs": [
+          "G07-FINAL-05"
+        ],
+        "adjudication_handoff": "E2：单条/全部已读均缺actor快照与迟到响应一致性；测试补竞态及持久化",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 7,
+        "capability_id": "GL-009",
+        "name": "通知异常恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-009-20261225.json",
+        "source_blob_sha": "24aeee90e61184db108dc6b9a5231c5ac14c90a4",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_DEFECT_AUTHENTICATION_FAILURE_DURING_NOTIFICATION_RETRY_DOES_NOT_CLEAR_PRIVATE_CACHE_OR_ENTER_AUTH_REQUIRED",
+          "findings": [
+            {
+              "id": "GL009-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "loadMoreNotifications收到401后只设置auth_required，不清空notifications、unread_count、cursor及failedCursor，未满足私有缓存清理合同。"
+            },
+            {
+              "id": "GL009-F02",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "retryNotifications未单独处理401；续页重试401进入append失败分支，恢复ready并保留已加载通知，未显示登录要求，可能在Session失效后继续展示旧私有通知。"
+            },
+            {
+              "id": "GL009-F03",
+              "type": "TEST_COVERAGE_GAP",
+              "detail": "当前单测与E2E未覆盖续页401及失败游标重试401的UI状态、缓存清理和只读重试边界。"
+            },
+            {
+              "id": "GL009-F04",
+              "type": "PRODUCTION_EVIDENCE_GAP",
+              "detail": "没有生产真实Session失效发生在续页/重试期间的浏览器回执。"
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "engineering": "CONFIRMED_CURRENT_FRONTEND_ENGINEERING_OMISSION",
+            "data": "无通知数据Schema缺口证据；问题发生在客户端错误状态与缓存生命周期。",
+            "permission": "API按Session返回401，未发现服务端越权；问题是客户端收到401后的处理不完整。",
+            "test": "单测覆盖503/分页重试状态但缺少续页401与重试401回归；生产浏览器该路径NOT_VERIFIED。",
+            "root_cause": "loadMoreNotifications的401分支未清空私有通知状态；retryNotifications未区分401，续页重试401被当作可恢复分页错误，导致旧通知继续显示。"
+          },
+          "limitations": [
+            "本轮只读审计，未修改代码/API/Repository/Schema/RLS/GRANT/生产数据。",
+            "当前main代码足以确认401分支遗漏；未运行浏览器复现。",
+            "503重试及续页失败保留已加载内容已有单元测试，但不等于生产真实503演练。",
+            "生产Session失效后的通知续页/重试行为保持NOT_VERIFIED。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 §6.1 G-07; WP-G4-06 §6.4",
+            "direct_mapping_edges": [
+              "G-07"
+            ],
+            "context_edges": [
+              "G-03",
+              "AUTH-01"
+            ],
+            "requirements": [
+              "401显示登录要求并清空私有缓存",
+              "503及其他可恢复服务失败显示错误而非空态",
+              "续页失败保留已加载通知并显示原位重试",
+              "重试先刷新当前Session后重新GET",
+              "重试失败仍明确显示错误",
+              "重试不得触发PATCH或其他写操作"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-06",
+            "unique_subresponsibility": "GlobalNav通知面板401/503异常状态、私有缓存清理、首屏与续页失败恢复、失败游标重试及重试只读边界。",
+            "evidence": "WP-G4-06 §2/§6.4明确401显示登录要求并清空私有缓存；503/其他可恢复失败显示错误原因类别和显式重试；重试刷新Session后重新GET；不得将503、超时、无效cursor或解析错误显示为暂无通知；重试失败保留明确错误且不得触发PATCH。"
+          }
+        },
+        "existing_coverage_refs": [
+          "G07-FINAL-06"
+        ],
+        "adjudication_handoff": "E2：401首次续页与失败游标retry两分支；清空列表/计数/cursor与AUTH_REQUIRED",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 8,
+        "capability_id": "GL-013",
+        "name": "个人等级与申请",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-013-20261225.json",
+        "source_blob_sha": "bc4457c673e16b129af6d5191155cbf1f05b517c",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_DESIGN_AND_ENGINEERING_GAP_PRODUCTLEVEL_APPLICATION_APPROVAL_AND_DECISION_LIFECYCLE_NOT_DEFINED_OR_IMPLEMENTED",
+          "findings": [
+            {
+              "id": "GL013-F01",
+              "type": "CONFIRMED_DESIGN_GAP",
+              "detail": "B3 and supporting contracts do not define an implementation-grade ProductLevel application/approval state machine, qualification rules, decision/receipt/history contract, or complete API/persistence/UI acceptance contract."
+            },
+            {
+              "id": "GL013-F02",
+              "type": "CONFIRMED_AUTHORITY_HOLD",
+              "detail": "No platform-policy-designated ProductLevel Approver/authority reference is established. Project Owner, Operator and Agent cannot be presumed to hold this authority."
+            },
+            {
+              "id": "GL013-F03",
+              "type": "CONFIRMED_ENGINEERING_NOT_IMPLEMENTED",
+              "detail": "Production schema, auth/session responses, registration route, UI, API and repository contain no ProductLevel lifecycle implementation; roles[] cannot substitute."
+            },
+            {
+              "id": "GL013-F04",
+              "type": "CONFIRMED_MAPPING_RESPONSIBILITY_GAP",
+              "detail": "A-04 direct edge includes GL-013, but WP-G7-02 only covers partial overlap and does not directly own GL-013; no unique WP/sub-responsibility is currently evidenced."
+            },
+            {
+              "id": "GL013-F05",
+              "type": "PRODUCTION_AND_TEST_EVIDENCE_GAP",
+              "detail": "No ProductLevel application/decision production records or positive/negative lifecycle tests exist; current production access_requests action allowlist excludes ProductLevel."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "CONFIRMED_DESIGN_GAP: semantic enum and broad approval principles exist, but the application/decision/receipt lifecycle and authoritative ProductLevel Approver source are not specified at implementation-grade.",
+            "engineering": "CONFIRMED_NOT_IMPLEMENTED: no production ProductLevel field, application entity, decision/history entity, API, repository/service or user-facing flow.",
+            "data": "CONFIRMED_SCHEMA_AND_PERSISTENCE_GAP: production public.users has no ProductLevel fields; no dedicated ProductLevel tables; generic access_requests excludes product_level action.",
+            "permission": "CONFIRMED_AUTHORITY_SOURCE_HOLD: platform ProductLevel Approver must be designated by policy; no authoritative approver/Grant reference identified. Must remain default-deny; do not infer Owner, Operator or Agent authority.",
+            "test": "No ProductLevel-specific E2E, API, unit or production lifecycle evidence identified; no valid production positive/negative approval path to test.",
+            "root_cause": "ProductLevel was specified only as a three-value account capability enum and identity boundary, while the construction-grade application/eligibility/approval/decision/history/receipt and approver-authority contract was never completed. Consequently no ProductLevel application service, persistence, API, permission or user journey was built. A-04→WP responsibility mapping also fails to assign GL-013 to a unique WP."
+          },
+          "limitations": [
+            "本轮只读GitHub main与生产Supabase元数据/计数；未修改代码、Schema、Migration、RLS/GRANT、角色、生产数据或部署。",
+            "没有为缺失的ProductLevel Approver指定人或角色；保持PENDING_AUTHORITY/HOLD。",
+            "不把public.users.roles[]中的creator角色、R4静态原型或通用identity.access_requests误认成ProductLevel。",
+            "没有唯一WP可被证据确认；A-04直接Mapping关系已复核，但WP责任缺口保留，不冒认WP-G7-02。"
+          ],
+          "design_basis": {
+            "status": "PARTIALLY_COVERED_NOT_IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 §3.5 A-04; §11.6.4 P5; §11.6.5; §11.7; §3.7 C-07",
+            "direct_mapping_edges": [
+              "A-04"
+            ],
+            "context_edges": [
+              "AUTH-01",
+              "A-03"
+            ],
+            "security_contract": "SECURITY_ACCESS_CONTRACT §12.1/§12.3/§14.3",
+            "api_contract": "API_TOOL_CONTRACT §10.2",
+            "missing施工级_elements": [
+              "ProductLevel application resource and exact request fields",
+              "eligibility policy and rule evaluation contract",
+              "request/verification/approval/rejection/withdrawal/suspension/revocation/expiry state machine with transition guards",
+              "authoritative ProductLevel Approver identity/authority source and delegation limits",
+              "ProductLevelDecision schema, append-only history, actor/reason/policy-version/effective-time and readback receipt",
+              "request/decision API operations, response/error/idempotency/concurrency contract",
+              "user-facing status, notification and appeal/retry presentation",
+              "physical persistence binding, RLS/GRANT and negative acceptance matrix"
+            ],
+            "authority_gap": "SECURITY_ACCESS_CONTRACT requires a platform-policy-designated ProductLevel Approver; B3 records the approver/authority source as unresolved. No source reviewed names the authorized platform approver or establishes a usable authority reference.",
+            "design_gap_found": true,
+            "interpretation": "SECURITY §12.1 establishes ProductLevel meanings and broad lifecycle invariants; §14.3 distinguishes approval responsibilities and API §10.2 names possible response fields. These are semantic/target-level rules, not a complete construction-grade application/decision/receipt contract. PERSISTENCE_BINDING_CONTRACT has no ProductLevel persistence binding; B3 does not close the missing request state machine, approver source, API/persistence and UI acceptance details."
+          },
+          "wp_responsibility": {
+            "mapping_id": "A-04",
+            "relationship_status": "CURRENT_V173_DIRECT_EDGE_RECONFIRMED",
+            "direct_capability_ids": [
+              "GL-013",
+              "ADM-019",
+              "ADM-020",
+              "ADM-018",
+              "ADM-021",
+              "ADM-030"
+            ],
+            "unique_wp": "NOT_IDENTIFIED",
+            "wp_assignment_status": "MISSING_DIRECT_WP_RESPONSIBILITY",
+            "historical_wp_overlap": "WP-G7-02 covers only partial overlapping identity capabilities and does not include GL-013 as a direct capability edge; it cannot be inherited as GL-013's unique WP.",
+            "conclusion": "A-04 is the direct Mapping, but the available current WP evidence does not establish a unique WP/sub-responsibility for GL-013. Do not fabricate WP-G7-02 ownership or mark Mapping complete."
+          }
+        },
+        "existing_coverage_refs": [
+          "A-04-FR1",
+          "C06-F03.a"
+        ],
+        "adjudication_handoff": "D2/HOLD：ProductLevel对象/状态/决策/历史/授权/唯一WP设计缺，不把无授权工程当独立已确认E缺陷",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 9,
+        "capability_id": "GL-016",
+        "name": "全局回退与返回锚点",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-016-20261225.json",
+        "source_blob_sha": "7b0e0da3f09a08650ba54d6f93c91efd103937da",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "PARTIAL_ENGINEERING_IMPLEMENTATION_GENERIC_LIVE_RETURNANCHOR_NOT_CONNECTED_AND_STRUCTURED_DEMO_RETURN_DROPS_STATE",
+          "findings": [
+            {
+              "id": "GL016-F01",
+              "type": "CONFIRMED_ENGINEERING_NOT_CONNECTED",
+              "detail": "Live Host requestHandoff returns immediately when not Demo; no generic Live ContextEnvelope/ReturnAnchor builder and target receiver across six workfaces."
+            },
+            {
+              "id": "GL016-F02",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "Generic returnToOrigin uses only anchor.path and drops separate viewKey/cardId/cursor/scrollOffset/selectedRef/panelState. Home adapter supplies path='/' with viewKey/cardId separately, so this generic return cannot restore the exact origin state."
+            },
+            {
+              "id": "GL016-F03",
+              "type": "PRODUCTION_VERIFIED_NARROW_SUCCESS",
+              "detail": "WATCH→EXP→WATCH is implemented and production verified for exact WorkRevision/chapter with server revalidation; this is a narrow exception and must not be generalized to other workfaces."
+            },
+            {
+              "id": "GL016-F04",
+              "type": "PRODUCTION_EVIDENCE_GAP",
+              "detail": "No same user/object lineage production proof exists for a generic six-workface ReturnAnchor/ContextEnvelope journey; HOME→EXP production return evidence uses Demo fixture."
+            },
+            {
+              "id": "GL016-F05",
+              "type": "WP_TRACEABILITY_GAP",
+              "detail": "G-05 subresponsibilities are distributed across multiple WPs; no unique WP is proven for GL-016 complete ownership."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_RETURNANCHOR_SCHEMA_OR_SEMANTIC_DESIGN_GAP; B3 defines fields and safety/restore requirements.",
+            "engineering": "CONFIRMED_PARTIAL_ENGINEERING_IMPLEMENTATION: Live generic Envelope/handoff absent; Host returnToOrigin ignores structured anchor fields; only WATCH→EXP has production-verified route-specific return.",
+            "data": "G-05 ReturnAnchor is not a permission-bearing database entity; WATCH→EXP persists origin_snapshot in existing explore_sessions. Generic Live Envelope/anchor persistence across surfaces is absent/not connected.",
+            "permission": "WATCH→EXP server verifies owner and current exact publication/revision before return; other cross-workface destinations still need their own current-session/Owner/Membership/Grant/rights/qualification checks. URL/anchor is never authorization.",
+            "test": "Unit tests cover safe path validation and WATCH handoff anchor validation; Batch-19 production browser proves one real Live path; Batch-18 HOME restoration is Demo fixture. Generic six-surface and structured Host restore not proven.",
+            "responsibility": "G-05 is cross-cutting and the current mapping audit lists multiple WP candidates; no unique WP/subresponsibility owner for all GL-016 is established."
+          },
+          "limitations": [
+            "本轮只读当前main、B3 V1.73、G-05子责任证据、Batch-18/19生产回执和当前代码/单测；未修改代码/API/Schema/Migration/RLS/GRANT/生产数据。",
+            "Batch-18 HOME回返证据为Demo fixture，不计Live知识对象成功。",
+            "Batch-19真实Live返回只覆盖WATCH→EXP→WATCH，不代表全局ReturnAnchor跨六工作面通过。",
+            "本轮未运行新浏览器测试；已有Batch-19生产证据可复用的范围仅限其精确路径/对象/版本/章节。",
+            "G-05为cross-cutting，未伪造唯一WP；责任映射缺口保留。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT_FOR_RETURNANCHOR_V1",
+            "current_b3": "B3 V1.73 §6.1 G-05; §13.1 ReturnAnchorV1; §11.3 HOME restoration; §11.9 cross-workface contracts",
+            "direct_mapping_edges": [
+              "G-05"
+            ],
+            "context_edges": [
+              "G-04",
+              "C-01",
+              "C-03",
+              "C-07",
+              "C-08"
+            ],
+            "return_anchor_fields": [
+              "surface",
+              "path",
+              "viewKey",
+              "cardId",
+              "cursor",
+              "scrollOffset",
+              "selectedRef (TypedRef@Revision)",
+              "panelState"
+            ],
+            "required_behavior": [
+              "same-origin safe path",
+              "restore original surface/view/object/revision and user position",
+              "target-side reauthentication and current Revision/rights/qualification check",
+              "invalid/expired/revoked references fall back to safe entry with explanation",
+              "URL/ReturnAnchor never acts as authorization"
+            ],
+            "design_gap_found": false,
+            "interpretation": "B3 ReturnAnchorV1 fields, HOME-specific focus/perspective/trackPhase restoration and cross-workface reauthorization/failure rules are sufficiently defined. The primary confirmed gap is incomplete Live engineering connection and incomplete generic Host restoration. A-04/G-05 cross-cutting responsibility does not resolve into one unique WP for this capability."
+          },
+          "wp_responsibility": {
+            "mapping_id": "G-05",
+            "mapping_title": "ContextEnvelope、Receipt与Checkpoint",
+            "relationship_status": "CURRENT_V173_DIRECT_EDGE_RECONFIRMED",
+            "direct_capability_ids": [
+              "GL-003",
+              "GL-016",
+              "GL-017",
+              "EXP-027",
+              "MOH-007",
+              "MOH-006",
+              "MOH-009",
+              "MOH-011",
+              "MOH-012",
+              "MOH-014",
+              "MOH-015",
+              "MOH-017",
+              "MOH-018",
+              "MOH-020",
+              "XWK-019",
+              "XWK-013"
+            ],
+            "unique_wp": "NOT_IDENTIFIED",
+            "wp_assignment_status": "CROSS_CUTTING_RESPONSIBILITY_NOT_RECONCILED_TO_UNIQUE_WP",
+            "subresponsibility": "G05-SR09 ReturnAnchor exact origin surface/object/revision/view and restoration; dependencies G05-SR02/SR03/SR04 Live Envelope source, server validation and target-side reauthorization.",
+            "wp_candidates": [
+              "WP-G4-04",
+              "WP-G5-04",
+              "WP-G5-05",
+              "WP-G1-03",
+              "WP-G1-04",
+              "WP-G6-04",
+              "WP-G7-02/03"
+            ],
+            "evidence": "mapping-subresponsibility-audit-G-05-20261225.json states G-05 is cross-cutting, no single WP can accept the whole Mapping, and SR09 is DEMO_ONLY_LIVE_NOT_CONNECTED in the mapping audit's snapshot. Its candidate WP list spans host, crossface handoff, Studio task, Personal Resume and security work. No one WP can be truthfully assigned as GL-016's unique complete owner."
+          }
+        },
+        "existing_coverage_refs": [
+          "WP-G4-05-S6-01",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b",
+          "RC-REVIEW-23.b"
+        ],
+        "adjudication_handoff": "E3通用Live交接未接；额外精确结构化返回字段丢弃独列",
+        "precise_scope_or_calibration": [
+          {
+            "id": "GL-016-S6-01",
+            "type": "E2",
+            "problem": "generic returnToOrigin仅用anchor.path，丢viewKey/cardId/cursor/scrollOffset/selectedRef/panelState；不仅Live入口未接",
+            "responsibility": "WP-G4-04 Host结构化返回、WP-G4-05导航消费；完整GL016唯一WP仍待定",
+            "acceptance": "既有结构字段逐项恢复、失效拒绝；同精确对象/状态回读"
+          }
+        ]
+      },
+      {
+        "order": 10,
+        "capability_id": "GL-017",
+        "name": "统一消息与操作反馈",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "original": {
+          "source_section": "§10.6.2",
+          "source_lines": [
+            "| GL-017 | 统一消息与操作反馈 | WP-G4-04 / 04 | 5 | — | — | G-07;G-05 | — | C-06,G-04,G-05,M5-02 | ESTABLISHED_MAPPING_ID_BUT_NO_VERIFIED_EDGE_FOR_THIS_CAPABILITY_PLUS_OTHER_REFS | — | L1805 | — | 差距：关键工作面具备局部反馈与结构化业务错误/回执，但缺统一反馈体系、Live Host Runtime事件接线和跨域操作状态追踪；Demo反馈不能作为生产闭环证据。；未决：关键工作面具备局部反馈与结构化业务错误/回执，但缺统一反馈体系、Live Host Runtime事件接线和跨域操作状态追踪；Demo反馈不能作为生产闭环证据。；工作面及全局Host分别呈现loading、空态、错误、HOLD、确… |",
+            "| GL-017 统一消息与操作反馈 | Studio任务输入确认、状态、事件和部分错误反馈已接入；全局Live Store有统一任务状态订阅 | 统一反馈仍只覆盖已有M5任务路径；五面无法建立任务上下文，Host动作数组为空，跨域错误/阻断/恢复没有六面正向实证。 |",
+            "| GL-017 | B3-CL-UX-001；B3-CL-RUNTIME-001 | §0.4 B3-CL-UX-001→第2.2节；§0.4 B3-CL-RUNTIME-001→第2.2、3.7、5.2、6.1节、附录A |"
+          ]
+        },
+        "existing_coverage_refs": [
+          "G06-FINAL-01",
+          "RC-REVIEW-38",
+          "RC-REVIEW-23.a",
+          "G04-FINAL-04.a"
+        ],
+        "adjudication_handoff": "E3与E5：五面统一反馈/错误/阻断/恢复需依现行Host与专业Adapter分责；非第二个回执真源",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 11,
+        "capability_id": "GL-018",
+        "name": "无障碍与交互可达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-018-20261225.json",
+        "source_blob_sha": "9a9d44636d5263c3e037c8744a94f88eaf67345a",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "PARTIAL_ACCESSIBILITY_IMPLEMENTATION_AND_H16_VALIDATION_NOT_RUN; FONT_SCALE_IS_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE",
+          "findings": [
+            {
+              "id": "GL018-F01",
+              "type": "CONFIRMED_PARTIAL_IMPLEMENTATION",
+              "detail": "G-06 shared primitive implementation includes button/empty/focus-visible/reduced-motion CSS but no generic reusable Input/Loading/Error primitives; shared capability remains partial."
+            },
+            {
+              "id": "GL018-F02",
+              "type": "AUTHORIZATION_BOUNDARY_NOT_ENGINEERING_DEFECT",
+              "detail": "Font enlargement control is fully specified as an A-line design-only admission by WP-G4-05; code authorization is explicitly absent. Do not classify missing UI as engineering failure."
+            },
+            {
+              "id": "GL018-F03",
+              "type": "VALIDATION_NOT_RUN",
+              "detail": "H-16 keyboard, focus order/return, screen-reader, touch target, contrast, reduced-motion device and multi-viewport/200% reflow tests are NOT_RUN."
+            },
+            {
+              "id": "GL018-F04",
+              "type": "WP_TRACEABILITY_GAP",
+              "detail": "WP-G4-05 owns GL-018 font-scale design slice; full G-06 shared primitive and six-workface accessibility acceptance is distributed across WP-G4-05/G4-04/G4-01/G4-02 without a complete subresponsibility-to-WP acceptance map."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP_FOR_CURRENT_ADMITTED_SCOPE; font enlargement requirements are specified in WP-G4-05/B3. Broader criteria exist in G-06 and H-16.",
+            "engineering": "CONFIRMED_PARTIAL_SHARED_PRIMITIVE_IMPLEMENTATION: shared generic Input/Loading/Error primitives are absent; focus-visible/reduced-motion/button/empty baseline exists. Font-scale UI absence is intentionally not an E-class omission because code was not authorized.",
+            "data": "No server persistence required for font scale; design explicitly says current application session only. No schema gap.",
+            "permission": "No access-control or authorization defect; implementation boundary is explicitly A-line design-only for font scale.",
+            "test": "H-16 real browser/keyboard/screen-reader/touch/contrast/reduced-motion/viewport validation NOT_RUN; current unit tests are static checks only.",
+            "root_cause": "Accessibility capability has a partial shared-primitives baseline and no independent H-16 real interaction validation. The requested font-scale control is intentionally held at design-only authorization, not an unapproved engineering omission."
+          },
+          "limitations": [
+            "本轮只读main、B3、G-06子责任证据、WP-G4-05、CSS/组件及现有单测；未修改代码或样式。",
+            "没有运行浏览器、屏幕阅读器、键盘或触屏矩阵；H-16继续NOT_RUN。",
+            "不把缺少font-scale UI认定为工程缺陷；当前正式授权仅允许设计，不允许代码施工。",
+            "未发现可确认的用户可见无障碍失败；当前结论是部分实现与证据不足，不是PASS。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT_FOR_ADMITTED_SCOPE",
+            "current_b3": "B3 V1.73 §2.3 G-03; §6.1 G-06; §11.10 screen-level accessibility; WP-G4-05 §5.3",
+            "direct_mapping_edges": [
+              "G-06"
+            ],
+            "context_edges": [
+              "G-01",
+              "G-03"
+            ],
+            "requirements": [
+              "global :focus-visible visible keyboard focus",
+              "Escape close and focus return",
+              "semantic headings/labels/live regions and aria-current/expanded",
+              "touch targets and responsive navigation",
+              "prefers-reduced-motion globally respected",
+              "state not communicated by color alone",
+              "320—1440 responsive layout",
+              "font enlargement design: A−/A+/reset; 100/125/150/175/200%; root-level session-only state; keyboard/aria-live; 200% at 320px reflow"
+            ],
+            "font_scale_authorization": "ADMIT_A_DESIGN_ONLY_LIMITED; WP-G4-05/B3 specify design but explicitly do not authorize FE/BE/DATA code. Absence of font-scale UI is not an engineering defect under current authorization.",
+            "design_gap_found": false,
+            "interpretation": "The GL-018 font enlargement design is sufficiently specified. Other G-06 accessibility requirements have design-level criteria; this audit found no specific missing construction-grade product decision that must be returned to Owner. H-16 execution evidence remains outstanding."
+          },
+          "wp_responsibility": {
+            "unique_wp_for_gl018_design_slice": "WP-G4-05",
+            "subresponsibility": "G06-SR09 Font enlargement control GL-018: five scales 100/125/150/175/200%, session-only state, anonymous/login availability, root-shell consistency, keyboard and aria-live, 200%+320px reflow; A-line design-only, no code authorization.",
+            "broader_mapping_limit": "G-06 shared Button/Input/Loading/Empty/Error/ReducedMotion primitives, cross-workface keyboard/reader/touch/contrast and H-16 validation span WP-G4-05/G4-04/G4-01/G4-02; no complete subresponsibility-to-WP acceptance map for the entire G-06 Mapping.",
+            "evidence": "G-06 Mapping subresponsibility audit §G06-SR04—SR10; WP-G4-05 report §5.3 and §10. WP-G4-05 owns the GL-018 font-scale design slice, not final six-workface accessibility PASS."
+          }
+        },
+        "existing_coverage_refs": [
+          "G06-FINAL-01",
+          "G06-FINAL-03",
+          "G06-FINAL-04",
+          "RC-REVIEW-15.a",
+          "RC-REVIEW-15.b"
+        ],
+        "adjudication_handoff": "原语E3、字号A线、H16真实测试E5与分工",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 12,
+        "capability_id": "GL-002",
+        "name": "六工作面全局导航",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-002-20261225.json",
+        "source_blob_sha": "b44896c8c2d54b92fcd8947141f1c775e04f748a",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "NO_CURRENT_ROOT_CAUSE_CONFIRMED; HISTORICAL_TABLET_NAV_ENGINEERING_DEFECT_CORRECTED_AND_PRODUCTION_PRESENTATION_VERIFIED",
+          "findings": [
+            {
+              "id": "GL002-F01",
+              "type": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+              "detail": "The prior tablet navigation mismatch (901—1279 using desktop layout) is corrected by the explicit 768—1279 compact rule and verified in Batch-04 production Chromium."
+            },
+            {
+              "id": "GL002-F02",
+              "type": "CURRENT_PRODUCTION_PRESENTATION_VERIFIED",
+              "detail": "Four desktop/tablet links, five mobile items, conditional Admin/Personal entry, single root nav/Host and zero horizontal overflow verified at 320—1440px sampled widths."
+            },
+            {
+              "id": "GL002-F03",
+              "type": "DOCUMENTATION_DRIFT",
+              "detail": "B3 §2.2 current implementation fact still reports only max-width:900px; it conflicts with current main and production evidence. Normative design remains correct."
+            },
+            {
+              "id": "GL002-F04",
+              "type": "SCOPE_LIMIT",
+              "detail": "Nav link visibility does not prove Admin server authorization or complete route/service readiness; those remain owned by separate WP/route journeys."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "engineering": "HISTORICAL_TABLET_NAV_DEFECT_CORRECTED_IN_CURRENT_MAIN_AND_PRODUCTION_VERIFIED; NO_CURRENT_NAV_PRESENTATION_DEFECT_FOUND",
+            "data": "No GL-002 data dependency; navigation reads server session role projection for display.",
+            "permission": "Admin link visibility based on operator/reviewer role is presentation only; Admin server authorization is separate and not adjudicated here.",
+            "test": "Production viewport/layout evidence verified; full six-route click-through and target service readiness are not proven by this navigation receipt.",
+            "documentation": "B3 §2.2 implementation-fact text is stale and should be refreshed; this does not alter its normative navigation design.",
+            "root_cause": "The historical tablet navigation mismatch was corrected by adding the explicit 768—1279 compact rule before Batch-04 production verification. Current code and deployed nav component blobs match. No current GL-002 root cause remains confirmed."
+          },
+          "limitations": [
+            "本轮复用Batch-04生产浏览器证据；GlobalNav与MobilePrimaryNav源码Blob与当前main完全一致，CSS相关tablet规则在部署版本与当前main均存在。",
+            "本轮未重新运行浏览器；生产证据只覆盖导航呈现/视口布局/入口显隐/Escape焦点返回，不代表六个目标工作面的服务能力全部PASS。",
+            "Admin服务端权限不属于GL-002本项审计，不从roles标签推导真实授权。",
+            "B3当前实现事实陈旧，需后续文档事实刷新；未在本轮修改B3。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 G-03; §2.2 screen-level navigation; WP-G4-05 §3.1/§5.2",
+            "direct_mapping_edges": [
+              "G-03"
+            ],
+            "context_edges": [
+              "G-01",
+              "G-06"
+            ],
+            "requirements": [
+              "Desktop >=1280: brand subtitle, four primary links, search/notification labels and account menu",
+              "Tablet 768-1279: compact 54px single-line top nav, four workface links, hide brand subtitle and tool labels, no mobile bottom nav",
+              "Mobile <768: fixed five-item HOME/EXP/Studio/WATCH/Personal bottom nav; Admin not in bottom bar",
+              "Admin presented conditionally from account/work identity entry; visibility is not authorization",
+              "Personal reachable from account menu and mobile nav",
+              "no Demo top-level link",
+              "active page state via aria-current",
+              "one root GlobalNav, one MobilePrimaryNav and one Host"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-05",
+            "unique_subresponsibility": "GL-002 global navigation presentation: four desktop workface links, conditional Admin entry, Personal account/mobile entry, five-item mobile nav, responsive breakpoints and active-route semantics. Admin server authorization remains outside this WP/capability and is owned by the existing Admin/security chain.",
+            "evidence": "WP-G4-05 scope explicitly includes GL-002 navigation presentation only; its report excludes Admin server authorization re-audit."
+          }
+        },
+        "existing_coverage_refs": [
+          "G03-FINAL-06",
+          "RC-REVIEW-37"
+        ],
+        "adjudication_handoff": "已修响应式局部正证，旧实施事实漂移",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 13,
+        "capability_id": "GL-005",
+        "name": "全局搜索入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-005-20261225.json",
+        "source_blob_sha": "bf39a865ca138aea893f8d0e57cc7dc27337de6b",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_GLOBAL_SEARCH_OMITS_TRUSTED_QUALIFICATION_CONTEXT_AND_HAS_NO_RESULT_PAGINATION",
+          "findings": [
+            {
+              "id": "GL005-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "GET /api/search calls retrieveMaterials without qualification context; requireQualifiedReadContext rejects missing consumer/purpose/scope, and retrieveMaterials converts the exception into degraded=true with zero knowledge results."
+            },
+            {
+              "id": "GL005-F02",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "Search API accepts only q and returns no cursor/next_cursor; GlobalNav exposes no load-more. API_TOOL_CONTRACT §11.1 requires cursor and next-cursor semantics; work results are capped at 12."
+            },
+            {
+              "id": "GL005-F03",
+              "type": "CONFIRMED_USER_PATH_LIMITATION",
+              "detail": "Knowledge snippets render as non-interactive divs without a typed destination/open action; user cannot continue from a knowledge hit to its source in GlobalNav."
+            },
+            {
+              "id": "GL005-F04",
+              "type": "PRODUCTION_PARTIAL_EVIDENCE",
+              "detail": "Batch-04 real production query returned one eligible published work but degraded=true; real zero query also degraded=true. No healthy all-source empty result or qualified knowledge result demonstrated."
+            },
+            {
+              "id": "GL005-F05",
+              "type": "HISTORICAL_HOLD_SUPERSEDED_IN_PART",
+              "detail": "WP-G4-06's no-production-query HOLD predates Batch-04 actual production search; retain limitation for knowledge availability and full search, but do not claim no production query was ever performed."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP: G-07 and API_TOOL_CONTRACT §11.1 specify public eligibility, trusted context, cursor and next_cursor semantics.",
+            "engineering": "CONFIRMED_CURRENT_ENGINEERING_OMISSION: global /api/search omits trusted qualification context; retrieval always fails closed to degraded knowledge results. No search cursor/next_cursor or load-more flow. Knowledge snippets are inert in GlobalNav.",
+            "data": "No evidence of unauthorized data leakage; retrieveMaterials fails closed. Public work list is eligibility-filtered. The knowledge branch is unavailable rather than permissively exposed.",
+            "permission": "Fail-closed behavior prevents unqualified knowledge exposure; the missing context is an integration omission, not an RLS bypass.",
+            "test": "Batch-04 real production read-only search proves one work hit and a degraded zero result. Intercepted branches do not prove real server behavior. No healthy production knowledge hit or pagination proof.",
+            "root_cause": "The GlobalSearch route was wired to the qualified retrieval service without passing the server-owned public consumer/purpose/scope context; its default empty context is rejected by requireQualifiedReadContext, causing all knowledge retrieval to return degraded. The route/UI also do not implement the contract's cursor pagination."
+          },
+          "limitations": [
+            "本轮只读当前main、B3/专业合同、API/Repository/GlobalNav和Batch-04生产回执；未发起新的生产搜索请求。",
+            "Batch-04实际查询只证明一个已发布作品命中及degraded结果，不证明知识检索健康。",
+            "500/空结果/超时等拦截响应只能证明前端状态处理，不能作为真实服务故障回执。",
+            "本轮未验证跨多页搜索、知识结果打开后的完整同一对象谱系。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 G-07; SECURITY_ACCESS_CONTRACT §13.1; EXPERIENCE_CONTRACT §10.2; API_TOOL_CONTRACT §11.1; PERSISTENCE_BINDING_CONTRACT §7",
+            "direct_mapping_edges": [
+              "G-07"
+            ],
+            "context_edges": [
+              "G-03",
+              "G-05"
+            ],
+            "requirements": [
+              "only current legally public PublishedWork or explicitly public-indexed content",
+              "recheck consumer/purpose/scope/rights/qualification/revocation at query and open",
+              "distinguish EMPTY from ERROR/DEGRADED",
+              "retain successful source results when another source degrades",
+              "result list with public status summary and next cursor",
+              "no private or unqualified knowledge exposure"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-06",
+            "unique_subresponsibility": "GL-005 GlobalSearch entry/API: query current PublishedWork and qualified public knowledge, trusted qualification context, result pagination/cursor, exact revision link and target-side reauthorization.",
+            "evidence": "WP-G4-06 §2/§3.1/§3.2 identifies GL-005 under G-07; prior production HOLD is superseded in scope by later Batch-04 production queries, but full search source availability remains degraded."
+          }
+        },
+        "existing_coverage_refs": [
+          "G07-FINAL-01",
+          "G07-FINAL-02",
+          "G07-FINAL-03"
+        ],
+        "adjudication_handoff": "E3：现行API§11.1直接规定filters/cursor/next-cursor，原候选升级为明确施工义务；具体技术字段语义仍合同边界",
+        "precise_scope_or_calibration": [
+          {
+            "id": "G07-FINAL-03",
+            "type": "E3",
+            "status": "CALIBRATED_EXISTING_NOT_NEW",
+            "problem": "API_TOOL_CONTRACT §11.1明确逻辑filters/cursor/next-cursor，现只有q及12条上限，原候选不再需先补分页义务；无正式批准的额外技术方案不扩大",
+            "responsibility": "WP-G4-06 API/Search前端",
+            "acceptance": "按现行逻辑过滤和cursor分页，真实合格结果跨页/终页/重试及权限重核",
+            "contract_blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          }
+        ]
+      },
+      {
+        "order": 14,
+        "capability_id": "GL-010",
+        "name": "账户入口与身份摘要",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-010-20261225.json",
+        "source_blob_sha": "1bf65bae689e4353379ed8bcc45057f16877a9c8",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "NO_CURRENT_ROOT_CAUSE_CONFIRMED; HISTORICAL_ACCOUNT_STATUS_PROJECTION_DEFECT_CORRECTED_AND_PRODUCTION_VERIFIED",
+          "findings": [
+            {
+              "id": "GL010-F01",
+              "type": "HISTORICAL_ENGINEERING_DEFECT_CORRECTED",
+              "detail": "Earlier auth/session APIs did not return account_status and GlobalNav did not display it; current main returns public.users.status through both endpoints and displays it for active DB users."
+            },
+            {
+              "id": "GL010-F02",
+              "type": "PRODUCTION_PRESENTATION_VERIFIED",
+              "detail": "Batch-04 production browser and API verify QA active account status, no ProductLevel, anonymous no private status, and account menu behavior."
+            },
+            {
+              "id": "GL010-F03",
+              "type": "DOCUMENTATION_DRIFT",
+              "detail": "WP-G4-05 historical engineering snapshot and B3 current-fact descriptions still mention missing account_status; current main/production evidence supersede those statements."
+            },
+            {
+              "id": "GL010-F04",
+              "type": "SCOPE_LIMIT",
+              "detail": "AccountStatus display is not Admin authorization and does not imply ProductLevel/ManagementRole/Grant; those remain separate capability boundaries."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP",
+            "engineering": "HISTORICAL_MISSING_ACCOUNT_STATUS_PROJECTION_CORRECTED_IN_CURRENT_MAIN_AND_PRODUCTION_VERIFIED",
+            "data": "public.users.status is the authoritative source; no additional status table or field required.",
+            "permission": "Session validation remains separate from AccountStatus; roles are display/navigation projection only, not authorization.",
+            "test": "Production browser/API evidence confirms active account projection and anonymous absence; disabled/deleted private status is not exposed and was not separately tested as UI.",
+            "documentation": "WP-G4-05 historical source snapshot and some B3 implementation-fact cells still describe APIs without account_status; these are stale relative to current main and Batch-04 production evidence.",
+            "root_cause": "The earlier API/UI omission was addressed by adding the same account_status projection to both auth/me and session/me and rendering it from the authenticated database user. Current code and production evidence show the defect corrected."
+          },
+          "limitations": [
+            "本轮只读当前main API/auth/UI、B3/WP与Batch-04生产回执；未修改代码或身份策略。",
+            "生产验证覆盖active QA账户与匿名，不宣称disabled/deleted账户可进入账户菜单。",
+            "Admin服务端授权不属于GL-010，不以导航角色标签推断权限。",
+            "历史报告中的旧代码事实不再作为当前状态依据；本轮未修改B3/WP历史报告。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 G-03; §2.2 Account menu/identity summary; WP-G4-05 §5.1/§7",
+            "direct_mapping_edges": [
+              "G-03"
+            ],
+            "context_edges": [
+              "AUTH-01"
+            ],
+            "requirements": [
+              "account_status only from public.users.status",
+              "return status only for authenticated active DB account",
+              "env-admin virtual identity must not fabricate AccountStatus",
+              "Session authenticated distinct from AccountStatus",
+              "do not show ProductLevel while GL-013 authority HOLD remains",
+              "roles[] is presentation only, not authorization"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-05",
+            "unique_subresponsibility": "GL-010 AccountStatus projection and account menu presentation: session/me and auth/me expose same account_status sourced from public.users.status; GlobalNav shows it only for valid DB account; do not conflate ProductLevel or management authorization.",
+            "evidence": "WP-G4-05 §5.1 and §7 define exact source, response and display rules; historical READY_WITH_LIMITATIONS preceded Batch-04 implementation/production verification."
+          }
+        },
+        "existing_coverage_refs": [
+          "G03-FINAL-06",
+          "A-04-FR1"
+        ],
+        "adjudication_handoff": "POS：账户状态已修，无第二身份状态源；不等于ProductLevel",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 15,
+        "capability_id": "GL-011",
+        "name": "注册与登录入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-011-20261225.json",
+        "source_blob_sha": "ca6a7a4cab347fe769ba6dead1ae9ac6b0006f91",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "NO_CONFIRMED_DESIGN_OR_ENGINEERING_ROOT_CAUSE; REGISTRATION_LOGIN_CODE_AND_UI_PRESENT_BUT_REAL_PRODUCTION_SUCCESS_PATH_NOT_VERIFIED",
+          "findings": [
+            {
+              "id": "GL011-F01",
+              "type": "CURRENT_IMPLEMENTATION_PRESENT",
+              "detail": "Register/Login UI and API paths exist; open/invite/closed behavior, invalid_invite retry, generic credential failure, active-account check and secure session cookie code align with current design."
+            },
+            {
+              "id": "GL011-F02",
+              "type": "PRODUCTION_EVIDENCE_LIMITATION",
+              "detail": "Batch-04 invite interaction was intercepted; it proves UI field reveal and invite_code payload, not real backend invite validation or account creation."
+            },
+            {
+              "id": "GL011-F03",
+              "type": "PRODUCTION_EVIDENCE_GAP",
+              "detail": "No real production login form→new Session roundtrip or registration→created account→authenticated session receipt found."
+            },
+            {
+              "id": "GL011-F04",
+              "type": "TEST_COVERAGE_GAP",
+              "detail": "Existing unit tests cover session/cookie and account-state boundaries but no dedicated register API invite redemption or login form/API roundtrip test was found."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP; Owner open-default and invite/closed behavior are explicit.",
+            "engineering": "NO_CONFIRMED_CURRENT_CODE_OMISSION in registration/login UI/API; implementation exists and code paths align with design.",
+            "data": "public.users and password_hash/status provide current account records; no new registration entity required. No production write performed.",
+            "permission": "Login checks active status and password; normal registration grants member only; Owner setup requires separate email/token. AUTH-01 broader role/Grant authorization findings remain separate and are not reclassified as GL-011 registration/login defects.",
+            "test": "Production invite UI evidence is intercepted; real registration success, invite redemption, and login-to-new-session roundtrip remain NOT_VERIFIED. Unit tests cover session/cookie behavior but not end-to-end auth form/API lifecycle.",
+            "root_cause": "No confirmed current design or engineering root cause. Remaining limitation is lack of real production registration/login success evidence and dedicated end-to-end tests; the invite UI test must not be misrepresented as a real invitation redemption."
+          },
+          "limitations": [
+            "本轮只读当前main注册/登录/密码恢复UI/API、Session实现、WP-G4-05、AUTH-01边界和Batch-04生产回执；未发起真实注册/登录、未创建用户、未读取生产邀请码/密钥。",
+            "生产邀请码交互使用拦截响应，不得宣称真实生产邀请码校验或注册成功。",
+            "未发现当前代码缺陷，不等于生产注册/登录旅程已通过；成功回执继续NOT_VERIFIED。",
+            "AUTH-01中Project/Owner/Operator/GovernanceGrant授权缺口独立归AUTH-01，不重复归入GL-011。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 G-03; AUTH-01; WP-G4-05 §5.1/§5.2/§7",
+            "direct_mapping_edges": [
+              "AUTH-01"
+            ],
+            "context_edges": [
+              "G-03"
+            ],
+            "requirements": [
+              "open/invite/closed modes with open default per Owner decision",
+              "invite input only appears after invalid_invite; retry uses same registration API and invite_code",
+              "closed returns registration_disabled",
+              "login uses actual public.users identity; invalid credentials generic",
+              "inactive account cannot log in",
+              "session cookie HttpOnly/SameSite=Lax/Secure in production",
+              "roles[] not used to infer ProductLevel or grant authorization",
+              "password recovery remains existing path"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-05",
+            "unique_subresponsibility": "GL-011 account entry registration/login UI: registration mode behavior, invalid_invite conditional field and same-request retry, login/register links, current account entry presentation. Auth API/session security is AUTH-01 dependency; broader Owner/Project/Membership/GovernanceGrant authorization findings are not duplicated under GL-011.",
+            "evidence": "WP-G4-05 §5.1/§5.2/§7 directly lists GL-011; its ADAPT instructions preserve open default and only reveal invite input on API invalid_invite."
+          }
+        },
+        "existing_coverage_refs": [
+          "G03-FINAL-04"
+        ],
+        "adjudication_handoff": "POS及E5：有入口代码，无真实注册/login持久回执",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 16,
+        "capability_id": "GL-012",
+        "name": "账户退出",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-012-20261225.json",
+        "source_blob_sha": "66d1ba09b54dc679138c469b4274bbb57046702f",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "COOKIE_ONLY_LOGOUT_PRODUCTION_VERIFIED_BUT_SERVER_REVOCATION_DISABLED; ENABLED_REVOCATION_PATH_HAS_UNRESOLVED_RUNTIME_ACTOR_CONTEXT_AND_RLS_INTEGRATION",
+          "findings": [
+            {
+              "id": "GL012-F01",
+              "type": "PRODUCTION_LIMITATION_CONFIRMED",
+              "detail": "Batch-04 production logout was cookie-only (server_revoked=false); UI accurately disclosed other-device sessions are unaffected. This is not a misleading-success defect."
+            },
+            {
+              "id": "GL012-F02",
+              "type": "CONFIRMED_ENGINEERING_INTEGRATION_RISK",
+              "detail": "revokeSessionToken and getSessionUser use generic run/queryRows without createAppTransaction or setting moh​​en.session_token, while production RLS policy requires current_app_user_id() derived from that token."
+            },
+            {
+              "id": "GL012-F03",
+              "type": "RUNTIME_IDENTITY_NOT_VERIFIED",
+              "detail": "If DATABASE_URL connects as mohen_app_runtime, actor-bound RLS denies revocation insert and hides revocation rows; if it connects as postgres/table owner, RLS is bypassed because FORCE RLS=false. Current deployment DB role for auth.ts was not established."
+            },
+            {
+              "id": "GL012-F04",
+              "type": "PRODUCTION_REVOCATION_EVIDENCE_GAP",
+              "detail": "Production revocation table is empty; no server_revoked=true receipt or same-token post-revoke 401 proof."
+            },
+            {
+              "id": "GL012-F05",
+              "type": "MIGRATION_PROVENANCE_GAP",
+              "detail": "Table exists in production but the queried Supabase schema_migrations ledger has no 20261103095024 entry; source migration is explicitly marked candidate-only, so provenance/authorization path must be reconciled."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP: cookie-only vs server-revoked distinction and failure behavior are explicitly defined.",
+            "engineering": "CONFIRMED_INTEGRATION_RISK_IN_FLAG_ON_PATH: revokeSessionToken/queryRows use generic direct DB helpers without setting moh​​en.session_token required by control.current_app_user_id and the table's RLS policy. Runtime DB role is unverified; app-role branch fails closed, owner branch bypasses RLS because FORCE RLS is off.",
+            "data": "Production revocation table exists, RLS enabled but not forced, no rows. Exact candidate migration provenance not found in queried schema_migrations ledger.",
+            "permission": "mohen_app_runtime is NOBYPASSRLS and policy binds user_id to current_app_user_id; generic auth.ts DB calls do not establish this actor context. Production DB connection identity unknown.",
+            "test": "Unit test stubs revokeSessionToken and tests flag true/false/503 branch; it does not exercise real DB RLS, signed session actor context or production token revocation. Production evidence covers only cookie-only branch.",
+            "root_cause": "Server-side revocation is not enabled in the last verified production behavior. More importantly, the flag-on code path does not use the signed-session app transaction required by the production RLS policy; without runtime identity proof, revocation cannot be certified safe or functional."
+          },
+          "limitations": [
+            "本轮只读main、WP-G4-05、Batch-04生产回执和Supabase schema/policy/grant/count/function元数据；未修改代码、Schema、Migration、RLS/GRANT或生产数据。",
+            "未读取或更改MOHEN_REVOCABLE_SESSIONS_ENABLED/Vercel secrets；仅Batch-04证明2026-12-23当时server_revoked=false。",
+            "未执行生产token撤销、未创建revocation row、未验证server_revoked=true；不得启用开关作为测试。",
+            "不能断言生产auth.ts当前连接具体使用postgres还是mohen_app_runtime；将两种可能的安全结果分别记录，实际runtime identity保持NOT_VERIFIED。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT",
+            "current_b3": "B3 V1.73 G-03; AUTH-01; WP-G4-05 §5.4/§8",
+            "direct_mapping_edges": [
+              "AUTH-01"
+            ],
+            "context_edges": [
+              "G-03"
+            ],
+            "requirements": [
+              "server_revoked=true only after persisted server token revocation",
+              "flag off means current browser cookie only and explicit other-device limitation",
+              "flag on + migration valid means current token revocation",
+              "revocation failure returns 503 and does not clear cookie",
+              "no full-device logout claim",
+              "Session authentication and AccountStatus remain separate"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-05",
+            "unique_subresponsibility": "GL-012 logout UX/API boundary: cookie clearing, optional current-token revocation, honest server_revoked receipt, 503 fail-closed behavior and no all-device logout claim. AUTH-01 owns identity/session semantics.",
+            "evidence": "WP-G4-05 §5.4/§8 explicitly defines flag-off cookie-only behavior, flag-on revocation, 503 on failure without clearing cookie and no all-device logout claim."
+          }
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-18.b",
+          "RC-REVIEW-16",
+          "RC-REVIEW-17"
+        ],
+        "adjudication_handoff": "已证cookie-only准确披露，具体启用路径事务/RLS工程风险另列",
+        "precise_scope_or_calibration": [
+          {
+            "id": "GL-012-S6-01",
+            "type": "E2风险",
+            "problem": "revokeSessionToken/getSessionUser未绑定createAppTransaction或签发session_token，若低权连接RLS拒绝，若高权则绕过；运行角色未证，非声称现实泄露",
+            "responsibility": "身份服务/数据库事务WP-G4-05/WP-G7-05分责",
+            "acceptance": "合法签发token、主体绑定事务、独立RLS与同token撤回后拒绝；撤回需依已批准迁移/开关和运行身份"
+          }
+        ]
+      },
+      {
+        "order": 17,
+        "capability_id": "GL-014",
+        "name": "身份与角色上下文",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "original": {
+          "source_section": "§10.6.1",
+          "source_lines": [
+            "| GL-014 | 身份与角色上下文 | WP-G7-02 / 01 | 6 | AUTH-01;S-02 | — | AUTH-01;S-02 | AUTH-01;S-02 | AUTH-01 | VERIFIED_EDGE_PRESENT | — | L2342 | L21 | 差距：已具备账户角色、个人主体与数据授权分离建模，并在Personal Space呈现部分状态；但用户等级、独立Owner身份及全工作面统一身份上下文尚缺，仍不能将现有roles等同完整身份体系。；未决：第三步领域05使用SEC-001—SEC-0xx占位符，后续反向定位到该真实能力，原ID映射不可追溯。；触发状态未核实期间保持HOLD；未找到证据不等于未发生，不得制造生产行为/事件/数据。；C |",
+            "| GL-014 身份与角色上下文 | 第6类生产证据HOLD；WP-G7-02主责 | Principal/Account映射仅有4条VERIFIED样本；策略表保留SEC-001—SEC-0xx旧别名映射不可追溯；Session返回当前DB角色，但没有ActiveRole | **已确认：身份证据链和历史能力ID别名追溯不完整。** 能力级B3审查仍未完成；不能把4条映射外推为全量身份链通过。 |",
+            "| GL-014 | — | UNRESOLVED_BLANK |"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-18.a",
+          "RC-SHARED-05.a",
+          "WP-G7-02-S6-01"
+        ],
+        "adjudication_handoff": "独立身份和角色上下文不完备，旧SEC别名与证据链保留",
+        "precise_scope_or_calibration": [
+          {
+            "id": "GL-014-S6-01",
+            "type": "TRACE",
+            "problem": "第三步策略SEC-001—SEC-0xx旧占位别名不可追溯，区分当前能力责任与历史ID证据空白",
+            "responsibility": "审计追溯/身份设计WP-G7-02",
+            "acceptance": "原正式能力ID关系追溯或明确保留，不制造历史映射，不新增工程任务"
+          }
+        ]
+      },
+      {
+        "order": 18,
+        "capability_id": "GL-015",
+        "name": "授权状态可见",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-GL-015-20261225.json",
+        "source_blob_sha": "b4240d01637410f017e7b3aabcd8d7af07f0e9e5",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "NO_CONFIRMED_STATUS_VISIBILITY_DESIGN_OR_ENGINEERING_DEFECT; PERSONALDATAGRANT_ACTIVATION_IS_EXPLICIT_AUTHORITY_HOLD_AND_PRODUCTION_REGISTRIES_ARE_EMPTY; MAPPING_EDGE_G03_SEMANTICALLY_DISPUTED",
+          "findings": [
+            {
+              "id": "GL015-F01",
+              "type": "CURRENT_STATUS_VISIBILITY_IMPLEMENTED",
+              "detail": "PersonalSpaceWorkbench displays PrincipalStatus/LinkStatus and PersonalDataGrant summary details; MyAccessPanel displays own requests, Memberships and platform GovernanceGrant statuses, with ERROR distinct from empty."
+            },
+            {
+              "id": "GL015-F02",
+              "type": "INTENTIONAL_AUTHORITY_HOLD",
+              "detail": "Production grantee/purpose registries are empty; PersonalDataGrant requests fail closed and approve endpoint returns 503 GRANT_ACTIVATION_HOLD until Owner signs policy. This is not an engineering defect."
+            },
+            {
+              "id": "GL015-F03",
+              "type": "PRODUCTION_DATA_LIMITATION",
+              "detail": "Production currently has 4 ACTIVE principals/4 VERIFIED links but zero access requests, Memberships, GovernanceGrants, PersonalDataGrants, GrantEvents and purpose/grantee registry entries. No real positive authorization record exists to demonstrate."
+            },
+            {
+              "id": "GL015-F04",
+              "type": "MAPPING_SEMANTIC_CONFLICT",
+              "detail": "Current v173 crosswalk places GL-015 on G-03; G-03 mapping audit identifies P-02 as a stronger semantic candidate, while P-02 crosswalk has not yet accepted GL-015. Keep disputed until final 308×40 reconciliation."
+            },
+            {
+              "id": "GL015-F05",
+              "type": "DOCUMENTATION_DRIFT",
+              "detail": "PersonalSpaceWorkbench file header still says PersonalDataGrant is not connected, although current code fetches and displays it; stale comment should be corrected in later code maintenance, not mistaken for runtime absence."
+            }
+          ],
+          "adjudication": true,
+          "classification": {
+            "design": "NO_CONFIRMED_DESIGN_GAP_FOR_VISIBILITY; activation policy remains intentionally unsigned and HOLD.",
+            "engineering": "NO_CONFIRMED_CURRENT_STATUS_VISIBILITY_OMISSION: current main exposes Principal/Link, access requests, Memberships, GovernanceGrants and full PersonalDataGrant summary. The stale comment is documentation drift only.",
+            "data": "Production status tables exist, but all request/membership/grant/registry records are zero; there are no real authorization records to show.",
+            "permission": "PersonalDataGrant default DENY; purpose/grantee registries empty; approve endpoint 503 GRANT_ACTIVATION_HOLD; no privilege is activated or inferred.",
+            "test": "Unit tests verify repository/function and route contracts with fake pools; E2E verifies default DENY/HOLD presentation. No positive production grant lifecycle exists because policy registries/approver are not signed.",
+            "mapping": "Current crosswalk says G-03, but G-03 audit says P-02 is semantically stronger; P-02 audit does not yet include GL-015. This remains a relationship responsibility conflict, not a proven UI failure.",
+            "root_cause": "No confirmed status-visibility design or engineering root cause. The lack of active PersonalDataGrant is caused by the deliberate default-DENY/Owner authority gate and empty production grantee/purpose registries. Mapping responsibility remains semantically disputed."
+          },
+          "limitations": [
+            "本轮只读当前main PersonalSpaceWorkbench/MyAccessPanel/API/Repository、G-03/P-02 Mapping审计、WP-G6-01及生产Supabase表/策略/计数；未创建申请、未审批或激活Grant，未修改Schema/RLS/GRANT/生产数据。",
+            "没有生产授权记录，不能声称真实Grant状态回执已生产验证；只能确认空态/default DENY行为及当前数据为空。",
+            "Owner对用途/受托方/默认期限的既有HOLD继续生效；没有向Owner重新提请，也未擅自开启授权。",
+            "GL-015当前Mapping G-03与P-02语义冲突未解决，不在本轮改写308×40权威交叉矩阵。"
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT_FOR_STATUS_VISIBILITY; ACTIVATION_POLICY_REMAINS_HOLD",
+            "current_b3": "B3 V1.73 §11.7 Personal Control; §11.7.3 PersonalDataGrant; §11.7.9.2; G-03 account/identity boundary",
+            "crosswalk_current_direct": [
+              "G-03"
+            ],
+            "context_edges": [
+              "AUTH-01",
+              "P-02 candidate"
+            ],
+            "requirements": [
+              "AccountStatus separate from PrincipalStatus and LinkStatus",
+              "project access request status/decision reason/expiry visible",
+              "Membership role/status/granted/valid_until visible",
+              "platform GovernanceGrant action/status/issued/valid_until visible",
+              "PersonalDataGrant grantee/purpose/scope/allowed actions/status/consent/issued/expiry/revocation/version/auditRef visible",
+              "empty state is accurate and distinct from read error",
+              "default DENY; REQUESTED is not ACTIVE",
+              "grant activation held until purpose/grantee/default expiry authority is signed"
+            ],
+            "design_gap_found": false,
+            "authority_hold": "XWK-014 / B3 §11.7.9.2: purpose/grantee registries and grant granularity/default expiry remain unsigned; activation endpoint must return GRANT_ACTIVATION_HOLD 503 and default DENY. This is an intentional policy gate, not a missing status-view implementation."
+          },
+          "wp_responsibility": {
+            "primary_wp": "WP-G6-01",
+            "unique_wp": "WP-G6-01",
+            "subresponsibility": "Personal Control authorization-status visibility: current Principal/Link state; MyAccessPanel requests, Memberships and platform GovernanceGrant summaries; PersonalDataGrant list with grantee/purpose/scope/actions/status/consent/expiry/revocation/version/auditRef; default DENY and explicit HOLD semantics.",
+            "evidence": "WP-G6-01 report includes GL-015 in its five-capability scope and specifically owns PersonalDataGrant and authorization status visibility. WP-G4-05 owns GL-010 AccountStatus/GlobalNav only; it is not a substitute for Personal authorization state."
+          }
+        },
+        "existing_coverage_refs": [
+          "G03-FINAL-01",
+          "P-02-FR1",
+          "P-02-FR4.b"
+        ],
+        "adjudication_handoff": "HOLD：状态显示实现，当前授权空数据，正式边语义冲突；旧代码注释不是运行缺陷",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第19项HOM-003（GL 18/308已反查）；核剩余290能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
