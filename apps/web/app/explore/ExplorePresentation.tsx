@@ -8,6 +8,21 @@ import { useState, type ReactNode } from "react";
 // - caption：左下说明卡（等价 R4 exp-world-caption 的 kicker/h2/p），承载当前焦点与诚实说明；
 // - drawers：叙述与证据仍为按需浮层，默认关闭；
 // - 墨痕由全局 MohenHost 浮动圆圈承载，不在此重复实现。
+//
+// EXP-016（Batch-15 A18 增量，FE only）：叙事面板四级临时状态 closed → hint（轻提示）→
+// summary（摘要）→ expanded（展开），任意级 Escape 或「关闭」回到 closed；
+// 只复用既有 narrative 内容，只在本页内存保持：不写服务端、不持久化、不跨刷新恢复（H-12 保持）。
+type NarrativeStage = "closed" | "hint" | "summary" | "expanded";
+
+const NARRATIVE_STAGE_NOTE = "探索路径面板状态只在本页临时保持：不写服务端、不持久化，也不跨刷新恢复（H-12 保持）。";
+
+const NARRATIVE_TOOL_LABEL: Record<NarrativeStage, string> = {
+  closed: "探索路径",
+  hint: "探索路径轻提示",
+  summary: "探索路径摘要",
+  expanded: "收起探索路径",
+};
+
 export default function ExplorePresentation({
   focusKicker,
   focusTitle,
@@ -33,7 +48,8 @@ export default function ExplorePresentation({
   evidenceOpen: boolean;
   onToggleEvidence: (open: boolean) => void;
 }) {
-  const [narrativeOpen, setNarrativeOpen] = useState(false);
+  const [narrativeStage, setNarrativeStage] = useState<NarrativeStage>("closed");
+  const narrativeVisible = narrativeStage === "summary" || narrativeStage === "expanded";
   return (
     <div
       className="explore r4-exp"
@@ -42,8 +58,8 @@ export default function ExplorePresentation({
           if (evidenceOpen) {
             event.preventDefault();
             onToggleEvidence(false);
-          } else if (narrativeOpen) {
-            setNarrativeOpen(false);
+          } else if (narrativeStage !== "closed") {
+            setNarrativeStage("closed");
           }
         }
       }}
@@ -58,10 +74,14 @@ export default function ExplorePresentation({
             type="button"
             className="r4-exp-icon-btn"
             aria-controls="explore-narrative"
-            aria-expanded={narrativeOpen}
-            aria-label={narrativeOpen ? "收起探索路径" : "探索路径"}
+            aria-expanded={narrativeVisible}
+            aria-label={NARRATIVE_TOOL_LABEL[narrativeStage]}
             title="探索路径"
-            onClick={() => setNarrativeOpen((v) => !v)}
+            onClick={() =>
+              setNarrativeStage((current) =>
+                current === "closed" ? "hint" : current === "hint" ? "summary" : current === "summary" ? "expanded" : "closed",
+              )
+            }
           >
             <span aria-hidden="true">≡</span>
             <span className="r4-exp-icon-btn__label">探索路径</span>
@@ -93,12 +113,64 @@ export default function ExplorePresentation({
           <div className="r4-exp-path-controls">{pathControls}</div>
         </aside>
 
-        {narrativeOpen && (
-          <aside id="explore-narrative" className="r4-exp-narrative" aria-label="探索路径明细">
+        {narrativeStage === "hint" && (
+          <aside
+            id="explore-narrative-hint"
+            className="r4-exp-narrative-hint"
+            aria-label="探索路径轻提示"
+            role="status"
+            data-narrative-stage="hint"
+          >
+            <div className="r4-exp-narrative-head">
+              <strong>探索路径轻提示</strong>
+              <button type="button" onClick={() => setNarrativeStage("summary")} aria-label="展开探索路径摘要">
+                展开摘要
+              </button>
+              <button type="button" onClick={() => setNarrativeStage("closed")} aria-label="关闭探索路径轻提示">
+                关闭
+              </button>
+            </div>
+            <p className="r4-exp-narrative-hint__note">
+              轻提示只是中间态：摘要与全文都沿用页面已有叙述，不在这里生成新内容。{NARRATIVE_STAGE_NOTE}
+            </p>
+          </aside>
+        )}
+
+        {narrativeStage === "summary" && (
+          <aside
+            id="explore-narrative"
+            className="r4-exp-narrative r4-exp-narrative--summary"
+            aria-label="探索路径摘要"
+            data-narrative-stage="summary"
+          >
+            <div className="r4-exp-narrative-head">
+              <strong>探索路径摘要</strong>
+              <button type="button" onClick={() => setNarrativeStage("expanded")} aria-label="展开探索路径全文">
+                展开全文
+              </button>
+              <button type="button" onClick={() => setNarrativeStage("closed")} aria-label="关闭探索路径摘要">
+                关闭
+              </button>
+            </div>
+            <p className="r4-exp-narrative-hint__note">{NARRATIVE_STAGE_NOTE}</p>
+            {narrative}
+          </aside>
+        )}
+
+        {narrativeStage === "expanded" && (
+          <aside
+            id="explore-narrative"
+            className="r4-exp-narrative"
+            aria-label="探索路径明细"
+            data-narrative-stage="expanded"
+          >
             <div className="r4-exp-narrative-head">
               <strong>探索路径</strong>
-              <button type="button" onClick={() => setNarrativeOpen(false)} aria-label="收起路径明细">
-                收起
+              <button type="button" onClick={() => setNarrativeStage("summary")} aria-label="收起为探索路径摘要">
+                收起为摘要
+              </button>
+              <button type="button" onClick={() => setNarrativeStage("closed")} aria-label="收起路径明细">
+                关闭
               </button>
             </div>
             {narrative}
