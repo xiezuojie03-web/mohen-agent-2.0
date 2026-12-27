@@ -3268,3 +3268,8 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 ## A18-W3a｜全局伙伴、跨面情境与L6（2026-12-27｜V1.269）
 - 起点7c84dcf02a60b238cc0e2ee0622559606a3c4563。AGENT §9、EXPERIENCE §11、API §14、Persistence §6.5.4、产品体验、B3 V1.78实际补齐PD03/04/07会话、摘要、信号与建议提示、精确八连接、TaskReceipt和L6可复现轨迹；保护单Host和Studio局部真实运行、已决政策和原HOLD；不实施生产。
 - 下一W3b Admin治理/对象及发布；A18仍未准出/交接，产品未通过。
+
+
+## A18-W3b｜Admin责任分流/知识资产/发布配置（2026-12-27｜V1.270）
+- 起点3d0c460f969c0317d8b57acfee8f66df1074132a。Admin V1.7、Security、API、Persistence、B3 V1.79正式实改：纠偏全部HOLD转Owner、具名分流及真实作用Receipt、精确对象/权利/P08影响、投稿审查与正式出版/定时/配置。未批准真实预约/配置权限，原默认HOLD。
+- W3完成，下一W4a WATCH；A18未准出/本地交接，未实施代码或生产，产品未PASS。

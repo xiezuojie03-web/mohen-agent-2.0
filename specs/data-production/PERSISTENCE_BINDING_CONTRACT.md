@@ -138,6 +138,10 @@ ContextSummaryRevision/Proposal/UserDecision/Signal/HintDelivery首先复用真�
 
 ContextEnvelope只在真实用户确认后的源/目标领域对象/ResearchTask、Brief/会话或原业务event保存最小typed refs、version/digest及ReturnAnchor，需要恢复的scope按权限执行；纯导航不建任务。TaskReceipt是实际业务状态和既有专业ExecutionReceipt/Checkpoint的版本化投影，不另创第三Receipt或全局任务。L6 trace优先复用现有ExplorationSession/Transition/Trail/Branch、领域事件、真实TaskReceipt refs与Checkpoint；必要的状态version/hash/Action/correlation/previous ref/复现范围在已有L6事件对象最小扩展，临时UI观察默认不持久。Replay只读合法状态，失效先阻断。普通会话删除依有效Retention/LegalHold/备份策略W4，立即阻断相关可撤共享与缓存/投影，实际清理可验证后才标完成；审计与正文分开。未来工程逐真实Catalog/ACL复核原字段，需最小迁移则按W6原WP与批准边界实施；本次未修改实际代码/Schema/RLS或生产。
 
+### 6.5.5 Admin实际治理记录、影响与排程/设置（A18-W3b）
+主队列为原control.production_runs、studio.delegations、control.gate_candidates/owner_reviews/invalidation_events、public.research_tasks、合法投稿、真实权限/质量对象的受控投影；task_ref从typed source+revision/pending action派生，原source状态唯一，不建第二GovernanceTask状态表。control.governance_actions原追加账本、其source_table白名单和预期版本/幂等真实记录继续，动作与真实源执行回执分开，RECORDED_NOT_ROUTED不改源对象；最小引用/真实actor/authority/project/target scope审计，缺实际绑定则HOLD。源详情、Source/AssetRevision/证据及Rights、control.check_runs/quality_rules/approved_machine_checks/escalation_rules与原Gate/AccessEvent/Publication记录按真实范围读取和关联，保留版本/证据，禁止索引重复决策。
+ImpactAssessment由原P08 control.invalidation_events + 精确依赖快照/路径 + existing governance action/receipt聚合，必要的assessment version/control change/closure只在现有控制/事件对象最小扩展；不能用无version的世界边伪造零影响。状态独立真实影响、阻断及独立复核实际回执，旧数据不批量补造。投稿保留原SubmissionSnapshot/EditorDecision/PublishedPointer，各独立真实权限，队列不写正文status；预约publication_schedules原表需精确work_revision_id/submission/decision、approved policy/authority/scope、request digest、actor/expiry、version/lease/receipt和前后状态（或原受控字段等价扩展），无政策不写预约，历史仅work_id不可猜Revision，待复核隔离。public.app_settings原表可复用确已批准配置值，目标绑定实际白名单/类型/授权版本/审计与CAS、回滚快照/最小Receipt；泛型任意key不可写，缺已批准键清单保持空，任何新policy须Owner合法决定，不能修改实际密钥/配置/RLS。所有增量按真实Catalog与现有迁移/ACL定点核对，旧合法正证继承；未实际施工。
+
 ## 7｜全局搜索、通知与空间呈现的持久化边界（2026-12-03）
 
 GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、WorkRevision、PublishedPointer、知识资格或来源权利的真源。索引更新应引用精确对象/修订和当前公开资格；来源、权利、资格或发布指针变化时，按既有失效合同更新/移除投影，依赖未知时阻断展示。不得复制私有研究正文进入公共索引。

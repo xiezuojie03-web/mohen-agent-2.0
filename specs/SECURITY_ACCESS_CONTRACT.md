@@ -450,3 +450,7 @@ Auth账户真源沿用public.users与当前Session认证；Principal/Link真源�
 本节是当前统一设计合同，不表示Admin UI、API、Grant数据模型、RLS/GRANT、会话撤权或生产审计已经完整实现。工程落地仍须按MHKA-05及API/PERSISTENCE合同和独立授权施工。
 
 来源：MHKA-00 §2.1；MHKA-02 §15.4；Owner 2026-12-16岗位—权责—账户正式决策；B3 §11.6.4—§11.6.6。
+
+
+### A18 W3b｜派生治理队列、预约与泛型配置权限限定（施工解释）
+Owner待决定必须存在适用有效政策与具名具体Owner保留事项；ResearchTask hold、风险、Reviewer缺失、普通等级申请或来源待补证不自动等Owner审批。治理任务投影按实际源责任/授权；Agent不能取得治理Grant主体地位。普通Reviewer/Publisher可按§14独立具名授权兼任非作者，但实际review/发出版两个动作分别履行，批量不能代签。未来自动排程发布只有明确适用政策、精确Revision的已有独立决定/权利、具名publication.schedule Grant及实际机器执行责任后方可授权；到期重新核实际Grant/资格/Revision/rights；未指定政策拒绝，不得使用普通operator当发布授权。泛型sys setting仅服务端已批准key范围、类型、scope及具名平台权限可读写，初始未证批准清单应空，默认拒未知；不得由setting接口更改专业Grant/Registry、密钥、财务、个人偏好或其他独立合同的配置。实际操作权责与真实审计/回执及可逆受控变更详见Admin V1.7 §9.7—9.9。本条不授予具体权限/新公开政策。

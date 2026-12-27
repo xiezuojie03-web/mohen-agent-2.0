@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.78**
+- 内容版本：**V1.79**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -44,6 +44,8 @@
 - **V1.77（2026-12-27，A18-W2b2）**：§11.5.11.3.2补U1可追溯决定、I02—10认识、H1/H2/H3具体接续、版本、合法媒资、精确U4和后续研究；现有五关口/业务真源不变，设计增量未实施生产。
 
 - **V1.78（2026-12-27，A18-W3a）**：C-06及共享设计引用AGENT §9、EXPERIENCE §11、API §14、Persistence §6.5.4及产品体验，精准独立会话/摘要/信号/提示/提案、八连接具体字段、L6和回执层级。已有真实Studio/偏好/通知局部正证保留，未启用真正新Runtime或授权。
+
+- **V1.79（2026-12-27，A18-W3b）**：§11.6.14纠偏所有HOLD转Owner历史投影，Admin V1.7四队列具体分流、对象/权利/影响、正式出版/预约/设置范围，API/Persistence/SECURITY同步。仍不授予真实预约/配置/发布或执行权限。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -2312,6 +2314,8 @@ B3 §13.3目标只读路由为GET /api/admin/governance/queues、GET /api/admin/
 
 **验收：** 四队列真实为空态、非空投影、跨项目拒绝、无权限拒绝、精确Revision冲突、幂等重放、治理动作已记账但未路由、Owner/Reviewer/Gate/Operator身份分离均须有真实API/DB正反证据。STC-03未完成的项目继续归STC-03，不转嫁STC-06。
 
+
+**A18-W3b 对前段历史HOLD投影的现行施工纠偏**：原代码owner队列纳入所有research hold只是差额，不作为设计；依Admin技术规范V1.7 §9.7—9.9，只有真实具名Owner保留政策所对应动作进Owner；研究待补/Creator确认回Studio、异常活性/未知风险、有独立审核保留独立责任、无政策/Issuer不补位。实际control.governance_actions记账与源路由、质量/资产详情、P08影响与真实回执、精确投稿/撤回/预约及配置分类参API §15/Persistence §6.5.5/SECURITY §14。预约实际政策、配置键白名单未批准时不启用；不将已有零局部或原始孤行冒闭环。
 
 ### 3.5 Personal Space个人空间（P-01—P-03）
 ##### P-01｜Personal Space五个体验区域与路由（受限）
