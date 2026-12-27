@@ -14281,5 +14281,318 @@
     ],
     "next": "阶段6：152 U07动作与85 API已逐行交付终核；下一唯一项：代表性普通用户任务阶段0—5、任务/协作/作品三维与现行责任单元交叉终核，以及216发现/308/40WP/40Mapping共享根因、保留限制及审计准出五门；不重复运行未整改产品。",
     "boundary": "U07历史五面账不覆盖Personal，现行六面及个人空间不因此裁为缺设计/不在产品范围；Personal已有P01—P03/相关能力、真实局部、门禁及待验责任，后续统一验收索引纳入。当前设计优先于旧门户、四步创作、固定布局/Tab、视频预告或角色菜单授权，不能把历史UI形态逐项当强制工程缺失。所有非真实运行仍NOT_RUN或具体原证据，不把行数/静态页面/候选映射变成产品PASS。"
+  },
+  "stage6_v21_journey_handoff": {
+    "date": "2026-12-27",
+    "source_head": "a5c2616201a40763edaa1ccb177d24fcb3f9905f",
+    "policy": "唯一报告§10.6.18 V2.1 第4、5、8款，旧main_journey及exit_criteria保留为历史V2.0产品验收条件，当前按审计准出/产品状态双轨判断。",
+    "source_check": [
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/A16_STAGE1_EVIDENCE_CHAIN.json",
+        "sha": "379e35f85e3e40eea0c4354f04b5bd056aa967b2",
+        "tree_match": true
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage2-ui-evidence.json",
+        "sha": "a287ffe1f33dd602e7a0901ac612b0c45e69e5e1",
+        "tree_match": true
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage2-drawer-evidence.json",
+        "sha": "d81a5b3b3aa5444dd7c0280d04c3f7a354848ed9",
+        "tree_match": true
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/production-source-leads-20261225.json",
+        "sha": "60ff0888afe07e862dfc2a7ee67ff7acbc4608b8",
+        "tree_match": true
+      }
+    ],
+    "stages": [
+      {
+        "stage": 0,
+        "name": "可信环境、身份、授权边界",
+        "actual": "生产别名指向历史部署016ff5a…；定点17源码Blob相同；已有只读聚合1个活跃纯member，旧实际QA为member/creator/operator/reviewer。现时纯member浏览器会话未证；未获权不公开、不改生产。",
+        "independent_scope": "G01—03/AUTH独立检查全局壳、受控入口、身份及项目守门；真实账户、Grant与专业Reviewer不能等同；通用operator守门范围差额、DB当前连接身份与负向授权独立保留。",
+        "cap": [
+          "GL-001",
+          "GL-002",
+          "GL-011",
+          "GL-012",
+          "GL-014",
+          "XWK-014",
+          "XWK-016"
+        ],
+        "mapping": [
+          "G-01",
+          "G-03",
+          "AUTH-01",
+          "AUTH-02"
+        ],
+        "units": [
+          "RC-SHARED-05.a",
+          "RC-SHARED-05.b",
+          "RC-SHARED-06",
+          "G03-FINAL-04"
+        ],
+        "product": "PARTIAL_ENVIRONMENT; ORDINARY_MEMBER_SESSION_NOT_RUN",
+        "handoff": "安全准备与角色/资源逐请求再验属既有规则；候选物理ACL与运行证据单独核。后续纯member合法测试身份和部署源比对；未验证不是当前审计阻断。",
+        "audit_review": "EVIDENCE_AND_RESPONSIBILITY_COVERED_WITH_EXPLICIT_LIMITS; FINAL_GLOBAL_EXIT_PENDING",
+        "source_section": "§10.6.19"
+      },
+      {
+        "stage": 1,
+        "name": "自然语言委托、澄清与任务确认",
+        "actual": "旧QA实际输入原委托；22秒等待、重载/确认产生两个独立Project/Task，两份预算、澄清噪声与矛盾；各有1个u0_confirmed、4个research_gap_opened、10条事件，work_id null、task done，不能据状态判断目标完成。",
+        "independent_scope": "U0有窄正证；Host/M5真实结构化情境、可信TypedRef与作用域、Brief版本、未知回执幂等、用户可控澄清/恢复与任务状态分投影分别归因；不能把系统自动创建重复项目解释为用户意愿。",
+        "cap": [
+          "MOH-002",
+          "MOH-006",
+          "MOH-007",
+          "MOH-009",
+          "STD-001",
+          "STD-002",
+          "XWK-012"
+        ],
+        "mapping": [
+          "S-01",
+          "S-02",
+          "S-03",
+          "G-04",
+          "G-05",
+          "C-06",
+          "M5-02"
+        ],
+        "units": [
+          "WP-G1-03-S6-01",
+          "WP-G1-03-S6-02",
+          "WP-G1-03-S6-03",
+          "S01-FINAL-03",
+          "S01-FINAL-04",
+          "MOH-006-S6-01",
+          "MOH-006-S6-02",
+          "MOH-006-S6-03",
+          "MOH-007-S6-01",
+          "MOH-007-S6-02"
+        ],
+        "product": "QA_PARTIAL_WITH_FINDINGS; ORDINARY_MEMBER_NOT_RUN",
+        "handoff": "先补明确欠缺的会话/摘要、委托恢复与合法作用域合同，既有幂等、持久回执和状态规则直接工程整改；以同一Task回执、重复提交不新建Project、预算/意图可确认验收。",
+        "audit_review": "EVIDENCE_AND_RESPONSIBILITY_COVERED_WITH_EXPLICIT_LIMITS; FINAL_GLOBAL_EXIT_PENDING",
+        "source_section": "§10.6.20"
+      },
+      {
+        "stage": 2,
+        "name": "合法研究、来源与证据接入",
+        "actual": "两个任务5/3线索，第二重复项目抽屉实际操作，候选相关性差；两项目真实只读0原件、0Run、8类正式来源记录0，U1-like事件0。旧任务标done却没有合格D00输入，不等研究成果。",
+        "independent_scope": "来源发现→合法选择→版本/标识/权利→原件→D00/G0、D01/G1、D02/G2及后续独立生产与读解；另一项目Batch06 D00—G2以前真实窄证，非本任务。Studio U1仅本地接受；研究Gap、Agent/HOLD责任、读解与补料同源分别核，不把无权Provider当工程缺口。",
+        "cap": [
+          "DLG-001",
+          "DLG-002",
+          "KNO-001",
+          "KNO-002",
+          "STD-R01",
+          "STD-R07",
+          "STD-R08",
+          "GAT-001",
+          "GAT-002",
+          "GAT-003"
+        ],
+        "mapping": [
+          "S-01",
+          "S-03",
+          "M5-01",
+          "M5-02",
+          "G-05"
+        ],
+        "units": [
+          "S01-FINAL-02",
+          "WP-G1-05-S6-01",
+          "WP-G1-05-S6-02",
+          "WP-G1-05-S6-03",
+          "WP-G1-06-S6-02",
+          "WP-G1-06-S6-03",
+          "STD-R07-S6-01",
+          "STD-R08-S6-01",
+          "GAT-001-S6-01",
+          "GAT-002-S6-01",
+          "GAT-003-S6-01",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b"
+        ],
+        "product": "QA_BLOCKED_PRE_D00; ORDINARY_MEMBER_NOT_RUN",
+        "handoff": "现行B3 §19.5已规定Reader通用方法，不重新设计；按合法来源、精确许可、读解/证据、同ROOT U1回执及失败恢复定点整改；候选权利/Provider未准入继续HOLD。",
+        "audit_review": "EVIDENCE_AND_RESPONSIBILITY_COVERED_WITH_EXPLICIT_LIMITS; FINAL_GLOBAL_EXIT_PENDING",
+        "source_section": "§10.6.21—23"
+      },
+      {
+        "stage": 3,
+        "name": "Studio认识与协同创作",
+        "actual": "所查两项目正式作品和修订为0；本次没有U1后正式输入，认识/创作未触发。其他Project有U2采纳、U3保存等局部产出，不拼接。",
+        "independent_scope": "视觉舞台/统一Host独立检查。舞台需真实精确研究证据、候选比较、选择、版本历史、关联媒资、变化及失败回退；伙伴需同Root理解、解释、建议/采纳、授权动作及回执，H1—H3五母题九检查/D1—D7/Beat provenance；已存在局部任务、专业合同和编辑器，缺口落具体状态/读模型/传递。",
+        "cap": [
+          "STD-C02",
+          "STD-C03",
+          "STD-C04",
+          "STD-C07",
+          "STD-C08",
+          "MOH-002",
+          "MOH-007",
+          "MOH-011",
+          "MOH-012",
+          "AST-009"
+        ],
+        "mapping": [
+          "S-01",
+          "S-03",
+          "S-04",
+          "M5-03",
+          "G-04",
+          "G-05"
+        ],
+        "units": [
+          "S01-FINAL-02",
+          "S01-FINAL-06",
+          "S04-F01",
+          "S04-F03.a",
+          "S04-F03.b",
+          "M5-03-finding-1.a",
+          "M5-03-finding-1.b",
+          "M5-03-finding-2.a",
+          "M5-03-finding-2.b",
+          "STD-C02-S6-01",
+          "STD-C03-S6-01",
+          "STD-C04-S6-01",
+          "STD-C07-S6-01",
+          "STD-C08-S6-01",
+          "WP-G1-02-S6-01",
+          "WP-G1-02-S6-02",
+          "WP-G1-09-S6-04"
+        ],
+        "product": "NOT_RUN_UPSTREAM_BLOCKED; STATIC_AND_OTHER_ROOT_PARTIAL",
+        "handoff": "施工级未明比较/采纳/历史回执和多面交接按明确缺口补齐；既有H1/H2/H3、CAS、局部编辑和证据绑定按合同整改，不能重复建设专业方法。验收须同ROOT真源及精确修订被用户确认、修改可见可恢复、失败不虚报。",
+        "audit_review": "EVIDENCE_AND_RESPONSIBILITY_COVERED_WITH_EXPLICIT_LIMITS; FINAL_GLOBAL_EXIT_PENDING",
+        "source_section": "§10.6.330/M5-03终核"
+      },
+      {
+        "stage": 4,
+        "name": "作品完善、权利与精确交付预检",
+        "actual": "同一任务无作品/修订/提交，因此无实际内容、图像、证据、权利及预检可评；不能以其他作品或本地预览代替。",
+        "independent_scope": "S04保存/restore CAS与操作ID、Root和ResearchTask关联，精确版本预览、唯一Publication正文/Studio封套、逐Beat和各媒资权利、已存在H3方法；API044 GET缺、API043/X01 GET存在但精确资格/正文等差额、API079 fork返回对象与拒绝处理等各自保留。",
+        "cap": [
+          "STD-D01",
+          "STD-D02",
+          "STD-D03",
+          "AST-010",
+          "AST-011",
+          "AST-015"
+        ],
+        "mapping": [
+          "S-04",
+          "M5-01",
+          "M5-03"
+        ],
+        "units": [
+          "S04-F01",
+          "S04-F03.a",
+          "S04-F03.b",
+          "STD-D01-S6-01",
+          "STD-D02-S6-01",
+          "STD-D03-S6-01",
+          "M5-03-finding-2.a",
+          "M5-03-finding-3.a",
+          "M5-03-finding-3.b",
+          "RC-SHARED-09"
+        ],
+        "api": [
+          "API-044",
+          "API-043",
+          "API-X01",
+          "API-079"
+        ],
+        "product": "NOT_RUN; WORK_QUALITY_NOT_VERIFIED_NO_ARTIFACT",
+        "handoff": "必须精确WorkRevision，服务端可追溯预检及逐项失败理由，权限/可见/重验分离；缺专业预检实体是否必须先核合同，避免新真源。实际作品质量由整改后的同版作品与Owner标准验收。",
+        "audit_review": "EVIDENCE_AND_RESPONSIBILITY_COVERED_WITH_EXPLICIT_LIMITS; FINAL_GLOBAL_EXIT_PENDING",
+        "source_section": "§10.6.330/§10.6.395"
+      },
+      {
+        "stage": 5,
+        "name": "确认、独立治理、发布、消费及继续体验",
+        "actual": "两项目0 submission/decision/publication/Run；纯member聚合6项目5任务1原件2 formal works但0 Studio修订/提交/决定/发布/指针。旧Batch08真实独立投稿、Batch09/13/16/17/19局部消费等按各自对象/部署边界，不拼接。",
+        "independent_scope": "D05/G5 producer与目标consumer用途；投稿冻结修订→独立Reviewer→依法发布→WATCH精确资格/媒体/撤权→显式授权的Personal行为。C05 DEFER、DataGrant default deny及EXP source not ready保留；审核批准不等知识Gate，Owner单人多角色不自动违规；已证WATCH回程/进度窄链不重做。",
+        "cap": [
+          "STD-D05",
+          "STD-D07",
+          "GAT-006",
+          "GAT-007",
+          "GAT-008",
+          "GAT-009",
+          "GAT-010",
+          "AST-015",
+          "XWK-017",
+          "WAT-012",
+          "PER-009",
+          "PER-011"
+        ],
+        "mapping": [
+          "C-04",
+          "A-03",
+          "W-01",
+          "W-02",
+          "W-04",
+          "W-05",
+          "P-01",
+          "P-02",
+          "P-03",
+          "C-03",
+          "C-05",
+          "AUTH-01",
+          "M5-01"
+        ],
+        "units": [
+          "RC-SHARED-02",
+          "RC-SHARED-07",
+          "RC-SHARED-08",
+          "RC-SHARED-09",
+          "RC-SHARED-11",
+          "RC-SHARED-12.a",
+          "RC-SHARED-12.b",
+          "STD-D05-S6-01",
+          "GAT-006-S6-01",
+          "GAT-007-S6-01",
+          "GAT-008-S6-01",
+          "GAT-009-S6-01"
+        ],
+        "product": "NOT_RUN_SAME_REVISION; INDEPENDENT_PARTIAL_AND_HOLDS",
+        "handoff": "先确认投稿后状态及D05专业对象设计，工程分离producer/consumer和正式/旧审核、精确版本与撤权依赖闭包；保留真实Reviewer授权及个人数据Grant。后续同一合法作品/版跨面验收，不公开发布以造证。",
+        "audit_review": "EVIDENCE_AND_RESPONSIBILITY_COVERED_WITH_EXPLICIT_LIMITS; FINAL_GLOBAL_EXIT_PENDING",
+        "source_section": "§10.6.334—342/M5-01终核"
+      }
+    ],
+    "quality": {
+      "task": {
+        "verdict": "NOT_ACHIEVED_IN_OBSERVED_QA; ORDINARY_MEMBER_NOT_RUN",
+        "basis": "两不同QA项目；研究前置失败，确证0原件/Run/同源作品，done非目标完成。",
+        "routing": "阶段1幂等/意图/回执和阶段2来源/研究/U1责任；阶段3—5独立审计所列工程与设计责任。"
+      },
+      "collaboration": {
+        "verdict": "PARTIAL_WITH_CONFIRMED_QA_NEGATIVE_FINDINGS; ORDINARY_MEMBER_NOT_VERIFIED",
+        "basis": "澄清/理解、预算显示、恢复及重复创建矛盾；缺持久化U1和同Root用户决策→作品变化；伙伴静态Host及若干实际窄链不外推。",
+        "routing": "WP-G1-03、G4-04、研究/认识/创作专业及G-05/C-06各源消费者；按既有状态/权限及真实回执规则。"
+      },
+      "work": {
+        "verdict": "NOT_VERIFIED_NO_SAME_ROOT_WORK_REVISION",
+        "basis": "无评价对象；H1/H2/H3、预检、精确版本、证据与权利各自静态/他源证据已经独立审查。",
+        "routing": "S-04/M5-03/M5-01及AST、STD-C/D具体责任；整改后同一版实际质量验收。"
+      }
+    },
+    "studio_special_review": {
+      "stage": "舞台与墨痕智能伙伴分别审查，再核统一上下文/决策/结果。",
+      "visual_stage": "真实研究与证据、认识选择、叙事/媒体、版本/预览/修改的独立问题见阶段2—4及S01/S04/M5-03、STD/AST WP责任，不将编辑器等同完整工作面。",
+      "intelligent_partner": "委托/澄清、摘要、建议/采纳、授权执行、回执/失败恢复见阶段1—3、MOH/G04/G05/M5-02，不把Demo模拟作为Live。",
+      "shared": "同Root/Task/Work/Revision/ReturnAnchor可信传递与目标准入，缺失分在源Adapter、持久对象及目标消费者；下游不因前置阻断被略过。"
+    },
+    "gate1": "AUDIT_EVIDENCE_COVERAGE_AND_SCOPE_REVIEW_COMPLETED; PRODUCT_NOT_PASSED",
+    "gate2": "308/40/40 +2 retained and 19 relations +152/85 checked; source provenance and relation reverses confirmed; not product PASS",
+    "remaining": "共同根因与独立责任最后语义去重、保留对A17/A18具体排序、全文回读及main验证，未准出。"
   }
 }
