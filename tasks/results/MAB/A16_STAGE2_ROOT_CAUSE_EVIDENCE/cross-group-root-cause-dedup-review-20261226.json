@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 5,
-      "current_detailed": 5,
+      "batch": 6,
+      "current_detailed": 6,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 248,
-      "cumulative_detailed": 143,
+      "cumulative": 249,
+      "cumulative_detailed": 144,
       "cumulative_inherited": 105,
-      "remaining": 60,
-      "precise_scope_or_calibration": 11,
+      "remaining": 59,
+      "precise_scope_or_calibration": 15,
       "retained": []
     },
     "current_crosswalk": {
@@ -37114,9 +37114,191 @@
           }
         ],
         "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_AND_E3_GAPS; LIVE_RUNTIME_HOLD; PRIMARY_WP_SCOPE_UNRESOLVED"
+      },
+      {
+        "order": 249,
+        "capability_id": "MOH-002",
+        "name": "全局对话面板",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-002-20261226.json",
+        "source_blob_sha": "93a3e5865b9fcc7a10c2efccd9e00f394e890faa",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "OWNER_PD07_ACCEPTED_BUT_GLOBAL_CONVERSATION_SESSION_MESSAGE_LIFECYCLE_NOT_TRANSLATED_INTO_COMPLETE_CONSTRUCTION_CONTRACT; LIVE_HOST_IS_CONNECTED_TO_M5_RESEARCH_TASKS_NOT_TO_A_CONTINUOUS_CONVERSATION_STORE; STUDIO_CONVERSATIONS_AND_SYNC_ASK_ARE_SEPARATE_CAPABILITIES",
+          "root_cause_type": [
+            "D2_SYSTEM_DESIGN_INCOMPLETE_GLOBAL_SESSION_SCOPE_AND_USER_LIFECYCLE_NOT_SPECIFIED",
+            "D3_CONTRACT_PERSISTENCE_API_RETENTION_PAGINATION_SYNC_DELETE_AND_CROSS_WORKFACE_REFERENCE_BINDINGS_INCOMPLETE",
+            "E5_CURRENT_E2E_SPEC_STALE_RELATIVE_TO_LIVE_TASK_CONNECTED_HOST_AND_NO_CURRENT_MULTI_TURN_CONVERSATION_JOURNEY_RUN",
+            "PARTIAL_IMPLEMENTATION_LIVE_HOST_SUBMITS_M5_RESEARCH_TASKS_BUT_DOES_NOT_PROVIDE_GENERAL_CONVERSATION_HISTORY"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-05",
+            "M5-02"
+          ]
+        },
+        "current_code_facts": [
+          "MohenHost Live input after explicit user confirmation submits to existing M5 ResearchTask API and reads status/events; the resulting AgentMessage-like panel projection is derived from task events, not a persistent general ConversationSession/Message history.",
+          "/api/mohen/ask is a separate synchronous runResearch endpoint returning a decision; it is not wired to MohenHost and does not provide multi-turn conversation persistence.",
+          "/api/studio/conversations POST creates a row in public.conversations with owner_user_id=session.uid; GET /api/studio/conversations/:id reads only when conversation_id and owner_user_id match. These routes are separate from the global Host.",
+          "fine-capabilities.ts has createConversation/getConversation/appendConversationMessage helpers, but there is no global Host append route, list/pagination API, rename/archive/delete/retention/sync lifecycle or current Host integration.",
+          "Production public.conversations schema has one row with NULL owner_user_id and no attributed-owner rows. RLS is enabled, force_rls=false, self-owner policies apply to mohen_app_runtime; runtime has SELECT/INSERT/UPDATE but no DELETE. No title or messages content was read; NULL Owner row must not be guessed or exposed.",
+          "Current E2E spec expects the Live panel to say it cannot respond and the input is not connected, while current MohenHost explicitly says it is connected to real research tasks and submits after confirmation. The spec is stale relative to current implementation; it was not run in this Stage-6 pass."
+        ],
+        "design_reconciliation": {
+          "owner_policy": "MAB-OWNER-PD-20261216-01 §PD-07 accepted: one Agent identity with user/context-specific sessions; no default full-history sharing across Projects; cross-workface sharing only authorized minimal summary or explicit history reference; users can view/delete/control retention of ordinary conversations; governance/security audit remains separate; history is not long-term preference or authorization; device sync/recovery/deletion propagation must be defined.",
+          "current_contracts": "B3 V1.73, AGENT_CONTRACT, MOHEN_PRODUCT_EXPERIENCE_CONTRACT, EXPERIENCE_CONTRACT, API_TOOL_CONTRACT and PERSISTENCE_BINDING_CONTRACT define unique Host, task/envelope/receipt and related boundaries, but no complete global ConversationSession/Message lifecycle, scope, pagination, append, delete/retention, sync or cross-workface reference contract.",
+          "verdict": "D2/D3 design gap confirmed. Current M5 ResearchTask connection is a partial research-task capability, not general multi-turn conversation. Existing Studio conversation storage and synchronous ask route are separate; do not merge them by assumption."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-002-S6-01",
+            "type": "D2_D3_GLOBAL_CONVERSATION_SESSION_MESSAGE_CONTRACT_MISSING",
+            "problem": "PD-07 accepted policy has not been translated into a construction-level ConversationSession/Message object, scope and lifecycle contract.",
+            "responsibility": "Product/System/Agent experience design. A18 defines session scope (surface/project/task), lifecycle, message schema/roles/source/order/refs, append/pagination, view/delete/retention, concurrency/versioning, restore/device sync and cross-workface references.",
+            "acceptance": "Formal design specifies object fields, ownership, state machine, API operation groups, idempotency/CAS, persistence source, deletion propagation, retention, audit separation, conflict/error handling and negative authorization cases."
+          },
+          {
+            "id": "MOH-002-S6-02",
+            "type": "PARTIAL_LIVE_M5_RESEARCH_TASK_NOT_GENERAL_CONVERSATION",
+            "problem": "Live Host uses M5 ResearchTask and TaskReceipt; it does not persist general ConversationSession/Message history. /api/mohen/ask and Studio conversations are separate capabilities.",
+            "responsibility": "Engineering design/implementation after A18 contract; reuse existing M5 task and conversation services where equivalent, do not create a second Task or conversation store before equivalence analysis.",
+            "acceptance": "Define and implement clear routing between quick synchronous ask and asynchronous research task; bind task receipts to conversation only through explicit authorized references; maintain one Agent identity and separate task/conversation truth."
+          },
+          {
+            "id": "MOH-002-S6-03",
+            "type": "EXISTING_CONVERSATIONS_DATA_OWNER_AND_DELETE_LIMIT",
+            "problem": "Production public.conversations has one NULL owner row and no attributed owner rows; runtime has no DELETE grant. Existing routes create and read by session owner but no global Host list/append/delete lifecycle.",
+            "responsibility": "Data/permission design in A18. Preserve unknown-owner row isolated; no guessing attribution. Decide reuse/adaptation of existing table and authorized delete/retention path before migration or grants.",
+            "acceptance": "No NULL-owner history is surfaced; each session/message is Principal/Project scoped; owner-only read/write/delete/retention behavior and event/audit separation are tested; deletion propagates to authorized projections without erasing governance/security audit."
+          },
+          {
+            "id": "MOH-002-S6-04",
+            "type": "E5_STALE_E2E_SPEC_AND_NO_MULTI_TURN_JOURNEY",
+            "problem": "Current Playwright spec asserts old NOT_CONNECTED/unsent Live behavior; current Host is connected to M5 research tasks. No current multi-turn ConversationSession journey is executed.",
+            "responsibility": "Test/acceptance under the eventual formal primary WP; current primary WP is NOT_VERIFIED.",
+            "acceptance": "Replace stale spec with tests distinguishing quick ask, asynchronous M5 research task, persistent general conversation, task receipt linkage, refresh/relogin, pagination, delete/retention, cross-Project denial and cross-device sync."
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "NOT_VERIFIED",
+          "candidate_wps": [
+            "WP-G4-04"
+          ],
+          "supporting_mappings": [
+            "G-05",
+            "M5-02"
+          ],
+          "status": "NO_FORMAL_WP_DENOMINATOR_FOR_MOH-002",
+          "evidence": "MOH-002 direct mapping is G-04, but WP-G4-04 formal denominator is GL-003/GL-017/XWK-012 and excludes MOH-002. G-05 and M5-02 are contextual dependencies, not proof of primary ownership. Do not force a WP assignment."
+        },
+        "verification_limits": [
+          "No conversation title/message body was read from production; only schema, RLS/policy, privileges and aggregate NULL-owner counts were inherited from existing evidence.",
+          "No browser/CI, multi-turn, refresh/relogin, delete, pagination, retention or cross-device journey was run in this Stage-6 pass.",
+          "The existing E2E specification is stale relative to current Host code; do not treat either old assertion or current code as a full product PASS.",
+          "No code, API, Schema, Migration, RLS/GRANT, production data, Runtime, Provider or deployment changed."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "93a3e5865b9fcc7a10c2efccd9e00f394e890faa"
+          },
+          {
+            "name": "ledger",
+            "blob_sha": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+          },
+          {
+            "name": "host",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "name": "liveTask",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "name": "convPost",
+            "blob_sha": "255966e73d04cd665fcd0cf0f7fc6f5e2c37f8f7"
+          },
+          {
+            "name": "convGet",
+            "blob_sha": "e8c0fa2eaec0346ae7364ab392120629e4dd5e18"
+          },
+          {
+            "name": "ask",
+            "blob_sha": "0fd4c7a3a240be869c2abd3b60201d0d6f8c30fd"
+          },
+          {
+            "name": "fine",
+            "blob_sha": "ab5a52d6ea9d8cb7f185edcbdc1df64fa7b21620"
+          },
+          {
+            "name": "e2e",
+            "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+          },
+          {
+            "name": "wpG404",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          },
+          {
+            "name": "wpG404Review",
+            "blob_sha": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+          },
+          {
+            "name": "g4final",
+            "blob_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+          },
+          {
+            "name": "g5final",
+            "blob_sha": "abc914f0ae374eb65706fd43bfa946c58801d1d4"
+          },
+          {
+            "name": "g5sub",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "name": "m502final",
+            "blob_sha": "70b4769d63f77af03463054b84b63de7a88a1efd"
+          },
+          {
+            "name": "m502sub",
+            "blob_sha": "d265621b778049de987b9ddb0d80fa5b3cc1f69c"
+          },
+          {
+            "name": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "name": "ownerPD07",
+            "blob_sha": "6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b"
+          },
+          {
+            "name": "agent",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "name": "experience",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "name": "api",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "name": "persistence",
+            "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+          }
+        ],
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_GAPS_AND_PRIMARY_WP_UNRESOLVED"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第249项MOH-002（已反查248/308，剩余60项）。MOH-007已确认PD-04设计转译缺口D2/D3、ContextSummary部分投影E3；Live Runtime保持P1-02/E-04 HOLD；WP-G4-04仅Host UI候选，唯一主责需按G05-SR与正式WP范围校准。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第250项MOH-006（已反查249/308，剩余59项）。MOH-002已确认PD-07全局ConversationSession/Message生命周期D2/D3设计缺口，Live Host当前仅接M5 ResearchTask，Studio conversations与同步ask独立；生产NULL Owner旧行不得猜测归属；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第249项MOH-002（已反查248/308，剩余60项）。MOH-007已确认PD-04设计转译缺口D2/D3、ContextSummary部分投影E3；Live Runtime保持P1-02/E-04 HOLD；WP-G4-04仅Host UI候选，唯一主责需按G05-SR与正式WP范围校准。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第250项MOH-006（已反查249/308，剩余59项）。MOH-002已确认PD-07全局ConversationSession/Message生命周期D2/D3设计缺口，Live Host当前仅接M5 ResearchTask，Studio conversations与同步ask独立；生产NULL Owner旧行不得猜测归属；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }

@@ -3105,3 +3105,14 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - WP校准：MOH-007原根因文件将WP-G4-04列primary，但正式WP-G4-04范围仅GL-003/GL-017/XWK-012，不含MOH-007；G-05子责任明确横跨多个WP。WP-G4-04仅Host UI候选，唯一primary未证；A17/A18须逐SR校准，不新建WP。
 - 交付状态：REVIEWED_WITH_CONFIRMED_D2_D3_AND_E3_GAPS; LIVE_RUNTIME_HOLD; PRIMARY_WP_SCOPE_UNRESOLVED；能力反查累计248/308，详细原件143、继承105，剩余60；下一项MOH-002。
 - 本轮未运行浏览器/Live Runtime/HTTP/生产SQL；未修改产品合同、代码、API、Schema、Migration、RLS/GRANT、数据、权限或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-002全局对话面板交付反查（2026-12-27）
+
+- 起始main HEAD：c6214c01f38ce1fdf45edd54946b863fd5b57f73。
+- MOH-002原根因证据Blob：93a3e5865b9fcc7a10c2efccd9e00f394e890faa；308母表Blob：8cefd90a6887f200b9843c3c4352923ade8ab54b；308×40交叉表Blob：5a7d02d5dea74ee4b10a004204ab57c2743cdfe9；B3 V1.73 Blob：a26e9eb907580c9a52a76c218a410aeec38a49ba；Owner PD-07决策引用：MAB-OWNER-PD-20261216-01 §PD-07。
+- 当前main代码Blob：MohenHost 7703b9b3bb1be876c5893d10bb15d1bdf53833ab；LiveTask f29db497f1fd02717ea19593bdb2f951e83d8573；Studio Conversation POST/GET 255966e73d04cd665fcd0cf0f7fc6f5e2c37f8f7 / e8c0fa2eaec0346ae7364ab392120629e4dd5e18；同步ask 0fd4c7a3a240be869c2abd3b60201d0d6f8c30fd；fine-capabilities ab5a52d6ea9d8cb7f185edcbdc1df64fa7b21620；E2E 8107f3a2a913a419b837594f49aced4dbf662079。
+- WP/Mapping：WP-G4-04报告 78533583c44d6e65aa77964031e8ea8cf9fdcb93；独立复核 394bda00086c9a9b7d9238958f76ef2394f1253a；G-04终核 d5436ac2877b7cb0882b79e0e5821a295b167f44；G-05终核 abc914f0ae374eb65706fd43bfa946c58801d1d4；M5-02终核 70b4769d63f77af03463054b84b63de7a88a1efd。
+- 结论：Live Host当前调用M5 ResearchTask并投影TaskReceipt，不是通用多轮会话；/api/mohen/ask同步问答与/api/studio/conversations独立；fine-capabilities有append helper但无Host append/lifecycle API。Owner PD-07未转译为全局ConversationSession/Message scope、生命周期、分页、追加、删除/保留、跨设备同步及跨面引用合同，D2/D3成立。
+- 生产public.conversations只继承Schema/RLS/策略/权限/计数：1条NULL owner_user_id旧行，0条归属Owner行；未读title/messages。RLS本人策略存在，mohen_app_runtime无DELETE；NULL Owner不猜测归属、不进入用户历史。
+- E2E仍断言旧Live未接通/输入不发送，与当前M5 Task接线不一致，规格陈旧，本轮未运行。WP-G4-04正式能力分母不含MOH-002；G05/M5-02是上下文依赖，唯一主责WP未证。
+- 交付状态：REVIEWED_WITH_CONFIRMED_D2_D3_GAPS_AND_PRIMARY_WP_UNRESOLVED；能力反查累计249/308，详细原件144、继承105，剩余59；下一项MOH-006。
+- 本轮未读取生产消息正文；未运行浏览器/CI/多轮/删除/分页/跨设备测试；未修改代码、API、Schema、Migration、RLS/GRANT、生产数据、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
