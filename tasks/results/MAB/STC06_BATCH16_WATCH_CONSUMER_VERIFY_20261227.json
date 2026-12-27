@@ -1,0 +1,143 @@
+{
+  "schema": "mohen.stc06.batch16.prod-verify.v1",
+  "verifiedAt": "2026-12-27T12:13:58.522Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发匿名 GET（/api/works/published、/api/works/media/*、/watch 页面与静态 chunk）并读取数据库计数；不登录写路由、不发布/撤回/提交、不写任何表。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_3hay2pU8n7cyAXkx368ePLjkQUgS",
+        "url": "mohen-agent-2-0-4oehct09p-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "402b5d404f15d5fbbe431147800989856283d2a3"
+      }
+    },
+    {
+      "name": "匿名 GET /api/works/published → 200 且 no-store 并返回数组",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "no-store",
+        "count": 1
+      }
+    },
+    {
+      "name": "公开目录每条都与未撤回发布指针的精确 work@revision 一致",
+      "pass": true,
+      "detail": {
+        "published": 1,
+        "mismatched": []
+      }
+    },
+    {
+      "name": "已撤回指针绝不出现在公开目录",
+      "pass": true,
+      "detail": {
+        "withdrawn_works": 3,
+        "leaked": []
+      }
+    },
+    {
+      "name": "公开目录条目不含私有存储键/内部路径类字段",
+      "pass": true,
+      "detail": {
+        "keys": [
+          "work_id",
+          "revision_id",
+          "title",
+          "description",
+          "revision_no",
+          "published_at",
+          "content",
+          "source_schema",
+          "studio_beats"
+        ],
+        "leakedFields": []
+      }
+    },
+    {
+      "name": "媒体代理随机 assetId → 拒绝（404/403，无字节）",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "body": null
+      }
+    },
+    {
+      "name": "WATCH 客户端包仍如实标注收藏/札记/继续体验未接入（C-05 DEFER 未被本卡越过）",
+      "pass": true,
+      "detail": {
+        "pageStatus": 200,
+        "scripts": 13,
+        "scanned": 11,
+        "need": [
+          "收藏、札记与继续体验尚未接入",
+          "观看与停留不会自动形成兴趣或收藏",
+          "个人收藏与继续"
+        ]
+      }
+    },
+    {
+      "name": "全程只读：pointers/withdrawals/works/修订 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "pointers": 7,
+          "withdrawals": 6,
+          "works": 22,
+          "pubRevisions": 52,
+          "studioRevisions": 8
+        },
+        "after": {
+          "pointers": 7,
+          "withdrawals": 6,
+          "works": 22,
+          "pubRevisions": 52,
+          "studioRevisions": 8
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "pointers": 7,
+        "withdrawals": 6,
+        "works": 22,
+        "pubRevisions": 52,
+        "studioRevisions": 8
+      },
+      "after": {
+        "pointers": 7,
+        "withdrawals": 6,
+        "works": 22,
+        "pubRevisions": 52,
+        "studioRevisions": 8
+      }
+    },
+    "published_count": 1
+  },
+  "observations": [
+    {
+      "item": "Batch-16 限制性整卡准出（0 新代码）：按 308 准入，WAT-002/009/011/020 仅 A 线设计、WAT-007/008/004 继承既有实现无新任务、WAT-003 第7类证据不足、WAT-005 因 D-01 DEFER 无 B 线准入、WAT-006/021 仅生产证据路径、XWK-006/017 仅要求不授权施工；WAT-001 虽为 B 线准入，但其自身条件「未接通并验证前不得启用个人动作」与 C-05 DEFER、Batch-19/20 的「三按钮禁用 + 零写入」一致，本次不启用个人动作、不写任何码。媒资撤权/真实字节正例仍缺合法私有媒体样本（生产发布媒资引用为空），保持 HOLD。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_3hay2pU8n7cyAXkx368ePLjkQUgS",
+    "url": "mohen-agent-2-0-4oehct09p-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "402b5d404f15d5fbbe431147800989856283d2a3"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T12:14:13.192Z"
+}
