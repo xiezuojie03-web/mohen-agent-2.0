@@ -1,0 +1,164 @@
+{
+  "schema": "mohen.stc06.batch15.exp-narrative-panel-prod-verify.v1",
+  "verifiedAt": "2026-12-27T12:53:19.326Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/api/explore/sessions/:id、/explore 页面与静态 chunk）并读数据库计数；不调用 POST/PATCH/DELETE，不新建/修改/归档会话。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_iFhaLCpBaYQzRWvcKbY7aWJ9p6Vo",
+        "url": "mohen-agent-2-0-co7ncze4a-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "ed37009c47c5666fdd24a0ae94a5a83eb3b9af5c"
+      }
+    },
+    {
+      "name": "匿名 GET /api/explore/sessions/:id → 401",
+      "pass": true,
+      "detail": {
+        "randomUuid": 401
+      }
+    },
+    {
+      "name": "QA 读取本人既有会话元数据 → 200 且仅元数据字段（无 owner_user_id、无完整焦点/轨迹恢复）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "ok",
+          "origin_verification",
+          "session"
+        ],
+        "sessionFields": [
+          "archived",
+          "created_at",
+          "intent",
+          "origin_snapshot",
+          "session_id",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "QA 读取异主会话元数据 → 403 forbidden（不泄露对方元数据）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "读取不存在会话 UUID → 403 fail-closed",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "/explore 页面 200 且客户端包含 EXP-016 四级叙事面板文案（轻提示/摘要/展开/关闭与 H-12 保持说明）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 12,
+        "scripts": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "全程只读：explore_sessions 行与 G5 agent/visual_stage 资格计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "exploreSessions": 3,
+          "exploreSessionsArchived": 2,
+          "g5AgentOrVisualStage": 0
+        },
+        "after": {
+          "exploreSessions": 3,
+          "exploreSessionsArchived": 2,
+          "g5AgentOrVisualStage": 0
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "exploreSessions": 3,
+        "exploreSessionsArchived": 2,
+        "g5AgentOrVisualStage": 0
+      },
+      "after": {
+        "exploreSessions": 3,
+        "exploreSessionsArchived": 2,
+        "g5AgentOrVisualStage": 0
+      }
+    },
+    "sessions": {
+      "before": [
+        {
+          "id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+          "archived": false,
+          "title": null
+        },
+        {
+          "id": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+          "archived": true,
+          "title": "STC-06 Batch-15 测试会话（已归档）"
+        },
+        {
+          "id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+          "archived": true,
+          "title": "STC-06 Batch-15 测试会话（已归档）"
+        }
+      ],
+      "after": [
+        {
+          "id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+          "archived": false,
+          "title": null
+        },
+        {
+          "id": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+          "archived": true,
+          "title": "STC-06 Batch-15 测试会话（已归档）"
+        },
+        {
+          "id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+          "archived": true,
+          "title": "STC-06 Batch-15 测试会话（已归档）"
+        }
+      ]
+    },
+    "page": {
+      "status": 200,
+      "scriptSrc": 12,
+      "flightChunks": 12,
+      "scanned": 12
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-15 A18 增量仅 EXP-016 FE 叙事面板四级临时状态（apps/web/app/explore/ExplorePresentation.tsx），不新增 API/Schema/Migration/写入、不新增 Host 或布局偏好持久化（EXP-017/019 仅继承验证）；EXP-032 既有 Owner 元数据只读入口在本卡仅作回归核验（未改码）；H-10 数据库层 Owner 隔离、H-12 完整 Live Session/Focus/Trail/Branch/Transition/Checkpoint 持久化、EXP-023 B 线 DiscoveryRecord、D03 高级分支仍 HOLD；EXP-020/021/022 维持 Demo 本地模型、EXP-024 第7类无直 WP，按准入未写码；生产未发任何写请求，未新建/归档会话，未调用 Provider。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_iFhaLCpBaYQzRWvcKbY7aWJ9p6Vo",
+    "url": "mohen-agent-2-0-co7ncze4a-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "ed37009c47c5666fdd24a0ae94a5a83eb3b9af5c"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T12:53:37.463Z"
+}
