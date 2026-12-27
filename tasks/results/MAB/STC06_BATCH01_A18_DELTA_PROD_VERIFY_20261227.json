@@ -1,0 +1,354 @@
+{
+  "verifiedAt": "2026-12-27T09:34:36.199Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "STC-06 Batch-01 A18 delta production verification: read-only. Anonymous/foreign requests are rejected at guard layer (no writes). QA reads only its own task.",
+  "task": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+  "run": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+  "checks": [
+    {
+      "name": "部署 READY 且 commit 与本地 main HEAD 5e0f14af 一致，别名 mohen-agent-2-0.vercel.app 已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_7sarXJXnNF5snC2fpw2iAKn3mP97",
+        "url": "mohen-agent-2-0-g3sfzj97e-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "target": "production",
+        "commitSha": "5e0f14af1559033c3d76b57f0b43c18a02e56519",
+        "commitRef": "main"
+      }
+    },
+    {
+      "name": "匿名 GET /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/status → 401 login_required 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "匿名 GET /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/events → 401 login_required 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "匿名 POST /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/resume → 401 login_required 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "匿名 POST /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/pause → 401 login_required 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "匿名 POST /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/stop → 401 login_required 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "匿名 GET /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/production → 401 login_required 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    },
+    {
+      "name": "异主(PEER) GET /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/status → 403 forbidden 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "异主(PEER) GET /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/events → 403 forbidden 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "异主(PEER) POST /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/resume → 403 forbidden 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "异主(PEER) POST /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/pause → 403 forbidden 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "异主(PEER) POST /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/stop → 403 forbidden 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "异主(PEER) GET /api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/production → 403 forbidden",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "name": "QA 自读 events → 200 且 private, no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "ok": true,
+        "eventCount": 31,
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "QA 自读 status → 200",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "ok": true,
+        "taskStatus": null,
+        "cacheControl": "private, no-store"
+      }
+    },
+    {
+      "name": "QA 读 production → 200 且响应含 failure_navigation 键",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "ok": true,
+        "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+        "run_status": "PASS",
+        "current_stage": "D05",
+        "resume_from_stage": null,
+        "resume_d01_eligible": false,
+        "failure_navigation": null,
+        "has_failure_navigation_key": true,
+        "d00_authorization_status": "consumed",
+        "cacheControl": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
+      "name": "全阶段合格 run：resume_from_stage=null、resume_d01_eligible=false、failure_navigation=null（不给出越级续跑建议）",
+      "pass": true,
+      "detail": {
+        "resume_from_stage": null,
+        "resume_d01_eligible": false,
+        "failure_navigation": null
+      }
+    },
+    {
+      "name": "production 运行快照为终态 PASS 且 current_stage=D05",
+      "pass": true,
+      "detail": {
+        "status": "PASS",
+        "current_stage": "D05"
+      }
+    }
+  ],
+  "raw": {
+    "anon": [
+      {
+        "method": "GET",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/status",
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      },
+      {
+        "method": "GET",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/events",
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      },
+      {
+        "method": "POST",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/resume",
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      },
+      {
+        "method": "POST",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/pause",
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      },
+      {
+        "method": "POST",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/stop",
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      },
+      {
+        "method": "GET",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/production",
+        "status": 401,
+        "ok": false,
+        "reason": "login_required",
+        "cacheControl": "private, no-store, max-age=0"
+      }
+    ],
+    "peer": [
+      {
+        "method": "GET",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/status",
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      },
+      {
+        "method": "GET",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/events",
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      },
+      {
+        "method": "POST",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/resume",
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      },
+      {
+        "method": "POST",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/pause",
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      },
+      {
+        "method": "POST",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/stop",
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "private, no-store"
+      },
+      {
+        "method": "GET",
+        "path": "/api/studio/research-tasks/0b287f41-7d06-4702-9b52-4e896ad88ce6/production",
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "public, max-age=0, must-revalidate"
+      }
+    ],
+    "qa_events": {
+      "status": 200,
+      "ok": true,
+      "eventCount": 31,
+      "cacheControl": "private, no-store"
+    },
+    "qa_status": {
+      "status": 200,
+      "ok": true,
+      "taskStatus": null,
+      "cacheControl": "private, no-store"
+    },
+    "qa_production": {
+      "status": 200,
+      "ok": true,
+      "run_id": "7ce6a081-9fe7-4d7a-8cd1-1b4a303e9514",
+      "run_status": "PASS",
+      "current_stage": "D05",
+      "resume_from_stage": null,
+      "resume_d01_eligible": false,
+      "failure_navigation": null,
+      "has_failure_navigation_key": true,
+      "d00_authorization_status": "consumed",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    }
+  },
+  "deployment": {
+    "id": "dpl_7sarXJXnNF5snC2fpw2iAKn3mP97",
+    "url": "mohen-agent-2-0-g3sfzj97e-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "target": "production",
+    "commitSha": "5e0f14af1559033c3d76b57f0b43c18a02e56519",
+    "commitRef": "main"
+  },
+  "outOfScopeObservations": [
+    {
+      "item": "production GET 拒绝/成功分支 cache-control 未设 private, no-store（实测 public, max-age=0, must-revalidate）",
+      "in_batch01_scope": false,
+      "scope_basis": "RC-SHARED-04 明确限定 events 异主拒绝分支、未证泄露、不扩至全API",
+      "handoff": "WP-G4-04（API边界共享对象）在 Batch-04 复核",
+      "observed": {
+        "status": 403,
+        "ok": false,
+        "reason": "forbidden",
+        "cacheControl": "public, max-age=0, must-revalidate"
+      }
+    }
+  ],
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T09:34:56.620Z"
+}
