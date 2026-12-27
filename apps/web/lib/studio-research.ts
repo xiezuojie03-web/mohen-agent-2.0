@@ -2,7 +2,7 @@
 //
 // 研究意图先绑定项目与不可变 research_brief，再进入工具路由；runResearch 不产生事实。
 import { queryRows, queryValue, run } from "@mohen/data-access";
-import { runResearch, resolveTopic, type TopicKey } from "./mohen-agent/research";
+import { runResearch, resolveTopic, type TopicKey, type ResearchStructuredGap } from "./mohen-agent/research";
 import { triggerProduction, getProductionBlocker } from "./studio-production";
 import type { ProductionOriginal, ProductionEndStage } from "./studio-production";
 import { understand, type AgentDecision, type Material, type Understanding } from "@mohen/agent-runtime";
@@ -18,12 +18,14 @@ import {
   type NormalizedResearchBrief,
 } from "./studio-research-brief";
 import {
-  ROUTE_SATISFIABLE_GAP_KINDS,
+  SATISFIABLE_GAP_KINDS,
   buildGapCandidates,
   gapCloseEvidenceForRoute,
+  gapReadBackEvidence,
   knowledgeRouteGapText,
   readResearchGapProjection,
   reconcileResearchGapProjection,
+  type DecisionGapInput,
   type GapCandidateInput,
   type ResearchGapEvidenceRef,
   type ResearchGapHistoryEntry,
@@ -137,10 +139,37 @@ function projectGapState(
     actor: meta.actor,
     affectedRefs: input.affectedRefs,
     satisfied: input.qualifiedRead
-      ? { kinds: ROUTE_SATISFIABLE_GAP_KINDS, evidence }
+      ? { kinds: SATISFIABLE_GAP_KINDS, evidence }
       : { kinds: [], evidence: [] },
     validRefs: input.qualifiedRead ? evidence.map((item) => item.ref) : undefined,
   });
+}
+
+/**
+ * 结构化缺口输入（STD-R14）：有 typed 来源时保留类别/缺失条件/精确对象；
+ * 旧的可选字段缺失时退回既有文本口径，保持兼容。
+ */
+function decisionGapInputs(
+  structuredGaps: ResearchStructuredGap[] | undefined,
+  decisionGaps: string[] | undefined,
+  routeGapText: string | null,
+  degraded: boolean
+): Array<string | DecisionGapInput> {
+  if (Array.isArray(structuredGaps)) {
+    return structuredGaps
+      .filter((item) => item.source !== "knowledge_route" && item.source !== "degraded_read")
+      .filter((item) => item.statement !== routeGapText)
+      .map((item) => ({
+        statement: item.statement,
+        source: item.source === "risk_guard" ? "risk_guard" as const
+          : item.source === "discovery" ? "discovery" as const : "decision_review" as const,
+        missing_condition: item.missing_condition,
+        affected_refs: item.affected_refs,
+      }));
+  }
+  return (decisionGaps ?? [])
+    .filter((item) => item !== routeGapText)
+    .filter((item) => !(degraded && item === "暂时查不到库里的材料"));
 }
 
 async function recordGapEvents(taskId: string, events: ResearchGapHistoryEntry[]): Promise<void> {
@@ -428,17 +457,20 @@ export async function createResearchTask(
 
   const ledger:Ledger={taskId,budget};
   try {
-    const {decision,degraded,researchLeads,knowledgeRoute,qualifiedL5Refs,formalRefs}=await runResearch(question,topic,ledger,
+    const {decision,degraded,researchLeads,knowledgeRoute,qualifiedL5Refs,formalRefs,structuredGaps}=await runResearch(question,topic,ledger,
       {projectId:binding.projectId,sessionToken:binding.sessionToken,externalProcessing:brief.constraints.external_processing.value});
     if(degraded)throw new ResearchPrerequisiteHold(['SOURCE_OR_QUALIFICATION_UNAVAILABLE'],{decision,degraded,researchLeads});
     await addEvent(taskId,'D04','retrieved',{materials:decision.materials.length,externalLeads:researchLeads.length,degraded,
       route:knowledgeRoute?.disposition??'NOT_AVAILABLE'});
-    const evidence=gapCloseEvidenceForRoute({qualifiedL5Refs,formalRefs});
+    const readBackAt=new Date().toISOString();
+    const readBack=gapReadBackEvidence({taskId,revisionRef:`${savedBriefRef.asset_id}@${savedBriefRef.revision_id}`,
+      actor:'research_d04',at:readBackAt});
+    const evidence=[...gapCloseEvidenceForRoute({qualifiedL5Refs,formalRefs}),readBack];
     const routeGapText=knowledgeRouteGapText(knowledgeRoute);
     const gap=projectGapState(undefined,{
-      decisionGaps:decision.gaps.filter((item)=>item!==routeGapText),knowledgeRoute,degraded,
+      decisionGaps:decisionGapInputs(structuredGaps,decision.gaps,routeGapText,degraded),knowledgeRoute,degraded,
       evidence,qualifiedRead:true,affectedRefs:evidence.map((item)=>item.ref),
-    },{at:new Date().toISOString(),actor:'research_d04'});
+    },{at:readBackAt,actor:'research_d04'});
     const checkpoint={prompt:question,topic,degraded,decision,researchLeads,knowledgeRoute,budgetSpent:budget.spent,
       reserved:budget.reserved,ceiling:budget.ceiling,studio:confirmedStudio,gapProjection:gap.projection};
     await run("update public.research_tasks set status='done',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id'",
@@ -1081,14 +1113,18 @@ export async function resumeResearchTask(
       ), studioContext);
       return { ...result, holdReason: valid ? "understanding_recovered" : result.holdReason };
     }
-    const { decision, degraded, researchLeads, knowledgeRoute, qualifiedL5Refs, formalRefs } = await runResearch(prompt, topic, ledger,
+    const { decision, degraded, researchLeads, knowledgeRoute, qualifiedL5Refs, formalRefs, structuredGaps } = await runResearch(prompt, topic, ledger,
       {projectId:studioContext.project_id,sessionToken,externalProcessing,...(canResumeFormalRead?{settledUnderstanding:understanding}:{})});
     if (degraded) throw new ResearchPrerequisiteHold(['SOURCE_OR_QUALIFICATION_UNAVAILABLE'],{decision,degraded,researchLeads});
-    const evidence=gapCloseEvidenceForRoute({qualifiedL5Refs,formalRefs});
+    const readBackAt=new Date().toISOString();
+    const resumedBrief=briefRef(studioContext);
+    const readBack=gapReadBackEvidence({taskId,revisionRef:`${resumedBrief?.asset_id ?? studioContext.project_id}@${resumedBrief?.revision_id ?? 'checkpoint'}`,
+      actor:'research_resume',at:readBackAt});
+    const evidence=[...gapCloseEvidenceForRoute({qualifiedL5Refs,formalRefs}),readBack];
     const routeGapText=knowledgeRouteGapText(knowledgeRoute);
-    const gap=projectGapState(priorGapRaw,{decisionGaps:(decision.gaps??[]).filter((item)=>item!==routeGapText),
+    const gap=projectGapState(priorGapRaw,{decisionGaps:decisionGapInputs(structuredGaps,decision.gaps,routeGapText,degraded),
       knowledgeRoute,degraded,evidence,qualifiedRead:true,affectedRefs:evidence.map((item)=>item.ref)},
-      {at:new Date().toISOString(),actor:'research_resume'});
+      {at:readBackAt,actor:'research_resume'});
     const checkpoint = { prompt, topic, degraded, decision, researchLeads, knowledgeRoute, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, studio:studioContext, gapProjection:gap.projection };
     await run(
       "update public.research_tasks set status = 'done', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",

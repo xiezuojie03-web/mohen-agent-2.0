@@ -14,6 +14,7 @@ import {
   EMPTY_BRIEF_META,
   STRUCTURED_BRIEF_FIELD_LABELS,
   RESEARCH_CONSTRAINT_LABELS,
+  MAX_USER_BUDGET_CEILING,
   type NormalizedResearchBrief,
   type StructuredBriefFieldKey,
   type ResearchConstraints,
@@ -98,6 +99,16 @@ type U0ReceiptView = {
   confirmed_at?: string;
 };
 
+type StructuredGapHistoryView = {
+  event: string;
+  at: string;
+  actor: string;
+  basis: string;
+  from_status?: string;
+  to_status?: string;
+  evidence?: Array<{ kind?: string; ref?: string; layer?: string; detail?: string }>;
+};
+
 type StructuredGapView = {
   gap_id: string;
   kind: string;
@@ -107,9 +118,59 @@ type StructuredGapView = {
   responsibility?: string;
   next_action?: string;
   affected_refs?: string[];
+  source_category?: string;
   status: "OPEN" | "RESOLVED";
   close_evidence?: Array<{ kind?: string; ref?: string; layer?: string }>;
+  opened_at?: string;
+  closed_at?: string;
+  reopened_at?: string;
+  history?: StructuredGapHistoryView[];
 };
+
+/** STD-R14：逐项缺口可展开回查缺失条件、影响对象、时间、关闭依据与自身状态历史。 */
+function StructuredGapList({ gaps, ariaLabel }: { gaps: StructuredGapView[]; ariaLabel: string }) {
+  return (
+    <ul className="studio__receipt-meta" aria-label={ariaLabel}>
+      {gaps.map((gap) => (
+        <li key={gap.gap_id}>
+          <details>
+            <summary>
+              [{gap.status === "RESOLVED" ? "已关闭" : "未关闭"}] {gap.statement}
+              （{gap.kind} · {gap.blocking ? "阻断" : "非阻断"} · 责任：{gap.responsibility ?? "未记录"}
+              {gap.next_action ? ` · 下一步：${gap.next_action}` : ""}）
+            </summary>
+            {gap.source_category && <p className="studio__receipt-meta">来源类别：{gap.source_category}</p>}
+            {gap.missing_condition && <p className="studio__receipt-meta">缺失条件：{gap.missing_condition}</p>}
+            {gap.affected_refs && gap.affected_refs.length > 0 && (
+              <p className="studio__receipt-meta">影响对象：{gap.affected_refs.join("、")}</p>
+            )}
+            {gap.opened_at && <p className="studio__receipt-meta">打开于：{gap.opened_at}</p>}
+            {gap.closed_at && <p className="studio__receipt-meta">关闭于：{gap.closed_at}</p>}
+            {gap.reopened_at && <p className="studio__receipt-meta">重开于：{gap.reopened_at}</p>}
+            {gap.close_evidence && gap.close_evidence.length > 0 && (
+              <p className="studio__receipt-meta">
+                关闭证据：{gap.close_evidence.map((e) => `${e.kind ?? "引用"}:${e.ref ?? ""}`).join("、")}
+              </p>
+            )}
+            {gap.history && gap.history.length > 0 && (
+              <ol className="studio__receipt-meta">
+                {gap.history.map((entry, index) => (
+                  <li key={`${gap.gap_id}-h${index}`}>
+                    {entry.event} · {entry.at} · 操作者 {entry.actor} · 依据 {entry.basis}
+                    {entry.from_status || entry.to_status ? ` · ${entry.from_status ?? ""}→${entry.to_status ?? ""}` : ""}
+                    {entry.evidence && entry.evidence.length
+                      ? ` · 证据：${entry.evidence.map((e) => `${e.kind ?? "引用"}:${e.ref ?? ""}`).join("、")}`
+                      : ""}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </details>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 type DelegationReceipt = {
   brief: string;
@@ -2387,7 +2448,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const constraintText = (key: keyof ResearchConstraints): string => {
     const constraint = confirmedBrief?.constraints[key];
     if (!constraint) return "未记录";
-    if (constraint.source !== "user") return "未填写（按系统默认）";
+    if (constraint.source !== "user") {
+      if (key === "budget_ceiling") return `未填写（按系统默认：${MAX_USER_BUDGET_CEILING}）`;
+      if (key === "external_processing") return "未填写（按系统默认：允许受控外部检索；默认值不等于外发授权）";
+      return "未填写（按系统默认）";
+    }
     if (key === "external_processing") {
       return constraint.value === "local_only" ? "用户确认：仅本地处理（不调用外部检索）" : "用户确认：允许受控外部检索";
     }
@@ -2852,16 +2917,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   <p className="studio__receipt-meta">仍缺：{delegation.gaps.join("、")}</p>
                 )}
                 {delegation.gapProjection && delegation.gapProjection.length > 0 && (
-                  <ul className="studio__receipt-meta" aria-label="结构化研究缺口">
-                    {delegation.gapProjection.map((gap) => (
-                      <li key={gap.gap_id}>
-                        [{gap.status === "RESOLVED" ? "已关闭" : "未关闭"}] {gap.statement}
-                        （{gap.kind} · {gap.blocking ? "阻断" : "非阻断"} · 责任：{gap.responsibility ?? "未记录"}
-                        {gap.next_action ? ` · 下一步：${gap.next_action}` : ""}
-                        {gap.close_evidence?.length ? ` · 关闭证据：${gap.close_evidence.map((e) => e.ref ?? e.kind ?? "引用").join("、")}` : ""}）
-                      </li>
-                    ))}
-                  </ul>
+                  <StructuredGapList gaps={delegation.gapProjection} ariaLabel="结构化研究缺口" />
                 )}
               </div>
             )}
@@ -2896,7 +2952,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 </label>
               ))}
               <label>
-                <span>{RESEARCH_CONSTRAINT_LABELS.budget_ceiling}（1—16，留空按系统默认）</span>
+                <span>{RESEARCH_CONSTRAINT_LABELS.budget_ceiling}（1—{MAX_USER_BUDGET_CEILING}，留空按系统默认 {MAX_USER_BUDGET_CEILING}）</span>
                 <input
                   value={briefMeta.budget_ceiling}
                   inputMode="numeric"
@@ -3090,14 +3146,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   </ul>
                 )}
                 {knowledgeResult.gaps.length > 0 && (
-                  <ul className="studio__receipt-meta" aria-label="只读检索缺口">
-                    {knowledgeResult.gaps.map((gap) => (
-                      <li key={gap.gap_id}>
-                        {gap.statement}（{gap.kind} · {gap.blocking ? "阻断" : "非阻断"}
-                        {gap.next_action ? ` · 下一步：${gap.next_action}` : ""}）
-                      </li>
-                    ))}
-                  </ul>
+                  <StructuredGapList gaps={knowledgeResult.gaps} ariaLabel="只读检索缺口" />
                 )}
               </div>
             )}

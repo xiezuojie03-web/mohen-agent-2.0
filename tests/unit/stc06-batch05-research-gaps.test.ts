@@ -99,10 +99,10 @@ describe("WP-G1-06 / STD-R14 研究缺口投影（纯函数）",()=>{
     expect(second.projection.history).toHaveLength(1);
   });
 
-  it("缺失条件被新合格读回结果满足且带闭合证据时才关闭，证据引用进入关闭记录",()=>{
+  it("缺失条件被新合格读回结果满足且证据精确匹配缺口对象时才关闭，引用进入关闭记录",()=>{
     const [candidate]=buildGapCandidates({
       knowledgeRoute:{disposition:"PROJECT_SOURCE_GAP_CONFIRMED",next_action:"DISCOVER_D00_SOURCE_CANDIDATES"},
-      affectedRefs:["task:t1"],
+      affectedRefs:["l5:rev-1"],
     });
     const opened=reconcileResearchGapProjection(undefined,[candidate],meta);
     const evidence:ResearchGapEvidenceRef[]=[{kind:"QUALIFIED_L5_REF",ref:"l5:rev-1",layer:"L5"}];
@@ -120,6 +120,20 @@ describe("WP-G1-06 / STD-R14 研究缺口投影（纯函数）",()=>{
         basis:"MISSING_CONDITION_SATISFIED_BY_CURRENT_QUALIFIED_READ",evidence,
       }),
     ]);
+  });
+
+  it("证据引用不匹配缺口精确对象时不关闭（同一组引用不能顶替别的缺口）",()=>{
+    const [candidate]=buildGapCandidates({
+      knowledgeRoute:{disposition:"PROJECT_SOURCE_GAP_CONFIRMED",next_action:"DISCOVER_D00_SOURCE_CANDIDATES"},
+      affectedRefs:["task:t1"],
+    });
+    const opened=reconcileResearchGapProjection(undefined,[candidate],meta);
+    const unmatched:ResearchGapEvidenceRef[]=[{kind:"QUALIFIED_L5_REF",ref:"l5:rev-1",layer:"L5"}];
+    const stayed=reconcileResearchGapProjection(opened.projection,[],{
+      ...meta,satisfied:{kinds:ROUTE_SATISFIABLE_GAP_KINDS,evidence:unmatched},validRefs:["l5:rev-1"],
+    });
+    expect(stayed.projection.gaps[0]).toMatchObject({status:"OPEN",close_evidence:[]});
+    expect(stayed.events).toEqual([]);
   });
 
   it("没有合格证据或类别不可满足时不关闭缺口（缺省/空结果不等于已满足）",()=>{

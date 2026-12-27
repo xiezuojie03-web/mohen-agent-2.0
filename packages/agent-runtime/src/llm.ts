@@ -17,6 +17,14 @@ export interface LlmUnderstanding {
   objects: string[];
 }
 
+/**
+ * 一次 LLM 调用的真实结果（供上层正确记账）：
+ *   - not_configured：未配置 Provider，没有发起任何外发调用；
+ *   - answered：Provider 已返回可解析结果；
+ *   - failed：已发起调用但 HTTP 错误、超时、网络异常或输出非法（可能已计费，不得按成功结算）。
+ */
+export type LlmProviderCallOutcome = "not_configured" | "answered" | "failed";
+
 function env(name: string): string | undefined {
   // 浏览器侧不可能持有服务端凭据，直接判定为不可用
   if (typeof window !== "undefined") return undefined;
@@ -45,10 +53,14 @@ export function hasLlmProviderConfiguration(): boolean {
  */
 export async function llmUnderstand(
   question: string,
-  aliases: EntityAliases
+  aliases: EntityAliases,
+  onOutcome?: (outcome: LlmProviderCallOutcome) => void
 ): Promise<LlmUnderstanding | null> {
   const config = llmProviderConfig();
-  if (!config) return null;
+  if (!config) {
+    onOutcome?.("not_configured");
+    return null;
+  }
   const { baseUrl, apiKey } = config;
 
   const model = env("MOHEN_LLM_MODEL") || "deepseek-chat";
@@ -80,21 +92,35 @@ export async function llmUnderstand(
       }),
       signal: ctrl.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      onOutcome?.("failed");
+      return null;
+    }
     const json = (await res.json()) as {
       choices?: Array<{ message?: { content?: string } }>;
     };
     const text = json.choices?.[0]?.message?.content?.trim();
-    if (!text) return null;
+    if (!text) {
+      onOutcome?.("failed");
+      return null;
+    }
     const m = text.match(/\{[\s\S]*\}/);
-    if (!m) return null;
+    if (!m) {
+      onOutcome?.("failed");
+      return null;
+    }
     const parsed = JSON.parse(m[0]) as { intent?: string; objects?: unknown };
-    if (!parsed.intent || !VALID.includes(parsed.intent as AgentIntentKind)) return null;
+    if (!parsed.intent || !VALID.includes(parsed.intent as AgentIntentKind)) {
+      onOutcome?.("failed");
+      return null;
+    }
     const objects = Array.isArray(parsed.objects)
       ? parsed.objects.filter((o): o is string => typeof o === "string" && o in aliases)
       : [];
+    onOutcome?.("answered");
     return { intent: parsed.intent as AgentIntentKind, objects };
   } catch {
+    onOutcome?.("failed");
     return null;
   } finally {
     clearTimeout(timer);
@@ -108,10 +134,14 @@ export async function llmUnderstand(
 export async function llmPolish(
   templateLine: string,
   allowedTerms: string[],
-  facts: string[]
+  facts: string[],
+  onOutcome?: (outcome: LlmProviderCallOutcome) => void
 ): Promise<string | null> {
   const config = llmProviderConfig();
-  if (!config) return null;
+  if (!config) {
+    onOutcome?.("not_configured");
+    return null;
+  }
   const { baseUrl, apiKey } = config;
 
   const model = env("MOHEN_LLM_MODEL") || "deepseek-chat";
@@ -139,12 +169,24 @@ export async function llmPolish(
       }),
       signal: ctrl.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      onOutcome?.("failed");
+      return null;
+    }
     const json = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
     const text = json.choices?.[0]?.message?.content?.trim();
-    if (!text) return null;
-    return passesFactGuard(text, facts) ? text : null;
+    if (!text) {
+      onOutcome?.("failed");
+      return null;
+    }
+    if (!passesFactGuard(text, facts)) {
+      onOutcome?.("failed");
+      return null;
+    }
+    onOutcome?.("answered");
+    return text;
   } catch {
+    onOutcome?.("failed");
     return null;
   } finally {
     clearTimeout(timer);

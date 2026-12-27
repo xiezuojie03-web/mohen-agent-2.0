@@ -122,6 +122,17 @@ describe("WP-G1-04 恢复（resumeResearchTask）对象绑定与不重复执行"
     expect(next.holdReason).toBe("resume_claimed");
   });
 
+  it("执行不确定保留预留时拒绝自动续跑（先对账、不重复扣费）", async () => {
+    db.queryRows.mockResolvedValueOnce([{
+      prompt: "prior", topic: "generic",
+      checkpoint: { studio, holdReason: "execution_uncertain", holdAt: { toolId: "llm-understand" }, budgetSpent: 0, reserved: 1, ceiling: 8, retry_requires_reconciliation: true },
+    }]);
+    const result = await resumeResearchTask(TASK, undefined, "server-token", undefined, OWNER);
+    expect(result).toMatchObject({ status: "hold", holdReason: "reconciliation_required" });
+    expect(researchMod.runResearch).not.toHaveBeenCalled();
+    expect(db.queryRows).toHaveBeenCalledTimes(1);
+  });
+
   it("同一暂停检查点已被并发续跑领取时返回 task_state_conflict 且不重复执行", async () => {
     db.queryRows
       .mockResolvedValueOnce([{ prompt: "prior", topic: "generic", checkpoint: { studio, holdReason: "budget", holdAt: { toolId: "llm-understand" }, budgetSpent: 0, reserved: 0, ceiling: 8 } }])

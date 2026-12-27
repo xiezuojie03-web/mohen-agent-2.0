@@ -19,11 +19,35 @@ export type GapKind =
 
 export type GapStatus = "OPEN" | "RESOLVED";
 
+/** 缺口原始来源类别：聚合后仍可回溯，不再只剩一段文本。 */
+export type GapSourceCategory =
+  | "missing_requirement"
+  | "execution_hold"
+  | "degraded_read"
+  | "knowledge_route"
+  | "decision_review"
+  | "risk_guard"
+  | "discovery"
+  | "read_back";
+
 export interface ResearchGapEvidenceRef {
   kind: "QUALIFIED_L5_REF" | "FORMAL_GATE_REF" | "READ_BACK";
   ref: string;
   layer?: string;
   detail?: string;
+}
+
+export interface ResearchGapHistoryEntry {
+  gap_id: string;
+  event: "opened" | "closed" | "reopened";
+  at: string;
+  actor: string;
+  basis: string;
+  affected_refs: string[];
+  evidence?: ResearchGapEvidenceRef[];
+  /** 记录每次状态变化的前后状态（ABSENT 表示此前不存在该缺口）。 */
+  from_status?: GapStatus | "ABSENT";
+  to_status?: GapStatus;
 }
 
 export interface ResearchGapItem {
@@ -37,19 +61,13 @@ export interface ResearchGapItem {
   affected_refs: string[];
   status: GapStatus;
   close_evidence: ResearchGapEvidenceRef[];
+  /** 缺口原始来源类别（回溯用）。 */
+  source_category?: GapSourceCategory;
   opened_at?: string;
   closed_at?: string;
   reopened_at?: string;
-}
-
-export interface ResearchGapHistoryEntry {
-  gap_id: string;
-  event: "opened" | "closed" | "reopened";
-  at: string;
-  actor: string;
-  basis: string;
-  affected_refs: string[];
-  evidence?: ResearchGapEvidenceRef[];
+  /** 本缺口的自身状态历史（与顶层 history 投影一致，便于逐项回查）。 */
+  history?: ResearchGapHistoryEntry[];
 }
 
 export interface ResearchGapProjection {
@@ -88,6 +106,32 @@ export const ROUTE_SATISFIABLE_GAP_KINDS: GapKind[] = [
   "COVERAGE_GAP",
   "RETRIEVAL_HOLD",
 ];
+
+/**
+ * 可由合格回读证据关闭的全部缺口类别。
+ * DECISION_GAP 只有在缺口本身绑定精确对象/修订且证据引用与之匹配时才可关闭，
+ * 不因文本消失、缺省或 U1 接受而关闭。
+ */
+export const SATISFIABLE_GAP_KINDS: GapKind[] = [...ROUTE_SATISFIABLE_GAP_KINDS, "DECISION_GAP"];
+
+/**
+ * 单个缺口的关闭证据匹配（STD-R14）：
+ *  - 缺口有 affected_refs 时，只接受 ref 精确命中这些引用的证据；
+ *  - DECISION_GAP 必须有对象绑定才可关闭；
+ *  - 无对象绑定的路由级缺口可用本次整组合格回读证据关闭。
+ */
+export function gapClosureEvidence(
+  gap: Pick<ResearchGapItem, "kind" | "affected_refs">,
+  evidence: ResearchGapEvidenceRef[]
+): ResearchGapEvidenceRef[] {
+  if (!evidence.length) return [];
+  if (gap.affected_refs.length > 0) {
+    const matched = evidence.filter((item) => gap.affected_refs.includes(item.ref));
+    return matched.map((item) => ({ ...item }));
+  }
+  if (gap.kind === "DECISION_GAP") return [];
+  return evidence.map((item) => ({ ...item }));
+}
 
 const ROUTE_GAP_KIND: Record<string, { kind: GapKind; responsibility: string; blocking: boolean }> = {
   QUALIFICATION_REQUIRED: { kind: "QUALIFICATION_GAP", responsibility: "qualification", blocking: true },
@@ -161,6 +205,11 @@ const MISSING_REQUIREMENT_PROJECTION: Record<
     next_action: "RECHECK_BRIEF_BINDING_ON_SAME_TASK",
     responsibility: "system",
   },
+  LOCAL_ONLY_EXTERNAL_PROCESSING_BLOCKED: {
+    statement: "委托限定本地处理：理解与润色都需要外部模型，已拒绝外发，未启动研究也未扣费",
+    next_action: "SETTLE_UNDERSTANDING_LOCALLY_OR_CHANGE_EXTERNAL_PROCESSING_CONSTRAINT",
+    responsibility: "owner",
+  },
 };
 
 const EXECUTION_HOLD_PROJECTION: Record<
@@ -196,8 +245,19 @@ export function knowledgeRouteGapText(route: KnowledgeRouteLike | undefined): st
   return KNOWLEDGE_ROUTE_GAP_TEXT[disposition] ?? null;
 }
 
+/** 结构化委托评审缺口：保留来源类别、缺失条件与精确影响对象。 */
+export interface DecisionGapInput {
+  statement: string;
+  source?: GapSourceCategory;
+  missing_condition?: string;
+  affected_refs?: string[];
+  blocking?: boolean;
+  responsibility?: string;
+  next_action?: string;
+}
+
 export interface GapCandidateInput {
-  decisionGaps?: string[];
+  decisionGaps?: Array<string | DecisionGapInput>;
   knowledgeRoute?: KnowledgeRouteLike;
   missingRequirements?: string[];
   degraded?: boolean;
@@ -208,7 +268,14 @@ export interface GapCandidateInput {
 function baseItem(
   kind: GapKind,
   statement: string,
-  extra: { missing_condition?: string; blocking: boolean; responsibility: string; next_action: string; affected_refs?: string[] }
+  extra: {
+    missing_condition?: string;
+    blocking: boolean;
+    responsibility: string;
+    next_action: string;
+    affected_refs?: string[];
+    source_category?: GapSourceCategory;
+  }
 ): ResearchGapItem {
   return {
     gap_id: gapIdFor(kind, statement),
@@ -221,6 +288,8 @@ function baseItem(
     affected_refs: [...new Set(extra.affected_refs ?? [])],
     status: "OPEN",
     close_evidence: [],
+    ...(extra.source_category ? { source_category: extra.source_category } : {}),
+    history: [],
   };
 }
 
@@ -246,6 +315,7 @@ export function buildGapCandidates(input: GapCandidateInput): ResearchGapItem[] 
         responsibility: mapped.responsibility,
         next_action: mapped.next_action,
         affected_refs: refs,
+        source_category: "missing_requirement",
       })
     );
   }
@@ -263,6 +333,7 @@ export function buildGapCandidates(input: GapCandidateInput): ResearchGapItem[] 
         responsibility: mapped.responsibility,
         next_action: mapped.next_action,
         affected_refs: refs,
+        source_category: "execution_hold",
       })
     );
   }
@@ -275,6 +346,7 @@ export function buildGapCandidates(input: GapCandidateInput): ResearchGapItem[] 
         responsibility: "system",
         next_action: "RETRY_AUTHORIZED_READ",
         affected_refs: refs,
+        source_category: "degraded_read",
       })
     );
   }
@@ -294,20 +366,25 @@ export function buildGapCandidates(input: GapCandidateInput): ResearchGapItem[] 
         responsibility: mapped.responsibility,
         next_action: typeof route.next_action === "string" && route.next_action ? route.next_action : "REVIEW_KNOWLEDGE_ROUTE",
         affected_refs: refs,
+        source_category: "knowledge_route",
       })
     );
   }
 
   for (const raw of input.decisionGaps ?? []) {
-    const statement = String(raw ?? "").trim();
+    const entry: DecisionGapInput = typeof raw === "string" ? { statement: raw } : raw;
+    const statement = String(entry?.statement ?? "").trim();
     if (!statement) continue;
+    const source = entry.source ?? "decision_review";
     add(
       baseItem("DECISION_GAP", statement, {
-        missing_condition: statement,
-        blocking: false,
-        responsibility: "research",
-        next_action: "ADDRESS_WITH_QUALIFIED_EVIDENCE",
-        affected_refs: refs,
+        missing_condition: typeof entry.missing_condition === "string" && entry.missing_condition.trim()
+          ? entry.missing_condition.trim() : statement,
+        blocking: typeof entry.blocking === "boolean" ? entry.blocking : false,
+        responsibility: entry.responsibility ?? "research",
+        next_action: entry.next_action ?? "ADDRESS_WITH_QUALIFIED_EVIDENCE",
+        affected_refs: Array.isArray(entry.affected_refs) ? entry.affected_refs : refs,
+        source_category: source,
       })
     );
   }
@@ -345,6 +422,25 @@ export function gapCloseEvidenceForRoute(input: RouteEvidenceInput = {}): Resear
   return evidence;
 }
 
+export interface ReadBackEvidenceInput {
+  taskId: string;
+  /** 回读所绑定对象的不可变引用（如 brief 资产@修订、checkpoint 键）。 */
+  revisionRef: string;
+  actor: string;
+  at: string;
+  detail?: string;
+}
+
+/** READ_BACK 证据生成路径（STD-R14）：已持久化结果按精确引用回读，作为可关闭/重开的依据之一。 */
+export function gapReadBackEvidence(input: ReadBackEvidenceInput): ResearchGapEvidenceRef {
+  const ref = `READ_BACK:${input.taskId}:${input.revisionRef}`;
+  return {
+    kind: "READ_BACK",
+    ref,
+    detail: input.detail ?? `${input.actor} 于 ${input.at} 回读已持久化结果 ${input.revisionRef}`,
+  };
+}
+
 export interface ReconcileGapOptions {
   at: string;
   actor: string;
@@ -372,27 +468,36 @@ export function reconcileResearchGapProjection(
   const satisfiedKinds = new Set(options.satisfied?.kinds ?? []);
   const validRefs = options.validRefs ? new Set(options.validRefs) : null;
   const out: ResearchGapItem[] = [];
+  const itemHistory = new Map<string, ResearchGapHistoryEntry[]>();
+  for (const prior of previous?.gaps ?? []) {
+    if (Array.isArray(prior.history)) itemHistory.set(prior.gap_id, [...prior.history]);
+  }
   const record = (entry: ResearchGapHistoryEntry) => {
     history.push(entry);
     events.push(entry);
+    const list = itemHistory.get(entry.gap_id) ?? [];
+    list.push(entry);
+    itemHistory.set(entry.gap_id, list);
   };
+  const withHistory = (item: ResearchGapItem): ResearchGapItem => ({
+    ...item, history: [...(itemHistory.get(item.gap_id) ?? [])],
+  });
 
   for (const prior of previous?.gaps ?? []) {
     const next = candidateById.get(prior.gap_id);
     if (prior.status === "OPEN") {
       if (next) {
-        out.push({ ...prior, ...next, opened_at: prior.opened_at, close_evidence: [] });
+        out.push(withHistory({ ...prior, ...next, opened_at: prior.opened_at, close_evidence: [] }));
         continue;
       }
-      const canSatisfy = satisfiedKinds.has(prior.kind) && evidence.length > 0;
-      if (canSatisfy) {
+      const matched = satisfiedKinds.has(prior.kind) ? gapClosureEvidence(prior, evidence) : [];
+      if (matched.length) {
         const closed: ResearchGapItem = {
           ...prior,
           status: "RESOLVED",
-          close_evidence: evidence.map((ref) => ({ ...ref })),
+          close_evidence: matched,
           closed_at: options.at,
         };
-        out.push(closed);
         record({
           gap_id: closed.gap_id,
           event: "closed",
@@ -400,11 +505,14 @@ export function reconcileResearchGapProjection(
           actor: options.actor,
           basis: "MISSING_CONDITION_SATISFIED_BY_CURRENT_QUALIFIED_READ",
           affected_refs: closed.affected_refs,
-          evidence: evidence.map((ref) => ({ ...ref })),
+          evidence: matched,
+          from_status: "OPEN",
+          to_status: "RESOLVED",
         });
+        out.push(withHistory(closed));
       } else {
-        // 没有合格证据就没有关闭；条件是否不再出现不等于已满足。
-        out.push(prior);
+        // 没有匹配本缺口精确对象的合格证据就没有关闭；条件是否不再出现不等于已满足。
+        out.push(withHistory(prior));
       }
       continue;
     }
@@ -420,7 +528,6 @@ export function reconcileResearchGapProjection(
         status: "OPEN",
         reopened_at: options.at,
       };
-      out.push(reopened);
       record({
         gap_id: reopened.gap_id,
         event: "reopened",
@@ -429,16 +536,18 @@ export function reconcileResearchGapProjection(
         basis: next ? "MISSING_CONDITION_RECURRED" : "CLOSING_REFERENCE_NO_LONGER_CURRENT",
         affected_refs: reopened.affected_refs,
         evidence: prior.close_evidence.map((ref) => ({ ...ref })),
+        from_status: "RESOLVED",
+        to_status: "OPEN",
       });
+      out.push(withHistory(reopened));
     } else {
-      out.push(prior);
+      out.push(withHistory(prior));
     }
   }
 
   for (const candidate of candidates) {
     if (previousById.has(candidate.gap_id)) continue;
     const opened: ResearchGapItem = { ...candidate, opened_at: options.at };
-    out.push(opened);
     record({
       gap_id: opened.gap_id,
       event: "opened",
@@ -446,7 +555,10 @@ export function reconcileResearchGapProjection(
       actor: options.actor,
       basis: "OBSERVED_IN_CURRENT_RESEARCH_RESULT",
       affected_refs: opened.affected_refs,
+      from_status: "ABSENT",
+      to_status: "OPEN",
     });
+    out.push(withHistory(opened));
   }
 
   const affected = options.affectedRefs ?? [];

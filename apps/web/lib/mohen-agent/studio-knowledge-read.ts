@@ -17,7 +17,7 @@ import { retrieveMaterials } from "./retrieve";
 import { retrieveQualifiedFormalProject, type FormalQualifiedRef } from "./retrieve-formal";
 import { planStudioKnowledgeRoute, type StudioKnowledgeRouting } from "./knowledge-routing.mjs";
 import {
-  ROUTE_SATISFIABLE_GAP_KINDS,
+  SATISFIABLE_GAP_KINDS,
   buildGapCandidates,
   gapCloseEvidenceForRoute,
   reconcileResearchGapProjection,
@@ -307,7 +307,7 @@ export function projectKnowledgeReadGaps(result: StudioKnowledgeReadResult): Res
   const satisfied = reconcileResearchGapProjection(opened.projection, [], {
     at,
     actor: "knowledge_read",
-    satisfied: { kinds: ROUTE_SATISFIABLE_GAP_KINDS, evidence },
+    satisfied: { kinds: SATISFIABLE_GAP_KINDS, evidence },
     validRefs: evidence.map((item) => item.ref),
   });
   return satisfied.projection;

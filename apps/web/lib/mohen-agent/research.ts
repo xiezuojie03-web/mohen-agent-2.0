@@ -6,10 +6,12 @@
 import {
   understand,
   decideStep,
+  hasLlmProviderConfiguration,
   type EntityAliases,
   type AgentDecision,
   type Material,
   type Understanding,
+  type LlmProviderCallOutcome,
 } from "@mohen/agent-runtime";
 import { retrieveMaterials, type RetrieveResult } from "./retrieve";
 import { retrieveQualifiedFormalProject, type FormalQualifiedRead } from "./retrieve-formal";
@@ -48,17 +50,17 @@ const RISK_GUARDS: Record<string, RiskGuard[]> = {
   ],
 };
 
-function applyRiskGuards(topic: string, question: string, decision: AgentDecision): AgentDecision {
+function applyRiskGuards(topic: string, question: string, decision: AgentDecision): { decision: AgentDecision; appliedGaps: string[] } {
   const guards = RISK_GUARDS[topic];
-  if (!guards || decision.verdict === "cannot_answer") return decision;
+  if (!guards || decision.verdict === "cannot_answer") return { decision, appliedGaps: [] };
   const hitGaps: string[] = [];
   for (const g of guards) {
     if (!g.asked.test(question)) continue;
     if (g.materialSoft && !decision.materials.some((m) => g.materialSoft!.test(m.snippet))) continue;
     if (!decision.gaps.includes(g.gap)) hitGaps.push(g.gap);
   }
-  if (!hitGaps.length) return decision;
-  return { ...decision, verdict: "partial", gaps: [...hitGaps, ...decision.gaps] };
+  if (!hitGaps.length) return { decision, appliedGaps: [] };
+  return { decision: { ...decision, verdict: "partial", gaps: [...hitGaps, ...decision.gaps] }, appliedGaps: hitGaps };
 }
 
 const JINZE_ALIASES: EntityAliases = {
@@ -97,6 +99,21 @@ const TOPIC_PROFILES: Record<
   generic: { aliases: {}, labelAliases: {}, fallback: [] },
 };
 
+/** 结构化缺口来源（STD-R14）：防止缺口聚合后丢失原始类别与对象绑定。 */
+export type ResearchStructuredGapSource =
+  | "decision_review"
+  | "risk_guard"
+  | "degraded_read"
+  | "discovery"
+  | "knowledge_route";
+
+export interface ResearchStructuredGap {
+  source: ResearchStructuredGapSource;
+  statement: string;
+  missing_condition: string;
+  affected_refs: string[];
+}
+
 export interface ResearchResult {
   decision: AgentDecision;
   degraded: boolean;
@@ -106,6 +123,16 @@ export interface ResearchResult {
   /** 本次确实读到的合格引用：只来自 G5 L5 与 Owner/Project G0—G4 正式 Gate 回读 */
   qualifiedL5Refs?: string[];
   formalRefs?: Array<{ layer: string; gate: string; objectId: string; revision: string }>;
+  /** 带来源类别的缺口记录（与 decision.gaps 文本并行，不改既有文本口径） */
+  structuredGaps?: ResearchStructuredGap[];
+}
+
+/** Provider 已发起调用但失败（错误/超时/输出非法）：不得按成功结算。 */
+export class ProviderCallFailure extends Error {
+  constructor(public readonly code: string) {
+    super(code);
+    this.name = "ProviderCallFailure";
+  }
 }
 
 export interface StudioResearchContext {
@@ -263,6 +290,12 @@ export async function runResearch(
 ): Promise<ResearchResult> {
   const qualification = requireResearchPrerequisites(ledger, Boolean(studioContext?.settledUnderstanding));
   const profile = TOPIC_PROFILES[topic];
+  // RC-REVIEW-39.a：local_only 时任何输入都不得外发。除外部发现外，理解/润色调用的
+  // 外部模型同样受此约束；无法在不外发的前提下取得理解时明确 HOLD，不先扣费也不外发。
+  const localOnly = studioContext?.externalProcessing === "local_only";
+  // RC-REVIEW-39.b：只有持有持久账本且有 Studio 上下文时才做严格 Provider 记账，
+  // 避免无账本的即时问答因 Provider 抖动而断裂既有降级路径。
+  const strictProviderAccounting = Boolean(ledger) && Boolean(studioContext);
   // ACL and current rights are checked before spending on intent extraction.
   // This service returns private L0-L4 as candidates only, never qualified facts.
   let projectSnapshot: Record<string,unknown> | null = null;
@@ -280,8 +313,24 @@ export async function runResearch(
       throw new ResearchPrerequisiteHold(["STUDIO_KNOWLEDGE_READ_NOT_AUTHORIZED_OR_UNAVAILABLE"]);
     }
   }
-  const understanding = studioContext?.settledUnderstanding ??
-    await useTool(ledger, "llm-understand", () => understand(question, profile.aliases));
+  let understanding: Understanding;
+  if (studioContext?.settledUnderstanding) {
+    understanding = studioContext.settledUnderstanding;
+  } else if (localOnly) {
+    // 未结算理解且禁止外发：在登记任何付费调用之前明确拒绝（零费、无外发）。
+    throw new ResearchPrerequisiteHold(["LOCAL_ONLY_EXTERNAL_PROCESSING_BLOCKED"]);
+  } else if (!hasLlmProviderConfiguration()) {
+    // 未配置 Provider：没有外发调用，也不扣 llm-understand 信用。
+    throw new ResearchPrerequisiteHold(["REAL_PROVIDER_UNAVAILABLE"]);
+  } else {
+    let understandOutcome: LlmProviderCallOutcome = "not_configured";
+    understanding = await useTool(ledger, "llm-understand", async () => {
+      const result = await understand(question, profile.aliases, (outcome) => { understandOutcome = outcome; });
+      if (strictProviderAccounting && understandOutcome === "failed")
+        throw new ProviderCallFailure("PROVIDER_UNDERSTANDING_CALL_FAILED");
+      return result;
+    });
+  }
   // 前置校验看"模型是否真的接通并作答"，不看意图最终取自哪一档：
   // 自由委托常被判为 unknown，这属于合法结果，不能因此阻断研究。
   if (!understanding.llmResponded)
@@ -366,9 +415,19 @@ export async function runResearch(
     if (withoutToday.length) materialsForDecision = withoutToday;
   }
 
-  const baseDecision = await useTool(ledger, "llm-polish", () =>
-    decideStep(understanding, materialsForDecision, profile.aliases)
-  );
+  let polishOutcome: LlmProviderCallOutcome = "not_configured";
+  // local_only 下不发起任何外部润色调用，也不为未发生的调用记费：仅走确定性模板句。
+  const baseDecision = localOnly
+    ? await decideStep(understanding, materialsForDecision, profile.aliases, { allowLlmPolish: false })
+    : await useTool(ledger, "llm-polish", async () => {
+        const decided = await decideStep(understanding, materialsForDecision, profile.aliases, {
+          allowLlmPolish: true,
+          onPolishOutcome: (outcome) => { polishOutcome = outcome; },
+        });
+        if (strictProviderAccounting && polishOutcome === "failed")
+          throw new ProviderCallFailure("PROVIDER_POLISH_CALL_FAILED");
+        return decided;
+      });
   // B1：自由研究委托不再因问答式意图判不出而死路。判定逻辑在 applyFreeMissionEntry，
   // 有一条材料都没有时保持 cannot_answer（不假装有收获）。
   const missionBase = applyFreeMissionEntry(
@@ -378,13 +437,37 @@ export async function runResearch(
     understanding.objects,
     externalEntities
   );
-  const decision = applyRiskGuards(topic, question, missionBase);
+  const guarded = applyRiskGuards(topic, question, missionBase);
+  const decision = guarded.decision;
   const finalGaps = [...decision.gaps];
-  if (degraded) finalGaps.push("暂时查不到库里的材料");
+  const structuredGaps: ResearchStructuredGap[] = [];
+  for (const statement of missionBase.gaps ?? []) {
+    const text = String(statement ?? "").trim();
+    if (!text) continue;
+    structuredGaps.push({ source: "decision_review", statement: text, missing_condition: text, affected_refs: [] });
+  }
+  for (const statement of guarded.appliedGaps) {
+    structuredGaps.push({
+      source: "risk_guard", statement,
+      missing_condition: `主题风险守卫：${statement}`,
+      affected_refs: dedupe(understanding.objects).map((id) => `object:${id}`),
+    });
+  }
+  if (degraded) {
+    finalGaps.push("暂时查不到库里的材料");
+    structuredGaps.push({
+      source: "degraded_read", statement: "暂时查不到库里的材料",
+      missing_condition: "授权范围内知识读取降级，未能完成检索", affected_refs: [],
+    });
+  }
   // 外部渠道的缺口逐个如实列出：单渠道不可用不再整体中断研究，
   // 但"四个渠道都没有线索"必须显式说出，不能当作"没有资料"。
   for (const gap of discoveryGaps) {
     if (!finalGaps.includes(gap)) finalGaps.push(gap);
+    structuredGaps.push({
+      source: "discovery", statement: String(gap), missing_condition: String(gap),
+      affected_refs: ["provider:external_discovery"],
+    });
   }
   if (knowledgeRoute && !knowledgeRoute.may_reuse_l5) {
     const gap = KNOWLEDGE_ROUTE_GAP_TEXT[knowledgeRoute.disposition];
@@ -395,5 +478,5 @@ export async function runResearch(
   }));
   return { decision: { ...decision, gaps: finalGaps }, degraded,
     researchLeads,...(knowledgeRoute?{knowledgeRoute}:{}),
-    qualifiedL5Refs: qualifiedL5.map((m) => String(m.id)), formalRefs };
+    qualifiedL5Refs: qualifiedL5.map((m) => String(m.id)), formalRefs, structuredGaps };
 }

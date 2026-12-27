@@ -397,7 +397,10 @@ describe("WP-G1-06 / STD-R14 任务续跑时的缺口关闭与重开",()=>{
     const task=await resumeResearchTask(taskId,undefined,binding.sessionToken,undefined,owner);
     expect(task).toMatchObject({taskId,status:"done"});
     expect(task.gapProjection?.gaps).toEqual([
-      expect.objectContaining({gap_id:routeGapCandidate().gap_id,status:"RESOLVED",close_evidence:[evidence]}),
+      expect.objectContaining({
+        gap_id:routeGapCandidate().gap_id,status:"RESOLVED",
+        close_evidence:[evidence,expect.objectContaining({kind:"READ_BACK"})],
+      }),
     ]);
     const closedEvent=run.mock.calls.find(([sql,params]:[string,Record<string,unknown>])=>
       sql.includes("research_events")&&params.event==="research_gap_closed");

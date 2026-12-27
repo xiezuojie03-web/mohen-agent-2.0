@@ -12,7 +12,7 @@
 //   · 冲突并列，不替用户选边；
 //   · 无材料 = 明确说不知道，不许用常识补。
 
-import { llmPolish } from "./llm";
+import { llmPolish, type LlmProviderCallOutcome } from "./llm";
 import { toEngineIntent } from "./understand";
 import type {
   AgentDecision,
@@ -57,7 +57,12 @@ const STAGE_BY_INTENT: Record<AgentIntentKind, { primary: Stage; secondary: Stag
 export async function decideStep(
   understanding: Understanding,
   materials: Material[],
-  aliases: EntityAliases
+  aliases: EntityAliases,
+  options?: {
+    /** 本地限制（local_only）下不得调用外部模型润色；保留模板句。 */
+    allowLlmPolish?: boolean;
+    onPolishOutcome?: (outcome: LlmProviderCallOutcome) => void;
+  }
 ): Promise<AgentDecision> {
   const engineIntent = toEngineIntent(understanding.intent);
 
@@ -149,11 +154,14 @@ export async function decideStep(
   );
 
   // 可选润色：只改措辞，且不得引入材料中不存在的年份（越界即回退模板句）
-  const polished = await llmPolish(
-    template,
-    Object.values(aliases).flat(),
-    picked.map((m) => m.snippet)
-  );
+  const polished = options?.allowLlmPolish === false
+    ? null
+    : await llmPolish(
+        template,
+        Object.values(aliases).flat(),
+        picked.map((m) => m.snippet),
+        options?.onPolishOutcome
+      );
 
   return {
     understanding,

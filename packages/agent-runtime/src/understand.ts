@@ -13,7 +13,7 @@
 // 既有函数保留为最终兜底（ADR-003 §8 不建第二套 Replan）。
 
 import type { AgentIntentKind, EngineIntentKind, EntityAliases, Understanding } from "./types";
-import { llmUnderstand } from "./llm";
+import { llmUnderstand, type LlmProviderCallOutcome } from "./llm";
 
 // —— 意图信号词表（加权，命中越多分越高）——
 const SIGNALS: Record<Exclude<AgentIntentKind, "unknown">, Array<[RegExp, number]>> = {
@@ -191,10 +191,11 @@ function extractTimeHint(q: string): string | null {
  */
 export async function understand(
   question: string,
-  aliases: EntityAliases
+  aliases: EntityAliases,
+  onLlmOutcome?: (outcome: LlmProviderCallOutcome) => void
 ): Promise<Understanding> {
   const base = { ...understandDeterministic(question, aliases), llmResponded: false };
-  const llm = await llmUnderstand(question, aliases);
+  const llm = await llmUnderstand(question, aliases, onLlmOutcome);
   if (!llm) return base;
 
   if (llm.intent && llm.intent !== "unknown") {
