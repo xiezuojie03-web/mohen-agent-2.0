@@ -70949,5 +70949,456 @@
       "Admin Owner所有HOLD的B3旧投影与签收专业V1.5已接受职责冲突，按上位明确规则定点设计/工程，不重开Owner广泛裁决。"
     ],
     "verdict": "PASS_R2_WITH_SCOPED_COUNTERCHECK_CORRECTIONS; NO_MATERIAL_UNASSIGNABLE_SCOPE; A17_R3_PENDING"
+  },
+  "stage17_R3_handoff_counterreview": {
+    "date": "2026-12-27",
+    "source_head": "19b94c9c65b1324267f3ad5c23a2758a75d4b2d9",
+    "previous_r1_and_r2_verified_commits": [
+      "a033e57dfacae8b1bf8fe7064019ee18ba1f9611",
+      "19b94c9c65b1324267f3ad5c23a2758a75d4b2d9"
+    ],
+    "authority_sources": [
+      {
+        "path": "tasks/implementation/MAB/ENGINEERING_HANDOFF_CURRENT.md",
+        "blob": "673ef1eaab62f582af6fff5e6789f31604145556"
+      },
+      {
+        "path": "tasks/results/MAB/STC-06/README.md",
+        "blob": "8b753fc9b80a8029bed646210282921b615703ca"
+      },
+      {
+        "path": "tasks/results/MAB/STC-06/Sources.md",
+        "blob": "885d55d184c9d8c608ef7e9ae10d6801bda44446"
+      },
+      {
+        "path": "tasks/implementation/MAB/PLAN.md",
+        "blob": "53dc039b490f81c27bf9efc83575bff392551bf2"
+      },
+      {
+        "path": "tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md",
+        "blob": "9b2c93a330fe3eb4483cd682109195145c296d2a"
+      }
+    ],
+    "wp_batch_map": [
+      {
+        "wp": "WP-G1-01",
+        "batch": "01",
+        "primary_count": 0
+      },
+      {
+        "wp": "WP-G1-02",
+        "batch": "07",
+        "primary_count": 5
+      },
+      {
+        "wp": "WP-G1-03",
+        "batch": "05",
+        "primary_count": 12
+      },
+      {
+        "wp": "WP-G1-04",
+        "batch": "01",
+        "primary_count": 2
+      },
+      {
+        "wp": "WP-G1-05",
+        "batch": "06",
+        "primary_count": 16
+      },
+      {
+        "wp": "WP-G1-06",
+        "batch": "05",
+        "primary_count": 5
+      },
+      {
+        "wp": "WP-G1-07",
+        "batch": "06",
+        "primary_count": 15
+      },
+      {
+        "wp": "WP-G1-08",
+        "batch": "08",
+        "primary_count": 20
+      },
+      {
+        "wp": "WP-G1-09",
+        "batch": "07",
+        "primary_count": 27
+      },
+      {
+        "wp": "WP-G1-10",
+        "batch": "08",
+        "primary_count": 3
+      },
+      {
+        "wp": "WP-G1G2-02",
+        "batch": "09",
+        "primary_count": 46
+      },
+      {
+        "wp": "WP-G3-01",
+        "batch": "16",
+        "primary_count": 13
+      },
+      {
+        "wp": "WP-G3-02",
+        "batch": "17",
+        "primary_count": 4
+      },
+      {
+        "wp": "WP-G3-03",
+        "batch": "16",
+        "primary_count": 1
+      },
+      {
+        "wp": "WP-G3-04",
+        "batch": "19",
+        "primary_count": 5
+      },
+      {
+        "wp": "WP-G3-05",
+        "batch": "19",
+        "primary_count": 3
+      },
+      {
+        "wp": "WP-G4-01",
+        "batch": "13",
+        "primary_count": 7
+      },
+      {
+        "wp": "WP-G4-02",
+        "batch": "13",
+        "primary_count": 4
+      },
+      {
+        "wp": "WP-G4-03",
+        "batch": "18",
+        "primary_count": 9
+      },
+      {
+        "wp": "WP-G4-04",
+        "batch": "04",
+        "primary_count": 25
+      },
+      {
+        "wp": "WP-G4-05",
+        "batch": "04",
+        "primary_count": 9
+      },
+      {
+        "wp": "WP-G4-06",
+        "batch": "04",
+        "primary_count": 5
+      },
+      {
+        "wp": "WP-G5-01",
+        "batch": "14",
+        "primary_count": 16
+      },
+      {
+        "wp": "WP-G5-02",
+        "batch": "15",
+        "primary_count": 9
+      },
+      {
+        "wp": "WP-G5-03",
+        "batch": "14",
+        "primary_count": 3
+      },
+      {
+        "wp": "WP-G5-04",
+        "batch": "18",
+        "primary_count": 6
+      },
+      {
+        "wp": "WP-G5-05",
+        "batch": "14",
+        "primary_count": 1
+      },
+      {
+        "wp": "WP-G6-01",
+        "batch": "10",
+        "primary_count": 4
+      },
+      {
+        "wp": "WP-G6-02",
+        "batch": "10",
+        "primary_count": 7
+      },
+      {
+        "wp": "WP-G6-03",
+        "batch": "11",
+        "primary_count": 5
+      },
+      {
+        "wp": "WP-G6-04",
+        "batch": "17",
+        "primary_count": 6
+      },
+      {
+        "wp": "WP-G6-05",
+        "batch": "11",
+        "primary_count": 5
+      },
+      {
+        "wp": "WP-G6-06",
+        "batch": "12",
+        "primary_count": 2
+      },
+      {
+        "wp": "WP-G6-07",
+        "batch": "12",
+        "primary_count": 2
+      },
+      {
+        "wp": "WP-G7-01",
+        "batch": "02",
+        "primary_count": 0
+      },
+      {
+        "wp": "WP-G7-02",
+        "batch": "01",
+        "primary_count": 3
+      },
+      {
+        "wp": "WP-G7-03",
+        "batch": "02",
+        "primary_count": 0
+      },
+      {
+        "wp": "WP-G7-04",
+        "batch": "03",
+        "primary_count": 2
+      },
+      {
+        "wp": "WP-G7-05",
+        "batch": "02",
+        "primary_count": 1
+      },
+      {
+        "wp": "WP-G7-06",
+        "batch": "03",
+        "primary_count": 0
+      }
+    ],
+    "wp_scope_consistency": true,
+    "wp_count": 40,
+    "primary_count": 308,
+    "design_inputs": [
+      {
+        "domain": "SAD统一系统施工级总承接",
+        "ids": "MH-A02-D2-001;全量",
+        "destination": "specs/SYSTEM_RUNTIME_ARCHITECTURE.md；specs/requirements/TRACEABILITY_INDEX.md",
+        "scope": "以MHKA-00—05/B3及现行专业合同为权威来源，给六面/服务/对象真源/状态/调用/身份权限/异常/部署/验收唯一系统级纵向架构；不复写各专业方法、不宣称Runtime已应用。"
+      },
+      {
+        "domain": "统一情境、跨面与回执物理/作用域",
+        "ids": "RC-SHARED-03.a;RC-REVIEW-38;XWK-003;C07-C08-S6-INDEX-01",
+        "destination": "specs/EXPERIENCE_CONTRACT.md §9.3；specs/API_TOOL_CONTRACT.md §10.4；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md §6.5；B3 §11.9/13.6",
+        "scope": "通用Envelope和状态已有，仅补每方向源/目标字段/精确恢复、版本/权限回读及TaskReceipt引用合法专业ExecutionReceipt，不造第三回执或第41 Mapping；C07与C08连接索引准确。"
+      },
+      {
+        "domain": "全局会话与上下文摘要",
+        "ids": "MOH-002-S6-01;MOH-007-S6-01;MOH-017-S6-01",
+        "destination": "specs/AGENT_CONTRACT.md §7/8；specs/EXPERIENCE_CONTRACT.md；specs/API_TOOL_CONTRACT.md；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+        "scope": "PD07会话/消息身份、scope/授权引用、分页、设备、保留删除和回读；PD04可确认摘要来源、可信状态、版本、确认纠错/失效；复用已有Studio会话和Task，不能合并成第二业务真源。"
+      },
+      {
+        "domain": "全局信号、提案与用户决定、主动提示",
+        "ids": "MOH-015-S6-01;MOH-020-S6-01;G04-FINAL-03.a;WP-G4-04-S6-03",
+        "destination": "specs/AGENT_CONTRACT.md；specs/EXPERIENCE_CONTRACT.md；specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §2.3/2.4；API/Persistence",
+        "scope": "信号Actor/Source显式确认/因果/生命周期；建议采纳/拒绝/忽略/暂缓/过期/撤回；提示频率/去重/再提示/投递状态；已定义事件、证据、偏好持久化不重做，真实获准动作执行和拒绝无副作用分开。"
+      },
+      {
+        "domain": "HOME三视图及语义层级",
+        "ids": "RC-REVIEW-28.a;HOM-006-S6-01",
+        "destination": "B3 §11.3 H01/H02；specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §3",
+        "scope": "既有六策展主题与三种知识视图正交；对象适用、来源/精度/不确定性、同版Focus与返回；多父路径/跨主题谓词证据/断链循环；语义推荐D-02及位置范围仍按既有HOLD。"
+      },
+      {
+        "domain": "EXP逐边消费与DiscoveryRecord/图见",
+        "ids": "X01-FINAL-02.a;EXP-023-S6-01;X01-FINAL-04",
+        "destination": "B3 §11.4.6/11.4.9；EXPERIENCE §9.1/2；API_TOOL §10.3；PERSISTENCE §6.2",
+        "scope": "关系主张的源域设计§19.10已有，补消费端typed投影及目标Revision/资格回执映射；DiscoveryRecord只A线物理保存/修订/撤回/原子性不足；图见合法候选schema/授权账本，H13未开放。"
+      },
+      {
+        "domain": "Studio委托和研发子任务计划/阶段责任",
+        "ids": "WP-G1-03-S6-01;WP-G1-06-S6-01;DLG-007-S6-01",
+        "destination": "B3 §11.5.11/13.6；specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md；PERSISTENCE §6.5；Protocol §11.1/11.8",
+        "scope": "同Task未知回执恢复与明确新建/澄清/结构化默认；R04子任务依赖、状态/责任、预算/授权与回执；逐D相邻阶段精确对象/物理交接/失败复核矩阵。既有阶段I/O、DLG008失败恢复、STD-R14 Gap关闭规则不重写。"
+      },
+      {
+        "domain": "L6体验Trace/Replan/Replay",
+        "ids": "KNO-007-S6-01",
+        "destination": "specs/EXPERIENCE_CONTRACT.md；specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+        "scope": "L6独立运行Trace关联Task/ExecutionReceipt、Checkpoint/版本与用户可见状态、重规划/复现/终态，区别D00—D05生产及Lease，不回写知识。"
+      },
+      {
+        "domain": "专业方法机器绑定与D05六类型生产",
+        "ids": "DLG-004-S6-01;DLG-005-S6-01;RC-SHARED-12.a;KNO-025-S6-01",
+        "destination": "B3 §19.19/.20；specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md；specs/data-production/MoHen_Data_Production_Protocol.md；D05 02方法/03成果资格契约",
+        "scope": "W/A/P专业方法输入输出及逻辑对象已有，缺具体Registry job/版本、类型字段映射、Receipt/失败验收及具名publication_action/purpose映射；不重做专业方法或源真源，不给未准入Provider实际执行权。"
+      },
+      {
+        "domain": "Studio认识各行为与导演/版本具体接口",
+        "ids": "WP-G1-09-S6-02;STD-C02;STD-C03;STD-C04;STD-C10;STD-C12;WP-G1-02-S6-02;WP-G1-07-S6-04",
+        "destination": "B3 §11.5.11 C/D；KALC §10/16/18；H1_H2_H3 §§1—4；现有WP-G1-02/07/09",
+        "scope": "现有I01/I05/I09、事实解释/证据、H1/H2/H3与版本逻辑已有；按具体I02/03/04/06/07/08/10职责与物理输出/验收补未明字段。不另建导演方案、修订或证据真源；补料/集合只真实必要结构。"
+      },
+      {
+        "domain": "Studio合法媒资补证、选择、替代",
+        "ids": "RC-REVIEW-22;MH-A09-D1-001;MH-A09-D2-002;AST010",
+        "destination": "B3 Studio D/E；KALC §10/16及权利规则；产品体验§5",
+        "scope": "明确用户选择/补证/替代与同精确Beat/Revision、合法媒资候选、逐动作权利、状态/失败/回退与有效回执的缺失段；现有503/HOLD权利未知必须保留，文字方案非媒资。"
+      },
+      {
+        "domain": "交付预检、投稿状态与再次研究",
+        "ids": "RC-SHARED-11;STD-D01;STD-D08;MH-A13-E2-001",
+        "destination": "B3 §11.5.4/11.5.11 E/C04；KALC §7/11/19；API_TOOL",
+        "scope": "精确版预检的已明规则工程落地；状态投影由SubmissionSnapshot/EditorialDecision/PublishedPointer及Gate各真源派生，锁定退回/重提/撤回/失败/继续研究关系与回执，禁止双写正文物理status。"
+      },
+      {
+        "domain": "Admin Owner/Agent/Studio/HOLD路由及Governance",
+        "ids": "A-01-finding-3.a;ADM029;ADM022;RC-REVIEW-33.a;API052;API054",
+        "destination": "B3 §11.6.3/.14；Admin治理对象权限与审核发布技术规范 V1.5；SECURITY §14；API_TOOL §10.5",
+        "scope": "修订历史全HOLD投影与真实Owner保留政策冲突；具体holdReason与责任/源动作/状态/receipt。审核/知识Gate/发布分离；预约发布/配置key允许范围只按现行政策，不擅明公开授权。"
+      },
+      {
+        "domain": "Admin治理对象、来源权益、影响与详情",
+        "ids": "A-02-finding-1.a;ADM012;ADM014;ADM016;ADM017",
+        "destination": "B3 §11.6；Admin技术规范 §4/9；API_TOOL §10.5；PERSISTENCE §6.3",
+        "scope": "完善治理聚合精确节点/边/locator、字段/范围/分页/异常及源回查，权利/资格/Grant分别，ImpactAssessment基于既有P08依赖闭包、未知与状态/关闭，不新建知识图/审计真源。"
+      },
+      {
+        "domain": "身份、ProductLevel及PersonalGrant范围",
+        "ids": "A-04-FR1;WP-G7-02-S6-01;RC-REVIEW-29.b",
+        "destination": "SECURITY §12/14；API_TOOL §10.1/10.2；B3 P02；PERSISTENCE §6.1",
+        "scope": "ProductLevel独立申请/审查/批准/变更/历史/角色资格；平台政策指定Approver否则PENDING_AUTHORITY，不默认Owner。已有逐对象Grant与激活/撤回不重造，申请与实际授权期限明确分离。"
+      },
+      {
+        "domain": "WATCH策展、分类与章节目录及依据",
+        "ids": "W-01-FR1;WAT-009;WAT-011",
+        "destination": "B3 §3.6 W-01及§11.8；产品体验§8；API_TOOL §10.6；PERSISTENCE §6.4",
+        "scope": "稳定分类/策展结构及独立章节目录/导语/片段组与既有Beat/WatchSession复用；WAT011精确证据链/三权限已明仅补具体物理消费/投影字段，不重写权利与复杂媒介DEFER。"
+      },
+      {
+        "domain": "个人数据导出删除与保留参数",
+        "ids": "PER-023;P-03-FR5；RC-REVIEW-29",
+        "destination": "B3 §11.7.13；SECURITY §12.2；PERSISTENCE §6.1/6.5；API_TOOL §10.1",
+        "scope": "PD02/08 Owner已接受，具体备份/软硬删除/Retention-LegalHold/恢复/审计/账户注销可执行状态、参数与工作职责；真实删除未经授权不运行，避免将技术参数重新定义Owner权利。"
+      },
+      {
+        "domain": "Runtime运行租约和对账",
+        "ids": "RC-SHARED-10.a;MH-A11-D3-001;MH-A11-E4-001 candidate",
+        "destination": "specs/SYSTEM_RUNTIME_ARCHITECTURE.md；specs/OPERATIONS_DEPLOYMENT.md；AGENT_PRO合同",
+        "scope": "具体Lease/heartbeat/过期/失败/未知回执/安全恢复及观测职责，对68陈旧Run不能假宣告发动/结束；真实配置候选/受控低权验收，禁止读取密钥或重放。"
+      },
+      {
+        "domain": "资格内容绑定与授权时效语义同步",
+        "ids": "GAT-008-S6-01;GAT006/009;RC-SHARED-02",
+        "destination": "G0-G5 Gate §2/5；Data Production Protocol §3/11.7；P5 G5契约§五/九；SECURITY/API适用条款",
+        "scope": "按Owner 12-10内容/依赖/权利/策略绑定资格，不普遍墙钟到期；实际Reviewer/签发凭据/Grant/来源许可独立期限拒绝。目标consumer明确、持久签发与公开用途分离。"
+      },
+      {
+        "domain": "全局可达性及真实验收索引",
+        "ids": "RC-REVIEW-15.a;MH-A14-D2-001;G06-FINAL-01/05",
+        "destination": "B3 §2.3/G06、产品体验§11；现有Batch20矩阵和U07/API验收索引",
+        "scope": "5档字号/数值/共享原语已有；只补200%双容器焦点、滚动/折叠顺序、恢复式可验证状态；主CI实际完整验收的范围/依赖/正反例与隔离历史正证对应，不新设测试服务或重复所有测试。"
+      }
+    ],
+    "design_input_addenda": [
+      {
+        "domain": "来源登记与Reader/观察的具体承载",
+        "ids": "WP-G1-05-S6-01/02/03; STD-R07/R08; DLG003; AST002—004",
+        "destination": "B3 §19.1/19.5/19.7、D00/P0.2与D01/02契约、KALC §16、PERSISTENCE",
+        "scope": "作为既有专业方法与Studio设计责任的子段，不另建责任族。明确合法手动来源登记/确认、UNBOUND→授权绑定与读取布局、精确原件定位、既有D01/02物理Catalog映射；通用Reader/观察逻辑已完整；Commons retrieval-only/未注册LOC等默认拒绝，未发生真实授权不能替Owner批准。"
+      },
+      {
+        "domain": "L7/L8参与及研究资产引用",
+        "ids": "AST013/KNO008/KNO009; AST012; RC09",
+        "destination": "B3 §19.2/19.8、KALC §10/16、PERSISTENCE与现有Agent信号/个人权限责任",
+        "scope": "主动同意/撤回已有基本原则，确切同意用途、版本引用、署名/匿名、Reviewer与P08传播、贡献D00合法准入，未准入不开放B线；CitationSnapshot冻结及当次精确权益重核在既有资产身份；不得新设L7/8直写史实。"
+      },
+      {
+        "domain": "精确依赖影响与再资格",
+        "ids": "RC-SHARED-09; KNO021/KNO023/GAT010/AST015/EXP031",
+        "destination": "B3 §19.15、P5 §9.4、PERSISTENCE/KALC与GATE/现有world.dependency_edges",
+        "scope": "已有逻辑图及精确Revision/用途/consumer/P08，补实际物理映射与合法Closure/ImpactAssessment/recompute关联、结果级重验与错误/未知处置，只补必要设计，旧边不可猜/迁移。"
+      }
+    ],
+    "sequence": [
+      {
+        "id": "A18-W1",
+        "name": "统一设计基线和效力/权威收敛",
+        "scope": "SAD、资格内容绑定/目标消费、身份与授权、Runtime基本契约；先确定共用对象与唯一写入/数据责任；已有Owner政策不重复请示。"
+      },
+      {
+        "id": "A18-W2",
+        "name": "Studio及研究专业链（产品主责优先）",
+        "scope": "U0任务/澄清/恢复、研究Gap/来源/Reader及D阶段、认识/创作/媒资/精确作品交付；专业方法已定义的只补具体承载、权限、状态/Receipt与验收。"
+      },
+      {
+        "id": "A18-W3",
+        "name": "全局伙伴及跨面、Admin正式治理",
+        "scope": "会话/信号/摘要/建议/提示、Envelope、Admin队列和对象/权限/发布状态；共用规则依W1，按Studio→Admin合法交付关系；不授予真实生产动作。"
+      },
+      {
+        "id": "A18-W4",
+        "name": "WATCH消费、Personal继续体验",
+        "scope": "精确发布消费、策展/章节/依据/媒体权利、个人对象/授权/恢复/删除；Studio/治理发布前置，保留用户权利和C05实际准入。"
+      },
+      {
+        "id": "A18-W5",
+        "name": "HOME/EXP及共享体验、全量追溯",
+        "scope": "三视图/层级/焦点、逐边合法投影和DiscoveryRecord/连接、200%可达性；现有HOLD/D02/复杂媒介不自动放开；最后补统一任务验收。"
+      },
+      {
+        "id": "A18-W6",
+        "name": "原有策略/WP工程增量与最终独立交付",
+        "scope": "逐项D→E核已补设计、WP主责、原Batch唯一顺序、回归和旧证据继承、保留限制及真实Owner决策；在现有权威文件/卡/接续入口原位更新，按一次性差异同步组织本地，不新增第二施工计划。"
+      }
+    ],
+    "owner_boundary": [
+      {
+        "id": "P1-02/E-04",
+        "decision": "Owner 2026-12-22 STC06-HOST-20261222 已批准范围",
+        "scope": "工作协议§6明确本地收到另行启动指令后生效；云端A18只补设计/整改依据。不得再要求Owner同一授权、也不宣称真实H07/H11已闭或无权业务已获准。"
+      },
+      {
+        "id": "PD-02/03/04/07/08",
+        "decision": "已接受个人权利/偏好与伙伴语义",
+        "scope": "技术状态/接口、保留参数、未明具体作用域补设计；不再询问用户是否有导出删除权、是否需要统一会话/偏好。真正新增权利或隐私/公开政策才问。"
+      },
+      {
+        "id": "ProductLevel正式Issuer/新治理规则",
+        "decision": "平台政策有Owner保留权",
+        "scope": "按已有审批主体隔离，未指定则PENDING_AUTHORITY。A18可完成可施工机制与无批准时安全状态；若需新产品资格条件/Approver实际政策决定，将实质选择集中呈报，不默认项目Owner。"
+      },
+      {
+        "id": "Provider、公开发布、个人受托消费和复杂媒介",
+        "decision": "已批准的具体权利/用途/测试与超范围新政策分别",
+        "scope": "Registry合法性、C05/Grant、H13、D01/D02等原具体门不被A18文档放开。新真实权限或发布/费用范围需独立Owner行为，最终本地接收不等自动生效业务授权。"
+      },
+      {
+        "id": "保留/删除/法定保留参数",
+        "decision": "用户权利已接受，技术参数待专业",
+        "scope": "按B3 §11.7.13现有法律/合同/技术约束提出具体执行和参数，真实合法依据核验前不编造保留期限或进行实质删除，必要新政策集中呈报。"
+      },
+      {
+        "id": "新增UI/交互",
+        "decision": "工作协议红线：确认样稿后工程",
+        "scope": "既有签收R4范围内施工细化可编制，不擅改变产品方向/体验；真实新增用户流程/视觉规则按Owner保留决定提交集中可审阅样稿或详细说明，云端不先写代码。"
+      }
+    ],
+    "five_gate_independent_result": [
+      "R1验证事实/普通用户真实角色/阶段失败及三维，收窄两次确认和实际获取语义，不伪造同源作品",
+      "源策略308/B3 40与40 WP/Mapping，85 API/152动作、19/2保留核对，来源一致且重新校准统计",
+      "R2 216/410/83/15及候选/API/实际D/E源反证，具体撤销若干不必要设计候选，保留不同责任；没有遗漏稳定源ID",
+      "产品/HOLD与候选实际准入、真实Owner保留权及D→E的前置均明确；已批准条件不重复要求",
+      "R1/R2正式回读main，R3本版原子同步后六/五项分别可验证；A16审计准出仍有效，A17独立技术准出与R4/产品/Owner最终验收分离"
+    ],
+    "final_verdict": "A17_INDEPENDENT_TECHNICAL_REVIEW_EXIT_MET_WITH_CORRECTIONS_AND_EXPLICIT_PRODUCT_LIMITS",
+    "product": "NOT_PASSED; 0/40; NOT_RUN_ORDINARY_MEMBER; NO_NEW_CONSTRUCTION_AUTHORIZATION",
+    "next": "A18正式任务定义及设计补齐、工程依据和一次性本地交接。"
   }
 }
