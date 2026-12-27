@@ -11,13 +11,15 @@
 | 根目录 `AGENTS.md` | 仓库级执行规则和权威关系 |
 | 根目录 `CURRENT.md` | 当前状态镜像，不定义计划或授权 |
 | 本文件 | 当前任务导航，不定义阶段、不保留历史任务指令 |
-| `TASK_EXECUTION_PROTOCOL.md` V1.4 | 读取深度、执行安全、冲突处理、G1—G7局部依赖推进及状态同步要求 |
+| `TASK_EXECUTION_PROTOCOL.md` V1.5 | 读取深度、执行安全、冲突处理、G1—G7局部依赖推进及状态同步要求 |
 | `MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` | MAB第五步分类、证据及成果质量标准；从属于PLAN |
 | 308项策略总表 | 唯一逐项分类与处理状态登记 |
 | B3工程图册及专业合同 | 设计与专业技术依据 |
 | 专项报告/批次记录 | 原始证据、核验过程、历史结论及变更轨迹 |
 
 ## 2. 当前有效基线
+
+- **A16终结性审计专项（A16-OWNER-20261227-EXIT-01）**：读取[唯一审计入口](CURRENT_PRODUCT_GAP_AUDIT.md)及其链接的唯一综合报告§10.6.18 V2.1（执行计划与标准）、§10.6.360（2026-12-27 Owner裁决）。适用A16断点恢复、审计准出和A17交接；与STC-06施工及产品验收门分离，旧审计断点不构成授权。
 
 - **能力状态权威快照：根目录 `CAPABILITY_STATUS.md`**。记录墨痕当前已具备/已验证的能力、已决策不再提交Owner的事项、当前真实技术缺口与Owner保留权范围。任何"是否具备/是否已解决/是否提交Owner"判断的第一入口；执行方先读它，再读progress和历史HOLD清单，禁止把已验证能力或已决策事项重复提出。
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.30。
@@ -157,4 +159,4 @@
 - **接口约束：** `specs/API_TOOL_CONTRACT.md` §10.1，包含Preference及用户本人导出/删除的逻辑操作要求；条款不表示对应API/Job已实现。
 - **持久化约束：** `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` §6.1、§6.5，约束Preference真源、个人数据生命周期、临时导出副本、删除关系与备份/审计状态；不预设新表或Migration。
 - **原始决策追溯：** `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`（MAB-OWNER-PD-20261216-01 §PD-02/03/08）。该报告仅为历史来源/追溯证据，不是后续执行必须反复读取的日常规则入口。
-- **继承执行规则：** PLAN V6.30 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.4 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。
+- **继承执行规则：** PLAN V6.30 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.5 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。

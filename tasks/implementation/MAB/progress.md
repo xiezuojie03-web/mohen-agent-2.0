@@ -3010,3 +3010,13 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 
 - **A16 V1.219（2026-12-27，真实普通用户主线证据与准出初核）：** 起点main `4acc9d0fe7e0430f788a3e7891d426b8b64373fa`；Vercel alias READY同部署016ff5a1，17条关键源码Blob一致；Supabase只读4条业务聚合/定点SQL，原2个苏州QA项目0 D00/Run/原件/正式作品/修订/投稿/决定/发布，纯member活跃1但未真实登录；1 Studio指针两Schema精确关联且状态draft，保留MH-A13-E2-001读写语义差额；U07 152与API85逐行声明关联及方法扫描84/85，FA020-02对应缺GET，X01已存在且字段差额。报告§10.6.359、证据 `tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/ordinary-user-journey-continuity-and-exit-review-20261227.json`，阶段0—6及三维质量准出初核NOT_READY。未新增浏览器、HTTP、写操作、发布或施工；下一唯一断点：真实普通用户旅程最小外部验证：使用已授权纯member测试身份从苏州水系原始自然语言委托真实UI验证（同一Project/Root/Task，原件/资格未满足即记录阻断，不重提或绕过）；保留阶段3—5 NOT_RUN，按§10.6.18完成阶段6独立准出复核；不提前A17/A18/Batch-20。
+
+
+## 2026-12-27｜A16-OWNER-20261227-EXIT-01｜A16审计计划与执行标准纠偏
+
+- 前置main `1edc147b8ca205b0062973aa3713242e42da0f46`；Owner明确批准先修订计划和标准，不启动下一轮复核。
+- 权威：唯一综合报告V1.219 Blob `2fd249ca8027a8fd1acb059cfde2b797dfac4ad6` §10.6.18/§10.6.359；AGENTS `881132dbbb325204f9ea74f115a16fc1e1757fe3` §4；施工PLAN V6.30 `53dc039b490f81c27bf9efc83575bff392551bf2`（不改）。
+- 修改：唯一报告V1.220 §10.6.18 V2.1及§10.6.360、CURRENT_PRODUCT_GAP_AUDIT.md、根CURRENT.md、AUTHORITY_INDEX.md、TASK_EXECUTION_PROTOCOL.md V1.5、progress.md；统一原子提交。
+- A16审计准出与真实产品验收分离；新增验证必须说明可改变的审计裁定及最小安全范围；真实旅程已知阻断后仍独立核查下游责任，不重复未整改全程。保留既有证据、限制、0/40产品PASS、2能力/19关系待核，不宣布准出。
+- 下一唯一执行项：阶段6终结性独立完整性复核：依据§10.6.18 V2.1，对既有308/40/40、216发现及45历史登记、用户旅程阶段0—5与三维质量证据进行最终交付核查；仅对会改变缺口范围、根因、责任或整改依赖的实质证据空白定点补证，完成全文及main回读后裁定A16准出。 无新浏览器/SQL/HTTP/测试或产品数据、代码、权限、架构、部署、施工变更；不提前A17/A18/Batch-20。
+- 提交消息：audit(A16): separate audit exit from post-remediation product acceptance；提交后按Git历史及目标Blob逐项回读，而非自引用补写SHA。
