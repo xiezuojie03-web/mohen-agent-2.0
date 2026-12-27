@@ -1456,6 +1456,10 @@ export function createPersonalExperienceRepository(pool) {
       return { state, status: rule.to, eventType: rule.event, eventRefs: [{ from: current.journeyStatus, to: rule.to }] };
     }
 
+    // PER-016 A18：归档后的旅程处于终态，除显式状态命令（REOPEN 等，已在上面处理）外，
+    // 普通编辑命令（增删改节点/边/分支/阶段）一律按状态机拒绝；恢复只能经 REOPEN。
+    if (current.journeyStatus === 'ARCHIVED') throw new Error('JOURNEY_INVALID_TRANSITION');
+
     const confirmNodeId = (value, label) => {
       const id = String(value ?? '');
       if (!UUID_RE.test(id)) throw new Error('TYPED_REF_INVALID');

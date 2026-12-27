@@ -65,6 +65,22 @@ function formatTime(value: string | null | undefined): string {
   try { return new Date(value).toLocaleString("zh-CN"); } catch { return value; }
 }
 
+/** PER-006 A18：候选依据引用逐条回读——只呈现服务端已返回的引用标识，
+ * 不推断补齐、不代表获得来源内容阅读权，也不把候选当正式兴趣。 */
+function evidenceRefText(ref: unknown): string {
+  if (ref === null || ref === undefined) return "（空引用）";
+  if (typeof ref === "string") return ref;
+  if (typeof ref === "number" || typeof ref === "boolean") return String(ref);
+  if (typeof ref === "object") {
+    const record = ref as Record<string, unknown>;
+    const kind = record.type ?? record.kind ?? record.ref_type ?? record.source_type ?? "";
+    const id = record.id ?? record.ref ?? record.ref_id ?? record.target_ref ?? record.object_id ?? "";
+    if (kind !== "" && id !== "") return `${String(kind)}:${String(id)}`;
+    try { return JSON.stringify(ref).slice(0, 200); } catch { return "（无法序列化的引用）"; }
+  }
+  return String(ref);
+}
+
 const TOPIC_STATUS_LABEL: Record<string, string> = {
   ACTIVE: "生效中",
   SUPPRESSED: "已隐藏",
@@ -545,6 +561,20 @@ export function LiveInterestPanel({ data }: { data: LiveP03Data }) {
                 <span className="personal__empty-detail">{candidate.explanation}</span>
                 <span className="personal__save-revision">
                   依据引用 {candidate.evidenceRefs.length} 条 · 版本 {candidate.candidateVersion} · 创建 {formatTime(candidate.createdAt)}
+                </span>
+                {candidate.evidenceRefs.length > 0 ? (
+                  <ul className="personal__save-list" aria-label="候选依据回读">
+                    {candidate.evidenceRefs.map((ref, index) => (
+                      <li key={`ev-${index}`} className="personal__save-revision">
+                        依据引用：{evidenceRefText(ref)}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span className="personal__save-revision">无依据引用：不按行为推断补齐候选依据。</span>
+                )}
+                <span className="personal__save-revision">
+                  依据引用只是只读引用标识，不代表获得来源内容阅读权；候选也尚未成为正式兴趣。
                 </span>
                 <span className="personal__recent-meta">
                   {PERSONAL_CANDIDATE_DECISIONS.map((decision) => (
