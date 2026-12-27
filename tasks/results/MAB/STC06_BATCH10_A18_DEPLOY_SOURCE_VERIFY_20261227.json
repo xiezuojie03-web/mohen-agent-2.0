@@ -1,0 +1,48 @@
+{
+ "schema": "mohen.deploy-source-verification.v1",
+ "verified_at": "2026-12-27T12:11:13.267Z",
+ "project_id": "prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV",
+ "deployment_id": "dpl_3hay2pU8n7cyAXkx368ePLjkQUgS",
+ "deployment_url": "mohen-agent-2-0-4oehct09p-napoles1.vercel.app",
+ "ready_state": "READY",
+ "source": "cli",
+ "deployment_commit_meta": {
+  "githubCommitSha": "402b5d404f15d5fbbe431147800989856283d2a3",
+  "githubCommitRef": "main"
+ },
+ "manifest": {
+  "source_commit": "402b5d404f15d5fbbe431147800989856283d2a3",
+  "file_count": 947,
+  "total_bytes": 54541087,
+  "digest": "8d7266e8ad52dcd93f4045bc7d6ae2a9458637812ff659e64de2eb9f1ca69cb1"
+ },
+ "deployment_tree": {
+  "total_files": 1360,
+  "mapping": "src_prefix",
+  "source_file_count": 947,
+  "build_output_count": 413,
+  "missing": [],
+  "extra": [],
+  "missing_count": 0,
+  "extra_count": 0,
+  "sensitive_hits": []
+ },
+ "aliases": {
+  "alias": "mohen-agent-2-0.vercel.app",
+  "bound": true,
+  "rows": [
+   {
+    "alias": "mohen-agent-2-0.vercel.app",
+    "deploymentId": "dpl_3hay2pU8n7cyAXkx368ePLjkQUgS"
+   }
+  ]
+ },
+ "checks": {
+  "ready": true,
+  "commit_matches": true,
+  "source_files_exact": true,
+  "sensitive_zero": true,
+  "alias_bound": true
+ },
+ "verdict": "DEPLOY_SOURCE_VERIFIED"
+}

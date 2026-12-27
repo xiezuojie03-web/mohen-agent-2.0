@@ -1,0 +1,162 @@
+{
+  "schema": "mohen.stc06.batch10.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T12:11:13.508Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只调用 GET 接口（/api/personal/grants、/events、/principal、/personal 页面与静态 chunk）；不写任何表、不调用 revoke/activate、不制造 Grant。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_3hay2pU8n7cyAXkx368ePLjkQUgS",
+        "url": "mohen-agent-2-0-4oehct09p-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "402b5d404f15d5fbbe431147800989856283d2a3"
+      }
+    },
+    {
+      "name": "匿名 GET /api/personal/grants → 401",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "ok": false,
+          "reason": "login_required"
+        }
+      }
+    },
+    {
+      "name": "匿名 GET /api/personal/grants/:id/events → 401",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "body": {
+          "ok": false,
+          "reason": "login_required"
+        }
+      }
+    },
+    {
+      "name": "QA GET /api/personal/grants → 200 且返回数组（成功空列表不等于读取失败）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "name": "授权摘要条数与数据库真源一致",
+      "pass": true,
+      "detail": {
+        "api": 0,
+        "db": 0
+      }
+    },
+    {
+      "name": "QA GET /api/personal/grants/:随机uuid/events → 200 且只返回自有事件数组（不泄露他人授权）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "name": "QA GET /api/personal/principal → 200",
+      "pass": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "name": "生产客户端包包含授权区读取失败区分 / 签发 Actor / 撤回 / 审计事件 / ProductLevel 边界文案",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 9,
+        "scripts": 11,
+        "need": [
+          "授权摘要读取失败",
+          "这既不是「没有授权」，也不能当作空列表；默认仍为 DENY。",
+          "已读取成功：当前没有任何授权记录（默认 DENY）。",
+          "签发 Actor",
+          "撤回这项授权",
+          "撤回未生效（",
+          "撤回已生效：后续消费一律拒绝，终态不可恢复。",
+          "查看审计事件",
+          "审计事件读取失败（",
+          "ProductLevel 当前服务/分配状态未接入：不推测等级、不按角色或权限范围映射等级。"
+        ]
+      }
+    },
+    {
+      "name": "全程只读：users/works/修订/personal grants/events 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "users": 11,
+          "works": 22,
+          "pubRevisions": 52,
+          "studioRevisions": 8,
+          "grants": 0,
+          "grantEvents": 0
+        },
+        "after": {
+          "users": 11,
+          "works": 22,
+          "pubRevisions": 52,
+          "studioRevisions": 8,
+          "grants": 0,
+          "grantEvents": 0
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "users": 11,
+        "works": 22,
+        "pubRevisions": 52,
+        "studioRevisions": 8,
+        "grants": 0,
+        "grantEvents": 0
+      },
+      "after": {
+        "users": 11,
+        "works": 22,
+        "pubRevisions": 52,
+        "studioRevisions": 8,
+        "grants": 0,
+        "grantEvents": 0
+      }
+    },
+    "personal_page": {
+      "status": 200,
+      "scripts": 11
+    }
+  },
+  "observations": [
+    {
+      "item": "生产 personal.personal_data_grants 当前 0 行：签发 Actor 投影键在单测层面验证，生产无可观测行。"
+    },
+    {
+      "item": "Batch-10 A18 准入（11 项主责）：本增量只落地 GL-015（既有列签发 Actor 只读投影 + 读取失败与成功空列表分离 + 撤回/审计事件入口复用既有路由）与 PER-024/PER-002 的 FE 边界说明；PER-001 为 HOLD 继承（无新任务）、PER-019/PER-020 为第 7 类只登记不施工、MOH-005 为 A 线仅设计（B 线工程未准入，未写码）；PER-003/PER-017/PER-018/PER-021 既有实现（标签入概览、札记列表与增改删、Profile 边界）未重复施工；激活路由仍固定 503 GRANT_ACTIVATION_HOLD，生产 personal_data_grants/grant_events 计数保持原值。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_3hay2pU8n7cyAXkx368ePLjkQUgS",
+    "url": "mohen-agent-2-0-4oehct09p-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "402b5d404f15d5fbbe431147800989856283d2a3"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T12:11:38.249Z"
+}
