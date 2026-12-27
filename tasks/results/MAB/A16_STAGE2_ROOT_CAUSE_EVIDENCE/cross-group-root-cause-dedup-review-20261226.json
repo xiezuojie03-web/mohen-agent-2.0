@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 3,
-      "current_detailed": 3,
+      "batch": 4,
+      "current_detailed": 4,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 246,
-      "cumulative_detailed": 141,
+      "cumulative": 247,
+      "cumulative_detailed": 142,
       "cumulative_inherited": 105,
-      "remaining": 62,
-      "precise_scope_or_calibration": 3,
+      "remaining": 61,
+      "precise_scope_or_calibration": 7,
       "retained": []
     },
     "current_crosswalk": {
@@ -36743,9 +36743,218 @@
           }
         ],
         "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
+      },
+      {
+        "order": 247,
+        "capability_id": "MOH-005",
+        "name": "静音与提示偏好",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json",
+        "source_blob_sha": "9235cf8e6c6f8c7e15b33ce82114ff7335aa3d0b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "ACCOUNT_PREFERENCE_PERSISTENCE_AND_OWNER_ISOLATION_VERIFIED; AUDIO_MUTE_AND_LIVE_PROACTIVE_HINT_CONSUMERS_NOT_CONNECTED; CROSS_DEVICE_AND_IDENTITY_SWITCH_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE_FOR_OWNER_ACCEPTED_PD03_SCOPE",
+            "E_AUDIO_MUTE_PREFERENCE_HAS_NO_CONNECTED_AUDIO_OUTPUT_CONSUMER_IN_REVIEWED_LIVE_PATH",
+            "E_LIVE_PROACTIVE_HINT_GENERATION_IS_DEMO_ONLY_AND_NOT_GATED_IN_LIVE",
+            "E_PROMPT_TYPE_PREFERENCES_ARE_PERSISTED_BUT_NOT_CONSUMED_BY_LIVE_DELIVERY_PATH",
+            "PRODUCTION_ACCOUNT_PREFERENCE_PERSISTENCE_AND_PRINCIPAL_ISOLATION_VERIFIED",
+            "CROSS_DEVICE_AND_ACCOUNT_IDENTITY_SWITCH_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-07"
+          ]
+        },
+        "existing_coverage_refs": [
+          "G6-02-E5",
+          "WP-G6-02",
+          "WP-G4-04",
+          "WP-G4-06"
+        ],
+        "current_code_facts": [
+          "Account preferences use the existing single source personal.account_preferences; explicit saves and restore are versioned, idempotent and append USER_EXPLICIT/USER_RESTORE events. No second preference store or route is required.",
+          "Production aggregate evidence: 2 account_preferences rows and 11 preference_change_events; both tables have RLS self-principal policies. mohen_app_runtime is not superuser/BYPASSRLS; grants are limited to preference SELECT/INSERT/UPDATE and event SELECT/INSERT; anon/authenticated/service_role have no table privileges. No preference content or user identifiers were read.",
+          "Production HTTP artifact verifies anonymous GET/PUT 401, owner override 403, mandatory prompt disable 422, missing/stale expected version 409, idempotent replay/key reuse, explicit saves, restore to a new version, no-change behavior and event sources.",
+          "Existing production Chromium UI artifact verifies save, full reload and restore-to-version display. It is partial: two 401 console errors and timeout waiting for the Personal profile/control tab; not a full journey PASS.",
+          "Host temporary mute/hint overrides are local in root-provider memory and reset on activeSurface change. Explicit Personal save/restore dispatches mohen:account-preferences-changed and Host reloads account preferences.",
+          "No audio playback consumer was found in the reviewed Live Host/Watch path. WatchGallery's playing state controls chapter progression; it does not establish an audio output path. The Host mute flag is not connected to an actual audio output consumer.",
+          "Live hint generation effect returns unless isDemoMode is true. The Live Host path does not generate the corresponding proactive hints; promptTypes is parsed/persisted but is not part of EffectivePreferences or a reviewed Live hint-delivery consumer.",
+          "NotificationCenter uses its own notifications API/repository. Mandatory task/approval/security-governance prompt types are rejected by the preference API and remain outside user-disableable preference categories.",
+          "GlobalNav detects user_id changes and clears notification state, but does not notify Host preference reload. Host preference fetch effect depends on isDemoMode and preferenceReloadToken, not verified Principal identity; an in-place account switch may retain the previous effective Host preference until reload/save. This is source-level risk, not browser-confirmed leakage.",
+          "No same-account multi-device read-after-write or A→B→A in-place identity-switch E2E was obtained."
+        ],
+        "responsibility": {
+          "design": "B3 V1.73 §11.7.12 and Owner-accepted PD-03 define account defaults, workface/session temporary overrides, independent audio/proactive controls, mutable versus mandatory prompt types, explicit save/restore and single Personal Preference source. No new Owner decision is required.",
+          "primary_wp": "WP-G6-02; its formal capability denominator explicitly includes MOH-005 and Personal Preference. WP-G4-04 is supporting Host temporary override/consumer context; WP-G4-06 is supporting notification-delivery context, not a second primary owner.",
+          "subresponsibility": "WP-G6-02 primary ownership is identified, but subresponsibility-level acceptance remains PARTIAL_WITH_FINDINGS; keep the precise consumer wiring and verification tasks in A18."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-005-S6-01",
+            "type": "E_AUDIO_OUTPUT_CONSUMER_NOT_CONNECTED",
+            "problem": "The account audio_muted preference persists and is consumed as a Host state flag, but no actual Live audio output consumer was found in the reviewed Host/Watch path.",
+            "responsibility": "Engineering under primary WP-G6-02; coordinate the existing Host output interface (WP-G4-04 supporting context). Do not invent a new audio subsystem or claim a current audio playback path without evidence.",
+            "acceptance": "Inventory actual Live audio output surfaces. Where an output exists, audio_muted=true suppresses that output and false restores it; if none exists, the UI must not imply an active audio effect. Muting must not suppress visual hints or mandatory notifications."
+          },
+          {
+            "id": "MOH-005-S6-02",
+            "type": "E_LIVE_PROACTIVE_HINT_AND_PROMPT_TYPE_CONSUMERS_NOT_CONNECTED",
+            "problem": "Live Host hint generation is DEMO-only; persisted proactive_hints_enabled and prompt_types are not consumed by a Live proactive-hint generation/delivery path.",
+            "responsibility": "Engineering under primary WP-G6-02; use existing Personal Preference source and eligible evidence/event producers. WP-G4-04 supports Host consumption; WP-G4-06 remains independent notification context.",
+            "acceptance": "Connect Live proactive hint generation/delivery to qualifying evidence/events and gate only mutable prompt types using account preference plus current workface override. Disabled proactive hints must not block user-initiated dialogue/tasks. Mandatory task/approval/security/governance notifications remain independent and deliverable."
+          },
+          {
+            "id": "MOH-005-S6-03",
+            "type": "E_IDENTITY_CHANGE_INVALIDATION_RISK_NOT_BROWSER_CONFIRMED",
+            "problem": "GlobalNav clears notification state on user_id change, while Host preference reload is not keyed to verified Principal identity; source permits stale A preference state to remain after in-place A→B switch.",
+            "responsibility": "Engineering under WP-G6-02 with identity/session dependency WP-G7-02. This is a source-derived risk, not confirmed cross-user data disclosure.",
+            "acceptance": "On verified Principal identity change, invalidate prior Host account preference and temporary override before rendering the new identity; reload from server-derived session Principal. Test A→B→A without full reload; never trust a client-supplied principal id."
+          },
+          {
+            "id": "MOH-005-S6-04",
+            "type": "E5_CROSS_DEVICE_AND_FULL_LIVE_CONSUMER_VERIFICATION",
+            "problem": "Existing production persistence and owner isolation evidence is real, but no same-account two-device read-after-write, stale-version concurrent conflict recovery, full Live hint/audio consumer, or in-place identity-switch browser journey was completed.",
+            "responsibility": "Verification under WP-G6-02 with WP-G7-02 identity/session dependency; existing WP-G6-02 terminal review remains PARTIAL_WITH_FINDINGS.",
+            "acceptance": "Test same-account two-device read-after-write, concurrent stale-version 409/reload recovery, restore to new version, QA/PEER isolation, A→B→A preference invalidation, Live mutable prompt filtering and mandatory notification independence."
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G6-02",
+          "status": "PRIMARY_OWNER_IDENTIFIED_FROM_FORMAL_WP_SCOPE; CURRENT_SUBRESPONSIBILITY_ACCEPTANCE_STILL_NOT_FINAL",
+          "supporting_wps": [
+            "WP-G4-04",
+            "WP-G4-06",
+            "WP-G7-02"
+          ],
+          "evidence": "WP-G6-02 formal capability denominator explicitly includes MOH-005. WP-G4-04 owns Host temporary override integration context; WP-G4-06 owns NotificationCenter delivery context; WP-G7-02 supports identity/session evidence."
+        },
+        "verification_limits": [
+          "No new browser, cross-device, identity-switch or production SQL/HTTP test was run in this Stage-6 pass; existing artifacts are inherited only within their stated scope.",
+          "Production snapshot proves persisted rows/events and Principal isolation, not broad adoption or cross-device UX.",
+          "Existing UI browser run is partial due 401 console errors and Personal tab locator timeout; do not call it full journey PASS.",
+          "No Live audio output consumer was found in the reviewed Host/Watch path; do not extrapolate to unreviewed future media surfaces.",
+          "Identity-switch risk is source-derived, not browser-confirmed leakage.",
+          "No code, schema, migration, RLS/GRANT, production data, Runtime or deployment changed."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "9235cf8e6c6f8c7e15b33ce82114ff7335aa3d0b"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+          },
+          {
+            "name": "hostContext",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "name": "hostState",
+            "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+          },
+          {
+            "name": "hostUI",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "name": "preferences",
+            "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+          },
+          {
+            "name": "preferencesRoute",
+            "blob_sha": "0139c6e8110c0d34c6989839eded69f0ec8c3812"
+          },
+          {
+            "name": "restoreRoute",
+            "blob_sha": "c0535845d033974ef01bd6add110d7256403096b"
+          },
+          {
+            "name": "repository",
+            "blob_sha": "d0c1077f38004738905acfdf75771546b5d770e8"
+          },
+          {
+            "name": "globalNav",
+            "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de"
+          },
+          {
+            "name": "watch",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          },
+          {
+            "name": "notificationRoute",
+            "blob_sha": "659a79f3814ea203fdfd736d00e601f2168470ce"
+          },
+          {
+            "name": "notificationRepo",
+            "blob_sha": "86a57e800305db58e7854ec7d90bfc4b194967b5"
+          },
+          {
+            "name": "migration",
+            "blob_sha": "6ae8305dc2d490994fb8fc36f964ba30575117d2"
+          },
+          {
+            "name": "wpG602",
+            "blob_sha": "8e0688ef77f47d069138ecd99277938e1b10e1ee"
+          },
+          {
+            "name": "wpG602Review",
+            "blob_sha": "b6b40679c3ce82ecc364bf78030d530d99480b3d"
+          },
+          {
+            "name": "wpFinal",
+            "blob_sha": "9b827a15075bfe080c44f5cef61381948b79ebd5"
+          },
+          {
+            "name": "wpSupplement",
+            "blob_sha": "f05b07c7bd37ecd686a33dadb0f360ce72a90ec4"
+          },
+          {
+            "name": "http",
+            "blob_sha": "14bf39fa71985ee75671d64e8b1f96f52940c225"
+          },
+          {
+            "name": "ui",
+            "blob_sha": "09793efd49e055305f31c1909d141c8b0807897b"
+          },
+          {
+            "name": "reload",
+            "blob_sha": "f600255ce017856e55696f5f5f429d226fbdee30"
+          },
+          {
+            "name": "unit",
+            "blob_sha": "a3fa711a04ddb218cd59fb9f1c0c0c60d320a29c"
+          },
+          {
+            "name": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "name": "pd03",
+            "blob_sha": "6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b"
+          },
+          {
+            "name": "apiContract",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "name": "persistence",
+            "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+          },
+          {
+            "name": "productContract",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          }
+        ],
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_ENGINEERING_GAPS_AND_PRIMARY_WP"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第247项MOH-005（已反查246/308，剩余62项）。MOH-004未确认设计/工程缺陷，保留滑杆真实浏览器交互和跨会话尺寸偏好验证限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第248项MOH-007（已反查247/308，剩余61项）。MOH-005主责WP-G6-02已确认，保留音频输出消费者、Live主动提示/提示类型过滤及身份切换失效三项工程差额和跨设备/浏览器验证限制；不重做已验证的偏好持久化/RLS/Principal隔离，不新增第二Preference存储。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第247项MOH-005（已反查246/308，剩余62项）。MOH-004未确认设计/工程缺陷，保留滑杆真实浏览器交互和跨会话尺寸偏好验证限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第248项MOH-007（已反查247/308，剩余61项）。MOH-005主责WP-G6-02已确认，保留音频输出消费者、Live主动提示/提示类型过滤及身份切换失效三项工程差额和跨设备/浏览器验证限制；不重做已验证的偏好持久化/RLS/Principal隔离，不新增第二Preference存储。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }

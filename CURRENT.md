@@ -1,8 +1,8 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-**A16持续审计｜V1.240，§10.6.380。** 能力交付反查246/308（当前详细原件141项、继承历史原段105项），剩余62项；MOH-001工程差额与WP范围错配已登记；MOH-003未确认设计/工程缺陷；MOH-004未确认尺寸控制缺陷，保留滑杆浏览器交互与跨会话偏好未验证。A16未准出，产品原状态不变。下一唯一执行项：阶段6第247项MOH-005；随后继续历史45、U07/API及旅程交叉核对和最终全文/main回读；不重复运行未整改产品。
+**A16持续审计｜V1.241，§10.6.381。** 能力交付反查247/308（当前详细原件142项、继承历史原段105项），剩余61项；MOH-005偏好持久化与Principal隔离已验证，确认Live音频消费者及Live主动提示/提示类型过滤工程缺口，身份切换和跨设备验证限制保留，主责WP-G6-02。A16未准出，产品原状态不变。下一唯一执行项：阶段6第248项MOH-007；随后继续历史45、U07/API及旅程交叉核对和最终全文/main回读；不重复运行未整改产品。
 
-- [唯一综合审计报告V1.240](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)
+- [唯一综合审计报告V1.241](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)
 - [唯一审计状态和续接入口](tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md)
 - 下列STC-06及A16历史断点仅保留证据，不构成现行授权。
 
@@ -10,7 +10,7 @@
 
 ## 当前断点
 
-**A16当前审计断点（2026-12-27；核验起点main 3e3347a7cbf790efc0d41865d5bffe38b3dedf8b）：** 唯一综合报告V1.240 §10.6.380。阶段6能力交付反查246/308，剩余62项；MOH-001工程差额已确认、WP范围错配待校准；MOH-003未确认面板形态缺陷；MOH-004未确认尺寸控制缺陷，保留滑杆交互浏览器验收及跨会话偏好未验证。下一项唯一能力断点：**MOH-005**。独立交付证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/cross-group-root-cause-dedup-review-20261226.json` 的 `stage6_handoff_capability_MOH`。A16只读审计不修改产品、不重复运行未整改旅程，不提前A17/A18/Batch-20。
+**A16当前审计断点（2026-12-27；核验起点main d18a20c065638948741821d2e23bbb325c9bb3ce）：** 唯一综合报告V1.241 §10.6.381。阶段6能力交付反查247/308，剩余61项；MOH-001工程差额与WP范围错配保留；MOH-003/004未确认设计或工程缺陷、浏览器验收限制保留；MOH-005偏好持久化与Principal隔离已验证，Live音频消费者及Live主动提示过滤为确认工程缺口，主责WP-G6-02，身份切换/跨设备验证未完成。下一项唯一能力断点：**MOH-007**。独立交付证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/cross-group-root-cause-dedup-review-20261226.json` 的 `stage6_handoff_capability_MOH`。A16只读审计不修改产品、不重复运行未整改旅程，不提前A17/A18/Batch-20。
 
 **A16历史审计断点（2026-12-25；main HEAD核验起点 `6d495cb2727745118e2723e008cd6cd25ef82a75`）：** 唯一综合报告V1.80 §10.6.106。308项能力根因裁定139/308（130项详细裁定、9项历史叙述待补、169项待裁定）；40项Mapping首轮子责任核验40/40、最终PASS 0/40；40个WP独立状态复核未完成。HOM-011确认HOME Live源端与EXP目标对象重核/ContextEnvelope未汇合；WP-G4-03仅拥有源端，目标端WP责任待最终追溯。下一项唯一能力断点：**HOM-016**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。A16只读审计不绕过G5或制造Live对象；继续按308母表顺序执行。
 

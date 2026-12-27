@@ -3085,3 +3085,13 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - WP-G4-04正式范围未列MOH-004；无确认整改任务，不强行分配WP。保留浏览器验收与跨会话尺寸偏好限制。
 - 交付状态：REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS；能力反查累计246/308，详细原件141、继承105，剩余62；下一项MOH-005。
 - 本轮未运行浏览器/E2E/HTTP/SQL/生产查询；未修改代码、CSS、偏好存储、设计合同、数据、权限、部署或STC-06施工。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-005静音与提示偏好交付反查（2026-12-27）
+
+- 起始main HEAD：d18a20c065638948741821d2e23bbb325c9bb3ce。
+- MOH-005原根因证据Blob：9235cf8e6c6f8c7e15b33ce82114ff7335aa3d0b；308×40交叉表Blob：deb5986cb9b3261de26cc428e29bd8bfa92b9759；WP-G6-02正式范围报告Blob：8e0688ef77f47d069138ecd99277938e1b10e1ee；WP-G6-02独立复核Blob：b6b40679c3ce82ecc364bf78030d530d99480b3d；WP终核Blob：9b827a15075bfe080c44f5cef61381948b79ebd5。
+- 当前main代码Blob：Host Provider 1e2c63c077afd696c0e83ddf566be2450e13d4fa；Host state 048c167eeab815a7aea884a4a2d3e48ce0caea3e；Preference模型 30e11039f1ca559f53049ef5efd67217556b3bf0；保存API 0139c6e8110c0d34c6989839eded69f0ec8c3812；恢复API c0535845d033974ef01bd6add110d7256403096b；Repository d0c1077f38004738905acfdf75771546b5d770e8；GlobalNav 60ac2fd01d959e31cb43dca2016a7e139c1ac7de；WATCH 6fde5833854fdfbcc06014b9fc87b286de100e0c；Notification API/Repository 659a79f3814ea203fdfd736d00e601f2168470ce / 86a57e800305db58e7854ec7d90bfc4b194967b5；Migration 6ae8305dc2d490994fb8fc36f964ba30575117d2。
+- 生产证据：HTTP 14bf39fa71985ee75671d64e8b1f96f52940c225；UI 09793efd49e055305f31c1909d141c8b0807897b；UI reload f600255ce017856e55696f5f5f429d226fbdee30。既有生产聚合2条account_preferences、11条preference_change_events；RLS本人策略与mohen_app_runtime最小权限已证。HTTP保存/恢复/幂等/版本冲突/Owner覆盖/mandatory禁用保护已证。UI浏览器回执部分完成，存在401 console errors及Personal Tab locator timeout，不升完整旅程PASS。
+- 新确认：Live Host无音频输出消费者；Live主动提示生成Effect仅DEM0运行，promptTypes未接入Live提示过滤；GlobalNav虽检测身份变化并清通知，但Host偏好读取不依赖Principal变化，保留A→B切换源码风险（未证实泄露）。NotificationCenter独立路径，mandatory通知不得受普通偏好屏蔽。
+- 主责WP-G6-02正式能力分母包含MOH-005；WP-G4-04/G4-06为支持上下文，WP-G7-02支持身份/Session依赖。A18直接承接Live音频消费者、Live提示生产/过滤、身份切换失效和跨设备验证；不重做Preference存储/RLS/GRANT，不建第二Store。
+- 交付状态：REVIEWED_WITH_CONFIRMED_ENGINEERING_GAPS_AND_PRIMARY_WP；能力反查累计247/308，详细原件142、继承105，剩余61；下一项MOH-007。
+- 本轮未运行新浏览器/跨设备/身份切换/生产SQL/HTTP；未修改代码、Schema、Migration、RLS/GRANT、生产数据、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
