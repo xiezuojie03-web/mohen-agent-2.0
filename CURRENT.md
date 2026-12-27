@@ -1,8 +1,8 @@
 # CURRENT｜墨痕 2.0 当前工程状态
 
-**A16持续审计｜V1.246，§10.6.386。** 能力交付反查252/308（当前详细原件147项、继承历史原段105项），剩余56项；MOH-009确认焦点对象TypedRef/Revision/来源证据在Live Host→M5链路丢失，Brief/Task snapshot不持久化，E1/E3成立；与MOH-006共用一条Envelope整改链，唯一主责WP未证。A16未准出，产品原状态不变。下一唯一执行项：阶段6第253项MOH-011；随后继续历史45、U07/API及旅程交叉核对和最终全文/main回读；不重复运行未整改产品。
+**A16持续审计｜V1.247，§10.6.387。** 能力交付反查252/308（当前详细原件147项、继承历史原段105项），剩余56项。WP主责归属已按当前308母表§10.3.1及WP-G4-04终核§10.6.378纠偏：MOH-001/002/003/004/006/007/008/009主责WP-G4-04，MOH-005主责WP-G6-02；旧Stage2窄范围文件不再作为当前主责依据。下一唯一执行项：阶段6第253项MOH-010（先做历史叙述裁定交付反查），随后MOH-011。A16未准出，产品原状态不变。
 
-- [唯一综合审计报告V1.246](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)
+- [唯一综合审计报告V1.247](tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md)
 - [唯一审计状态和续接入口](tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md)
 - 下列STC-06及A16历史断点仅保留证据，不构成现行授权。
 
@@ -10,7 +10,7 @@
 
 ## 当前断点
 
-**A16当前审计断点（2026-12-27；核验起点main 2e5f69b39b1364ac47b36c5e9cabe58afaeb1e57）：** 唯一综合报告V1.246 §10.6.386。阶段6能力交付反查252/308，剩余56项；MOH-001工程差额与WP范围错配保留；MOH-003/004未确认设计/工程缺陷；MOH-005确认Live音频/主动提示消费者缺口，主责WP-G6-02；MOH-007确认PD-04设计转译D2/D3及ContextSummary投影E3缺口，Live Runtime HOLD，WP范围待校准；MOH-002确认PD-07会话/消息生命周期D2/D3缺口，主责WP未证；MOH-006确认Host→M5 Envelope丢失、Brief/Task上下文缺失E1/E3，关系注记与crosswalk不一致；MOH-008未确认新缺陷，E5未验证；MOH-009确认焦点对象引用/Revision/来源证据丢失E1/E3，与MOH-006共因。下一项唯一能力断点：**MOH-011**。独立交付证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/cross-group-root-cause-dedup-review-20261226.json` 的 `stage6_handoff_capability_MOH`。A16只读审计不修改产品，不提前A17/A18/Batch-20。
+**A16当前审计断点（2026-12-27；核验起点main 675c85005541a73ee3621a3f8a4be8aba73b7ea7）：** 唯一综合报告V1.247 §10.6.387。阶段6能力交付反查252/308，剩余56项。WP主责已纠偏：MOH-001/002/003/004/006/007/008/009主责WP-G4-04；MOH-005主责WP-G6-02。下一项唯一能力断点：**MOH-010（order 253）**，已有历史根因叙述但尚未完成阶段6交付反查；随后MOH-011。A16只读审计不修改产品，不提前A17/A18/Batch-20。
 
 **A16历史审计断点（2026-12-25；main HEAD核验起点 `6d495cb2727745118e2723e008cd6cd25ef82a75`）：** 唯一综合报告V1.80 §10.6.106。308项能力根因裁定139/308（130项详细裁定、9项历史叙述待补、169项待裁定）；40项Mapping首轮子责任核验40/40、最终PASS 0/40；40个WP独立状态复核未完成。HOM-011确认HOME Live源端与EXP目标对象重核/ContextEnvelope未汇合；WP-G4-03仅拥有源端，目标端WP责任待最终追溯。下一项唯一能力断点：**HOM-016**。独立证据：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json`；逐ID底表：`tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json`。A16只读审计不绕过G5或制造Live对象；继续按308母表顺序执行。
 

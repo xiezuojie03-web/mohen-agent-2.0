@@ -36415,11 +36415,12 @@
           }
         ],
         "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED; SUBRESPONSIBILITY_DETAIL_REMAINS_PARTIAL",
           "candidate_wps": [
             "WP-G4-04"
           ],
-          "status": "PARTIAL_NOT_CURRENTLY_RECONCILED",
-          "evidence": "G4 range report and WP-G4-04 report scope only GL-003/GL-017/XWK-012. G-04 final review calls it shared Host main WP, while G04-SR01/SR03 link MOH-001 but WP traceability remains partial. Candidate only, not confirmed unique primary WP."
+          "evidence": "308母表§10.3.1 row MOH-001 explicitly assigns WP-G4-04 / 04; current WP-G4-04 terminal review §10.6.378 lists MOH-001 in its 25 main-core capabilities. Mapping-reference uncertainty is separate from primary WP assignment."
         },
         "verification_limits": [
           "Static current-main inspection only; no browser/E2E/HTTP/production re-run.",
@@ -36489,7 +36490,7 @@
             "blob_sha": "fc6c8e164617ed26031300fd17ae5593b0c3e56c"
           }
         ],
-        "handoff_status": "REVIEWED_WITH_RETAINED_WP_SCOPE_MISMATCH"
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_ENGINEERING_GAP_AND_PRIMARY_WP_G4_04; SUBRESPONSIBILITY_PARTIAL"
       },
       {
         "order": 245,
@@ -36545,11 +36546,12 @@
           }
         ],
         "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED",
           "candidate_wps": [
             "WP-G4-04"
           ],
-          "status": "NOT_VERIFIED_NO_CONFIRMED_REMEDIATION",
-          "evidence": "MOH-003 maps directly to G-04; G04-SR03 covers panel presentation but the formal WP-G4-04 scope lists GL-003/GL-017/XWK-012 and excludes MOH-003. Since no implementation remediation is confirmed, do not force a unique WP assignment."
+          "evidence": "308母表§10.3.1 row MOH-003 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-003 in 25 main-core capabilities."
         },
         "verification_limits": [
           "No browser execution logs or current production browser re-run were performed in this Stage-6 pass.",
@@ -36623,7 +36625,7 @@
             "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
           }
         ],
-        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
+        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP; PRIMARY_WP_G4_04; E5_LIMIT"
       },
       {
         "order": 246,
@@ -36676,11 +36678,12 @@
           }
         ],
         "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED",
           "candidate_wps": [
             "WP-G4-04"
           ],
-          "status": "NOT_VERIFIED_NO_CONFIRMED_REMEDIATION",
-          "evidence": "MOH-004 direct G-04, contextual G-06. G04-SR03 references the presentation/size surface; WP-G4-04 formal scope does not list MOH-004. No confirmed remediation exists, so no unique WP is forced."
+          "evidence": "308母表§10.3.1 row MOH-004 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-004 in 25 main-core capabilities."
         },
         "verification_limits": [
           "No browser execution or production re-run in this Stage-6 pass.",
@@ -36742,7 +36745,7 @@
             "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
           }
         ],
-        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
+        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP; PRIMARY_WP_G4_04; E5_LIMIT"
       },
       {
         "order": 247,
@@ -37023,11 +37026,12 @@
           }
         ],
         "wp_traceability": {
-          "candidate_primary_wps": [
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED; G05_SUPPORTING_RESPONSIBILITY",
+          "candidate_wps": [
             "WP-G4-04"
           ],
-          "status": "PRIMARY_WP_NOT_CONFIRMED_SCOPE_MISMATCH",
-          "evidence": "MOH-007 root-cause adjudication names WP-G4-04; however WP-G4-04 formal scope is GL-003/GL-017/XWK-012 only. G-05 subresponsibility audit explicitly states G-05 is cross-cutting across multiple WPs and no single WP can represent G-05 overall. Treat WP-G4-04 as Host UI candidate only; resolve exact MOH-007/G05-SR mapping in A17/A18."
+          "evidence": "308母表§10.3.1 row MOH-007 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-007 in 25 main-core capabilities. G-05/M5-02 are supporting direct/context relationships, not a reason to remove the main WP."
         },
         "verification_limits": [
           "No browser, Live Agent Runtime, HTTP, production SQL or mutation was executed in this Stage-6 pass.",
@@ -37113,7 +37117,7 @@
             "blob_sha": "9f1763782f98d2e723fd054a86a118897cfabcd4"
           }
         ],
-        "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_AND_E3_GAPS; LIVE_RUNTIME_HOLD; PRIMARY_WP_SCOPE_UNRESOLVED"
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_AND_E3_GAPS; PRIMARY_WP_G4_04; LIVE_RUNTIME_HOLD"
       },
       {
         "order": 249,
@@ -37184,16 +37188,12 @@
           }
         ],
         "wp_traceability": {
-          "primary_wp": "NOT_VERIFIED",
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED; CONVERSATION_LIFECYCLE_SUBRESPONSIBILITY_REQUIRES_DETAIL",
           "candidate_wps": [
             "WP-G4-04"
           ],
-          "supporting_mappings": [
-            "G-05",
-            "M5-02"
-          ],
-          "status": "NO_FORMAL_WP_DENOMINATOR_FOR_MOH-002",
-          "evidence": "MOH-002 direct mapping is G-04, but WP-G4-04 formal denominator is GL-003/GL-017/XWK-012 and excludes MOH-002. G-05 and M5-02 are contextual dependencies, not proof of primary ownership. Do not force a WP assignment."
+          "evidence": "308母表§10.3.1 row MOH-002 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-002 in 25 main-core capabilities. Missing Mapping ID reference does not erase formal main-WP assignment."
         },
         "verification_limits": [
           "No conversation title/message body was read from production; only schema, RLS/policy, privileges and aggregate NULL-owner counts were inherited from existing evidence.",
@@ -37295,7 +37295,7 @@
             "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
           }
         ],
-        "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_GAPS_AND_PRIMARY_WP_UNRESOLVED"
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_D2_D3_GAPS_AND_PRIMARY_WP_G4_04"
       },
       {
         "order": 250,
@@ -37371,15 +37371,12 @@
           }
         ],
         "wp_traceability": {
-          "primary_wp": "NOT_VERIFIED",
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED; MAPPING_CONTEXT_SET_RECONCILIATION_REMAINS",
           "candidate_wps": [
-            "WP-G4-04",
-            "WP-G1-03",
-            "WP-G1-04",
-            "WP-G7-02/03"
+            "WP-G4-04"
           ],
-          "status": "NO_UNIQUE_PRIMARY_WP_PROVEN",
-          "evidence": "G-05 is direct and cross-cutting; its subresponsibility audit identifies multiple candidate WPs and states no single WP represents G-05 overall. MOH-006 root-cause JSON lists G-04 as support, but the current 308 ledger/crosswalk does not; M5-02 is contextual Agent dependency, not a primary WP."
+          "evidence": "308母表§10.3.1 row MOH-006 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-006 in 25 main-core capabilities. Direct G-05 and context/dependency references remain separate from main WP. The narrower crosswalk JSON omits some context labels shown in the 308 mother row; reconcile relation sets without changing the confirmed main WP."
         },
         "verification_limits": [
           "No browser/E2E/production SQL/HTTP was run in this Stage-6 pass.",
@@ -37457,7 +37454,7 @@
             "blob_sha": "70b4769d63f77af03463054b84b63de7a88a1efd"
           }
         ],
-        "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_AND_MAPPING_WP_RECONCILIATION; E5_NOT_VERIFIED"
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS; PRIMARY_WP_G4_04; MAPPING_CONTEXT_SET_RECONCILIATION; E5_NOT_VERIFIED"
       },
       {
         "order": 251,
@@ -37507,12 +37504,12 @@
           }
         ],
         "wp_traceability": {
-          "primary_wp": "NOT_VERIFIED",
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED; E5_LIMIT_REMAINS",
           "candidate_wps": [
             "WP-G4-04"
           ],
-          "status": "NO_SINGLE_FORMAL_WP_PROVEN",
-          "evidence": "G-04 directly owns unique Host and six Adapters; C-06/G-05 are contextual contracts. Existing WP-G4-04 is a candidate, but 40WP longitudinal coverage has not established a single primary for the full six-workface Adapter journey."
+          "evidence": "308母表§10.3.1 row MOH-008 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-008 in 25 main-core capabilities."
         },
         "verification_limits": [
           "No real browser/CI run in this Stage-6 pass; source-level consistency only.",
@@ -37586,7 +37583,7 @@
             "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
           }
         ],
-        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_E5_BROWSER_LIMIT_AND_MOH001_INHERITANCE"
+        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP; PRIMARY_WP_G4_04; E5_LIMIT; MOH001_INHERITANCE"
       },
       {
         "order": 252,
@@ -37655,16 +37652,12 @@
           "deduplication": "One Host→M5 engineering repair chain; separate capability-level acceptance evidence. Do not create duplicate second task or Envelope store."
         },
         "wp_traceability": {
-          "primary_wp": "NOT_VERIFIED",
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_G4_04_CONFIRMED; G05/X02/S03_SUPPORTING_RELATIONSHIPS",
           "candidate_wps": [
             "WP-G4-04"
           ],
-          "supporting_mappings": [
-            "X-02",
-            "S-03"
-          ],
-          "status": "NO_UNIQUE_PRIMARY_WP_PROVEN",
-          "evidence": "G-05 is direct; X-02 and S-03 are contextual dependencies. Current 40WP denominator does not prove one WP owns six-workface focus identity, server revalidation and M5 persistence end-to-end. WP-G4-04 is a Host candidate; M5-02/STC-03-G1 is Runtime dependency."
+          "evidence": "308母表§10.3.1 row MOH-009 assigns WP-G4-04 / 04; terminal review §10.6.378 includes MOH-009 in 25 main-core capabilities. Direct G-05 and X-02/S-03 dependencies do not negate the formal main WP."
         },
         "verification_limits": [
           "No browser/CI/production query was run; historical production search was already exhausted and is not repeated.",
@@ -37672,10 +37665,38 @@
           "No code, API, Schema, Migration, RLS/GRANT, production data, Runtime or deployment changed.",
           "MOH-006 shared Envelope transport/root cause is not duplicated; only focus-specific object identity/Revision/source evidence is handed off."
         ],
-        "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006_AND_E5_NOT_VERIFIED"
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006; PRIMARY_WP_G4_04; E5_NOT_VERIFIED"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第253项MOH-011（已反查252/308，剩余56项）。MOH-009确认焦点对象TypedRef/Revision/来源证据在Live Host→M5链路丢失，Brief/Task snapshot不持久化，E1/E3成立；与MOH-006共用一条Envelope接线整改，不重复建任务；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：按正式母表顺序先完成第253项MOH-010（历史叙述裁定已存在，但尚未形成阶段6交付反查）；其后第254项MOH-011。能力已反查252/308，剩余56项。WP-G4-04主责归属已按当前308母表§10.3.1与WP终核§10.6.378校正，不再沿用旧Stage2窄范围。",
+    "wp_scope_reconciliation": {
+      "date": "2026-12-27",
+      "source_report_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+      "source_report_blob_sha": "fb23ac93363dea0b09fa634535a7f086d0d63c1a",
+      "authoritative_locations": [
+        "§10.3.1 lines 1031-1053: formal 308 capability main-WP assignments",
+        "§10.6.378 line 9120: current WP-G4-04 terminal review main-core denominator (25 capabilities)"
+      ],
+      "confirmed_primary_wp": "WP-G4-04",
+      "confirmed_capabilities": [
+        "MOH-001",
+        "MOH-002",
+        "MOH-003",
+        "MOH-004",
+        "MOH-006",
+        "MOH-007",
+        "MOH-008",
+        "MOH-009",
+        "MOH-010",
+        "MOH-011"
+      ],
+      "correction": "Earlier Stage-6 records incorrectly treated the 2026-12-20 Stage-2 WP-G4-04 report's narrower scope GL-003/GL-017/XWK-012 as the current formal WP denominator. The current 308 mother table §10.3.1 and WP-G4-04 terminal review §10.6.378 explicitly assign/list the MOH capabilities above under WP-G4-04. Those are the current controlling sources. Main-WP assignment is distinct from direct Mapping edge or subresponsibility completeness; an unverified Mapping ID does not erase a confirmed main WP assignment. Earlier stage6 claims that WP-G4-04 excluded these capabilities or that their primary WP was unverified are withdrawn and corrected.",
+      "historical_narrow_scope_source": {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+        "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93",
+        "treatment": "historical stage-2 scope snapshot; superseded for current WP denominator by the 308 main-WP table and WP-G4-04 terminal review"
+      }
+    }
   },
-  "next": "阶段6：能力交付反查继续正式母表第253项MOH-011（已反查252/308，剩余56项）。MOH-009确认焦点对象TypedRef/Revision/来源证据在Live Host→M5链路丢失，Brief/Task snapshot不持久化，E1/E3成立；与MOH-006共用一条Envelope接线整改，不重复建任务；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：按正式母表顺序先完成第253项MOH-010（历史叙述裁定已存在，但尚未形成阶段6交付反查）；其后第254项MOH-011。能力已反查252/308，剩余56项。WP-G4-04主责归属已按当前308母表§10.3.1与WP终核§10.6.378校正，不再沿用旧Stage2窄范围。"
 }

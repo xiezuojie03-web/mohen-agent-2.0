@@ -3143,3 +3143,11 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 与MOH-006共因去重：MOH-006为全局ContextEnvelope/服务器重验；MOH-009为焦点对象身份/Revision/来源证据绑定；共用一个Host→M5修复链，分别保留能力验收，不重复建立任务。唯一主责WP未证；G-05直接、X-02/S-03依赖。
 - 交付状态：REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006_AND_E5_NOT_VERIFIED；能力反查累计252/308，详细原件147、继承105，剩余56；下一项MOH-011。
 - 本轮未运行浏览器/CI/生产查询，未修改代码、API、Schema、Migration、RLS/GRANT、数据、权限、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜WP-G4-04正式主责归属统一纠偏（2026-12-27）
+
+- 核验起点main HEAD：675c85005541a73ee3621a3f8a4be8aba73b7ea7；当前综合报告Blob：fb23ac93363dea0b09fa634535a7f086d0d63c1a。
+- 依据当前§10.3.1正式308能力母表行1031—1053及§10.6.378 WP-G4-04终结性复核主核25项，确认MOH-001/002/003/004/006/007/008/009/010/011的主责WP均为WP-G4-04；MOH-005为WP-G6-02。
+- 纠正前序Stage-6误用2026-12-20 WP-G4-04阶段二窄范围报告（仅GL-003/GL-017/XWK-012）作为当前正式分母，错误得出多个MOH能力主责WP未证。该历史报告不再覆盖当前308母表与WP终核。
+- 已更新cross-group-root-cause-dedup-review.json中MOH-001/002/003/004/006/007/008/009的wp_traceability与handoff_status。主责WP与Mapping直接边、上下文依赖、子责任完整度分开判断；不改变根因或产品PASS状态。
+- 正式母表顺序校验：MOH-010为order253，虽有历史叙述裁定但尚未做阶段6交付反查；MOH-011为order254。纠正此前MOH-009后“下一项MOH-011”的错误指针，下一项改为MOH-010。
+- 本次仅修正审计交付与WP归属记录，不修改产品设计/代码/数据/权限/部署，不启动施工。
