@@ -21,7 +21,7 @@
 
 - **A16终结性审计专项（A16-OWNER-20261227-EXIT-01）**：读取[唯一审计入口](CURRENT_PRODUCT_GAP_AUDIT.md)及其链接的唯一综合报告§10.6.18 V2.1（执行计划与标准）、§10.6.360（2026-12-27 Owner裁决）。适用A16断点恢复、审计准出和A17交接；与STC-06施工及产品验收门分离，旧审计断点不构成授权。
 - **A17终结性审计独立技术复核**：综合报告§11 V1.263正式技术复核准出；后续仅具体重大反例定点返审。
-- **A18施工级设计补齐与一次性交付（当前专项）**：读取唯一审计入口、综合报告§12（V1.273任务定义/设计增量与断点）及§11.7准出输入。SAD `specs/SYSTEM_RUNTIME_ARCHITECTURE.md` V2.0及W1b SECURITY §12.1.1/12.2.1/14.4.1、API/PERSISTENCE、B3 V1.82及W2a AGENT_PRO KAD6.2、Protocol §11.8.4、KALC §21及W2b1 AGENT_PRO KAD6.3、P5契约§9.6—9.7及W2b2 B3 §11.5.11.3.2、H1/H2/H3 §5、KALC §22及W3a AGENT §9/EXPERIENCE §11/API §14及W3b Admin技术V1.7 §9.7—9.9/API §15、W4a WATCH技术V1.2 §10/API §16/Persistence §6.5.6/B3 §11.8.9及W4b Personal V1.2 §9/SECURITY §12.2.2/L5_L8 §6/API §17/Persistence §6.5.7/B3 §11.7.13.1、W5a HOME V1.2 §10/EXP V1.3 §10/API §18/Persistence §6.5.8/Experience §11.3为适用权威；不改PLAN施工门、不实施产品或生产。
+- **A18施工级设计补齐与一次性交付（当前专项）**：读取唯一审计入口、综合报告§12（V1.274任务定义/设计增量与断点）及§11.7准出输入。SAD `specs/SYSTEM_RUNTIME_ARCHITECTURE.md` V2.0及W1b SECURITY §12.1.1/12.2.1/14.4.1、API/PERSISTENCE、B3 V1.83及W2a AGENT_PRO KAD6.2、Protocol §11.8.4、KALC §21及W2b1 AGENT_PRO KAD6.3、P5契约§9.6—9.7及W2b2 B3 §11.5.11.3.2、H1/H2/H3 §5、KALC §22及W3a AGENT §9/EXPERIENCE §11/API §14及W3b Admin技术V1.7 §9.7—9.9/API §15、W4a WATCH技术V1.2 §10/API §16/Persistence §6.5.6/B3 §11.8.9及W4b Personal V1.2 §9/SECURITY §12.2.2/L5_L8 §6/API §17/Persistence §6.5.7/B3 §11.7.13.1、W5a HOME V1.2 §10/EXP V1.3 §10/API §18/Persistence §6.5.8/Experience §11.3、W5b 全局底座V1.3 §10/B3 G06/18.6及Batch20现行统一验收索引为适用权威；不改PLAN施工门、不实施产品或生产。
 
 - **能力状态权威快照：根目录 `CAPABILITY_STATUS.md`**。记录墨痕当前已具备/已验证的能力、已决策不再提交Owner的事项、当前真实技术缺口与Owner保留权范围。任何"是否具备/是否已解决/是否提交Owner"判断的第一入口；执行方先读它，再读progress和历史HOLD清单，禁止把已验证能力或已决策事项重复提出。
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.30。
@@ -29,7 +29,7 @@
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.5（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
 - 唯一308项策略表：`tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv`。
-- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.82；PD-02/03/08决策继承已整合至§11.7.12—§11.7.13；第三阶段原始技术核验的B3证据基线V1.69保留为历史核验时点，不改写为V1.71核验）。
+- 唯一B3设计依据：`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`（当前正文V1.83；PD-02/03/08决策继承已整合至§11.7.12—§11.7.13；第三阶段原始技术核验的B3证据基线V1.69保留为历史核验时点，不改写为V1.71核验）。
 - 唯一身份/权限/审批语义依据：`specs/SECURITY_ACCESS_CONTRACT.md` §12、§14，审批链去重唯一规则为§14.3.1；API派生表达为`specs/API_TOOL_CONTRACT.md` §10.5.1；Admin派生表达为`tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md`（当前正文V1.5）。
 - H1/H2/H3与I组件专业方法细则：`specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md`；上位为MHKA-02 §3/§8/§10及MHKA-04 §6。该合同是现行设计/专业方法依据，不代表工程实现或运行验收通过。
 - 2026-12-20审批链去重定点核查证据：`tasks/results/MAB/MAB_Owner审批链去重规则定点核查与工程表达差异审查报告_20261220_V1.0.md`；该报告是核查证据，不替代上述规范性合同。
@@ -156,7 +156,7 @@
 
 ## 7. Owner既有产品决策现行约束入口（2026-12-21）
 
-- **现行设计正文：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` V1.82 §11.7.12 MOH-005、§11.7.13 PER-022/PER-023。PD-02、PD-03、PD-08均为OWNER_ACCEPTED；不得再从旧WP-G6报告的提案/待决状态恢复Owner待决。
+- **现行设计正文：** `tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md` V1.83 §11.7.12 MOH-005、§11.7.13 PER-022/PER-023。PD-02、PD-03、PD-08均为OWNER_ACCEPTED；不得再从旧WP-G6报告的提案/待决状态恢复Owner待决。
 - **安全授权唯一语义：** `specs/SECURITY_ACCESS_CONTRACT.md` §12.2 PersonalDataGrant。默认DENY、Principal/Grantee/Data Scope/Purpose/Allowed Actions/期限、撤权和审计均以此为约束；B3/API/Persistence只引用或承载，不重复定义授权状态机。
 - **接口约束：** `specs/API_TOOL_CONTRACT.md` §10.1，包含Preference及用户本人导出/删除的逻辑操作要求；条款不表示对应API/Job已实现。
 - **持久化约束：** `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` §6.1、§6.5，约束Preference真源、个人数据生命周期、临时导出副本、删除关系与备份/审计状态；不预设新表或Migration。

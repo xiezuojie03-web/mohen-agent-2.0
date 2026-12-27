@@ -47,3 +47,26 @@ STC-06 按 PLAN §3.4、B3 “18.6 STC-06最终集成准出”及“7.3 最低�
 | R-13 | 02、03 及真实旅程 | 持久环境、HTTP、浏览器、Agent、Provider、CI 各自有证据 |
 
 在既有回执逐项关联环境、提交、角色、对象版本、预期与实测、事件或审计凭证、失败恢复、限制及责任。浏览器记录 URL、部署 ID、视口与实际结果。未跑 NOT_RUN，缺证 NOT_VERIFIED，未接通 NOT_CONNECTED，延期 DEFER。不得以 Demo、单端成功或部署 READY 抵销缺项。实施、集成、真实验证、专业签发和 Owner 签收分开。对照8条连接、13项回归、40项Mapping及R4逐项判定，C-07/08不重复计数。每项限制注明是否阻断、条款、责任和复验入口。适用必验项缺实现、有效正反例、专业签发或真实证据，均为未准出，继续原卡施工或补验。仅在满足PLAN §3.4与B3 §18.6后提交签收，Owner实际签收后才关闭阶段 C。
+
+## A18定点增量后的统一验收索引（W5b，设计约束；未提前启动20）
+
+原308能力、40 WP、40 Mapping、8连接、13回归、五准出条件、R4覆盖仍为唯一正式分母；新增设计是原责任增量。2026-12-24 `STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261224.json` 是历史实测/差额快照，保留原source SHA与状态不改成当前PASS。实际整改须在原Batch按当前现行依据、定点回归签出，才能进入20合验。
+
+**现有索引的唯一联查（不复制152或85行）：**
+
+|输入|稳定键/用途|核销规则|
+|---|---|---|
+| `specs/requirements/u07-action-contracts.csv`（152条） | action_id（HOME 22、Studio 45、WATCH 21、EXP 31、Admin 33；42本地/router、110关联API） | 旧五面目标与source handler并非现行UI；以A16逐行实际证据及现行体验为准；Personal另按当前P01—P03及全部相关能力、真实服务/权限，不能因旧表0行免验或凭空新增U07 ID。 |
+| `specs/requirements/api-route-contracts.csv`（85个） | api_id、method/route、实际源、原POS/NEG/AUTH及明确K3 delta | 保留真实成功wire，特定明确设计delta才变更；API044 GET缺method的旧义务及A17 API064/079/X02定点裁定依现行权威；无源/分类延期不得假通过。 |
+| `A16_STAGE2_ROOT_CAUSE_EVIDENCE/ordinary-user-journey-continuity-and-exit-review-20261227.json` 的 stage6_api_handoff.records、stage6_action_handoff.records、stage17_R1_source_first_review | 与原两CSV键一一相等；source_path/source evidence、candidate_mapping_scope/current_mapping_scope、current_gap_or_scope、unique_existing_handoff、API obligations、具体接受条件 | 原局部正证按对象/修订/环境/角色/适用动作继承，不把历史静态、假定候选、响应或旧Demo算产品PASS。逐项POS/NEG/AUTH及需要的持久化/恢复/撤权证据回主卡。 |
+| `cross-group-root-cause-dedup-review-20261226.json` 的 stage6_final_trace_coverage.records、stage17_R3_handoff_counterreview.wp_batch_map | 308 ID、母表主WP/Batch及364直接/426依赖边、40包唯一主核；原分类和19弱关系保留 | 先主核后依赖引用；未证明直接边不得硬造。验收在原卡回执，W6只整理现行施工依据，不改变顺序和实际准入。 |
+| 原Batch-20历史矩阵及B3 §18.6 | 40 Mapping、8连接、13回归、5总条件、R4 | 实际关联的原Batch都达到准出后按同一新Project/Root/WorkRevision和真实身份补缺证，不重跑不受影响的已验范围。 |
+
+**联查的实际结构校验（本轮只读）：** 原API CSV 85唯一ID与A16记录85唯一ID无缺无多；原U07 CSV 152唯一ID与A16记录152唯一ID无缺无多；这只证明验收索引覆盖，不是测试执行或验收。对每个适用ID在原任务回执记录（id/WP/Batch、实际源码及当前SHA、产品行为/权限门、正向/异常/授权负例、环境/账号/角色、object/ref@revision、端点请求/状态/真实持久化或无副作用、receipt与预期、实际测试entry/test case ID及结果、旧可继承证据和未验原因、解除条件），相同业务效果主卡核销一次，配合卡引用。若旧动作已被现行设计明确替代，以旧ID保留并指向真实行为/原因；HOLD/DEFER/未准入用原依据标明，并在必验缺失时阻断，不删除/不冒PASS。
+
+**三层运行证据不互换：** 
+- `.github/workflows/ci.yml` 现行typecheck、--list解析Playwright、unit、production boundary、traceability、build及静态auth；主CI绿色仅对应这些，当前明确无DB/Chromium执行。仅验证规格语法/注册、静态安全和构建，不算真实U07/API运行。
+- `.github/workflows/mab-m1-isolated-http.yml` 现行PG17隔离实例标识、Chromium及 `pnpm test:mab:http`，paths仅触发列明的受影响围栏；该workflow是真实合成身份隔离HTTP/浏览器而非生产，存储/Provider缺配置如实SKIP/HOLD。工程阶段沿现有同一测试入口补实际受影响测试、扩大已有触发范围至A18实际改动文件及测试/依赖（具体按变更文件与现有配置核），不得新建平行测试服务，确保当前commit与实际运行同SHA；测试未触发/只list/skip不得算已验。
+- 获准本地/线上同源验证：真实Test Principal/其他账户/身份权限矩阵、Production Registry/Provider/Storage实际许可，专用新Project/Root和精确作品谱系、必要生产写入前实际备份/还原哈希及权限门；同一普通用户完整自然语言旅程U0—U4、独立Admin决定、公示WATCH、回程继续与撤权，对正向/错误/无权/重试/保留界面及任务Receipt逐步记录。同一旅程不能拼不同Project、QA旧作品、静态或假签Gate；既有部分局部正证有效不重做，三维验收（真实任务、人与伙伴协作、作品认知/表达质量）分别裁定。真实屏幕多视口/键盘/读屏/触屏、200%按全局V1.3 §10核，每种实测独立证据不足保留NOT_RUN。当前无普通member完整旅程；质量NOT_VERIFIED、阶段3—5 NOT_RUN、40 Mapping产品完整PASS 0，不能提交最终签收。
+
+该增量为现有验收定义的操作与追溯细化，不改变原PLAN准入、逐卡顺序或Owner签收职责；A18云端未实际执行浏览器/DB/生产验收，W6之前不得启动Batch20。

@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.82**
+- 内容版本：**V1.83**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -52,6 +52,8 @@
 - **V1.81（2026-12-27，A18-W4b）**：§11.7.13.1个人权利/保留与账户生命周期，L7/L8真实同意及D00准入（不直接写知识）；实际保留策略、真实授权与独立工程仍HOLD。
 
 - **V1.82（2026-12-27，A18-W5a）**：HOME V1.2与EXP V1.3三视图/多父路径、逐边消费/DiscoveryRecord A线与图见两门，API/Persistence/Experience同步，保留现有HOLD。
+
+- **V1.83（2026-12-27，A18-W5b）**：G-06双容器200%可达性与§18.6统一验收索引，既有U07/API及Batch20原证据分层，未运行/尚未整改的产品不升级。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -351,6 +353,8 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **当前证据（2026-12-06 回填）：** five-ui.css 的 Token 值与体验合同§1.3 一致，全局壳组件已按 Token 消费；全局类名局部覆盖只在 five-ui.css，工作面 CSS 未重定义全局类名。Token 消费映射与逐项验收见§11.2 回填表；辅助技术真实验证仍 H-16 NOT_RUN。
 - **施工处理：** KEEP可用色彩/字体/布局资产；ADAPT重复Token与状态样式；共享Button/Input/Focus/Loading/Empty/Error/ReducedMotion原语；不全盘替换工作面CSS。
 - **验收：** 颜色对比、焦点顺序、语义标题、读屏标签、键盘操作、触屏命中、320—1440视口、reduced-motion；静态CSS存在不能替代真实验收。
+
+**A18 G-06补充（V1.83）：** 全局底座V1.3 §10、产品体验§11现行要求明确200%应用字号及真实浏览器放大、双容器空间降级/滚动/焦点恢复/无授权副作用，原五档/唯一Host/共享原语不重做。WP-G4-05/06及R-12真实多视口/读屏/触屏分别验；原历史Host、导航生产正证可继承，H-16未整体验证。
 
 ##### G-07｜GlobalSearch与NotificationCenter（B-01）
 
@@ -7742,6 +7746,8 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - 独立认证HTTP历史失败已由后续run #225、#230成功覆盖。变更影响范围仍须在相应提交验证，常规CI不能替代。
 - 全平台真实浏览器跨面验收和Owner最终签收仍为NOT_VERIFIED/NOT_RUN；生产部署READY不等于体验通过。
 - Migration ledger缺失的五份历史已应用迁移须先对账，不得盲目重放或伪造登记；此事项未关闭前，不得执行涉及这些对象的生产迁移/回滚。
+
+**A18真实验收索引增量：** STC-06 Batch-20现行末节联查152 U07动作、85 API、A16逐项records、308责任/40 WP及旧40 Mapping/8连接/13回归/5准出。源行与A16 ID已核两组全等，仅索引核对，不代表运行。Personal按现行P类/真实对象及能力另核，不漏！主CI的--list无DB/browser，隔离PG17真实HTTP与获准生产同源旅程、真人读屏/触屏/200%分层，缺适用必验项回原卡。保留设计/工程/产品签收分别判断，不提前Batch-20。
 
 **当前结论：** 原交付与波次回执可作分项证据。全局墨痕真实接入、跨面连续性及上游缺口仍阻断最终验收。当前执行入口见STC-06/README.md，按PLAN §3.4、Batch-20逐项关闭。
 
