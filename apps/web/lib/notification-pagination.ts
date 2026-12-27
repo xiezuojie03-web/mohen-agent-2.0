@@ -76,6 +76,33 @@ export function resolveNotificationFailureState(input: {
     : { status: "error", pageError: false };
 }
 
+/**
+ * G07-FINAL-06：通知请求返回 401 时的私有状态清理结果（续页与重试两条分支共用）。
+ * 401 即身份失效：必须同步清除已加载列表、未读数、分页游标、失败游标与续页错误，
+ * 不能保留私有列表只改状态。
+ */
+export function clearedNotificationState(): {
+  notifications: NotificationItem[];
+  unreadCount: number;
+  cursor: null;
+  pageError: false;
+  failedCursor: null;
+} {
+  return { notifications: [], unreadCount: 0, cursor: null, pageError: false, failedCursor: null };
+}
+
+/**
+ * G07-FINAL-05：通知已读 PATCH 的迟到响应只能作用于发起时的同一账户。
+ * 请求发起时记录 actor（可信 userIdRef），响应回来时与当前 actor 比对；
+ * 任一为空或不同（含登出、切换账户、演示模式）一律丢弃，不得写回新账户本地状态。
+ */
+export function shouldApplyNotificationMutation(
+  requestActor: string | null,
+  currentActor: string | null,
+): boolean {
+  return typeof requestActor === "string" && requestActor.length > 0 && requestActor === currentActor;
+}
+
 export function applyNotificationPage(input: {
   current: readonly NotificationItem[];
   // 网络响应解析为防御式可选字段；本函数用 ?? 归一化，不要求调用方断言必填。

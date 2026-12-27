@@ -147,19 +147,23 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
 // API GET /api/studio/research-tasks/:id/production —— 查询该任务对应的真实生产运行状态
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  // RC-SHARED-04 同族（WP-G4-04 交办）：生产状态与运行快照同属私有读取，
+  // 成功与拒绝（401/403/404）响应一律 private, no-store，不得被共享缓存。
+  const privateJson = (body: unknown, status = 200) =>
+    NextResponse.json(body, { status, headers: { "cache-control": "private, no-store" } });
   const session = await getSession();
   if (!session) {
-    return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
+    return privateJson({ ok: false, reason: "login_required" }, 401);
   }
   const { id } = await params;
   // REV-G1-04-01：生产状态与运行快照同属私有读取，Operator 不得跨 Owner 旁路。
   const allowed = await canAccess("public.research_tasks", id, session.uid, false);
   if (!allowed) {
-    return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
+    return privateJson({ ok: false, reason: "forbidden" }, 403);
   }
   const task = await getTaskStatus(id, signDatabaseSessionToken(session), session.uid);
   if (!task) {
-    return NextResponse.json({ ok: false, reason: "task_not_found" }, { status: 404 });
+    return privateJson({ ok: false, reason: "task_not_found" }, 404);
   }
 
   const checkpoint = (task as { checkpoint?: unknown }).checkpoint;
@@ -191,7 +195,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   } catch { d00Authorization = null; }
   const runId = checkpointObj?.production_run_id as string | undefined ?? null;
   if (!runId) {
-    return NextResponse.json({ ok: true, production: null, reason: "no_production", d00_authorization: d00Authorization });
+    return privateJson({ ok: true, production: null, reason: "no_production", d00_authorization: d00Authorization });
   }
 
   const { getProductionStatus } = await import("../../../../../../lib/studio-production");
@@ -220,7 +224,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     qualifiedStages,
     d00AuthorizationStatus: d00Authorization ? String(d00Authorization.status ?? "") : null,
   });
-  return NextResponse.json({ ok: true, production, resume_d01_eligible: resumeFromStage === "D01",
+  return privateJson({ ok: true, production, resume_d01_eligible: resumeFromStage === "D01",
     resume_from_stage: resumeFromStage, failure_navigation: failureNavigation,
     d00_authorization: d00Authorization });
 }

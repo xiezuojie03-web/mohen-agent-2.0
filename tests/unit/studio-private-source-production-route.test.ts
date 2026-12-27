@@ -188,3 +188,18 @@ it("GET production reads the task scoped to the session owner",async()=>{
  expect(s.task).toHaveBeenCalledWith(taskId,"owner-session",owner);
  expect((await res.json()).reason).toBe("no_production");
 });
+// Batch-04 A18（WP-G4-04 交办）：生产状态与运行快照属私有读取，成功与拒绝一律 private, no-store。
+it("GET production marks anonymous/forbidden/success responses private, no-store",async()=>{
+ s.session.mockResolvedValueOnce(null);
+ const anon=await getReq();
+ expect(anon.status).toBe(401);
+ expect(anon.headers.get("cache-control")).toBe("private, no-store");
+ s.access.mockResolvedValueOnce(false);
+ const denied=await getReq();
+ expect(denied.status).toBe(403);
+ expect(denied.headers.get("cache-control")).toBe("private, no-store");
+ s.task.mockResolvedValueOnce({task_id:taskId,status:"hold",checkpoint:{studio:{project_id:project}}});
+ const ok=await getReq();
+ expect(ok.status).toBe(200);
+ expect(ok.headers.get("cache-control")).toBe("private, no-store");
+});

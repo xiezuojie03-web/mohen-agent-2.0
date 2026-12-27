@@ -8,8 +8,10 @@ import { useMohenHost } from "../lib/mohen/host-context";
 import { classifySearchResult, type SearchStatus } from "../../lib/search-feedback";
 import {
   applyNotificationPage,
+  clearedNotificationState,
   resolveNotificationFailureState,
   resolveRetryRequest,
+  shouldApplyNotificationMutation,
   type NotificationItem,
 } from "../../lib/notification-pagination";
 
@@ -239,6 +241,17 @@ export default function GlobalNav() {
     }
   }
 
+  // G07-FINAL-06：401 身份失效时同步清除全部私有通知状态（列表/未读数/游标/失败游标/续页错误）。
+  function clearPrivateNotificationState() {
+    const cleared = clearedNotificationState();
+    notificationFailedCursorRef.current = cleared.failedCursor;
+    setNotifications(cleared.notifications);
+    setNotificationUnreadCount(cleared.unreadCount);
+    setNotificationCursor(cleared.cursor);
+    setNotificationPageError(cleared.pageError);
+    setNotificationLoadingMore(false);
+  }
+
   async function openNotify() {
     if (openMenu === "notify") {
       setOpenMenu("");
@@ -304,8 +317,8 @@ export default function GlobalNav() {
       const res = await fetch("/api/notifications?cursor=" + encodeURIComponent(cursor), { cache: "no-store" });
       if (res.status === 401) {
         await refreshSession();
+        clearPrivateNotificationState();
         setNotificationStatus("auth_required");
-        setNotificationPageError(false);
         return;
       }
       if (!res.ok) throw new Error("NOTIFICATION_PAGE_FAILED");
@@ -360,6 +373,12 @@ export default function GlobalNav() {
         ? "/api/notifications?cursor=" + encodeURIComponent(retry.cursor)
         : "/api/notifications";
       const res = await fetch(url, { cache: "no-store" });
+      if (res.status === 401) {
+        await refreshSession();
+        clearPrivateNotificationState();
+        setNotificationStatus("auth_required");
+        return;
+      }
       if (!res.ok) throw new Error("NOTIFICATION_RETRY_FAILED");
       const json = (await res.json()) as {
         notifications?: Notification[];
@@ -390,6 +409,8 @@ export default function GlobalNav() {
   }
 
   async function markNotificationRead(notificationId: string) {
+    // G07-FINAL-05：绑定请求发起时的账户；迟到的 PATCH 响应不得写回切换后的账户。
+    const actor = userIdRef.current;
     try {
       const response = await fetch("/api/notifications", {
         method: "PATCH",
@@ -403,16 +424,19 @@ export default function GlobalNav() {
       }
       if (!response.ok) throw new Error("NOTIFICATION_UPDATE_FAILED");
       const result = await response.json() as { notification?: Notification; unread_count?: number };
+      if (!shouldApplyNotificationMutation(actor, userIdRef.current)) return;
       if (result.notification) {
         setNotifications((current) => current.map((item) => item.id === notificationId ? result.notification! : item));
       }
       setNotificationUnreadCount(Number(result.unread_count ?? 0));
     } catch {
+      if (!shouldApplyNotificationMutation(actor, userIdRef.current)) return;
       setNotificationStatus("error");
     }
   }
 
   async function markAllNotificationsRead() {
+    const actor = userIdRef.current;
     try {
       const response = await fetch("/api/notifications", {
         method: "PATCH",
@@ -425,11 +449,13 @@ export default function GlobalNav() {
         return;
       }
       if (!response.ok) throw new Error("NOTIFICATION_UPDATE_FAILED");
+      if (!shouldApplyNotificationMutation(actor, userIdRef.current)) return;
       setNotifications((current) => current.map((item) => ({ ...item, read: true })));
       setNotificationUnreadCount(0);
       setNotificationCursor(null);
       setNotificationPageError(false);
     } catch {
+      if (!shouldApplyNotificationMutation(actor, userIdRef.current)) return;
       setNotificationStatus("error");
     }
   }
