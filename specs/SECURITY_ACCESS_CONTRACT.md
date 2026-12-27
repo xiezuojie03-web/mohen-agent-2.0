@@ -246,6 +246,27 @@ Studio写入时，对work_id路由guard之外，应对plan_id与work_id、Owner�
 - 申请、机器条件校验、人工/规则决定、`ProductLevelDecision`写入及回读生效、降级/暂停/撤销分别留痕；正式记录未写入并回读前，申请中或已批准但未生效的用户不得提前获得目标等级能力。
 - ProductLevel不得替代AccountStatus、ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、对象Owner、ReviewerCredential或GateCredential。
 
+### 12.1.1 ProductLevel独立决定与有效等级（A18施工级合同）
+
+**能力上限矩阵（承接MHKA-02、现行产品体验合同，不是开关/角色权限）：**
+
+|账户有效等级|允许进入能力域（还须独立授权）|不能由等级推导|
+|---|---|---|
+|reader|合法HOME阅读、WATCH公开作品观看；本人账户及个人数据控制/数据权利不因等级而剥夺|正式探索研究、Studio创建、管理与专业签发授权|
+|explorer|reader基础＋EXP受限探索/发现、本人材料整理及既有许可的恢复|正式Studio委托/作品修订/投稿、项目成员及外传|
+|creator|explorer基础＋Studio正式研究、创作、版本修改/交付准备|他人Project访问、Reviewer/Operator、发布、Gate、Provider费用/外传|
+
+用户明确已获例外的某一具体路径必须检验现行专项批准，不以本矩阵撤销原有效权利；如策略与等级冲突，保留受影响动作HOLD并报告真实政策差异。匿名公开可见性区别于账户reader；未验证等级真源不得伪造账户有效等级，不以legacy roles转换。已激活且Principal绑定验证、平台正式基线确认为reader时，可确定基础reader；无法读等级真源显示UNKNOWN，拒绝较高能力。账户状态禁用/身份异常使任何受保护动作失败关闭，既有本人数据权利按合法身份恢复/权利请求流程处理，不借等级拒绝。
+
+**三个逻辑对象；唯一账户级权威当前投影：**
+- ProductLevelApplication：application_id、account_ref、principal_ref、requested_level、request_kind(APPLY/REAPPLY/VOLUNTARY_DOWNGRADE)、request_reason、evidence_refs、policy_version、eligibility_snapshot_ref/result、submitted_at、status、assigned_approver_ref(可空)、decision_ref、row_version、idempotency_key。用户本人可以申请政策允许的目标，不必顺序升级；每账户同一目标最多一条未关闭有效申请，重复同键同载荷返回原回执，异载荷冲突。申请不修改有效等级。
+- ProductLevelDecision：decision_id、application_ref（平台政策管理处置可空但须事件来源）、account/principal_ref、from_level、target_level、decision(APPROVE/REJECT/SUSPEND/RESUME/DOWNGRADE/REVOKE)、actor_ref/actor_type(HUMAN或POLICY_RULE)、authority_ref/authority_version、eligibility evidence/hash、policy_version、reason、decided_at、effective_at、valid_until(仅政策规定时非空)、supersedes_decision_ref、idempotency_key。不可覆盖；机器规则决定仅在有效政策明确确定性条件、版本与真实Issuer时允许，Agent永不决定。
+- ProductLevelCurrent：account_ref唯一键、principal_ref、level(reader/explorer/creator)、level_status(ACTIVE/SUSPENDED/REVOKED/EXPIRED/UNKNOWN)、effective_from、valid_until、current_decision_ref、policy_version、row_version。reader是获准基础层，不是向旧角色隐式转换。暂停、撤销、到期高等级后，只有当前政策明确许可时投影基础reader；保留原历史，禁止旧Session继续使用高能力。Reader身份若亦被账户禁用不恢复。期限缺失只允许明确无期限政策下的等级资格，非其他Grant无限期。
+
+**申请状态机：** DRAFT只本地/未提交；提交→SUBMITTED；服务器校验→EVALUATING，输出满足/不满足/未知的具名条件、解释、证据引用和策略版本。缺有效政策、规则或Approver绑定→PENDING_AUTHORITY；合格且需人工→WAITING_APPROVER；合格且确定性规则被授权或具名人审批→APPROVED_PENDING_EFFECT（只读决定已提交而当前投影未确认时）；原子决定+当前投影+审计提交并回读→EFFECTIVE；具理由不符合→REJECTED；本人未决定撤回→WITHDRAWN；政策变更、绑定断裂或版本陈旧→BLOCKED_STALE，补证后按当前策略再校验，授权前不激活。用户申请撤回已非开放状态返回VERSION_CONFLICT；本人降级经明确确认走同一决定/投影机制，不能直接改角色。人工审批人须持由平台策略具名绑定的product_level.decide权限及有效范围，禁止项目Owner、operator/reviewer标签或Agent自动补位，涉及自己账户按平台冲突政策、未明确则拒绝自批。当前Approver和资格政策未获指定，PENDING_AUTHORITY/HOLD是真实门；没有可批准决定时不得把条件校验当批准。平台政策必须列目标等级、受理条件/证据、人工或规则、Issuer/权限、有效期/撤权及冲突规则，未配置不得上线批准；现有Reader基础不因这项高等级缺口整体停摆。
+
+**验收：** 本人两账户分别申请、另一账户读写拒绝；无政策/Issuer仍PENDING；错角色/自批拒绝，已授权决定与回读同一application/decision且刷新/跨设备不丢；错版本、重复键同/异摘要、未知提交先查回执；降级/暂停/过期后立即拒绝原高等级动作；creator仍不能进入不具Membership的他人Project或自动Admin/Gate，PD05/C07触发需creator和其他当前合法条件同时满足。隔离库和真实普通用户端到端证据须按正式施工批次，不在本次启用。
+
 ### 12.2 PersonalDataGrant唯一授权语义
 
 PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为SECURITY_ACCESS_CONTRACT；API负责传递授权申请/查询/撤回操作，PERSISTENCE负责授权状态和审计的物理映射。最低语义为grant_id、principal_ref、grantee_ref、data_scope、purpose、allowed_actions、consent_basis、status、issued_by、issued_at、expires_at、revoked_at、revocation_reason、policy_version及审计引用。
@@ -253,6 +274,18 @@ PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为
 状态至少为REQUESTED、ACTIVE、SUSPENDED、REVOKED、EXPIRED、REJECTED。默认DENY；授权必须限定主体、受托方、数据范围、用途、动作和期限。撤回后阻止后续读取、推断、外传和缓存复用；撤回前已产生的合法审计记录按保留政策处理，不自动删除源业务对象。PersonalDataGrant不授予D/L/G写入、项目Membership、作品发布、Gate签发或第三方Provider外传许可；外传另按来源权利、项目授权和Provider政策校验。
 
 **与个人数据导出/删除及偏好合同的关系：** PD-02导出和PD-08删除是用户本人数据权利，不由PersonalDataGrant创设或替代；Grant只约束Agent/Provider读取或处理个人数据。导出/删除流程如涉及Agent/Provider消费，必须在相应动作前按本节重验Grant主体、受托方、范围、用途、动作、期限及状态；撤权/过期后拒绝后续消费并处理可撤销缓存。MOH-005偏好开关不是Grant、Consent或授权凭证。B3/API/Persistence不得重新定义Grant状态机或授权语义；本节继续是PersonalDataGrant唯一语义Owner。
+
+### 12.2.1 受托处理范围、确认与消费执行（A18施工级增量）
+
+复用B3 §11.7.3已定义的对象、状态、推荐粒度/30天及四项动作，不另建Grant模型。本条补其确切执行语义。AGENT类型的受托应用身份仅用于PersonalDataGrant（代表受托执行服务），不意味着Agent是能够签发/拥有GovernanceGrant的人类责任主体。
+
+- **policy与scope：** 启用的受托方注册项必须绑定服务可信身份、type、作用域，不能由HTTP输入自报；purpose注册项明确允许的类别/源类型/动作、policy_version、最大期限、允许scope_mode及正文规则。默认EXACT_RESOURCE推荐方案/30天仍待Owner签认；未签认不填生产注册表，不开启批准端点，不用隔离demo注册项。即使用户提交请求，真实有效授权需要用户针对明示的受托方、用途、资源、动作、绝对到期时间和策略版本明确确认。申请期限requested_expires_at独立存于申请态，不能伪为实际expires_at；实际期限须晚于激活时点，不超过用户确认值及已批准策略上限。无确认期限且无明示获准默认值→拒绝激活，绝不推断永久；原隔离30天技术上限证据不代表Owner采用默认政策。
+- **范围交集：** 固定data_scope四键。资源引用使用既有TypedRef（type/id/适用的精确Revision），按当前对象归属和源权限重验；EXACT_RESOURCE逐条完全匹配且如列类别/源类型还应匹配该限制，禁止未来版本自动进入。CATEGORY要求类别与源类型均明确列出（只允许批准策略明确登记的组合，每个候选都匹配交集）；空白、未知类型、未确认正文、未绑定Revision一律不能扩大范围。含resource_refs时还须满足该白名单。include_user_authored_content=false排除札记/私人正文及其可逆派生；true并非源版权、共享权限或其他账户正文同意。跨项目/他人对象、失效引用、撤权或权利不足拒绝。
+- **动作矩阵：** READ仅读取合法最小投影；SUMMARIZE只生成任务内最小摘要，若需读取必须同时具有READ且复查；INFER_CANDIDATE仅产生待用户确认的兴趣等候选，不能写正式兴趣/事实；PROPOSE_CHANGE只形成可审阅方案，不能修改源资产/个人对象。含个人数据的外部Provider调用、发布共享、研究生产写、账户变更、导出/删除分别走其独立授权，不被此4动作覆盖。跨用途/新数据范围/续期创建新Grant引用supersedes，不扩大旧Grant版本。
+- **每次受托读/处理：** 服务端构造可信Principal、实际grantee/执行服务、grant_id/version、policy_version、purpose、action、source_type/category、object@revision、request/task/attempt、身份/来源权利及适用Project/资格引用，调用受控领域服务，在读取最小数据和追加CONSUMED审计的同一安全事务内匹配上述条件；异步批次、重试、结果提交、缓存命中再次验证。当前仅grant_id/purpose/action布尔函数不是充分授权（缺受托方、资源/范围和已启用策略的匹配）；仅作为兼容的非消费预检，真实消费必须使用完整判断路径，避免绕过；不直接赋Runtime表写权。权限真源不可用或审计不能落盘→无新读取、无副作用，失败关闭。
+- **状态与撤权：** REQUESTED无读取/处理能力，撤回待申请按既有REVOKED终态并审计原状态；拒绝REJECTED；ACTIVE→SUSPENDED/REVOKED/EXPIRED；SUSPENDED只在剩余授权期限内由同一真实Principal再次明确确认、重验当前策略后RESUMED，不能借此延长或修改范围；超过期限直接拒绝且维护投影EXPIRED。终态只能新申请。撤回/策略禁用先使当前授权判断失败并写入审计/回读，再取消未执行队列、丢弃派生缓存、无授权不得回放；异步就绪但未提交副作用时按Grant版本CAS阻止，已合法提交的证据保留原审计并标明授权后续已失效。任何尚未确认的清理不能以撤回回执冒充全部物理删除。
+- **最小Consent和审计：** consent_basis应指向本人已确认范围摘要/确认时间/版本/请求幂等键/Account-Principal绑定的证据；不能信任任意客户端字符串。确认摘要变化要求重新确认；受托方不能批准自身；状态变更、消费记录真实actor、授权版本、精确ref及用途动作、结果/时间、策略/撤权原因，不保存被读正文。查询只本人/依法获准审计投影，隔离不同Principal，失败与空态区分。缓存身份=Principal+grantee+GrantID/version+policy+purpose+action+source@revision，并实施到期/撤权立即拒绝；清理后台延迟不能续权。
+- **正反验收：** 同一真实授权的精确资源、受托方、用途/动作合法读取；错grantee、错category、错source type、错Revision、空scope、正文false、未批准policy、另一账户、未登录、时钟到期、撤回与旧缓存/异步竞态、过期限及直接SQL绕过均拒绝；审批/拒绝/暂停/恢复/撤回/到期审计可回读同一Grant；请求期限与真实有效期分离、同键重试/异摘要冲突，错误不写允许事件。隔离既有8/8和生产只读15/15证据保留，但不足以通过上述全路径，503激活仍HOLD。
 
 ### 12.3 治理权限与产品等级隔离
 
@@ -393,6 +426,25 @@ Owner保留项目所有权转移、管理Grant授权边界设定、初始任命�
 授予、变更、续期、缩小、撤销授权必须校验当前Owner或被明确授权的委托授权主体；默认禁止自我提升、越权转授或扩大scope。每次申请、审批、Grant/Credential/Membership变更、审核、发布和撤回追加记录真实Actor、authority_ref、project/object/revision、动作、理由/证据、policy_version、时间、结果和幂等标识。正式记录写入并回读前不得显示为生效；授权真源不可用、审批主体缺失、授权链断裂或审计写入失败时，特权动作失败关闭。
 
 授权撤回、岗位撤任、账户停用、Membership变化、Grant到期或Credential失效后，敏感请求重新读取当前状态；旧Session/旧角色声明和缓存不得继续授权。
+
+### 14.4.1 单人多岗位的请求级授权与绑定（A18施工级增量）
+
+Auth账户真源沿用public.users与当前Session认证；Principal/Link真源沿用identity.principals/account identity link，项目归属以studio.projects当前真实Owner绑定。每次领域操作从服务端可信Session解析account_ref、active状态、已验证principal_ref/link、实际actor_ref/actor_type；确定本次action_code、purpose_code、project_id（若实例域必须有）、精确target_type/id/revision、scope、authority_ref/version、policy_version、request_id/idempotency_key及server-time。授权结果只能为ALLOW（满足全部本次必要条件）、DENY（明确不符）或HOLD（授权政策/真源/资格无法证实）。该AuthorizationContext是计算结果和审计引用，不是新凭据/永久权限；同一人可有多个岗位并行有效，无需为普通操作强制新建角色切换UI，也不能聚合不同Grant补足同一未授权动作。关联多个Grant仅限明确独立的多前置条件，每项分别校验。
+
+|行动类型|必要决定者/授权证据|禁止替代|
+|---|---|---|
+|本人个人数据控制及申请|可信Account→Principal本人；受托处理另验PersonalDataGrant|Operator不能代理本人同意|
+|加入/退出/活动项目|ProjectMembership与具体Project、角色scope；加入须Owner或具名membership.approve|Creator等级、他项目Membership不通用|
+|任命/授权/撤回|实际Project Owner绑定，或其明确授权的Issuer、动作/对象/用途/期限上限、原授权链|operator/reviewer/旧ACL角色不能直接绕过；不自授或转授扩大|
+|审核/正式签发/发布与处置|Reviewer/Gate credential各自有效，或对应publication操作Grant，精确Revision和利益冲突；Owner保留事项另验Owner|同账户合并普通审批不代签专业/作品决定|
+|平台权限/账户及ProductLevel管理|明确平台范围的具名有效授权，当前平台策略/Actor|单个项目Owner不得默认拥有全局许可|
+|系统机器执行|登记的服务身份、Job/attempt/授权及具体动作，关联人类请求；低权受控服务|不能以机器Agent替代人类决定或任意共享DB角色写入|
+
+实际范围必须判定typed object及项目、action/purpose、起止/撤回、issuer/委托链（不得循环、范围逐段不扩大）；无范围含义的空JSON不解释为通配。Membership LEFT独立于REVOKED（本人退出与管理撤销审计语义不同），到期/暂停即时拒绝；现有表状态及动作枚举不足时只做定点迁移设计，不能用role标签掩盖缺失。对接口/DB RLS/dedicated function同时鉴权，不能用客户端Actor或已签旧roles作为权威，特权敏感写与授权版本/对象版本/CAS及审计原子绑定。短数据库证明只能桥接服务器可信Session，不能代替当前权限/资格；注销/账户停用后重新验证而非等待Cookie TTL。真源失效要清受影响私有缓存/投影、拒绝后续动作，确切错误与回读。
+
+**受保护预览Owner恢复单独限制：** 现有preview-only+feature flag+Vercel SSO+Origin/JSON限制必须KEEP，但“唯一活动operator”并不等于项目或平台指定Owner。目标应绑定平台有效恢复政策、明确登记的唯一恢复账户AccountRef/PrincipalRef及可信预览访问身份/Owner明确受控确认；不允许客户端提交任意目标，不用role数量替代Owner授权。任一绑定/策略不可验证→503 owner_recovery_unavailable，保留常规已获批准的账户恢复，不执行密码重置或新增身份。成功时原子修改指定账户密码、按既有触发器撤早期Session、最小审计不记录秘密；多operator/零operator、错Owner、错误Preview身份/Origin、生产/feature off、重复/撤权及错误未知结果负测。
+
+**验证：** 两个真实隔离Principal（其中普通member）、同一个Owner兼多个岗位、另一个具局部Grant账号；跨项目/精确对象/过期/缩权/撤回/转授超界/旧Session/no-scope/DB绕过均拒绝；每次请求判断和审计actor/权威决策/对象/版本对应。确认H14已存在受控函数、H2通知隔离等正证继续继承，但通用operator守卫及恢复目标选择不是最终身份合同；不得用本设计直接变更生产权限、密码或配置。
 
 ### 14.5 设计与运行状态分离
 本节是当前统一设计合同，不表示Admin UI、API、Grant数据模型、RLS/GRANT、会话撤权或生产审计已经完整实现。工程落地仍须按MHKA-05及API/PERSISTENCE合同和独立授权施工。

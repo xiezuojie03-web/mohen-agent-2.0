@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.73**
+- 内容版本：**V1.74**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -34,6 +34,8 @@
 - **V1.56（2026-12-20，WP-G4-03工作包内独立反向复核定点补正）：** 保留C-07唯一连接ID及既有职责，补齐HOME来源/证据引用在U0确认后进入既有research_brief AssetRevision sourceRefs/dependencyRefs、payload及ResearchTask checkpoint/task snapshot的持久化合同；要求现有ResearchTask API校验并透传最小origin_context，幂等指纹覆盖来源上下文，避免同一请求键复用不同HOME来源。该补充复用现有API/Asset/Task JSON与引用关系，不新增API路径、数据库列/表或第二上下文库；未修改业务代码或生产对象。
 - **V1.57（2026-12-20，MAB第五步第二阶段WP-G4-04 Global Host/Context/Session连续性定点核验）：** 在既有§13.6.1原位刷新main工程事实，核验唯一Root Host、路由工作面识别、六个Adapter、Demo/Live隔离、TaskReceipt/ExecutionReceipt/Checkpoint层级及M5 ResearchTask/ResearchEvent接线；补充Adapter任务订阅尚未接通、Live Envelope/Receipt/消息反馈未接通、M5事件Route缺少private/no-store及Operator角色标签未体现动作范围Grant的工程差异。按SECURITY_ACCESS_CONTRACT §14.1修正既有Owner/Operator读取表达为Task Owner或有效动作范围Grant；不新增C-ID、Host/Agent/Task/Receipt/消息中心/API路径/Schema/表。未修改业务代码、Schema/Migration、RLS/GRANT、生产数据、Runtime、Provider或部署。
 - **V1.58（2026-12-20，MAB第五步第二阶段WP-G4-05 Global Navigation/Account/Session定点核验）：** 在既有G-03与§2.2屏幕级参数表原位补齐AccountStatus展示边界、注册邀请码UI、登出撤销真实性及平板导航断点；在既有§2.3/§11.10补充全局字体缩放控制（100%—200%，仅当前应用会话状态、不新增服务端持久化）。明确ProductLevel/ManagementRole/ProjectRole/Owner/Content User/PrincipalStatus/LinkStatus分离，不重开身份架构或Owner既有裁决；GL-002仅导航呈现、不重审Admin服务端授权。未修改业务代码、API、Schema/Migration、RLS/GRANT、生产环境变量、生产数据或部署。
+
+- **V1.74（2026-12-27，A18-W1b施工级增量）：** 在G-03及§11.7.3原位补有效等级/申请/权限、PersonalGrant消费与撤回的正式设计引用；身份请求级、产品等级与物理合同见SECURITY/API/PERSISTENCE及Admin V1.6。保护旧权限/导航及Grant生命周期证据，保留真实平台Issuer/资格政策和个人授权粒度/期限签认HOLD；40 Mapping/308母集结构不变，不声明生产权限已用。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -295,6 +297,8 @@ A—H是八组个人对象/数据责任，不等于八张表。个人收藏/札�
 - **失败/恢复/回滚：** Session未知时不伪造Owner；导航加载失败保留安全内容入口；回滚只回退共享导航/页尾呈现，不改账户或授权真源。
 - **HOLD/DEFER：** 无产品原则HOLD；浏览器/多视口/辅助技术仍H-16 NOT_RUN。
 - **专业授权门：** 只允许未来UI批次在授权范围内施工；不得因导航接入修改身份、Role、Grant、RLS或服务端权限。
+
+**A18-W1b施工级身份补充（V1.74现行；前述现状为历史核验）：** GL-010账户状态已正证、GL-013 ProductLevel申请与实际等级未实施。产品体验保持R4既有账户/授权入口和五导航；显示申请/真实有效等级/待审或未知必须分开。SECURITY §12.1.1定义的能力上限、申请/决定/当前值、资格与状态，API_TOOL §10.2.1读写，以及PERSISTENCE §6.1.1物理绑定为唯一技术设计；不把role或旧L1/L2/L3当等级。平台Approver未指定保持PENDING_AUTHORITY，C-07/PD05原批准的设计路径不重开，但真实进入Studio须有效creator和作用域独立授权；当前MAB原准入不变。从现有A-04/GL013与G-03呈现引用共享设计，不增Mapping；W6在原WP责任范围内统一归位，不能把此段冒作现有WP已覆盖GL013。验收高等级待决/批准前无能力、本人及跨项目拒绝、真正等级回读和撤权；G-03此前已验证的导航/账户状态不重复修。
 
 ##### G-04｜唯一MohenHost、Mark/Hint/Panel
 
@@ -2503,6 +2507,8 @@ data_scope固定由data_categories、source_types、resource_refs、include_user
 - 撤回必须先使后续读取、推断、缓存复用、队列任务和待执行动作失效，再返回成功回执。
 - Agent异步任务在每个读取批次、工具调用、写入副作用提交前重验；撤回竞态下尚未提交的副作用必须取消。
 - 已产生的合法审计保留；由Grant产生的派生推断按授权范围和保留政策标记失效/删除，不删除源业务对象。
+
+**A18-W1b施工增量：** 本节既有推荐粒度和30天保持推荐、并未代Owner签认。SECURITY §12.2.1精确规定消费匹配、实际期限与申请期限分开、确认快照、grantee和四键scope含正文限制、策略版本、每次读取/副作用/CAS与撤权；API_TOOL §10.1、PERSISTENCE §6.1.1为唯一Wire/物理施工补充。CATEGORY须显式类别及源类型交集，精确引用不自动跨Revision，缺授权/策略/受托方即拒绝；旧三参数current_grant_allows仅预检，不冒完整范围消费。已有8/8隔离与15/15生产只读正证继承，现有503实际激活保持HOLD；本人导出删除权与Grant消费分离。不得为表达范围而虚构注册表行或启用Grant。
 
 ###### 11.7.3.4 当前注册表与追加式审计表
 

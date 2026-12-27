@@ -1,6 +1,6 @@
 # Admin治理对象、权限与审核发布技术规范
 
-版本：V1.5  
+版本：V1.6  
 文件身份：PDW-04已签收设计成果的工程继承整理件。  
 适用范围：Admin治理工作面、治理队列、对象审查、权限授予/撤回、审核发布与审计。
 
@@ -130,3 +130,10 @@ PDW-04正式关闭不代表统一GovernanceTask、Owner Release Confirmation正�
 统一GovernanceTask/队列迁移、条件性OwnerReleaseConfirmation服务（仅当有效政策明确保留具体Owner决定时才需要）、AssetReviewDecision、ImpactAssessment、CheckRun/QualityReport聚合、完整Membership/Grant/Invite、跨域AuditEvent和平台健康聚合当前未实现或未证实。当前未发现有效政策明确设置OwnerReleaseConfirmation触发场景；因此该服务当前不属于普通发布必需能力，其未实现本身不构成当前发布链工程缺陷，也不得据此增加默认Owner终签门禁。若未来政策明确新增Owner保留场景，再按该政策补充精确对象、责任、决定和审计要求。原型状态不得冒充生产能力。验收须逐项核对精确WorkRevision、快照、Finding、责任身份、授权依据、权利/Gate、发布指针和审计；版本变化、资格过期、权利未知、Reviewer利益冲突或专业Gate缺失均失败关闭。
 
 本规范前文所列PDW-04正式入口、R3/R4/R5/R6/R7报告仅作来源追溯；八工作区、四队列、六路径、对象和责任规则已内化，无需回读PDW历史材料。
+
+
+### 9.6 A18身份和产品等级的具名治理路径（施工设计；未运行）
+
+保留八工作区/四队列/七路径。ProductLevel申请在现有用户/平台治理工作区按具名对象呈现：等待政策/Approver→异常与权限阻断（非默认Owner队列）；已具名审批权限的待办才露出审查/批准/拒绝动作。本人申请/条件检查/已决定待生效/实际生效/暂停撤销分别展示；详情链接真实application/decision/current refs及policy、审批人/原因/版本、期限，不能把creator标签表示成角色授权。已指定的平台Approver仅对有效范围操作；项目Owner与GrantIssuer的Membership/岗位任命及专业证书流程分别维持原路径。同一账户多岗位只按SECURITY §14.4.1逐请求授权，不强制另开工作面或新增通用审批对象。身份控制区仍展示本人Grant申请/活跃/暂停/撤回状态、用途/范围/期限/来源和遮蔽正文的最小事件。个人数据主体本人确认，不因Admin操作角色替代同意。UI显示待审、不明/失败、已生效与回读不一致状态；按钮显隐不代替服务端鉴权。
+
+关联API_TOOL §10.2.1/10.5.2及SECURITY §12.1.1/12.2.1/14.4.1，物理PERSISTENCE §6.1.1；现有队列只投影权威决定，不另写审批结果。验收：普通member、不同项目及同账号多岗位各自范围，审批主体缺失不自动Owner、跨对象拒绝、申请后未批准不能Creator、真源失败不显示批准、重试同一回执、撤权后刷新与链接访问拒绝；受控Viewer只见许可摘要。GL013实际策略缺失、PersonalGrant激活的Owner签认和消费方完整验收仍HOLD，工程及生产验证未运行。

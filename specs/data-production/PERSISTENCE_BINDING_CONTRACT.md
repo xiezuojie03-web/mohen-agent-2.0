@@ -86,6 +86,18 @@ DB与对象存储不共享事务：先元数据`PENDING`→上传不可变对象
 
 不得因为A—H对象目录而创建八张表或将个人对象写入L0—L5知识层、13类Studio资产或Admin治理记录。可按聚合边界存储，但每类对象须保持Owner、生命周期、隐私和删除/导出策略可区分。
 
+### 6.1.1 Identity、ProductLevel与PersonalDataGrant施工绑定增量（A18）
+
+物理原则：继续复用public.users（认证账户、状态、会话）、identity.principals与已验证Account link作为身份真源；identity.project_memberships、identity.governance_grants、identity.access_requests、identity.invites、identity.access_events作为现行项目/治理授权真源。现有access_requests.action_code仅project.view/research/author/curate、platform.operator/reviewer，不承载ProductLevel；现有治理Grant的枚举、scope/授权链/Actor等功能与目标具体权限仍有差额，不以伪造角色/旧值绕过。Project Owner准确绑定真实Project，不复制或按operator推导；Membership状态增量LEFT须区分本人退出；旧记录不批量补推Owner、有效期、角色或Grant。
+
+**ProductLevel绑定：** 现有源确无账户ProductLevel及申请/决定真源（GL-013/A-04），现有access_requests枚举/项目与管理流程不等价。后续授权工程应在identity域新增独立产品等级申请与不可变决定的最小聚合：候选物理表identity.product_level_applications（PK application_id、FK account_user_id→public.users、principal_id→identity.principals；目标/类型/状态、policy_version、条件快照或受控ref、decision_ref、row_version、请求键/指纹、创建更新时间）、identity.product_level_decisions（PK decision_id、申请FK可空限管理处置，账户/主体FK、from/target、决定/Actor/authority/证据/策略、effective_at/valid_until、supersedes FK、幂等键/指纹）；当前投影identity.product_level_current（account_user_id PK、principal_id FK、level/status、decision_id FK、policy/version、有效期/row_version）。如当前main实库已有等价对象则优先复用；不得复用不相容的role或个人资料表。申请和决定历史稳定、同账户同目标开放申请唯一、请求键由(account/ref,operation,idempotency_key)唯一及指纹验证；当前投影只由受控批准/撤销事务更新，决定、状态投影和既有identity.access_events合法typed扩展或等价追加审计同一事务写入；无法证明同一事务/引用则HOLD。不能把批准请求历史当生效等级；读取按已验证绑定、有效政策与当前期限实时拒绝。产品等级政策/Approver由有效平台配置引用，未指定保持PENDING_AUTHORITY，不创建虚构批准者；旧账户高等级数据缺失保持UNKNOWN/基础符合政策时reader，不从operator角色批量回填。仅本人和合法范围的审查者能读取；受控服务执行、无PUBLIC/anon/普通Runtime直接写、当前实际运行角色和RLS须后续核实。
+
+**PersonalGrant沿用已实装约束：** personal.personal_data_grants PK grant_id、principal_id FK；existing grant_version、policy_version、scope_mode/data_scope、grantee_type/ref、期限、Issuer、supersedes；personal.personal_data_grant_events追加式及两注册表复用。现行create_personal_data_grant的p_requested_expires_at没有写入真实expires_at（且请求窗未独立持久化）；申请期限需单独requested_expires_at或等价申请状态字段，ACTIVE expires_at只实际确认后填写，不迁移猜测历史。当前注册表缺策略版本/范围及期限绑定的严格字段，最小增量绑定现有注册表（purpose的eligible combinations、scope modes、max_duration/默认期限、policy ref/version、启用状态、grantee的可信服务身份/适用policy ref），复用受控注册，不凭本设计写入或打开生产。确认用不含受托正文的最小Consent摘要、版本和actor证据、幂等指纹；可在原不可变event/metadata_minimal合法扩展并引用，不新造第二Grant数据库。
+
+受控授权函数以现有current_grant_allows三参数仅作预检，补完整可信身份、grantee/policy version/action/purpose/typed ref/category/sourceType/exact Revision和scope matcher；可新增兼容重载/内部领域服务但不得将旧函数暴露为实际完整权限能力。读取源最小投影、验证授权与追加消费事件在同一受控DB事务（涉及跨服务时每次重新鉴权并用同一request ref/attempt对账）；锁/CAS核验grant_version和真实授权，退出/撤回后禁止未提交作用。旧函数ACL及Runtime表SELECT已在隔离/只读证据校验，保留，未来权限只最小范围。状态投影维护到期只修状态并追加EXPIRED，实际过期即时拒。SUSPENDED恢复必须具本人再确认且不超过原有效期，当前函数拒绝重激活的行为需定点实现RESUMED而非直接UPDATE；终态不可恢复。缓存按§12.2.1键及撤权标志，清理status/Receipt与撤销授权分离；隐私导出/删除保持已有真实表/函数，W4补保留与备份执行细节。
+
+**工程进路与负例：** 先当前PG/多迁移只读对账，验证身份绑定、role/函数ACL及已有字段，设计最小兼容Migration/回滚保留真实记录；先隔离Schema+双Principal+受托服务正反，再允许相应环境受控测试。未指定政策、迁移源或授权事实不得启用、批量回填或生产写。本节只提供物理设计与验证依据，不声称真实ProductLevel表存在、Grant激活或消费已运行。
+
 ### 6.2 EXP八类对象与事件
 
 Experience Contract拥有ExplorationSession、ExplorationFocus、ExplorationCandidate、ExplorationTransition、ExplorationTrail、ExplorationBranch、ObservationState、EvidenceContext的唯一语义。Persistence负责L6状态、版本、事件、checkpoint和恢复投影的物理映射。会话及其子对象必须按可信Principal/Actor Owner隔离；Transition追加写，带event_id、idempotency_key、expected_session_version；Candidate与实际Trail分离；ObservationState默认临时，只有用户书签/恢复需求才持久化；EvidenceContext仅保存来源/修订/资格引用和核验快照，不复制原件字节。恢复后重新核权。

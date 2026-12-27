@@ -3244,3 +3244,8 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 ## A18正式启动｜W1a系统架构、资格与控制机制真实设计增量（2026-12-27｜V1.264）
 - 起点 `b191d0aad70472342b83706b5dd485ae9c8c80a8`，A17独立准出已main逐字验证。原位更新SYSTEM_RUNTIME_ARCHITECTURE V2.0；Gate V3.2、Protocol、P5、Security/API、Runbook按Owner内容绑定与实际签发/权限期限、目标consumer规则同步。控制端基于现有固定职责/metadata补Lease 30s/120s技术合同、epoch/授权/未知Receipt对账，未实施代码/生产SQL/权限/部署；旧68RUNNING保留历史。
 - §12正式任务及W1a设计内容，随后唯一A18-W1b具体身份/授权；整体设计未准出，产品0/40 PASS及真实运行边界未变，不本地交接/不启动施工。
+
+
+## A18-W1b｜身份、ProductLevel与个人数据Grant设计增量（2026-12-27｜V1.265）
+- 起点 b3c9f3b1783ea275c780b9677d764988127c5f13。实际更新Security、API、Persistence、Admin V1.6、产品体验及B3 V1.74六份原有正式设计：等级独立申请/决定/当前值，真实Actor/授权scope、准确Owner恢复身份，PersonalGrant申请期限/确认/精确认权物理和消费合同。正常Owner已决PD02/03/05/08不重新问；未指定平台等级批准政策及Grant范围/期限签认保留真实HOLD，未开生产注册表或批准。
+- W1共用技术机制设计已补；产品仍未通过。下一唯一A18-W2a Studio委托/研发子任务及D链/合法来源Reader。唯一综合报告§12.4；没有产品代码/生产操作或本地交接。

@@ -219,9 +219,24 @@ API-043、API-044 的目标 GET 不存在（同路径现有 POST 继续保留）
 
 MOH-005沿用同一PersonalProfile/Preference逻辑对象：账号级偏好为长期默认值，工作面/会话级覆盖仅限临时上下文且不得反写账号偏好；声音静音、主动提示及各提示类型独立表达。API层负责可信主体、作用范围、版本/并发和状态读写；跨设备同步/冲突解决策略由专业合同定义。不得新增第二套Preference Store或因产品决策已接受而推断接口已经实现。PersonalDataGrant请求/查询/撤回继续引用SECURITY_ACCESS_CONTRACT §12.2，不在API层另立授权语义。
 
+**A18 PersonalDataGrant精确Wire：** 沿用GET/POST /api/personal/grants、POST .../{grantId}/approve、POST .../{grantId}/revoke、GET .../{grantId}/events；GET列表和事件投影须有稳定created/updated时间+ID游标、本人隔离及独立空/失败状态。POST固定grantee_type/ref、scope_mode、四键data_scope（TypedRef精确版本）、purpose_code、allowed_actions、requested_expires_at、policy_version、idempotency_key，返回201 REQUESTED grant_id、grant_version、requested_expires_at、真实expires_at=null、audit_ref；仅已批准策略受理，现有注册表空的默认DENY保持。approve以expected_version、confirmation_scope_digest、实际confirmed_expires_at、policy_version、consent_receipt_ref、idempotency_key提交由真实本人形成的确认，禁止自由字符串冒充同意；回读ACTIVE及真实有效窗口；现有503 GRANT_ACTIVATION_HOLD直到政策和完整授权消费实施/验收。revoke以expected_version、reason、idempotency_key返回实际REVOKED版本、revoked_at、audit_ref/清理状态；SUSPEND/RESUME及REJECT复用同一Grant受控状态服务，若没有等价入口则在既有grant资源下具名操作，resume必须本人再次确认而非原approve绕过。事件回读不返正文。消费端内部合同绑定完整可信Actor/Principal、grantee、grant/version、purpose/action、typed object@revision、category/source_type、policy_version、request/attempt ref，由安全服务事务内重验并记录。现有三参数布尔函数非充分授权、不可给HTTP客户端作为唯一放行。拒绝/异常沿现有API reason code并补GRANT_SCOPE_MISMATCH、GRANTEE_MISMATCH、POLICY_STALE、CONFIRMATION_REQUIRED、GRANT_ACTIVATION_HOLD；503时不得读取或确认激活。未知结果查同一幂等回执。语义唯一引用SECURITY §12.2.1，物理归属见PERSISTENCE §6.1。
+
 ### 10.2 ProductLevel机器语义
 
 ProductLevel枚举为reader、explorer、creator，语义为产品能力上限。API响应可返回current_product_level、level_status及申请/审核回执；不得返回或解释为数据库role、ProjectMembership、GovernanceGrant、Operator/Reviewer或Gate资格。资源访问仍由SECURITY_ACCESS合同所列身份、对象Owner、项目、动作、purpose/scope和权利/资格策略判定。旧L1/L2/L3文案不得继续作为机器枚举；兼容层只允许显式映射和迁移，不能把旧值直接解释为知识层或授权。
+
+### 10.2.1 ProductLevel接口施工绑定（A18）
+
+唯一逻辑服务ProductLevel，账户级读投影沿用GET /api/session/me及GET /api/auth/me现有响应：仅有可信有效账户且已知投影时附current_product_level/level_status/level_version/current_decision_ref（本人受控引用）。没有当前真源则返回level_status=UNKNOWN或门提示，不伪造roles.creator或默认已获Creator。匿名、虚拟环境管理员不可伪造Principal等级，不暴露审查私料。
+
+|操作|请求（主体服务端绑定）|响应与约束|
+|---|---|---|
+|本人申请/列表/详情|target_level、reason、evidence_refs、policy_version、idempotency_key；列表cursor/limit|201 COMMITTED application_id/status/version/eligibility/next_allowed_action；政策或审批绑定不足为PENDING_AUTHORITY，绝不目标能力已启用|
+|本人撤回/重新申请/主动降级|application_id或当前等级、expected_version、reason、明确确认、idempotency_key|COMMITTED状态与原/新引用，已决定/版本冲突拒绝；降级经正式决定回读|
+|平台审查、批准/拒绝/暂停/恢复/撤销|typed decision operation、application/account_ref、expected_version、policy_version、reason、evidence_refs、幂等键|decision_ref、实际actor/authority受控摘要、current level/status/version；无具名平台Approver、策略/证据不足不可批准；审批与当前投影未一致时仅APPROVED_PENDING_EFFECT|
+|历史及回执|self或具名审计范围、cursor、decision_id/idempotency_key|不可覆盖的申请/审查/决定及生效历史；空态、不可用、越权分别处理|
+
+现有 /api/admin/access-governance 保留项目/治理对象操作；其SQL action_code集合不含等级，不把ProductLevel写为platform.operator/reviewer或project.author；在同一领域服务下保留明确分支。若现有本人Access面板及Admin路由不能安全承载等价层级操作，优先固定资源路径 `GET/POST /api/account/product-level/applications`、`GET /api/account/product-level/applications/{id}`、`POST .../{id}/withdraw` 和 Admin既有治理路由的显式ProductLevel action，历史通过本人/受控治理查询投影；不是现有Route或新增准入声明。幂等查询通过该申请详情/历史原回执；不允许随机补键重放高风险写。AUTH_REQUIRED401、异主404、无权限403、输入422、CAS/重复异摘要409、依赖503，合法受理返回PENDING而非伪造成功。完整授权及状态唯一服从SECURITY §12.1.1。
 
 ### 10.3 EXP对象与事件接口
 
@@ -245,6 +260,10 @@ Admin逻辑操作覆盖GovernanceTask创建/分派/领取/转队列/暂停/恢�
 - API必须在敏感操作时重新校验可信Session、Principal/AccountStatus、Membership、目标节点Grant/Credential、对象/Revision、动作、用途、scope、期限、撤权及利益冲突。授权不足或链路不完整返回可解释的`PENDING_AUTHORITY/HOLD`/阻断结果，不得把较低节点决定映射为较高节点通过。
 - 原始链、跳过节点/原因、实际决定及Grant校验信息须写入现有权威决定/追加式审计来源并可回读。该逻辑表达不授权新增表、Schema、Migration或第二审批真源；若现有持久化无法完整留痕，相关去重能力保持HOLD，不得宣称已实现。
 - API只传递机器校验结果与有权人类决定；Agent可协助解释、提示和路由，不能成为approver或替代人类签署。
+
+### 10.5.2 请求级治理动作绑定（A18）
+
+保持现有Admin access-governance及对应领域路由；每个写操作必须传动作枚举、typed target@revision、expected_version、reason/evidence、policy_version、明确request/idempotency_key；Project及authority引用可作为请求范围输入但服务端重新解析真实绑定，禁止客户端Actor/issuer override。服务端对每次调用生成SECURITY §14.4.1的可信AuthorizationContext，决定方、执行方、审计及回执实际身份分别投影；已读状态/角色名不作权限。既有generic operator/reviewer读守卫仅入口，不是全局授权；具项目范围的审计/详情/动作读写限真实scope；Owner保留和平台权限按具名策略。成功仅在实际状态与审计原子提交并回读后，响应action_ref、object@revision、new_status/version、authority摘要及receipt。重复同幂等键同指纹回放、不同指纹409；不自动随机生成用于重试的关键键；UNKNOWN_COMMIT_RESULT先对账。授权依赖/审批主体缺失HOLD，无权或跨域403/404，不泄漏对象存在。Preview专属账户恢复API按SECURITY §14.4.1约束，保留当前503/403/415/400/409、目标身份无可信绑定时503，成功不返回密钥/密码或新增登录。
 
 ### 10.6 WATCH进度API-081目标修订
 

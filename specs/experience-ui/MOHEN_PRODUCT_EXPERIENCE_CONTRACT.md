@@ -299,7 +299,7 @@ A—H是逻辑责任分组，不等于八张表。Personal Space只保存个人�
 
 ### 7.3 身份、等级与授权
 
-Principal与Account分离；User Level、Project Membership、Governance Grant、PersonalDataGrant和Account Status分别表达。产品等级L1 Reader、L2 Explorer、L3 Creator只表示普通产品能力层级，不授予治理权限。申请不等于授予；Agent候选不等于正式兴趣；兴趣必须由用户确认。PersonalDataGrant默认DENY，授权须限定主体、受托方、数据范围、用途、动作和期限，可撤回。撤权后阻止后续读取、推断、外传和缓存复用。
+Principal与Account分离；User Level、Project Membership、Governance Grant、PersonalDataGrant和Account Status分别表达。产品等级采用Reader、Explorer、Creator（机器枚举reader、explorer、creator），仅表示普通产品能力上限，不使用L1/L2/L3编号、不授予治理权限。Reader基础合法阅读/观看，Explorer增加受限探索和本人材料整理，Creator增加正式Studio研究、创作和交付准备；具体生效以SECURITY_ACCESS_CONTRACT §12.1.1为唯一合同。本人申请状态、实际等级、审核主体和未生效原因分别呈现，账号有效性不等于较高等级许可；审批政策未指定时保持PENDING_AUTHORITY，不默认Owner。申请不等于授予；Agent候选不等于正式兴趣；兴趣必须由用户确认。PersonalDataGrant默认DENY，授权须限定主体、受托方、数据范围、用途、动作和期限，可撤回。撤权后阻止后续读取、推断、外传和缓存复用。
 
 ### 7.4 继续体验与恢复
 
