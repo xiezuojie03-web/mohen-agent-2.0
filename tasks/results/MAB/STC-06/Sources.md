@@ -92,3 +92,7 @@ Import-Csv -LiteralPath 'tasks/results/MAB/MAB_308项能力最终处置策略总
 | [WP-G7-04](Batch-03.md#wp-g7-04-scope) | [03](Batch-03.md) | 2 | KNO-001 KNO-002 KNO-003 DLG-001 DLG-002 DLG-003 |
 | [WP-G7-05](Batch-02.md#wp-g7-05-scope) | [02](Batch-02.md) | 1 | DLG-007 DLG-008 DLG-009 MOH-014 |
 | [WP-G7-06](Batch-03.md#wp-g7-06-scope) | [03](Batch-03.md) | 0 | 发布源包控制 |
+
+## A18审计后现行施工依据（W6b）
+
+A18现行综合报告§12.14/12.15已实际核308策略九列及原19业务Batch中40个WP的“ A18 WP-… 定点工程依据”段，按原卡/原主核/真实源端与目标配合执行。410精确责任、45历史、85 API、152动作各一主引用定位，旧83共享族/15同义实施引用不得相加为工程量。历史策略Blob保留；W6a实际CSV Blob `da8c51f3c06fe14b122196119c1d54976390d66a`，后续如未变继续引用。原40WP链接和顺序不因A18变更；A18整体准出及交接以唯一CURRENT为准。

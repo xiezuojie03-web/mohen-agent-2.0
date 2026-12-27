@@ -12,6 +12,8 @@ STC-05 管进度，STC-04 管恢复入口。API-081 需 02 身份与 Schema 证�
 
 ## WP-G3-02
 
+**A18现行增量**：同卡末节 “A18 WP-G3-02 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g3-02-scope"></a>
 
 **施工承接**　主核 4 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -31,6 +33,8 @@ STC-05 管进度，STC-04 管恢复入口。API-081 需 02 身份与 Schema 证�
 
 ## WP-G6-04 · REV-G6-04-01 至 06
 
+**A18现行增量**：同卡末节 “A18 WP-G6-04 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g6-04-scope"></a>
 
 **施工承接**　主核 6 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -48,3 +52,57 @@ STC-05 管进度，STC-04 管恢复入口。API-081 需 02 身份与 Schema 证�
 - [整改原件](../MAB_第五步第二阶段WP-G6-04_PersonalResume与来源工作面Checkpoint适配定点审查报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G6-04_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 上述WP限制仅适用于原整改动作，既有迁移只作证据。追溯 3.2 整改条目 R-06、R-09、R-10。
+
+## A18审计后现行工程定点依据（W6b；原卡承接增量）
+
+本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
+
+### A18 WP-G3-02 定点工程依据
+
+**现行主核：4项。** WAT-019 WAT-017 WAT-010 XWK-015 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W4a旧CHAPTER_INDEX Beat索引与新精确章/片段、现有API081和隔离迁移/结束局部正证，保护，不重复；G6-04续接独立，真实同章普通用户、撤权、二主体、竞态待补。
+
+**原A16精确责任单元（原位承接7条；不是7个新工程任务）**：
+
+- **RC-SHARED-07**（原E2）：WATCH主体Principal和服务端device scope、回执唯一键结构与合同差额；验法：可信主体及服务端设备scope、精确Revision和回执；不同主体/设备负例；不重做已证迁移/CAS。
+- **XWK-015-S6-01**（原E2/E5）：E2/E5；验法：复用既有结构/迁移/备份；验证六面切换不同Owner/Revision/device/Live/Demo隔离，不读旧孤儿行；真实灾备/连接角色还原按原未证范围。
+- **W-02-FR1**（原POS）：API081精确权限、CAS、END_SESSION 39/39已证；MARK_COMPLETE未授权；验法：保持NOT_MARKED，不超范围施工。
+- **W-02-FR2.a**（原E5）：物理设备scope真实多设备暂停/恢复/撤权未全验；验法：两真实设备及精确修订、并发、撤权负例；继承原CAS/迁移证据。
+- **W-03-FR2.a**（原D3/E2候选）：WatchSession章typed ref/segment_ref字段义务与表契约差额独立于Principal/device；验法：明确章身份/修订绑定与现行字段语义，已有合同则补精确映射，错章拒绝；不重复建表；A17 E2/E3现行逻辑已明；物理映射如确需D3：chapter_ref/segment_ref、playhead unit、主体/精确Revision/device Scope都有明确义务，旧主键迁移已实证；具体表物理差额不能空谈D；现行W4a §12.10 / WATCH V1.2 §10 / API §16 / 策展/章/依据/媒资精确消费已补；保留真实迁移及已有进度正证，不解除C05/复杂媒介。
+- **W-03-FR4**（原E5）：XWK015跨面主体/模式/来源/版本恢复未全验；验法：授权真实主体精确版本与模式恢复及拒绝，继承现有保存证据。
+- **WP-G3-02-S6-IND-03**（原HOLD）：PER025第七来源仅追溯，无批准Checkpoint；不扩任务；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+
+**共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-REVIEW-32.a→WP-G7-01；WAT-006-S6-01→WP-G3-01；RC-REVIEW-27.a→WP-G6-04；WAT-009-S6-01→WP-G3-01。
+
+**API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
+- API-081 POST /api/watch/sessions（CORRECTED/P/E5）：可信Owner/work/revision/device+幂等/Session结束；旧PK状态已过时；W-02/W-03/XWK-015；真实scope与跨面负例；原动作 API-081→FA-033-01。
+
+**U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
+- FA-033-01 记忆观看进度与继续播放 [CORRECTED/P/E5]：W-02/W-03/XWK-015/API081；关联API-081。
+- FA-033-02 跳到前一节/后一节 [P/E5]：W-02，不静默换版。
+- FA-035-01 在章节条导航/自动同步 [P/E5]：W-02；剧目版本、CAS、资格。
+- FA-035-02 从章节卡继续到对应画面 [P/E5]：W-02/XWK-010。
+- FA-X-015 WATCH章节目末尾横向前进箭头 [P/E5]：W-02。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+
+### A18 WP-G6-04 定点工程依据
+
+**现行主核：6项。** PER-009 PER-025 PER-008 PER-010 PER-011 XWK-010 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W3a八方向Envelope、W4a/W4b合法个人恢复、W5a真实EXP/Personal引用及精确版本；已有Resume窄正证保留，原C05活动限制不放开。
+
+**原A16精确责任单元（原位承接4条；不是4个新工程任务）**：
+
+- **X02-FINAL-03.a**（原E3/HOLD；配合WP-G5-02）：Personal→Live EXP来源入口与精确状态恢复未接，非HOME入口；验法：批准EXP Checkpoint支持后精确来源/session/focus恢复及目标鉴权，不以WATCH已证替代。
+- **RC-REVIEW-27.a**（原E5/HOLD；配合WP-G3-02）：WATCH Resume→Personal→同章真实返回与目标重核未证；验法：实际点回同精确版章、刷新/撤权/错版后正确失效；API READY/负例不重做。
+- **P-03-FR3.a**（原E2）：四ACTIVE存量Resume卡在来源不READY时仍误呈现可恢复；验法：来源不可恢复时正确标SOURCE_NOT_READY/INVALID，不错误呈现READY；已有WATCH/JOURNEY正证保留。
+- **XWK-010-S6-01**（原E3/E5和源准入）：E3/E5和源准入；验法：按P-03保留已证适配器；源适配获准后真实同Precision/Owner/版本/位置及返回锚点，拒错版、撤权、ENDED，不复活历史，不用WATCH进度代其他源。
+
+**共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：MOH-014-S6-01→WP-G4-04；RC-REVIEW-14→WP-G4-05；A-01-finding-4→WP-G1G2-02；A-02-finding-4.a→WP-G1G2-02；G05-FINAL-07→WP-G4-04；G04-FINAL-08→WP-G4-04。
+
+**U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
+- FA-009-02 从任务卡继续未完创作 [P/E3]：MOH-014/PER-011/XWK-012，源域读取与权限。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。

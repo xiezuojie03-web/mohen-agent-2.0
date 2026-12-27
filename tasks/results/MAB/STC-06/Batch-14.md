@@ -12,6 +12,8 @@ STC-02／知识资格。沿用 04 底座。14 独占检索中的 topicKey、逐�
 
 ## WP-G5-01 · REV-G5-01-01 至 07
 
+**A18现行增量**：同卡末节 “A18 WP-G5-01 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g5-01-scope"></a>
 
 **施工承接**　主核 16 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -36,6 +38,8 @@ STC-02／知识资格。沿用 04 底座。14 独占检索中的 topicKey、逐�
 
 ## WP-G5-03 · REV-G5-03-01 至 05
 
+**A18现行增量**：同卡末节 “A18 WP-G5-03 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g5-03-scope"></a>
 
 **施工承接**　主核 3 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -58,6 +62,8 @@ STC-02／知识资格。沿用 04 底座。14 独占检索中的 topicKey、逐�
 
 ## WP-G5-05 · REV-G5-05-01 至 07
 
+**A18现行增量**：同卡末节 “A18 WP-G5-05 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g5-05-scope"></a>
 
 **施工承接**　主核 1 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -74,3 +80,110 @@ STC-02／知识资格。沿用 04 底座。14 独占检索中的 topicKey、逐�
 - [整改原件](../MAB_第五步第二阶段WP-G5-05_资料资格失效结果级降级与真实工程保障定点审查报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G5-05_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 上述WP限制仅适用于原整改动作，既有迁移只作证据。追溯 3.2 整改条目 R-08。
+
+## A18审计后现行工程定点依据（W6b；原卡承接增量）
+
+本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
+
+### A18 WP-G5-01 定点工程依据
+
+**现行主核：16项。** EXP-001 EXP-002 EXP-003 EXP-004 EXP-015 EXP-018 EXP-028 EXP-030 EXP-012 EXP-014 EXP-005 EXP-006 EXP-009 EXP-010 EXP-011 EXP-013 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W5a EXP V1.3 §10逐边、有权追问和API-X02双前置，原API014 423保护；H13/Provider真实门不解除，输入/输出合法证据/认知冲突不作史实。
+
+**原A16精确责任单元（原位承接11条；不是11个新工程任务）**：
+
+- **EXP-002-S6-01**（原E3；配合WP-G5-02）：E3；验法：沿既有Owner/权利/Gate/ledger，只有获准同Session和精确焦点执行，持久Tool/Event/回执/失败关闭；不新造Provider授权或断言实际HTTP状态码。
+- **EXP-004-S6-01**（原E3/HOLD；配合WP-G5-02）：E3/HOLD；验法：已有合法只读投影范围先按明确合同；需Agent生成时先获专业授权，候选不是事实与自动焦点，不借视觉资格越权。
+- **EXP-013-S6-01**（原E3）：E3；验法：按证据/来源/认识状态呈现正式合格解释、冲突和未决问题，失效拒绝/降级，不引入未授权Agent产出。
+- **X01-FINAL-04**（原D3/HOLD）：H13无dispatch授权且生成schema类型不足；验法：正式授权前明确类型化schema/validator、证据风险和拒绝；保持无图；现行W5a §12.12 / HOME V1.2 §10 / EXP V1.3 §10 / API §18 / 三视图/精确关系/DiscoveryRecord A线/图见两门已补；受限B线、D02/H13不得开启。
+- **X01-FINAL-05**（原E5）：EXP publicAgentContext已注入，运行配置和合格材料正向未证；验法：脱敏配置/合法项目正向和失败关闭；不重复验证空态。
+- **X01-FINAL-03**（原HOLD）：详情423 qualified_projection_required为安全拒绝；验法：真实合格投影前不开放，不认产品通过。
+- **X01-FINAL-02.a**（原D3）：逐关系边精确对象/Revision/证据/方向/权利与资格合同未完整；验法：补稳定边ID、端点、关系类型/方向、来源/冲突/资格字段和失效契约；现行W5a §12.12 / HOME V1.2 §10 / EXP V1.3 §10 / API §18 / 三视图/精确关系/DiscoveryRecord A线/图见两门已补；受限B线、D02/H13不得开启。
+- **X01-FINAL-02.b**（原E3候选/已证局部）：关系裸字符串、分类器未接，先依据已明确降级规范执行并待前项完整合同；验法：不将裸边作事实，精确边合法消费，冲突/未知/撤权明确；A17 E3已明确差额＋HOLD正向输入：现有分类器已接，逐边精确证据/对象/方向的共享源及合法消费投影按既有字段整改；缺合格输入继续诚实降级。 **现行定点纠偏：** EXP030复核classifier已实际调用，撤原未接表述。保留合法逐边证据与精确消费差额，具体字段缺口只候选。
+- **X01-FINAL-01**（原E1/E3）：Live EXP关系图/时间轴未呈现，API摘要不是舞台；验法：有资格真实对象以正确时空/关系表达；空态/撤权、不混Demo。
+- **WP-G5-01-S6-IND-05**（原E3）：API019无对象对/时期对/维度输入，只返回当前时间投影和计数；比较服务义务独立于时间轴呈现；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。 **现行定点纠偏：** EXP011 B3 §11.4.9已明CompareSurface，非额外设计。
+- **X01-FINAL-06**（原CORRECTION）：X01九直G5-01，EXP031 G5-05；第7类不晋直；验法：不改既定WP。
+
+**共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：KNO-016-S6-01→WP-G1-09；KNO-017-S6-01→WP-G1-09。
+
+**API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
+- API-012 GET /api/explore/entities/:id（HOLD）：已登录后明确423 qualified_projection_required，无合格实体详情；X-01；合法目标资格、实体版本和证据；原动作 API-012→FA-043-01/FA-047-02。
+- API-013 GET /api/explore/events/:id（HOLD）：已登录后明确423，事件详情未接；X-01；事件版本证据与资格；原动作 API-013→FA-046-01。
+- API-014 GET /api/explore/relations/:id（HOLD）：已登录后明确423，关系详情未接；X-01；关系方向时间及证据资格；原动作 API-014→FA-043-02。
+- API-017 GET /api/explore/sessions/:id/surfaces（P/E3）：Owner-only但全局relation summary，不同于session焦点资格矩阵；X-01/X-03；情境与实际资格；原动作 API-017→FA-042-02。
+- API-019 GET /api/explore/spatial/compare（P/E3）：返回summary timeline，无具体多期比较参数；X-04；真实对比而非简单覆盖统计；原动作 API-019→FA-045-02。
+- API-059 POST /api/explore/sessions/:id/query（E3）：Owner-only后runResearch(question)无合法ledger/context，缺业务HOLD映射；A17 E3/HOLD：guardRoute owner-only后runResearch(question.trim())无ledger/可信session焦点上下文；prerequisite明确PERSISTENT_TOOL_LEDGER_REQUIRED等HOLD且无合法授权不允许外发；原动作 API-059→FA-040-01/FA-041-01/FA-050-02。
+- API-X02 POST /api/explore/sessions/:id/insight-views（E3/HOLD）：Owner-only但generateInsightView(question)缺auth，helper拒绝返回null且200 false；A17 E3/HOLD双前置：图见Route owner-only但无auth传generator→helper拒绝null，即便补auth仍runResearch(question)无ledger及合法上下文；必须同时具授权/账本/焦点/资格并保证安全HOLD，不能仅传auth或生成任意图；原动作 API-X02→FA-X-017。
+
+**U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
+- FA-040-01 点击换视角追问 [E3/HOLD]：X-02/X-03/API059；关联API-059。
+- FA-040-02 切换时间/空间解释角度 [SCOPE/E5]：体验§4.1/4.4、X-01/X-04。
+- FA-041-01 提交自然语言历史问题 [E3/HOLD]：X-02/X-03/MOH-012；关联API-059。
+- FA-042-01 切换时间空间关系故事模式 [SCOPE/P]：体验§4.2/4.4、X-01/X-04。
+- FA-042-02 查看该模式所需资产资格 [P/E3]：X-01/X-03/API017；关联API-017。
+- FA-043-01 点选人物地点关系节点 [HOLD]：X-01/API012；关联API-012。
+- FA-043-02 点选关系线看形成原因 [HOLD]：X-01/API014；关联API-014。
+- FA-045-02 比较多时段地理关系 [P/E3]：X-04/API019；关联API-019。
+- FA-046-01 点击历史时间轴事件 [HOLD]：X-01/API013；关联API-013。
+- FA-046-02 移动时间指针比较变化 [SCOPE/HOLD]：X-01/X-04。
+- FA-047-02 从检索结果定位到关系图 [P/E3]：X-01/X-02，C-01；关联API-012。
+- FA-048-02 切换原件细读和叙事摘要 [SCOPE/P]：X-01/X-04/S-03。
+- FA-050-02 从墨痕叙事发起追问 [E3/HOLD]：X-02/G-05/API059/MOH-006；关联API-059。
+- FA-X-017 EXP生成图见按钮 [E3/HOLD]：X-01/X-04/M5-02；关联API-X02。
+- FA-X-019 EXP时间线显示全部切换 [SCOPE/P]：X-01/X-04。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+
+### A18 WP-G5-03 定点工程依据
+
+**现行主核：3项。** EXP-029 EXP-007 EXP-008 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W5a逐证据时空、S1—S5与原合格API018；地图/原图/配准/精度与文字位置分离，真实topic及合法权利，缺证安全降级；复杂媒介门不改。
+
+**原A16精确责任单元（原位承接8条；不是8个新工程任务）**：
+
+- **X04-FINAL-02**（原HOLD）：0空间claim/link/applicability且PostGIS无，S1–4数据/方法门；验法：获准方法/真实合格证据、适用空间及必要运行条件；不把缺数据等同可直接安装依赖。
+- **X04-FINAL-03**（原HOLD）：S5 visuals空、原件权利资格未验；验法：合法原图精确版本、权利、资格及可解释定位；不展示未授权内容。
+- **X04-FINAL-04**（原RELATION）：EXP007/008无直接Mapping/WP；验法：不强归X04。
+- **X04-FINAL-05**（原CORRECTION）：EXP006直X01上下文X04；EXP029直X04 G5-03；验法：不改既定范围。
+- **X04-FINAL-06**（原POS）：Batch14专题隔离、标识及空态已证；验法：不重做。
+- **X04-FINAL-07**（原E5/HOLD）：真实数据不足，空间/S5正向未验；验法：真实授权空间/原图正向、错版/撤权拒绝；不重跑空态。
+- **X04-FINAL-01**（原POS）：API018、控制读函数、面板、几何失败关闭已有；验法：不证明正向空间。
+- **X01-FINAL-08**（原POS）：空间S1–S5属于X04/G5-03而非X01关系图；验法：不计关系图PASS。
+
+**API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
+- API-018 GET /api/explore/spatial（P/HOLD）：认证、topic、DB签名token及空间证据，缺合格对象/H-18未证；X-04；主题隔离与合法时空精度；原动作 API-018→FA-045-01。
+
+**U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
+- FA-044-01 缩放平移及图层开关 [SCOPE/HOLD]：X-04/H-18，五种证据表达。
+- FA-044-02 恢复默认视角 [SCOPE/E5]：X-04/X-02。
+- FA-045-01 请求历史地理投影 [P/HOLD]：X-04/H-18，来源精度/误差；关联API-018。
+- FA-X-018 EXP图例说明入口 [SCOPE/HOLD]：X-04/H-18。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+
+### A18 WP-G5-05 定点工程依据
+
+**现行主核：1项。** EXP-031 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W2b1 P08精准闭包、旧964无版边不猜、独立实际目标消费；EXP031正式主核，相关Admin影响/Studio源/发布/Personal引用按原域消费。共享闭包仅一次。
+
+**原A16精确责任单元（原位承接2条；不是2个新工程任务）**：
+
+- **RC-SHARED-09**（原E1/E3；配合WP-G1G2-02/WP-G1-08）：精准Revision依赖失效、下游结果级重核不全；验法：精确依赖绑定、失效事件结果级传播、撤权清除且不受影响有效结果保留；不以局部资格删除冒充传播。
+- **WP-G5-05-S6-IND-02**（原E4）：964世界依赖边无精确修订钉扎，不能从对象级猜测；保留LEGACY_UNPINNED，可信边才迁移；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+
+**共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：KNO-021-S6-01→WP-G1-07；KNO-023-S6-01→WP-G1-07；GAT-010-S6-01→WP-G1G2-02；ADM-017-S6-01→WP-G1G2-02；RC-SHARED-10.a→WP-G7-05；ADM-032-S6-01→WP-G1G2-02；PER-004-S6-01→WP-G6-03。
+
+**API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
+- API-048 POST /api/admin/assets/:id/invalidation-requests（HOLD）：operator调用撤销桥正确503，不代签；GAT-010/EXP-031；P08精准撤权；原动作 API-048→FA-058-02。
+- API-053 POST /api/admin/rights/invalidate（HOLD）：独立Gate revoke桥503，无operator代Reviewer；GAT-010/P08/EXP-031；原动作 API-053→FA-059-02。
+
+**U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
+- FA-058-02 查看资产详情并申请撤权 [HOLD]：GAT-010/API048；关联API-048。
+- FA-059-02 发起定向撤权 [HOLD]：GAT-010/API053；区别权限与知识资格；关联API-053。
+
+U07跨API配合：FA-X-030→WP-G1G2-02。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。

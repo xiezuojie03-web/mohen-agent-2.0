@@ -12,6 +12,8 @@ STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01�
 
 ## WP-G6-01 · REV-G6-01-01 至 06
 
+**A18现行增量**：同卡末节 “A18 WP-G6-01 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g6-01-scope"></a>
 
 **施工承接**　主核 4 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -32,6 +34,8 @@ STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01�
 
 ## WP-G6-02 · REV-G6-02-01 至 06
 
+**A18现行增量**：同卡末节 “A18 WP-G6-02 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
+
 <a id="wp-g6-02-scope"></a>
 
 **施工承接**　主核 7 项。原复核 PASS_WITH_LIMITATIONS，仅限原范围。按[承接规则](README.md#wp-use)核当前差额。
@@ -50,3 +54,53 @@ STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01�
 - [整改原件](../MAB_第五步第二阶段WP-G6-02_Personal概览个人档案札记偏好与现有个人对象定点审查报告_20261220_V0.1.md) · [独立复核](../MAB_第五步第三阶段_WP-G6-02_AI辅助独立技术复核记录_20261221_V0.1.md)
 
 上述WP限制仅适用于原整改动作，既有迁移只作证据。追溯 3.2 整改条目 R-09。
+
+## A18审计后现行工程定点依据（W6b；原卡承接增量）
+
+本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
+
+### A18 WP-G6-01 定点工程依据
+
+**现行主核：4项。** GL-015 PER-001 PER-002 PER-024 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W1b SECURITY §12.2.1实际Grant范围/确认/期限、真实受托方及策略；已证8/8隔离与15只读保留，4真实表空和503实际门。GL015授权可见归本包；不推新权利。
+
+**原A16精确责任单元（原位承接7条；不是7个新工程任务）**：
+
+- **RC-REVIEW-29.a**（原E2）：PersonalDataGrant消费者函数无grantee/resource/scope，不能作完整授权；验法：逐请求受托主体/资源/范围/动作/有效期/用途/撤权重核；未批准保持503与deny；现行W4b §12.11 / Personal V1.2 §9 / SECURITY §12.2.2 / L5_L8 §6 / API §17 / 个人权利/保留清除和真实同意/D00具体设计；真实政策/生产、L7/8公开/贡献准入未获证。
+- **RC-REVIEW-29.b**（原E2候选）：Grant申请expiry仅即时返回未持久；需确认批准的存储义务；验法：若合同要求申请期限恢复/审核，采用正式现有存储路径并读取事件；禁止自行增表；A17 D3仅申请与生效期区别；E按已明：expires_at、撤回及默认拒绝已明；申请回执中具体请求期限需和签发有效期限明确，不暗定默认。持久显示/生效期限不匹配才工程整改；现行W1b §12.4 / SECURITY §12.1.1/12.2.1/14.4 / 具体身份审批/请求范围技术机制已补；真实Approver/Grant策略未签，不构成新施工授权。
+- **RC-REVIEW-29.c**（原E2）：activate未重新验证最新grantee/purpose registry及动作；验法：申请后注册项失效/动作变更负例，零错误激活，保留deny。
+- **P-02-FR1**（原HOLD；配合WP-G7-02）：Grant粒度/默认期限尚未签认；验法：批准范围+有效注册后才可激活；503正确。
+- **P-02-FR4.a**（原E3；配合WP-G7-05）：Grant到期函数有但实际调度与状态/审计事件闭合未证；验法：合法Grant到期即DENY且状态/事件按合同，调度失效安全；无真实Grant先保持503，来源迁移另RC17。
+- **P-02-FR4.b**（原E5/HOLD；配合WP-G7-02）：授权激活→实际消费者使用→撤回→后续拒绝尚未验证；验法：按合法用途/受托主体/范围及精确对象完整生命周期正反，不建假Grant。
+- **G03-FINAL-01**（原RELATION）：GL-015授权状态可见：主核G6-01、P-02语义归属；G-03仅导航上下文，当前正式边冲突；验法：A17复核实际P-02定义后A18校准正式矩阵；不改变现有Grant HOLD。
+
+**共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-REVIEW-17→WP-G7-01。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+
+### A18 WP-G6-02 定点工程依据
+
+**现行主核：7项。** PER-003 PER-017 PER-021 PER-018 PER-019 PER-020 MOH-005 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
+
+**新增适用权威及具体边界**：W3a真实会话/信号/偏好、W4b个人对象数据权利及W1b Grant；现有Preference、Tag/Assignment等真源保护，无已读新模型；PD03已决，个人源与Host消费者分责。
+
+**原A16精确责任单元（原位承接15条；不是15个新工程任务）**：
+
+- **RC-REVIEW-27.b**（原E2；配合WP-G6-05）：PersonalSpaceWorkbench默认overview、未读取region/journey查询，已有深链href不恢复目标旅程；验法：合法精确journey/region从深链接进入正确对象，错/不可用对象明确降级；不得重建Journey服务或把href当实际返回。
+- **P-01-FR1**（原ALIAS；配合WP-G6-05）：Personal深链接未恢复对应Journey【仅同一实施子句引用RC-REVIEW-27.b→WP-G6-02，保留独立验收】；验法：恢复精确journey/region；不是href存在即通过。
+- **MOH-005-S6-02**（原E_LIVE_PROACTIVE_HINT_AND_PROMPT_TYPE_CONSUMERS_NOT_CONNECTED；配合WP-G4-04/WP-G4-06）：E_LIVE_PROACTIVE_HINT_AND_PROMPT_TYPE_CONSUMERS_NOT_CONNECTED【仅同一实施子句引用G04-FINAL-03.b→WP-G4-04，保留独立验收】；验法：Connect Live proactive hint generation/delivery to qualifying evidence/events and gate only mutable prompt types using account preference plus current workface override. Disabled proactive hints must not block user-initiated dialogue/tasks. Mandatory task/approval/security/governance notifications remain independent and deliverable.。
+- **WP-G6-02-S6-IND-05**（原E3）：PD03偏好已持久，音频静音/Live主动提示实际消费者未接，不能重复建偏好库；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **MOH-005-S6-01**（原E_AUDIO_OUTPUT_CONSUMER_NOT_CONNECTED；配合WP-G4-04）：E_AUDIO_OUTPUT_CONSUMER_NOT_CONNECTED；验法：Inventory actual Live audio output surfaces. Where an output exists, audio_muted=true suppresses that output and false restores it; if none exists, the UI must not imply an active audio effect. Muting must not suppress visual hints or mandatory notifications.。
+- **MOH-005-S6-03**（原E_IDENTITY_CHANGE_INVALIDATION_RISK_NOT_BROWSER_CONFIRMED；配合WP-G7-02）：E_IDENTITY_CHANGE_INVALIDATION_RISK_NOT_BROWSER_CONFIRMED；验法：On verified Principal identity change, invalidate prior Host account preference and temporary override before rendering the new identity; reload from server-derived session Principal. Test A→B→A without full reload; never trust a client-supplied principal id.。
+- **MOH-005-S6-04**（原E5_CROSS_DEVICE_AND_FULL_LIVE_CONSUMER_VERIFICATION；配合WP-G7-02）：E5_CROSS_DEVICE_AND_FULL_LIVE_CONSUMER_VERIFICATION；验法：Test same-account two-device read-after-write, concurrent stale-version 409/reload recovery, restore to new version, QA/PEER isolation, A→B→A preference invalidation, Live mutable prompt filtering and mandatory notification independence.。
+- **P-01-FR2**（原E2）：Personal Live概览九面板与R4六块不符；验法：恢复六块及一致导航/测试；若改变体验则依据D1正式决策，不由工程自选。
+- **P-01-FR3.a**（原E5候选）：独立PersonalProfile与五区真实旅程不全；验法：逐已准入个人对象/查询/恢复/错误与已保存偏好真实回执；不以账户摘要代替Profile或扩未批准区；A17 E5范围保留：独立Profile与五区实际体验未完整验，已有身份/资料及局部Personal真实证据继承，具体缺UI按当前设计定点。
+- **WP-G6-02-S6-IND-02**（原E5）：已加载札记可展开超过五条，但API全账户分页完整性未证，旧五条硬限制已纠正；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G6-02-S6-IND-03**（原E5）：已有札记CRUD/CAS与单札记软删除；真实认证冲突、重放、跨主和刷新验证未齐；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G6-02-S6-SUP-01**（原E2）：札记无变化PATCH仍递增row_version及updated_at，违反Batch10不变保存不增版约束；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G6-02-S6-SUP-02**（原D3候选）：标签目录文案已读与不存在read状态、未呈现assignment语义混淆；先明确模型，不擅建已读字段；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工；A17 E1/E3标签Assignment语义已明；无已读D需求：Tag与Assignment分别有明确生命周期，未定义已读；修正已读错误文案、呈现真实关联，不建立Tag read字段；现行A17 §11.6.5/独立候选裁定；现有权威不重复 / A17确认Tag/Assignment已定义，无已读设计需求，修正错误文案及关联E1/E3。
+- **WP-G6-02-S6-IND-06**（原HOLD）：PER019仅第7类追溯，不派多对象关系任务；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G6-02-S6-IND-07**（原HOLD）：PER020仅第7类追溯，不将目标引用等同证据内容阅读；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+
+**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
