@@ -21129,5 +21129,2965 @@
       }
     ],
     "next": "阶段6：继续剩余23个唯一WP及补充原件的责任差额反查，并逐308能力（118继承、188新增详细、2保留）比对现有216发现、188责任/证据记录及本轮30差额分句；归并重复、定位实质责任候选。随后核45历史、U07/API义务及既有旅程证据，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_wp_individual_and_supplements": {
+    "date": "2026-12-27",
+    "source_head": "651309e371399fef90ea234725cb0105dc59fe6a",
+    "method": "剩余23个唯一WP、已覆盖G7-02独立补强、G6-02/G6-05各补充原件，合计26份；原件逐finding/root_cause映射既有记录或明确差额/边界，当前树Blob验证。独立原件重复ID以源文件+原ID区分。仅做历史证据交付核验，候选与明确事实分开。",
+    "summary": {
+      "source_files": 26,
+      "additional_unique_wp": 23,
+      "covered_total_unique_wp": 40,
+      "total_source_files": 33,
+      "original_finding_rows": 117,
+      "precise_delta_or_boundary": 28,
+      "first_batch_precise_units": 30,
+      "final_independent_root_cause_count": null
+    },
+    "records": [
+      {
+        "wp": "WP-G1-10",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-10-20261226.json",
+        "source_blob_sha": "b65534f3e8ae921eb08b098ed4237a04bf1eb4ad",
+        "scope": "WP-G1-10 independent terminal review; AST-010, STD-C05, STD-C06; Batch-08 remaining work package",
+        "original_verdict": {
+          "wp": "WP-G1-10",
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "original_mab_basis": "READY_WITH_LIMITATIONS",
+          "design_basis": "COMPLETE_FOR_SCOPE",
+          "engineering": "PARTIAL",
+          "product_complete_pass": false,
+          "owner_decision_required": false
+        },
+        "original_limits": {
+          "unit_tests": "Source reviewed; not executed in this audit.",
+          "browser_e2e": "NOT_RUN",
+          "production_http": "NOT_RUN",
+          "provider_or_media_download_generation_playback": "NOT_RUN",
+          "schema_migration_permission_write_deployment": "NOT_RUN",
+          "production_mutation": "NONE"
+        },
+        "original_next": "DLG-009 scope determination: read current G2 work-package organization and ADM-004 closeout evidence, then decide whether DLG-009 and existing WP-G1G2-02 are the same shared candidate/publication chain. Do not create a duplicate work package, redo ADM-004, or jump to G3-G7.",
+        "rows": [
+          {
+            "source_finding_id": "G1-10-E1",
+            "original_finding": {
+              "id": "G1-10-E1",
+              "type": "engineering/user-experience",
+              "severity": "material",
+              "finding": "The media-candidates API returns REGISTERED_CANDIDATES with selection_state=HOLD and a reason, but StudioWorkbench consumes only body.assets and renders a generic '画面候选素材' list with title/license/author. It drops the backend HOLD/state/reason and does not display per-item current action rights or stable identity; this can make a registration catalogue look like selectable media."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-22"
+            ],
+            "precise_delta": {
+              "id": "WP-G1-10-S6-IND-01",
+              "type": "E1",
+              "problem_or_boundary": "候选媒体列表丢弃HOLD状态/原因及逐项可行动权利，误导可选",
+              "owner_wp": "WP-G1-10",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-10-E2",
+            "original_finding": {
+              "id": "G1-10-E2",
+              "type": "engineering/integration",
+              "severity": "material",
+              "finding": "selectMediaCandidates reads public.assets rows where status='verified' and returns only title/license/author/intended_use. It does not return stable Asset/AssetRevision/Source typed references, Work/Beat binding, or a current rights snapshot."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-22"
+            ],
+            "precise_delta": {
+              "id": "WP-G1-10-S6-IND-02",
+              "type": "E3",
+              "problem_or_boundary": "媒体候选缺Asset/Revision/Source精确引用与Work/Beat当前权利绑定",
+              "owner_wp": "WP-G1-10",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-10-E3",
+            "original_finding": {
+              "id": "G1-10-E3",
+              "type": "engineering/integration",
+              "severity": "material",
+              "finding": "The media-selection POST remains a deliberate 503/HOLD fail-closed route; no media_selection AssetHead/AssetRevision rows exist in production. The generic Asset repository supports the media_selection kind, but no specific user selection persistence path is connected."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-22"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-10-E4",
+            "original_finding": {
+              "id": "G1-10-E4",
+              "type": "experience",
+              "severity": "material",
+              "finding": "The main Studio preview renders beats[0] only; later beats are listed as text rather than receiving their own per-Beat media/rights/selection view."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-22"
+            ],
+            "precise_delta": {
+              "id": "WP-G1-10-S6-IND-04",
+              "type": "E1",
+              "problem_or_boundary": "创作预览仅beats[0]，其余节拍独立媒资权利/选择视图缺失",
+              "owner_wp": "WP-G1-10",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-10-E5",
+            "original_finding": {
+              "id": "G1-10-E5",
+              "type": "boundary",
+              "severity": "limitation",
+              "finding": "generateWorkPanels creates text visual-style and soundtrack plans only and is blocked when external processing is not authorized. These texts are not actual media and must not be treated as selected/generated media."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-22"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1G2-02",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1G2-02-20261226.json",
+        "source_blob_sha": "4a6b540376fe87db677ff5820175c8018a284752",
+        "scope": {
+          "wp": "WP-G1G2-02",
+          "capabilities": [
+            "STD-D07",
+            "ADM-004",
+            "ADM-005",
+            "ADM-006",
+            "ADM-007",
+            "ADM-008",
+            "ADM-031",
+            "DLG-009"
+          ],
+          "dlg009_scope": "FE-1—FE-4 are already included in WP-G1G2-02; DLG-009 is not a separate work package. Reuse the shared object chain and WP-G7-05 evidence only for the shared connection boundary."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "prior_mab_stage2_basis": "READY_WITH_LIMITATIONS",
+          "prior_ai_review": "PASS_WITH_LIMITATIONS (historical, superseded by this current-main recheck)",
+          "design_basis": "COMPLETE_FOR_SCOPE",
+          "engineering": "PARTIAL",
+          "product_complete_pass": false,
+          "owner_decision_required": false
+        },
+        "original_limits": {
+          "current_turn_browser_e2e": "NOT_RUN",
+          "current_turn_production_http": "NOT_RUN",
+          "unit_tests": "Source reviewed; not executed in this audit.",
+          "production_mutation": "NONE",
+          "code_or_schema_change": "NONE",
+          "deployment_change": "NONE"
+        },
+        "original_next": "WP-G6-01 (Batch-10 first card). DLG-009 is not a separate work package and is already contained in WP-G1G2-02.",
+        "rows": [
+          {
+            "source_finding_id": "G1G2-E1",
+            "original_finding": {
+              "id": "G1G2-E1",
+              "type": "E1 engineering authorization",
+              "severity": "material",
+              "finding": "Publish and unpublish API routes authorize by the global operator role. The database functions validate actor presence, exact revision/current Gate/rights and self-review constraints, but do not check a project/object/action/purpose/time-bounded GovernanceGrant. Production identity.governance_grants and identity.project_memberships both contain zero rows. The required scoped operator authorization is therefore not evidenced or enforced by the current route/DB path."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-05.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1G2-E2",
+            "original_finding": {
+              "id": "G1G2-E2",
+              "type": "E2 engineering qualification",
+              "severity": "critical",
+              "finding": "The formal Studio publish branch in publication.ts intentionally bypasses requireIndependentWorkPublicationG5 and calls formalPublish directly. The Watch read SQL then calls qualification_allows with ga.consumer (the stored Gate consumer) instead of requiring consumer='watch'. In production the one active Studio pointer has a producer G5, no Watch-bound work_revision_binding/qualification_refs were found, yet the current STUDIO_REVISION_WATCHABLE_SQL predicate returns one row. This permits a producer-context Gate to satisfy the Watch read predicate and does not meet DLG-009 FE-4 consumer-specific qualification."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-02"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1G2-E3",
+            "original_finding": {
+              "id": "G1G2-E3",
+              "type": "E3 engineering/user-state",
+              "severity": "material",
+              "finding": "AdminWorkbench states that Owner-authored works must use a separate Owner responsibility confirmation path. The current ADM-004 V1.1 policy decision says no current policy specifies a mandatory OwnerReleaseConfirmation trigger; Owner=Creator does not automatically trigger it. The UI wording therefore overstates a conditional future mechanism and can mislead users/operators. No default Owner gate or OwnerReleaseConfirmation service should be added."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-33.a"
+            ],
+            "precise_delta": {
+              "id": "WP-G1G2-02-S6-IND-03",
+              "type": "E1",
+              "problem_or_boundary": "Admin误称Owner创作必需独立责任确认，现行ADM004政策未规定必触发",
+              "owner_wp": "WP-G1G2-02",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1G2-E4",
+            "original_finding": {
+              "id": "G1G2-E4",
+              "type": "E4 source-of-truth consistency",
+              "severity": "inherited",
+              "finding": "Formal Admin/Watch paths read the Studio work_revisions envelope content while KALC §19.1 and the G2 contract specify publication.work_revisions as the unique body source and the Studio row as an envelope/reference. Three currently mapped production envelope/body pairs have identical title/content, but the dual read source remains and can diverge. This is inherited from WP-G1-08 and must be cross-referenced, not duplicated as a new root cause."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-20"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1G2-E5",
+            "original_finding": {
+              "id": "G1G2-E5",
+              "type": "E5 journey verification",
+              "severity": "material",
+              "finding": "Current production has one exact formal object chain and the current Watch SQL predicate returns one row, but that predicate is not consumer-specific as required above. No current-turn browser/API E2E was run to prove the same user/work/revision journey across Studio, Admin and WATCH, including withdrawal/revocation and refresh."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-19"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G7-02",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G7-02-20261226.json",
+        "source_blob_sha": "522c17e86ddb361fb53e08d4c390c1dcacb7f146",
+        "scope": {
+          "wp": "WP-G7-02",
+          "capabilities": [
+            "GL-014",
+            "XWK-014",
+            "XWK-016",
+            "ADM-018",
+            "ADM-021",
+            "ADM-030"
+          ],
+          "cross_dependency": "WP-G7-05 owns actual runtime DB session_user/current_user evidence; do not duplicate that verification."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "prior_mab_stage2_basis": "READY_WITH_LIMITATIONS",
+          "prior_ai_review": "PASS_WITH_LIMITATIONS (historical; superseded by current production recheck)",
+          "design_basis": "COMPLETE_FOR_SCOPE",
+          "engineering": "PARTIAL",
+          "product_complete_pass": false,
+          "owner_decision_required": false
+        },
+        "original_limits": {
+          "browser_e2e": "NOT_RUN",
+          "production_http": "NOT_RUN",
+          "session_revocation_live_test": "NOT_RUN; feature flag unverified and no revocation rows",
+          "machine_runtime_session_user": "NOT_VERIFIED_HERE; delegated to WP-G7-05",
+          "production_mutation": "NONE",
+          "code_or_schema_change": "NONE",
+          "deployment_change": "NONE"
+        },
+        "original_next": "WP-G6-02 (Batch-10 third card).",
+        "rows": [
+          {
+            "source_finding_id": "G7-02-E1",
+            "original_finding": {
+              "id": "G7-02-E1",
+              "type": "E1 authorization boundary",
+              "severity": "critical",
+              "finding": "guard.ts/ownership.ts retain owner===uid OR global operator role access. guardRoute passes the global operator check; it does not require a project/object/action/purpose/expiry GovernanceGrant. Three active production accounts carry operator. The same code blobs are deployed on the production alias. With zero ProjectMembership and zero GovernanceGrant rows, the global operator path is the only demonstrated cross-owner allow path."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-05.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G7-02-E2",
+            "original_finding": {
+              "id": "G7-02-E2",
+              "type": "E2 grant issuance/revocation boundary",
+              "severity": "critical",
+              "finding": "The Owner-only decide_access_request function is a legitimate request-approval path that creates Membership and GovernanceGrant, correcting the historical report's overly broad 'no issuance path' statement. However create_access_invite permits global operator/reviewer roles to create project invites; accept_access_invite then creates ProjectMembership. revoke_governance_grant and revoke_project_membership also permit global operator/reviewer roles without checking scoped GrantIssuer authority. These are not project/object-scoped governance grants."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-18.a"
+            ],
+            "precise_delta": {
+              "id": "WP-G7-02-S6-IND-02",
+              "type": "E2",
+              "problem_or_boundary": "invite发放和Grant/Membership撤回仍由全局operator/reviewer放行，缺具名GrantIssuer权限；合法Owner审批正证保留",
+              "owner_wp": "WP-G7-02",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G7-02-E3",
+            "original_finding": {
+              "id": "G7-02-E3",
+              "type": "E3 session/role context",
+              "severity": "material",
+              "finding": "The session carries the account's roles array and guard checks any matching label; there is no per-request ActiveRole/ManagementRole context. auth.ts checks server-side session revocations and session_not_before only when MOHEN_REVOCABLE_SESSIONS_ENABLED=true. Production has zero web_session_revocations and session_not_before set on all 11 users, but the flag value could not be independently confirmed from encrypted/truncated Vercel environment metadata. Thus live revocation enforcement is unverified."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-18.b",
+              "WP-G7-02-S6-01"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G7-02-E4",
+            "original_finding": {
+              "id": "G7-02-E4",
+              "type": "E4 machine identity binding",
+              "severity": "critical",
+              "finding": "Production has one current unrevoked GateServiceCredential, mapped to a verified account, but its reviewer_binding_id points to an inactive/expired GateReviewerBinding; zero current credentials have a valid active/unexpired binding. There are 20 expired GateReviewerBindings still marked active and 7 expired GateServiceCredentials still unrevoked. A machine DB role exists and is least-privileged, but no current human-reviewer-to-machine credential chain is evidenced."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-16"
+            ],
+            "precise_delta": {
+              "id": "WP-G7-02-S6-IND-04",
+              "type": "E2",
+              "problem_or_boundary": "有效机器Credential所指ReviewerBinding已失效，过期记录仍active/unrevoked；实际链无有效绑定，不推已发生越权",
+              "owner_wp": "WP-G7-02",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G7-02-E5",
+            "original_finding": {
+              "id": "G7-02-E5",
+              "type": "E5 production journey evidence",
+              "severity": "material",
+              "finding": "Production has 4 Principals and 4 verified account links out of 11 users, 44 projects with 40 owner accounts mapped to verified Principals and 4 unmapped, but zero ProjectMembership, GovernanceGrant, AccessRequest, AccessEvent or Invite rows. No legitimate positive project-scoped allow journey or cross-owner deny/role-change/revocation HTTP journey was executed. Actual runtime DB session identity is explicitly delegated to WP-G7-05 and remains unproven here."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-05.b",
+              "RC-REVIEW-18.a",
+              "RC-REVIEW-16"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-05",
+        "supplement": true,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-05-supplement-20261226.json",
+        "source_blob_sha": "7988766ab9e5808eb5b571f00d3690b366885a84",
+        "scope": {
+          "wp": "WP-G6-05",
+          "supplement_to": "A16 V1.170 §10.6.297",
+          "reason": "Additional current-main source and production aggregate inspection after the terminal review; no new WP scope."
+        },
+        "original_verdict": {
+          "wp_status": "PARTIAL_WITH_FINDINGS",
+          "owner_decision_required": false,
+          "wp_count_delta": 0
+        },
+        "original_limits": {
+          "browser": "Reuse Batch-11 QA evidence; this supplement did not run browser E2E.",
+          "client_retry": "Source-proven only; no simulated lost-response production request.",
+          "orphan_cause": "UNKNOWN.",
+          "production_mutation": "NONE"
+        },
+        "original_next": "WP-G6-07 (Batch-12 first card); keep WP-G6-05 PARTIAL_WITH_FINDINGS and carry all findings to final root-cause merge.",
+        "rows": [
+          {
+            "source_finding_id": "G6-05-E4",
+            "original_finding": {
+              "id": "G6-05-E4",
+              "type": "E2 client idempotency/recovery gap",
+              "severity": "material",
+              "finding": "The production QA run proves server replay when the same Idempotency-Key is resubmitted. The live client does not preserve that key per user intent: createJourney, command and remove actions call newKey() for each attempt. If a POST committed but the response was lost, a user retry uses a new key and can create a duplicate Journey. If a command committed but the response was lost, a retry uses a new key with stale expected_version and returns VERSION_CONFLICT instead of replaying the original success. The live UI has no reconciliation-by-original-key path. This is not contradicted by the Batch-11 harness's same-key replay test; that test validates the server, not the UI retry lifecycle."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-05-S6-SUP-01",
+              "type": "E2",
+              "problem_or_boundary": "Journey客户端每次尝试生成新幂等键，未知回执重复创建或错误CAS冲突，服务端同键正证不覆盖",
+              "owner_wp": "WP-G6-05",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-05-E5",
+            "original_finding": {
+              "id": "G6-05-E5",
+              "type": "E3 production aggregate integrity",
+              "severity": "material",
+              "finding": "Fresh read-only aggregate comparison found 8 distinct JOURNEY event aggregate IDs but only 5 rows in personal.journeys; 3 event aggregate IDs and 3 write_receipts resource IDs have no current Journey row. There are 78 JOURNEY domain_events and 74 Journey write_receipts (8 create, 60 command, 2 patch, 4 delete). domain_events has no receipt_id/idempotency_key, and neither domain_events nor write_receipts has a foreign key to journeys, so the four-event difference cannot be correlated/reconciled from the current schema. Current app runtime has no DELETE on journeys and API DELETE is soft-delete only; missing aggregate cause remains UNKNOWN and must not be attributed to current app code."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-05-S6-SUP-02",
+              "type": "E4",
+              "problem_or_boundary": "8个JOURNEY事件aggregate仅5个当前Journey，三个事件及receipt ID孤立；78事件/74回执不能关联对账，原因UNKNOWN",
+              "owner_wp": "WP-G6-05",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-05-E6",
+            "original_finding": {
+              "id": "G6-05-E6",
+              "type": "E2 user-operability gap",
+              "severity": "material",
+              "finding": "LiveJourneyPanel displays unresolved_questions and the Repository ADD_NODE handler accepts an unresolved_question payload, but the live form does not expose an add/edit/resolve interaction and no resolve command exists. Production currently has zero unresolved questions; the state field is therefore not a complete user-operable workflow."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-05-S6-SUP-03",
+              "type": "E2",
+              "problem_or_boundary": "Journey unresolved_question只有字段及ADD_NODE payload无添加/编辑/解决交互和resolve命令",
+              "owner_wp": "WP-G6-05",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-02",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-02-20261226.json",
+        "source_blob_sha": "9b827a15075bfe080c44f5cef61381948b79ebd5",
+        "scope": {
+          "wp": "WP-G6-02",
+          "capabilities": [
+            "PER-003",
+            "PER-017",
+            "PER-018",
+            "PER-021",
+            "MOH-005",
+            "PER-019",
+            "PER-020"
+          ],
+          "note": "PER-019/PER-020 are trace-only/class-7; no new implementation task or Mapping is authorized.",
+          "shared_dependencies": [
+            "WP-G6-01 PersonalDataGrant boundary",
+            "WP-G7-02 XWK-014 identity/session/role evidence",
+            "WP-G6-03 P-03 interest/journey"
+          ]
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "implementation_or_production_mutation": "NONE",
+          "tests_executed_in_this_review": false,
+          "browser_e2e": "NOT_RUN",
+          "fresh_production_http_or_database_query": "NOT_RUN"
+        },
+        "original_limits": [
+          "No production Personal data content was read in this WP review.",
+          "No user preference, note, grant, export, deletion or other personal record was written or changed.",
+          "No code, schema, migration, RLS, GRANT, deployment or runtime change.",
+          "PER-019/PER-020 remain Class 7 trace-only; no Mapping PASS.",
+          "WP-G6-02 is PARTIAL_WITH_FINDINGS, not product complete PASS."
+        ],
+        "original_next": "WP-G6-03 (Batch-11 first WP). Continue P-03 interest evidence and user-confirmed candidate lifecycle; do not re-audit G6-02 except when new relevant code/production evidence changes.",
+        "rows": [
+          {
+            "source_finding_id": "G6-02-E1",
+            "original_finding": {
+              "id": "G6-02-E1",
+              "capability": "PER-003",
+              "type": "D/E overview composition drift",
+              "severity": "material",
+              "finding": "Live Personal Overview is connected to real Personal and P-03 read services and correctly distinguishes service failure from empty data, but its Live composition is not the approved R4 composition. The current Live view adds tags, notes, saves, copies and collections as additional data panels; the independent P-01 evidence records nine Live panels versus the six-block R4 baseline and a mismatched E2E expectation. Demo and Live are not merely the same layout with different data sources.",
+              "responsibility": "D/E: current design-to-live composition drift; no Owner decision is required to report the mismatch. Any redesign beyond restoring the approved baseline needs the proper design authority."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR2"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E2",
+            "original_finding": {
+              "id": "G6-02-E2",
+              "capability": "PER-017",
+              "type": "E user access and list completeness",
+              "severity": "limited",
+              "finding": "LiveNotesManager can expand beyond the first five notes among rows already returned by /api/personal/action-notes; it displays note title/body preview, status, timestamp and exact target revision reference. This closes the old static five-item-only presentation claim for the loaded result set. This review did not establish API pagination/total-account completeness or execute a real user journey; do not claim all historical notes are always retrievable.",
+              "responsibility": "Engineering evidence boundary; preserve the existing repository/API and verify the complete result window in an authenticated browser journey."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-IND-02",
+              "type": "E5",
+              "problem_or_boundary": "已加载札记可展开超过五条，但API全账户分页完整性未证，旧五条硬限制已纠正",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "Engineering evidence boundary; preserve the existing repository/API and verify the complete result window in an authenticated browser journey.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E3",
+            "original_finding": {
+              "id": "G6-02-E3",
+              "capability": "PER-018",
+              "type": "E interaction integration",
+              "severity": "limited",
+              "finding": "Live Personal has create/edit/delete controls wired to existing ActionNote endpoints. Creation requires a selected own WorkRevision and nonblank body; edit uses expected_version CAS and rejects blank body rather than silently retaining old text; deletion is single-note soft delete and explicitly does not delete the source object. Source code and contract are present, but this review did not execute authenticated positive, conflict, replay, cross-owner denial or persistence-after-reload browser cases.",
+              "responsibility": "Engineering validation gap; do not create a second note store/API or treat a source reference as permission to read its contents."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-IND-03",
+              "type": "E5",
+              "problem_or_boundary": "已有札记CRUD/CAS与单札记软删除；真实认证冲突、重放、跨主和刷新验证未齐",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "Engineering validation gap; do not create a second note store/API or treat a source reference as permission to read its contents.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E4",
+            "original_finding": {
+              "id": "G6-02-E4",
+              "capability": "PER-021",
+              "type": "D profile model / E implementation",
+              "severity": "material",
+              "finding": "Personal Control shows Account/Principal authentication identity and account preferences, and explicitly does not represent username/email/roles as an independent PersonalProfile. No independent PersonalProfile service or user-editable self-description profile was evidenced in the current review. Account identity is not a substitute for PersonalProfile.",
+              "responsibility": "Design baseline defines the boundary; the independent profile capability remains absent/partial. No new Profile table or service is authorized by this WP."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR3.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E5",
+            "original_finding": {
+              "id": "G6-02-E5",
+              "capability": "MOH-005",
+              "type": "E consumer integration",
+              "severity": "material",
+              "finding": "PD-03 is OWNER_ACCEPTED. The existing account-level Preference domain is now persisted via personal.account_preferences, with explicit user writes, expected_version CAS, change events, restore as a new version, idempotency support and Principal derived from the trusted session. Existing aggregate production evidence records 2 account_preferences rows and 11 change events. This supersedes the historical 'not persisted' finding. However the current independent MOH-005 root-cause evidence still identifies audio-mute output and Live proactive-hint consumers as not connected; firing a browser custom event after save does not itself prove a consuming Host/Agent path. Cross-device/full Live consumer behavior is not PASS.",
+              "responsibility": "Engineering consumer wiring/validation; no new Preference store, table or route. Keep mandatory task/approval/security/governance notifications outside user-disableable prompt types."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-IND-05",
+              "type": "E3",
+              "problem_or_boundary": "PD03偏好已持久，音频静音/Live主动提示实际消费者未接，不能重复建偏好库",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "Engineering consumer wiring/validation; no new Preference store, table or route. Keep mandatory task/approval/security/governance notifications outside user-disableable prompt types.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E6",
+            "original_finding": {
+              "id": "G6-02-E6",
+              "capability": "PER-019",
+              "type": "Class 7 trace-only",
+              "severity": "held",
+              "finding": "WP-G6-02 includes PER-019 only for traceability. Current note target_ref is a single exact source revision pointer; it does not establish multi-object relation lifecycle, source qualification or reading rights. The A16 capability root-cause audit classifies the direct scope as unverified and withdraws inferred P-03 direct responsibility. No new relation table/API/Mapping is authorized.",
+              "responsibility": "UNASSIGNED_CLASS7_NO_TASK; preserve HOLD."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-IND-06",
+              "type": "HOLD",
+              "problem_or_boundary": "PER019仅第7类追溯，不派多对象关系任务",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "UNASSIGNED_CLASS7_NO_TASK; preserve HOLD.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E7",
+            "original_finding": {
+              "id": "G6-02-E7",
+              "capability": "PER-020",
+              "type": "Class 7 trace-only",
+              "severity": "held",
+              "finding": "WP-G6-02 includes PER-020 only for traceability. Displaying target_ref/source revision is not evidence-content access. No independently authorized source evidence reader with current rights/qualification recheck was established. Do not infer direct P-03 responsibility or allow source-content reads from note references.",
+              "responsibility": "UNASSIGNED_CLASS7_NO_TASK; preserve HOLD."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-IND-07",
+              "type": "HOLD",
+              "problem_or_boundary": "PER020仅第7类追溯，不将目标引用等同证据内容阅读",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "UNASSIGNED_CLASS7_NO_TASK; preserve HOLD.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E8",
+            "original_finding": {
+              "id": "G6-02-E8",
+              "capability": "WP-G6-02",
+              "type": "E5 end-to-end evidence",
+              "severity": "material",
+              "finding": "This review is source-level plus inherited production aggregate evidence. No authenticated browser run, preference update/restore, note CRUD, multi-account isolation, full overview journey, or live Host consumer behavior was executed. Existing Batch-17 39/39 Resume/WATCH evidence is not a Personal five-zone or WP-G6-02 acceptance run.",
+              "responsibility": "Evidence remains NOT_RUN/NOT_VERIFIED; no production writes were performed."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR3.a",
+              "RC-REVIEW-19"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-01",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-01-20261226.json",
+        "source_blob_sha": "48717323257e0bf40c23be6dfe2fe78332be559b",
+        "scope": {
+          "wp": "WP-G6-01",
+          "capabilities": [
+            "PER-001",
+            "PER-002",
+            "PER-024",
+            "GL-015"
+          ],
+          "shared_dependency": "XWK-014 platform identity/session/role/grant/revocation evidence is owned by WP-G7-02; this WP must not fabricate or duplicate it."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "prior_mab_stage2_basis": "READY_WITH_LIMITATIONS",
+          "prior_ai_review": "PASS_WITH_LIMITATIONS (historical, superseded by this current-main recheck)",
+          "design_basis": "COMPLETE_FOR_SAFE_HOLD_SCOPE",
+          "engineering": "PARTIAL",
+          "product_complete_pass": false,
+          "owner_decision_required": false
+        },
+        "original_limits": {
+          "unit_tests": "Source reviewed; not executed in this audit.",
+          "browser_e2e": "NOT_RUN",
+          "production_http": "NOT_RUN",
+          "grant_request_activation_revocation": "NOT_RUN; no production grant exists.",
+          "agent_or_service_consumer_read": "NOT_RUN; no PersonalDataGrant-backed consumer evidenced.",
+          "production_mutation": "NONE",
+          "code_or_schema_change": "NONE",
+          "deployment_change": "NONE"
+        },
+        "original_next": "WP-G7-02 (Batch-10 second card), which owns XWK-014 platform identity/session/role/governance-grant and cross-surface revocation evidence. Do not create fake Principal/Grant/Session samples.",
+        "rows": [
+          {
+            "source_finding_id": "G6-01-E1",
+            "original_finding": {
+              "id": "G6-01-E1",
+              "type": "E1 consumer authorization",
+              "severity": "material",
+              "finding": "personal.current_grant_allows accepts only grant_id, purpose_code and action; it checks ACTIVE, expires_at, purpose, action and current owner Principal, but has no grantee or resource/data_scope input. It is therefore not sufficient as the sole per-request consumer authorization predicate required by the package. No PersonalDataGrant-backed Agent/service consumer path was evidenced in the reviewed surface; keep all consumers denied until scope/grantee checks are implemented and verified."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-29.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-01-E2",
+            "original_finding": {
+              "id": "G6-01-E2",
+              "type": "E2 activation revalidation",
+              "severity": "material",
+              "finding": "activate_personal_data_grant checks owner Principal, REQUESTED status, expected version, consent/policy and a maximum 30-day expiry, but does not recheck that the purpose/grantee registry remains enabled or that the requested actions remain within the current purpose registry at activation time. Registries are currently empty and the approve route is 503, so this is a latent pre-activation gap, not a current data exposure."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-29.c"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-01-E3",
+            "original_finding": {
+              "id": "G6-01-E3",
+              "type": "E3 request audit completeness",
+              "severity": "limited",
+              "finding": "create_personal_data_grant accepts requested_expires_at and echoes it as requestedExpiresAt, but the row insert omits expires_at and the REQUESTED event omits requested expiry; the table column defaults NULL and has no trigger. The actual expires_at is set only during activation. This distinction must be explicit; if requested expiry is intended to survive refresh/review, it needs an existing approved storage path before request UI is opened."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-29.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-01-E4",
+            "original_finding": {
+              "id": "G6-01-E4",
+              "type": "E4 journey evidence",
+              "severity": "material",
+              "finding": "No production PersonalDataGrant or GrantEvent exists, purpose/grantee registries are empty, and XWK-014 remains HOLD under WP-G7-02. The current product correctly denies activation, but real request→owner activation→consumer read→revocation→post-revocation denial cannot be claimed as passed."
+            },
+            "existing_coverage_refs": [
+              "P-02-FR4.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-08",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G1-08-20261226.json",
+        "source_blob_sha": "c478c0fc87c800313998839211be0728749569cb",
+        "scope": "WP-G1-08",
+        "original_verdict": "PARTIAL_WITH_FINDINGS",
+        "original_limits": null,
+        "original_next": "WP-G1-10",
+        "rows": [
+          {
+            "source_finding_id": "G1-08-E1",
+            "original_finding": {
+              "id": "G1-08-E1",
+              "type": "ENGINEERING",
+              "status": "CONFIRMED",
+              "finding": "WATCH Studio branch reads title/content/beats from studio.work_revisions rather than publication.work_revisions via formal_revision_id."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-20"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-08-E2",
+            "original_finding": {
+              "id": "G1-08-E2",
+              "type": "ENGINEERING",
+              "status": "CONFIRMED",
+              "finding": "Admin listDecidedWorks joins studio.work_revisions and reads envelope title/content."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-20"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-08-E3",
+            "original_finding": {
+              "id": "G1-08-E3",
+              "type": "ENGINEERING",
+              "status": "CORRECTED",
+              "finding": "Revision history GET now exists, Owner-protected and reads publication.work_revisions; the old missing-GET finding is stale."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G1-08-S6-IND-03",
+              "type": "POS",
+              "problem_or_boundary": "Revision history GET已具Owner守门并读取唯一Publication正文，旧缺GET作废",
+              "owner_wp": "WP-G1-08",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-08-E4",
+            "original_finding": {
+              "id": "G1-08-E4",
+              "type": "PRODUCTION_DATA",
+              "status": "CONFIRMED",
+              "finding": "3 of 8 Studio envelopes have exact same-Work formal_revision_id links; 5 remain unbound. One published pointer uses studio_revision_id and its PUBLIC snapshot references that Studio revision."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-20"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-08-E5",
+            "original_finding": {
+              "id": "G1-08-E5",
+              "type": "NOT_VERIFIED",
+              "status": "NOT_RUN",
+              "finding": "No live browser end-to-end restore/CAS/requalification/submission/WATCH journey in this pass."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-19"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G1-08-E6",
+            "original_finding": {
+              "id": "G1-08-E6",
+              "type": "NOT_VERIFIED",
+              "status": "NOT_CHECKED",
+              "finding": "Migration ledger and exact execution provenance were not re-read in this pass."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-17"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-05",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-05-20261226.json",
+        "source_blob_sha": "ab244600842569a6c720d8a50d4f62b98c2a60cc",
+        "scope": {
+          "wp": "WP-G6-05",
+          "batch": "Batch-11 second WP",
+          "capabilities": [
+            "PER-012",
+            "PER-013",
+            "PER-014",
+            "PER-015",
+            "PER-016"
+          ],
+          "dependencies": [
+            "WP-G6-02 Personal主体与偏好",
+            "WP-G6-03兴趣主线与主动参与边界",
+            "WP-G7-02 Principal/Session/Owner隔离",
+            "G2 Agent候选生成资格HOLD"
+          ]
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "browser_e2e": "REUSED_BATCH11_QA_PRODUCTION_BROWSER_EVIDENCE",
+          "fresh_production_query": "READ_ONLY_COMPLETED",
+          "production_mutation": "NONE"
+        },
+        "original_limits": [
+          "PAUSE/RESUME/ARCHIVE/REOPEN transition paths are implemented; stale expected_version returns 409 and same-key replay returns the same row/version in Batch-11 evidence.",
+          "The production read-only query did not inspect Journey titles, descriptions, goals, node contents, or user identity values.",
+          "No code, schema, permissions, migration, production data or deployment was modified by this A16 review."
+        ],
+        "original_next": "Continue the next uncompleted WP strictly by Batch-11/PLAN order after recording this card. No Owner decision is required.",
+        "rows": [
+          {
+            "source_finding_id": "G6-05-E1",
+            "original_finding": {
+              "id": "G6-05-E1",
+              "capability": "PER-013",
+              "type": "Checkpoint reference contract / source integrity",
+              "severity": "material",
+              "finding": "LiveJourneyPanel accepts arbitrary JSON entered by the user as a node Checkpoint reference (example placeholder is a note object). ADD_NODE validates only a generic bounded JSON envelope and stores it. The strict isValidJourneyCheckpoint helper is used for Resume creation, not the Journey ADD_NODE path. Batch-11 production QA evidence itself stored {note:'QA-B11 checkpoint ref'}, so this proves JSON persistence, not a verified source CheckpointRef bound to a source TypedRef@Revision.",
+              "responsibility": "Engineering contract enforcement gap; Personal Journey must retain only a valid source reference and must not represent arbitrary note/metadata as a source Checkpoint."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR2.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-05-E2",
+            "original_finding": {
+              "id": "G6-05-E2",
+              "capability": "PER-015",
+              "type": "Archived aggregate lifecycle guard",
+              "severity": "material",
+              "finding": "The Repository applies PAUSE/RESUME/ARCHIVE/REOPEN transition checks through STATUS_COMMAND, but non-status commands (ADD_NODE, MOVE_NODE, ADD_EDGE, CREATE_BRANCH, SET_STAGE, etc.) are not globally rejected when journeyStatus is ARCHIVED. LiveJourneyPanel also leaves metadata edit and node/branch/stage controls visible for archived journeys. The reused Batch-11 browser evidence tested RESUME on archived journey returning 409, but did not test ADD_NODE or other mutations while archived. This is a directly identifiable source-level defect; runtime exploit was not attempted in production.",
+              "responsibility": "Engineering state-machine/UI guard gap; archived journeys must be read-only until explicit REOPEN."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR2.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-05-E3",
+            "original_finding": {
+              "id": "G6-05-E3",
+              "capability": "PER-014",
+              "type": "Branch fork anchor",
+              "severity": "material",
+              "finding": "LiveJourneyPanel's CREATE_BRANCH action submits only {name}; Repository treats from_node_id as optional and creates a branch with from_node_id=null when omitted. Batch-11 production evidence recorded branchA.from=null. The prior WP-G6-05 acceptance requires a branch to retain its specified fork node/origin; the current UI does not let the user select that origin. Branch creation/switching works, but fork provenance is incomplete.",
+              "responsibility": "Engineering UI/API contract gap; require a selected confirmed node as fork origin and preserve it in branch metadata."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR2.c"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-05-E4",
+            "original_finding": {
+              "id": "G6-05-E4",
+              "capability": "PER-012—016",
+              "type": "E5 production/user-journey evidence",
+              "severity": "limited",
+              "finding": "Batch-11 supplied a real production browser run using an explicitly authorized QA principal, not an ordinary user's retained journey. A fresh production aggregate-only query found five Journey rows and all five are ARCHIVED with deleted_at set; one title has the Batch-11 fixture prefix, and all five belong to one Principal. No active retained Journey was found. The QA run proves the tested path can execute, but not sustained ordinary-user use or a currently retained live journey.",
+              "responsibility": "Evidence limitation; no synthetic production user journey should be created for audit."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR3.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-03",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-03-20261226.json",
+        "source_blob_sha": "5f759076d9df1a446e0838ae0170bd51fdedc2d4",
+        "scope": {
+          "wp": "WP-G6-03",
+          "capabilities": [
+            "PER-004",
+            "PER-005",
+            "PER-006",
+            "PER-007",
+            "KNO-008"
+          ],
+          "shared_dependencies": [
+            "WP-G6-02 Personal主体/偏好基础",
+            "WP-G7-02 XWK-014身份与权限",
+            "G2 Agent消费资格链"
+          ]
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "browser_e2e": "NOT_RUN",
+          "fresh_production_query": "NOT_RUN",
+          "production_mutation": "NONE"
+        },
+        "original_limits": [
+          "No new production query, browser run, tests or production mutation in this review.",
+          "No synthetic candidate or interest records created.",
+          "No Agent candidate generation enabled; G2 HOLD preserved.",
+          "No Mapping PASS or product complete PASS."
+        ],
+        "original_next": "WP-G6-05 (Batch-11 second WP); audit Personal Journey branch/checkpoint/state lifecycle, then continue Batch-12 and remaining WP sequence.",
+        "rows": [
+          {
+            "source_finding_id": "G6-03-E1",
+            "original_finding": {
+              "id": "G6-03-E1",
+              "capability": "PER-004",
+              "type": "E5 user journey evidence",
+              "severity": "material",
+              "finding": "Current LiveInterestPanel is connected to P-03 reads and explicit user-created topics/expressions. It offers relation-map and timeline views; topic hide/remove controls exist. The source and API paths are present, but no authenticated browser journey was executed in this review to prove create→reload→edit/hide/remove persistence for a real account.",
+              "responsibility": "Engineering verification gap; preserve explicit user action and principal isolation."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR3.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-03-E2",
+            "original_finding": {
+              "id": "G6-03-E2",
+              "capability": "PER-005",
+              "type": "E5 relation lifecycle",
+              "severity": "limited",
+              "finding": "The current UI/API permits the user to create/remove RELATED_TO relations only between two of the user's ACTIVE topics. API contract prohibits owner override; repository contract states same-owner endpoints, no self-loop/duplicate active edge, idempotent create and soft-delete removal. Existing 2026-12-22 isolated verification reports these checks passing, but current production positive/negative journey was not rerun.",
+              "responsibility": "Engineering verification gap; no evidence of cross-owner production test in this review."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR3.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-03-E3",
+            "original_finding": {
+              "id": "G6-03-E3",
+              "capability": "PER-006",
+              "type": "D/E candidate evidence presentation",
+              "severity": "material",
+              "finding": "Agent candidate generation is explicitly closed until the G2 consumption chain passes; repository says this service does not auto-generate candidates and only reads candidates produced by an authorized external/evidence process. The UI currently displays candidate title, explanation, evidence-reference count and decision buttons, but does not expose an inspectable evidence/source detail path before ACCEPT/REJECT/HIDE/WITHDRAW. This falls short of the package requirement that a candidate carry viewable evidence and exact provenance for user review. Existing production aggregate snapshot has 2 candidates, but does not establish their source, validity or user visibility.",
+              "responsibility": "D/E: evidence presentation and qualification traceability gap; do not open Agent generation or fabricate candidates."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR1"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-03-E4",
+            "original_finding": {
+              "id": "G6-03-E4",
+              "capability": "PER-007",
+              "type": "E lifecycle and E5 verification",
+              "severity": "material",
+              "finding": "Decision endpoint requires authenticated session, rejects client owner override, accepts expected_version and idempotency, and delegates to decideCandidate; only PENDING candidates are decidable, and only ACCEPT creates/reuses a formal interest in the same transaction. UI exposes ACCEPT/REJECT/HIDE/WITHDRAW and reflects decision history. However no current browser or production receipt verifies these paths, conflict/replay behavior, post-decision reload, or that a rejected candidate never reappears as pending.",
+              "responsibility": "Engineering positive/negative lifecycle verification gap; do not infer PASS from route and repository source alone."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR1",
+              "P-01-FR3.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-03-E5",
+            "original_finding": {
+              "id": "G6-03-E5",
+              "capability": "KNO-008",
+              "type": "D/E participation boundary",
+              "severity": "material",
+              "finding": "The contract and UI keep explicit user statement/organization separate from qualified evidence and Agent candidates; click, exposure, dwell and viewing do not independently create formal interest. Agent candidate generation remains closed until G2 consumption eligibility is verified. This protects the boundary but leaves automatic candidate production deliberately NOT_CONNECTED.",
+              "responsibility": "Correct safe HOLD; no new Agent or personal-data consumption authorization."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR1"
+            ],
+            "precise_delta": {
+              "id": "WP-G6-03-S6-IND-05",
+              "type": "HOLD",
+              "problem_or_boundary": "Agent候选生成G2消费资格尚HOLD，显式用户兴趣不等同曝光推断",
+              "owner_wp": "WP-G6-03",
+              "responsibility": "Correct safe HOLD; no new Agent or personal-data consumption authorization.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-02",
+        "supplement": true,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-02-supplement-20261226.json",
+        "source_blob_sha": "f05b07c7bd37ecd686a33dadb0f360ce72a90ec4",
+        "scope": {
+          "wp": "WP-G6-02",
+          "supplement_to": "A16 V1.168 §10.6.294",
+          "capabilities": [
+            "PER-003",
+            "PER-017",
+            "PER-018",
+            "PER-021",
+            "MOH-005"
+          ],
+          "reason": "A current-main and production-code recheck found a no-op note update behavior not recorded in the prior independent review."
+        },
+        "original_verdict": {
+          "wp_status": "PARTIAL_WITH_FINDINGS",
+          "existing_verdict_preserved": true,
+          "owner_decision_required": false,
+          "code_or_schema_change": "NONE"
+        },
+        "original_limits": {
+          "note_noop": "Confirmed by source, not executed against production; no production data mutation performed.",
+          "browser_e2e": "NOT_RUN",
+          "host_preference_consumer": "NOT_VERIFIED; B3 says Host runtime not connected.",
+          "profile_user_journey": "NOT_RUN",
+          "production_mutation": "NONE"
+        },
+        "original_next": "WP-G6-05 (Batch-11); no need to reopen the whole WP-G6-02 review, but carry G6-02-E6/E7/E8 into the final cross-WP root-cause merge.",
+        "rows": [
+          {
+            "source_finding_id": "G6-02-E6",
+            "original_finding": {
+              "id": "G6-02-E6",
+              "type": "E2 engineering omission",
+              "severity": "material",
+              "finding": "personal-objects-repository.updateNote unconditionally writes row_version = row_version + 1 and updated_at = now() for every accepted PATCH, even when note_title, note_body and note_status are unchanged. No IS DISTINCT FROM/no-op branch exists. The PATCH API returns the updated note/receipt without a changed=false signal. LiveNotesManager allows Save when fields are unchanged and always reports '札记已保存（CAS 版本递增）'. This violates Batch-10 acceptance: unchanged saves must succeed without incrementing version. The behavior is in the current production deployment because the repository, route and UI file blobs match the deployed commit."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-SUP-01",
+              "type": "E2",
+              "problem_or_boundary": "札记无变化PATCH仍递增row_version及updated_at，违反Batch10不变保存不增版约束",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E7",
+            "original_finding": {
+              "id": "G6-02-E7",
+              "type": "D3 semantic/data-model boundary",
+              "severity": "limited",
+              "finding": "PersonalSpaceWorkbench displays the user tag catalogue, but personal_tags has no is_read/read_at field and the overview does not render personal_tag_assignments. Its copy '只呈现你已经读取的标签' must not be interpreted as a persisted read/unread state or evidence of which object received a tag. Current production has 8 active tags and 1 assignment."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-02-S6-SUP-02",
+              "type": "D3候选",
+              "problem_or_boundary": "标签目录文案已读与不存在read状态、未呈现assignment语义混淆；先明确模型，不擅建已读字段",
+              "owner_wp": "WP-G6-02",
+              "responsibility": "按原WP独立终核所列责任和具体现行合同，工程/设计候选分开，不扩授权",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-02-E8",
+            "original_finding": {
+              "id": "G6-02-E8",
+              "type": "D1 design/engineering completeness",
+              "severity": "material",
+              "finding": "PER-021 PersonalProfile remains incomplete. PersonalSpaceWorkbench exposes account authentication summary (account id/email/roles and Principal status), not a full editable PersonalProfile. No personal profile table or /api/personal/profile route exists; API_TOOL_CONTRACT §10.1 only lists PersonalProfile as a target logical operation and states no dedicated route. Do not infer or invent profile fields; this remains an explicit capability gap pending a concrete profile contract."
+            },
+            "existing_coverage_refs": [
+              "P-01-FR3.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G3-03",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-03-20261226.json",
+        "source_blob_sha": "299a8cafaac380e6c5eaf32b7b89a2f8160c6d2a",
+        "scope": {
+          "wp": "WP-G3-03",
+          "batch": "Batch-16 second WP",
+          "capabilities": [
+            "W-04",
+            "WAT-020"
+          ],
+          "user_journey": "When a WATCH item references private media or source metadata, each action is checked independently; missing bytes or revoked rights degrade to same-Revision approved text/narration, then stop, without broken images, cross-revision fallback, public URLs or cached bytes."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH16_NEGATIVE_MEDIA_34_OF_34_AND_ISOLATED_RIGHTS_TESTS"
+        },
+        "original_limits": [
+          "The 2026-12-20 production rights snapshot is historical and was not re-queried in this review; it showed access_view missing 7/7, quote missing 7/7, display allowed 1 and display missing 6.",
+          "Batch-16 2026-12-24 production verification found the single display-allowed asset had no Bucket object; no legal media HTTP 200 sample was available.",
+          "The private-original-http E2E is isolated/local synthetic and default-skipped; it is not a WATCH production media route test.",
+          "No production DB query, media request, Storage write, status repair, rights change, RLS/GRANT change, code change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G3-02, the first WP in Batch-17. Reuse Batch-16/17 evidence and focus on WATCH session/progress integration beyond this private-media path.",
+        "rows": [
+          {
+            "source_finding_id": "G3-03-E1",
+            "original_finding": {
+              "id": "G3-03-E1",
+              "capability": "WAT-020",
+              "type": "Source URL/metadata shown without access_view permission",
+              "severity": "material",
+              "finding": "WatchGallery.mediaEvidence renders provenance.source_url as an external link and displays source metadata, but the UI does not call decideRightsAction(...,'access_view') or receive an independently checked access_view result. rights-actions defines watch→display, agent→access_view, evidence_on_demand→quote; display=allowed cannot be inferred as access_view or quote. The last direct production aggregate snapshot (2026-12-20) recorded public.assets access_view missing 7/7 and quote missing 7/7; Batch-16 did not revalidate these action counts.",
+              "responsibility": "Rights/action integration gap; hide source URL and restricted source metadata unless access_view is explicitly allowed. Keep display permission separate for image bytes; quote only when an actual quote/evidence-on-demand action occurs."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-31.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-03-E2",
+            "original_finding": {
+              "id": "G3-03-E2",
+              "capability": "W-04/WAT-020",
+              "type": "No same-Revision graceful fallback when media bytes fail",
+              "severity": "material",
+              "finding": "WatchGallery.parseMedia admits items from content metadata (rights_status=cleared/license/src), then renders an image; there is no image onError state to remove a broken image or switch to same-Revision independently approved text/narration. The server media route correctly returns 404 when the Storage object is missing or SHA/length fails, but the UI does not implement the required same-Revision fallback-then-stop behavior. It must never use another revision or external source URL as a media fallback.",
+              "responsibility": "WATCH UI degradation gap; implement per-item failure state and exact same-Revision text/narration fallback only after its own qualification/rights check, otherwise stop."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-31.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-03-E3",
+            "original_finding": {
+              "id": "G3-03-E3",
+              "capability": "W-04",
+              "type": "Storage metadata and real bytes are inconsistent",
+              "severity": "material",
+              "finding": "The 2026-12-20 production snapshot found 91/97 private_originals STORED_VERIFIED but 83 had no matching Bucket object metadata; 6 were PENDING. One current published media reference had display=allowed but no Bucket object match. Batch-16 2026-12-24 again found the only display=allowed asset had no Bucket object and no eligible published work; no real legal media HTTP 200 sample exists. STORED_VERIFIED DB state is not proof of object existence or readable bytes.",
+              "responsibility": "Storage migration/backend evidence gap; do not repair statuses or claim media available until exact object, hash, byte length and HTTP readback are verified."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-21.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-03-E4",
+            "original_finding": {
+              "id": "G3-03-E4",
+              "capability": "W-04/H-10",
+              "type": "public.assets least-privilege/RLS and runtime role not verified",
+              "severity": "material",
+              "finding": "The last direct DB snapshot found public.assets RLS enabled with zero policies, broad table grants to anon/authenticated/service_role and no table GRANT for mohen_app_runtime; DATABASE_URL actual runtime role and MOHEN_PRIVATE_ORIGINAL_LOCAL_FS production value were not verified. The public media route queries public.assets and studio.private_originals through queryRows, so application-side filters do not substitute for DB least privilege and verified runtime identity.",
+              "responsibility": "Persistence/DB/Security verification; keep H-10/H-16 boundary until runtime role, RLS/GRANT and storage backend are proven. No secret or role was read in this review."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-30"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-03-E5",
+            "original_finding": {
+              "id": "G3-03-E5",
+              "capability": "W-04",
+              "type": "Complex media formats deferred",
+              "severity": "limited",
+              "finding": "The media route supports image/jpeg, image/png and image/webp only. Complex audio/video/stream/subtitle/map/time media remains D-01 DEFER and must not be represented as supported.",
+              "responsibility": "Explicit deferred scope; no implementation expansion."
+            },
+            "existing_coverage_refs": [
+              "W-01-FR3"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G3-01",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-01-20261226.json",
+        "source_blob_sha": "bc54d2622fb6a8afc4d9f91179354d9bf6c44390",
+        "scope": {
+          "wp": "WP-G3-01",
+          "batch": "Batch-16 first WP",
+          "capabilities": [
+            "WAT-001",
+            "WAT-002",
+            "WAT-003",
+            "WAT-004",
+            "WAT-005",
+            "WAT-006",
+            "WAT-007",
+            "WAT-008",
+            "WAT-009",
+            "WAT-011",
+            "WAT-020",
+            "WAT-021",
+            "XWK-006",
+            "XWK-017"
+          ],
+          "user_journey": "A public user opens WATCH, sees only a currently qualified exact published Work/Revision, reads chapters with source/evidence and distinct director timecode versus historical time, shares an exact revision link, and loses access immediately if source rights or publication qualification are withdrawn; progress resumes only for the same owner and exact revision."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_LIMITATIONS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH16_PRODUCTION_34_OF_34_AND_BATCH17_PROGRESS_39_OF_39"
+        },
+        "original_limits": [
+          "Batch-16 34/34 and 206-file/1672-unit-test PASS are inherited, not rerun in this review.",
+          "Batch-17 progress 39/39 is reused for WAT-006; not rerun in this review.",
+          "Batch-16 positive private-media HTTP 200 was explicitly not run because no eligible legal media sample existed.",
+          "No production query, media request, rights change, data write, migration, code change, permission change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G3-03, the second WP in Batch-16. Do not repeat this card's publication eligibility, exact revision, source-rights and progress evidence; focus on its distinct scope.",
+        "rows": [
+          {
+            "source_finding_id": "G3-01-E1",
+            "original_finding": {
+              "id": "G3-01-E1",
+              "capability": "WAT-004",
+              "type": "No positive legal private-media byte response",
+              "severity": "material",
+              "finding": "Batch-16 production had one eligible work with media=[]; the only display=allowed asset had no Bucket object and referenced works lacked current WATCH qualification; another work's media rights were unknown. Therefore no real legal media sample returned bytes with HTTP 200. The proxy's negative paths and isolated media tests pass, but positive private-media delivery, real original SHA/byte-size/content-type and browser rendering remain NOT_VERIFIED.",
+              "responsibility": "Evidence/sample limitation; obtain a genuinely legal, current, hash-verified private image sample under existing rights before positive 200 test. Do not use local-only bucket metadata or unauthorized legacy works."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-21.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-01-E2",
+            "original_finding": {
+              "id": "G3-01-E2",
+              "capability": "WAT-011/WAT-021",
+              "type": "Mixed-set unaffected-work preservation not demonstrated",
+              "severity": "limited",
+              "finding": "The production rights-tightening test used one eligible main work; after its display right was restricted the directory count became 0, and after restore it became 1. Six legacy pointers were already ineligible. This proves immediate exclusion and restoration for the affected work, but not the acceptance condition that other independently eligible works remain visible while one work is restricted.",
+              "responsibility": "Acceptance evidence gap; test a mixed set containing one affected work and at least one unrelated eligible work, confirming only the affected result is removed."
+            },
+            "existing_coverage_refs": [
+              "W-01-FR2"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-01-E3",
+            "original_finding": {
+              "id": "G3-01-E3",
+              "capability": "WAT-005",
+              "type": "Complex audio/video/stream/subtitle support deferred",
+              "severity": "limited",
+              "finding": "D-01 keeps complex audio/video/streaming/subtitle tracks deferred. Current media proxy supports image/jpeg, image/png and image/webp only; no complex media track is implemented or claimed.",
+              "responsibility": "Explicit deferred scope; do not expand without the authorized media contract."
+            },
+            "existing_coverage_refs": [
+              "W-01-FR3"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-01-E4",
+            "original_finding": {
+              "id": "G3-01-E4",
+              "capability": "WAT-020/WAT-011/WAT-002/WAT-009",
+              "type": "A-line design-only boundaries remain",
+              "severity": "limited",
+              "finding": "Batch-16 card marks access_view metadata layering, full public evidence chain and independent category/chapter identifiers as A-line design supplements only; no B-line code/API is authorized. D-02 semantic recommendations remain deferred. These are not implementation PASS and must not be coded as part of this WP.",
+              "responsibility": "Preserve design-only and deferred boundaries; no Owner decision required for the current audit."
+            },
+            "existing_coverage_refs": [
+              "W-01-FR3"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G5-03",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-03-20261226.json",
+        "source_blob_sha": "6a3ba61a611c57d188532a672d088e1457be1cc8",
+        "scope": {
+          "wp": "WP-G5-03",
+          "batch": "Batch-14 second WP",
+          "capabilities": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "related_gate": "H-18",
+          "user_journey": "A user opens Live Explore spatial evidence, reads textual place/space claims and their source/version/rights/qualification status, and only sees map geometry or visual narrative when the required evidence and validation gates are satisfied."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_LIMITATIONS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH14_PRODUCTION_READONLY_20_OF_20_AND_SPATIAL_VIEW_UNIT_TESTS"
+        },
+        "original_limits": [
+          "Batch-14 production verification passed 20/20 for the safe empty/no-geometry paths; it did not verify a positive spatial claim or visual narrative.",
+          "The spatial view unit test covers blocked/empty evidence behavior; no positive production claim/evidence/geometry path exists to verify.",
+          "No production data query, content request, map rendering, code, schema, permission, Storage or deployment change was made in this review."
+        ],
+        "original_next": "Continue with WP-G5-05, the third WP in Batch-14. Preserve S1-S4 BLOCKED_REAL_DATA and H-18 no-geometry boundary.",
+        "rows": [
+          {
+            "source_finding_id": "G5-03-E1",
+            "original_finding": {
+              "id": "G5-03-E1",
+              "capability": "S1-S4",
+              "type": "No production historical-space claim/evidence to support a positive spatial experience",
+              "severity": "limited",
+              "finding": "Batch-14 production snapshot recorded historical_space_claims=0, claim_evidence=0, material_evidence.spatial_applicability non-null=0 across 179 rows, PostGIS not installed and no G5 agent/visual_stage qualification. API returns NO_SPATIAL_CLAIMS and explicit gaps; S1-S4 remain BLOCKED_REAL_DATA. This is an upstream evidence/data readiness limitation, not a reason to fabricate a spatial claim.",
+              "responsibility": "Upstream historical-space source/evidence and G5 qualification; preserve BLOCKED_REAL_DATA until source/version/claim/evidence/applicability/rights/qualification fields are present."
+            },
+            "existing_coverage_refs": [
+              "X04-FINAL-02"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-03-E2",
+            "original_finding": {
+              "id": "G5-03-E2",
+              "capability": "S5",
+              "type": "Original visual media and visual narrative not connected",
+              "severity": "limited",
+              "finding": "No eligible original visual media source, exact revision, locator, spatial applicability, rights and qualification evidence was present in the Batch-14 production snapshot. ExploreWorkbench passes only spatialEvidence into ExploreSpatialPanel and discards the API-018 visuals projection, so S5 visual narrative is not available in Live.",
+              "responsibility": "Upstream original media/visual evidence contract and existing API-018 UI integration; do not use generic images or Demo visuals as historical evidence."
+            },
+            "existing_coverage_refs": [
+              "X04-FINAL-03"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-03-E3",
+            "original_finding": {
+              "id": "G5-03-E3",
+              "capability": "H-18",
+              "type": "Geometry validation/reconstruction not implemented",
+              "severity": "limited",
+              "finding": "Repository explicitly sets geometryRenderable=false for every claim and labels geometry validation/map projection NOT_IMPLEMENTED; PostGIS absent and required physical control fields missing. No map geometry is rendered. This is the correct safety gate, but it means spatial map experience is not complete.",
+              "responsibility": "H-18 evidence/engineering gate; no geometry until method, valid extent, control basis, spatial reference, epistemic status, rights/qualification refs and claim provenance are verified."
+            },
+            "existing_coverage_refs": [
+              "X04-FINAL-02",
+              "X04-FINAL-07"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-06",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-06-20261226.json",
+        "source_blob_sha": "8bbd0f034a132b9392a48afc3f4913c2ece8666d",
+        "scope": {
+          "wp": "WP-G6-06",
+          "batch": "Batch-12 second WP",
+          "capabilities": [
+            "PER-022",
+            "PER-023"
+          ],
+          "dependencies": [
+            "B3 §11.7.13 Owner PD-02/PD-08",
+            "P-03 six-table Personal Experience domain",
+            "XWK-007 personal_copies",
+            "G7 RLS/GRANT/backup/restore",
+            "Personal object and relationship lifecycle"
+          ]
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "browser_e2e": "REUSED_BATCH12_PRODUCTION_QA_31_OF_31_AND_ISOLATED_PERSONAL_RIGHTS_17_OF_17_P03_8_OF_8",
+          "fresh_production_query": "READ_ONLY_COMPLETED",
+          "production_export_or_delete": "NONE"
+        },
+        "original_limits": [
+          "B3 §11.7.13 is OWNER_ACCEPTED under PD-02/PD-08; no Owner decision is required to continue technical audit.",
+          "Backup drill before Batch-12 covered 153 tables and 64 migrations with exact restore compare, but not the later personal_copies migration.",
+          "Production query was aggregate-only; no personal titles, note bodies, source payloads, export bytes, deletion content or identity values were inspected.",
+          "No production export, download, deletion, hold mutation, migration, code, permission, Storage or deployment operation was performed in this review."
+        ],
+        "original_next": "Continue with Batch-13 first WP-G4-01; preserve WP-G6-06 PARTIAL_WITH_FINDINGS and do not repeat existing 17/17, 8/8 or 31/31 test scopes.",
+        "rows": [
+          {
+            "source_finding_id": "G6-06-E1",
+            "original_finding": {
+              "id": "G6-06-E1",
+              "capability": "PER-022/PER-023",
+              "type": "Orphan Personal relationship lifecycle and export",
+              "severity": "material",
+              "finding": "Export manifest explicitly excludes soft-deleted Personal objects, but export repository loads all personal_collection_items and personal_tag_assignments by Principal without joining/filtering active parent Collection/Tag/target. Current deleteCollection and deleteTag only soft-delete the parent; deleteTag does not remove tag_assignments despite B3 §11.7.4.6 requiring Tag deletion to unlink associations. removeSave also leaves target tag assignments. ZIP collections/tags/source_references can therefore contain orphan relations whose parent object is excluded. Preview counts the same unfiltered relation rows. This violates cross-object relation cleanup and makes the exported Personal graph internally inconsistent.",
+              "responsibility": "Engineering relationship lifecycle/export query gap; unlink associations on object deletion or explicitly export a labeled tombstone/history model, and ensure preview/Manifest semantics agree."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR5.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-06-E2",
+            "original_finding": {
+              "id": "G6-06-E2",
+              "capability": "PER-022",
+              "type": "Export expiry cleanup is lazy, not scheduled",
+              "severity": "material",
+              "finding": "cleanupExpiredInTx is invoked by listExports/getExport; credential and download paths also purge only when called. No pg_cron extension/job table exists and no scheduled cleanup route was found. A READY export package can therefore remain in package_bytes beyond its 7-day expires_at indefinitely if the Principal does not revisit or attempt to download it, contrary to B3 §11.7.13 temporary-copy cleanup and the UI promise that it clears on expiry.",
+              "responsibility": "Engineering retention/cleanup scheduling gap; implement a reliable scheduled purge with receipt, plus request-time fail-closed expiry."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-06-S6-IND-02",
+              "type": "E2",
+              "problem_or_boundary": "导出七日到期清理仅在请求访问时lazy触发，缺具有回执的调度清除；区别于删除流程",
+              "owner_wp": "WP-G6-06",
+              "responsibility": "Engineering retention/cleanup scheduling gap; implement a reliable scheduled purge with receipt, plus request-time fail-closed expiry.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-06-E3",
+            "original_finding": {
+              "id": "G6-06-E3",
+              "capability": "PER-023/XWK-007",
+              "type": "Personal Copy hold scope and deletion behavior",
+              "severity": "material",
+              "finding": "CONTENT_HOLD_SCOPES and production data_hold_flags.scope CHECK allow ALL/SAVES/COLLECTIONS/ACTION_NOTES/TAGS/PREFERENCES/EXPORTS/EXPERIENCE but no COPIES. Batch-12 deletion function deletes all personal_copies unconditionally after other categories, independent of skipCategories. Thus there is no category-level hold for Personal Copies; only ALL can block them, and a partial hold on other categories does not preserve copies. The function/preview must map copies to an explicit hold category or add a COPIES scope and apply it consistently.",
+              "responsibility": "Engineering hold-scope/deletion mismatch; make Copy retention scope explicit and ensure preview, hold evaluation and SECURITY DEFINER deletion all agree."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR5.c"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-06-E4",
+            "original_finding": {
+              "id": "G6-06-E4",
+              "capability": "PER-023",
+              "type": "Deletion preview and receipt omit Personal Copy impact",
+              "severity": "material",
+              "finding": "Server preview computes estimatedDeletions.copies and willProcess.copies, but LiveDeletionManager does not render the copies count. sourceObjects.detail still says the Personal domain has no registered Copy storage even though personal_copies table/migration/function exist. Deletion history UI shows only saves/collections/notes/tags/preferences counts and omits P-03 six-table counts and copies. The user cannot see the full Personal deletion impact or verify the actual result.",
+              "responsibility": "Engineering user disclosure/receipt presentation gap; display Copy and P-03 counts, remove stale no-Copy message, and show all per-table deletion results."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR5.c"
+            ],
+            "precise_delta": {
+              "id": "WP-G6-06-S6-IND-04",
+              "type": "E1",
+              "problem_or_boundary": "删除预览漏Copy，历史漏P03六表及Copy计数，旧无Copy文案错误；精确影响及回执展示独立",
+              "owner_wp": "WP-G6-06",
+              "responsibility": "Engineering user disclosure/receipt presentation gap; display Copy and P-03 counts, remove stale no-Copy message, and show all per-table deletion results.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-06-E5",
+            "original_finding": {
+              "id": "G6-06-E5",
+              "capability": "PER-022",
+              "type": "Unknown export commit result and retry idempotency",
+              "severity": "material",
+              "finding": "LiveExportManager generates a fresh idempotency_key inside every createExport click and does not retain the key for an uncertain retry. On network exception it reports '未生成可下载包' and does not refresh the export list. If the server committed the ZIP but the response was lost, the next click uses a new key and can create a duplicate export package while the UI falsely reports that no package was generated.",
+              "responsibility": "Engineering client retry/reconciliation gap; persist one idempotency key per user export intent, reconcile export list/receipt after unknown outcome, and only create a new request after the prior outcome is known."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G6-06-S6-IND-05",
+              "type": "E2",
+              "problem_or_boundary": "导出未知回执重试更换key且不回读列表，可能重复导出并误报未生成",
+              "owner_wp": "WP-G6-06",
+              "responsibility": "Engineering client retry/reconciliation gap; persist one idempotency key per user export intent, reconcile export list/receipt after unknown outcome, and only create a new request after the prior outcome is known.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-06-E6",
+            "original_finding": {
+              "id": "G6-06-E6",
+              "capability": "PER-022/PER-023",
+              "type": "Post-Batch12 backup/restore evidence",
+              "severity": "limited",
+              "finding": "The only current backup restore drill is explicitly PRE_BATCH12, with 64 migration rows/latest 20261223123000. Batch-12 migration 20261224120000 subsequently added personal_copies and changed the PERSONAL_SPACE deletion function; current production migration ledger has 65 rows/latest 20261224120000. Thus the prior restore drill proves P-03 tables before Batch-12, but does not prove restore of personal_copies and the final post-Batch12 schema/function set.",
+              "responsibility": "Evidence limitation; a post-Batch12 isolated backup/restore drill is required before claiming recovery coverage for Copy."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-32.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-06-E7",
+            "original_finding": {
+              "id": "G6-06-E7",
+              "capability": "PER-022/PER-023",
+              "type": "Production positive export/delete evidence",
+              "severity": "limited",
+              "finding": "Batch-12 production probe verifies authenticated preview and fail-closed/read boundaries only. Fresh production aggregate query found zero export requests/receipts, zero deletion requests/receipts and zero active holds. Batch-12 policy explicitly prohibited real production export/delete, so no production ZIP download or user-level deletion was executed. Isolated positive paths are verified, but production positive lifecycle remains unverified.",
+              "responsibility": "Evidence limitation; do not execute real production export/delete without separate explicit authorization; keep product complete PASS blocked."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR5.d"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G4-02",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G4-02-20261226.json",
+        "source_blob_sha": "c00b79d7149b577bd21cad9d56c1ddefb9ed48e4",
+        "scope": {
+          "wp": "WP-G4-02",
+          "batch": "Batch-13 second WP",
+          "capabilities": [
+            "HOM-005",
+            "HOM-006",
+            "HOM-007",
+            "HOM-008"
+          ],
+          "user_journey": "From a HOME knowledge card, the user can switch between spatial, temporal and relationship views; distinguish visual card size from actual scale/hierarchy; understand recommendation reasons and evidence; explore curated, geographic and historical-spatial nearby clues without forced location personalization."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "NO_MULTI_VIEW_OR_NEARBY_LIVE_TEST_EXISTS"
+        },
+        "original_limits": [
+          "The historical WP-G4-02 report and AI review were PASS_WITH_LIMITATIONS/READY_WITH_LIMITATIONS only for design and remediation-basis scope; neither is a runtime/product PASS.",
+          "Batch-13 production 26/26 and Batch-18 C-02 HOME→WATCH→HOME tests cover perspective switching, PublishedWork and return focus, not the spatial/temporal/relationship/nearby features in this WP.",
+          "No new production data, geolocation, geometry, content request, code or schema change was made in this review."
+        ],
+        "original_next": "Proceed to WP-G5-01, the first WP in Batch-14. Preserve D-02 DEFER and H-18 BLOCKED_REAL_DATA.",
+        "rows": [
+          {
+            "source_finding_id": "G4-02-E1",
+            "original_finding": {
+              "id": "G4-02-E1",
+              "capability": "HOM-005/HOM-006/HOM-007",
+              "type": "Spatial/temporal/relationship views absent",
+              "severity": "material",
+              "finding": "HomeDiscoveryStage has no viewMode/viewType state or spatial/temporal/relationship view controls. home-perspectives models six themes only; derivePerspectiveFeed maps story/visual/entity summaries but does not expose timeline or relation views. HomeDiscoveryStage remains a horizontal card track with focus panel; no actual spatial, temporal or relationship view is available to the ordinary user. The 27 Demo cards do not prove a Live capability.",
+              "responsibility": "Known engineering/product implementation gap already recorded in WP-G4-02; implement only when real qualified Live card objects and the existing G5/G4-PL contracts can supply evidence."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-28.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-02-E2",
+            "original_finding": {
+              "id": "G4-02-E2",
+              "capability": "HOM-005/HOM-006/HOM-007",
+              "type": "No semantic scale/hierarchy or recommendation rationale",
+              "severity": "material",
+              "finding": "CARD_PATTERN assigns large/medium/small visual size and offsets by card index. HomeCardViewModel has no semantic scale/hierarchy, viewType, recommendationReason or typed relation evidence model. The visual pattern is decorative only and cannot explain real spatial/time hierarchy or why a Live card is recommended.",
+              "responsibility": "Known design/engineering gap; keep visual layout separate from semantic scale and require evidence-backed hierarchy/recommendation fields before presenting them."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-28.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-02-E3",
+            "original_finding": {
+              "id": "G4-02-E3",
+              "capability": "HOM-007",
+              "type": "Evidence and recommendation explanation not surfaced",
+              "severity": "material",
+              "finding": "HomeCardViewModel contains evidenceRefs but the HomeDiscoveryStage focus panel renders sourceRefs only; evidenceRefs are passed to the EXP link but are not shown in HOME. No recommendationReason field or explanation is present. Thus the user can see a source label but cannot understand why this item was recommended or inspect its evidence at the HOME discovery point.",
+              "responsibility": "Known user-facing evidence/recommendation gap; render only verified evidence and explicit reason fields when supplied by the qualified card contract."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-28.b"
+            ],
+            "precise_delta": {
+              "id": "WP-G4-02-S6-IND-03",
+              "type": "E3待合同",
+              "problem_or_boundary": "HOME焦点缺已持有evidenceRefs展示与推荐理由；核明确义务及上游字段",
+              "owner_wp": "WP-G4-02",
+              "responsibility": "Known user-facing evidence/recommendation gap; render only verified evidence and explicit reason fields when supplied by the qualified card contract.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-02-E4",
+            "original_finding": {
+              "id": "G4-02-E4",
+              "capability": "HOM-008",
+              "type": "Nearby clue categories not implemented in LIVE",
+              "severity": "material",
+              "finding": "The nearby list is derived from focused.connections and resolves IDs against demoCards; it is a Demo-only related-card list, not three separately typed clue sources (curated clue, geographic proximity, historical spatial relation). There is no location access or real historical spatial relation evidence in LIVE. No navigator.geolocation use is present, correctly respecting D-02 DEFER.",
+              "responsibility": "Known upstream data/engineering gap; preserve curated clue path as possible without location, but do not personalize by location until D-02 authorization and do not invent spatial relations."
+            },
+            "existing_coverage_refs": [
+              "H02-FINAL-03",
+              "RC-REVIEW-28.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-02-E5",
+            "original_finding": {
+              "id": "G4-02-E5",
+              "capability": "HOM-008",
+              "type": "H-18 geometry evidence absent",
+              "severity": "limited",
+              "finding": "No real geometry or map drawing path is active in HOME; H-18 remains BLOCKED_REAL_DATA. This is correct fail-closed behavior, not an implementation defect to bypass.",
+              "responsibility": "Evidence limitation; do not draw S5/geometry until real spatial evidence and precision are supplied."
+            },
+            "existing_coverage_refs": [
+              "X04-FINAL-07"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G4-01",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G4-01-20261226.json",
+        "source_blob_sha": "e040e468302b751afd2f595bd14beb51865feafa",
+        "scope": {
+          "wp": "WP-G4-01",
+          "batch": "Batch-13 first WP",
+          "capabilities": [
+            "HOM-001",
+            "HOM-002",
+            "HOM-003",
+            "HOM-004",
+            "HOM-009",
+            "HOM-010",
+            "HOM-016"
+          ],
+          "user_journey": "Ordinary user opens HOME in LIVE mode, selects six perspectives, sees qualified history/knowledge cards or truthful topic-specific state, opens a public PublishedWork and returns to the same HOME focus."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH13_HOME_26_OF_26_AND_BATCH18_C02_LIVE_HOME_WATCH_HOME_EVIDENCE"
+        },
+        "original_limits": [
+          "No new production content query or trigger was generated for HOM-001/HOM-002; no production database query or mutation was performed.",
+          "The Batch-13 and Batch-18 browser evidence is reused only for the exact tested scenarios; Batch-20 evidence is WATCH-only, not HOME.",
+          "No code, data, schema, permissions or deployment was modified in this review."
+        ],
+        "original_next": "Continue with WP-G4-02, the second WP in Batch-13. No Owner decision is required.",
+        "rows": [
+          {
+            "source_finding_id": "G4-01-E1",
+            "original_finding": {
+              "id": "G4-01-E1",
+              "capability": "HOM-016",
+              "type": "Topic state classification and HOLD reachability",
+              "severity": "material",
+              "finding": "home-feed sets countQualifiedCards to 0 for every topic because the current read-model has no per-card TypedRef@Revision input. home-perspectives.classifyTopicStatus returns READY only when count>0 and otherwise EMPTY; it never returns HOLD. A summary with available=true and nonempty entities/stories but no complete per-card input is explicitly classified EMPTY (the unit test locks this in), although the helper's own rule says an existing candidate with unverified identity/revision/qualification/rights is HOLD. Thus actual feed execution can emit only EMPTY or ERROR; READY/SPARSE/HOLD are unreachable under the current adapter, and an incomplete candidate summary is mislabeled as ordinary EMPTY.",
+              "responsibility": "Engineering state-machine classification gap; distinguish no candidates (EMPTY) from candidate summary lacking verified card identity/rights (HOLD); only release READY/SPARSE when exact per-card qualification data exists."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-01.a",
+              "H01-FINAL-03"
+            ],
+            "precise_delta": {
+              "id": "WP-G4-01-S6-IND-01",
+              "type": "E2",
+              "problem_or_boundary": "每主题分类函数仅READY/EMPTY，无真实HOLD分支；不能用全局空态抹去逐主题原因",
+              "owner_wp": "WP-G4-01",
+              "responsibility": "Engineering state-machine classification gap; distinguish no candidates (EMPTY) from candidate summary lacking verified card identity/rights (HOLD); only release READY/SPARSE when exact per-card qualification data exists.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-01-E2",
+            "original_finding": {
+              "id": "G4-01-E2",
+              "capability": "HOM-016",
+              "type": "Per-topic state lost in HOME UI",
+              "severity": "material",
+              "finding": "readHomeDiscoveryFeedAction returns feed.topics with per-topic status/reason, but HomeDiscoveryStage stores only feed.status in one global liveStatus state, sets liveCards to [], and does not store/render feed.topics. The same aggregate status is then used for every selected perspective. Users cannot see which of the six topics is EMPTY/HOLD/ERROR or which topics completed successfully; the UI's HOLD message says other topics completed without showing which ones.",
+              "responsibility": "Engineering user-state projection gap; preserve and render per-topic state/reason keyed by the active perspective and aggregate roam-all state."
+            },
+            "existing_coverage_refs": [
+              "H01-FINAL-03"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-01-E3",
+            "original_finding": {
+              "id": "G4-01-E3",
+              "capability": "HOM-003/HOM-004",
+              "type": "Live knowledge-card projection absent",
+              "severity": "limited",
+              "finding": "Current read-model bridge returns only topic summaries (counts and string entities/stories), not per-card stable object identity, exact TypedRef@Revision, sourceRefs, evidenceRefs, rights and qualification. home-feed therefore hardcodes qualifiedCardCount=0; HomeDiscoveryStage hardcodes liveCards=[]; home-card has no Live knowledge-card projection. This correctly fails closed rather than fabricating cards, but means ordinary LIVE HOME has no history/knowledge cards. Batch-13 production evidence recorded zero G5 visual_stage per-card inputs. No independent HOME implementation can safely create those objects; upstream G5 projection/qualification must supply them first.",
+              "responsibility": "Upstream G5/D05 data projection and qualification contract; keep HOLD/empty until exact per-card inputs exist, then wire a real Live card projection without creating a parallel source of truth."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-01.a",
+              "RC-SHARED-01.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-01-E4",
+            "original_finding": {
+              "id": "G4-01-E4",
+              "capability": "HOM-009",
+              "type": "Present-day connection object absent",
+              "severity": "limited",
+              "finding": "read-model-bridge contains no present_connections projection; HOME cannot render the current-day connection card. G4-PL source/qualification dual gate and real present_connections object remain unavailable. This is an upstream G4-PL/knowledge projection hold, not permission to fabricate a connection or add a parallel table/API.",
+              "responsibility": "Upstream G4-PL and Knowledge/World projection; preserve HOLD until both gates and exact object references are present."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-35"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-01-E5",
+            "original_finding": {
+              "id": "G4-01-E5",
+              "capability": "HOM-001/HOM-002",
+              "type": "Original production trigger evidence",
+              "severity": "limited",
+              "finding": "Batch-13 card explicitly limited HOM-001/HOM-002 to existing production evidence and prohibited manufacturing triggers. Current capability snapshot continues to mark the sixth evidence class HOLD; no new trigger was generated or queried in this review.",
+              "responsibility": "Evidence limitation; do not manufacture production trigger data. Keep NOT_VERIFIED/HOLD."
+            },
+            "existing_coverage_refs": [
+              "H01-FINAL-10"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-01-E6",
+            "original_finding": {
+              "id": "G4-01-E6",
+              "capability": "HOM-010",
+              "type": "Current PublishedWork positive path not freshly reverified",
+              "severity": "limited",
+              "finding": "Batch-13 production verified one eligible and six ineligible PublishedWork pointers; Batch-18 verified Live C-02 HOME→WATCH→HOME exact work/revision focus return. Current latest publication.ts changed after Batch-18 to qualify the complete persisted source row before public projection. Latest READY production deployment contains this change and current main matches it, but Batch-20 production verification covered WATCH only and no HOME-specific browser run exists for this latest publication source. The positive PublishedWork card path is implemented and has prior production evidence, but current-source HOME behavior remains NOT_RUN in this review.",
+              "responsibility": "Evidence limitation; reuse prior same-scope proofs, but run a current HOME regression only when the audit/acceptance environment permits; do not treat deployment READY as browser PASS."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-36"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G5-01",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-01-20261226.json",
+        "source_blob_sha": "aeab6acf5fb6a6dd971ff997a90c04dc2023d34b",
+        "scope": {
+          "wp": "WP-G5-01",
+          "batch": "Batch-14 first WP",
+          "capabilities": [
+            "EXP-001",
+            "EXP-002",
+            "EXP-004",
+            "EXP-006",
+            "EXP-009",
+            "EXP-011",
+            "EXP-013",
+            "EXP-018",
+            "EXP-030"
+          ],
+          "mapping": "X-01",
+          "user_journey": "A normal user enters LIVE Explore from HOME/WATCH or directly, asks a historical question, receives only qualified materials, follows time/space/relationship evidence, sees uncertainty honestly, and can distinguish a true comparison from an unavailable projection."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH14_PRODUCTION_READONLY_20_OF_20_AND_87_ISOLATED_UNIT_TESTS"
+        },
+        "original_limits": [
+          "Batch-14 production probe was 20/20 on deployment dpl_5jssUg9jJisL3owbW7WxRJTF4SNC; it was a safe read-only/QA probe, not a positive content journey.",
+          "87/87 isolated unit tests passed at 2026-12-24T10:29:56+08:00; not rerun in this review.",
+          "Latest READY production deployment is 016ff5a; current main matches the relevant deployed code paths. No later production positive search/time/space/relation evidence was identified.",
+          "No production query or content request was made in this review; no production writes, migrations, permissions, Storage, Runtime or deployment changes."
+        ],
+        "original_next": "Continue with WP-G5-03, the next WP in Batch-14. Preserve the current 423, UNKNOWN, degraded and BLOCKED_REAL_DATA boundaries.",
+        "rows": [
+          {
+            "source_finding_id": "G5-01-E1",
+            "original_finding": {
+              "id": "G5-01-E1",
+              "capability": "EXP-001/002/004/013",
+              "type": "Production Live retrieval unavailable due missing trusted public Agent qualification context",
+              "severity": "material",
+              "finding": "Code-level context injection is now present and correct, but the Batch-14 production snapshot recorded MOHEN_PUBLIC_AGENT_QUALIFICATION_CONTEXT absent, no G5 qualification_current consumer=agent or visual_stage rows, and /api/explore/search returned HTTP 200 with materials=0 and degraded=true for normal and forged-scope requests. This is fail-closed, not a search PASS. No later production positive search evidence was found in the current audit sources; latest production code remains the same.",
+              "responsibility": "Production configuration and upstream G5 qualification readiness; configure only the approved server-side consumer/purpose/scope and issue current G5 agent/visual_stage qualification before retesting. Do not weaken the gate or infer scope from client input."
+            },
+            "existing_coverage_refs": [
+              "X01-FINAL-05"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-01-E2",
+            "original_finding": {
+              "id": "G5-01-E2",
+              "capability": "EXP-006/009/011",
+              "type": "Time projection and comparison are not a Live user journey",
+              "severity": "material",
+              "finding": "API-018 returns timeline, entities, relations, visuals and spatialEvidence, but ExploreWorkbench stores and renders only spatialEvidence via deriveSpatialPanelState; timeline/relations/entities/visuals are discarded. API-019 has no comparison-object or comparison-dimension inputs and only returns the existing timeline projection; Batch-14 production returned available=false and timeline=null. No Live timeline, chronology or real comparison view is connected.",
+              "responsibility": "Engineering UI/API contract gap within existing API-018/019; adapt the existing read-only projection to Live UI when qualified data exists, and keep general comparison NOT_CONNECTED until a genuine comparison contract exists."
+            },
+            "existing_coverage_refs": [
+              "X01-FINAL-01"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-01-E3",
+            "original_finding": {
+              "id": "G5-01-E3",
+              "capability": "EXP-030/X-01",
+              "type": "Relation detail remains unavailable; positive relation evidence not verified",
+              "severity": "limited",
+              "finding": "The earlier unsafe string-edge promotion has been fixed: retrieve.ts now calls classifyRelationEdge and forces unverified string edges to UNKNOWN. However the production snapshot had no G5 agent/visual_stage projection and API-014 entity/relation/event detail remained 423 qualified_projection_required. Thus the downgrade path is code/unit-tested, but there is no production positive relation result or verified per-edge typed refs/revisions/source evidence.",
+              "responsibility": "Upstream qualified relation projection and evidence contract; keep UNKNOWN/423 until each edge and endpoint is independently qualified."
+            },
+            "existing_coverage_refs": [
+              "X01-FINAL-02.a",
+              "X01-FINAL-02.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-01-E4",
+            "original_finding": {
+              "id": "G5-01-E4",
+              "capability": "EXP-006/EXP-009",
+              "type": "Spatial and timeline data absent in production",
+              "severity": "limited",
+              "finding": "Batch-14 production snapshot had zero historical_space_claims, zero claim_evidence, zero spatial_applicability on 179 material_evidence rows, PostGIS absent, and no G5 agent/visual_stage qualification. API-018 returned NO_SPATIAL_CLAIMS with geometryRenderable true count 0 and explicit gaps. S1-S4 remain BLOCKED_REAL_DATA; S5 visuals are empty and original media source/revision/rights/location are not rendered. No geometry is drawn.",
+              "responsibility": "Upstream G5 qualified source data and historical-space evidence; keep H-18 and S1-S5 gates, do not infer coordinates or draw unsupported geometry."
+            },
+            "existing_coverage_refs": [
+              "X04-FINAL-02"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-01-E5",
+            "original_finding": {
+              "id": "G5-01-E5",
+              "capability": "EXP-011",
+              "type": "API-019 is not a general comparison service",
+              "severity": "limited",
+              "finding": "The compare route has no object pair, period pair or dimension inputs; it returns only the current timeline projection and counts. Production had no qualified projection and returned timeline=null. It must not be described as a completed comparison capability.",
+              "responsibility": "Known contract/engineering limitation; keep NOT_CONNECTED until a permitted comparison contract and qualified comparable objects exist."
+            },
+            "existing_coverage_refs": [
+              "X01-FINAL-01"
+            ],
+            "precise_delta": {
+              "id": "WP-G5-01-S6-IND-05",
+              "type": "D2/E3待分",
+              "problem_or_boundary": "API019无对象对/时期对/维度输入，只返回当前时间投影和计数；比较服务义务独立于时间轴呈现",
+              "owner_wp": "WP-G5-01",
+              "responsibility": "Known contract/engineering limitation; keep NOT_CONNECTED until a permitted comparison contract and qualified comparable objects exist.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-07",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-07-20261226.json",
+        "source_blob_sha": "444451956eb2e17a7ce9b101bb048d011a88f4b2",
+        "scope": {
+          "wp": "WP-G6-07",
+          "batch": "Batch-12 first WP",
+          "capabilities": [
+            "XWK-007",
+            "XWK-018"
+          ],
+          "dependencies": [
+            "WP-G1-05 Studio Project资产/Revision/rights",
+            "WP-G6 Personal主体与Reference/Copy",
+            "G7 Migration/RLS/GRANT/备份恢复",
+            "Knowledge/World真源隔离"
+          ]
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "browser_e2e": "REUSED_BATCH12_PRODUCTION_QA_31_OF_31_AND_ISOLATED_15_OF_15",
+          "fresh_production_query": "READ_ONLY_COMPLETED",
+          "production_mutation": "NONE"
+        },
+        "original_limits": [
+          "XWK-018 domain separation is structurally supported: Personal writes remain in personal schema, Studio sources remain Studio-owned, and no Knowledge/World source table writes are introduced by the Batch-12 migration.",
+          "The current Personal Copy table is principal-scoped by RLS; Runtime has no DELETE privilege and user-level cleanup is handled by the controlled SECURITY DEFINER deletion function.",
+          "The Batch-12 production verification did not perform a real PERSONAL_SPACE deletion or export of real user data; it only verified preview/eligibility and the explicit Copy fail-closed branch.",
+          "No code, schema, migration, RLS/GRANT, production data, export/delete operation or deployment was modified by this A16 review."
+        ],
+        "original_next": "Proceed to WP-G6-06, the second WP in Batch-12, respecting its prohibition on real production export/deletion; use isolated test objects and production read-only evidence only.",
+        "rows": [
+          {
+            "source_finding_id": "G6-07-E1",
+            "original_finding": {
+              "id": "G6-07-E1",
+              "capability": "XWK-007",
+              "type": "Reference read-time revalidation",
+              "severity": "material",
+              "finding": "B3 §11.7.14 requires each Reference read to recheck source Project visibility, Owner/Membership, exact Revision, rights and consumer purpose. The deployed typed_ref_state(source_type,source_id,source_revision) function checks Studio Project owner visibility and whether the referenced Revision is current, but does not read rights_by_action/content_state/access_state and has no consumer-purpose input. personal-objects-repository uses this function for PersonalSave/CollectionItem/Note reads; studio-personal-repository uses it for Copy reads. Therefore the implementation proves owner/revision revalidation, not the complete per-read rights/purpose contract.",
+              "responsibility": "Engineering authorization/revalidation gap; extend the source adapter so current rights/access and consumer purpose are checked on every read, fail closed and preserve exact Revision."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR4"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-07-E2",
+            "original_finding": {
+              "id": "G6-07-E2",
+              "capability": "XWK-007",
+              "type": "Copy source-rights enforcement",
+              "severity": "material",
+              "finding": "Application createConnection checks only rights.actions.retain === allowed for Copy; loadStudioSource selects content_state/access_state but does not evaluate them or require access_view/consumer-purpose permission. More importantly, the SECURITY DEFINER enforce_personal_copy_write trigger calls assert_typed_ref (type/owner/revision checks) and then validates only NEW.rights_snapshot->>'retain' = 'allowed'; it does not fetch or compare the actual Studio asset_revision rights_by_action. Since mohen_app_runtime has INSERT on personal_copies, a direct runtime write could submit a forged rights_snapshot with retain=allowed for a source whose actual retain is unknown/denied. Existing isolated direct-write negative test covers non-allowed snapshots but does not prove forged-allowed snapshot is rejected. No production write or exploit attempt was made.",
+              "responsibility": "Engineering/database integrity gap; database-side Copy trigger must derive or compare source rights from the authoritative Studio revision, and the application path must enforce current access/read purpose as required by B3."
+            },
+            "existing_coverage_refs": [
+              "P-03-FR4"
+            ],
+            "precise_delta": {
+              "id": "WP-G6-07-S6-IND-02",
+              "type": "E2",
+              "problem_or_boundary": "Copy触发器只验写入rights_snapshot.retain，不从权威Studio修订重核；应用也缺当前access/purpose，保留禁止未授权写入",
+              "owner_wp": "WP-G6-07",
+              "responsibility": "Engineering/database integrity gap; database-side Copy trigger must derive or compare source rights from the authoritative Studio revision, and the application path must enforce current access/read purpose as required by B3.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-07-E3",
+            "original_finding": {
+              "id": "G6-07-E3",
+              "capability": "XWK-007",
+              "type": "Production Copy positive evidence",
+              "severity": "limited",
+              "finding": "Production Copy was correctly denied with 403 SOURCE_RIGHTS_NOT_ALLOWED because the tested Studio source had retain=unknown. This is correct fail-closed behavior, not a defect. Isolated test contains a positive retain=allowed Copy (VALID) but production has zero personal_copies rows; no production positive Copy path is established.",
+              "responsibility": "Evidence/eligibility limitation; do not create or modify production sources to manufacture a positive Copy sample."
+            },
+            "existing_coverage_refs": [
+              "C06-F03.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-07-E4",
+            "original_finding": {
+              "id": "G6-07-E4",
+              "capability": "XWK-018",
+              "type": "Production retained Reference evidence",
+              "severity": "limited",
+              "finding": "Production test explicitly created and then soft-deleted two Studio reading-note references. Fresh query shows 12 Studio reading-note saves all REMOVED/deleted, while the 3 active saves are work_revision references. Thus the production browser proved a transient QA Reference action, but there is no currently active retained Studio Reference row. This is not a product defect; it limits evidence of ongoing use.",
+              "responsibility": "Evidence limitation; preserve audit receipts and do not manufacture user data."
+            },
+            "existing_coverage_refs": [
+              "C06-F03.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G5-02",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-02-20261226.json",
+        "source_blob_sha": "eccc08cef8383a75ca24dedf391d9063423fb94b",
+        "scope": {
+          "wp": "WP-G5-02",
+          "batch": "Batch-15",
+          "capabilities": [
+            "EXP-016",
+            "EXP-017",
+            "EXP-019",
+            "EXP-020",
+            "EXP-021",
+            "EXP-022",
+            "EXP-023",
+            "EXP-024",
+            "EXP-032"
+          ],
+          "user_journey": "A user starts an Explore session, asks questions, changes focus, accepts/rejects candidates, creates branches, follows a Trail, saves private discoveries, refreshes/reopens and continues from a valid checkpoint; owner-only isolation holds at API and database layers."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH15_METADATA_18_OF_18_AND_BATCH19_WATCH_EXP_HANDOFF"
+        },
+        "original_limits": [
+          "Batch-15 browser owner entry performed only GET /api/explore/sessions/:id; no POST/query/surfaces/insight-views/share requests were made by the UI.",
+          "Batch-15 18/18 is Owner metadata/privacy verification, not full session persistence verification.",
+          "Batch-19 16/16 is WATCH-origin handoff/return verification, not EXP Focus/Trail/Branch restoration.",
+          "No production DB role, RLS/GRANT or session content was queried in this review."
+        ],
+        "original_next": "Proceed to WP-G3-01, the first WP in Batch-16. Preserve H-10 HOLD and H-12 Live persistence HOLD.",
+        "rows": [
+          {
+            "source_finding_id": "G5-02-E1",
+            "original_finding": {
+              "id": "G5-02-E1",
+              "capability": "EXP-016/020/021/022",
+              "type": "No Live session creation or persistence of the eight Experience state objects",
+              "severity": "material",
+              "finding": "ExploreWorkbench explicitly does not create sessions, list sessions, write Trail/Branch/Checkpoint or restore state; it only reads metadata when session_id is already supplied. Direct /explore entry creates no Live session. exploration-model contains Session/Focus/Candidate/Transition/Trail/Branch/ObservationState/EvidenceContext but is pure in-memory; TransitionRecord.committed is always false. Demo repository/sessionStorage persistence is Demo-only. The explore_sessions table stores only intent/title/archived/origin_snapshot/owner/created_at metadata, not Focus/Candidate/Trail/Branch/Transition/Checkpoint/EvidenceContext state.",
+              "responsibility": "H-12 Live persistence implementation gap; do not present Demo memory/sessionStorage as Live persistence. Use the existing Experience Contract and approved Host/runtime only."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-25"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-02-E2",
+            "original_finding": {
+              "id": "G5-02-E2",
+              "capability": "EXP-020/021/022",
+              "type": "Existing session query/surfaces/insight routes are not a persisted user journey",
+              "severity": "material",
+              "finding": "POST /sessions/:id/query calls runResearch and returns a response but does not append a session event or persist answer/Focus/Trail. GET /surfaces returns a global read-model summary, not session-specific state. POST /insight-views returns a generated graph but does not save a private DiscoveryRecord. ExploreWorkbench does not call query/surfaces/insight-views/share routes; Batch-15 browser owner entry issued only GET metadata. The UI's actual Live search uses the global search route, not the session query route.",
+              "responsibility": "Engineering integration/persistence gap; no new API or parallel event store. Use the existing Experience/Host contracts when H-12 prerequisites are authorized."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-25"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-02-E3",
+            "original_finding": {
+              "id": "G5-02-E3",
+              "capability": "EXP-023",
+              "type": "Private DiscoveryRecord is design-only; no B-line save",
+              "severity": "material",
+              "finding": "B3 V1.60 §11.4.6 defines DiscoveryRecord identity/revision/owner/source/evidence/rights/lifecycle as A-line design supplement only. Current insight-views endpoint returns a transient generated graph; it is not a user-confirmed SAVE_INSIGHT, does not persist record_id/revision/source/evidence/rights and does not create DiscoveryRecord. No private discovery write path is connected; Batch-15 card explicitly keeps B-line DEFER/HOLD.",
+              "responsibility": "B-line remains unauthorized/deferred; preserve D03/EXP-023 boundaries and do not create private records or claim saving without an explicit authorized write path."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G5-02-S6-IND-03",
+              "type": "HOLD",
+              "problem_or_boundary": "DiscoveryRecord仅A线设计，transient insight graph不等于正式保存，禁止自行增任务",
+              "owner_wp": "WP-G5-02",
+              "responsibility": "B-line remains unauthorized/deferred; preserve D03/EXP-023 boundaries and do not create private records or claim saving without an explicit authorized write path.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-02-E4",
+            "original_finding": {
+              "id": "G5-02-E4",
+              "capability": "EXP-024",
+              "type": "No checkpoint-backed continuation across focus/branch paths",
+              "severity": "material",
+              "finding": "Batch-19 adds a verified WATCH-origin source snapshot and exact return anchor, but this is only navigation context. It does not restore Explore Focus/Candidate/Trail/Branch/Transition/EvidenceContext. No Checkpoint object or endpoint exists; user cannot continue an EXP research path after refresh or resume an authorized branch from a saved checkpoint.",
+              "responsibility": "H-12/Experience checkpoint prerequisite; do not infer focus from origin_snapshot or URL anchors."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-25"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-02-E5",
+            "original_finding": {
+              "id": "G5-02-E5",
+              "capability": "H-10",
+              "type": "Database-level Owner isolation remains unverified",
+              "severity": "limited",
+              "finding": "Batch-15 proves application-level 401/403 Owner checks, but the prior WP report found DATABASE_URL uses a direct pool without request-scoped mohen_app_runtime identity; deployment connection role was not read, and RLS/GRANT behavior is not proven. RLS enabled on explore_sessions is not by itself proof of Owner isolation. Do not overstate API-level checks as database RLS PASS.",
+              "responsibility": "Keep H-10 HOLD until connection identity and DB-level RLS/GRANT are independently verified; no production secret or role query was performed in this review."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-06",
+              "RC-REVIEW-16"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-02-E6",
+            "original_finding": {
+              "id": "G5-02-E6",
+              "capability": "EXP-017/019",
+              "type": "Live Host preference persistence not demonstrated",
+              "severity": "limited",
+              "finding": "Current ExploreWorkbench contains no personal/preferences or preference persistence call; Live session metadata is the only session-bound state. Prior G4-04 already identified EXP-019 layout preference not persisted. The shared Host contract is not evidence that EXP-specific preference state is saved and restored.",
+              "responsibility": "Reuse the existing Host preference path; do not create a second preference store. Inherit the existing G4-04 finding rather than duplicating implementation work."
+            },
+            "existing_coverage_refs": [
+              "G04-FINAL-02"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G5-05",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-05-20261226.json",
+        "source_blob_sha": "931660202e90e1a8a67284d9af0725ec1742626a",
+        "scope": {
+          "wp": "WP-G5-05",
+          "batch": "Batch-14 third WP",
+          "capabilities": [
+            "EXP-031"
+          ],
+          "user_journey": "When one source/claim/revision/qualification/right changes, only truly dependent result faces are blocked or downgraded, unaffected valid results remain consumable, the event is traceable and idempotent, and recovery/recheck restores only newly qualified content."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH14_EVENT_SNAPSHOT_AND_BATCH16_34_OF_34_PLUS_BATCH19_HANDOFF_EVIDENCE"
+        },
+        "original_limits": [
+          "Batch-14 production read-only evidence: 22 invalidation events, all BLOCKED; 20 Gate-associated events had empty affected_publication_revisions/dependency_paths; two P08 rows were sample-trial data.",
+          "Batch-14 production dependency_edges: 964 rows, 0 from_revision and 0 to_revision bindings.",
+          "Batch-16 34/34 and Batch-19 production evidence are consumer-specific rights/qualification rechecks; they do not exercise invalidation_events/APPLIED.",
+          "No production query, event mutation, Gate revocation, data update, code/schema/permission/deployment change was performed in this review."
+        ],
+        "original_next": "Continue with WP-G5-02, the first WP in Batch-15. Keep Gate revocation blocked and do not treat consumer rechecks as event propagation.",
+        "rows": [
+          {
+            "source_finding_id": "G5-05-E1",
+            "original_finding": {
+              "id": "G5-05-E1",
+              "capability": "EXP-031",
+              "type": "No applied invalidation event processor/result-level propagation",
+              "severity": "material",
+              "finding": "computePreciseInvalidation is a pure calculation helper. For a known dependency match it still returns disposition=BLOCKED plus suspension/recheck requests; it does not write or process an event, update downstream Publication/EXP/WATCH result state, or mark APPLIED. The control.invalidation_events migration only creates a record table; current application revocation routes call a compatibility wrapper that always returns HOLD/503. The Batch-14 production snapshot had 22 events all BLOCKED; BLOCKED is not propagation complete.",
+              "responsibility": "Cross-cutting engineering/independent Gate service gap; implement the already-authorized event processing path with auditable per-result disposition and retry idempotency; do not let Operator bypass Reviewer."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-09"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-05-E2",
+            "original_finding": {
+              "id": "G5-05-E2",
+              "capability": "EXP-031",
+              "type": "Domain dependency edges are not revision-pinned",
+              "severity": "material",
+              "finding": "Production world.dependency_edges had 964 rows; from_claim_revision_id=0 and to_claim_revision_id=0, so all edges are object-level/unpinned. The migration added exact revision columns but existing rows were not bound. The pure helper can match versioned refs only when the trusted reverse index has them; current production cannot compute a reliable revision-level impact closure.",
+              "responsibility": "Data/engineering evidence gap; do not weak-match names or latest revisions; create new exact revision edges only from authoritative source evidence and preserve LEGACY_UNPINNED."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-09"
+            ],
+            "precise_delta": {
+              "id": "WP-G5-05-S6-IND-02",
+              "type": "E4",
+              "problem_or_boundary": "964世界依赖边无精确修订钉扎，不能从对象级猜测；保留LEGACY_UNPINNED，可信边才迁移",
+              "owner_wp": "WP-G5-05",
+              "responsibility": "Data/engineering evidence gap; do not weak-match names or latest revisions; create new exact revision edges only from authoritative source evidence and preserve LEGACY_UNPINNED.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-05-E3",
+            "original_finding": {
+              "id": "G5-05-E3",
+              "capability": "EXP-031",
+              "type": "BLOCKED events do not prove downstream or partial-consumption behavior",
+              "severity": "material",
+              "finding": "Of the 22 production invalidation events, all were BLOCKED. Twenty linked to Gate requests had empty affected_publication_revisions and dependency_paths; two P08 sample-trial rows are synthetic test samples, not real business propagation. No event proves a single affected result is downgraded while unrelated valid results remain, nor recovery after requalification. Batch-16/19 prove selected consumers recheck rights/qualification at request time, but not cross-surface event processing.",
+              "responsibility": "Cross-surface runtime/acceptance gap; test one precise source/revision change with at least one affected and one unaffected result, then verify event, EXP, WATCH, caches, recovery and idempotent retry."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-09"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-05-E4",
+            "original_finding": {
+              "id": "G5-05-E4",
+              "capability": "EXP-031",
+              "type": "Gate revocation service intentionally unavailable",
+              "severity": "limited",
+              "finding": "apps/web/lib/gate-revoke.ts returns INDEPENDENT_GATE_REVOCATION_REQUIRED for all calls; both admin invalidation routes therefore return 503. This is a deliberate Reviewer-bound safety gate, not permission to revoke by Operator. It means no current app-level revocation action can complete the event chain.",
+              "responsibility": "Independent Gate Reviewer service/authorization prerequisite; keep blocked until exact audit ID, request ID, Reviewer identity and signed reason are verified."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-09",
+              "RC-REVIEW-33.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G6-04",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G6-04-20261226.json",
+        "source_blob_sha": "71d0102270fe9fa0408a1d49cc5f851a7573819b",
+        "scope": {
+          "wp": "WP-G6-04",
+          "batch": "Batch-17 second WP",
+          "capabilities": [
+            "PER-008",
+            "PER-009",
+            "PER-010",
+            "PER-011",
+            "XWK-010"
+          ],
+          "trace_only": [
+            "PER-025"
+          ],
+          "user_journey": "A user opens Personal Space, creates a resume index from a supported Journey or WATCH checkpoint, returns later, and the target service rechecks current owner, exact revision, source qualification and checkpoint version. Unsupported EXP/STUDIO sources remain visibly unavailable rather than fabricating a resume."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PASS_WITH_LIMITATIONS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH17_39_OF_39_PLUS_PERSONAL_RESUME_16_OF_16_AND_ISOLATED_9_OF_9"
+        },
+        "original_limits": [
+          "Batch-17 39/39, dedicated Personal Resume 16/16 and isolated 9/9 are inherited evidence, not rerun in this review.",
+          "Personal Resume GET lists stored index state; actual source readiness is checked on the recovery action, and the UI tells the user each recovery rechecks eligibility.",
+          "WATCH resume uses the current shared default device_scope and inherits WP-G3-02's scope model limitation.",
+          "No production query, resume create/recover, rights change, migration, code change, permission change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G4-03, the first WP in Batch-18. Audit HOME-origin handoff to EXP/WATCH/Studio and exact target-side focus/return behavior, reusing the verified source and consumer evidence.",
+        "rows": [
+          {
+            "source_finding_id": "G6-04-E1",
+            "original_finding": {
+              "id": "G6-04-E1",
+              "capability": "PER-009/PER-011",
+              "type": "EXP and STUDIO resume are not enabled",
+              "severity": "limited",
+              "finding": "EXP and STUDIO remain SOURCE_NOT_READY because their formal Session/Checkpoint services have not passed the required source contract. This is the correct fail-closed boundary, not an implementation defect in the supported Journey/Watch adapters; it means Personal Resume currently supports only JOURNEY and WATCH.",
+              "responsibility": "Keep adapters disabled until WP-G5-02/Studio source Checkpoint prerequisites pass; do not create URL-based or guessed checkpoints."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-25",
+              "RC-REVIEW-27.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-04-E2",
+            "original_finding": {
+              "id": "G6-04-E2",
+              "capability": "PER-010/XWK-010",
+              "type": "WATCH resume inherits the WAT-010 device-scope limitation",
+              "severity": "limited",
+              "finding": "The Personal Resume WATCH Checkpoint stores and rechecks device_scope. Current Watch UI uses the shared default scope; WP-G3-02 independently found the implementation does not meet B3 server-generated scope_type/scope_ref. Personal Resume correctly binds to the available scope but cannot create per-device separation that the source service does not provide.",
+              "responsibility": "Inherit G3-02-E1; do not duplicate or repair the same scope root cause inside Personal Resume."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-07"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G6-04-E3",
+            "original_finding": {
+              "id": "G6-04-E3",
+              "capability": "PER-025",
+              "type": "Seventh source category not implemented",
+              "severity": "limited",
+              "finding": "Batch-17 explicitly treats PER-025 as trace-only; no approved seventh source adapter or Checkpoint contract is defined for this card. No extra source category is created.",
+              "responsibility": "No implementation in this WP; revisit only when the source type and Checkpoint contract are formally defined."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-25"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G3-02",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-02-20261226.json",
+        "source_blob_sha": "6f36f198d6096bbca985a1d9c801fe352cd2d39d",
+        "scope": {
+          "wp": "WP-G3-02",
+          "batch": "Batch-17 first WP",
+          "capabilities": [
+            "WAT-010",
+            "WAT-017",
+            "WAT-019",
+            "XWK-015"
+          ],
+          "user_journey": "A WATCH user resumes the exact same Work/Revision, manual navigation is not overwritten by delayed responses, progress writes are concurrency-safe and idempotent, ending is explicit and terminal, and a deliberate continue creates a new ACTIVE session without cross-owner or cross-surface state leakage."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH17_PRODUCTION_39_OF_39"
+        },
+        "original_limits": [
+          "Batch-17 39/39 is inherited production evidence, not rerun in this review.",
+          "The production test used caller-supplied b17p/b17w/b17x scopes; it did not verify server-generated per-device scope_ref.",
+          "No production DB query, migration, progress write, code change, permission change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G6-04, the second WP in Batch-17. Audit the Personal Resume source registry, per-source readiness, stale-source downgrade, and Owner-only resume behavior.",
+        "rows": [
+          {
+            "source_finding_id": "G3-02-E1",
+            "original_finding": {
+              "id": "G3-02-E1",
+              "capability": "WAT-010",
+              "type": "Device scope contract is not implemented as approved server-generated scope_ref",
+              "severity": "material",
+              "finding": "B3 V1.73 §11.7.5.1/.2 requires scope_type plus server-generated/verified scope_ref in the unique key. Current migration and repository use a client-supplied device_scope string; parseDeviceScopeValue only regex-validates it. WatchGallery hardcodes WATCH_PROGRESS_DEFAULT_SCOPE to default for every browser/device. Batch-17 39/39 proves that different caller-supplied strings partition API rows, not that the server binds a trusted per-device scope or that real devices are isolated. Actual UI progress is shared under the same default scope.",
+              "responsibility": "Engineering/schema alignment to B3: derive or verify scope_type/scope_ref server-side and bind the user-facing device/browser scope; do not treat arbitrary client device_scope as verified device identity."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-07"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-02-E2",
+            "original_finding": {
+              "id": "G3-02-E2",
+              "capability": "WAT-017/WAT-019",
+              "type": "Core progress/end behavior has production proof but remains bounded to current scope model",
+              "severity": "limited",
+              "finding": "Save-position, manual selection race protection, CAS, idempotency, END_SESSION, ENDED terminal behavior and explicit new ACTIVE continue are production-verified. These do not resolve the scope_ref/device identity mismatch and do not prove per-device separation in the UI.",
+              "responsibility": "Retain the verified behavior while correcting only the scope identity contract; preserve CAS and end/continue semantics."
+            },
+            "existing_coverage_refs": [
+              "W-02-FR1"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-02-E3",
+            "original_finding": {
+              "id": "G3-02-E3",
+              "capability": "XWK-015",
+              "type": "Cross-surface resume remains intentionally unavailable for EXP/STUDIO without Checkpoint",
+              "severity": "limited",
+              "finding": "Batch-17 production verification reports JOURNEY/WATCH resume READY but EXP/STUDIO source rows and API-created rows SOURCE_NOT_READY. This is the correct fail-closed behavior while H-12/Checkpoint prerequisites are absent; it is not a completed cross-surface continuation capability.",
+              "responsibility": "Keep EXP/STUDIO not restorable until the approved Checkpoint and source qualification exist; do not infer from URL/origin snapshot."
+            },
+            "existing_coverage_refs": [],
+            "precise_delta": {
+              "id": "WP-G3-02-S6-IND-03",
+              "type": "HOLD",
+              "problem_or_boundary": "PER025第七来源仅追溯，无批准Checkpoint；不扩任务",
+              "owner_wp": "WP-G3-02",
+              "responsibility": "Keep EXP/STUDIO not restorable until the approved Checkpoint and source qualification exist; do not infer from URL/origin snapshot.",
+              "acceptance": "以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工"
+            },
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G3-05",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-05-20261226.json",
+        "source_blob_sha": "0857e64e216b609db732879df5343cbb53af321e",
+        "scope": {
+          "wp": "WP-G3-05",
+          "batch": "Batch-19 first WP",
+          "capabilities": [
+            "WAT-012",
+            "XWK-008"
+          ],
+          "trace_only": [
+            "WAT-013"
+          ],
+          "direction": "WATCH→EXP C-03 B-line; EXP→WATCH is outside this WP and remains separately open under WP-G5-04/XWK-005."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PASS_WITH_LIMITATIONS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH19_PRODUCTION_16_OF_16"
+        },
+        "original_limits": [
+          "Batch-19 16/16 is inherited production evidence, not rerun in this review.",
+          "WAT-013 remains trace-only and is not implemented.",
+          "EXP→WATCH XWK-005 remains unconnected in Live, as independently recorded in WP-G5-04.",
+          "No production query, handoff creation, code change, migration, permission change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G3-04, the second card in Batch-19. Independently verify C-05 safe-disable behavior and XWK-009's limited Personal Adapter boundary; do not interpret disabled buttons as positive personal capability.",
+        "rows": [
+          {
+            "source_finding_id": "G3-05-E1",
+            "original_finding": {
+              "id": "G3-05-E1",
+              "capability": "WAT-012/XWK-008",
+              "type": "WATCH→EXP C-03 B-line handoff and exact return delivered",
+              "severity": "positive",
+              "finding": "The originally disabled Live related-exploration action is now a real user-triggered WATCH→EXP session path with server qualification rechecks, idempotency, owner isolation, exact chapter/return, and 16/16 production evidence.",
+              "responsibility": "Retain this exact narrow implementation; no second session or event store."
+            },
+            "existing_coverage_refs": [
+              "C-03-FR2",
+              "X02-FINAL-02"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-05-E2",
+            "original_finding": {
+              "id": "G3-05-E2",
+              "capability": "WAT-013",
+              "type": "Trace-only anchor/version check; no new capability admitted",
+              "severity": "limited",
+              "finding": "Batch-19 card adds only a no-write trace check of C-03 origin anchor/version restrictions. The original WP report classifies WAT-013/XWK-013 as category 7 with no A/B/C task admission. The production tests provide relevant wrong-revision/archive/return rejection evidence, but do not authorize a new WAT-013 implementation or source-anchor store.",
+              "responsibility": "Keep trace-only; no new writes, source-anchor service or work package expansion."
+            },
+            "existing_coverage_refs": [
+              "C-03-FR4"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-05-E3",
+            "original_finding": {
+              "id": "G3-05-E3",
+              "capability": "C-03 bidirectional",
+              "type": "Reverse EXP→WATCH direction remains open",
+              "severity": "material",
+              "finding": "This WP verifies WATCH→EXP only. WP-G5-04 found EXP→WATCH XWK-005 still Demo-only; therefore C-03 must not be described as bidirectionally complete.",
+              "responsibility": "Keep EXP→WATCH under WP-G5-04/STC-02; do not duplicate WATCH→EXP."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-26"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G3-04",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G3-04-20261226.json",
+        "source_blob_sha": "65e1e71b36e153b910b3114b2b3daffdb05fc520",
+        "scope": {
+          "wp": "WP-G3-04",
+          "batch": "Batch-19 second WP",
+          "capabilities": [
+            "WAT-014",
+            "WAT-015",
+            "WAT-016",
+            "WAT-018",
+            "XWK-009"
+          ],
+          "purpose": "Verify the C-05 DEFER safety boundary and the minimum WATCH→Personal adapter state only; do not enable any personal behavior or infer capability from Personal APIs existing."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PASS_WITH_LIMITATIONS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH19_PRODUCTION_16_OF_16"
+        },
+        "original_limits": [
+          "Batch-19 16/16 is inherited production evidence, not rerun in this review.",
+          "XWK-009 remains NOT_CONNECTED; this WP verifies the boundary and does not implement the adapter.",
+          "Six preference GETs were observed; their caller is not identified by the cited evidence. No forbidden personal writes were observed.",
+          "No production query, Personal write, Grant change, code change, permission change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to Batch-20 integrated same-work user-journey acceptance. Before claiming final product PASS, reconcile 308 capability findings, 40 WP dispositions, 40 Mapping verdicts, 8 connections, 13 regressions, R4 and the same-project/same-WorkRevision live journey.",
+        "rows": [
+          {
+            "source_finding_id": "G3-04-E1",
+            "original_finding": {
+              "id": "G3-04-E1",
+              "capability": "WAT-014/WAT-015/WAT-016/WAT-018",
+              "type": "C-05 remains deliberately deferred",
+              "severity": "limited",
+              "finding": "Live Watch personal actions remain disabled; this is the correct safe state while H-09/H-10/H-14/H-15 are unresolved. No favorite, note, personal resume or Personal Space navigation capability may be claimed as connected.",
+              "responsibility": "Keep DEFER and disabled UI; enable only after the required STC-04 service, PersonalDataGrant, Owner/Revision/rights checks and STC-05 adapter are all verified."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-08"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-04-E2",
+            "original_finding": {
+              "id": "G3-04-E2",
+              "capability": "XWK-009",
+              "type": "B-line admission exists but Live Watch adapter remains NOT_CONNECTED",
+              "severity": "limited",
+              "finding": "The minimum reference handoff has a formal admission contract, and Personal APIs exist, but WatchGallery has no Personal API call, personal-behavior-contract marks every watchEndpoint NOT_CONNECTED, and no Live target Receipt/typed reference handoff is evidenced.",
+              "responsibility": "Do not infer connected from generic Personal endpoints or the admission report; preserve NOT_CONNECTED until a complete authorized adapter path is implemented and verified."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-08",
+              "RC-SHARED-03.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G3-04-E3",
+            "original_finding": {
+              "id": "G3-04-E3",
+              "capability": "C-05 production guard",
+              "type": "Six preference GETs observed, zero Personal writes",
+              "severity": "limited",
+              "finding": "Batch-19 production evidence logs six GET /api/personal/preferences requests during the browser run and zero forbidden writes. The current WatchGallery source contains no Personal endpoint literal, so the GET call site is not attributed to this component; do not misstate this as six Watch-origin personal actions or as zero Personal reads.",
+              "responsibility": "Keep the read/write distinction in evidence; if a future C-05 adapter is introduced, verify source of every read/write and owner/grant scope."
+            },
+            "existing_coverage_refs": [
+              "W-05-FR2"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G4-03",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G4-03-20261226.json",
+        "source_blob_sha": "ea57bd017205c67e81bb79fcc6b63f4f27eeac07",
+        "scope": {
+          "wp": "WP-G4-03",
+          "batch": "Batch-18 first WP",
+          "capabilities": [
+            "HOM-011",
+            "HOM-012",
+            "HOM-013",
+            "HOM-015",
+            "XWK-001",
+            "XWK-002"
+          ],
+          "supplement": [
+            "XWK-003"
+          ],
+          "trace_only": [
+            "HOM-014",
+            "XWK-013"
+          ],
+          "user_journey": "A user starts at HOME, selects a currently valid knowledge or published-work card, hands its exact TypedRef/Revision and minimal context to EXP/WATCH/Studio, and can return to the same HOME perspective/card/focus/track position without transferring permissions or creating duplicate tasks."
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_LIMITATIONS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH13_HOME_PRODUCTION_26_OF_26"
+        },
+        "original_limits": [
+          "Batch-13 26/26 is inherited production evidence, not rerun in this review.",
+          "Batch-19 16/16 is WATCH→EXP C-03 handoff evidence; it is not HOME→EXP C-01 evidence.",
+          "Studio's separate U0 production path does not prove HOME→Studio C-07.",
+          "No production DB query, Home/Studio task creation, source change, permission change, code change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G5-04, the second WP in Batch-18. Audit the EXP target-side C-01/C-03/C-08 handoff and return behavior, reusing the HOME source and WATCH target evidence without treating C-03 as C-01.",
+        "rows": [
+          {
+            "source_finding_id": "G4-03-E1",
+            "original_finding": {
+              "id": "G4-03-E1",
+              "capability": "HOM-011/XWK-001",
+              "type": "No qualified Live knowledge card to execute HOME→EXP C-01",
+              "severity": "limited",
+              "finding": "HomeDiscoveryStage contains an exploreHref builder for typed object/revision/source/evidence/focus/return context, but the actual Live knowledge-card collection is empty. Batch-13 production B5 verified knowledgeCards=0 because production G5 visual_stage qualification count is 0. The builder is not a real user entry when no eligible Live card exists. Batch-19 proves WATCH→EXP C-03 only, not HOME→EXP C-01.",
+              "responsibility": "Upstream G5 qualification/projection data prerequisite; keep HOME Live knowledge cards empty and do not use Demo cards as C-01 production evidence."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-01.b",
+              "RC-REVIEW-34"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-03-E2",
+            "original_finding": {
+              "id": "G4-03-E2",
+              "capability": "HOM-012/HOM-015/XWK-002",
+              "type": "HOME→WATCH is a verified minimal WorkRef handoff, not full ContextEnvelopeV1",
+              "severity": "limited",
+              "finding": "Batch-13 proves exact WorkRef/Revision and ReturnAnchor, target revalidation and roundtrip. It does not prove full C-02 ContextEnvelopeV1 cross-end persistence and target reception; the production evidence explicitly leaves that complete envelope work in Batch-18. HOM-015 correctly reuses the same C-02 WorkRef/ReturnAnchor and does not create a second handoff.",
+              "responsibility": "Preserve the verified minimal source link; full envelope and cross-end persistence must be assessed only at the separately assigned target/host responsibility, not inferred from the URL."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-36",
+              "RC-SHARED-03.a",
+              "RC-SHARED-03.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-03-E3",
+            "original_finding": {
+              "id": "G4-03-E3",
+              "capability": "HOM-013/XWK-003",
+              "type": "HOME→Studio C-07 actual entry remains locally HOLD",
+              "severity": "limited",
+              "finding": "The C-07 design contract exists in B3 V1.55/V1.56, but HomeDiscoveryStage has no studioHref/Studio origin entry; StudioPage only parses demo, StudioWorkbench has no HOME origin_context, research-tasks route does not accept origin_context, and studio-research requestHash/sourceRefs/dependencyRefs/checkpoint/taskSnapshot do not persist HOME origin. GL-013 ProductLevel authority source remains unresolved; C-07 actual entry stays locally HOLD and no new Creator/approver role may be invented.",
+              "responsibility": "Keep C-07 disabled until the approved ProductLevel authority source is available and the existing U0 origin_context persistence path is implemented under the B3 contract. No Owner product decision requested."
+            },
+            "existing_coverage_refs": [
+              "C06-F03.a",
+              "A-04-FR1",
+              "RC-SHARED-03.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G4-03-E4",
+            "original_finding": {
+              "id": "G4-03-E4",
+              "capability": "HOM-014/XWK-013",
+              "type": "Return-anchor evidence is proven for C-02, not for a Live C-01 source",
+              "severity": "limited",
+              "finding": "HOME restores perspective/card/focus/phase and Batch-13 D3/D4 proves exact WATCH→HOME return and stale-focus downgrade. Since no qualified Live C-01 knowledge card exists, the same roundtrip is not yet demonstrated for HOME→EXP; do not infer it from Demo behavior or Batch-19 WATCH→EXP.",
+              "responsibility": "Reuse the single HOME return anchor; verify C-01 only when a qualified Live knowledge card is available."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-34",
+              "C-02-FR2.a"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G5-04",
+        "supplement": false,
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-WP-G5-04-20261226.json",
+        "source_blob_sha": "9f1763782f98d2e723fd054a86a118897cfabcd4",
+        "scope": {
+          "wp": "WP-G5-04",
+          "batch": "Batch-18 second WP",
+          "capabilities": [
+            "EXP-027",
+            "XWK-001",
+            "XWK-004",
+            "XWK-005"
+          ],
+          "trace_only": [
+            "EXP-025",
+            "EXP-026",
+            "STD-010"
+          ],
+          "co_work": [
+            "XWK-008"
+          ]
+        },
+        "original_verdict": {
+          "independent_terminal_review": "PARTIAL_WITH_FINDINGS",
+          "product_complete_pass": false,
+          "owner_decision_required": false,
+          "tests_executed_in_this_review": false,
+          "production_db_queries": "NONE",
+          "production_mutation": "NONE",
+          "browser_e2e": "REUSED_BATCH19_WATCH_TO_EXP_PRODUCTION_16_OF_16"
+        },
+        "original_limits": [
+          "Batch-19 16/16 is inherited production evidence for WATCH→EXP only, not rerun in this review.",
+          "No production/browser test exists in the cited evidence for Live HOME→EXP, Live EXP→WATCH or EXP→Studio C-08.",
+          "Studio direct U0 production evidence is a separate entry path, not C-08.",
+          "No production query, task creation, U0 confirmation, code change, permission change or deployment was performed in this review."
+        ],
+        "original_next": "Proceed to WP-G3-05, the first WP in Batch-19. Audit the WATCH→EXP consumer handoff and exact return behavior only for its assigned cross-cutting responsibility; reuse the directionality findings.",
+        "rows": [
+          {
+            "source_finding_id": "G5-04-E1",
+            "original_finding": {
+              "id": "G5-04-E1",
+              "capability": "XWK-001/C-01",
+              "type": "HOME TypedRef is parsed but not consumed as a Live EXP focus",
+              "severity": "material",
+              "finding": "ExplorePage parses from=home/object/objectType/revision/source/evidence/topic/focus, but ExploreWorkbench only passes originEntry into the local Demo repository. In LIVE mode, the workbench renders live search/spatial results and does not resolve/revalidate origin.objectRef, sourceRefs or evidenceRefs into a qualified Live focus. The Home Live knowledge-card source is currently empty (WP-G4-03), so no real HOME C-01 roundtrip exists.",
+              "responsibility": "EXP target integration gap; accept a typed, versioned source envelope in Live, resolve it against qualified knowledge/rights, preserve return anchor and fail closed on stale/unsupported refs."
+            },
+            "existing_coverage_refs": [
+              "RC-SHARED-03.b",
+              "RC-REVIEW-34"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-04-E2",
+            "original_finding": {
+              "id": "G5-04-E2",
+              "capability": "XWK-005/C-03",
+              "type": "EXP→WATCH WorkRevision handoff exists only in DEMO",
+              "severity": "material",
+              "finding": "ExploreWorkbench builds WatchHref from linkForExpObject and buildWatchHref, but this path belongs to the Demo exploration object. The Live branch returns ExplorePresentation with live search/spatial content and does not expose a qualified Live WorkRevision→WATCH action. WatchEntry can accept and recheck exact Work/Revision, but no Live EXP source action reaches it.",
+              "responsibility": "EXP Live source gap; only emit a WATCH handoff when a real qualified WorkRevision exists, with exact chapter/return anchor; do not turn a Demo object into a WorkRevision."
+            },
+            "existing_coverage_refs": [
+              "RC-REVIEW-26"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-04-E3",
+            "original_finding": {
+              "id": "G5-04-E3",
+              "capability": "XWK-004/C-08",
+              "type": "EXP→Studio U0 source envelope and explicit confirmation are not connected",
+              "severity": "material",
+              "finding": "ExploreWorkbench has no Studio entry/StudioHref and no C-08 origin context. StudioPage only accepts demo and d00TaskId; StudioWorkbench has no EXP origin_context prefill. research-tasks POST accepts prompt/brief/topic/work_id/project_id/idempotency_key but no origin_context; studio-research requestHash and persisted research_brief use sourceRefs=[] and dependencyRefs=[] and do not bind an EXP source TypedRef/Revision/ReturnAnchor. Existing Studio U0 works independently, but does not prove C-08.",
+              "responsibility": "EXP source integration gap; add only the B3 C-08 origin envelope and bind it to the existing U0 confirmation/Brief fingerprint/TaskReceipt. Do not create a second task or event ledger; no Project/Task before explicit confirmation."
+            },
+            "existing_coverage_refs": [
+              "C06-F03.a",
+              "RC-SHARED-03.b"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          },
+          {
+            "source_finding_id": "G5-04-E4",
+            "original_finding": {
+              "id": "G5-04-E4",
+              "capability": "XWK-008/C-03",
+              "type": "WATCH→EXP is positive but is a separate direction",
+              "severity": "limited",
+              "finding": "Batch-19 16/16 verifies WATCH→EXP with session handoff and return. It does not close XWK-005 EXP→WATCH, and does not prove HOME→EXP C-01. Keep the directionality explicit.",
+              "responsibility": "Reuse Batch-19 evidence only for XWK-008; do not duplicate its implementation or overstate C-03 as bidirectionally complete."
+            },
+            "existing_coverage_refs": [
+              "C-03-FR2"
+            ],
+            "precise_delta": null,
+            "scope_rule": "源发现逐项覆盖；引用不等于产品PASS，原文限度/正证保留"
+          }
+        ]
+      }
+    ],
+    "next": "阶段6：逐308能力正式母表（118继承、188新增详细、2明确保留）对216原Mapping发现、188既有责任/证据单元及40WP反查具体分句检查实际根因遗漏、别名、责任和依赖；随后核历史45、U07/API及既有旅程，实质疑点定点补证，最终全文/main回读裁定。不重复运行未整改产品。"
   }
 }
