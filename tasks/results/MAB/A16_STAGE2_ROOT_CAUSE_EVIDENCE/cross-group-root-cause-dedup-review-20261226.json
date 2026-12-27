@@ -28218,5 +28218,944 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第76项KNO-008（GL/HOM/EXP/DLG 75/308已反查）；核剩余233能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_KNO": {
+    "date": "2026-12-27",
+    "source_head": "a6e83f3be153e201bd3a3e9632a7310458713abc",
+    "method": "正式母表76—101行26继承能力，原V1.17 Blob §10.6.8/9逐行回读；当前B3和正式双向关系Blob匹配，按后续Mapping/WP及DLG责任记录反查，历史生产统计不冒充当前运行；候选与明确设计/工程分开。",
+    "summary": {
+      "reviewed": 26,
+      "cumulative": 101,
+      "total": 308,
+      "remaining": 207,
+      "precise_scope_or_calibration": 17,
+      "final_root_cause_count": null
+    },
+    "source_contract": {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "anchors": [
+        "§19.2.7/.11 L7",
+        "§19.8.7/.10 L8",
+        "§19.15.7",
+        "§19.16.7",
+        "§19.17.2—.7",
+        "§19.19.3/.8",
+        "§19.20.5/.9"
+      ]
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "records": [
+      {
+        "order": 76,
+        "capability_id": "KNO-008",
+        "name": "L7参与记录",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-008 L7参与记录 | §19.2 KNO-008 | \\`participation-feedback.mjs\\`仅为纯函数，要求显式consent并输出candidate；E2E测试明确只使用synthetic identity，不使用真实生产身份/用户提交同意；生产World Events=0、EventParticipations=0、IdentityDecisions=0，Personal Data Grants=0 | 缺Live参与入口、Consent快照/用途范围、逐动作权利、持久化、Reviewer审核、署名/匿名及撤回传播。**B线工程缺陷；设计边界完整，不得把L6普通交互、SAVE_INSIGHT或Demo状态认作L7参与记录。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03",
+            "P-02",
+            "AUTH-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-29.a",
+          "RC-SHARED-09",
+          "WP-G6-03-S6-IND-05"
+        ],
+        "adjudication_handoff": "L7主动参与在现行consented_feedback基础上需完整同意快照、动作、审核、署名/匿名及传播；不得把普通行为/兴趣/DiscoveryRecord等同L7贡献。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-008-S6-01",
+            "type": "E3/HOLD",
+            "problem": "B3 §19.2.7/.11现有consented_feedback支持基本consent布尔、文字与withdrawFeedback，不是零实现；完整同意快照/用途、逐动作rights、独立Reviewer受控写入、署名/匿名和P08撤回传播仍缺，Owner-only限制保留。正式独立Reviewer复核尚待，不伪造生产参与。",
+            "responsibility": "WP-G6-03参与及Personal用户入口；Studio consented_feedback现有Repository/资产Owner，Gate/权限与P08传播共享",
+            "acceptance": "按已明确StudioAssetRevision同意/同意撤回与最小角色、用途、动作及来源谱系；逐层证实撤回后拒读/下游重审，原正式审核/跨Owner限制不解除。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 77,
+        "capability_id": "KNO-009",
+        "name": "L8活态文化新痕迹",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-009 L8活态文化新痕迹 | §19.8 KNO-009 | Source acquisition/need/provider trace代码存在；当前58 Sources、33次获取、20项needs_owner、20项priority deferred、16项Coverage unknown；EventParticipations=0 | 真实来源获取能力存在，但L8用户贡献/口述/行走/策展线索尚未与L7同意和D00/G0正式来源准入形成生产闭环。**设计完整、B线生产证据HOLD；候选不得自动升级为L0正式Source或历史事实。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03",
+            "M5-01",
+            "M5-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "KNO-008-S6-01",
+          "WP-G1-05-S6-01",
+          "RC-SHARED-09"
+        ],
+        "adjudication_handoff": "L8贡献→D00候选→正式L0须独立审批与来源，既有来源获取不证明贡献准入；原生产HOLD。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-009-S6-01",
+            "type": "E3/HOLD",
+            "problem": "L8份贡献正文及同意现有资产可存/撤回，但到source_needs/resource_catalog/candidate_verifications、D00合法来源准入及撤回传播尚无完整闭环；不能仅据历史EventParticipations=0判断零实现。",
+            "responsibility": "WP-G1-05 D00来源候选与G0；WP-G6-03参与入口，G1-05/07及P08下游",
+            "acceptance": "显式贡献或撤回只走既有资产与来源候选，合法D00核准后才进入L0，不把同意/兴趣/线索当历史事实。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 78,
+        "capability_id": "KNO-012",
+        "name": "证据与反证并存",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-012 证据与反证并存 | §19.16 KNO-012、§19.18跨域证据冲突合同 | \\`relation-edge-evidence.ts\\`要求source/evidence、两端Revision、provenance ownership、冲突状态及rights snapshot；生产179条Evidence全candidate，8条ClaimEvidenceLinks全部supports，4条Conflict仍open，ProvenanceAssessments=0 | 当前没有生产反证/语境化关系样本，也没有来源独立性评估和冲突裁决闭环。**A线设计完整；B线证据验证、反证和来源独立性工程缺口。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-03",
+          "WP-G1-07-S6-02",
+          "X01-FINAL-02.a",
+          "X01-FINAL-02.b"
+        ],
+        "adjudication_handoff": "反证/语境化一等关系与来源独立性、冲突裁决，不能用支持数量或裸边降级代替。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-012-S6-01",
+            "type": "E3/E4候选",
+            "problem": "既有历史8条ClaimEvidenceLinks均supports，反证/contextualizes、来源独立评估、冲突裁决完整链不足；存在数量不能证明未实现，现行具体代码/接口差额定点与KNO-016共享。",
+            "responsibility": "WP-G1-09知识证据、WP-G1-07证据读写；独立Reviewer权限",
+            "acceptance": "合法ClaimRevision+EvidenceRevision与supports/contradicts/contextualizes、来源独立性/冲突的用户审查与身份绑定；不制造反证样本。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 79,
+        "capability_id": "KNO-013",
+        "name": "认识状态管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-013 认识状态管理 | §19.17 KNO-013、§19.18 | World ClaimRevision=98；asserted_time_json=9、upstream_refs=8、evidence_snapshot_id=0；当前ClaimRevision表没有独立epistemic_status列；Evidence/Entity/Change/Finding均主要停留candidate | 缺来源陈述/观察/事实/解释/假设/推断的统一认识状态及Revision级状态转换、资格和Reviewer决策历史。**A线能力设计已有原则但字段/状态机承接不完整；B线数据模型与转换服务未闭合。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-01"
+        ],
+        "adjudication_handoff": "逻辑认识枚举和状态迁移已定义，精确物理字段需Catalog核定，不要求单独SQL列；成熟度和Gate不代替认识状态。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-013-S6-01",
+            "type": "D3/E3校准",
+            "problem": "B3 §19.17.2—.6已给四状态轴、认识枚举/转换/权限/API返回，§19.17.5明确受控字段或版本化类型Schema，物理须Catalog核定。旧‘无独立列’不是逻辑设计缺；原历史无payload key为证据差额，物理合同待核，不自动填SUPPORTED。",
+            "responsibility": "WP-G1-09知识模型与Reviewer/数据契约；数据专业Catalog/版本映射",
+            "acceptance": "按明确逻辑状态/字段与转换实现；先核哪种批准物理映射、缺项返回UNKNOWN/UNASSESSED、保留maturity/G3独立，避免擅增列或猜补存量。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 80,
+        "capability_id": "KNO-014",
+        "name": "文化实体管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-014 文化实体管理 | §19.6 KNO-014、§19.14 | Entities=106且全部candidate；IdentityDecisions=0、IdentityDecisionEvidence=0；Admin知识资产检视为只读 | 缺实体身份匹配、别名、合并/拆分、身份裁决、证据依据和历史回滚工作流。**A线设计完整；B线身份治理工程缺陷。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-01"
+        ],
+        "adjudication_handoff": "实体candidate非身份裁决；别名、合并/拆分、IdentityDecision证据及回滚单独登记。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-014-S6-01",
+            "type": "E3/E5候选",
+            "problem": "实体身份匹配、别名、合并/拆分、IdentityDecision及来源Evidence、历史回滚完整治理尚无旧快照正向，不能只以0记录断言代码全缺；范围独立于通用认识状态。",
+            "responsibility": "WP-G1-09实体对象与身份治理，Admin受控Reviewer消费",
+            "acceptance": "按§19.6/19.14现行合同定位代码差额，合法同名异实体/歧义/合并拆分及撤回、精准边重验；无授权不改事实。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 81,
+        "capability_id": "KNO-015",
+        "name": "事件与变化管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-015 事件与变化管理 | §19.9 KNO-015、§19.14、§19.21 | Changes=56且全部candidate；Events=0、EventParticipations=0；D03当前窄路径仅能形成Change候选 | 变化记录不能替代事件身份、参与角色、时空范围及前后变化证据；事件详情和参与工作流未形成生产记录。**A线设计完整；B线事件模型与参与链未实现。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "DLG-004-S6-01",
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-05"
+        ],
+        "adjudication_handoff": "Change候选非事件与参与对象；事件身份/参与者角色/时空/前后变化证据分别承接。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-015-S6-01",
+            "type": "E3/E5候选",
+            "problem": "Events/EventParticipations旧0与Change候选56是不同对象，事件主键、参与角色、时空/变化证据链尚未形成生产正向；确认可施工范围后定位代码差额。",
+            "responsibility": "WP-G1-09事件/变化对象，D03专业方法与独立Gate",
+            "acceptance": "按§19.9/19.14事件与变化分别输出精确Revision和参与角色/时空/证据，候选不得自动晋级。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 82,
+        "capability_id": "KNO-016",
+        "name": "关系主张管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-016 关系主张管理 | §19.10 KNO-016、§19.14、§6.1 S-03 | RelationClaims=89且全部candidate；8条ClaimEvidenceLinks全部supports；4条Conflict open；964条dependency_edges的ClaimRevision两端ID均为空 | 关系字符串/候选对象不能替代逐边source/evidence、两端Revision、方向/时空、来源独立性、冲突和资格快照。**A线设计完整；B线关系边验证和修订级绑定缺陷。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-02.a",
+          "X01-FINAL-02.b",
+          "WP-G1-09-S6-05",
+          "WP-G5-05-S6-IND-02",
+          "KNO-012-S6-01"
+        ],
+        "adjudication_handoff": "生产关系主张逐边证据/精确修订和方向是领域对象校验，不把EXP裸字符串守门已修算关系生产完整。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-016-S6-01",
+            "type": "E3/E4候选",
+            "problem": "历史RelationClaims均candidate与依赖边未钉扎；正式逐边source/evidence、端点Revision/方向/时空、冲突/资格不是EXP展示裸边分类器；源对象写入/核验和消费分责。",
+            "responsibility": "WP-G1-09领域关系生产、WP-G1-07依赖图，WP-G5-01消费",
+            "acceptance": "按已明确关系证据字段与精确边绑定、逐用途资格及撤权，保留设计候选/已修守门。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 83,
+        "capability_id": "KNO-017",
+        "name": "时间主张管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-017 时间主张管理 | §19.11 KNO-017 | 98条ClaimRevision仅9条有asserted_time_json；当前数据尚不能证明历法、时间类型、精度区间和冲突处理完整 | 时间轴投影存在，但不能证明主张层时间语义与精度模型已覆盖。**A线设计完整；B线时间主张字段、校验和用户工作台不完整。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03",
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-05",
+          "X01-FINAL-01"
+        ],
+        "adjudication_handoff": "主张时间精度/历法/冲突与消费时间轴呈现不同；单独领域校验。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-017-S6-01",
+            "type": "E3/E4候选",
+            "problem": "历史asserted_time_json仅9/98，不证明历法/时间类型/精度/范围与冲突校验完整；这是主张层规则与数据，不是UI时间轴缺失。",
+            "responsibility": "WP-G1-09领域时间主张；G5-01消费依赖",
+            "acceptance": "按§19.11核既有字段、历法、精度与时间不确定性、冲突和可验证输出；欠证不猜补。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 84,
+        "capability_id": "KNO-018",
+        "name": "空间主张管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-018 空间主张管理 | §19.12 KNO-018 | HistoricalSpaceClaims=0；PostGIS extension=0；MapTimelineProjections=9；现有空间显示/关系不能替代历史空间主张及几何验证 | 缺历史空间主张、几何校验、坐标/拓扑不确定性、历史边界与地图投影的生产数据和运行链。**A线设计完整；B线空间主张与几何工程未实现。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03",
+            "X-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "X04-FINAL-02",
+          "X04-FINAL-07",
+          "WP-G1-09-S6-05"
+        ],
+        "adjudication_handoff": "历史空间Claim生产与合法证据/几何校验、跨面消费分责，当前H18数据/方法门不绕过。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 85,
+        "capability_id": "KNO-020",
+        "name": "版本化资产身份",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-020 版本化资产身份 | §6.1 S-03、§3.3 | AssetHeads=163、AssetRevisions=167；161条WORKING/UNKNOWN_DEPENDENCY、6条SNAPSHOTTED/CURRENT；167条资产修订的display/download/adapt/quote/external_processing均unknown；dependency_refs仅10/167非空 | Asset ID/Revision/hash存在，但版本链不等于可用资产；逐动作权利、Storage字节、Source/Asset依赖和freshness未闭合。**B线工程缺陷；不得把有Revision记录视为正式可消费资产。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03",
+            "S-04",
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-21.a",
+          "RC-SHARED-09",
+          "WP-G1-07-S6-04"
+        ],
+        "adjudication_handoff": "稳定Asset ID/Revision/hash已具正证；逐动作rights、Storage字节、来源/资产依赖及freshness不能靠有revision推合格。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-020-S6-01",
+            "type": "E3/E4候选",
+            "problem": "现有Asset版本身份已具；旧rights全unknown、dependency_refs稀疏及freshness/Storage校验未闭合。不把合法unknown安全门判错误，不将资产版本等同公开授权。",
+            "responsibility": "WP-G1-07资产版本/依赖，WP-G7-04原件/Storage，独立权利/Reviewer",
+            "acceptance": "精确AssetRevision与字节/来源/依赖/权利绑定，unknown默认拒绝，合法权利变化影响消费且版本保留；仅有合同的欠接线归工程。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 86,
+        "capability_id": "KNO-026",
+        "name": "研究读取与公开消费分离",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-026 研究读取与公开消费分离 | B3-CL-RUNTIME-001、B3-CL-ACC-001、§13.6.1 | \\`knowledge-read/route.ts\\`要求Session、ACTIVE Project、consumer/purpose/scope；\\`read-model-repository.mjs\\`强制检查qualification_current；当前evidence_on_demand资格=0、Watch/display登记2行但有效性函数通过数为0；已有7 PublishedPointers和10 PublicationSnapshots | 研究读取与公开消费的后端边界和fail-closed机制存在，但证据按需读取资格及更多公开消费者的独立G5/同作品E2E尚未形成。**A线设计完整；B线资格Provisioning和端到端消费未完成。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "W-01",
+            "AUTH-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-02",
+          "X01-FINAL-05",
+          "RC-REVIEW-19",
+          "RC-REVIEW-31.a"
+        ],
+        "adjudication_handoff": "研究读门与公开消费已分，缺合法evidence_on_demand与消费资格；历史数据不足不是允许放宽的依据。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 87,
+        "capability_id": "KNO-001",
+        "name": "L0来源与原始资产",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.9",
+        "original": {
+          "source_row": "| KNO-001 L0来源获取与覆盖 | §19.1 KNO-001、§19.21、§6.1 S-03 | 来源接入、source-need诊断、provider trace和D00 G0代码存在；生产58 Sources、135 Versions、195 RawItems、33次获取（29 acquired_verified、2 metadata_only、1 restricted、1 unavailable）；Coverage仅6 complete、5 partial、16 unknown；20项candidate_verification均needs_owner，20项priority assessment均deferred | 来源获取技术路径已存在，不能再判“没有来源接入”；当前直接缺口是来源覆盖确认、候选核验Owner处理、优先级决策和provider/权利边界闭合。**A线来源准入设计已存在；B线生产覆盖和核验证据仍受限。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-21.a",
+          "WP-G1-05-S6-01",
+          "WP-G1-05-S6-02",
+          "WP-G1-05-S6-03"
+        ],
+        "adjudication_handoff": "来源获取已存在；覆盖/核验/优先级三状态和Provider权利是不同前置，needs_owner/deferred不能直接判工程遗漏。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-001-S6-01",
+            "type": "HOLD/E5",
+            "problem": "覆盖/Owner候选核验/优先级迟滞为旧快照（6 complete/5 partial/16 unknown，20 needs_owner/20 deferred），须在来源任务合同中识别是否待合法Owner动作、实际工程缺口或未证，不能把未批准来源自动获取。",
+            "responsibility": "WP-G7-04源/原件及WP-G1-05来源选择/验证",
+            "acceptance": "核已授权来源覆盖和候选决策回执、用户可见范围，不制造Source/越权获取。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 88,
+        "capability_id": "KNO-002",
+        "name": "L1载体技术读取",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.9",
+        "original": {
+          "source_row": "| KNO-002 L1载体读取与定位 | §19.5 KNO-002、§19.21、§6.1 S-03 | \\`private-text-reading-repository.mjs\\`绑定原件字节、hash、ReadRun/ReadUnit及定位；生产29 ReadRuns、264 ReadUnits，其中241 paragraph、7 page、2 page_image、14 image；ReadQualityChecks=0、ReadHandoffs=0、ReadUnitEvidenceLinks=8 | 单一原件/页码读取路径有真实证据，但载体分布明显偏文本，缺OCR/版面/图像质量校验、定位复核、Read→Evidence可靠交接和异常补读。**A线读取对象设计存在；B线多载体覆盖与质量控制未闭合。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "DLG-002-S6-01",
+          "WP-G1-05-S6-01",
+          "WP-G1-05-S6-03",
+          "KNO-011-S6-01"
+        ],
+        "adjudication_handoff": "多载体设计差额引用DLG002；具体ReadQualityChecks/ReadHandoffs/定位证据/异常补读工程独立于设计。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-002-S6-01",
+            "type": "E3/E5候选",
+            "problem": "历史ReadQualityChecks/ReadHandoffs=0，ReadUnitEvidenceLinks=8，有字节/hash和单原件定位正证；缺质量评审/异常补读与Read→Evidence工作流的端到端证据，需核实现差额而不由0单独断言。",
+            "responsibility": "WP-G1-05读取与来源、WP-G1-07证据管理",
+            "acceptance": "按既有ReadRun/ReadUnit/质量回执、错误定位补读与引用核验，禁止重复原件真源；多载体设计引用DLG002。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 89,
+        "capability_id": "KNO-003",
+        "name": "L2材料理解与证据观察",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.9",
+        "original": {
+          "source_row": "| KNO-003 L2材料理解与证据提取 | §19.7 KNO-003、§19.16、§19.18 | D02/G2在一个真实Run中最终PASS；当前179 MaterialEvidence全部candidate，其中167 unverified、12 quote_review_status为空；ClaimEvidenceLinks仅8条且全部supports；4条Conflict open、ProvenanceAssessments=0 | D02单次材料观察可运行，但候选证据尚未形成可复核的支持/反证/语境关系，来源独立性与冲突裁决缺失。**A线证据理解边界存在；B线证据核验、反证和来源独立性闭环未完成。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "DLG-003-S6-01",
+          "KNO-012-S6-01",
+          "WP-G1-07-S6-05",
+          "WP-G1-07-S6-02"
+        ],
+        "adjudication_handoff": "候选观察、quote_review、支持/反证与独立来源冲突是领域证据，不以D02单次PASS代替。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 90,
+        "capability_id": "KNO-006",
+        "name": "L5可信发布分面",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.9",
+        "original": {
+          "source_row": "| KNO-006 L5可信发布与消费资格 | §19.21、§6.1 M5-01、§3.8；与B3-CL-ACC-001/RUNTIME-001共同适用 | 当前G5资格表登记Producer/m5-remediation=29行、Watch/display=2行，但仅7/1行valid_until未过期；Watch有效性函数通过数为0；Agent/Visual Stage/evidence_on_demand=0；资产167个Revision的公开相关权利均unknown；Publication有52 WorkRevisions（38 draft、6 submitted、8 published）、10 Snapshots、7 PublishedPointers、6 Withdrawals；9个APPROVED EditorialDecisions仍累计23项rights_gap；Batch-08同一新作品投稿快照\\`publication_eligible=false\\` | Producer G5不等于Publication/Watch/Visual/Agent资格；P01—P08与六类L5投影的消费者用途、范围、Revision和逐动作权利未完整落地。**A线可信发布与消费者资格设计仍有缺口；B线媒资权利、消费者资格和同作品发布/撤回E2E未完成。** |",
+          "prior_strategy": "2 设计依据缺项"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-12.a",
+          "RC-SHARED-12.b",
+          "RC-SHARED-02",
+          "RC-REVIEW-22",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "L5各方法/用途矩阵/资产权利和精确作品发布分责，D05 producer资格不能作公开消费。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 91,
+        "capability_id": "KNO-007",
+        "name": "L6运行体验记录",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-007 L6运行体验记录 | §6.1 M5-01、§13.6.1；当前B3-CL-RUNTIME-001仅覆盖Runtime边界 | \\`experience-runtime.ts\\`是明确标注零DB/零网络的纯内存Reducer；生产有154 ProductionRuns、68条超过7天仍RUNNING（67条无current_stage）、51 ExecutionReceipts（48 ACCEPT_AS_CANDIDATE、3 HOLD）；Personal DomainEvents=199、WriteReceipts=178、ResumeItems=17、Journeys=5 | 当前只有体验Reducer、分域Session和部分事件/Receipt，缺统一L6 Agent Trace、阶段终态、Replan/Replay、同一运行的对象/Revision/Checkpoint/Receipt关联。68条陈旧RUNNING必须作为状态生命周期问题单独核查，不能当作仍在执行。**A线L6统一记录设计缺项；B线持久化和运行状态闭环未完成。** |",
+          "prior_strategy": "2 设计依据缺项"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "DLG-007-S6-01",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b",
+          "RC-REVIEW-38",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b"
+        ],
+        "adjudication_handoff": "L6统一运行Trace/同会话对象Revision/Checkpoint/Receipt的独立逻辑与持久化责任，旧RUNNING风险及D/L/G阶段另已登记。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-007-S6-01",
+            "type": "D2/D3",
+            "problem": "L6体验/Agent Trace跨域统一逻辑身份、同Run Revision/Trace/Checkpoint、Replan/Replay及终态Receipt合同仍部分覆盖；不同于D00—D05逐阶段责任，亦不重复陈旧Run租约与实际对账。",
+            "responsibility": "WP-G4-04共享Runtime/Host与专业Run/Receipt存储，WP-G1-04阶段控制",
+            "acceptance": "明确体验L6与领域事实分离、各真源及关联键、Trace/Replay/终态/失败权限的可施工映射；不另造全局Run账。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 92,
+        "capability_id": "KNO-010",
+        "name": "历史事实与体验分离",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-010 历史事实与体验分离 | B3-CL-RUNTIME-001、B3-CL-ACC-001、§13.6.1 | \\`read-model-repository.mjs\\`要求明确consumer/purpose/scope和qualification；L5六类读模型有21/9/63/44/46/132条数据 | 只读投影与资格消费边界在代码中存在，但尚无覆盖全部写入入口的反向写隔离证明，也没有完整真实体验变更后Truth/ClaimRevision不可变的E2E。**A线设计完整；B线隔离验证与E2E未完成。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-02",
+          "RC-SHARED-05.a",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "只读投影和消费资格已存在；全写入口反向隔离及体验变更后Truth不变未证，不能由未证宣称泄漏或另建事实真源。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-010-S6-01",
+            "type": "E5",
+            "problem": "需要真实体验动作、L6事件与私有记录变更不能反写L0—L5事实/主张；跨全部写入口拒绝仅旧未证，不推实际越权。",
+            "responsibility": "WP-G1-09知识写入边界/Reviewer，G4-04体验Runtime，相关消费入口",
+            "acceptance": "按权限和只读投影核跨入口非法写拒绝、合法体验变更后精确Truth/ClaimRevision未变；产品整改后验收。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 93,
+        "capability_id": "KNO-011",
+        "name": "来源可回溯",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-011 来源可回溯 | §19.15 KNO-011、§6.1 S-03 | 58 Sources、135 Versions、195 RawItems、29 ReadRuns、264 ReadUnits；ReadUnitEvidenceLinks=8、ReadHandoffs=0、ReadQualityChecks=0、ProvenanceAssessments=0 | 来源/版本/读取对象存在，但Source→ReadUnit→Evidence→ClaimRevision→WorkRevision的双向谱系和字节/定位质量闭环不足。**A线设计完整；B线数据完整性与来源证据链异常。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1-05-S6-01",
+          "WP-G1-07-S6-01",
+          "WP-G1-07-S6-02",
+          "WP-G1-07-S6-05",
+          "RC-SHARED-09",
+          "RC-REVIEW-21.a",
+          "M5-03-finding-2.a"
+        ],
+        "adjudication_handoff": "从来源字节/定位到ReadUnit/Evidence/ClaimRevision/WorkRevision双向谱系；薄关联与回执不足，具体绑定缺口另补。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-011-S6-01",
+            "type": "E3/E4候选",
+            "problem": "合法SourceVersion→字节/ReadUnit locator→Evidence→ClaimRevision→WorkRevision双向谱系与定位质量、读证据Handoff仍不足，区别于通用revision失效传播和笔记可重绑。",
+            "responsibility": "WP-G1-07谱系/证据，G1-05来源读取及G1-09/G1-08产出消费",
+            "acceptance": "按§19.15/19.18同精确Revision/字节/定位、证据出处反查与下游来源回读，缺链接诚实降级，勿人工猜填存量。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 94,
+        "capability_id": "KNO-021",
+        "name": "依赖关系追踪",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-021 依赖关系追踪 | §6.1 S-03/M5-01、§3.3/§3.8 | 964条world.dependency_edges中0条绑定from/to ClaimRevision；Studio AssetRevision仅10/167有非空dependency_refs；无recompute命名持久化对象 | 依赖关系停留对象级或不完整快照，不能精确定位上游Revision、下游作品修订及受影响消费者。**A线设计部分覆盖；B线修订级依赖图缺陷。** |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03",
+            "S-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-09",
+          "WP-G5-05-S6-IND-02",
+          "KNO-020-S6-01"
+        ],
+        "adjudication_handoff": "964两端Revision未钉扎和少量Asset dependency_refs已登记E4，独立物理依赖合同待校准；不擅造新图。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-021-S6-01",
+            "type": "D3候选",
+            "problem": "B3 §19.15.7明确复用既有world.dependency_edges/Gate dependency_snapshot，当前精确Revision边缺。逻辑边非全缺，待核具体物理写入/回读与Asset依赖衔接是否需补，禁止新图。",
+            "responsibility": "WP-G1-07依赖、G5-05结果级传播/重算消费",
+            "acceptance": "现有图中精确边合同及LEGACY_UNPINNED处理、正反影响集合；不能弱匹配名称补历史。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 95,
+        "capability_id": "KNO-022",
+        "name": "精准失效与撤权",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-022 精准失效与撤权 | §6.1 S-03/M5-01、§19.15 | \\`invalidation.mjs\\`为确定性分析函数；Admin撤权Route在需要独立Gate撤销时返回503；生产22条InvalidationEvents全部BLOCKED、blocked_count合计20，ConsumptionBlocks=0 | 失效分析和请求记录存在，但没有把受影响消费者真正阻断、撤销旧资格、生成重审和Receipt闭环。**A线设计完整；B线失效传播与消费者阻断未完成。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-09",
+          "WP-G5-05-S6-IND-02",
+          "RC-REVIEW-33.a"
+        ],
+        "adjudication_handoff": "确定性分析/22 BLOCKED不是执行完成；消费者真正阻断、撤销旧资格、重审Receipt属于共享失效责任。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 96,
+        "capability_id": "KNO-024",
+        "name": "六类L5消费表达",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-024 六类L5消费表达 | B3-CL-ACC-001、§7—§8、§3.8 | 六类read_model数据存在：21 WorldProjections、9 MapTimeline、63 DiscoveryPaths、44 AgentContexts、46 StorySeeds、132 EvidencePointers；G5资格表登记Producer29、Watch2行，但未过期且有效性函数通过仅Producer7、Watch0 | 投影数据已生成不等于可消费；Agent、Visual Stage、evidence_on_demand均无当前G5资格，不能判定六类消费表达可用。**A线设计完整；B线消费者资格和真实体验闭环不完整。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "W-01",
+            "G-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-12.a",
+          "RC-SHARED-12.b",
+          "RC-SHARED-02",
+          "RC-SHARED-01.b",
+          "X01-FINAL-05"
+        ],
+        "adjudication_handoff": "六类L5投影数据存在，资格/用途合法消费未证；分别核已授权可消费范围，不重复制作六真源。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 97,
+        "capability_id": "KNO-025",
+        "name": "双消费者用途区分",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-025 双消费者用途区分 | §6.1 M5-01、§3.8、§13.6.1 | qualification_current中G5登记Producer/m5-remediation=29、Watch/display=2行，但未过期且有效性函数通过仅Producer7、Watch0；Agent/Visual Stage/evidence_on_demand=0。另有156条Agent、136条Visual Stage的current_valid GateAudit，但不在当前资格表；ReviewerBinding仅有少量绑定 | Producer、Agent、Visual Stage、Watch等消费者的用途/范围/Revision资格尚未完整独立签发；GateAudit历史有效标志不能替代当前资格。**A线消费者/用途矩阵仍有设计缺项；B线资格Provisioning和Reviewer链未完成。** |",
+          "prior_strategy": "2 设计依据缺项"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-02",
+          "RC-SHARED-12.a",
+          "RC-REVIEW-33.a",
+          "RC-SHARED-01.b"
+        ],
+        "adjudication_handoff": "消费者/用途矩阵、精确Revision与独立Reviewer需拆分D/E，GateAudit标志不是qualification_current；不把当前零资格本身当设计错误。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-025-S6-01",
+            "type": "D2/D3候选",
+            "problem": "消费者/目的/范围/Revision、独立Reviewer动作矩阵与实际Provisioning需分；原历史设计缺项须与后续B3-CL-ACC及RC-SHARED-12.a具体缺义务归并，不能因0资格直接定D。",
+            "responsibility": "L5生产/消费合同设计，发布G1G2-02、目标G3-01/其他消费WP，独立Gate/Reviewer",
+            "acceptance": "逐六投影及实际适用consumer/purpose/scope/Revision核已定义义务，缺设计具体列、已有明确资格绑定工程归RC-SHARED-02等。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 98,
+        "capability_id": "KNO-004",
+        "name": "L3历史世界建构",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.9",
+        "original": {
+          "source_row": "| KNO-004 L3历史世界建构 | §19.19 KNO-004、§19.21.2—.3 | D03/G3单次审计PASS；但回执\\`d03_claim_qualification=UNASSESSED\\`、Studio L3/L4候选投影=0；生产106 Entities、56 Changes、89 RelationClaims全部candidate，IdentityDecisions=0，ProvenanceAssessments=0 | G3审计通过不等于历史世界对象已形成可消费的合格主张；缺Claim资格、实体身份裁决、关系/变化证据链、项目候选投影和完整W/N方法绑定。**A线D03方法范围仍部分覆盖；B线候选晋级和Studio承接未完成。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01",
+            "M5-02"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "DLG-004-S6-01",
+          "WP-G1-09-S6-01",
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-03",
+          "KNO-012-S6-01",
+          "KNO-013-S6-01",
+          "KNO-014-S6-01",
+          "KNO-015-S6-01",
+          "KNO-016-S6-01"
+        ],
+        "adjudication_handoff": "W/N方法与七用途已有通用结构及窄W07持久化，逐方法具体执行绑定及工作台差额，非全局D03重做。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 99,
+        "capability_id": "KNO-005",
+        "name": "L4人文发现与解释",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.9",
+        "original": {
+          "source_row": "| KNO-005 L4人文发现与解释 | §19.20 KNO-005、§19.21.2—.3 | D04/G4单次审计PASS，但Finding maturity=candidate；当前59 Findings全部candidate、76 OpenQuestions仍open；G4当前资格记录8条（6 BE、2 m5-remediation），不能证明五类用途及所有A/N方法均通过 | 单一A06 bounded explanation候选和G4审计PASS不能外推完整人文发现；缺A01—A12方法组合、解释Revision、用途/Reviewer绑定、问题闭环和用户可审查的Studio工作台。**A线方法范围部分覆盖；B线Finding晋级、用途资格和体验链未闭合。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01",
+            "M5-02"
+          ],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "DLG-005-S6-01",
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-03",
+          "RC-REVIEW-35",
+          "WP-G1-06-S6-02"
+        ],
+        "adjudication_handoff": "A/N方法、FindingRevision/五用途及解释工作台差额；已有窄A06不得外推，方法候选和资格/工作台E分开。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 100,
+        "capability_id": "KNO-019",
+        "name": "视觉材料身份管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-019 视觉材料身份管理 | §19.13 KNO-019 | World VisualObjects=14，全部candidate且类型全部today_photo；Studio AssetRevisions中展示/下载/改编/引用/外部处理权利均unknown | 当代照片候选存在，但历史图像、地图、器物图像、描绘对象、VisualObjectRevision、原件锚点、时空适用性及逐动作权利尚未形成完整链。**A线设计完整；B线视觉材料身份与权利治理部分实现。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": [
+            "M5-01",
+            "W-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G7-04-S6-01",
+          "RC-REVIEW-21.a",
+          "X04-FINAL-03",
+          "RC-REVIEW-22"
+        ],
+        "adjudication_handoff": "VisualObjectRevision、VisualCorrespondenceClaim/原件定位链及逐动作权利已有具体差额，today_photo不等历史原图。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 101,
+        "capability_id": "KNO-023",
+        "name": "局部重算",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.8",
+        "original": {
+          "source_row": "| KNO-023 局部重算 | §6.1 S-03/M5-01、§3.8 | D05 ReadModel Publication Adapter明确P01—P07发布组合尚未实现，P08失效路径返回HOLD；无recompute持久化队列/表；68条ProductionRun仍被标RUNNING且超过7天 | 当前没有证据证明依赖变更后只对受影响对象局部重算并重新签发资格；陈旧RUNNING状态也未得到生命周期清理。**A线设计完整；B线局部重算执行链未实现。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-09",
+          "RC-SHARED-12.b",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b",
+          "WP-G1-07-S6-04"
+        ],
+        "adjudication_handoff": "受影响对象局部重算及再次签发资格是失效后独立执行环节；不由分析函数/BLOCKED/陈旧Run代替。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "KNO-023-S6-01",
+            "type": "E3/HOLD",
+            "problem": "局部重算是失效分析之后的独立执行，缺已证受影响集合→重算任务→结果/未影响保留→独立重新核验资格/Receipt；旧无recompute命名表不是要求新增表。",
+            "responsibility": "WP-G1-07精确依赖与局部重算，WP-G5-05跨结果传播；专业生产与独立Gate",
+            "acceptance": "按批准现有任务/队列/Receipt真源，精确集合/幂等/失败及资格重签、未影响保持；未授权方法保持HOLD。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第102项WAT-002（GL/HOM/EXP/DLG/KNO 101/308已反查）；核剩余207能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
