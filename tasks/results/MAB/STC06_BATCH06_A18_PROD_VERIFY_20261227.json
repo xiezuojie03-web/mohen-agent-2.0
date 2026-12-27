@@ -1,0 +1,477 @@
+{
+  "schema": "mohen.stc06.batch06.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T10:48:40.279Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：不写业务数据、不上传字节、不调用 Provider、不触发 D00/生产运行。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 907e2dd0 且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_FsPvvSZBEVMHWZGC5Q9VMrWosiKw",
+        "url": "mohen-agent-2-0-aiymmkfuq-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "907e2dd02bb35a8367f2b0b87e100c163e633e18"
+      }
+    },
+    {
+      "name": "QA 账户存在自有项目可供只读核验",
+      "pass": true,
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "name": "attachments 清单匿名 → 401 login_required",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 6a0d20bd）",
+      "pass": true,
+      "detail": {
+        "originalCount": 0
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 858b92f1）",
+      "pass": true,
+      "detail": {
+        "originalCount": 0
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 f1748c26）",
+      "pass": true,
+      "detail": {
+        "originalCount": 0
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 b2d11fd1）",
+      "pass": true,
+      "detail": {
+        "originalCount": 0
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 e050bf5c）",
+      "pass": true,
+      "detail": {
+        "originalCount": 0
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 447f98d4）",
+      "pass": true,
+      "detail": {
+        "originalCount": 0
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 71afae0f）",
+      "pass": true,
+      "detail": {
+        "originalCount": 1
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 3b96938a）",
+      "pass": true,
+      "detail": {
+        "originalCount": 1
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 a09e2686）",
+      "pass": true,
+      "detail": {
+        "originalCount": 1
+      }
+    },
+    {
+      "name": "清单响应不含存储键/字节泄露（项目 10007de4）",
+      "pass": true,
+      "detail": {
+        "originalCount": 1
+      }
+    },
+    {
+      "name": "BOUND 原件清单附带来源身份/版本/定位/登记回执（来源身份字段齐全）",
+      "pass": true,
+      "detail": {
+        "source": {
+          "source_id": "2661660e-9150-4fea-a8bf-c93fdd89fe6b",
+          "source_version_id": "d9ba2986-29c2-4d4b-aad7-5c032e2692cc",
+          "provider": "wikimedia-commons",
+          "title": "Wan'anqiao.jpg",
+          "source_type": "image",
+          "carrier_type": "scanned_page",
+          "provenance_status": "verified_original",
+          "content_availability": "image_scan"
+        },
+        "locator": [
+          {
+            "key": "url",
+            "value": "https://upload.wikimedia.org/wikipedia/commons/6/62/Wan%27anqiao.jpg"
+          },
+          {
+            "key": "file_page",
+            "value": "https://commons.wikimedia.org/w/index.php?oldid=1219584422"
+          },
+          {
+            "key": "page_number",
+            "value": 1
+          }
+        ],
+        "receipt": {
+          "schema": "mohen.private-source-registration.v1",
+          "original_id": "dd782252-bace-4caa-93f5-57f515be0ee8",
+          "project_id": "71afae0f-3c30-4724-8d1e-4659299f3adb",
+          "source_version_id": "d9ba2986-29c2-4d4b-aad7-5c032e2692cc",
+          "asset_revision_id": "189d663e-967f-4cf6-85c2-282d997e6d52",
+          "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+          "byte_size": 846106,
+          "content_type": "image/jpeg",
+          "source_version_artifact_revision": "82a847815e3025410a684ec932c5b2a559034e0bad6ad03cee040cd86a52e8c1",
+          "artifact_revision": "bfba6ead589d776a7980c7676d7c21d57f18f6b70aa5fd8af2522a91571f6a89",
+          "bound": true,
+          "matches_original": true
+        }
+      }
+    },
+    {
+      "name": "BOUND 原件附带九动作有效权利投影：仅显式 allowed 才为 allowed，缺失为 unknown",
+      "pass": true,
+      "detail": {
+        "actions": [
+          "access_view:allowed*",
+          "machine_read:allowed*",
+          "retain:allowed*",
+          "download:allowed*",
+          "quote:unknown",
+          "display:unknown",
+          "adapt:unknown",
+          "redistribute:unknown",
+          "external_processing:unknown"
+        ]
+      }
+    },
+    {
+      "name": "预览元数据匿名 → 401",
+      "pass": true,
+      "detail": {
+        "status": 401
+      }
+    },
+    {
+      "name": "预览元数据 → 200，带定位/精确修订/九动作权利且 read_unit_written=false、no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "preview": {
+          "locator": [
+            {
+              "key": "url",
+              "value": "https://upload.wikimedia.org/wikipedia/commons/6/62/Wan%27anqiao.jpg"
+            },
+            {
+              "key": "file_page",
+              "value": "https://commons.wikimedia.org/w/index.php?oldid=1219584422"
+            },
+            {
+              "key": "page_number",
+              "value": 1
+            }
+          ],
+          "access_view_allowed": true,
+          "inline_preview_supported": true,
+          "bytes_preview_allowed": true,
+          "bytes_preview_reason": null,
+          "read_unit_written": false,
+          "allowed": [
+            "access_view",
+            "machine_read",
+            "retain",
+            "download"
+          ]
+        }
+      }
+    },
+    {
+      "name": "异主 PEER 预览 QA 原件 → 404（按 Owner 作用域不可见）",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "not_found"
+      }
+    },
+    {
+      "name": "access_view 显式允许且类型可内联 → 200 内联字节（no-store、nosniff、sandbox CSP、inline、长度与登记一致）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bytes": 846106,
+        "contentType": "image/jpeg",
+        "cacheControl": "no-store",
+        "nosniff": "nosniff",
+        "csp": "default-src 'none'; sandbox",
+        "disposition": "inline; filename=\"original-preview\""
+      }
+    },
+    {
+      "name": "knowledge-read → 200 且 project_formal.truncated 为布尔（界面截断明示依据）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "truncated": false,
+        "coverage": "COMPLETE"
+      }
+    },
+    {
+      "name": "assets browse → 200 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 2
+      }
+    },
+    {
+      "name": "资产版本历史 history=1 → 200 且至少含当前修订（旧修订不可变）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "revisions": [
+          [
+            1,
+            "2d6b153b",
+            "WORKING",
+            "RESTRICTED"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "资产使用记录 use_events=1 → 200 且 events 为数组（空记录与失败分开）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "events": []
+      }
+    },
+    {
+      "name": "异主 PEER 读 QA 资产历史被拒或空（不返回私有历史）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "name": "全程只读：asset_revisions / use_events / production_runs 计数前后完全一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "revisions": 170,
+          "useEvents": 438,
+          "productionRuns": 154
+        },
+        "after": {
+          "revisions": 170,
+          "useEvents": 438,
+          "productionRuns": 154
+        }
+      }
+    }
+  ],
+  "raw": {
+    "qa_projects": [
+      {
+        "id": "6a0d20bd-d649-4b25-b62a-447ed4cb672b",
+        "project_title": "STC-06 验收测试项目 20261209T03261",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "858b92f1-ccb9-4339-9ef8-830e22bd6b2b",
+        "project_title": "STC-06 验收测试项目 20261209T03305",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "f1748c26-db29-4b14-8e0c-500305b305c1",
+        "project_title": "STC-06 验收测试项目 20261209T03501",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "b2d11fd1-a613-474b-bcdf-c2b7cb63efd6",
+        "project_title": "STC-06 验收测试项目 20261209T03511",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "e050bf5c-595b-4317-978d-481006ad2543",
+        "project_title": "STC-06 验收测试项目 20261209T04041",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "447f98d4-2df5-422f-b28b-d6ae5f780846",
+        "project_title": "STC-06 验收测试项目 20261209T04282",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "71afae0f-3c30-4724-8d1e-4659299f3adb",
+        "project_title": "STC-06 验收测试项目 20261209T04354",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "3b96938a-3f01-44f8-940a-60797fef9cf4",
+        "project_title": "STC-06 D00 验收项目 2026-12-09T06:47:13.486Z",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "a09e2686-83ba-4a51-9ff1-d4d906bc0be5",
+        "project_title": "STC-06 生产链路验收项目 20261209T09372",
+        "lifecycle_status": "ACTIVE"
+      },
+      {
+        "id": "10007de4-ba96-46d6-9f67-beb603399ea1",
+        "project_title": "STC-06 Live 文本链 QA 项目",
+        "lifecycle_status": "ACTIVE"
+      }
+    ],
+    "bound_original": {
+      "original_id": "dd782252-bace-4caa-93f5-57f515be0ee8",
+      "content_type": "image/jpeg",
+      "source_version_id": "d9ba2986-29c2-4d4b-aad7-5c032e2692cc",
+      "source": {
+        "source_id": "2661660e-9150-4fea-a8bf-c93fdd89fe6b",
+        "source_version_id": "d9ba2986-29c2-4d4b-aad7-5c032e2692cc",
+        "provider": "wikimedia-commons",
+        "title": "Wan'anqiao.jpg",
+        "source_type": "image",
+        "carrier_type": "scanned_page",
+        "provenance_status": "verified_original",
+        "content_availability": "image_scan"
+      },
+      "locator": [
+        {
+          "key": "url",
+          "value": "https://upload.wikimedia.org/wikipedia/commons/6/62/Wan%27anqiao.jpg"
+        },
+        {
+          "key": "file_page",
+          "value": "https://commons.wikimedia.org/w/index.php?oldid=1219584422"
+        },
+        {
+          "key": "page_number",
+          "value": 1
+        }
+      ],
+      "registration_receipt": {
+        "schema": "mohen.private-source-registration.v1",
+        "original_id": "dd782252-bace-4caa-93f5-57f515be0ee8",
+        "project_id": "71afae0f-3c30-4724-8d1e-4659299f3adb",
+        "source_version_id": "d9ba2986-29c2-4d4b-aad7-5c032e2692cc",
+        "asset_revision_id": "189d663e-967f-4cf6-85c2-282d997e6d52",
+        "sha256": "c0e0dbcf8e2fa1c3fd2a93f92227f3ba6398a1dde2afb70e67b6cbd739c22546",
+        "byte_size": 846106,
+        "content_type": "image/jpeg",
+        "source_version_artifact_revision": "82a847815e3025410a684ec932c5b2a559034e0bad6ad03cee040cd86a52e8c1",
+        "artifact_revision": "bfba6ead589d776a7980c7676d7c21d57f18f6b70aa5fd8af2522a91571f6a89",
+        "bound": true,
+        "matches_original": true
+      },
+      "allowed_actions": [
+        "access_view",
+        "machine_read",
+        "retain",
+        "download"
+      ],
+      "actions": [
+        [
+          "access_view",
+          "allowed",
+          true
+        ],
+        [
+          "machine_read",
+          "allowed",
+          true
+        ],
+        [
+          "retain",
+          "allowed",
+          true
+        ],
+        [
+          "download",
+          "allowed",
+          true
+        ],
+        [
+          "quote",
+          "unknown",
+          false
+        ],
+        [
+          "display",
+          "unknown",
+          false
+        ],
+        [
+          "adapt",
+          "unknown",
+          false
+        ],
+        [
+          "redistribute",
+          "unknown",
+          false
+        ],
+        [
+          "external_processing",
+          "unknown",
+          false
+        ]
+      ]
+    },
+    "inventory_project": "10007de4-ba96-46d6-9f67-beb603399ea1",
+    "counts": {
+      "before": {
+        "revisions": 170,
+        "useEvents": 438,
+        "productionRuns": 154
+      },
+      "after": {
+        "revisions": 170,
+        "useEvents": 438,
+        "productionRuns": 154
+      }
+    }
+  },
+  "observations": [
+    {
+      "item": "本次 QA 项目中未出现 UNBOUND 原件，UNBOUND 投影由单测覆盖（tests/unit/stc06-batch06-a18-contract.test.ts）。"
+    },
+    {
+      "item": "本卡全部核验只读，未新增迁移、未写入任务/资产/事件、未调用 Provider、未触发 D00 或生产运行。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_FsPvvSZBEVMHWZGC5Q9VMrWosiKw",
+    "url": "mohen-agent-2-0-aiymmkfuq-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "907e2dd02bb35a8367f2b0b87e100c163e633e18"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T10:49:50.842Z"
+}
