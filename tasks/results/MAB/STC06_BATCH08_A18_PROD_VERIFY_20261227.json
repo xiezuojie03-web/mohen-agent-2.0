@@ -1,0 +1,378 @@
+{
+  "schema": "mohen.stc06.batch08.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T11:31:38.168Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：写路由仅以匿名/跨主体/非法或缺失参数验证拒绝；不写业务数据、不调用 Provider、不触发 D00/生产运行、不新增修订。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 9b7bfe7d 且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_HtxJhJwTrtkrowJNi2t3WDCui6sm",
+        "url": "mohen-agent-2-0-n2zd5003t-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "9b7bfe7dcfd9db4ea96ee08690dda20639f5933f"
+      }
+    },
+    {
+      "name": "QA 账户存在自有作品与精确修订样本",
+      "pass": true,
+      "detail": {
+        "work_id": "667253ab-c080-4434-ab47-d626636116aa",
+        "rev_count": 17
+      }
+    },
+    {
+      "name": "匿名 GET preflight → 401 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "匿名 GET revisions/compare → 401 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "匿名 POST restore → 401 且不返回 revision_id/revision_no",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "非 Owner GET preflight → 403 forbidden 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "非 Owner GET revisions/compare → 403 forbidden 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "非 Owner POST rewrite-decisions → 403 forbidden 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "非 Owner POST media-selection → 403/503 拒绝且不返回已选成功",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "reason": "media_selection_requires_current_rights_and_revision_binding"
+      }
+    },
+    {
+      "name": "QA preflight 非法 revision_id → 400 invalid_revision 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_revision"
+      }
+    },
+    {
+      "name": "QA preflight 随机非自有作品 → 403 forbidden 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "QA preflight 精确修订 → 200 no-store，逐层投影含恢复动作/责任且 submit_ready 与阻断一致",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+        "revision_no": 17,
+        "latest_revision_no": 17,
+        "is_latest": true,
+        "states": {
+          "owner_binding": "pass",
+          "project_binding": "pass",
+          "director_source": "pass",
+          "content_hash": "pass",
+          "production_run": "pass",
+          "g4_dependency": "pass",
+          "qualified_projection": "pass",
+          "verified_original": "pass",
+          "media_rights": "not_connected",
+          "gate_signing": "not_connected"
+        },
+        "blocking": [],
+        "unverified": [
+          "media_rights",
+          "gate_signing"
+        ],
+        "submit_ready": true
+      }
+    },
+    {
+      "name": "QA preflight 身份绑定为 pass，媒体权利为 not_connected 或 HOLD，G5 签发标为 not_connected（不显示为已通过）",
+      "pass": true,
+      "detail": {
+        "media_rights": "not_connected",
+        "gate_signing": "not_connected"
+      }
+    },
+    {
+      "name": "QA compare 非法选择器 → 400 invalid_revision_selector 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_revision_selector"
+      }
+    },
+    {
+      "name": "QA compare 同修订 → 400 identical_revision_selector 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "identical_revision_selector"
+      }
+    },
+    {
+      "name": "QA compare 两精确修订 → 200 no-store，回传精确 ID/父版序号、多维差异与正文真源标记",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "base": "fb1c63c9-d7ab-4567-a2ce-f240293a588e",
+        "baseNo": "16",
+        "baseSource": "publication.work_revisions",
+        "target": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+        "targetNo": "17",
+        "targetSource": "studio.work_revisions",
+        "diff": {
+          "title_changed": false,
+          "beats": {
+            "added": [],
+            "removed": [],
+            "changed": [
+              0
+            ],
+            "unchanged_count": 3
+          },
+          "rights": {
+            "base": true,
+            "target": true,
+            "changed": false
+          }
+        }
+      }
+    },
+    {
+      "name": "API-044 GET 精确单修订 → 200 no-store，返回精确 revisionId/revisionNo/正文/节拍/导演来源",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "revisionId": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+        "revisionNo": 17,
+        "beatCount": 4
+      }
+    },
+    {
+      "name": "API-044 GET 非法修订标识 → 400 invalid_revision 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_revision"
+      }
+    },
+    {
+      "name": "API-076 restore 缺 expected_revision_no/operation_id → 400 expected_revision_no_required（旧无参兼容已收紧）",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "expected_revision_no_required"
+      }
+    },
+    {
+      "name": "API-071 fork 非 UUID operation_id → 400 invalid_operation_id 且不新增修订",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_operation_id"
+      }
+    },
+    {
+      "name": "API-079 rewrite-decisions 非法 action → 400 且 no-store",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "invalid_action"
+      }
+    },
+    {
+      "name": "API-079 accept 缺 revision_id → 400 revision_id_required",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "revision_id_required"
+      }
+    },
+    {
+      "name": "API-079 reject 缺 expected_revision_no/operation_id → 400（不 fork、不改历史）",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "expected_revision_no_required"
+      }
+    },
+    {
+      "name": "API-042 媒资候选 → 200 no-store，REGISTERED_CANDIDATES/selection_state=HOLD，逐项含精确资产 ID 与 HOLD 原因",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 7,
+        "selection_state": "HOLD",
+        "sample": {
+          "assetId": "0d6e4447-1f0e-4adc-9365-049e65196628",
+          "title": "万安桥",
+          "selectionState": "HOLD",
+          "holdReason": "exact_revision_and_rights_binding_required"
+        }
+      }
+    },
+    {
+      "name": "API-072 media-selection 仍 503/HOLD，不返回已选成功",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "reason": "media_selection_requires_current_rights_and_revision_binding"
+      }
+    },
+    {
+      "name": "生产客户端包包含服务端预检投影 / 多维版本比较 / 候选 HOLD 卡片接线",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 10,
+        "scripts": 12,
+        "need": [
+          "服务端交付预检投影",
+          "服务端精确版本多维比较（只读）",
+          "仅登记候选，不是已选媒体；登记许可文字不构成逐动作授权。",
+          "/revisions/compare?base=",
+          "/preflight?revision_id="
+        ]
+      }
+    },
+    {
+      "name": "全程只读：works/work_revisions/studio.work_revisions/director_plans/assets 计数与修订最新时间前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "works": 22,
+          "pubRevisions": 52,
+          "pubRevMax": "2026-12-23 12:48:20.785858+00",
+          "studioRevisions": 8,
+          "directorPlans": 25,
+          "assets": 7
+        },
+        "after": {
+          "works": 22,
+          "pubRevisions": 52,
+          "pubRevMax": "2026-12-23 12:48:20.785858+00",
+          "studioRevisions": 8,
+          "directorPlans": 25,
+          "assets": 7
+        }
+      }
+    }
+  ],
+  "raw": {
+    "qa_works": [
+      {
+        "work_id": "667253ab-c080-4434-ab47-d626636116aa",
+        "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+        "title": "金泽古桥与水网：从万安桥到普济桥",
+        "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+        "revision_no": 17,
+        "rev_count": 17
+      },
+      {
+        "work_id": "6faf0945-cf25-47d7-8478-887e0c460b85",
+        "project_id": "10fa476e-1300-4665-aa87-3e9eb6a2c322",
+        "title": "STC-06 修订闭环测试 2026-12-22T06:50:29 作品",
+        "revision_id": "0f891442-4c15-47d7-a8a7-8eb8de454bbb",
+        "revision_no": 5,
+        "rev_count": 5
+      },
+      {
+        "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+        "title": "金泽古桥与市镇水网：从白苎里到金泽镇",
+        "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+        "revision_no": 2,
+        "rev_count": 2
+      },
+      {
+        "work_id": "931d4ae0-ce89-4509-8cb8-d2d484cba730",
+        "project_id": "b62fa88e-50ba-4fb2-adb0-e72ef6173fe4",
+        "title": "白苎里与金泽镇：一个地名与一处驻地",
+        "revision_id": "0a5702a8-8f52-4e50-b6dd-4069f8270996",
+        "revision_no": 2,
+        "rev_count": 2
+      }
+    ],
+    "studio_page": {
+      "status": 200,
+      "scripts": 12
+    },
+    "counts": {
+      "before": {
+        "works": 22,
+        "pubRevisions": 52,
+        "pubRevMax": "2026-12-23 12:48:20.785858+00",
+        "studioRevisions": 8,
+        "directorPlans": 25,
+        "assets": 7
+      },
+      "after": {
+        "works": 22,
+        "pubRevisions": 52,
+        "pubRevMax": "2026-12-23 12:48:20.785858+00",
+        "studioRevisions": 8,
+        "directorPlans": 25,
+        "assets": 7
+      }
+    }
+  },
+  "observations": [
+    {
+      "item": "本卡未新增迁移/schema；STD-D03 选版提交完整 UI 流程、STD-D04 Operator Grant authority_ref 绑定、STD-D05 Studio 退修补正闭环、STD-D06/C09/D08 A 线设计范围、STD-009/AST-010/011/012/015/XWK-020 仅要求项与 STD-C07/D01 仅依据、STD-C11/C13 继承保留均如实留在回执限制中。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_HtxJhJwTrtkrowJNi2t3WDCui6sm",
+    "url": "mohen-agent-2-0-n2zd5003t-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "9b7bfe7dcfd9db4ea96ee08690dda20639f5933f"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T11:32:22.364Z"
+}
