@@ -1,0 +1,198 @@
+{
+  "schema": "mohen.stc06.batch18.cross-surface-handoff-prod-verify.v1",
+  "verifiedAt": "2026-12-27T13:23:09.373Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/api/explore/entities|relations|events、/explore、/ 页面与静态 chunk）并读数据库计数；不调用 POST/PATCH/DELETE，不创建会话/项目/任务。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy",
+        "url": "mohen-agent-2-0-osx89e2h0-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "4504369ed61bb63f4bc8c9fdc406a9d5dc98c688"
+      }
+    },
+    {
+      "name": "匿名 GET /api/explore/{entities,relations,events} → 401（锚点不作授权凭证）",
+      "pass": true,
+      "detail": {
+        "/api/explore/entities/<uuid>": {
+          "status": 401,
+          "reason": "login_required"
+        },
+        "/api/explore/relations/<uuid>": {
+          "status": 401,
+          "reason": "login_required"
+        },
+        "/api/explore/events/<uuid>": {
+          "status": 401,
+          "reason": "login_required"
+        }
+      }
+    },
+    {
+      "name": "QA GET entities/relations/events 详情 → 423 qualified_projection_required（既有失败关闭保持）",
+      "pass": true,
+      "detail": {
+        "/api/explore/entities/<uuid>": {
+          "status": 423,
+          "reason": "qualified_projection_required"
+        },
+        "/api/explore/relations/<uuid>": {
+          "status": 423,
+          "reason": "qualified_projection_required"
+        },
+        "/api/explore/events/<uuid>": {
+          "status": 423,
+          "reason": "qualified_projection_required"
+        }
+      }
+    },
+    {
+      "name": "匿名 GET /explore?from=home… → 200（页面可达，数据由登录门与接口鉴权拦截）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bytes": 12780
+      }
+    },
+    {
+      "name": "QA /explore?from=home… 200 且客户端包含既有 C-01 交入引用/返回锚点/不可用降级文案",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "QA / 首页 200 且客户端包含既有 C-02 公开作品观看入口与目标端重核说明",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 11,
+        "missing": []
+      }
+    },
+    {
+      "name": "QA /watch 200 且客户端包含既有 WATCH 返回锚点链接与撤回/修订推进失败关闭文案（HOM-015 共享链）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 13,
+        "missing": []
+      }
+    },
+    {
+      "name": "匿名 GET /api/works/published 200 no-store，合格作品列表携带精确 work_id+revision_id",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "no-store",
+        "count": 1,
+        "keys": [
+          "works"
+        ]
+      }
+    },
+    {
+      "name": "全程只读：explore_sessions / projects / research_tasks / world_projections / works / pointers / watch_sessions / G5 visual_stage 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "exploreSessions": 3,
+          "studioAndResearch": {
+            "public.research_tasks": 78,
+            "studio.projects": 45
+          },
+          "worldProjections": 21,
+          "g5VisualStage": 0,
+          "works": 22,
+          "publishedPointers": 7,
+          "watchSessions": 13
+        },
+        "after": {
+          "exploreSessions": 3,
+          "studioAndResearch": {
+            "public.research_tasks": 78,
+            "studio.projects": 45
+          },
+          "worldProjections": 21,
+          "g5VisualStage": 0,
+          "works": 22,
+          "publishedPointers": 7,
+          "watchSessions": 13
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "exploreSessions": 3,
+        "studioAndResearch": {
+          "public.research_tasks": 78,
+          "studio.projects": 45
+        },
+        "worldProjections": 21,
+        "g5VisualStage": 0,
+        "works": 22,
+        "publishedPointers": 7,
+        "watchSessions": 13
+      },
+      "after": {
+        "exploreSessions": 3,
+        "studioAndResearch": {
+          "public.research_tasks": 78,
+          "studio.projects": 45
+        },
+        "worldProjections": 21,
+        "g5VisualStage": 0,
+        "works": 22,
+        "publishedPointers": 7,
+        "watchSessions": 13
+      }
+    },
+    "explorePage": {
+      "status": 200,
+      "scriptSrc": 12,
+      "flightChunks": 12,
+      "scanned": 12
+    },
+    "homePage": {
+      "status": 200,
+      "scriptSrc": 11,
+      "flightChunks": 11,
+      "scanned": 11
+    },
+    "watchPage": {
+      "status": 200,
+      "scriptSrc": 13,
+      "flightChunks": 13,
+      "scanned": 13
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-18 A18 核差结论：15 项均无新增 B 线代码差额，本批 0 新代码、未部署新版本（沿用 Batch-17 代码提交 4504369ed61b 的部署 dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy）。HOM-011（EXP Live origin context 与返回锚点适配）、EXP-027（FE 返回锚点）、HOM-012（HOME 源端 WorkRef 适配）、HOM-015（继承共享链）、XWK-005（直接路径定位）既有实现由 2026-12-24 旧 Batch-18 提交 02282f49/5dc0654e 落地并生产核验，本轮以既有测试 92 项与本次生产只读回归继承；HOM-013 = HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE（GL-013 权威源未具备）、XWK-003/XWK-004 仅 A 线设计、XWK-001/XWK-002 仅适配器要求且 H-11/H-12/G-02、G-02/D-02 未闭合、XWK-013 第 7 类无准入、EXP-025/EXP-026/HOM-014/STD-010 第 7 类不增项、WAT 类不属本卡；未新增 API/Schema/Migration/RLS/GRANT，未调用 Provider，未创建会话/项目/研究任务。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy",
+    "url": "mohen-agent-2-0-osx89e2h0-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "4504369ed61bb63f4bc8c9fdc406a9d5dc98c688"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T13:23:45.235Z"
+}
