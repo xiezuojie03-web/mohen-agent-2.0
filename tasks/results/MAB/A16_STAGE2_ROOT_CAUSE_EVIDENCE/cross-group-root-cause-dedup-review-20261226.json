@@ -27970,5 +27970,253 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第67项DLG-001（GL/HOM/EXP 66/308已反查）；核剩余242能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_DLG": {
+    "date": "2026-12-27",
+    "source_head": "c9334612968fe1c5c7ee9f8637cdf8fb297298c3",
+    "method": "正式母表67—75行九继承能力，原V1.17 Blob原段§10.6.6逐行回读；后续WP及Mapping证据责任键交付反查，继承窄路径正证和现行限制。五具体差额含明确设计及候选责任，后续KNO逐ID去重。",
+    "summary": {
+      "reviewed": 9,
+      "cumulative": 75,
+      "total": 308,
+      "remaining": 233,
+      "precise_scope_or_calibration": 5,
+      "final_root_cause_count": null
+    },
+    "records": [
+      {
+        "order": 67,
+        "capability_id": "DLG-001",
+        "name": "D00来源接收",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-001 D00来源接收 | §19.1 KNO-001、§19.21、§6.1 S-03；无DLG-001直接条款ID | `d00-source-intake.mjs`接既有Stage Executor；Batch-06生产回执证明同一Project/Root下D00/G0独立Gate PASS，绑定真实Source/Original/SourceVersion | 来源身份、原件、权利和G0合同已存在，但能力级D00输入/输出、事件/Receipt、责任、失败回退/恢复、终态及D00→D01交接未逐项映射；生产只证明单一来源/单一项目路径，不证明所有来源提供方与权利动作。**A线设计依据部分覆盖；单次D00/G0生产路径已证。** |"
+        },
+        "existing_coverage_refs": [
+          "WP-G1-05-S6-01",
+          "WP-G1-05-S6-02",
+          "RC-REVIEW-19",
+          "DLG-007-S6-01"
+        ],
+        "adjudication_handoff": "D00来源身份、权利、G0已有，阶段Receipt/I/O/责任/失败映射纳DLG007；源合法登记另WP，窄Run正证保留。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 68,
+        "capability_id": "DLG-002",
+        "name": "D01载体读取",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-002 D01载体读取 | §19.5 KNO-002、§19.21、§6.1 S-03；无DLG-002直接条款ID | `private-text-reading-repository.mjs`对原件字节、hash、UTF-8 byte range、ReadRun/ReadUnit做绑定；Batch-06同一Run的D01/G1 PASS | ReadRun/ReadUnit和质量定位合同存在，但多载体/OCR/版面/区域定位及用户可审查的完整度检查不完整；D01→D02责任、Receipt、失败恢复映射仍不足。**A线设计依据部分覆盖；单一原件/页码读取路径已证。** |"
+        },
+        "existing_coverage_refs": [
+          "WP-G1-05-S6-01",
+          "WP-G1-05-S6-03",
+          "DLG-007-S6-01",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "单原件ReadUnit正证；多载体/OCR/版面/区域/完整度设计明确差额，不能另设来源真源。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "DLG-002-S6-01",
+            "type": "D2/D3",
+            "status": "CONFIRMED_READING_SCOPE_CONTRACT_GAP",
+            "problem": "多载体/OCR/版面/区域定位与用户可审查完整度标准未完整；当前单UTF-8字节和ReadUnit路径不能替代多载体读取。区别于D01→D02共用阶段矩阵。",
+            "responsibility": "材料读取/原件证据专业设计 WP-G1-05/G1-07，KNO-002专业承接",
+            "acceptance": "按获准载体类型明确定位、读取输出/质量及缺页/不可读/低置信处理与验收；不擅增外部OCR或未授权来源。"
+          }
+        ]
+      },
+      {
+        "order": 69,
+        "capability_id": "DLG-003",
+        "name": "D02材料理解",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-003 D02材料理解 | §19.7 KNO-003、§19.21、§6.1 S-03；无DLG-003直接条款ID | `private-evidence-stage.mjs`明确D02—D05只持久化候选、未获独立Gate前保持UNASSESSED；Batch-06 D02/G2最终PASS，前两次因生成/委托范围阻断而HOLD且provider_calls=0，随后在明确委托与权利决定后完成 | 证据化观察和G2资格边界存在；缺完整用户可审查的D02工作台、逐项观察输出和D02→D03交接/恢复矩阵。生产只证明一个来源、一次受控观察，不证明普遍材料理解。**A线设计依据部分覆盖；单次D02/G2生产路径已证。** |"
+        },
+        "existing_coverage_refs": [
+          "WP-G1-07-S6-02",
+          "WP-G1-06-S6-02",
+          "DLG-007-S6-01",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "D02受控观察/G2正证不等完整可审查理解工作台；具体观察覆盖与责任需明确。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "DLG-003-S6-01",
+            "type": "D2/E3待分",
+            "status": "PRECISE_USER_REVIEW_SCOPE",
+            "problem": "单次受控D02观察/G2不能替代完整用户可审查D02观察工作台与逐项观察输出；需区分已明确的专业字段/阅读界面与仍缺设计的完整审查合同。",
+            "responsibility": "材料理解专业设计/研究工作台 WP-G1-06/G1-07、KNO-003",
+            "acceptance": "定位现行可施工观察字段和用户审查要求、明确遗漏合同及合法同源观察/证据/撤回/恢复；仅明确义务交工程。"
+          }
+        ]
+      },
+      {
+        "order": 70,
+        "capability_id": "DLG-007",
+        "name": "阶段责任与交接",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-007 阶段责任与交接 | §13.6.1、§19.21、B3-CL-HOST-001/RUNTIME-001；Host条款覆盖Runtime/Task/Event/Receipt边界，不替代逐阶段责任矩阵 | Batch-04证明六工作面唯一Host壳；只有Studio可呈现真实委托确认，HOME/EXP/WATCH/Personal/Admin因缺本人ProjectRef而安全拒绝；Batch-06/07/08证明同一Root在一个项目内完成D00—D05阶段Gate序列 | 当前不是“没有M5链”：单一Studio项目D00—D05链已存在；差距在逐阶段责任/TypedRef/Event/Receipt/Checkpoint/失败归属矩阵不完整，以及五面项目上下文/合法动作未接通。**A线责任/交接映射部分覆盖；与10.6.2 GL-003/GL-017/XWK-012共享根因，跨组去重时合并，不重复计数。** |"
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b",
+          "RC-REVIEW-23.a",
+          "RC-REVIEW-38",
+          "WP-G1-04-S6-01"
+        ],
+        "adjudication_handoff": "阶段责任矩阵是独立专业D，非单纯Host通用Envelope；逐阶段边界一次归并。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "DLG-007-S6-01",
+            "type": "D2/D3",
+            "status": "CONFIRMED_STAGE_CONTRACT_TRACEABILITY_GAP",
+            "problem": "逐D00—D05相邻阶段I/O、TypedRef/Event/Receipt/Checkpoint、具体执行/评审责任、异常回退/恢复、终态和同Root继承未形成可执行责任矩阵；B3 §19.21/§13.6.1一般约束和全局Host不代替阶段责任。",
+            "responsibility": "研究生产D/L/G专业设计，WP-G1-04阶段控制、WP-G1-05/06/07/09及G1G2-02按各阶段主责；G4-04通用情境仅依赖",
+            "acceptance": "逐阶段定义精确对象/权利/接口/状态/成功失败Receipt、阶段责任/恢复条件与上下游映射；合并相邻共同义务，不以单次Run替代全覆盖。"
+          }
+        ]
+      },
+      {
+        "order": 71,
+        "capability_id": "DLG-008",
+        "name": "失败回到责任阶段",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-008 失败回到责任阶段 | §6.1 S-03、§13.6.1、§19.21；设计已有失败关闭、checkpoint和阶段责任边界 | `/api/studio/research-tasks/[id]/resume`只允许HOLD任务，检查额外预算授权后调用既有resume/checkpoint；Batch-06 D02两次HOLD后回到D02，在授权/权利核验后成功；Batch-07 H3失败后以严格来源别名修复再成功 | 通用HOLD/Checkpoint恢复与部分阶段重试已存在，但缺统一stage-specific correction/return动作、责任阶段导航、补证任务与恢复前后Receipt闭环；D03/D04/D05缺失方法时仍会持续HOLD。**B线工程差距；已证明局部阶段恢复，不证明全阶段恢复闭环。** |"
+        },
+        "existing_coverage_refs": [
+          "WP-G1-04-S6-01",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b",
+          "WP-G1-07-S6-04"
+        ],
+        "adjudication_handoff": "局部回到D02/H3实证；统一stage-specific correction/return、补证和Receipt是已登记局部差额，避免重复派工。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 72,
+        "capability_id": "DLG-009",
+        "name": "生产候选与正式成果分离",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-009 生产候选与正式成果分离 | §6.1 M5-01、§19.21；B3规定Candidate/Revision/独立Gate/PublishedPointer/消费者重验分离 | `formal-publication-chain.ts`与`publication.ts`复用唯一发布真源和G5/consumer qualification；Admin发布入口存在；Batch-08新作品正式投稿成功但publication_eligible=false；Batch-09发布/撤回证据发生在另一件既有合格作品上 | BE/DATA候选与正式发布分离机制存在；当前缺的是同一新作品从Studio候选→独立资格→Admin发布→WATCH消费/撤回的完整E2E及部分FE版本/资格状态呈现。不得把不同作品的成功拼接为同一旅程。**B线FE与E2E差距；与10.6.3 KNO-006/STD-C06/ADM-008/GAT-006发布资格根因共享证据，跨组去重时合并。** |"
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-02",
+          "RC-REVIEW-20",
+          "RC-REVIEW-19",
+          "RC-SHARED-11",
+          "RC-SHARED-05.a"
+        ],
+        "adjudication_handoff": "共享候选/正式发布唯一正文、资格逐消费者与真实连续旅程，禁止拼不同作品；机制存在且不另造发布。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 73,
+        "capability_id": "DLG-004",
+        "name": "D03历史世界建构",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-004 D03历史世界建构 | §19.19 KNO-004、§19.21.2—.3；无DLG-004直接条款ID | Batch-07 D03/G3审计有真实PASS；但回执同时记录 `d03_claim_qualification=UNASSESSED`、Studio项目L3/L4候选投影为0；当前B3明确仅W07/change窄恢复输入，W01—W06/W08—W10及N01—N06缺少可验证执行绑定 | 不能把一次G3审计PASS扩张为完整世界建构能力通过；Claim候选、G3用途资格、Studio项目候选投影是不同对象。**A线阶段映射仍部分覆盖；B线方法/工作台/候选投影工程差距保留。** |"
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-01",
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-03",
+          "DLG-007-S6-01",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "W07与UNASSESSED候选/G3用途资格、项目投影不同；W01—W06/W08—W10及N01—N06方法可执行绑定与工作台分开。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "DLG-004-S6-01",
+            "type": "D2/D3候选",
+            "status": "METHOD_TRACE_REQUIRED",
+            "problem": "W07窄恢复输入之外W01—W06/W08—W10和N01—N06缺可验证执行绑定，此为专业方法/执行合同差额，不能由一般阶段矩阵或用户认识比较替代；与后续KNO-004逐ID归并。",
+            "responsibility": "D03历史主张/方法设计与工程WP-G1-09及M5专业方法责任",
+            "acceptance": "逐已授权方法核输入输出、事实/解释、证据/不确定性、Reviewer用途、失败回执；明确设计欠项/已有义务工程差额，冻结未授权方法。"
+          }
+        ]
+      },
+      {
+        "order": 74,
+        "capability_id": "DLG-005",
+        "name": "D04人文发现",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-005 D04人文发现 | §19.20 KNO-005、§19.21.2—.3；无DLG-005直接条款ID | Batch-07 D04/G4有真实审计PASS，但Finding maturity=candidate；B3明确当前仅A06 bounded explanation窄恢复输入，A01—A05/A07—A12及N01—N06没有可验证推理绑定，G4五用途未全部证明 | 不能把单一有界解释候选及一次G4审计扩张为完整人文发现；缺方法组合、解释Revision、五用途Reviewer绑定、用户工作台及D04→D05交接。**A线阶段映射部分覆盖；B线方法与FE能力差距保留。** |"
+        },
+        "existing_coverage_refs": [
+          "WP-G1-09-S6-02",
+          "WP-G1-09-S6-03",
+          "RC-REVIEW-35",
+          "DLG-007-S6-01",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "A06窄解释与G4五用途、Finding maturity独立，A01—A05/A07—A12/N01—N06方法与用户工作台不能相互替代。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "DLG-005-S6-01",
+            "type": "D2/D3候选",
+            "status": "METHOD_TRACE_REQUIRED",
+            "problem": "A06窄解释外A01—A05/A07—A12及N01—N06方法组合/解释Revision/G4五用途逐项Reviewer与回执不能外推一次有界候选；与KNO-005逐ID归并。",
+            "responsibility": "D04人文发现专业方法设计/工程，WP-G1-09与G4独立资格",
+            "acceptance": "逐授权方法与五用途明确对象、Revision、证据、边界、失败与Reviewer资格；未获准方法不施工。"
+          }
+        ]
+      },
+      {
+        "order": 75,
+        "capability_id": "DLG-006",
+        "name": "D05可信发布",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.6",
+        "original": {
+          "source_row": "| DLG-006 D05可信发布 | §19.21、§6.1 M5-01；B3-CL-RUNTIME-001仅为Runtime/Receipt边界，不是完整D05合同 | Batch-08 D05/G5对 `world_projection`的consumer=producer资格PASS；同一WorkRevision正式投稿200并创建Snapshot，但 `publication_eligible=false`；media-selection Route当前明确503/HOLD | Producer G5不等于Publication消费者资格；媒资display/download/adapt/redistribute权利unknown、知识用途为production而非publication；P01—P08与六类L5消费者资格/修订映射尚未形成完整可执行合同。**A线D05阶段映射/专业设计仍部分覆盖；B线媒资选择与发布消费者链受控HOLD。** |"
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-12.a",
+          "RC-SHARED-12.b",
+          "RC-SHARED-02",
+          "RC-SHARED-11",
+          "RC-REVIEW-22",
+          "RC-REVIEW-19",
+          "DLG-007-S6-01"
+        ],
+        "adjudication_handoff": "D05六类L5/P01–P08专业合同及消费者资格依既有根因，单Producer资格不当Publication，媒资HOLD不解除。",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第76项KNO-008（GL/HOM/EXP/DLG 75/308已反查）；核剩余233能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
