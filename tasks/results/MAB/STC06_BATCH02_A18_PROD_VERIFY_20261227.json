@@ -1,0 +1,1059 @@
+{
+  "schema": "mohen.stc06.batch02.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T09:38:40.376Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "只读 Catalog/账本回读；受限角色测试一律 SET LOCAL ROLE + ROLLBACK；HTTP 仅对 QA 自有测试项目做可逆改名并还原；异主必须拒绝。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 5e0f14af 且别名 mohen-agent-2-0.vercel.app 已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_7sarXJXnNF5snC2fpw2iAKn3mP97",
+        "url": "mohen-agent-2-0-g3sfzj97e-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "5e0f14af1559033c3d76b57f0b43c18a02e56519"
+      }
+    },
+    {
+      "name": "生产迁移账 65 条且四条 Batch-02 迁移均在账本",
+      "pass": true,
+      "detail": {
+        "ledger_count": 65,
+        "local_file_count": 141,
+        "local_unique_versions": 141,
+        "matched": 34,
+        "db_only": 31,
+        "local_only": 107,
+        "batch02_in_ledger": [
+          {
+            "version": "20261223120000",
+            "in_ledger": true,
+            "name": "stc06_cloud_control_write_boundary"
+          },
+          {
+            "version": "20261223121000",
+            "in_ledger": true,
+            "name": "stc06_studio_function_execute_least_privilege"
+          },
+          {
+            "version": "20261223122000",
+            "in_ledger": true,
+            "name": "stc06_cloud_control_runtime_membership"
+          },
+          {
+            "version": "20261223123000",
+            "in_ledger": true,
+            "name": "stc06_studio_runtime_policy_least_privilege"
+          }
+        ],
+        "ten_card_files": [
+          {
+            "file": "20261114120000_mab_m5_director_plan.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261114150000_mab_m5_st07_work_revision.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261114180000_mab_m5_st08_submission_snapshot.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261123120000_mab_m5_st05_st07_project_and_body_authority.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261123130000_mab_m5_director_plan_formal_body_authority.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261210150000_grant_gate_authority_studio_work_revision_read.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261208120000_personal_01_identity_principal_mapping.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261208121000_personal_02_grant_and_audit.sql",
+            "exists": true,
+            "version_in_ledger": false
+          },
+          {
+            "file": "20261208122000_personal_03_personal_objects.sql",
+            "exists": true,
+            "version_in_ledger": false
+          }
+        ],
+        "ledger_tail": [
+          "20261223120000:stc06_cloud_control_write_boundary",
+          "20261223121000:stc06_studio_function_execute_least_privilege",
+          "20261223122000:stc06_cloud_control_runtime_membership",
+          "20261223123000:stc06_studio_runtime_policy_least_privilege",
+          "20261224120000:stc06_batch12_studio_personal_connection"
+        ]
+      }
+    },
+    {
+      "name": "卡列十个文件 10/10 存在于仓内迁移目录，且 0 个进入生产账本（来源未证，不补登/不重放）",
+      "pass": true,
+      "detail": [
+        {
+          "file": "20261114120000_mab_m5_director_plan.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261114150000_mab_m5_st07_work_revision.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261114180000_mab_m5_st08_submission_snapshot.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261123120000_mab_m5_st05_st07_project_and_body_authority.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261123130000_mab_m5_director_plan_formal_body_authority.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261210150000_grant_gate_authority_studio_work_revision_read.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261208120000_personal_01_identity_principal_mapping.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261208121000_personal_02_grant_and_audit.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261208122000_personal_03_personal_objects.sql",
+          "exists": true,
+          "version_in_ledger": false
+        }
+      ]
+    },
+    {
+      "name": "本地/账本精确比对数字与 A16 终核一致（141 版本、65 账、匹配 34、账专有 31、仓专有 107）",
+      "pass": true,
+      "detail": {
+        "matched": 34,
+        "dbOnly": 31,
+        "localOnly": 107,
+        "local": 141,
+        "ledger": 65
+      }
+    },
+    {
+      "name": "mohen_cloud_control 为 NOLOGIN/NOINHERIT/非特权角色；成员关系仅 postgres（1 条 admin 授予行 + 1 条 SET 行、均 INHERIT=false），无其他成员",
+      "pass": true,
+      "detail": {
+        "mohen_cloud_control": {
+          "rolname": "mohen_cloud_control",
+          "rolsuper": false,
+          "rolbypassrls": false,
+          "rolcanlogin": false,
+          "rolinherit": false,
+          "rolcreaterole": false,
+          "rolcreatedb": false
+        },
+        "ccMembers": [
+          {
+            "member": "postgres",
+            "role": "mohen_cloud_control",
+            "admin_option": true,
+            "inherit_option": false,
+            "set_option": false
+          },
+          {
+            "member": "postgres",
+            "role": "mohen_cloud_control",
+            "admin_option": false,
+            "inherit_option": false,
+            "set_option": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "control.production_runs：RLS on/FORCE off，3 条策略（含 cloud_control_read/claim_hold）",
+      "pass": true,
+      "detail": [
+        {
+          "name": "cloud_control_claim_hold",
+          "cmd": "UPDATE",
+          "roles": "{mohen_cloud_control}",
+          "qual": "(status = 'RUNNING'::text)",
+          "check": "(status = ANY (ARRAY['RUNNING'::text, 'HOLD'::text]))"
+        },
+        {
+          "name": "cloud_control_read",
+          "cmd": "SELECT",
+          "roles": "{mohen_cloud_control}",
+          "qual": "true",
+          "check": null
+        },
+        {
+          "name": "m5_machine_reviewer_read",
+          "cmd": "SELECT",
+          "roles": "{mohen_gate_signer_m5_machine}",
+          "qual": "true",
+          "check": null
+        }
+      ]
+    },
+    {
+      "name": "mohen_cloud_control 仅列级 SELECT 8 列/UPDATE 4 列，无表级 SELECT/UPDATE/INSERT/DELETE",
+      "pass": true,
+      "detail": {
+        "cc_select_cols": "architecture_generation,current_stage,finished_at,metadata,research_intent,run_id,scope,status",
+        "cc_update_cols": "current_stage,finished_at,metadata,status",
+        "cc_usage": true
+      }
+    },
+    {
+      "name": "app_runtime 对 control.production_runs 无 SELECT/UPDATE；gate_signer_m5_machine 既有 SELECT 保留",
+      "pass": true,
+      "detail": {
+        "app_select": false,
+        "app_update": false,
+        "signer_select": true
+      }
+    },
+    {
+      "name": "五个 Studio 函数 Owner=postgres、SECURITY DEFINER、search_path 在位；仅 apply_execution_control 授予 app_runtime EXECUTE",
+      "pass": true,
+      "detail": [
+        {
+          "name": "apply_execution_control",
+          "owner": "postgres",
+          "secdef": true,
+          "app": true,
+          "anon": false,
+          "svc": false
+        },
+        {
+          "name": "persist_private_director_plan",
+          "owner": "postgres",
+          "secdef": true,
+          "app": false,
+          "anon": false,
+          "svc": false
+        },
+        {
+          "name": "persist_private_submission_snapshot",
+          "owner": "postgres",
+          "secdef": true,
+          "app": false,
+          "anon": false,
+          "svc": false
+        },
+        {
+          "name": "persist_private_work_revision",
+          "owner": "postgres",
+          "secdef": true,
+          "app": false,
+          "anon": false,
+          "svc": false
+        },
+        {
+          "name": "private_work_rights_summary",
+          "owner": "postgres",
+          "secdef": true,
+          "app": false,
+          "anon": false,
+          "svc": false
+        }
+      ]
+    },
+    {
+      "name": "Studio 五表 RLS 全开启、FORCE off、Owner=postgres，且无宽泛 USING(true) 策略、execution_authority 零写权限",
+      "pass": true,
+      "detail": [
+        {
+          "relname": "director_plans",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false,
+          "owner": "postgres",
+          "policies": [
+            "director_plans_app_runtime_owner",
+            "director_plans_gate_authority_read"
+          ],
+          "app_sel": true,
+          "app_ins": true,
+          "app_upd": true,
+          "app_del": true,
+          "ea_sel": false,
+          "ea_ins": false,
+          "ea_upd": false
+        },
+        {
+          "relname": "execution_control_events",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false,
+          "owner": "postgres",
+          "policies": [
+            "studio_execution_event_owner"
+          ],
+          "app_sel": true,
+          "app_ins": false,
+          "app_upd": false,
+          "app_del": false,
+          "ea_sel": false,
+          "ea_ins": false,
+          "ea_upd": false
+        },
+        {
+          "relname": "execution_controls",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false,
+          "owner": "postgres",
+          "policies": [
+            "studio_execution_owner"
+          ],
+          "app_sel": true,
+          "app_ins": false,
+          "app_upd": false,
+          "app_del": false,
+          "ea_sel": false,
+          "ea_ins": false,
+          "ea_upd": false
+        },
+        {
+          "relname": "submission_snapshots",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false,
+          "owner": "postgres",
+          "policies": [
+            "submission_snapshots_app_runtime_owner",
+            "submission_snapshots_gate_authority_read"
+          ],
+          "app_sel": true,
+          "app_ins": true,
+          "app_upd": false,
+          "app_del": false,
+          "ea_sel": false,
+          "ea_ins": false,
+          "ea_upd": false
+        },
+        {
+          "relname": "work_revisions",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false,
+          "owner": "postgres",
+          "policies": [
+            "work_revisions_app_runtime_owner",
+            "work_revisions_editorial_operator_read",
+            "work_revisions_gate_authority_read"
+          ],
+          "app_sel": true,
+          "app_ins": true,
+          "app_upd": true,
+          "app_del": true,
+          "ea_sel": false,
+          "ea_ins": false,
+          "ea_upd": false
+        }
+      ]
+    },
+    {
+      "name": "explore_sessions：RLS on、0 条 policy、app_runtime 无 SELECT/UPDATE（H-10 保持，未开放）",
+      "pass": true,
+      "detail": {
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "owner": "postgres",
+        "policies": 0,
+        "app_sel": false,
+        "app_upd": false
+      }
+    },
+    {
+      "name": "S02-FINAL-06.a：studio.projects 对 app_runtime 有列级 UPDATE(project_title)（仅此列），无表级 UPDATE/DELETE，RLS owner-only 策略在位，且对应迁移 20261114200000 已入账",
+      "pass": true,
+      "detail": {
+        "app_upd_title": true,
+        "app_upd_table": false,
+        "policies": [
+          {
+            "name": "studio_project_owner",
+            "cmd": "ALL",
+            "roles": "{mohen_app_runtime}",
+            "qual": "(owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id))",
+            "check": "(owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id))"
+          }
+        ],
+        "ledgerHasTitleRename": true
+      }
+    },
+    {
+      "name": "陈旧 RUNNING 仍 68 条且无 finished_at；production_runs 无 lease/heartbeat 列（不自动重启、不批量接管）",
+      "pass": true,
+      "detail": {
+        "runningOpen": 68,
+        "columns": [
+          "run_id",
+          "research_intent",
+          "scope",
+          "execution_mode",
+          "status",
+          "current_stage",
+          "started_at",
+          "finished_at",
+          "metadata",
+          "architecture_generation"
+        ]
+      }
+    },
+    {
+      "name": "mohen_cloud_control：可读 production_runs；改 execution_mode/INSERT/DELETE/他 schema 全部 42501",
+      "pass": true,
+      "detail": {
+        "select": true,
+        "update": "42501",
+        "insert": "42501",
+        "delete": "42501",
+        "other": "42501"
+      }
+    },
+    {
+      "name": "mohen_app_runtime：无令牌读 studio.director_plans 不报 42501 但 0 行（RLS）；project_title 列更新被允许且 0 行（RLS 过滤）；lifecycle_status 与 owner_only 函数被拒 42501",
+      "pass": true,
+      "detail": {
+        "plans": {
+          "ok": true,
+          "rows": [
+            {
+              "n": 0
+            }
+          ]
+        },
+        "title_update": {
+          "ok": true,
+          "rowCount": 0,
+          "err": null
+        },
+        "lifecycle_update": "42501",
+        "restricted_fn": "42501"
+      }
+    },
+    {
+      "name": "匿名 PATCH /api/studio/projects → 401 login_required",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "异主 PEER PATCH QA 项目标题 → 404 STUDIO_PROJECT_NOT_FOUND 且标题不变",
+      "pass": true,
+      "detail": {
+        "status": 404,
+        "reason": "STUDIO_PROJECT_NOT_FOUND",
+        "title_after": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。"
+      }
+    },
+    {
+      "name": "Owner(QA) PATCH 自有项目标题 → 200 且数据库读到新标题（真实写入）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reason": null,
+        "db_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 [STC06-B02-A18 临时改名核验]",
+        "expected": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。 [STC06-B02-A18 临时改名核验]"
+      }
+    },
+    {
+      "name": "还原标题 → 200 且数据库恢复原标题",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "db_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。"
+      }
+    },
+    {
+      "name": "QA GET /api/studio/projects → 200 且包含自有项目",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 19
+      }
+    },
+    {
+      "name": "数据零变更：production_runs 行数/签名前后一致，QA 项目行 md5 已还原一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "runs": {
+            "n": 154,
+            "sig": "36a37d238c147d98016e34bbbfca9dd0"
+          },
+          "proj": {
+            "project_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。",
+            "row_md5": "013d9aa99e14f50f759d02400b533c03"
+          }
+        },
+        "after": {
+          "runs": {
+            "n": 154,
+            "sig": "36a37d238c147d98016e34bbbfca9dd0"
+          },
+          "proj": {
+            "project_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。",
+            "row_md5": "013d9aa99e14f50f759d02400b533c03"
+          }
+        }
+      }
+    }
+  ],
+  "observations": [],
+  "raw": {
+    "before": {
+      "runs": {
+        "n": 154,
+        "sig": "36a37d238c147d98016e34bbbfca9dd0"
+      },
+      "proj": {
+        "project_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。",
+        "row_md5": "013d9aa99e14f50f759d02400b533c03"
+      }
+    },
+    "migration_source": {
+      "ledger_count": 65,
+      "local_file_count": 141,
+      "local_unique_versions": 141,
+      "matched": 34,
+      "db_only": 31,
+      "local_only": 107,
+      "batch02_in_ledger": [
+        {
+          "version": "20261223120000",
+          "in_ledger": true,
+          "name": "stc06_cloud_control_write_boundary"
+        },
+        {
+          "version": "20261223121000",
+          "in_ledger": true,
+          "name": "stc06_studio_function_execute_least_privilege"
+        },
+        {
+          "version": "20261223122000",
+          "in_ledger": true,
+          "name": "stc06_cloud_control_runtime_membership"
+        },
+        {
+          "version": "20261223123000",
+          "in_ledger": true,
+          "name": "stc06_studio_runtime_policy_least_privilege"
+        }
+      ],
+      "ten_card_files": [
+        {
+          "file": "20261114120000_mab_m5_director_plan.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261114150000_mab_m5_st07_work_revision.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261114180000_mab_m5_st08_submission_snapshot.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261114190000_mab_m5_st09_editorial_publish_withdraw.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261123120000_mab_m5_st05_st07_project_and_body_authority.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261123130000_mab_m5_director_plan_formal_body_authority.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261210150000_grant_gate_authority_studio_work_revision_read.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261208120000_personal_01_identity_principal_mapping.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261208121000_personal_02_grant_and_audit.sql",
+          "exists": true,
+          "version_in_ledger": false
+        },
+        {
+          "file": "20261208122000_personal_03_personal_objects.sql",
+          "exists": true,
+          "version_in_ledger": false
+        }
+      ],
+      "ledger_tail": [
+        "20261223120000:stc06_cloud_control_write_boundary",
+        "20261223121000:stc06_studio_function_execute_least_privilege",
+        "20261223122000:stc06_cloud_control_runtime_membership",
+        "20261223123000:stc06_studio_runtime_policy_least_privilege",
+        "20261224120000:stc06_batch12_studio_personal_connection"
+      ]
+    },
+    "roles": {
+      "count": 23,
+      "mohen_cloud_control": {
+        "rolname": "mohen_cloud_control",
+        "rolsuper": false,
+        "rolbypassrls": false,
+        "rolcanlogin": false,
+        "rolinherit": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false
+      },
+      "postgres": {
+        "rolname": "postgres",
+        "rolsuper": false,
+        "rolbypassrls": true,
+        "rolcanlogin": true,
+        "rolinherit": true,
+        "rolcreaterole": true,
+        "rolcreatedb": true
+      },
+      "ccMembers": [
+        {
+          "member": "postgres",
+          "role": "mohen_cloud_control",
+          "admin_option": true,
+          "inherit_option": false,
+          "set_option": false
+        },
+        {
+          "member": "postgres",
+          "role": "mohen_cloud_control",
+          "admin_option": false,
+          "inherit_option": false,
+          "set_option": true
+        }
+      ]
+    },
+    "production_runs": {
+      "relrowsecurity": true,
+      "relforcerowsecurity": false,
+      "owner": "postgres",
+      "policies": [
+        {
+          "name": "cloud_control_claim_hold",
+          "cmd": "UPDATE",
+          "roles": "{mohen_cloud_control}",
+          "qual": "(status = 'RUNNING'::text)",
+          "check": "(status = ANY (ARRAY['RUNNING'::text, 'HOLD'::text]))"
+        },
+        {
+          "name": "cloud_control_read",
+          "cmd": "SELECT",
+          "roles": "{mohen_cloud_control}",
+          "qual": "true",
+          "check": null
+        },
+        {
+          "name": "m5_machine_reviewer_read",
+          "cmd": "SELECT",
+          "roles": "{mohen_gate_signer_m5_machine}",
+          "qual": "true",
+          "check": null
+        }
+      ],
+      "cc_select_cols": "architecture_generation,current_stage,finished_at,metadata,research_intent,run_id,scope,status",
+      "cc_update_cols": "current_stage,finished_at,metadata,status",
+      "cc_table_select": false,
+      "cc_table_update": false,
+      "cc_insert": false,
+      "cc_delete": false,
+      "app_select": false,
+      "app_update": false,
+      "signer_select": true,
+      "cc_usage": true
+    },
+    "functions": [
+      {
+        "proname": "apply_execution_control",
+        "args": "p_operation text, p_input jsonb",
+        "owner": "postgres",
+        "prosecdef": true,
+        "config": "search_path=pg_catalog;jit=off",
+        "app_exec": true,
+        "anon_exec": false,
+        "auth_exec": false,
+        "svc_exec": false,
+        "gate_exec": false,
+        "edit_exec": false,
+        "acl": "{postgres=X/postgres,mohen_app_runtime=X/postgres}"
+      },
+      {
+        "proname": "persist_private_director_plan",
+        "args": "p_plan_id uuid, p_project_id uuid, p_title text, p_story_seed_ids uuid[], p_agent_context_ids uuid[], p_projection_ids uuid[], p_h1_discovery_refs uuid[], p_h2_decisions jsonb, p_h3_beats jsonb, p_spec jsonb",
+        "owner": "postgres",
+        "prosecdef": true,
+        "config": "search_path=public, studio, read_model, meaning, world, control;jit=off",
+        "app_exec": false,
+        "anon_exec": false,
+        "auth_exec": false,
+        "svc_exec": false,
+        "gate_exec": false,
+        "edit_exec": false,
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "proname": "persist_private_submission_snapshot",
+        "args": "p_snapshot_id uuid, p_revision_id uuid, p_project_id uuid, p_submitted_by text",
+        "owner": "postgres",
+        "prosecdef": true,
+        "config": "search_path=public, studio, read_model, meaning, world, control;jit=off",
+        "app_exec": false,
+        "anon_exec": false,
+        "auth_exec": false,
+        "svc_exec": false,
+        "gate_exec": false,
+        "edit_exec": false,
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "proname": "persist_private_work_revision",
+        "args": "p_work_id uuid, p_revision_id uuid, p_revision_no integer, p_expected_revision_no integer, p_project_id uuid, p_creator_id text, p_title text, p_content jsonb, p_beats jsonb, p_source_and_rights_refs jsonb, p_depends_on_director_plan uuid",
+        "owner": "postgres",
+        "prosecdef": true,
+        "config": "search_path=public, studio, read_model, meaning, world, control;jit=off",
+        "app_exec": false,
+        "anon_exec": false,
+        "auth_exec": false,
+        "svc_exec": false,
+        "gate_exec": false,
+        "edit_exec": false,
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "proname": "private_work_rights_summary",
+        "args": "p_revision_id uuid, p_project_id uuid, p_actions text[]",
+        "owner": "postgres",
+        "prosecdef": true,
+        "config": "search_path=public, studio, source, control;jit=off",
+        "app_exec": false,
+        "anon_exec": false,
+        "auth_exec": false,
+        "svc_exec": false,
+        "gate_exec": false,
+        "edit_exec": false,
+        "acl": "{postgres=X/postgres}"
+      }
+    ],
+    "studio_tables": [
+      {
+        "relname": "director_plans",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "owner": "postgres",
+        "policies": [
+          "director_plans_app_runtime_owner",
+          "director_plans_gate_authority_read"
+        ],
+        "app_sel": true,
+        "app_ins": true,
+        "app_upd": true,
+        "app_del": true,
+        "ea_sel": false,
+        "ea_ins": false,
+        "ea_upd": false
+      },
+      {
+        "relname": "execution_control_events",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "owner": "postgres",
+        "policies": [
+          "studio_execution_event_owner"
+        ],
+        "app_sel": true,
+        "app_ins": false,
+        "app_upd": false,
+        "app_del": false,
+        "ea_sel": false,
+        "ea_ins": false,
+        "ea_upd": false
+      },
+      {
+        "relname": "execution_controls",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "owner": "postgres",
+        "policies": [
+          "studio_execution_owner"
+        ],
+        "app_sel": true,
+        "app_ins": false,
+        "app_upd": false,
+        "app_del": false,
+        "ea_sel": false,
+        "ea_ins": false,
+        "ea_upd": false
+      },
+      {
+        "relname": "submission_snapshots",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "owner": "postgres",
+        "policies": [
+          "submission_snapshots_app_runtime_owner",
+          "submission_snapshots_gate_authority_read"
+        ],
+        "app_sel": true,
+        "app_ins": true,
+        "app_upd": false,
+        "app_del": false,
+        "ea_sel": false,
+        "ea_ins": false,
+        "ea_upd": false
+      },
+      {
+        "relname": "work_revisions",
+        "relrowsecurity": true,
+        "relforcerowsecurity": false,
+        "owner": "postgres",
+        "policies": [
+          "work_revisions_app_runtime_owner",
+          "work_revisions_editorial_operator_read",
+          "work_revisions_gate_authority_read"
+        ],
+        "app_sel": true,
+        "app_ins": true,
+        "app_upd": true,
+        "app_del": true,
+        "ea_sel": false,
+        "ea_ins": false,
+        "ea_upd": false
+      }
+    ],
+    "explore_sessions": {
+      "relrowsecurity": true,
+      "relforcerowsecurity": false,
+      "owner": "postgres",
+      "policies": 0,
+      "app_sel": false,
+      "app_upd": false
+    },
+    "studio_projects": {
+      "relrowsecurity": true,
+      "relforcerowsecurity": false,
+      "owner": "postgres",
+      "app_sel": true,
+      "app_ins": true,
+      "app_upd_table": false,
+      "app_upd_title": true,
+      "app_upd_life": false,
+      "app_upd_owner": false,
+      "app_del": false,
+      "policies": [
+        {
+          "name": "studio_project_owner",
+          "cmd": "ALL",
+          "roles": "{mohen_app_runtime}",
+          "qual": "(owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id))",
+          "check": "(owner_user_id = ( SELECT control.current_app_user_id() AS current_app_user_id))"
+        }
+      ],
+      "title_colacl": "{mohen_app_runtime=w/postgres}",
+      "ledger_has_title_rename_migration": true
+    },
+    "stale_runs": {
+      "runStatus": [
+        {
+          "status": "FAILED",
+          "n": 16,
+          "open_running": 0
+        },
+        {
+          "status": "HOLD",
+          "n": 55,
+          "open_running": 0
+        },
+        {
+          "status": "PASS",
+          "n": 15,
+          "open_running": 0
+        },
+        {
+          "status": "RUNNING",
+          "n": 68,
+          "open_running": 68
+        }
+      ],
+      "columns": [
+        "run_id",
+        "research_intent",
+        "scope",
+        "execution_mode",
+        "status",
+        "current_stage",
+        "started_at",
+        "finished_at",
+        "metadata",
+        "architecture_generation"
+      ]
+    },
+    "role_tests": {
+      "cc_select": {
+        "role": "mohen_cloud_control",
+        "ok": true,
+        "code": null,
+        "error": null,
+        "rows": [
+          {
+            "n": 154
+          }
+        ],
+        "rowCount": 1,
+        "committed": false
+      },
+      "cc_update_forbidden_col": {
+        "role": "mohen_cloud_control",
+        "ok": false,
+        "code": "42501",
+        "error": "permission denied for table production_runs",
+        "rows": null,
+        "rowCount": null,
+        "committed": false
+      },
+      "cc_insert": {
+        "role": "mohen_cloud_control",
+        "ok": false,
+        "code": "42501",
+        "error": "permission denied for table production_runs",
+        "rows": null,
+        "rowCount": null,
+        "committed": false
+      },
+      "cc_delete": {
+        "role": "mohen_cloud_control",
+        "ok": false,
+        "code": "42501",
+        "error": "permission denied for table production_runs",
+        "rows": null,
+        "rowCount": null,
+        "committed": false
+      },
+      "cc_other_schema": {
+        "role": "mohen_cloud_control",
+        "ok": false,
+        "code": "42501",
+        "error": "permission denied for schema studio",
+        "rows": null,
+        "rowCount": null,
+        "committed": false
+      },
+      "app_plans_no_token": {
+        "role": "mohen_app_runtime",
+        "ok": true,
+        "code": null,
+        "error": null,
+        "rows": [
+          {
+            "n": 0
+          }
+        ],
+        "rowCount": 1,
+        "committed": false
+      },
+      "app_projects_title_update_no_token": {
+        "role": "mohen_app_runtime",
+        "ok": true,
+        "code": null,
+        "error": null,
+        "rows": [],
+        "rowCount": 0,
+        "committed": false
+      },
+      "app_projects_lifecycle_update": {
+        "role": "mohen_app_runtime",
+        "ok": false,
+        "code": "42501",
+        "error": "permission denied for table projects",
+        "rows": null,
+        "rowCount": null,
+        "committed": false
+      },
+      "app_restricted_fn": {
+        "role": "mohen_app_runtime",
+        "ok": false,
+        "code": "42501",
+        "error": "permission denied for function private_work_rights_summary",
+        "rows": null,
+        "rowCount": null,
+        "committed": false
+      }
+    },
+    "after": {
+      "runs": {
+        "n": 154,
+        "sig": "36a37d238c147d98016e34bbbfca9dd0"
+      },
+      "proj": {
+        "project_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。",
+        "row_md5": "013d9aa99e14f50f759d02400b533c03"
+      }
+    }
+  },
+  "deployment": {
+    "id": "dpl_7sarXJXnNF5snC2fpw2iAKn3mP97",
+    "url": "mohen-agent-2-0-g3sfzj97e-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "5e0f14af1559033c3d76b57f0b43c18a02e56519"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T09:39:16.228Z"
+}
