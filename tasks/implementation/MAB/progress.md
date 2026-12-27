@@ -3134,3 +3134,12 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - Studio/Admin注册清理问题继承MOH-001，不重复计数。真实六工作面动态上下文/任务事件浏览器E5未验证；WP唯一主责未证，WP-G4-04仅候选。
 - 交付状态：REVIEWED_NO_CONFIRMED_GAP_WITH_E5_BROWSER_LIMIT_AND_MOH001_INHERITANCE；能力反查累计251/308，详细原件146、继承105，剩余57；下一项MOH-009。
 - 本轮未运行浏览器/CI，未修改代码、测试、合同、数据、权限、部署或STC-06施工。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-009焦点对象识别交付反查（2026-12-27）
+
+- 起始main HEAD：2e5f69b39b1364ac47b36c5e9cabe58afaeb1e57。
+- MOH-009原根因证据Blob：d45d1cd81fe428a8df15d5f1247757b3bbdf07fb；308母表Blob：8cefd90a6887f200b9843c3c4352923ade8ab54b；308×40交叉表Blob：5a7d02d5dea74ee4b10a004204ab57c2743cdfe9；B3 V1.73 Blob：a26e9eb907580c9a52a76c218a410aeec38a49ba。
+- 当前main焦点源端Blob：HOME a28b4e31c661875f9a92dc27b41c91678be424b9；EXP d611a60ec371db1a8fff2c6ca7460e8277dc2f93；STUDIO 43c39127cf0bade3b50a5b14d4a8ee36fff40c6d；ADMIN 1118621589fabe1896a39eff5ecc4f9d2b322684；WATCH 6fde5833854fdfbcc06014b9fc87b286de100e0c；PERSONAL 539f37e8e5fd7145f18b7540eaffad3bc2164945；Host 7703b9b3bb1be876c5893d10bb15d1bdf53833ab；Host Context 1e2c63c077afd696c0e83ddf566be2450e13d4fa；LiveTaskStore 86f33c57da92145fa778c8e575a94edf1e34c817；M5 request builder f29db497f1fd02717ea19593bdb2f951e83d8573；ResearchTask API 1265e85265580e75cf5b19dc626b3af414683528；Brief/Task persistence 729d4f064ebe7aa9dd0fe905d0d81973c558cea2。
+- 结论：六工作面在可用边界内产生精确焦点refs；HOME LIVE work/revision、Studio/Admin/Watch精确引用，EXP Demo显式DEMO，Personal空引用反映P-02未接线。Host→LiveTaskStore→M5丢弃TypedRef/source/evidence/ReturnAnchor/ContextVersion，API无法重验，Brief/TaskSnapshot无焦点引用，E1/E3成立。
+- 与MOH-006共因去重：MOH-006为全局ContextEnvelope/服务器重验；MOH-009为焦点对象身份/Revision/来源证据绑定；共用一个Host→M5修复链，分别保留能力验收，不重复建立任务。唯一主责WP未证；G-05直接、X-02/S-03依赖。
+- 交付状态：REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006_AND_E5_NOT_VERIFIED；能力反查累计252/308，详细原件147、继承105，剩余56；下一项MOH-011。
+- 本轮未运行浏览器/CI/生产查询，未修改代码、API、Schema、Migration、RLS/GRANT、数据、权限、Runtime或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。

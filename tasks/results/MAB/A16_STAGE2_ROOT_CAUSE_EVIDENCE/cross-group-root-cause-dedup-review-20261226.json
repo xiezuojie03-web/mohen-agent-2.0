@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 8,
-      "current_detailed": 8,
+      "batch": 9,
+      "current_detailed": 9,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 251,
-      "cumulative_detailed": 146,
+      "cumulative": 252,
+      "cumulative_detailed": 147,
       "cumulative_inherited": 105,
-      "remaining": 57,
-      "precise_scope_or_calibration": 21,
+      "remaining": 56,
+      "precise_scope_or_calibration": 24,
       "retained": []
     },
     "current_crosswalk": {
@@ -37587,9 +37587,95 @@
           }
         ],
         "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_E5_BROWSER_LIMIT_AND_MOH001_INHERITANCE"
+      },
+      {
+        "order": 252,
+        "capability_id": "MOH-009",
+        "name": "焦点对象识别",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-009-20261226.json",
+        "source_blob_sha": "d45d1cd81fe428a8df15d5f1247757b3bbdf07fb",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "B3_V173_G05_AND_CROSSWALK_ESTABLISH_DIRECT_FOCUS_OBJECT_BINDING; SIX_WORKFACE_CLIENT_ADAPTERS_IDENTIFY_FOCUS_REFS_WHERE_AVAILABLE; LIVE_HOST_DROPS_REFS_BEFORE_M5_AND_SERVER_CANNOT_REVALIDATE_OR_PERSIST_FOCUS_OBJECT; OLD_C_LINE_CLASS7_SUPERSEDED_BY_NEW_AUTHORITY_BASELINE",
+          "root_cause_type": [
+            "E1_FOCUS_OBJECT_SOURCE_EVIDENCE_AND_REVISION_REFERENCES_NOT_PERSISTED_IN_LIVE_TASK_BRIEF_SNAPSHOT",
+            "E3_HOST_TO_M5_CONTEXT_ENVELOPE_FOCUS_OBJECT_REFS_NOT_TRANSMITTED_AND_SERVER_OBJECT_REVALIDATION_NOT_CONNECTED",
+            "E5_REAL_BROWSER_FOCUS_OBJECT_ACCURACY_REVISION_AND_CROSS_OWNER_NEGATIVE_JOURNEY_NOT_RUN"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "X-02",
+            "S-03"
+          ]
+        },
+        "current_code_facts": [
+          "HOME can provide exact LIVE published-work TypedRef with work_id/revision_id; source/evidence refs are empty where no source/evidence object is present. Demo focus remains explicitly dataMode=DEMO.",
+          "EXP current FocusState provides subjectRef/sourceRevision and source/evidence refs, but the inspected focus examples are explicitly DEMO; do not treat them as Live evidence.",
+          "STUDIO provides selected Project/WorkRevision TypedRefs; ADMIN provides selected work/revision TypedRefs only when a governance work item is selected; WATCH provides exact published work/revision TypedRef and ReturnAnchor.",
+          "PERSONAL typedObjectRefs are empty because P-02 personal-domain object service is not connected; do not invent personal focus objects.",
+          "MohenHost passes activeContext into liveStore.previewSubmission, but LiveTaskStore retains only surface and projectRef.id. Pending state drops typedObjectRefs/sourceRefs/evidenceRefs/ReturnAnchor/contextVersion.",
+          "confirmPending builds M5 request with prompt/topic/project_id/idempotency_key only. ResearchTask API has no ContextEnvelope/TypedRef fields; server cannot revalidate focus object Owner/Revision/source/evidence/rights.",
+          "Brief sourceRefs/dependencyRefs are empty and taskSnapshot omits focus refs/ContextVersion. The focus object remains client-side only."
+        ],
+        "root_cause_reconciliation": {
+          "design": "Preserve design complete. B3 V1.73 §13.1/§13.6.1 and G-05 specify TypedRefV1 dataMode/type/id/revision/sourceSurface, object/source/evidence refs, server-side Principal/Owner/Revision/rights/purpose/scope revalidation, Agent Context Projection and Brief/Task/Receipt/Checkpoint reference-back.",
+          "engineering": "Confirm E1/E3: focus TypedRefs/source/evidence/Revision are dropped before M5; API does not receive or revalidate them; Brief/Task snapshot does not persist them.",
+          "boundary": "MOH-006 already covers general ContextEnvelope transport and server validation; MOH-009 covers focus-object identity/Revision/source-evidence binding. Shared Host→M5 repair is one implementation task with two distinct acceptance scopes, not two duplicated code projects."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-009-S6-01",
+            "type": "E1_FOCUS_OBJECT_REFS_NOT_PERSISTED",
+            "problem": "Current Adapter focus refs exist where available but do not enter Brief/Task snapshot; source/evidence and exact Revision cannot be recovered from persisted research context.",
+            "responsibility": "Engineering/data under G-05; reuse existing Brief/Task/Checkpoint/Receipt lineage. Do not create a second focus or task store.",
+            "acceptance": "Persist server-validated focus TypedRefs@Revision, source/evidence refs and ContextVersion in existing Brief/Task snapshot; receipt and restore can refer to the same exact object/revision."
+          },
+          {
+            "id": "MOH-009-S6-02",
+            "type": "E3_HOST_TO_M5_FOCUS_REFS_NOT_TRANSMITTED",
+            "problem": "Host→LiveTaskStore→M5 request path discards focus TypedRefs/source/evidence/ReturnAnchor before server execution.",
+            "responsibility": "Engineering under G-05 direct mapping, shared with MOH-006 Envelope transfer.",
+            "acceptance": "Carry focus refs through user confirmation and Envelope; server validates Principal/Owner, exact Revision/status, source/evidence, rights, purpose/scope and revocation before Agent projection."
+          },
+          {
+            "id": "MOH-009-S6-03",
+            "type": "E5_FOCUS_ACCURACY_AND_AUTHORIZATION_JOURNEY_NOT_RUN",
+            "problem": "No browser proof of exact focus object/revision, cross-owner rejection, stale/revoked refs or six-workface source accuracy.",
+            "responsibility": "Verification under eventual formal primary WP; unique WP remains NOT_VERIFIED.",
+            "acceptance": "Browser E2E across HOME/EXP/Studio/Admin/WATCH and Personal boundary; verify exact focus/Revision and negative cross-owner, stale, expired, revoked, Demo-vs-Live and unauthorized Personal refs."
+          }
+        ],
+        "shared_root_cause": {
+          "capability": "MOH-006",
+          "shared_issue": "Host→M5 ContextEnvelope transfer, server validation and Brief/Task snapshot persistence are shared. MOH-006 covers general context; MOH-009 covers precise focus object identity, Revision, source/evidence binding.",
+          "deduplication": "One Host→M5 engineering repair chain; separate capability-level acceptance evidence. Do not create duplicate second task or Envelope store."
+        },
+        "wp_traceability": {
+          "primary_wp": "NOT_VERIFIED",
+          "candidate_wps": [
+            "WP-G4-04"
+          ],
+          "supporting_mappings": [
+            "X-02",
+            "S-03"
+          ],
+          "status": "NO_UNIQUE_PRIMARY_WP_PROVEN",
+          "evidence": "G-05 is direct; X-02 and S-03 are contextual dependencies. Current 40WP denominator does not prove one WP owns six-workface focus identity, server revalidation and M5 persistence end-to-end. WP-G4-04 is a Host candidate; M5-02/STC-03-G1 is Runtime dependency."
+        },
+        "verification_limits": [
+          "No browser/CI/production query was run; historical production search was already exhausted and is not repeated.",
+          "HOME/EXP Demo refs remain DEMO; Personal empty focus reflects P-02 boundary.",
+          "No code, API, Schema, Migration, RLS/GRANT, production data, Runtime or deployment changed.",
+          "MOH-006 shared Envelope transport/root cause is not duplicated; only focus-specific object identity/Revision/source evidence is handed off."
+        ],
+        "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006_AND_E5_NOT_VERIFIED"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第252项MOH-009（已反查251/308，剩余57项）。MOH-008未确认新设计/工程缺陷；六Adapter V2和共享LiveTaskStore订阅源码一致，空allowedActions为授权安全状态；真实六工作面浏览器E5未验证；Studio/Admin注册清理继承MOH-001，不重复。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第253项MOH-011（已反查252/308，剩余56项）。MOH-009确认焦点对象TypedRef/Revision/来源证据在Live Host→M5链路丢失，Brief/Task snapshot不持久化，E1/E3成立；与MOH-006共用一条Envelope接线整改，不重复建任务；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第252项MOH-009（已反查251/308，剩余57项）。MOH-008未确认新设计/工程缺陷；六Adapter V2和共享LiveTaskStore订阅源码一致，空allowedActions为授权安全状态；真实六工作面浏览器E5未验证；Studio/Admin注册清理继承MOH-001，不重复。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第253项MOH-011（已反查252/308，剩余56项）。MOH-009确认焦点对象TypedRef/Revision/来源证据在Live Host→M5链路丢失，Brief/Task snapshot不持久化，E1/E3成立；与MOH-006共用一条Envelope接线整改，不重复建任务；唯一主责WP未证。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }
