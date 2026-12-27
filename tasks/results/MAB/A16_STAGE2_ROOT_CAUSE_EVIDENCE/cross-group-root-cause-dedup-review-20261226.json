@@ -20257,5 +20257,877 @@
       }
     ],
     "boundary": "上述188是证据及责任单元的唯一记录键数，含POS/CORRECTION/HOLD/E5候选及别名，非整改问题数量；后续从能力/WP独立底稿反查以防漏项；缺具体适用合同或实际工程差额的候选仍须定点校准，不宣布阶段6完成。"
+  },
+  "stage6_handoff_wp_batch_01_07": {
+    "date": "2026-12-27",
+    "source_head": "6b540eedbb2126300ca0cd43b13c602c2c5d9355",
+    "method": "从现有独立WP终核原件反查Mapping问题登记；源Blob与当前main树逐一匹配。原始设计、工程、生产、剩余条件完整保留。已有责任以精确ID引用；追加记录为具体差额分句或证据边界，不能直接视为30个新根因，须与能力原裁定及其余WP合并。候选与明确工程义务分开。",
+    "summary": {
+      "source_files": 7,
+      "unique_wp_reviewed": 17,
+      "remaining_unique_wp": 23,
+      "additional_precise_handoff_units": 30,
+      "final_root_cause_count": null
+    },
+    "records": [
+      {
+        "wp": "WP-G1-09",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch07-20261226.json",
+        "source_blob_sha": "c158269b4f2c1d751a0b8967772acc89560f7bdb",
+        "original_verdict": "PARTIAL_PROTOCOL_D03_G3_D04_G4_VERIFIED_STUDIO_RECOGNITION_AND_EVIDENCE_COMPARISON_HOLD",
+        "original_design": "B3 S-03/S-04/M5-03及§19.19—21规定D03/L3世界主张/G3、D04/L4有界发现/G4独立签发、真实Studio认识概览、多解比较、证据回查、I09独立认识选择；I02/03/04/06/07/08/10施工级追溯部分仍需补齐，不由通用合同自动判完备。",
+        "original_engineering": "W07窄私有Claim写入与独立Gate存在，studio-research-read仍只Owner项目Asset/Original/ReadUnit/MaterialEvidence而非受权ClaimRevision/Evidence完整读取；Studio L3/L4候选结构、关系/时空、正反证、多解释、当下联系和认识方向回执未接全，不能用DirectorPlan.selected替代I09。AST005—007 kind可保存但类型专属字段及编辑、比较工作流未完整。",
+        "original_production": "Batch-07在Batch-06同Root ca12b00c…/0b287f41…run 7ce6a081上D03/G3、D04/G4真实独立有效签发；ClaimRevision UNASSESSED与明确supports链、D04 bounded_interpretive_finding candidate及反面/缺证；不提升为史实。既有生产权限快照无app_runtime/authenticated/anon/public读取Claim/links，权利未扩；Studio project L3/L4 candidates各0，与正式协议级成果非同一对象。原97条仅7有直接证据关联为12月旧快照，不冒充当前。",
+        "original_remaining": "合法作用域精确Claim/Evidence读模型和跨主拒绝、关系/时间空间及不确定性、多解释与证据对照、五母题/当下连接、认识选择I09持久化与撤权降级；真实普通用户同Root U1→U2仍未闭，禁止借用另一项目Gate。",
+        "primary_capabilities": [
+          "KNO-004",
+          "KNO-005",
+          "KNO-010",
+          "KNO-012",
+          "KNO-013",
+          "KNO-014",
+          "KNO-015",
+          "KNO-016",
+          "KNO-017",
+          "KNO-018",
+          "DLG-004",
+          "DLG-005",
+          "AST-005",
+          "AST-006",
+          "AST-007",
+          "GAT-004",
+          "GAT-005",
+          "STD-I01",
+          "STD-I02",
+          "STD-I03",
+          "STD-I04",
+          "STD-I05",
+          "STD-I06",
+          "STD-I07",
+          "STD-I08",
+          "STD-I09",
+          "STD-I10"
+        ],
+        "actual_mapping_scope": [
+          "M5-01",
+          "M5-02",
+          "S-03",
+          "M5-03"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-SHARED-02",
+          "M5-03-finding-1.a",
+          "RC-REVIEW-19",
+          "S01-FINAL-02"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-09-S6-01",
+            "type": "E3",
+            "problem_or_boundary": "Owner项目内受权ClaimRevision及其Evidence精确读取未接；不得放宽全库权限",
+            "responsibility": "Studio研究读模型/对象ACL",
+            "capability_or_contract_locator": "STD-I01",
+            "followup_and_acceptance": "合法项目同Root逐Claim/Evidence回读及异主拒绝",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-09-S6-02",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "I02/03/04/06/07/08/10逐能力施工级追溯缺失，与关系时空、真假分层、母题、当下联系、问题生命周期及证据回查的现行实现差额分别核",
+            "responsibility": "Studio认识设计及工程",
+            "capability_or_contract_locator": "STD-I02/I03/I04/I06/I07/I08/I10",
+            "followup_and_acceptance": "逐能力定位明确字段、状态、范围及验收；仅按已明确义务派工程",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-09-S6-03",
+            "type": "E3",
+            "problem_or_boundary": "历史多解与正反证比较未接；不得以候选为史实",
+            "responsibility": "Studio认识前端/读模型",
+            "capability_or_contract_locator": "STD-I05",
+            "followup_and_acceptance": "同一证据与反证、备选解释并列，保留不确定性",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-09-S6-04",
+            "type": "E3",
+            "problem_or_boundary": "I09认识选择独立持久回执缺，DirectorPlan.selected不等价",
+            "responsibility": "Studio认识状态/持久服务",
+            "capability_or_contract_locator": "STD-I09",
+            "followup_and_acceptance": "同Task/Root独立保存/回读/拒绝/撤权",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-09-S6-05",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "AST005/006/007通用kind保存不等于时空精度、关系谓词与反证、人文比较及当下联系专属字段和编辑合同",
+            "responsibility": "Studio资产设计/类型及编辑服务",
+            "capability_or_contract_locator": "AST-005/006/007",
+            "followup_and_acceptance": "分别确定typed schema/编辑/版本/证据验收并实现明确部分",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-02",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch07-20261226.json",
+        "source_blob_sha": "c158269b4f2c1d751a0b8967772acc89560f7bdb",
+        "original_verdict": "PARTIAL_DIRECTOR_PLAN_H1_H2_H3_PRODUCTION_RECEIPTS_VERIFIED_STRUCTURED_D1_D7_AND_RECOGNITION_BINDING_HOLD",
+        "original_design": "B3 S-04/M5-03、H1_H2_H3_AND_COMPONENTS_CONTRACT §2/3：历史理解、导演七取舍与H3节拍分工，H1限制、A/B同维比较、精确研究Snapshot和U2选择，H2表现调整不改历史知识。",
+        "original_engineering": "当前studio-creation generateDirectorPlansFromFacts有H1真实限制字段，但H2 motifLine未带完整limitations，prompt仍仅要求2—3条directorDecisions自由文本，不是D1—D7逐项证据/代价/风险；generateBeats只输入angle/points与编号facts，未明确传入D1—D7/限制。严格编号别名确定性解析既有事实、截断JSON拒绝；director-plan/selected+beats及快照回读真实，AST009规范AssetRevision历史/采纳谱系仍不完整。",
+        "original_production": "Batch-07独立受限真实Provider委托 1 USD 上限，记录实际0.007808；H1 M4限制4项、H2同研究快照两案、H3首失败因溯源字符错拒绝，修正严格编号后A四章、原字符串4章全一致；面板首败截断JSON拒绝，后四面板成功及同选案/研究hash回读。两次失败回执和费用保留。真实API/服务回读不是普通用户同Root一贯UI；旧材料/认识候选未填充，不以导演A/B当认识I09。",
+        "original_remaining": "补H1限制传递、七项逐项取舍/依据/适用范围/风险可核、同维A/B比较和选择理由、H3精确继承，采纳拒绝/改选CAS/恢复历史及AST009规范资产谱系；不重做已验证Provider尝试或扩大权限。下游D05/G5/WATCH资格另核。",
+        "primary_capabilities": [
+          "AST-009",
+          "STD-C01",
+          "STD-C02",
+          "STD-C03",
+          "STD-C04"
+        ],
+        "actual_mapping_scope": [
+          "S-04",
+          "S-03",
+          "AUTH-02",
+          "M5-03"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "S04-F01",
+          "M5-03-finding-1.a",
+          "M5-03-finding-1.b",
+          "M5-03-finding-2.a",
+          "M5-03-finding-2.b",
+          "S01-FINAL-06"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-02-S6-01",
+            "type": "E3",
+            "problem_or_boundary": "H1限制进入H2 motifLine不完整；H3 generateBeats未收到D1–D7及限制",
+            "responsibility": "Studio创作生成编排",
+            "capability_or_contract_locator": "H1→H2→H3",
+            "followup_and_acceptance": "结构化限制逐场传递并可回读，禁越界生成",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-02-S6-02",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "AST009 AssetRevision采纳历史不完整，区别于方向选择和保存CAS",
+            "responsibility": "Studio资产修订设计/持久化",
+            "capability_or_contract_locator": "AST-009",
+            "followup_and_acceptance": "明确采纳记录与来源修订、版本、回读/恢复合同；已明确义务补实现",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G4-05",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+        "source_blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e",
+        "original_verdict": "PARTIAL_NAV_ACCOUNT_UI_VERIFIED_REVOCATION_ACCESSIBILITY_APPLICATION_AND_RETURN_HOLD",
+        "original_design": "B3 G-01/G-03/G-06、§2.3/§11.10；五项移动底栏+独立墨痕，Admin显隐不授予服务权限；AUTH-01当前Session与AccountStatus分离；GL-013 ProductLevel申请审批施工合同仍缺、C-07局部HOLD。",
+        "original_engineering": "RootLayout唯一装配；GlobalNav roles仅显隐；Session/Auth me仅ACTIVE数据库账户提供account_status，env-admin不造状态；CSS 768—1279紧凑、≤767五项；注册仅invalid_invite后显示输入，logout flag-off cookie-only/撤销失败503。GL-012 auth直接数据库访问与签名Actor事务/RLS整合未证；GL-018应用五档仍设计-only，GL-016通用Live返回锚未接。",
+        "original_production": "Batch-04历史Chromium 1440—320宽度无横溢，手机visibleNavSetsMetric=2为顶栏容器和底栏，桌面链接0/底栏5；匿名无Admin、QA账户active无ProductLevel、Escape回触发点；logout 200 server_revoked=false且后续未认证；邀请码为响应拦截，不是真实邀请注册；100—175%八焦点均可见，200%两个大容器部分可见且allFocusInViewport=false；不是应用字号控件实测。",
+        "original_remaining": "保留登录/账户投影与导航已验证。完整Admin请求级授权归AUTH；GL-012不启用开关或补造迁移，证实真实运行主体、撤销迁移来源和同token撤销后401；GL-013按原局部限制，GL-016精确原路返回、GL-018五档设计实施授权及读屏等H-16未证。",
+        "primary_capabilities": [
+          "GL-001",
+          "GL-002",
+          "GL-004",
+          "GL-010",
+          "GL-011",
+          "GL-012",
+          "GL-013",
+          "GL-016",
+          "GL-018"
+        ],
+        "actual_mapping_scope": [
+          "G-01",
+          "G-03",
+          "AUTH-01",
+          "A-04",
+          "G-05",
+          "G-06"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-37",
+          "RC-REVIEW-18.a",
+          "RC-REVIEW-18.b",
+          "A-04-FR1",
+          "G03-FINAL-02",
+          "G03-FINAL-04",
+          "RC-REVIEW-15.a",
+          "RC-REVIEW-15.b",
+          "G06-FINAL-03"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G4-05-S6-01",
+            "type": "E3",
+            "problem_or_boundary": "GL016全局通用精确返回锚点未接Live，不等同具体跨面源Adapter",
+            "responsibility": "全局导航/返回状态",
+            "capability_or_contract_locator": "GL-016",
+            "followup_and_acceptance": "同工作面锚点与来源恢复、失效拒绝，不把href当回执",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G4-04",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+        "source_blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e",
+        "original_verdict": "PARTIAL_SINGLE_HOST_AND_M5_TASK_READBACK_VERIFIED_CONTEXT_CONVERSATION_ACTIONS_AND_SIX_SURFACE_HOLD",
+        "original_design": "B3 G-04/G-05/C-06及§13.6.1明确ContextEnvelope→受权Agent projection→现有M5→Receipt/Checkpoint及逐面重新鉴权。PD07连续会话历史、PD04可确认情境摘要、提议信号决策/提示生命周期施工合同仍不完整；KNO-007 L6只核设计，不制造生产资产。",
+        "original_engineering": "当前根壳单Host、Host provider/live-store有订阅和明确委托预览。live-task-store preview只保存文本/surface/projectId/幂等键，buildLiveResearchTaskBody无Envelope/object/source/evidence/ReturnAnchor；events读取失败可无提示，Live动作投影及跨面交接未完，Studio/Admin adapter生命周期风险；MOH-011/020建议与委托确认不同。共享M5已有专业执行控制不等于Host动作完整；AST-013同意反馈仅局部。",
+        "original_production": "历史Batch-04六面各一Host/导航/底栏/印章；除Studio外五面无本人绑定项目均诚实拒绝，Studio确认前拒绝零写。12月22真实委托同任务0b287f41…，12月23只读done/51回执/8事件，跨主403匿名401；重载回读research_brief/Checkpoint、面板WAITING_INPUT；重连一次GET 200但sameTaskStillShown=false，不能将重连判为完整恢复。暂停/停止仅单测及其他专业接口证据，未在Host生产操作。A16真实委托阶段1存在重复项目/任务、澄清与预算未如实呈现；不得拼接为同一Root创作旅程。",
+        "original_remaining": "按卡复核公共机制与业务面允许动作分别归责：WP-G4-04承接公共Host/六面Adapter接线，M5-02专业Runtime与目标面逐请求授权另有责任；不推定其独占全链。需要六面真实正负路径、同一可信主体精确Envelope/回执/恢复、刷新/撤权/换号清理；对话、信号、反馈和提示的D/E分别纳A18，禁止把阶段1真实提交或五面安全拒绝报全局通过。",
+        "primary_capabilities": [
+          "AST-013",
+          "GL-003",
+          "GL-017",
+          "KNO-007",
+          "MOH-001",
+          "MOH-002",
+          "MOH-003",
+          "MOH-004",
+          "MOH-006",
+          "MOH-007",
+          "MOH-008",
+          "MOH-009",
+          "MOH-010",
+          "MOH-011",
+          "MOH-012",
+          "MOH-013",
+          "MOH-014",
+          "MOH-015",
+          "MOH-016",
+          "MOH-017",
+          "MOH-018",
+          "MOH-019",
+          "MOH-020",
+          "XWK-012",
+          "XWK-019"
+        ],
+        "actual_mapping_scope": [
+          "S-03",
+          "G-03",
+          "G-04",
+          "G-05",
+          "C-06",
+          "M5-01",
+          "M5-02",
+          "AUTH-02"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b",
+          "RC-REVIEW-23.a",
+          "RC-REVIEW-23.b",
+          "RC-REVIEW-24",
+          "RC-REVIEW-38",
+          "G04-FINAL-03.a",
+          "G04-FINAL-03.b",
+          "G04-FINAL-04.a"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G4-04-S6-01",
+            "type": "D2候选",
+            "problem_or_boundary": "PD07连续协作会话历史的对象/持久/恢复合同未完整；与全局任务回执独立",
+            "responsibility": "全局Agent产品设计",
+            "capability_or_contract_locator": "PD-07",
+            "followup_and_acceptance": "明确历史主键、恢复范围、权限和状态；冻结具体责任",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G4-04-S6-02",
+            "type": "D2候选",
+            "problem_or_boundary": "PD04可确认的上下文摘要缺精确字段、确认与失效约束",
+            "responsibility": "全局Agent产品设计",
+            "capability_or_contract_locator": "PD-04",
+            "followup_and_acceptance": "明确上下文摘要/确认/来源范围及失效，方可实施",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G4-04-S6-03",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "MOH011/020建议和确认、AST013同意反馈及专业Adapter生命周期不完整；事件错误静默需区分现行合同及候选义务",
+            "responsibility": "Agent交互设计/Host及Adapter",
+            "capability_or_contract_locator": "MOH-011/MOH-020/AST-013",
+            "followup_and_acceptance": "分别明确proposal/反馈/错误状态、真实确认回执和非确认零写入",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G4-06",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch04-20261226.json",
+        "source_blob_sha": "d87804a5fb76c1f9fc675d6fd4f6ef21457ad51e",
+        "original_verdict": "PARTIAL_SEARCH_NOTIFY_NARROW_PRODUCTION_VERIFIED_CURRENT_SEARCH_AND_ACTOR_FAILURE_DEFECTS",
+        "original_design": "B3 G-07、API-022/031、体验/SEC/Persistence合同：合法公开索引、精确修订打开重验；empty/degraded/error不同；本人通知cursor、401清私有缓存、503重试；已读不是授权。",
+        "original_engineering": "当前GlobalNav区分搜索空/降级/超时，通知首屏/续页/失败游标重试。搜索API只q、各最多12项，retrieveMaterials缺可信资格context、无cursor结果分页（GL-005）；单条/全部PATCH迟到响应未绑定发起Actor（GL-008）；retryNotifications收到401走普通失败，续页可能保留旧缓存；loadMore401依赖refreshSession未无条件清除旧缓存（GL-009）。后端Repository签名事务+本人过滤的已证安全不等于FE状态安全。",
+        "original_production": "12月23真实搜索一个合格作品结果、匹配零结果均degraded=true，正常EMPTY/8s超时/503为拦截探针；通知真实QA17/peer0，真实API按limit cursor共17页17 distinct无重复，UI多页重试是拦截载荷；异主PATCH404且未读不变、匿名401。真实API分页证据已存在，仍缺真实浏览器多页正向（纠正GL-007旧笼统未证口径）。",
+        "original_remaining": "保持GL-005原仅核证限制及知识源健康/分页/精确知识结果链HOLD；GL-008/009必须分别复现并定点整改迟到PATCH和续页/重试401缓存，验证同一身份、换号和撤权；勿把503重试修复扩大为401和竞态已通过，或否定17页真实HTTP。",
+        "primary_capabilities": [
+          "GL-005",
+          "GL-006",
+          "GL-007",
+          "GL-008",
+          "GL-009"
+        ],
+        "actual_mapping_scope": [
+          "G-07"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "G07-FINAL-01",
+          "G07-FINAL-02",
+          "G07-FINAL-03",
+          "G07-FINAL-04",
+          "G07-FINAL-05",
+          "G07-FINAL-06",
+          "G07-FINAL-07",
+          "G07-FINAL-08",
+          "G07-FINAL-09"
+        ],
+        "additional_precise_handoff_units": []
+      },
+      {
+        "wp": "WP-G7-02",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch01-20261226.json",
+        "source_blob_sha": "e6c5b7664b1b8a5c8e3cca5aee9e2be3f30181cd",
+        "original_verdict": "HOLD_PRODUCTION_IDENTITY_AND_CROSS_FACE_AUTHORIZATION_EVIDENCE",
+        "original_design": "平台身份分离、可信主体、动作/对象授权和撤权有正式合同；不把平台一般合同当6项能力级设计完整。",
+        "original_engineering": "当前guard默认ownerOnly=false、canAccess仍owner||isOperator，Session聚合roles；G1-01/G1-04五入口已单独收紧，不能扩大为平台隔离完整。",
+        "original_production": "2026-12-22只读4 Principal/4账户链接、0 Membership/0 Grant、14凭证/56 ReviewerBinding；未重新查生产，不宣称当前全量；没有真实岗位切换或Grant正向。",
+        "original_remaining": "平台通用授权消费者、Membership/Grant正反生命周期、请求级岗位和跨面撤权，实际连接身份分别按既有责任；不新增工程准入。",
+        "primary_capabilities": [
+          "GL-014",
+          "XWK-014",
+          "XWK-016"
+        ],
+        "actual_mapping_scope": [
+          "AUTH-01",
+          "AUTH-02"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-SHARED-05.a",
+          "RC-SHARED-05.b",
+          "RC-REVIEW-18.a",
+          "RC-REVIEW-16",
+          "RC-REVIEW-33.a"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G7-02-S6-01",
+            "type": "D2/E2待分",
+            "problem_or_boundary": "请求作用域active role与聚合角色的边界未闭合，ownerOnly=false不等价具名许可",
+            "responsibility": "身份权限设计/请求guard",
+            "capability_or_contract_locator": "WP-G7-02六能力HOLD",
+            "followup_and_acceptance": "分清请求角色、对象许可及跨角色拒绝，不模拟第二主体证实",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-01",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch01-20261226.json",
+        "source_blob_sha": "e6c5b7664b1b8a5c8e3cca5aee9e2be3f30181cd",
+        "original_verdict": "NARROW_SHARED_OWNER_ONLY_AUTHORIZATION_DELIVERED_REMAINDER_NOT_VERIFIED",
+        "original_design": "S-02对象授权与S-04精确修订/CAS；真实资格和权利独立，不能将拒绝当交付完成。",
+        "original_engineering": "beat-order/submissions调用guardRoute(...,true)，传可信session.uid给reorderBeats/submitOwnedWork；同主ACTIVE Project与精确修订边界。",
+        "original_production": "Batch-01真实HTTP匿名/跨主Operator拒绝零写；合法全序仅追加一次不可变修订，非法/旧版本拒绝；正确修订因资格不足而拒绝，ARCHIVED拒绝、恢复后可读。未证明合法合格投稿正向；仅向WP-G1-08交对象授权证据。",
+        "original_remaining": "保留已修五入口，正向合格投稿归WP-G1-08/S-04，Membership/Grant正向未证，不能扩范围或宣称工作面整链通过。",
+        "primary_capabilities": [],
+        "actual_mapping_scope": [
+          "S-02",
+          "S-04"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-19",
+          "RC-REVIEW-18.a",
+          "RC-SHARED-05.a"
+        ],
+        "additional_precise_handoff_units": []
+      },
+      {
+        "wp": "WP-G1-04",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch01-20261226.json",
+        "source_blob_sha": "e6c5b7664b1b8a5c8e3cca5aee9e2be3f30181cd",
+        "original_verdict": "PARTIAL_SHARED_TASK_RECOVERY_VERIFIED_DLG_STAGE_RETURN_NOT_VERIFIED",
+        "original_design": "S-03与B3 §13.6.1任务、失败责任、HOLD、暂停/停止、回执对账及Owner绑定。",
+        "original_engineering": "events/resume ownerOnly=true，status canAccess(...,false)，服务层重核Task→ACTIVE Project→owner；pause/stop、私有缓存、预算未知先对账。",
+        "original_production": "初次29/30（resume计数口径失败保留）；独立R2 10/10明确resumed+research_done计数；对账6/6。生产真实Owner PAUSE/STOP/恢复一次/幂等/STOP不可复活、异主拒绝和撤权已证。未证同一Root D00—D05每阶段失败返回及真实全程UI恢复。",
+        "original_remaining": "DLG-008逐阶段责任回退/补证/同Root恢复，非Owner正式Grant正例和跨面Host完整恢复仍留；不重做已验证的暂停停止接口。",
+        "primary_capabilities": [
+          "DLG-008",
+          "STD-008"
+        ],
+        "actual_mapping_scope": [
+          "S-03"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-SHARED-04",
+          "RC-SHARED-05.a",
+          "RC-SHARED-05.b",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b",
+          "RC-REVIEW-40.a"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-04-S6-01",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "DLG008逐研究阶段失败回退、补料、同Root恢复责任未独立覆盖",
+            "responsibility": "D/L/G流程设计及研究控制",
+            "capability_or_contract_locator": "DLG-008",
+            "followup_and_acceptance": "明确阶段边界及状态保持、补料后重算与恢复；不以pause代替",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G7-04",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch03-20261226.json",
+        "source_blob_sha": "ecf61a1a8f627a832a3d114ed3915d38c730cd8c",
+        "original_verdict": "PARTIAL_ORIGINAL_RESTORE_VERIFIED_MISSING_BYTES_AND_VISUAL_IDENTITY_HOLD",
+        "original_design": "B3 §11.8.7.2 AUTH-02/§19.13—14原件身份、图像版本/locator/描绘对象及许可、恢复后资格重验。",
+        "original_engineering": "private-original-repository/storage校验同主、精确SHA/字节，media代理同主绑定、display权利与哈希失败关闭；仅完整原件，不证明独立裁切、VisualObjectRevision与VisualCorrespondenceClaim完整。",
+        "original_production": "历史Batch-03原件98（92 STORED_VERIFIED、6 PENDING），90字节可恢复/哈希通过，2 STORED_VERIFIED无字节、9云对象读取通过，单物理盘异分区非异盘。2026-12-26新鲜SQL为101记录（95 STORED_VERIFIED/6 PENDING），真实bucket mohen-private-originals private、12个对象元数据。此增量仅账/对象数，不重新获取字节或证明相互对应。",
+        "original_remaining": "历史2个缺字节未证恢复；需精确ID、合法对象字节、异盘及独立恢复同一时点证据；当前95条状态不冒充95字节验证。KNO-019全模型、裁切身份及真实撤权正负例未证。",
+        "primary_capabilities": [
+          "KNO-001",
+          "KNO-019"
+        ],
+        "actual_mapping_scope": [
+          "AUTH-02",
+          "S-03"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-21.a",
+          "RC-REVIEW-21.b",
+          "RC-REVIEW-30",
+          "RC-REVIEW-31.a"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G7-04-S6-01",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "KNO019裁切/VisualObjectRevision与VisualCorrespondenceClaim独立对象链不全",
+            "responsibility": "视觉知识对象设计/原件服务",
+            "capability_or_contract_locator": "KNO-019",
+            "followup_and_acceptance": "合法原件→精确裁切→视觉修订→对应主张及权利回读",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G7-06",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch03-20261226.json",
+        "source_blob_sha": "ecf61a1a8f627a832a3d114ed3915d38c730cd8c",
+        "original_verdict": "NARROW_MAIN_SITE_DEPLOY_SOURCE_VERIFICATION_DELIVERED",
+        "original_design": "B3 §13.8获准部署源清单、构建输出、函数tracing、敏感路径零命中、失败关闭与回滚；独立云服务/主站版本分别核。",
+        "original_engineering": ".vercelignore和源包脚本明确allowlist、sha256清单及敏感检查；当前主站源码机制保持，非验证每个独立服务实际版本。",
+        "original_production": "Batch-03旧污染包未复用，新包921源+393构建、0缺/额外/敏感命中、别名回滚测试与HTTP回读；Batch-20再次938源+407构建、0缺/额外/敏感，部署016ff5a1别名已验证。函数产物二进制不可公开取回，tracing/路径证据不等于二进制逐字节检查。",
+        "original_remaining": "旧包HOLD不再阻断当前合格主站部署机制；独立服务部署权限、动态运行、每次新部署清单仍分别核验，不宣称本轮新的部署验证或产品安全全通过。",
+        "primary_capabilities": [],
+        "actual_mapping_scope": [],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-16",
+          "RC-REVIEW-19",
+          "RC-REVIEW-14"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G7-06-S6-01",
+            "type": "E5",
+            "problem_or_boundary": "Web部署SHA可匹配不证明独立云服务版本、部署运行身份及运行配置",
+            "responsibility": "发布治理与独立服务运行验收",
+            "capability_or_contract_locator": "WP-G7-06",
+            "followup_and_acceptance": "整改后核对各服务确切deploy SHA、实际身份、配置和证据；无当前产品重跑",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-03",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch05-20261226.json",
+        "source_blob_sha": "8a3f29933485b18d8316b9d3d412052d683d6440",
+        "original_verdict": "PARTIAL_STRUCTURED_BRIEF_U0_PERSISTENCE_AND_IDEMPOTENCY_VERIFIED_REAL_NATURAL_LANGUAGE_JOURNEY_NOT_CLOSED",
+        "original_design": "B3 S-01/S-02、§11.5.11.3/7与原定点依据规定精确Brief、约束、U0与同项目真实调用顺序；设计仍需对普通用户的澄清修订、跨Root任务关联以及恢复状态作定点校准；不得创第二Brief真源。",
+        "original_engineering": "research-tasks接受brief、normalizeResearchBrief及requestHash覆盖字段约束，studio-research先保存不可变Brief和U0，后research_started/CAS运行；StudioWorkbench由持久化回执task_id与draftKey派生U0，编辑失效。全局Host确认仍只传prompt基础字段，未在确认前呈现完整理解与默认约束；任务/项目切换需精确绑定，状态与用户所见进度仍有缺口。",
+        "original_production": "Batch-05真实API本人成立，peer404/anon401、非法work403、缺question/超预算400；同一项目b62fa88e…任务c43a9519…精确Brief rev1及U0 receipt，六事件Brief→U0→research_started，start/U0各1，重放同Task同Receipt，变更约束同Key409，任务数+1；浏览器重开U0确认、改预算1→2失效、恢复原值恢复旧精确确认。局部证据不能替代A16普通用户由Host发起的两个不同Project/Task，实证澄清未呈现、默认预算16未明示、U0呈现矛盾、等待/重载重复与新项目产生。",
+        "original_remaining": "保留旧局部U0正负例；自然语言澄清→用户确认结构化Brief和默认约束→同一Project/Root启动→恢复及真实U1未闭；同文本不同任务不一概非法，须验证未知提交同幂等键查询/恢复。工程及设计按已有逐ID和阶段1登记，非重做裁定。",
+        "primary_capabilities": [
+          "AST-001",
+          "STD-001",
+          "STD-002",
+          "STD-003",
+          "STD-004",
+          "STD-006",
+          "STD-007",
+          "STD-B01",
+          "STD-B02",
+          "STD-B04",
+          "STD-B05",
+          "STD-B06"
+        ],
+        "actual_mapping_scope": [
+          "S-03",
+          "S-01",
+          "S-02",
+          "G-04"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "S01-FINAL-03",
+          "S01-FINAL-04",
+          "S01-FINAL-02",
+          "RC-SHARED-03.a",
+          "RC-REVIEW-19"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-03-S6-01",
+            "type": "D2候选",
+            "problem_or_boundary": "多轮澄清、Brief跨Root关联修订和未知回执恢复缺可操作规则",
+            "responsibility": "Studio委托设计",
+            "capability_or_contract_locator": "S01/S02 §11.5.11.3/7",
+            "followup_and_acceptance": "定义同任务澄清/修订/约束保存及跨Root规则，保留既有不可变Brief边界",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-03-S6-02",
+            "type": "E3待精确合同",
+            "problem_or_boundary": "Host只提交prompt、缺已明确的结构化默认/约束确认；澄清维持原任务语义不足",
+            "responsibility": "Studio委托Host/预览",
+            "capability_or_contract_locator": "WP-G1-03",
+            "followup_and_acceptance": "按已授权Brief字段和确认约束回读同Task，未定合同先补",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-03-S6-03",
+            "type": "E2/E3",
+            "problem_or_boundary": "未知提交回执重试可产生重复Project；状态投影与真实任务不一致风险（既有QA证据）",
+            "responsibility": "Studio委托幂等与回执",
+            "capability_or_contract_locator": "WP-G1-03/普通旅程V1.219",
+            "followup_and_acceptance": "同一幂等键重复提交映射唯一任务，未知回执先查再重试，真实状态一致",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-06",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch05-20261226.json",
+        "source_blob_sha": "8a3f29933485b18d8316b9d3d412052d683d6440",
+        "original_verdict": "PARTIAL_QUALIFIED_READ_AND_TYPED_GAP_PROJECTION_DELIVERED_LOCAL_ONLY_AND_GAP_CLOSURE_DEFECTS",
+        "original_design": "S-03/M5-01/02、B3 §11.5.11.3/4/7和原定点依据规定合法资格、对象级缺口及关闭重开；R04逐子任务研究计划/依赖可读合同仍不完整；R05外发同意与R06状态归一不掩盖真实执行。",
+        "original_engineering": "新增/保留POST knowledge-read签名Session，readStudioQualifiedKnowledge目标端Owner/ACTIVE Project、G5 L5与G0—G4隔离，不创建任务/外部调用；research-gaps有gap_id、状态、责任、close/reopen事件，但close只核类别与非空证据、READ_BACK无生成及DECISION_GAP无覆盖；聚合decision.gaps丢来源。research.ts local_only只限制外部发现，llm-understand和llm-polish无同条件保护；需核Provider真实执行身份、费用和外发授权。",
+        "original_production": "Batch-05浏览器独立knowledge-read HTTP200，两种coverage COMPLETE但count=0，shared L0—L4 NOT_VERIFIED、QUALIFICATION_REQUIRED→REVIEW_PROJECT_CANDIDATES。真实Task budget1/local_only结果HOLD，六事件含research_started、budget_hold、gap_opened，ledger实际llm-understand reserved/settled cost1、budgetSpent=1/reserved=0；所以不能以'执行前暂停'认定零调用/零支出，亦不单凭账认定确切外发字节。A16阶段2实际无合格L0来源，不能取不同任务后续G0—G2证据拼接。",
+        "original_remaining": "R01健康合格命中和跨权失败动作级证据、R04逐子任务可读计划、R05严格local_only/外发策略及Provider账、R06同Root状态/恢复、R14对象精确关闭、撤权重开以及U1同项目持续回执须分别验证。预算不变量只认可登记前明确拒绝，未知结果先对账；历史budget hold不等于生产完整对账/全路径PASS。",
+        "primary_capabilities": [
+          "STD-R01",
+          "STD-R04",
+          "STD-R05",
+          "STD-R06",
+          "STD-R14"
+        ],
+        "actual_mapping_scope": [
+          "S-03",
+          "M5-02"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-SHARED-10.a",
+          "RC-REVIEW-39.a",
+          "RC-REVIEW-39.b",
+          "RC-REVIEW-40.a",
+          "RC-REVIEW-40.b",
+          "S01-FINAL-02"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-06-S6-01",
+            "type": "D2",
+            "problem_or_boundary": "R04子任务计划、依赖及阶段状态施工约束不足",
+            "responsibility": "Studio研究计划设计",
+            "capability_or_contract_locator": "STD-R04",
+            "followup_and_acceptance": "定义计划子任务、依赖、产出和失败/恢复",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-06-S6-02",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "Gap只按类别/非空证据关闭；READ_BACK未生成DECISION_GAP；decision.gaps聚合丢失来源",
+            "responsibility": "研究缺证判定设计/状态服务",
+            "capability_or_contract_locator": "STD-R14/R06",
+            "followup_and_acceptance": "明确关闭、重开、撤销及证据来源/回读；已明确检查补实现",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-06-S6-03",
+            "type": "E3待精确合同",
+            "problem_or_boundary": "R01合法正式检索阶段与上下文/结果回执、R06角色阶段恢复未贯穿，区分Provider安全门",
+            "responsibility": "研究检索与恢复服务",
+            "capability_or_contract_locator": "STD-R01/R06",
+            "followup_and_acceptance": "合法范围内同任务检索、状态恢复和缺证回执；权限/Provider不扩大",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-05",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch06-20261226.json",
+        "source_blob_sha": "c43288b322e77f9b2e994e80e38da1fd84c46eae",
+        "original_verdict": "PARTIAL_ORIGINAL_UPLOAD_AND_NARROW_D00_G2_VERIFIED_SOURCE_REGISTRATION_AND_READER_HOLD",
+        "original_design": "B3 S-03、M5-01、§19.1/5/7/8、§11.8.7.2与生产协议§10规定Source/Version/Raw/Original精确绑定、locator、九动作独立权利、D00接收/D01读取/D02观察及独立G0—G2。D00准入不是普通上传、D02不代签。",
+        "original_engineering": "当前source-selection/acquisition按真实Task owner/ACTIVE Project，Commons/SHL受限适配，attachments POST有FormData入口及rights_declared、SHA；普通上传UNBOUND是正确安全态。GET仅部分登记投影，Studio缺正式来源身份/版本/locator/权利依据及UNBOUND→用户提供证据→登记回执闭环。阅读工作区精确定位、全Provider来源发现与评分、逐来源九动作有效权利未闭；资产references九动作与逐Source权利矩阵分开。",
+        "original_production": "Batch-06真实HTTP既有BOUND原件SHA、无权利声明400/错误origin403、上传201 STORED_VERIFIED+declared_unverified、本人下载SHA/bytes吻合、peer404；匿名401、异主清单空。独立动态授权同项目ca12b00c…Root 0b287f41…run 7ce6a081… D00/G0、D01/G1、D02/G2独立有效签发；D02先scope invalid HOLD、再TRANSFER_DENIED HOLD均0 Provider calls，后单来源、单次USD0.05上限委托和权利决定获准成功；重复触发400且不新Run。第二不同输入未重新执行、后续D03—D05不属此证据，普通上传UI真实文件点击未验。A16阶段2原委托仍无合格来源，不从其他Root借成功。",
+        "original_remaining": "保留D00—D02单Run正例、安全拒绝及历史授权范围；待逐来源正式登记与用户可核元数据、合法LOC/Wikisource等适配边界、证据读取定位、第二不同输入动态授权和全链精确回执。不得把stored_verified或asset access_view eligible当G0或许可。",
+        "primary_capabilities": [
+          "KNO-002",
+          "KNO-003",
+          "KNO-009",
+          "DLG-001",
+          "DLG-002",
+          "DLG-003",
+          "STD-B03",
+          "STD-R02",
+          "STD-R03",
+          "STD-R07",
+          "STD-R08",
+          "STD-R13",
+          "AST-002",
+          "GAT-001",
+          "GAT-002",
+          "GAT-003"
+        ],
+        "actual_mapping_scope": [
+          "S-03",
+          "S-01",
+          "S-02",
+          "AUTH-02",
+          "M5-01"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-21.a",
+          "RC-REVIEW-30",
+          "RC-REVIEW-39.a",
+          "RC-REVIEW-19"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-05-S6-01",
+            "type": "E3待精确合同",
+            "problem_or_boundary": "Studio用户可读正式来源身份/版本/定位/rights及UNBOUND→Evidence→登记回执不全",
+            "responsibility": "研究来源登记/阅读界面",
+            "capability_or_contract_locator": "STD-R07等",
+            "followup_and_acceptance": "同Task精确来源登记、读取、权利与证据回执；UNBOUND不得装作合法",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-05-S6-02",
+            "type": "D2候选",
+            "problem_or_boundary": "Commons/SHL/LOC/Wikisource适用范围、九类rights矩阵与资产动作具体绑定需定点核决；不将无授权provider缺代码判E",
+            "responsibility": "来源接入/权利设计",
+            "capability_or_contract_locator": "WP-G1-05",
+            "followup_and_acceptance": "逐来源授权、检索/读取/登记/引用许可与失败条件",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-05-S6-03",
+            "type": "E3待精确合同",
+            "problem_or_boundary": "来源选择未充分绑定当前任务与用户、阅读空间精确定位、Commons discovery与检索only边界",
+            "responsibility": "检索Adapter/阅读服务",
+            "capability_or_contract_locator": "WP-G1-05",
+            "followup_and_acceptance": "合法任务与来源定位回执，已批准检索边界不可越过",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G1-07",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch06-20261226.json",
+        "source_blob_sha": "c43288b322e77f9b2e994e80e38da1fd84c46eae",
+        "original_verdict": "PARTIAL_ASSET_DRAWER_REVISION_COLLECTION_AND_READBACK_VERIFIED_FULL_EVIDENCE_NOTE_AND_RECOMPUTE_HOLD",
+        "original_design": "B3 S-03、§19.15—18与§11.5.9；精确Source/ReadUnit/AssetRevision、证据观察与解释分开，补证同Task快照、版本谱系、UseEvent、仅受影响下游重算。",
+        "original_engineering": "StudioWorkbench已接assets browse/kind/cursor/references、观察和collection保存，route透传origin_task_id/snapshot，既有Repository CAS/幂等/版本历史与UseEvent。旧报告未接入已部分修复。当前逐ID：note编辑可重绑来源并丢read trace（R10），private Claim到证据精确点击/反证比较缺（R09/R11），History/UseEvent有API但UI未连（R12），补证同任务及局部重算/同源恢复未闭（R15），collection真实保存不等于完整研究成果快照/成员顺序与后续恢复（R16/AST008）；AST004 L2定位/引语/冲突字段未严校。",
+        "original_production": "Batch-06真实HTTP浏览两页、kind筛选、九动作与source/dependency reference报告；owner私有asset回读、异主空/精确404；观察无refs400/悬垂409，rev1→rev2、幂等同Rev、stale CAS409、旧版不可变，history[2,1]；collection真实origin_task_id/snapshot绑定c43a9519…来源2/依赖1，错误Task400。浏览器有观察/collection表单与保存回执、观察刷新可见，九动作access_view ELIGIBLE/unknown为本人私有可见而其他八动作BLOCKED；UI rev2与归档刷新再编辑未在单次连续会话完成，短时401/503失败原档保留；无Provider/D00动作。",
+        "original_remaining": "分别验证精确读单元/locator、反证证据抽屉、版本和use event真实界面、补证后受影响才重算/原Task恢复、研究成果快照与归档恢复；不把观察工作件当独立L2/G2或事实，也不以接口CAS证据代替用户全程单会话。",
+        "primary_capabilities": [
+          "KNO-011",
+          "KNO-023",
+          "KNO-021",
+          "AST-003",
+          "AST-008",
+          "AST-014",
+          "KNO-020",
+          "STD-R09",
+          "STD-R10",
+          "STD-R11",
+          "STD-R12",
+          "STD-R15",
+          "STD-R16",
+          "AST-004",
+          "STD-005"
+        ],
+        "actual_mapping_scope": [
+          "M5-01",
+          "S-03"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-21.a",
+          "RC-SHARED-09",
+          "S01-FINAL-02",
+          "RC-REVIEW-19"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G1-07-S6-01",
+            "type": "E2",
+            "problem_or_boundary": "R10笔记可重绑来源使读解证据追溯丢失",
+            "responsibility": "研究证据笔记写入与版本",
+            "capability_or_contract_locator": "STD-R10",
+            "followup_and_acceptance": "来源不可静默重绑；变更创建新修订且保留证据链",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-07-S6-02",
+            "type": "E3",
+            "problem_or_boundary": "R09/R11私有Claim→Evidence及反证比对未接（与I01读模型共依赖，非重复后端任务）",
+            "responsibility": "研究证据界面及Claim读服务",
+            "capability_or_contract_locator": "STD-R09/R11",
+            "followup_and_acceptance": "共用合法读模型，具体阅读、比对、反证回查",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-07-S6-03",
+            "type": "E3",
+            "problem_or_boundary": "R12 History/UseEvent API有而界面未接",
+            "responsibility": "研究使用历史界面",
+            "capability_or_contract_locator": "STD-R12",
+            "followup_and_acceptance": "同对象精确历史/使用事件回读",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-07-S6-04",
+            "type": "D2/E3待分",
+            "problem_or_boundary": "R15同任务补料局部重算及同源恢复；R16/AST008成员顺序快照与还原需独立状态合同",
+            "responsibility": "研究恢复与选集设计/服务",
+            "capability_or_contract_locator": "STD-R15/R16/AST-008",
+            "followup_and_acceptance": "区分补料重算、选集成员/排序快照；分别证同Root恢复",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          },
+          {
+            "id": "WP-G1-07-S6-05",
+            "type": "E2待精确合同",
+            "problem_or_boundary": "AST004 L2定位与引用内容冲突未严格校验",
+            "responsibility": "证据写入/定位核验",
+            "capability_or_contract_locator": "AST-004",
+            "followup_and_acceptance": "已明确引用与locator约束须拒绝或显式标识不匹配",
+            "status": "SPECIFIC_SCOPE_OR_CLASSIFICATION_REQUIRES_TARGETED_CALIBRATION",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      },
+      {
+        "wp": "WP-G7-01",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch02-20261226.json",
+        "source_blob_sha": "794f7260904ef5e5793cdfd88c311fe6e3aa7bed",
+        "original_verdict": "SOURCE_COMPARISON_COMPLETE_10_PROVENANCE_UNRESOLVED",
+        "original_design": "B3 AUTH-02、§11.7.8、DB专业责任；来源与效果分别核验。",
+        "original_engineering": "当前main 141个唯一版本SQL；当前生产账本65，按版本精确34匹配、31仅生产、107仅仓库；十个卡列文件均存在，均无同版本生产账本。",
+        "original_production": "2026-12-26新鲜SELECT，仅迁移version/name。Batch-02四条权限迁移确有账本，24日新增1条。历史两次153表内容还原通过（不比较Owner/GRANT），不能代替迁移来源证明。",
+        "original_remaining": "纠正综合报告旧5份摘要：正式卡10份均无同版本登记，未找到将其5份解除的直接来源审计；没有证据证明其未曾执行，也不补登记/重放/回滚。旧31生产专有与107仓库专有不能推断全是漏迁移；逐对象需要DB Owner权威执行来源。",
+        "primary_capabilities": [],
+        "actual_mapping_scope": [
+          "AUTH-02"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-17",
+          "RC-REVIEW-32.a",
+          "RC-REVIEW-32.b"
+        ],
+        "additional_precise_handoff_units": []
+      },
+      {
+        "wp": "WP-G7-05",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch02-20261226.json",
+        "source_blob_sha": "794f7260904ef5e5793cdfd88c311fe6e3aa7bed",
+        "original_verdict": "CLOUD_CONTROL_WRITE_BOUNDARY_VERIFIED_FULL_RUNTIME_ROLE_AND_DLG_HANDOFF_HOLD",
+        "original_design": "B3 §13.5、§13.6.1、§13.8：读写分离、专用执行身份、子进程权限、阶段责任与回执。",
+        "original_engineering": "CloudControl专用端口claim/hold/readTerminal已替代通用queryRows写production_runs；四条迁移之一独立写角色，SET仅特定成员。readiness仍固定runtime_verified=false/gate NOT_VERIFIED。",
+        "original_production": "Batch-02隔离10/10含幂等、最小写列、越权拒绝与回滚；生产261断言总包含角色真实查询及回滚、153 Run前后不变；本次新鲜SELECT证实production_runs RLS on三策略、app_runtime无表SELECT/UPDATE。无实时真实云Run或Producer/Worker/Gate连接身份验证；后续Batch-06真实局部D00执行不能扩展到同Root各阶段。",
+        "original_remaining": "独立实际运行身份、Gate授权、D00—D05各段真实回执与责任交接仍不完整；保护已实现端口隔离，不重建。",
+        "primary_capabilities": [
+          "DLG-007"
+        ],
+        "actual_mapping_scope": [
+          "S-03"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-16",
+          "RC-REVIEW-19",
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b"
+        ],
+        "additional_precise_handoff_units": []
+      },
+      {
+        "wp": "WP-G7-03",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/wp-final-review-batch02-20261226.json",
+        "source_blob_sha": "794f7260904ef5e5793cdfd88c311fe6e3aa7bed",
+        "original_verdict": "NARROW_STUDIO_ACL_RLS_EVIDENCE_VERIFIED_GLOBAL_AUTH02_REMAINDER_HOLD",
+        "original_design": "B3 §13.5.1 AUTH-02、SEC §12：RLS/Policy/GRANT/可信Actor、函数Owner与search_path/EXECUTE最小权限。",
+        "original_engineering": "本次四迁移源码复核；五Studio表RLS on（FORCE off），Owner/ACTIVE Project策略；五函数四个收敛属主、仅apply_execution_control允许app_runtime。",
+        "original_production": "Batch-02隔离10/10及Studio策略4/4，生产261断言总包。新鲜SELECT确证五函数SECURITY DEFINER、postgres owner、仅apply_execution_control app_execute=true、五项anon/service_role execute=false；五表均RLS on。explore_sessions RLS on但0 policy、app_runtime无SELECT/UPDATE，H-10继续，不能把默认隔离安全拒绝视为正向授权。",
+        "original_remaining": "四个属主独占函数如需重新授权须先完成可信Actor内部绑定；实际生产运行多身份与Explore H-10正负权限、源对象资格各归专业，不以RLS启用推断全库通过。",
+        "primary_capabilities": [],
+        "actual_mapping_scope": [
+          "AUTH-02"
+        ],
+        "existing_issue_or_evidence_refs": [
+          "RC-REVIEW-16",
+          "RC-SHARED-05.a",
+          "RC-SHARED-06"
+        ],
+        "additional_precise_handoff_units": [
+          {
+            "id": "WP-G7-03-S6-01",
+            "type": "HOLD",
+            "problem_or_boundary": "四个历史Owner-only函数重新授权前内部Actor绑定需定点证明；不能以app_runtime已apply替代",
+            "responsibility": "数据库权限设计/函数授权",
+            "capability_or_contract_locator": "WP-G7-03",
+            "followup_and_acceptance": "不扩大当前授权；设计/工程明确Actor绑定后方决定regrant",
+            "status": "PRIOR_WP_EVIDENCE_RETAINED_NOT_NEW_PRODUCT_TEST",
+            "duplicate_rule": "与逐能力根因及其他WP差额交叉归并，相关共享责任不重复派工；候选不计确认缺陷"
+          }
+        ]
+      }
+    ],
+    "next": "阶段6：继续剩余23个唯一WP及补充原件的责任差额反查，并逐308能力（118继承、188新增详细、2保留）比对现有216发现、188责任/证据记录及本轮30差额分句；归并重复、定位实质责任候选。随后核45历史、U07/API义务及既有旅程证据，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
