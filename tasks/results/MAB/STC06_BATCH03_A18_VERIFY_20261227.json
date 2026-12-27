@@ -1,0 +1,139 @@
+{
+  "schema": "mohen.stc06.batch03.a18-verify.v1",
+  "verifiedAt": "2026-12-27T09:41:11.718Z",
+  "head_commit": "5e0f14af1559033c3d76b57f0b43c18a02e56519",
+  "a18_basis": "Batch-03 A18 定点工程依据：WP-G7-04 主核 KNO-001、KNO-019（原准入字段 KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD 保持有效，设计依据已补不解除 HOLD 或产生新代码授权）；WP-G7-06 主核 0 项（共用保障，部署包/敏感零命中/受控部署仍须核）。",
+  "inherited_evidence": [
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_DEPLOY_SOURCE_VERIFY_20261223.json",
+      "sha256": "7e2a0524518c0f456e0a707aa14a204cf01423fb03f8da4fb638fa93d6c70c37"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_STORAGE_INVENTORY_20261223.json",
+      "sha256": "b7bdbd1cd86053a5b7bbe35630b426772bf729a354f5958684ca64de8ddeef74"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_BATCH03_KNO019_HANDOFF_20261223.json",
+      "sha256": "19b28bbacff5b94a136c2dc8c4a96475afe8d8a72e1b5e6a99c29b567b0a02f8"
+    },
+    {
+      "path": "tasks/results/MAB/STC06_ORIGINAL_RESTORE_DRILL_20261223_BATCH03.json",
+      "sha256": "5648ab4f1ee79878b6f7249405d7981adc9441445ebd9cbe019097357a46433f"
+    }
+  ],
+  "fresh_inventory": {
+    "evidence": "tasks/results/MAB/STC06_BATCH03_A18_STORAGE_INVENTORY_20261227.json",
+    "observed_at": "2026-12-27T09:40:48.420Z",
+    "counts": {
+      "private_originals": 101,
+      "by_state_location": {
+        "STORED_VERIFIED:CLOUD_AND_LOCAL_VERIFIED": 9,
+        "PENDING:NO_VERIFIED_BYTES": 6,
+        "STORED_VERIFIED:NO_VERIFIED_BYTES": 2,
+        "STORED_VERIFIED:LOCAL_VERIFIED_ONLY": 81,
+        "STORED_VERIFIED:CLOUD_VERIFIED_ONLY": 3
+      },
+      "storage_objects_listed": 12,
+      "storage_objects_fetched_ok": 12,
+      "local_files": 90,
+      "unregistered_candidates": 0,
+      "published_media_refs": 2,
+      "published_media_missing_asset": 0
+    },
+    "bucket": {
+      "id": "mohen-private-originals",
+      "public": false,
+      "file_size_limit": 10485760,
+      "allowed_mime_types": [
+        "application/pdf",
+        "text/plain",
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "application/octet-stream"
+      ],
+      "versioning_status": "DISABLED",
+      "lifecycle_configuration": null,
+      "lifecycle_configuration_generation": null
+    },
+    "storage_rls": {
+      "policies": 0,
+      "tables": [
+        {
+          "relname": "buckets",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false
+        },
+        {
+          "relname": "objects",
+          "relrowsecurity": true,
+          "relforcerowsecurity": false
+        }
+      ]
+    },
+    "unregistered_candidates": [],
+    "delta_vs_20261223": "private_originals 98→101（+3 条 STORED_VERIFIED，location=CLOUD_VERIFIED_ONLY，72 字节 text/plain，created_at 2026-12-23，非公开媒资引用）；storage 对象 9→12，12/12 GET 200 且字节长度与登记 sha256 一致；其余分类不变（CLOUD_AND_LOCAL 9、LOCAL_ONLY 81、NO_VERIFIED_BYTES 2、PENDING 6）。",
+    "stored_verified_without_verified_bytes": [
+      {
+        "key_ref": "698efd7ebcb5b644",
+        "location": "NO_VERIFIED_BYTES",
+        "byte_size": 362221
+      },
+      {
+        "key_ref": "8243e583f533de78",
+        "location": "NO_VERIFIED_BYTES",
+        "byte_size": 1121
+      }
+    ]
+  },
+  "current_deployment_source_verify": {
+    "evidence": "tasks/results/MAB/STC06_BATCH01_A18_DELTA_DEPLOY_SOURCE_VERIFY_20261227.json",
+    "deployment_id": "dpl_7sarXJXnNF5snC2fpw2iAKn3mP97",
+    "deployment_url": "mohen-agent-2-0-g3sfzj97e-napoles1.vercel.app",
+    "ready_state": "READY",
+    "commit": "5e0f14af1559033c3d76b57f0b43c18a02e56519",
+    "manifest": {
+      "source_commit": "5e0f14af1559033c3d76b57f0b43c18a02e56519",
+      "file_count": 939,
+      "total_bytes": 54388665,
+      "digest": "57108b9a4f6aa3e112cf339a4c264cc415e02572f5efe82c74906e2f35ccf7d3"
+    },
+    "deployment_tree": {
+      "total_files": 1346,
+      "mapping": "src_prefix",
+      "source_file_count": 939,
+      "build_output_count": 407,
+      "missing": [],
+      "extra": [],
+      "missing_count": 0,
+      "extra_count": 0,
+      "sensitive_hits": []
+    },
+    "aliases": {
+      "alias": "mohen-agent-2-0.vercel.app",
+      "bound": true,
+      "rows": [
+        {
+          "alias": "mohen-agent-2-0.vercel.app",
+          "deploymentId": "dpl_7sarXJXnNF5snC2fpw2iAKn3mP97"
+        }
+      ]
+    },
+    "checks": {
+      "ready": true,
+      "commit_matches": true,
+      "source_files_exact": true,
+      "sensitive_zero": true,
+      "alias_bound": true
+    },
+    "verdict": "DEPLOY_SOURCE_VERIFIED"
+  },
+  "limits": [
+    "WP-G7-06-S6-01：两独立服务（D00 authority / gate signer）确切部署 SHA、运行身份与配置仍无法由当前主站部署主体核验（此前记录主 Web token 对两 Vercel 项目 404、账户 token 无部署权）；属外部部署权限阻断，未绕过。",
+    "2 条 STORED_VERIFIED 原件无任何可验证字节（key_ref 698efd7ebcb5b644/8243e583f533de78），当前不可恢复/不可消费，不在已发布公开媒资引用中。",
+    "无第二物理盘：C: 卷副本仅验证字节一致，不宣称物理异盘灾备（未复跑，继承 2026-12-23 实测）。",
+    "KNO-019 完整视觉对象修订/裁切/描绘候选链与 KNO-001 来源覆盖/候选决策回执按 A18 准入保持 HOLD/继承，不产生新代码授权；代理同主绑定、裁切/衍生哈希失败关闭与撤权拒读实现与隔离测试继承。",
+    "本轮未执行生产写入/迁移/Storage 上传删除；恢复演练为 2026-12-23 隔离库与隔离目录证据，本轮未重跑。"
+  ],
+  "a18_delta_code_changes": 0
+}
