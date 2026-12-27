@@ -39212,7 +39212,7 @@
       }
     ]
   },
-  "next": "阶段6：第274项 AST-002（263+10=273/308，详细158，继承115；余35）。GAT登记已按内容绑定既有政策纠正，明确目标消费者与生产状态限制；继续余项、历史45、U07/API及旅程责任交叉核对、实质疑点补证及全文/main回读。",
+  "next": "阶段6：正式母表289项XWK-001（288/308，173详细、115继承，余20）；继续XWK能力交付反查，随后历史45、U07/API及旅程责任终核、实质疑点补证及全文/main回读。",
   "stage6_handoff_capability_GAT": {
     "date": "2026-12-27",
     "source_head": "0fff1effeffb81ad90504233087982a66d144ee0",
@@ -40502,5 +40502,1590 @@
       }
     ],
     "next": "阶段6：第274项 AST-002（263+10=273/308，详细158，继承115；余35）。GAT登记已按内容绑定既有政策纠正，明确目标消费者与生产状态限制；继续余项、历史45、U07/API及旅程责任交叉核对、实质疑点补证及全文/main回读。"
+  },
+  "stage6_handoff_capability_AST": {
+    "date": "2026-12-27",
+    "source_head": "13bbd6c014af733b016da5aef96fce728bfc90bc",
+    "method": "15项详细原件和33个去重源文件Blob核对；当前源实现、设计合同、正式母表/Mapping交付反查，不重复产品试验",
+    "summary": {
+      "batch": 15,
+      "current_detailed": 15,
+      "inherited_report_exact_rows": 0,
+      "cumulative": 288,
+      "cumulative_detailed": 173,
+      "cumulative_inherited": 115,
+      "remaining": 20,
+      "precise_scope_or_calibration": 15
+    },
+    "records": [
+      {
+        "order": 274,
+        "capability_id": "AST-002",
+        "name": "来源锚点资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-002-20261226.json",
+        "source_blob_sha": "cd3e1070ed773a1e72657519df83a626449a4ec7",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "SOURCE_ANCHOR_PRIVATE_ORIGINAL_CREATION_VERIFIED_NARROW_PATH; GENERIC_TYPED_SAVE_DOES_NOT_ENFORCE_LOCATOR_VERSION_AND_RIGHTS_SEMANTICS",
+          "root_cause_type": [
+            "E3_GENERIC_SOURCE_ANCHOR_SAVE_LACKS_TYPE_SPECIFIC_LOCATOR_VERSION_VALIDATION",
+            "E5_SOURCE_ANCHOR_LOCATOR_RIGHTS_AND_REUSE_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Studio上传显示原件/hash/修订/声明未核权，资料抽屉可按13类查询；ProjectNotebook无source_anchor手动类型或原件精确页/图幅选择，不把上传当完整来源定位。",
+          "BE": "private-original-repository L49—69事务写source_anchor锚定原件字节/修订；generic saveRevision接收source_anchor和任意JSON，仅检查引用可解析，不强制该类型精确SourceVersion/locator字段和权利分离；不能把Generic存储证明当完整类型验收。",
+          "DATA": "存在source_anchor真实AssetHead/Revision、私有原件绑定；原件Hash/存储locator不是原件页/版次或当前许可。来源登记另有BOUND记录，禁止重复建锚点或把UNBOUND当G0。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 source_anchor要求L0来源版本、原件页/图幅locator及持有/展示分权。旧7类经现行设计及直接S-03边校准。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-002-S6-01",
+            "type": "E3/E5",
+            "problem": "复用私有原件事务生成的source_anchor和来源登记；通用保存缺类型级SourceVersion/locator及权限分离，原件Hash不是页/图幅来源定位。",
+            "responsibility": "工程 WP-G1-05，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "按KALC §10/16、B3 S-03精确保存来源版本、原件页/图幅或明确未定位及持有/展示权，真实回读/引用/撤权，UNBOUND不能赋G0；不造第二锚点。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-05",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-002→WP-G1-05，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          },
+          {
+            "path": "packages/data-access/src/private-original-repository.mjs",
+            "blob_sha": "432a24b9686345e47e74c521080b1b8aa943cb5f"
+          },
+          {
+            "path": "packages/data-access/src/private-original-source-binding.mjs",
+            "blob_sha": "575eaf8e541623616e9acc1b0d3a5d6dddf56356"
+          },
+          {
+            "path": "packages/data-access/src/private-source-registration-repository.mjs",
+            "blob_sha": "537a42a356d3756d5842aa0bd067f8ddf1b12a9e"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 275,
+        "capability_id": "AST-003",
+        "name": "阅读笔记资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-003-20261226.json",
+        "source_blob_sha": "2745b83f7db68f28b9284edc481487acfeef87ed",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "AUTOMATIC_L1_READING_NOTE_AND_MANUAL_OBSERVATION_REVISIONS_VERIFIED; LEGACY_NOTEBOOK_AND_MANUAL_LOCATOR_METHOD_PROJECTION_INCOMPLETE",
+          "root_cause_type": [
+            "E3_LEGACY_NOTEBOOK_DROPS_SOURCE_REFS_AND_STRUCTURED_L1_PROJECTION",
+            "E3_MANUAL_READING_NOTE_EDITOR_NOT_STRUCTURED_L1_METHOD_LOCATOR",
+            "E5_FULL_READING_NOTE_REVISION_LOCATOR_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "主Studio资料抽屉支持reading_note编辑；旧ProjectNotebook L86—95只发title/text无refs，必被来源guard拒；主Studio L1247—1306/4218—4235绑定BOUND原件/CAS，但编辑只有title/body及原件选择，未呈现精确读取单元、locator、疑字/方法且编辑旧note时未恢复绑定原件。",
+          "BE": "studio-research-read L151—182已按ReadUnit物化reading_note带locator/uncertainty并关联真实源；studio-observation-archive L80—100手动写原件与SourceVersion/hash及Task snapshot，但缺结构化L1 locator/ReadUnit/method。Repository禁止无引用。",
+          "DATA": "Batch06真实reading_note source_refs/依赖、CAS rev1/2、原正文不可变、幂等与无来源400/悬空409；部分revision_check UNVERIFIED，非完整每项精确修订验收。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 reading_note保存L1 read_unit、页/图幅、方法/疑字/识读限制；不改正式L1。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-003-S6-01",
+            "type": "E3/E5",
+            "problem": "现有自动ReadUnit物化阅读笔记及Batch06手动保存CAS真实已证；旧Notebook不送source_refs，主Studio编辑缺ReadUnit定位/疑字/方法且恢复源引用不完整。",
+            "responsibility": "工程 WP-G1-07，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用studio-research-read与observation写入，按KALC §10/16恢复精确ReadUnit@Revision/locator、方法与限制；无源、错版、撤权拒绝；验证手动编辑/重开及CAS，不重复自动笔记。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-07",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-003→WP-G1-07，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 276,
+        "capability_id": "AST-004",
+        "name": "证据笔记资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-004-20261226.json",
+        "source_blob_sha": "d1a01238d14db62e701810e7c0b61596738e0519",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "EVIDENCE_NOTE_KIND_AND_BOUND_ORIGINAL_WRITE_PATH_PRESENT; L2_QUOTE_LOCATOR_VOICE_CONFLICT_FIELDS_NOT_ENFORCED",
+          "root_cause_type": [
+            "E3_EVIDENCE_NOTE_TYPE_SPECIFIC_L2_FIELD_AND_SOURCE_LOCATOR_GAP",
+            "E5_EVIDENCE_NOTE_EXACT_SOURCE_AND_CONFLICT_LIVE_JOURNEY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "主Studio支持evidence_note，只有标题/正文/BOUND原件；旧Notebook无refs；无原句定位/声音/矛盾结构化字段。",
+          "BE": "buildObservationWriteRequest与reading_note共用schema/title/body/original/hash，无L2特定字段，Repository observation要求来源可解析但未强制L2原句/定位/反证。",
+          "DATA": "通用资产及引用真实存在；生产Batch06明确reading_note写证，不外推evidence_note专属L2回执；单测构造evidence_note不代替生产。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 evidence_note须保存L2原句/定位/声音/转引/反证；未过Gate不得事实化。旧7类经S-03直接边及具体合同校准。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-004-S6-01",
+            "type": "E3/E5",
+            "problem": "主Studio证据笔记只有标题正文/原件选择，旧Notebook无refs，通用observation未强制L2原句位置、自述/转引、反证；Batch06 reading_note不证明evidence_note。",
+            "responsibility": "工程 WP-G1-07，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "现有AssetRevision/源引用内精确原句、位置、说话者/转引、反证、版本权利及撤权，保存回读，不把候选变正式L2。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-07",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-004→WP-G1-07，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 277,
+        "capability_id": "AST-005",
+        "name": "时空候选资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-005-20261226.json",
+        "source_blob_sha": "a273bf994d0e496d5d7eebd563ee419553dd34e2",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "SPACETIME_CANDIDATE_KIND_EXISTS_BUT_TYPED_PERIOD_LOCATION_PRECISION_PAYLOAD_AND_EDITOR_NOT_CONNECTED",
+          "root_cause_type": [
+            "E3_SPACETIME_ASSET_TYPED_PAYLOAD_AND_USER_AUTHORING_NOT_CONNECTED",
+            "E5_SPACETIME_CANDIDATE_LIVE_SAVE_READ_GATE_SEPARATION_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "旧Notebook仅类型、title/text；主Studio AssetShelf可浏览，观察编辑仅reading_note/evidence_note，无时空资产结构化编辑。",
+          "BE": "Repository hypothesis必须来源，但通用payload未强制period/place/precision/alternative；research-read投影期待period_original/place_original等，旧Notebook不提交。",
+          "DATA": "既有资产/源依赖/CAS；Batch07当时L3 project_candidates=0，D03/G3 PASS不等于本候选已保存。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 spacetime_candidate要求原纪年、精度、地名与替代定位、推断边界；地图几何非事实。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-005-S6-01",
+            "type": "E3/E5",
+            "problem": "时空候选通用文本payload未强制原纪年、地点、精度与替代/证据；缺类型化用户编辑。D03/G3其他对象正证不覆盖该资产。",
+            "responsibility": "工程 WP-G1-09，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "原纪年/时空精度、地名替代解释、证据与推断边界，类型级校验、真实保存/恢复/撤权，候选不晋级事实，不新建地图真源。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-09",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-005→WP-G1-09，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 278,
+        "capability_id": "AST-006",
+        "name": "关系假设资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-006-20261226.json",
+        "source_blob_sha": "6386431ac3ae219a7aa7630504de09182959df15",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "RELATION_HYPOTHESIS_KIND_EXISTS_BUT_SUBJECT_PREDICATE_OBJECT_TIME_COUNTEREVIDENCE_EDITOR_NOT_CONNECTED",
+          "root_cause_type": [
+            "E3_RELATION_HYPOTHESIS_TYPED_AUTHORING_AND_PAYLOAD_ENFORCEMENT_GAP",
+            "E5_RELATION_HYPOTHESIS_SAVE_AND_GATE_SEPARATION_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "旧Notebook类型+title/text，主Studio只浏览此类型；无主客/谓词/方向/时间/证据反证编辑。",
+          "BE": "Repository hypothesis只检查通用source_refs，payload任意JSON；research-read期待subject/predicate/object，旧Notebook不提交字段及source_refs。",
+          "DATA": "既有资产/引用/CAS但Batch07 L3候选0；D03/G3其他对象PASS不能证明本项。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 relation_hypothesis须主客/谓词方向、时间、证据和反证；未G3不得事实化。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-006-S6-01",
+            "type": "E3/E5",
+            "problem": "关系假设通用JSON未验证主客/谓词/方向/时效/支持反证，旧Notebook不送对应结构。",
+            "responsibility": "工程 WP-G1-09，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用现有hypothesis类型，精确主客/谓词方向、时间、证据/反证与Revision，候选非事实，验收保存回读及失效负例。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-09",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-006→WP-G1-09，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 279,
+        "capability_id": "AST-007",
+        "name": "人文洞察资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-007-20261226.json",
+        "source_blob_sha": "c61e5b85c16a198cb715eec366fdad66b52104e2",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HUMANISTIC_INSIGHT_EDITORIAL_KIND_EXISTS_BUT_COMPARISON_PRESENT_LINK_AND_COMPETING_INTERPRETATION_NOT_STRUCTURED",
+          "root_cause_type": [
+            "E3_HUMANISTIC_INSIGHT_TYPED_AUTHORING_AND_PAYLOAD_ENFORCEMENT_GAP",
+            "E5_LIVE_HUMANISTIC_INSIGHT_SAVE_AND_G4_SEPARATION_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "旧Notebook只title/text；主Studio可浏览此类，观察编辑仅两种note；无比较、当下连接、竞争解释字段。",
+          "BE": "Repository映射editorial，空源不触发evidenceBearing guard（不得误报来源必填错误）；generic payload未强制类型字段；research-read读取present_connection/comparison_basis等。",
+          "DATA": "资产通用语义保留；Batch07 L4项目候选0，D04/G4其他对象独立资格不外推。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 humanistic_insight保留L4比较口径、当下连接、竞争解释；编辑选择非G4。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-007-S6-01",
+            "type": "E3/E5",
+            "problem": "人文洞察editorial通用资产未完整支持比较口径/当下连接/竞争解释字段；其空源允许不应误报权限缺陷。",
+            "responsibility": "工程 WP-G1-09，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用editorial及合法L4引用、显式比较口径/当下联系/竞争解释与未知证据，版本保存/回读/拒绝把编辑选择当G4。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-09",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-007→WP-G1-09，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 280,
+        "capability_id": "AST-008",
+        "name": "研究集合资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-008-20261226.json",
+        "source_blob_sha": "6d0c20c82555577020355506098ee88a09c0cf38",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "RESEARCH_COLLECTION_REAL_ARCHIVE_WITH_SOURCE_DEPENDENCY_AND_TASK_SNAPSHOT_VERIFIED; GENERAL_MEMBER_INDEX_SELECTION_ORDER_AND_RESTORE_INCOMPLETE",
+          "root_cause_type": [
+            "E3_COLLECTION_GENERAL_MEMBER_INDEX_VERSION_SELECTION_ORDER_RESTORE_NOT_COMPLETE",
+            "E5_COLLECTION_CROSS_L_REUSE_AND_INVALIDATION_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "主Studio L1307—1343/4347—4365真实用户主动归档，选一原件或前10 BOUND原件、最多当前观察修订；无一般多成员跨L对象选择/排序/精确成员版本编辑恢复；旧Notebook仅title/text。",
+          "BE": "buildResearchCollectionWriteRequest L109—139透传原件/source refs、dependency refs及Task快照；Repository解析refs但未强制集合成员非空/完整有序索引，editorial空源允许；普通资产保存不是完整集合合同。",
+          "DATA": "Batch06生产200 research_collection revision、origin_task_id/snapshot一致、2源1依赖，非法Task ID 400；真实既有存储保留，不重建集合真源。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 S-03及§11.5.2、KALC §10/§16定义13类资产、认识类别、字段/生命周期、来源/权利、精确修订。共用Repository L5—6/30—38/270—335具备受保护的13类注册、十种私有资产保存、CAS/幂等、来源解析、禁止三类canonical通用写；不会因资产保存自动产生正式知识/G资格。 research_collection为跨L引用索引，版本化、逐项验权、不复制/批量晋级子项。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-008-S6-01",
+            "type": "E3/E5",
+            "problem": "主Studio已主动归档research_collection，Batch06存真实2源1依赖；缺一般跨L精确成员索引、有序选择/编辑恢复及逐项验权。",
+            "responsibility": "工程 WP-G1-07，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用已有归档和AssetRevision，成员typed refs/精确版/顺序、源和Task快照，回读与逐成员权利/资格失效；不复制、批量晋级成员。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-07",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-008→WP-G1-07，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          },
+          {
+            "path": "apps/web/lib/studio-research-read.ts",
+            "blob_sha": "e1fa8bdf23076e275fff129212e2561fb200581c"
+          },
+          {
+            "path": "tests/data-production/studio-asset-repository.integration.mjs",
+            "blob_sha": "fd498932e875287ae28e8eee99625bde33ff6301"
+          },
+          {
+            "path": "tests/unit/stc06-batch06-observation-archive.test.ts",
+            "blob_sha": "0674de99038d9ec92879f4798f6b3b3a622575ab"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+            "blob_sha": "082c72f32a684e2bdfbee3b0eb55615547f6682d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+            "blob_sha": "e6455bc1a99ca6b24b6f3cdf761b3b2140ad9568"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-S-03-20261225.json",
+            "blob_sha": "51454536df8dee4bcbe1dc46a63a57e432e73764"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+            "blob_sha": "226b915c9329a66500b023123dc4caa41438f922"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 281,
+        "capability_id": "AST-010",
+        "name": "媒体选择资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-010-20261226.json",
+        "source_blob_sha": "862f1ee1b5e86dc1550fd6c71d185860498d1445",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "MEDIA_SELECTION_HOLD_CORRECT_BUT_NO_CANONICAL_ACTION_RIGHTS_BINDING",
+          "root_cause_type": [
+            "E3_MEDIA_SELECTION_CANONICAL_UI_AND_ACTION_RIGHTS_CHAIN_NOT_CONNECTED",
+            "E5_MEDIA_REVISION_POSITIVE_ASSIGNMENT_EXPIRY_WITHDRAWAL_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "StudioWorkbench L2432明确媒资选择HOLD、注册候选不等于选择，用户尚无合格选择/替换持久化回执。",
+          "BE": "精确作品media-selection POST直接返回503；Repository L275拒绝generic media_selection写，防第二真源。正确保护不能替代选择链。",
+          "DATA": "public.assets原候选账本及Studio类型在；缺精确WorkRevision×asset×动作许可/期限的可回读受控选择封套。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "KALC §10/§16/§19明确媒资动作权、期限、署名与原账本引用；S-03 AssetTypeShelf及作品关联保留独立权限。不缺设计。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-010-S6-01",
+            "type": "E3/E5",
+            "problem": "media-selection Route正确503 HOLD，通用Repository拒绝canonical写；缺合法媒资选择/替换与精确WorkRevision和逐动作权利链；不解除门。",
+            "responsibility": "工程 WP-G1-10，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用原媒资对象/权利账本与精确WorkRevision；有合法样本才验收选取/替换/回执、期限/撤权/错版阻断，合法未受影响分面不误撤；禁止第二正文/store。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-10",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-010→WP-G1-10，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "apps/web/app/api/studio/works/[id]/media-selection/route.ts",
+            "blob_sha": "089e35df72526e89f3212539570cade242a31073"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 282,
+        "capability_id": "AST-012",
+        "name": "引用快照资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-012-20261226.json",
+        "source_blob_sha": "07cf2c62688bcd04ea981b55ced2cdf6200e2663",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CITATION_SNAPSHOT_DESIGN_AND_MAPPING_RECONFIRMED_GENERIC_SAVE_NOT_TYPED_FREEZE",
+          "root_cause_type": [
+            "E2_CITATION_SNAPSHOT_TYPED_LOCATOR_VERSION_QUALIFICATION_CONTRACT_NOT_ENFORCED",
+            "E3_NO_USER_FREEZE_COMPARE_AND_REVALIDATE_SNAPSHOT_PATH",
+            "E5_CITATION_SNAPSHOT_LIVE_REUSE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "资产抽屉13类只读筛选，Studio作品有导演来源/研究hash；没有专用逐条精确引用快照的冻结、对照及再次消费提示。",
+          "BE": "Repository允许citation_snapshot通用任意JSON保存，仅校验可解析refs，editorial不强制来源；不等于类型字段、资格和定位冻结。",
+          "DATA": "asset_heads/revisions可承载；WorkRevision和DirectorPlan已存研究hash与facts，但非可复用的citation_snapshot精确成员/locator/当前资格决定。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "KALC §10/§16/§19规定citation_snapshot历史保存精确来源、版本、locator，消费重新验资格；S-03直接边确立，旧第7类证据缺口已有当前可回读设计。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-012-S6-01",
+            "type": "E2/E3/E5",
+            "problem": "citation_snapshot通用保存任意JSON/editorial空源，不等于精确引用快照。缺冻结、对照、重核入口。",
+            "responsibility": "工程 WP-G1-08，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "按KALC §10/16/19冻结精确源对象/版本/locator及可回查权利资格，消费逐次重验及拒绝旧缓存；禁止另造快照正文。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-08",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-012→WP-G1-08，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "apps/web/lib/studio-director.ts",
+            "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+          },
+          {
+            "path": "apps/web/lib/publication.ts",
+            "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 283,
+        "capability_id": "AST-009",
+        "name": "导演方案资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-009-20261226.json",
+        "source_blob_sha": "3b7a597ffa3a67f3634ce55fb3edeb31f47887a4",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DIRECTOR_AB_H3_REAL_RECEIPTS_EXIST_BUT_CANONICAL_ASSET_REVISION_HISTORY_AND_SELECTION_PROVENANCE_INCOMPLETE",
+          "root_cause_type": [
+            "E3_CANONICAL_DIRECTOR_PLAN_ASSET_ENVELOPE_AND_HISTORY_NOT_CONNECTED",
+            "E3_DIRECTOR_SELECTION_REASON_VERSIONED_TRACE_INCOMPLETE",
+            "E5_SAME_NEW_PROJECT_U0_U4_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Studio真实方案A/B和采纳、四面板已接通；13类资产抽屉只读，未见精确导演修订链/采纳理由的资产封套界面。",
+          "BE": "director-plans POST要求Owner Project及Delegation、研究快照，拒绝未绑定；studio-director L112 INSERT、L215 UPDATE同plan，generic save拒绝canonical类型；不重复建立DirectorPlan正文。",
+          "DATA": "public.director_plans已有计划及snapshot hash与facts，缺作为Studio asset引用的精确不可变版本/选择历史，不把旧plan_id自动等于Revision。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "S-04及KALC §16/19明确DirectorPlan H1/H2/H3、选择、节拍、来源快照及不可变封套，保留public.director_plans正文。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-009-S6-01",
+            "type": "E3/E5",
+            "problem": "真实导演方案选择/四面板及public.director_plans正文已在；通用保存禁止canonical写，缺精确不可变导演封套、选择理由及来源引用/历史。",
+            "responsibility": "工程 WP-G1-02，S-04直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用原导演方案正文真源，版本/来源/选择及替代和WorkRevision引用、历史可回读，禁止旧plan_id/快照冒最新修订；同Project链验收。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-02",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-009→WP-G1-02，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json",
+            "blob_sha": "3a0fcf467a4a0e630e7fa2745561968fbc1270d0"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "apps/web/lib/studio-director.ts",
+            "blob_sha": "b623b11d27b9b04c885f4053d019ad3cc8893843"
+          },
+          {
+            "path": "apps/web/app/api/studio/director-plans/route.ts",
+            "blob_sha": "45582f76de5b97a16d11161023d1c3ce7a9fcbb5"
+          },
+          {
+            "path": "apps/web/app/api/studio/director-plans/[id]/select/route.ts",
+            "blob_sha": "a3e239b041c51a6e2092355c9b728da6484f4293"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 284,
+        "capability_id": "AST-011",
+        "name": "作品修订资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-011-20261226.json",
+        "source_blob_sha": "c749687ef4eb145ad555235b6ef08ff0544c253b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "WORK_REVISION_HISTORY_RESTORE_PRODUCTION_VERIFIED_CANONICAL_ASSET_ENVELOPE_NOT_CLOSED",
+          "root_cause_type": [
+            "E3_WORK_REVISION_CANONICAL_STUDIO_ASSET_ENVELOPE_AND_REFERENCE_TRACE_INCOMPLETE",
+            "E5_SAME_NEW_U0_U4_AND_PUBLICATION_ELIGIBILITY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-04"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Studio L1374—1564及3791—3826真实history/read/compare/restore已有，旧未接入说法已过时；13类资产抽屉未建立与作品精确修订的封套关联。",
+          "BE": "GET/POST revisions及fork现行精确Owner、CAS/历史版本；generic save拒绝work_revision，未见自动绑定到Studio AssetRevision封套的调用。",
+          "DATA": "publication.work_revisions真实正文、历史版本保持；研究资产独立；所核链未见精确来源/权利封套与Studio资产用途回执，不创建第二正文。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "S-04/KALC §16/19分别规定publication.work_revisions唯一正文，Studio封套引用、CAS、历史恢复和资格独立。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-011-S6-01",
+            "type": "E3/E5",
+            "problem": "真实作品history/compare/restore/CAS和正文可用，不重建；缺Studio资产精确WorkRevision封套关联与引用报告。",
+            "responsibility": "工程 WP-G1-08，S-04直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "复用现有唯一正文和版本接口，精确绑定合法Studio封套/对象版本/来源权利，恢复/历史/CAS以及投稿与公开资格分别验收。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-08",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-011→WP-G1-08，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "apps/web/lib/publication.ts",
+            "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+          },
+          {
+            "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+            "blob_sha": "b46dd617f21d4af9ba22445b750313af14176693"
+          },
+          {
+            "path": "apps/web/app/api/studio/works/[id]/fork/route.ts",
+            "blob_sha": "0d8692266e6cf2f9b10c25f23cd62973b6b67c72"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 285,
+        "capability_id": "AST-015",
+        "name": "研究资产与作品修订分离",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-015-20261226.json",
+        "source_blob_sha": "51f3c225be1e5107d66e1240a344e83851997652",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "RESEARCH_AND_WORK_TRUTH_SEPARATED_BUT_CROSS_OBJECT_IMPACT_AND_LIFECYCLE_NOT_CLOSED",
+          "root_cause_type": [
+            "E3_RESEARCH_WORK_REVISION_DEPENDENCY_AND_USER_IMPACT_PROJECTION_INCOMPLETE",
+            "E1_EXACT_REVISION_INVALIDATION_SHARED_WITH_EXP031_GAT010",
+            "E5_WITHDRAW_RESEARCH_PRESERVATION_AND_CONSUMER_BLOCK_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": [
+            "S-04"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Studio研究资产抽屉与作品版本对比/恢复分开已有；未见跨对象影响清单/精确研究资产到作品引用与撤回反馈。",
+          "BE": "两个正文真源分别保存，generic拒绝重复canonical写；GAT-010撤销服务既有，旧Web正确HOLD，不能推导跨对象传播完成。",
+          "DATA": "asset_heads/revisions与publication.work_revisions分别存在；继承GAT-010/EXP-031的旧未精确Revision依赖根因，不另立同一整改。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "S-03直接、S-04相邻，KALC §7/16/19五谓词独立，研究保存不等于作品公开、撤权精确影响而不删除无关资料。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-015-S6-01",
+            "type": "E1/E3/E5",
+            "problem": "研究资产与作品正文已分真源；跨对象依赖缺精确版本及用户影响投影，与GAT-010/EXP-031共因，不能重复立项。",
+            "responsibility": "工程 WP-G1-08，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "以现有引用/依赖精确版本，显示受影响作品，逐对象阻断/回执，撤回作品不删研究且合法不受影响资产保留。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-08",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-015→WP-G1-08，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "apps/web/lib/publication.ts",
+            "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R16-20261226.json",
+            "blob_sha": "ad0b75ebcb77580ddd48bf87f2871317eb598053"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 286,
+        "capability_id": "AST-001",
+        "name": "研究委托资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-001-20261226.json",
+        "source_blob_sha": "449cec5f0947bdd07397bfc73871db951727addd",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "U0_BRIEF_ASSET_REAL_PERSISTENT_RECEIPT_VERIFIED_GENERIC_BRIEF_EDIT_NOT_TASK_CONTRACT",
+          "root_cause_type": [
+            "E3_GENERIC_BRIEF_EDIT_AND_U0_TASK_VERSION_LINK_NOT_UNIFIED",
+            "E5_CROSS_ENTRY_BRIEF_VERSION_REFERENCE_AND_LIFECYCLE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Studio真实U0展示Brief版本；ProjectNotebook通用title/text编辑独立，未保证结构化v2必填字段、原委托快照及新修订确认。",
+          "BE": "research-tasks Route绑定Task/Project/Brief同一谱系；generic saveRevision对research_brief只查JSON/权限/CAS、不执行v2结构校验或绑定实际Task确认，不得混同。",
+          "DATA": "已有稳定Brief与U0 Receipt，通用AssetRevision可独立保存且origin_task_snapshot未保证服务端任务真源（STD-R15）；不把普通笔记当正式委托。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "S-03 AssetTypeShelf、KALC §16 research_brief问题/背景时空/用途预算与精确不可变身份；U0专业确认独立，设计完整。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-001-S6-01",
+            "type": "E3/E5",
+            "problem": "真实U0结构化Brief与Task已有，旧Notebook通用research_brief未统一结构v2校验/正式任务确认与精确版本，不等于正式委托。",
+            "responsibility": "工程 WP-G1-03，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "区分普通提纲与正式Brief，原U0确认/版本关联及Task真源保留；新修订仅经有权确认并回读Task/Receipt，取消/恢复与跨入口验证。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-03",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-001→WP-G1-03，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+            "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R15-20261226.json",
+            "blob_sha": "f56c5b3b581754c2f26137be245d09ce187983e7"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/route.ts",
+            "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 287,
+        "capability_id": "AST-013",
+        "name": "同意反馈资产",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-013-20261226.json",
+        "source_blob_sha": "d841ca6636de87f7dad6fa1416f762c8485e5af3",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CONSENTED_FEEDBACK_BASIC_OPT_IN_WITHDRAWAL_EXISTS_FULL_SCOPE_AND_REVIEWER_WORKFLOW_NOT_CLOSED",
+          "root_cause_type": [
+            "E3_CONSENT_PURPOSE_SNAPSHOT_AND_USER_CONTRIBUTION_UI_INCOMPLETE",
+            "E3_REVIEWER_OBJECT_SCOPED_REVIEW_AND_WITHDRAWAL_PROPAGATION_INCOMPLETE",
+            "E5_REAL_CONSENT_LIFECYCLE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Studio/Notebook无用户明确同意范围/撤回的实际交互；资产抽屉可只读筛选，不等于主动参与。",
+          "BE": "saveRevision L280基础consent与可撤回守卫、withdrawFeedback不可变tombstone/历史redaction存在；未执行B3完整范围/Reviewer/P08传播。",
+          "DATA": "consented_feedback独立编辑资产，RESTRICTED/UNASSESSED，withdraw denied；不新建L7/Consent表，不推断普通行为可用为史实。"
+        },
+        "design_reconciliation": {
+          "status": "BASE_COMPLETE_EXTENSION_REVIEW_HOLD",
+          "conclusion": "KALC §16明确主动同意、撤回，不从浏览生成事实；B3 KNO-008进一步明确Owner Project、同意快照/Reviewer范围/P08，第二轮合同独立Reviewer未准出，保持该设计门。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-013-S6-01",
+            "type": "设计门保留＋E3候选/E5",
+            "problem": "KALC基础主动同意、撤回已定义；KNO-008二轮独立复核未准出，用户主动参与/同意范围及Reviewer/P08完整链未接，不把未准入扩展强派工程。",
+            "responsibility": "A18 WP-G4-04对应设计准入及KNO-008独立复核；未准入不施工；授权后原专业整改。",
+            "acceptance": "A18先核现行B3 KNO-008二轮设计条件、KALC §16及独立评审，后续仅授权范围复用consented_feedback及精确同意快照/用途/撤回、受控Reviewer和P08影响；无主动同意禁止从行为建事实。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-013→WP-G4-04，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/withdraw/route.ts",
+            "blob_sha": "710523328c0b907aa0dab9c11c9b59a785b35f56"
+          },
+          {
+            "path": "tests/e2e/mab-m5-feedback-consent.spec.ts",
+            "blob_sha": "e93ce1718a4228ad23a935eb3a1e9383d1fffb0d"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 288,
+        "capability_id": "AST-014",
+        "name": "资产版本与复用",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-AST-014-20261226.json",
+        "source_blob_sha": "7dc81cb6c0f80c4bec7bb7b68ff71718961e456c",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "REVISION_CAS_AND_PRIVATE_BROWSE_EXIST_CROSS_PROJECT_REUSE_RECEIPT_NOT_CONNECTED",
+          "root_cause_type": [
+            "E3_ASSET_HISTORY_AND_USE_EVENT_PRODUCT_PROJECTION_INCOMPLETE",
+            "E3_CROSS_PROJECT_EXACT_REVISION_REUSE_AUTHORIZED_LINK_AND_RECEIPT_NOT_CONNECTED",
+            "E5_KAD5_TWO_TOPIC_AUTHORIZED_REUSE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "S-03"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Notebook当前/上一版可读；Studio抽屉browse/references有，未调用history/use_events，跨项目合法检索和精确授权复用未接通。",
+          "BE": "repository listAssetRevisions/assetReferenceReport/assetConsumptionDecision/recordUseEvent已实现；assets GET提供history/ref/events，POST仅save及withdraw，无实际消费/复用Route。",
+          "DATA": "asset_heads/revisions/use_events与asset_links已有真源；Owner RLS，未建立目标Project绑定的授权跨题链与use_event因果回执。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "KALC §11/16/19明确不可变修订/授权引用/逐动作消费、KAD5 A→B复用真实知识增长、目标Project权限；S-03直接。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "AST-014-S6-01",
+            "type": "E3/E5",
+            "problem": "Repository已有版本、reference/consumption decision、recordUseEvent；GET可history/use_events，Studio产品未完整接入，跨Project合法精确引用/用途回执不足。",
+            "responsibility": "工程 WP-G1-07，S-03直接责任；KALC/B3原合同，保留同源与跨WP依赖。",
+            "acceptance": "以既有历史、UseEvent、Owner/目标Project权限和逐动作权利复用精确版本；证明KAD5两主题真实合法A→B复用，拒绝跨Owner/用途越权，不复制真源。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-07",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1 AST-014→WP-G1-07，不同于旧根因原件中的共享WP候选。"
+        },
+        "source_blobs": [
+          {
+            "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+            "blob_sha": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+          },
+          {
+            "path": "packages/data-access/src/studio-asset-repository.mjs",
+            "blob_sha": "ec464536f9118be43b3c1786d81f9817c31bb823"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/assets/route.ts",
+            "blob_sha": "b8885f36625b08a4f968a611ea70361de62497cc"
+          },
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID再核"
+          },
+          {
+            "path": "apps/web/app/studio/desk/ProjectNotebook.tsx",
+            "blob_sha": "b3c4b3b30293cf81ecb64b5ec0c8d98ca9538e04"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-STD-R16-20261226.json",
+            "blob_sha": "ad0b75ebcb77580ddd48bf87f2871317eb598053"
+          },
+          {
+            "path": "apps/web/lib/studio-observation-archive.ts",
+            "blob_sha": "a7b3fd466b474c1f6ec6c71494eb802c854509c1"
+          }
+        ],
+        "verification_limits": [
+          "当前源代码/合同/既有生产回执回读；未重跑真实用户/浏览器/HTTP/生产。",
+          "实际验证限制及原准入/HOLD不变，已证局部结果不重复建设，未准入不得施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_CURRENT_PRIMARY_WP; PRODUCT_STATE_UNCHANGED"
+      }
+    ],
+    "next": "阶段6：正式母表289项XWK-001（288/308，173详细、115继承，余20）；继续XWK能力交付反查，随后历史45、U07/API及旅程责任终核、实质疑点补证及全文/main回读。"
   }
 }
