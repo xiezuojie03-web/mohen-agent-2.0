@@ -1,0 +1,212 @@
+{
+  "schema": "mohen.stc06.batch19.watch-bidirectional-personal-prod-verify.v1",
+  "verifiedAt": "2026-12-27T13:26:35.864Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/api/explore/sessions/:id、/api/personal/saves、/watch、/explore 页面与静态 chunk）并读数据库计数；不调用 POST/PATCH/DELETE，不创建会话，不写个人数据。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy",
+        "url": "mohen-agent-2-0-osx89e2h0-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "4504369ed61bb63f4bc8c9fdc406a9d5dc98c688"
+      }
+    },
+    {
+      "name": "匿名 GET /api/explore/sessions/<uuid> 与 /api/personal/saves → 401",
+      "pass": true,
+      "detail": {
+        "session": 401,
+        "saves": 401
+      }
+    },
+    {
+      "name": "QA GET /api/explore/sessions/<不存在 uuid> → 4xx（不返回伪造/他人会话）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "QA GET /api/explore/sessions/<本人既有会话> → 200 且响应不含 owner_user_id（只读元数据）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "ok",
+          "session",
+          "origin_verification"
+        ]
+      }
+    },
+    {
+      "name": "QA GET 异主既有会话 → 403（Owner-only 读取隔离保持）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "QA /explore?from=watch&session_id=… 200 且客户端包含既有 WATCH 来源核验面板与 /return 返回按钮文案（WAT-012/XWK-008）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 12,
+        "missing": []
+      }
+    },
+    {
+      "name": "QA /watch 200 且客户端包含既有 WATCH→EXP 发起按钮与 C-05 三按钮禁用/DEFER 说明（WAT-012 + WAT-014/015/016/018/XWK-009）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 13,
+        "missing": []
+      }
+    },
+    {
+      "name": "QA GET /api/personal/saves → 200 且条数与数据库真源一致（只读，不新增收藏）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "ok",
+          "saves"
+        ],
+        "db": 15
+      }
+    },
+    {
+      "name": "匿名 GET /api/works/published 200 no-store，合格公开作品 >=1 且带精确 work_id+revision_id",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 1,
+        "cacheControl": "no-store"
+      }
+    },
+    {
+      "name": "全程只读：explore_sessions / watch_sessions / personal.* / works / pointers / world_projections / G5 visual_stage / projects & research_tasks 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "exploreSessions": 3,
+          "watchSessions": 13,
+          "saves": 15,
+          "collections": 8,
+          "actionNotes": 9,
+          "copies": 0,
+          "writeReceipts": 178,
+          "personalDataGrants": 0,
+          "resumeItems": 0,
+          "works": 22,
+          "publishedPointers": 7,
+          "worldProjections": 21,
+          "g5VisualStage": 0,
+          "studioAndResearch": {
+            "public.research_tasks": 78,
+            "studio.projects": 45
+          }
+        },
+        "after": {
+          "exploreSessions": 3,
+          "watchSessions": 13,
+          "saves": 15,
+          "collections": 8,
+          "actionNotes": 9,
+          "copies": 0,
+          "writeReceipts": 178,
+          "personalDataGrants": 0,
+          "resumeItems": 0,
+          "works": 22,
+          "publishedPointers": 7,
+          "worldProjections": 21,
+          "g5VisualStage": 0,
+          "studioAndResearch": {
+            "public.research_tasks": 78,
+            "studio.projects": 45
+          }
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "exploreSessions": 3,
+        "watchSessions": 13,
+        "saves": 15,
+        "collections": 8,
+        "actionNotes": 9,
+        "copies": 0,
+        "writeReceipts": 178,
+        "personalDataGrants": 0,
+        "resumeItems": 0,
+        "works": 22,
+        "publishedPointers": 7,
+        "worldProjections": 21,
+        "g5VisualStage": 0,
+        "studioAndResearch": {
+          "public.research_tasks": 78,
+          "studio.projects": 45
+        }
+      },
+      "after": {
+        "exploreSessions": 3,
+        "watchSessions": 13,
+        "saves": 15,
+        "collections": 8,
+        "actionNotes": 9,
+        "copies": 0,
+        "writeReceipts": 178,
+        "personalDataGrants": 0,
+        "resumeItems": 0,
+        "works": 22,
+        "publishedPointers": 7,
+        "worldProjections": 21,
+        "g5VisualStage": 0,
+        "studioAndResearch": {
+          "public.research_tasks": 78,
+          "studio.projects": 45
+        }
+      }
+    },
+    "explorePage": {
+      "status": 200,
+      "scriptSrc": 12,
+      "flightChunks": 12,
+      "scanned": 12
+    },
+    "watchPage": {
+      "status": 200,
+      "scriptSrc": 13,
+      "flightChunks": 13,
+      "scanned": 13
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-19 A18 核差结论：8 项均无新增 B 线代码差额，本批 0 新代码、未部署新版本（沿用 Batch-17 代码提交 4504369ed61b 的部署 dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy）。WAT-012/XWK-008（WATCH→EXP 显式交接、来源快照 origin_snapshot 白名单、/return 精确修订/章节重核）由 2026-12-24 旧 Batch-19 提交 dca9f2bb1827ccbc13ad91998e24ed3dd0c53472 落地并生产 16/16 核验（证据 STC06_BATCH19_PROD_VERIFY_20261224.json），本轮以既有 29 项定向测试与本次只读回归继承；WAT-013 第 7 类不增项；WAT-014/015/016/018 为 C-05 DEFER/HOLD 且生产 0 写（saves/collections/action_notes/write_receipts 计数前后一致）；XWK-009 仅适配器要求（personal-behavior-contract.ts 全部 watchEndpoint NOT_CONNECTED）。未调用 POST/PATCH/DELETE（未重跑旧 Batch-19 的创建/归档/越界负例写入探针），未新增 API/Schema/Migration/RLS/GRANT，未调用 Provider。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_BovNyn3Hs6K76RvPg99GEq3Vrrcy",
+    "url": "mohen-agent-2-0-osx89e2h0-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "4504369ed61bb63f4bc8c9fdc406a9d5dc98c688"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T13:27:15.874Z"
+}
