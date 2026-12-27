@@ -14,7 +14,8 @@ const privateJson = (body: unknown, status = 200) =>
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   // REV-G1-04-01 / B3 §13.6.1：事件时间线含私有 payload，按对象 Owner 放行且响应 private, no-store。
   const denied = await guardRoute(params, "public.research_tasks", true);
-  if (denied) return denied;
+  // RC-SHARED-04：守卫拒绝分支（匿名/异主/越权）同样属于私有数据响应，必须 private, no-store。
+  if (denied) { denied.headers.set("cache-control", "private, no-store"); return denied; }
   const { id } = await params;
   const session = await getSession();
   if (!session) return privateJson({ ok: false, reason: "login_required" }, 401);

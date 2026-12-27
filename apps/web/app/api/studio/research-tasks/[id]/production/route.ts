@@ -7,6 +7,7 @@ import { createPrivateOriginalRepository, getNodePgPool, queryRows } from "@mohe
 import type { ProductionOriginal, ProductionEndStage, StageResume } from "../../../../../../lib/studio-production";
 import { createPrivateSourceRegistrationRepository } from "../../../../../../../../packages/data-access/src/private-source-registration-repository.mjs";
 import { getSession } from "../../../../../../lib/session";
+import { computeDlg008ResumeStage, projectDlg008FailureNavigation, type Dlg008ProductionReadback } from "../../../../../../lib/studio-dlg008-recovery";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,13 +20,6 @@ const stageNumber=(stage:string)=>Number(stage.slice(1));
 // 每个阶段都只推进一个阶段：D00 接收一次，之后每个 D0n 都由该阶段自己的独立
 // 授权签发一次性阶段令牌。跨两个阶段的派发需要第二枚本 run 从未被签发的令牌，
 // 所以这里不做承诺、也不接受。
-const NEXT_STAGE_OF:Record<string,{stage:string;gate:string;objectType:string}>={
-  D01:{stage:"D00",gate:"G0",objectType:"source_version"},
-  D02:{stage:"D01",gate:"G1",objectType:"read_unit"},
-  D03:{stage:"D02",gate:"G2",objectType:"material_evidence"},
-  D04:{stage:"D03",gate:"G3",objectType:"claim_revision"},
-  D05:{stage:"D04",gate:"G4",objectType:"finding"},
-};
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
   if (!session) {
@@ -218,9 +212,15 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     for (const row of rows as Array<{ stage?: unknown }>)
       if (typeof row.stage === "string") qualifiedStages.add(row.stage);
   } catch { /* fail closed */ }
-  // 下一阶段 = 前置门仍为 CURRENT 已合格的第一个阶段；没有则本 run 已走到 D05。
-  const resumeFromStage = Object.keys(NEXT_STAGE_OF)
-    .find((stage) => !qualifiedStages.has(NEXT_STAGE_OF[stage].stage)) ?? null;
-  return NextResponse.json({ ok: true, production, resume_d01_eligible: qualifiedStages.has("D00"),
-    resume_from_stage: resumeFromStage, d00_authorization: d00Authorization });
+  // DLG-008：精确下一阶段 = D01—D05 中前置阶段已取得当前独立资格、本阶段尚未取得的第一段。
+  // 旧实现取的是「前置门不是 CURRENT 的第一段」，会给出比真实下一阶段高一阶段的错误建议。
+  const resumeFromStage = computeDlg008ResumeStage(qualifiedStages);
+  const failureNavigation = projectDlg008FailureNavigation({
+    production: (production ?? null) as Dlg008ProductionReadback | null,
+    qualifiedStages,
+    d00AuthorizationStatus: d00Authorization ? String(d00Authorization.status ?? "") : null,
+  });
+  return NextResponse.json({ ok: true, production, resume_d01_eligible: resumeFromStage === "D01",
+    resume_from_stage: resumeFromStage, failure_navigation: failureNavigation,
+    d00_authorization: d00Authorization });
 }

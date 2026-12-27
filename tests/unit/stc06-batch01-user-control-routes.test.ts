@@ -37,11 +37,18 @@ describe("WP-G1-04 暂停/停止入口", () => {
     expect(m.guardRoute).toHaveBeenCalledTimes(2);
   });
 
-  it("守卫拒绝时直接返回，不调用服务、不写任何状态", async () => {
+  it("守卫拒绝时直接返回私有缓存头，不调用服务、不写任何状态", async () => {
     m.guardRoute.mockResolvedValueOnce(new Response(JSON.stringify({ ok: false, reason: "forbidden" }), { status: 403 }));
     const res = await pauseRoute(post(), { params });
     expect(res.status).toBe(403);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
     expect(m.pauseResearchTask).not.toHaveBeenCalled();
+    const deniedStop = new Response(JSON.stringify({ ok: false, reason: "forbidden" }), { status: 403 });
+    m.guardRoute.mockResolvedValueOnce(deniedStop);
+    const resStop = await stopRoute(post(), { params });
+    expect(resStop.status).toBe(403);
+    expect(resStop.headers.get("cache-control")).toBe("private, no-store");
+    expect(m.stopResearchTask).not.toHaveBeenCalled();
   });
 
   it("pause 以可信主体调用并返回 private, no-store", async () => {

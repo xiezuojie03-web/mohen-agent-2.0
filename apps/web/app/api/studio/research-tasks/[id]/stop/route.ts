@@ -13,7 +13,7 @@ const privateJson = (body: unknown, status = 200) =>
 // WP-G1-04：保留 Task/Brief/Checkpoint/Event/Receipt 历史；STOP 后同一任务永久拒绝 resume。
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const denied = await guardRoute(params, "public.research_tasks", true);
-  if (denied) return denied;
+  if (denied) { denied.headers.set("cache-control", "private, no-store"); return denied; }
   const { id } = await params;
   const session = await getSession();
   if (!session) return privateJson({ ok: false, reason: "login_required" }, 401);

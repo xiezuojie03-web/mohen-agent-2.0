@@ -132,6 +132,27 @@ describe("STC-06 Batch-01 最小 Owner 边界", () => {
     expect(m.getTaskEvents).not.toHaveBeenCalled();
   });
 
+  it("events 守卫拒绝（异主 403）响应同样带 private, no-store，不泄露私有事件", async () => {
+    m.guardRoute.mockResolvedValueOnce(new Response(JSON.stringify({ ok: false, reason: "forbidden" }), {
+      status: 403, headers: { "content-type": "application/json" },
+    }));
+    const res = await events(get() as never, { params });
+    expect(res.status).toBe(403);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(m.getTaskStatus).not.toHaveBeenCalled();
+    expect(m.getTaskEvents).not.toHaveBeenCalled();
+  });
+
+  it("resume 守卫拒绝（异主 403）响应同样带 private, no-store，且不触发恢复", async () => {
+    m.guardRoute.mockResolvedValueOnce(new Response(JSON.stringify({ ok: false, reason: "forbidden" }), {
+      status: 403, headers: { "content-type": "application/json" },
+    }));
+    const res = await resume(post({}), { params });
+    expect(res.status).toBe(403);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    expect(m.resumeResearchTask).not.toHaveBeenCalled();
+  });
+
   it("beat-order 以可信主体调用 reorderBeats；forbidden 映射 403 且不报告修订", async () => {
     m.reorderBeats.mockResolvedValue({ revisionId: "", revisionNo: 0, conflict: false, forbidden: true });
     const res = await beatOrder(post({ expected_revision_no: 1, order: [0] }), { params });

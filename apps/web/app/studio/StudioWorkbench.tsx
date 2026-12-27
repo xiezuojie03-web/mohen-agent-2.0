@@ -28,6 +28,11 @@ import {
   type StudioBoundOriginal,
 } from "../../lib/studio-observation-archive";
 import { notifyWorkfaceContextChange, registerWorkfaceAdapterIfAbsent } from "../lib/mohen/adapter-contract";
+import {
+  DLG008_STAGE_RESPONSIBILITY,
+  type Dlg008FailureNavigation,
+  type Dlg008Stage,
+} from "../../lib/studio-dlg008-recovery";
 import { subscribeLiveTaskState } from "../lib/mohen/live-task-store";
 import { subscribeHostTaskSync } from "../lib/mohen/host-task-sync";
 import type { TypedRefV1 } from "../lib/mohen/types";
@@ -176,14 +181,6 @@ const RESEARCH_EVENT_LABELS: Record<string, string> = {
   production_d00_authorization_unavailable: "D00 执行授权不可用",
   production_authority_start_failed: "D00 执行权威启动失败",
 };
-const PRODUCTION_STAGE_RESPONSIBILITY: Record<string, string> = {
-  D00: "D00 原件接收（来源版本 / G0）",
-  D01: "D01 来源读取（G1）",
-  D02: "D02 材料证据（G2）",
-  D03: "D03 关系与主张（G3）",
-  D04: "D04 发现与判断（G4）",
-  D05: "D05 知识资格与发布准备（G5 独立签发）",
-};
 function researchEventDetail(payload: unknown): string {
   let value = payload;
   if (typeof value === "string") {
@@ -204,11 +201,24 @@ function researchEventDetail(payload: unknown): string {
   return bits.length ? ` · ${bits.join(" · ")}` : "";
 }
 /** DLG-008：把真实生产失败投影到责任阶段、门与补正边界，不伪造 PASS。 */
-function productionFailureNote(production: StudioProductionReadback | null): string | null {
+function productionFailureNote(
+  production: StudioProductionReadback | null,
+  navigation: Dlg008FailureNavigation | null = null,
+): string | null {
   if (!production || production.status === "RUNNING" || production.status === "PASS") return null;
+  if (navigation) {
+    const reason = navigation.reason_code ?? "原因未持久核实";
+    const verification = navigation.verification_error ? `（${navigation.verification_error}）` : "";
+    const remediation = navigation.remediation.resumable
+      ? navigation.remediation.action
+      : `${navigation.remediation.action}${navigation.remediation.blocked_reason ? `（${navigation.remediation.blocked_reason}）` : ""}`;
+    return `失败责任节点：${navigation.responsibility}（${navigation.gate} / ${navigation.disposition}）。` +
+      `原因：${reason}${verification}。缺失依赖：${navigation.missing_dependency} ` +
+      `补正动作：${remediation} 重新核验条件：${navigation.recheck_conditions}`;
+  }
   const stage = production.terminal?.stage ?? production.current_stage ?? null;
   if (!stage) return null;
-  const owner = PRODUCTION_STAGE_RESPONSIBILITY[stage] ?? `阶段 ${stage}`;
+  const owner = DLG008_STAGE_RESPONSIBILITY[stage as Dlg008Stage] ?? `阶段 ${stage}`;
   const gate = production.terminal?.gate_code ?? "独立资格未确认";
   const reason = production.terminal?.reason_code ?? "原因未持久核实";
   const verification = production.terminal?.verification_error ? `（${production.terminal.verification_error}）` : "";
@@ -632,6 +642,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       let restored:{taskId:string;status:"done"|"hold";prompt:string;decision:AgentDecision|null;materialsPending:boolean;userState?:ResearchUserControlState;briefSnapshot?:NormalizedResearchBrief|null;u0Receipt?:U0ReceiptView|null;gapProjection?:StructuredGapView[]|null}|null=null;
       let priorProduction:StudioProductionReadback|null=null;
       let priorD00Authorization:StudioD00AuthorizationReadback|null=null;
+      let priorFailureNavigation:Dlg008FailureNavigation|null=null;
       if (task) {
         const statusResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
         const statusBody=await statusResponse.json() as {ok?:boolean;user_state?:string|null;task?:{
@@ -665,9 +676,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             ? (checkpoint.gapProjection as {gaps:StructuredGapView[]}).gaps : null};
         const prodResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/production`,{cache:"no-store"});
         if (prodResponse.ok) {
-          const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null;d00_authorization?:StudioD00AuthorizationReadback|null};
+          const p=await prodResponse.json() as {ok?:boolean;production?:StudioProductionReadback|null;d00_authorization?:StudioD00AuthorizationReadback|null;failure_navigation?:Dlg008FailureNavigation|null};
           if(p.ok&&p.production)priorProduction=p.production;
           if(p.ok&&p.d00_authorization)priorD00Authorization=p.d00_authorization;
+          if(p.ok&&p.failure_navigation)priorFailureNavigation=p.failure_navigation;
         }
       }
       if (!startNewConversation()) return;
@@ -807,6 +819,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setProduction(priorProduction);
         setD00Authorization(priorD00Authorization);
         setResumeD01Eligible(false);
+        setFailureNavigation(priorFailureNavigation);
         pollProduction(restored.taskId);
         setResumeNotice("已从受授权的持久任务恢复；材料按当前资格重新核验，未自动启动或重发任何模型请求。");
       } else {
@@ -914,6 +927,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [resumeD01Eligible, setResumeD01Eligible] = useState(false);
   // 下一阶段只有在其前置门确为 CURRENT 时才由服务端给出；缺省即不可续跑。
   const [resumeFromStage, setResumeFromStage] = useState<string | null>(null);
+  // DLG-008：服务端按真实终态与当前独立资格投影的责任阶段/缺失依赖/补正动作；不由前端猜测。
+  const [failureNavigation, setFailureNavigation] = useState<Dlg008FailureNavigation | null>(null);
   const [currentResearch, setCurrentResearch] = useState<{ taskId: string; status: "done" | "hold"; materialsPending?: boolean; userState?: ResearchUserControlState } | null>(null);
   // WP-G1-04：真实 ResearchEvent 时间线（只读取服务端事件，不用五节点摘要冒充历史）。
   const [researchEvents, setResearchEvents] = useState<Array<{ id: string; stage: string; event: string; payload?: unknown; created_at: string }>>([]);
@@ -1583,6 +1598,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setProduction(null);
     setD00Authorization(null);
     setResumeD01Eligible(false);
+    setFailureNavigation(null);
     setProductionError(null);
     // WP-G1-03：提交前不再本地写“已确认”；U0 只由服务端持久化回执派生（响应带 u0_receipt 才置 confirmedDraftKey）。
     setBusy(true);
@@ -1812,21 +1828,25 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             d00_authorization?: StudioD00AuthorizationReadback | null;
             resume_d01_eligible?: boolean;
             resume_from_stage?: string | null;
+            failure_navigation?: Dlg008FailureNavigation | null;
           };
           if (body.d00_authorization !== undefined) setD00Authorization(body.d00_authorization);
           if (!response.ok || !body.ok || !body.production) {
             stopProductionPoll();
             setProduction({ status: "UNKNOWN", current_stage: null });
+            setFailureNavigation(null);
             setProductionError("暂时无法复核真实生产状态；不能将其记作成功，请在任务记录中核查回执。");
             return;
           }
           setProduction(body.production);
           setResumeD01Eligible(body.resume_d01_eligible === true);
           setResumeFromStage(typeof body.resume_from_stage === "string" ? body.resume_from_stage : null);
+          setFailureNavigation(body.failure_navigation ?? null);
           if (body.production.status !== "RUNNING") stopProductionPoll();
         } catch {
           stopProductionPoll();
           setProduction({ status: "UNKNOWN", current_stage: null });
+          setFailureNavigation(null);
           setProductionError("生产状态读取失败，结果尚未核实；已保存的研究记录不会因此丢失。");
         }
       })();
@@ -1925,6 +1945,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         return;
       }
       setProduction({ status: "RUNNING", current_stage: null });
+      setFailureNavigation(null);
       pollProduction(taskId);
     } catch {
       // A lost POST response is ambiguous: do not automatically retry a possibly
@@ -2341,6 +2362,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setProduction(null);
     setD00Authorization(null);
     setResumeD01Eligible(false);
+    setFailureNavigation(null);
     setMediaCandidates(null);
     creationRequests.current.clear();
     return true;
@@ -3339,8 +3361,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                 : production.status === "PASS"
                   ? `本次已执行工序结束（${production.terminal?.stage ?? production.current_stage ?? "未确认阶段"}）；不代表D00—D05或整部作品准出。`
                   : `本次受控生产${production.status === "HOLD" ? "暂停" : "未通过"}（${production.terminal?.stage ?? production.current_stage ?? "阶段未确认"} / ${production.terminal?.gate_code ?? "独立资格未确认"}）${production.terminal?.reason_code ? "：" + production.terminal.reason_code : "；具体原因未持久核实"}${production.terminal?.verification_error ? "（" + production.terminal.verification_error + "）" : ""}。未取得独立知识资格，不得作为合格材料使用。`}
-              {productionFailureNote(production) && (
-                <p className="studio__drawer-note">{productionFailureNote(production)}</p>
+              {productionFailureNote(production, failureNavigation) && (
+                <p className="studio__drawer-note">{productionFailureNote(production, failureNavigation)}</p>
               )}
             </div>
           )}
