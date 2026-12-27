@@ -3158,3 +3158,12 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 阶段6累计252/308=147当前详细原件+105继承历史报告/叙述；MOH-010属于105项继承覆盖，不是剩余56项未审计项。纠正此前§10.6.387把MOH-010误列为新Stage6任务的指针。
 - 下一唯一执行项恢复MOH-011（order254）。WP-G4-04主责已按当前308母表与WP终核纠偏，不再依赖历史Stage2窄范围文件。
 - 本次仅校准计数与断点，不改变MOH-010既有根因/证据/责任，不修改产品或启动施工。
+## A16阶段6｜MOH-011建议与用户确认交付反查（2026-12-27）
+
+- 起始main HEAD：3329605a9c197afc86e222fa30dbc6e1add5107e。
+- MOH-011根因证据Blob：b2e75848566548232c6fc2dbf9bf348c2753b33c；308母表Blob：8cefd90a6887f200b9843c3c4352923ade8ab54b；308×40交叉表Blob：5a7d02d5dea74ee4b10a004204ab57c2743cdfe9；B3 V1.73 Blob：a26e9eb907580c9a52a76c218a410aeec38a49ba；AGENT_CONTRACT Blob：55acae846b894bedd1337c51e7bf698f04bb3610；API_TOOL_CONTRACT Blob：275da5be7b21dd9a5b6d95efdc9ee92b2a49658f。
+- 当前main代码Blob：MohenHost 7703b9b3bb1be876c5893d10bb15d1bdf53833ab；Host Context 1e2c63c077afd696c0e83ddf566be2450e13d4fa；LiveTaskStore 86f33c57da92145fa778c8e575a94edf1e34c817；DemoMohenAdapter 6daa1dfb98761c15721b5d10ba6fc3bbf8242787；DemoSession 0730af876ba2d6e7d666694ca06daa2433444b1a；Proposal types bd7d17e7fa853dbd29bd402d7fea7bf2034930a3。
+- 结论：DemoMohenAdapter从fixture生成Proposal并只写sessionStorage；Live Host的TaskConfirmation是用户主动ResearchTask提交预览，确认后创建M5 Task，不是Agent Proposal。Live无Proposal/Decision持久化、accept/reject、Action dispatch API；服务端没有确认后Action scope/rights/revision/version/idempotency校验与独立ExecutionReceipt。E1/E3/E4成立，E5未验证。
+- 设计完整：B3/AGENT_CONTRACT/Experience/API合同已定义Proposal、ExperienceAction、显式决策、服务端授权与Receipt。主责WP-G4-04已由当前308母表与WP终核确认；M5-02/G-05为直接Mapping依赖，G-04为Host上下文。
+- 交付状态：REVIEWED_WITH_CONFIRMED_E1_E3_E4_GAPS_AND_E5_NOT_VERIFIED; PRIMARY_WP_G4_04_CONFIRMED；能力反查累计253/308，详细原件148、继承105，剩余55；下一项MOH-012。
+- 本轮未运行真实浏览器/CI/生产Action；未修改代码、API、Schema、Migration、RLS/GRANT、数据、权限、Runtime、Provider或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
