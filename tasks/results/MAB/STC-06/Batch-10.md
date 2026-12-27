@@ -2,7 +2,7 @@
 
 STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01、02 的身份及权限证据。既定产品决策直接继承。
 
-**依赖与并行**　本人界面与04偏好合同可先做，真实Grant依赖01/02。
+**本卡依赖**　本人界面与04偏好合同可先做，真实Grant依赖01/02。
 
 **主责能力（11）**　GL-015 MOH-005 PER-001 PER-002 PER-003 PER-017 PER-018 PER-019 PER-020 PER-021 PER-024
 
@@ -12,12 +12,16 @@ STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01�
 
 ## 本卡施工速查
 
+**动工边界**　原 A 线设计范围 MOH-005。原保留、继承或补证范围 PER-001 PER-019 PER-020。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。
+
+**已有札记不重建**　先查同一札记相同内容保存、并发修改、跨主读取、软删重开四条路径。口径为无变更不增版、有变更仅增一版、旧版冲突保留草稿、异主不可见。授权范围依 SECURITY §12.2.1，不能用登录替代受托资格。
+
 先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
 
 | 工作包 | 核差动作与预期结果 | 设计与明细 |
 |---|---|---|
-| [WP-G6-01](#wp-g6-01-scope) · 个人授权 | 本人按精确范围授权后验证允许动作，再撤回重放验证拒绝。无合法受托方不造正例，留授权版本与对象范围。 | [现行边界及逐项验法](#wp-g6-01-delta) |
-| [WP-G6-02](#wp-g6-02-scope) · 偏好 | 本人改偏好或札记后刷新读回，异主不得读取。核关联来源失效后的展示，留前后状态与受影响入口。 | [现行边界及逐项验法](#wp-g6-02-delta) |
+| [WP-G6-01](#wp-g6-01-scope) · 个人授权 | 本人按精确范围授权后验证允许动作，再撤回重放验证拒绝。无合法受托方不造正例，留授权版本与对象范围。 | [权限 §12.2.1](../../../../specs/SECURITY_ACCESS_CONTRACT.md) · [逐项验法](#wp-g6-01-delta) |
+| [WP-G6-02](#wp-g6-02-scope) · 偏好 | 本人改偏好或札记后刷新读回，异主不得读取。核关联来源失效后的展示，留前后状态与受影响入口。 | [伙伴 §9](../../../../specs/AGENT_CONTRACT.md) · [个人 §9](../../../../tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Personal%20Space/PersonalSpace个人兴趣脉络与继续体验技术规范_V1.1.md) · [逐项验法](#wp-g6-02-delta) |
 
 ## WP-G6-01 · REV-G6-01-01 至 06
 
@@ -110,19 +114,19 @@ STC-04，Host 只消费偏好。00 后可先核界面，真实 Grant 依赖 01�
 
 - **RC-REVIEW-27.b**（原E2；配合WP-G6-05）：PersonalSpaceWorkbench默认overview、未读取region/journey查询，已有深链href不恢复目标旅程；验法：合法精确journey/region从深链接进入正确对象，错/不可用对象明确降级；不得重建Journey服务或把href当实际返回。
 - **P-01-FR1**（原ALIAS；配合WP-G6-05）：Personal深链接未恢复对应Journey【仅同一实施子句引用RC-REVIEW-27.b→WP-G6-02，保留独立验收】；验法：恢复精确journey/region；不是href存在即通过。
-- **MOH-005-S6-02**（原E_LIVE_PROACTIVE_HINT_AND_PROMPT_TYPE_CONSUMERS_NOT_CONNECTED；配合WP-G4-04/WP-G4-06）：E_LIVE_PROACTIVE_HINT_AND_PROMPT_TYPE_CONSUMERS_NOT_CONNECTED【仅同一实施子句引用G04-FINAL-03.b→WP-G4-04，保留独立验收】；验法：Connect Live proactive hint generation/delivery to qualifying evidence/events and gate only mutable prompt types using account preference plus current workface override. Disabled proactive hints must not block user-initiated dialogue/tasks. Mandatory task/approval/security/governance notifications remain independent and deliverable.。
-- **WP-G6-02-S6-IND-05**（原E3）：PD03偏好已持久，音频静音/Live主动提示实际消费者未接，不能重复建偏好库；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **MOH-005-S6-01**（原E_AUDIO_OUTPUT_CONSUMER_NOT_CONNECTED；配合WP-G4-04）：E_AUDIO_OUTPUT_CONSUMER_NOT_CONNECTED；验法：Inventory actual Live audio output surfaces. Where an output exists, audio_muted=true suppresses that output and false restores it; if none exists, the UI must not imply an active audio effect. Muting must not suppress visual hints or mandatory notifications.。
+- **MOH-005-S6-02**（原E_LIVE_PROACTIVE_HINT_AND_PROMPT_TYPE_CONSUMERS_NOT_CONNECTED；配合WP-G4-04/WP-G4-06） · 验法：有合格证据或事件才触发 Live 主动提示。可关闭类型按账号偏好和当前面覆盖值过滤，关闭后仍可主动对话、发起任务，任务、审批、安全及治理必达消息不受影响。
+- **WP-G6-02-S6-IND-05**（原E3）：PD03偏好已持久，音频静音/Live主动提示实际消费者未接，不能重复建偏好库；验法：本人改静音及主动提示偏好后重新打开，对同一合法触发分别核音频和提示消费者。静音不取消文字提示，关主动提示不丢任务回执。只复用现有偏好。
+- **MOH-005-S6-01**（原E_AUDIO_OUTPUT_CONSUMER_NOT_CONNECTED；配合WP-G4-04） · 验法：逐个核真实音频消费者。audio_muted=true 抑制音频，false 恢复。无音频输出不得提示已产生音效，静音不关闭视觉提示或必达通知。
 - **MOH-005-S6-03**（原E_IDENTITY_CHANGE_INVALIDATION_RISK_NOT_BROWSER_CONFIRMED；配合WP-G7-02）：E_IDENTITY_CHANGE_INVALIDATION_RISK_NOT_BROWSER_CONFIRMED；验法：On verified Principal identity change, invalidate prior Host account preference and temporary override before rendering the new identity; reload from server-derived session Principal. Test A→B→A without full reload; never trust a client-supplied principal id.。
-- **MOH-005-S6-04**（原E5_CROSS_DEVICE_AND_FULL_LIVE_CONSUMER_VERIFICATION；配合WP-G7-02）：E5_CROSS_DEVICE_AND_FULL_LIVE_CONSUMER_VERIFICATION；验法：Test same-account two-device read-after-write, concurrent stale-version 409/reload recovery, restore to new version, QA/PEER isolation, A→B→A preference invalidation, Live mutable prompt filtering and mandatory notification independence.。
+- **MOH-005-S6-04**（原E5_CROSS_DEVICE_AND_FULL_LIVE_CONSUMER_VERIFICATION；配合WP-G7-02） · 验法：同账号双设备写后读，旧版本并发409后重载，再恢复为新版。测 QA/PEER 隔离、A→B→A 缓存失效、可关提示过滤与必达通知独立。
 - **P-01-FR2**（原E2）：Personal Live概览九面板与R4六块不符；验法：恢复六块及一致导航/测试；若改变体验则依据D1正式决策，不由工程自选。
 - **P-01-FR3.a**（原E5候选）：独立PersonalProfile与五区真实旅程不全；验法：逐已准入个人对象/查询/恢复/错误与已保存偏好真实回执；不以账户摘要代替Profile或扩未批准区；A17 E5范围保留：独立Profile与五区实际体验未完整验，已有身份/资料及局部Personal真实证据继承，具体缺UI按当前设计定点。
-- **WP-G6-02-S6-IND-02**（原E5）：已加载札记可展开超过五条，但API全账户分页完整性未证，旧五条硬限制已纠正；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **WP-G6-02-S6-IND-03**（原E5）：已有札记CRUD/CAS与单札记软删除；真实认证冲突、重放、跨主和刷新验证未齐；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **WP-G6-02-S6-SUP-01**（原E2）：札记无变化PATCH仍递增row_version及updated_at，违反Batch10不变保存不增版约束；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **WP-G6-02-S6-SUP-02**（原D3候选）：标签目录文案已读与不存在read状态、未呈现assignment语义混淆；先明确模型，不擅建已读字段；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工；A17 E1/E3标签Assignment语义已明；无已读D需求：Tag与Assignment分别有明确生命周期，未定义已读；修正已读错误文案、呈现真实关联，不建立Tag read字段；现行A17 §11.6.5/独立候选裁定；现有权威不重复 / A17确认Tag/Assignment已定义，无已读设计需求，修正错误文案及关联E1/E3。
-- **WP-G6-02-S6-IND-06**（原HOLD）：PER019仅第7类追溯，不派多对象关系任务；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **WP-G6-02-S6-IND-07**（原HOLD）：PER020仅第7类追溯，不将目标引用等同证据内容阅读；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G6-02-S6-IND-02**（原E5）：已加载札记可展开超过五条，但API全账户分页完整性未证，旧五条硬限制已纠正；验法：准备超过一页且超过五条的本人札记，逐页汇总 ID 与有权集合比对，不重不漏；混入异主记录不得出现。已加载列表展开不能代替跨页取证。
+- **WP-G6-02-S6-IND-03**（原E5）：已有札记CRUD/CAS与单札记软删除；真实认证冲突、重放、跨主和刷新验证未齐；验法：同一札记两端读 v，A 修改后 B 以 v 保存须冲突且保留草稿。同键重试不重复增版，异主拒写，软删重开不再出现。
+- **WP-G6-02-S6-SUP-01**（原E2）：札记无变化PATCH仍递增row_version及updated_at，违反Batch10不变保存不增版约束；验法：以当前版本提交相同有效内容，前后比较 row_version、updated_at 均不变。再改一个实际字段只增一版，旧版本仍按 CAS 拒绝。
+- **WP-G6-02-S6-SUP-02**（原D3候选）：标签目录文案已读与不存在read状态、未呈现assignment语义混淆；先明确模型，不擅建已读字段；验法：标签目录只展示标签及实际分配关系。对同一标签核已关联、未关联、解绑后刷新三态，不把查看目录写成已读，不新增已读字段。
+- **WP-G6-02-S6-IND-06**（原HOLD）：PER019仅第7类追溯，不派多对象关系任务；验法：PER-019 只登记范围保留，关联入口可见不证明已有多对象关系。无单独准入不写关联、不计通过。
+- **WP-G6-02-S6-IND-07**（原HOLD）：PER020仅第7类追溯，不将目标引用等同证据内容阅读；验法：PER-020 只核已授权引用的目标与边界。能跳转不证明已获原文阅读权，禁止据此拉取正文或新增能力。
 
 </details>
 

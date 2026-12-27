@@ -2,7 +2,7 @@
 
 STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证时不得改历史数据。正文读取供 09、16 复用。STD-C06 只作权利依赖，函数权限由 02 核证。
 
-**依赖与并行**　依赖07方案、06权利与02函数权限。编辑与历史回归可独立。
+**本卡依赖**　依赖07方案、06权利与02函数权限。编辑与历史回归可独立。
 
 **主责能力（23）**　AST-010 AST-011 AST-012 AST-015 STD-009 STD-C05 STD-C06 STD-C07 STD-C08 STD-C09 STD-C10 STD-C11 STD-C12 STD-C13 STD-C14 STD-D01 STD-D02 STD-D03 STD-D04 STD-D05 STD-D06 STD-D08 XWK-020
 
@@ -14,12 +14,16 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 ## 本卡施工速查
 
+**动工边界**　原 A 线设计范围 STD-D06 STD-C09 STD-D08。原保留、继承或补证范围 STD-C11 STD-009 AST-012。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。
+
+**版本读路径按 API §13.1 核差**　列表与面板已经有 GET，仅补差额。单修订 GET 与同路径 POST 分测。保存、回退、投稿均记录实际版本，不用最新草稿代替已提交版；U4 成功后向09交 work、revision、submission 与冻结快照引用。
+
 先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
 
 | 工作包 | 核差动作与预期结果 | 设计与明细 |
 |---|---|---|
-| [WP-G1-08](#wp-g1-08-scope) · 正文 | 核旁白编辑、预览、版本差异及 CAS，旧版本拒写。保存 U3 后重开，预检并以选定版 U4 投稿，留冻结快照供09核对。 | [现行边界及逐项验法](#wp-g1-08-delta) |
-| [WP-G1-10](#wp-g1-10-scope) · 选材 | 合法资产绑定具体 Beat 和 Revision，撤权后重试不得选入或交付。留权利和预检结果，候选登记不能当真实媒体。 | [现行边界及逐项验法](#wp-g1-10-delta) |
+| [WP-G1-08](#wp-g1-08-scope) · 正文 | 核旁白编辑、预览、版本差异及 CAS，旧版本拒写。按 API §13.1 分测列表、单版和面板。保存 U3 后重开，预检并以选定版 U4 投稿，留冻结快照供09核对。 | [资产 §22](../../../../specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md) · [API §13、13.1](../../../../specs/API_TOOL_CONTRACT.md) · [逐项验法](#wp-g1-08-delta) |
+| [WP-G1-10](#wp-g1-10-scope) · 选材 | 合法资产绑定具体 Beat 和 Revision，撤权后重试不得选入或交付。留权利和预检结果，候选登记不能当真实媒体。 | [资产 §22](../../../../specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md) · [API §13](../../../../specs/API_TOOL_CONTRACT.md) · [逐项验法](#wp-g1-10-delta) |
 
 ## WP-G1-08
 
@@ -103,7 +107,7 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 - **C-04-FR1.a**（原HOLD）：STD-D07 A线设计与授权限制，非STD-D06同一问题；验法：仍按原A线授权及正式合同，不以D06状态补齐开启D07。
 - **RC-REVIEW-20**（原E3）：WATCH/Admin若消费Studio封套正文而非Publication唯一正文，精确关联/分工错误；验法：同精确formal_revision_id读取唯一正文，缺绑定/错版失败关闭；不合并发布状态候选。
 - **AST-011-S6-01**（原E3/E5）：E3/E5；验法：复用现有唯一正文和版本接口，精确绑定合法Studio封套/对象版本/来源权利，恢复/历史/CAS以及投稿与公开资格分别验收。
-- **WP-G1-08-S6-IND-03**（原POS）：Revision history GET已具Owner守门并读取唯一Publication正文，旧缺GET作废；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G1-08-S6-IND-03**（原POS）：Revision history GET已具Owner守门并读取唯一Publication正文，旧缺GET作废；验法：本人读取历史清单并逐版比对 Publication 正文，异主拒读。该结果只覆盖 history GET；API-044 单版 GET 另验，禁止重复建历史路由。
 - **S04-F02.a**（原E2候选）：restore/rewrite服务自身actor校验与入口guard分别核；验法：源服务逐请求Owner/精确对象和版本独立负例；不推越权，确认服务级具体差额后工程整改；A17 E2静态候选（服务/调用方各守门）：ownerOnly=false不能证明真实泄露，源服务Actor参数及明确所有调用方需校验；以现行逐对象授权而不是角色标签定点整改。
 - **STD-C10-S6-01**（原E3/D3候选）：E3/D3候选；验法：同proposal/target精确版本，采纳/拒绝结果、合法Fork与状态回读，按既有合同记录；无批准不增表或派新WP；A17 E3明确accept/reject/CAS；D3候选具体暂缓/理由：精确WorkRevision上用户采纳/拒绝与实际结果映射归E；暂缓、调整、理由是否适用需不混同一般Agent建议流程；不另建版本真源；现行W2b2 §12.7 / H1H2H3 §5 / KALC §22 / API §13 / 阶段判断、导演/媒体、精确版本/预检/投稿/续研按新合同；旧实际媒体/专业门未解除。
 - **S04-F03.a**（原E2）：保存/restore可缺expected_revision_no，破坏外部CAS约束；验法：严格版本参数、旧版409、并发仅一胜、保留用户草稿。
@@ -118,14 +122,14 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-SHARED-09→WP-G5-05；RC-SHARED-05.a→WP-G7-02；A-01-finding-4→WP-G1G2-02；A-02-finding-4.a→WP-G1G2-02；RC-REVIEW-19→WP-G1-03；KNO-011-S6-01→WP-G1-07。
 
-**历史45范围指针**（撤回/父项/候选不重复派工）：
-- MH-A06-E1-001 PARENT_NO_DUPLICATE：API043 GET存在、044 GET缺、X01 panel GET存在各自承接；父级不再派工；验收：三个子项分别核验并关闭；父级不重复计数；源RC-REVIEW-20.
-- MH-A06-E1-002 E1_CONFIRMED：当前精确Revision Route仍仅POST（已回读）；仅依已准入GET精确只读义务整改，无权错版拒绝；验收：GET按指定Work/Revision只读返回；Owner/跨用户/私有修订/资格负测通过；POST原行为不回归；源API-044.
-- MH-A06-E1-003 RECLASSIFIED_E2_E3_E5：X01 GET存在，不再建Route；实际以revision_no解析并Owner过滤，返回revision_id/panel/value，缺合同所指provenance/qualifications等须逐API确认；不推泄漏；验收：仅在API-X01设计仍有效并达到施工级准入后实现；验证精确修订、panel、权限、资格和撤权；源API-X01.
-- MH-A06-E2-002 E2_TRACKING_AND_E5：043 GET存在，CSV状态待定点修正及真实响应/资格，不能把整个接口标PASS；验收：CSV source evidence、implementation_status与当前源码一致；GET正反授权、资格、资源归属、运行验证通过；源API-043.
-- MH-A13-D3-001 D3_ENVELOPE_MIRROR：KALC唯一Publication正文与Studio封套已明；审批封套与精确正文边界/触发/失败/状态与消费投影逐字段差额收敛，不能改造第二正文；验收：明确唯一正文真源、review envelope、同步触发、补偿、版本校验、读路径和撤权行为；源RC-REVIEW-20/WP-G1-02-S6-02/RC-SHARED-09.
-- MH-A13-E2-001 WITHDRAWN_UNCONDITIONAL_E2_D3_CANDIDATE：§10.6.362明确撤回“两Schema物理status同步”主张；指针是发布真源，修订不可变。保留独立发布生命周期消费投影候选，Studio投稿/决定回读缺口与正文读取分别；验收：当前生产指针与两Schema状态重新核验；发布、撤回、重发和失败补偿后各状态一致；源RC-SHARED-11/RC-REVIEW-20.
-- MH-A13-E2-002 E2_E3_READ_PATH：同正文、封套的字段和消费条件原已定位，不推今日双写或实际泄露；精确读取资格与版本绑定分别责任；验收：对同一revision逐字段比较权威正文与辅助字段；证明WATCH正文只来自唯一真源，辅助字段不形成第二正文真源；源RC-REVIEW-20/RC-SHARED-02.
+**历史问题现行处置**（先读每行首句，原记录仅用于定位，不以旧状态开工）：
+- MH-A06-E1-001 父项分解见 API §13.1，不重复施工。 原记录（仅追溯） · PARENT_NO_DUPLICATE：API043 GET存在、044 GET缺、X01 panel GET存在各自承接；父级不再派工；验收：三个子项分别核验并关闭；父级不重复计数；源RC-REVIEW-20.
+- MH-A06-E1-002 补单版 GET 并回归原 POST。 原记录（仅追溯） · E1_CONFIRMED：当前精确Revision Route仍仅POST（已回读）；仅依已准入GET精确只读义务整改，无权错版拒绝；验收：GET按指定Work/Revision只读返回；Owner/跨用户/私有修订/资格负测通过；POST原行为不回归；源API-044.
+- MH-A06-E1-003 沿已有 GET 核面板字段与授权，禁止再建入口。 原记录（仅追溯） · RECLASSIFIED_E2_E3_E5：X01 GET存在，不再建Route；实际以revision_no解析并Owner过滤，返回revision_id/panel/value，缺合同所指provenance/qualifications等须逐API确认；不推泄漏；验收：仅在API-X01设计仍有效并达到施工级准入后实现；验证精确修订、panel、权限、资格和撤权；源API-X01.
+- MH-A06-E2-002 继承列表 GET，核分页、资格与记录一致性。 原记录（仅追溯） · E2_TRACKING_AND_E5：043 GET存在，CSV状态待定点修正及真实响应/资格，不能把整个接口标PASS；验收：CSV source evidence、implementation_status与当前源码一致；GET正反授权、资格、资源归属、运行验证通过；源API-043.
+- MH-A13-D3-001 按资产 §22 核精确正式正文与封套引用，禁止第二正文。 原记录（仅追溯） · D3_ENVELOPE_MIRROR：KALC唯一Publication正文与Studio封套已明；审批封套与精确正文边界/触发/失败/状态与消费投影逐字段差额收敛，不能改造第二正文；验收：明确唯一正文真源、review envelope、同步触发、补偿、版本校验、读路径和撤权行为；源RC-REVIEW-20/WP-G1-02-S6-02/RC-SHARED-09.
+- MH-A13-E2-001 撤回默认双写故障判断，仅按同版实际指针核差。 原记录（仅追溯） · WITHDRAWN_UNCONDITIONAL_E2_D3_CANDIDATE：§10.6.362明确撤回“两Schema物理status同步”主张；指针是发布真源，修订不可变。保留独立发布生命周期消费投影候选，Studio投稿/决定回读缺口与正文读取分别；验收：当前生产指针与两Schema状态重新核验；发布、撤回、重发和失败补偿后各状态一致；源RC-SHARED-11/RC-REVIEW-20.
+- MH-A13-E2-002 08交同版字段对照，09及16验证各自读取端。 原记录（仅追溯） · E2_E3_READ_PATH：同正文、封套的字段和消费条件原已定位，不推今日双写或实际泄露；精确读取资格与版本绑定分别责任；验收：对同一revision逐字段比较权威正文与辅助字段；证明WATCH正文只来自唯一真源，辅助字段不形成第二正文真源；源RC-REVIEW-20/RC-SHARED-02.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
 - API-043 GET /api/studio/works/:id/revisions（E2_CORRECTION/E5）：GET存在，额外Owner SQL，旧METHOD_MISSING陈旧；A17 事实纠偏/E5：真实GET在同文件有额外Owned SQL、limit50、no-store，保留POST；旧METHOD_MISSING撤销；具体历史资格/调用正反待验，不用该列表冒充任意单版完整GET；原动作 API-043→FA-020-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/revisions/route.ts)
@@ -175,18 +179,18 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 - **M5-03-finding-2.b**（原E5；配合WP-G1-02）：异材料/局部修改复现及H3四类实际验证未齐；验法：同快照按四类适用性真实试验、组件反例/修改/精确版本；不新增Gate。
 - **RC-REVIEW-22**（原D1/D2 HOLD）：Studio合法媒资选择/补证/替代和精确分镜/Revision绑定施工规则未齐；验法：明确槽位、权利不足处置/替代、来源/Revision/权利及失败验收；503正确，不作E；现行W2b2 §12.7 / H1H2H3 §5 / KALC §22 / API §13 / 阶段判断、导演/媒体、精确版本/预检/投稿/续研按新合同；旧实际媒体/专业门未解除。
-- **WP-G1-10-S6-IND-01**（原E1）：候选媒体列表丢弃HOLD状态/原因及逐项可行动权利，误导可选；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **WP-G1-10-S6-IND-02**（原E3）：媒体候选缺Asset/Revision/Source精确引用与Work/Beat当前权利绑定；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
-- **WP-G1-10-S6-IND-04**（原E1）：创作预览仅beats[0]，其余节拍独立媒资权利/选择视图缺失；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G1-10-S6-IND-01**（原E1）：候选媒体列表丢弃HOLD状态/原因及逐项可行动权利，误导可选；验法：给同一节拍一项可选、一项 HOLD，逐项显示原因与允许动作。受限项不可提交选择，可补证、替代或返回；刷新后仍受限。
+- **WP-G1-10-S6-IND-02**（原E3）：媒体候选缺Asset/Revision/Source精确引用与Work/Beat当前权利绑定；验法：提交带 Asset、Revision、Source、Work、Beat 的合法候选后读回同一绑定。逐个替换错版、异作品、异节拍及撤权来源，应拒绝且原选择不变。
+- **WP-G1-10-S6-IND-04**（原E1）：创作预览仅beats[0]，其余节拍独立媒资权利/选择视图缺失；验法：至少两段节拍各选不同资产，切段再刷新应各自恢复。仅撤第二段权利，第二段禁用并提示原因，第一段仍可读。
 - **AST-010-S6-01**（原E3/E5）：E3/E5；验法：复用原媒资对象/权利账本与精确WorkRevision；有合法样本才验收选取/替换/回执、期限/撤权/错版阻断，合法未受影响分面不误撤；禁止第二正文/store。
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：M5-03-finding-2.a→WP-G1-02；M5-03-finding-3.a→WP-G1-02；M5-03-finding-3.b→WP-G1-02；M5-03-finding-4→WP-G1-02。
 
 **历史45范围指针**（撤回/父项/候选不重复派工）：
-- MH-A05-E1-001 WITHDRAWN_PARENT：撤回整体未实现推断。媒体503与WATCH DEFER为正确失败关闭；已确认技术差额另见精确记录，实施须有准入；验收：只有在明确设计准入后，证明某个具体动作仍未实现，才新建独立E类ID；DEFER解除前不派工程施工；源RC-REVIEW-22/MOH-011-S6-01/RC-REVIEW-28.a/RC-REVIEW-29.a/RC-SHARED-08.
-- MH-A09-D1-001 D1_USER_FLOW_CONFIRMED：权利不足的补证/替代/继续操作产品流程仍需设计；已定义的底层合法权利与资格不可重复定义；验收：用户可完成权利状态查看、补证、替代素材、拒绝/恢复和继续创作全流程；行为有可验证状态和授权；源RC-REVIEW-22.
-- MH-A09-D2-002 D2_D3_SCOPED：Studio逐媒资slot用户流程/精确版本和权利映射剩余设计差额；KALC已明确逐动作权利、媒体真源，应继承，不将通用对象定义判缺；WATCH消费授权工程按原责任；验收：明确每项display/download/adapt/redistribute权利、素材/修订/slot绑定、版本快照、失效和重新授权行为；源RC-REVIEW-22/RC-REVIEW-31.a.
-- MH-A09-E1-001 WITHDRAWN_E1：503失败关闭不是无条件工程故障；合法媒体选择实现差额按AST-010，待合法源与准入后闭环；验收：先完成合法媒资选择设计；之后若Route仍未按合同实现，再建立独立E1/E3记录；源RC-REVIEW-22.
+- MH-A05-E1-001 父项撤回，不把受控拒绝改为强制放行。 原记录（仅追溯） · WITHDRAWN_PARENT：撤回整体未实现推断。媒体503与WATCH DEFER为正确失败关闭；已确认技术差额另见精确记录，实施须有准入；验收：只有在明确设计准入后，证明某个具体动作仍未实现，才新建独立E类ID；DEFER解除前不派工程施工；源RC-REVIEW-22/MOH-011-S6-01/RC-REVIEW-28.a/RC-REVIEW-29.a/RC-SHARED-08.
+- MH-A09-D1-001 依资产 §22 核用户补证、替代、返回及状态恢复。 原记录（仅追溯） · D1_USER_FLOW_CONFIRMED：权利不足的补证/替代/继续操作产品流程仍需设计；已定义的底层合法权利与资格不可重复定义；验收：用户可完成权利状态查看、补证、替代素材、拒绝/恢复和继续创作全流程；行为有可验证状态和授权；源RC-REVIEW-22.
+- MH-A09-D2-002 按逐节拍、逐用途、逐版本核合法绑定。 原记录（仅追溯） · D2_D3_SCOPED：Studio逐媒资slot用户流程/精确版本和权利映射剩余设计差额；KALC已明确逐动作权利、媒体真源，应继承，不将通用对象定义判缺；WATCH消费授权工程按原责任；验收：明确每项display/download/adapt/redistribute权利、素材/修订/slot绑定、版本快照、失效和重新授权行为；源RC-REVIEW-22/RC-REVIEW-31.a.
+- MH-A09-E1-001 撤回无条件故障；无合法输入保持拒绝。 原记录（仅追溯） · WITHDRAWN_E1：503失败关闭不是无条件工程故障；合法媒体选择实现差额按AST-010，待合法源与准入后闭环；验收：先完成合法媒资选择设计；之后若Route仍未按合同实现，再建立独立E1/E3记录；源RC-REVIEW-22.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
 - API-042 GET /api/studio/works/:id/media-candidates（P/HOLD）：注册媒资候选≠选择；selection_state HOLD；AST-010/MH-A09；合法权利后验证；原动作 API-042→FA-027-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/media-candidates/route.ts)

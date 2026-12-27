@@ -369,6 +369,16 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 本节不是接口已部署声明。原已有正确选后读回、U3、局部正式提交证据及旧合法应用需继承；此处给精确字段/状态/错误/回执实施增量，不创建第二业务链。
 
 
+### 13.1 版本读取的现行分工（Batch-08）
+
+本节按 cbad46e 的同路径源码校正，执行时核本地实际版本。下表替代上文旧快照的「方法不存在」判断，保留 K3 特定目标、既有 POST、真实成功字段与权限限制。三个 GET 各自取证，不用一种读取替代另一种。
+
+|入口|施工动作|验收|
+|---|---|---|
+|API-043 列表|复用现有 GET。核列表截断、授权及资格展示，不重建。受限页不得声称全量，逐页沿用现行分页合同。|跨页 ID 与授权版本集一致；异主不可见，保存 POST 仍可用。|
+|API-044 指定版本|在原 POST 同一路由补缺失的 GET，以 work_id 及合法 revision_no 查唯一不可变版本。保留原修订读模型，返回 ok、revision 与当前可见资格，不触发改稿。|保存 v2 后读 v1 仍是 v1；非法版本400，错作品、异主按原隐藏规则404，撤权不得从缓存读回。POST 旧版本冲突仍拒绝。|
+|API-X01 面板|复用现有 GET 的 revision_id、panel、value，按 K3 对应补 work_id、revision_no、panel_key、content、qualification 和可见来源版本。panel_key 与 panel、content 与 value 对应同一已存快照。|分别核四面板、精确版与当前权利。缺历史面板保留 panel_snapshot_unavailable，前端明确不可用；不可调用生成服务补写过去。|
+
 ## 14｜全局伙伴会话、摘要、信号、跨面与L6接口（A18-W3a）
 会话语义AGENT §9、Envelope/Receipt/L6语义EXPERIENCE §11。既有Studio /api/studio/conversations POST及/{id} GET和内部追加service优先保留现有实路由与已定义特定API064输入上限/201目标；如无法安全覆盖全局scope/list/pagination，采用同一普通Conversation领域服务的受控通用入口（候选GET/POST /api/mohen/conversations、GET/POST/PATCH/DELETE /api/mohen/conversations/{id}；实施前核既有方法，已有等价则复用），不另建聊天库。服务端解析Principal，创建传surface/scope_kind/project/task refs、title、用户明确初始消息、key；列表cursor/limit（技术默认20、上限50，稳定sort_key+id）、详情消息seq cursor、追加expected_version/user message/content/key，回真实conversation/message id/version、status、scope及receipt；拒客户端自报assistant/actor或跨scope。删除需expected_version/范围明确确认、真实撤权/清理Receipt；潜在备份与审计例外按W4显示。原API064合法格式限制及兼容性保留，非法项不得静默丢弃。
 
@@ -382,6 +392,16 @@ Envelope沿现有types.ts/schemaVersion1，补适用typed project/root/task/righ
 API009/010阅读按SubmissionSnapshot exact revision/权限与真实队列分页；API055/056单/批按明确review vs publish/reject动作，items{work,revision,submission,expected_version,decision,authority_ref,reason,key}，source policy/actor/冲突逐项校验；实际ReviewerDecision不能直接publishWork替代，真实独立Gate/Owner保留条件不合并，既有底层正式资格链保护。响应各项真实receipt/status/reason，批次未知照实。
 API052 POST预约/取消沿现有publications/schedules，精确work_id, revision_id, submission_id, decision_ref, published target consumer/purpose/scope, publish_at带时区, policy/authority refs, version/key，真实作者/管理者及机器权限核验。未配置执行政策→PENDING_POLICY/HOLD不安排。取消schedule id/version/key/理由及实际受控Actor，零行404/已完成冲突409；回schedule_ref、真实状态/receipt。到期重验指定Revision，禁止默认latest。API054 GET/POST settings初始泛型写白名单为空直到正式可配置键政策；读取只允许当前权限/非敏感分类；写key+typed value/expected version/scope/reason/key/policy及真实Actor，未知键400、无权403、CAS409、审批缺失HOLD，回读当前值/版本及审计。既有注册、个人偏好、Grant、Registry、Gate等由原专业合同处理，不走此泛型接口。所有私有响应no-store，未知依原键回查，不调用实际公开/设置/权限动作。本节为工程依据非实际新增API授权。
 
+### 15.1 投稿队列、详情和决定使用同一冻结对象（Batch-09）
+
+API-009 的 listSubmitted 合并历史 Publication 和正式 Studio 项。保留 work_id、revision_id 与旧列表字段，增加来源类型及可用的 submission_id。正式项由服务端取真实冻结快照标识，禁止以作品 ID 代填；历史项缺绑定时如实标明。列表先按当前岗位、范围过滤，再按提交时间倒序和稳定唯一引用排序、分页。游标绑定筛选、范围与排序，切岗或改筛选从第一页重查。
+
+API-010 GET /api/admin/submissions/:id 保留原 work_id 路径语义。由列表传精确 revision_id，正式项同时传 submission_id。服务端按来源、作品、修订、投稿及当前授权交叉核对，正式项沿 KALC §22 从 SubmissionSnapshot 验证精确修订，历史项只读取可唯一验证的已投稿版本，不制造正式快照。旧调用缺精确引用仅在唯一合法匹配时兼容；多候选不默认选第一项。成功保留 ok、revision，附来源、可用的投稿引用及可执行动作。已退回或失效对象不得显示可批准状态。
+
+未登录按原认证拒绝，岗位无权拒绝，对象不可见或不存在按隐藏规则404，无唯一绑定或版本冲突409并提示刷新队列，依赖失败走原可重试错误。禁止 200/null、getLatestRevision 回退和跨主体缓存。只读详情不签发资格。决定端在写入前重新核同一快照、主体、政策、版本与任务，不能依赖详情页曾显示可操作。
+
+用 v1 已提交、v2 草稿验证列表到详情仍为 v1。再测同作品多次提交、错配投稿、打开详情后撤权、重复决定、退回后重提。任何拒绝均不得改变决定或发布指针；未能形成唯一合法绑定时保持受阻，不能让本地补造历史数据。
+
 ## 16｜WATCH目录、章节和公开依据服务补充（A18-W4a）
 
 复用API-025/026现有合法目录/详情、API-081及既有私有媒资代理，不复制作品库。目录可扩展category=all/place/daily/relation、curation_revision?、limit（默认20，1—50）、opaque cursor（绑定筛选、排序、当前合法查询范围）；输出兼容works并给出稳定分类键、已确认策展引用/排序（可空）、next_cursor，失效游标明确重新查询。先复验当前精确PublishedPointer和目标consumer/purpose/scope/资格/rights再筛选与分页，不以全部私有数量或被撤权记录计数。API026精确work/revision输入及当前pointer校验，返回WatchOutlineV1和公开可消费内容，缺目录为明确片段兼容态；禁止对错误revision默认latest。API081保留旧CHAPTER_INDEX=Beat索引与已有作用域/资格、幂等/结束行为；新增chapter_ref/segment_ref须与准确revision及保存索引同一定位，旧兼容只可精确映射。
@@ -392,6 +412,31 @@ API052 POST预约/取消沿现有publications/schedules，精确work_id, revisio
 
 复用现有 /api/personal/exports（preview/create/detail/credential/download/revoke）与 /api/personal/deletions（preview/create/detail/retry），当前成功结构与原15/17证据适用范围维持。新增精确范围类别、对象与复核状态按Personal V1.2 §9，可信主体、preview digest+expected version、idempotency均必验；同一请求重试不扩大范围。旧 unsupported 不等于没存储（conversation_sessions/Copy实际源须核对），当前账号注销unsupported必须实报；仅有合法源服务、真实执行回执、策略和依赖验证时才接入。结果区分主库/备份/hold/外部副本、保留依据的最小摘要与具体复核路径，原request状态兼容增加分项状态；本人普通用权不以Agent Grant替代。账户注销独立身份域操作，近期认证、逐项预览、确认和真实撤销状态，不由Personal域DELETE级联。清理/hold政策只供具名治理授权，不暴露泛型设置接口或Runtime直写表。L7/L8仅定义逻辑主动提交/确认本人Consent/撤回/Reviewer决定/D00受理操作；复用既有/private资产提交、撤回、来源和审计服务，经真实策略配置与原准入才允许相应用户入口。请求精确participation/asset@revision和协议digest、真实subject/用途/recipient/rights/scope、expected_version及幂等，返回实际同意/候选或独立拒绝状态，禁止consent:true代授权。撤回真实结果不等于下游全部物理删除；未知对账并失败关闭。未实际开放API、权限或运行。
 
+### 17.1 个人旅程未解决问题（Batch-11 / WP-G6-05）
+
+**范围分界**　PER-012 当前为依赖 PER-004 的本人基础旅程，原 ADD_NODE 可携问题。先核已有追加、回读及错误路径。以下独立命令为设计目标，原准入若仅覆盖基础增改，不据此扩大命令或数据库权限。只有实际有效工程授权明确涵盖相应操作才实施；否则记录缺少的命令级范围，保留未验。复用 `POST /api/personal/journeys/{journeyId}/commands`、`Idempotency-Key`、`{command,payload,expected_version}` 与原事件/回执事务。LiveJourneyPanel 展示当前问题及逐项编辑、解决，新增可独立提交。提交中锁本次操作，失败保留草稿，解决前明确确认。原 ADD_NODE.unresolved_question 仍可随节点追加一次，不再另发新增命令。
+
+|命令|唯一允许的 payload 字段|成功效果|
+|---|---|---|
+|ADD_QUESTION|text|在 unresolved_questions 末尾追加一项|
+|EDIT_QUESTION|index、original_text、text|仅替换当前版本的指定项|
+|RESOLVE_QUESTION|index、original_text|仅移出当前未解决清单，记录解决事件，不删除旅程、节点或历史|
+
+沿用 B3 的旅程聚合和当前实现的字符串数组。index 为该版本完整数组的零基位置，不能用筛选后的行号；original_text 与该位置原值逐字匹配，禁止按文字批量替换。新 text 去两端空白后按 ADD_NODE 同一校验器 1—500 字符。客户端不发无变化编辑。拒绝额外字段、非法位置和空文本。仅本人未删除且当前可编辑的 DRAFT/IN_PROGRESS 允许；暂停或归档先按原状态机恢复或重开。命令不改变旅程状态、不确认候选节点。
+
+服务端重验主体及对象后按原 endpoint、主体、键及摘要查回放，再在事务锁内核 expected_version 和原值。旧版本或原值变化返回 VERSION_CONFLICT，刷新后由用户重新选项，不能自动套用旧位置。同键异载荷拒绝；同键同载荷重放返回原 receipt_id、replayed=true 及当前可读对象，不重复修改。首次变更 row_version 加一，事件按新增、编辑、解决分别为 JOURNEY_QUESTION_ADDED、JOURNEY_QUESTION_EDITED、JOURNEY_QUESTION_RESOLVED，关联旅程、版本与位置，不在通用日志存正文。事件、状态、回执任一失败全部回滚。保持 ok/item/row_version/receipt_id/replayed。同步命令解析白名单、领域命令及事件约束，涉及数据库变更遵原迁移门。
+
+验收：同名两项编辑第二项，旧版本解决第一项须冲突；刷新后解决第一项，重放仍只剩编辑后的第二项。跨主、归档、超长、越界均无写入。重开与本人导出核对当前清单。
+
 ## 18｜HOME三视图与EXP关系消费（A18 W5a）
 
 复用现有HOME readHomeDiscoveryFeedAction/合法L5 read-model bridge及API018，输入perspective/topic+view_type+object@revision+focus/path refs+范围+opaque cursor，服务端逐对象/边/分面校验；输出HomeQualifiedCardV1及原topic各状态/独立PublishedWork分区，不用摘要available或下标生成卡。目标视图依据缺则明确不可用/HOLD，不默认查询全局。路径返回逐步精确节点和edge/谓词/方向/证据，非结构关系不作父子，不以客户端Topic键授权。EXP API014等沿已有合法L5投影及RelationViewEdgeV1，现有423直到真正合法投影。API016/X03真实Owner与窄WATCH来源验证保留；自然语言追问须精确Session/Focus及实际受托任务授权和账本，不让默认question独立改变Focus。DiscoveryRecord仅A线逻辑 SAVE/READ/REVISE/WITHDRAW/HANDOFF：真实Principal、精确Session/Record revision、source/claim/evidence及权利、expected version/idem，原事件回执与领域事务，HANDOFF真实下游接受才成功，当前无B线实际API许可。API-X02必须授权与持久账本双前置、真实GraphCandidateV1逐边核验及实际Receipt，未满足返回HOLD/403/503符合现有状态分类，不调用Provider；H13仍HOLD。不得新增并行服务/第二关系或记录真源。
+
+### 18.1 API-019 与 CompareSurface 的现行边界（Batch-14 / WP-G5-01）
+
+**EXP-011 只准入既有只读服务和有限前端适配。** GET /api/explore/spatial/compare 维持原请求及 ok、available、timeline、coverage。原返回只能证明时间投影可用程度，不能推定已有跨对象比较服务。禁止为此增加查询参数、后端对齐或差异服务、表与持久化；H-12 保留。以下状态在当前页面内存计算，不写入 Session/Trail，不改变 HTTP 契约。
+
+1. 用户在 ExploreWorkbench / ExplorePresentation 明确选择左右对象、时间口径和比较维度。只列当前已获准的合格投影，逐侧保留 TypedRef@Revision、时期、精度、来源、Evidence、资格及权利。跨期须明确不同时间范围；不可拿同一快照与自身重复比较。
+2. 未选齐时提示补选。没有合法输入或缺独立引用时解释该侧缺失，禁止据计数、Demo 或另一侧资料填充。任一侧失效时停止展示该侧受限信息及派生比较，重读走原服务重新验权，禁止静默换版。
+3. 两侧均有合法依据但单位、尺度、时期或维度不可对齐时标记 INCOMPARABLE 并说明原因，不计算差值、不推因果。口径可对照时并列表达两侧原值、限制和独立出处。切换选择后迟到响应不得覆盖新选择。
+4. 验收分别取同对象异期、两合法对象同口径、口径冲突、单侧缺证及撤权。核网络调用没有新查询或持久写入。若现有投影不足以形成真实正例，只验可用分支，按缺失的源对象或受限服务记录阻断，禁止以空态结案。跨对象后端能力仍为独立 HOLD。

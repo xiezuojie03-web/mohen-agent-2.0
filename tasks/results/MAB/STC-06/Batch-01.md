@@ -2,7 +2,7 @@
 
 STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。授权整改只收紧五条入口及对应服务，禁止以全局放行、全局删除角色或新身份体系处理。
 
-**依赖与并行**　隔离反例可先行。真实读写逐动作依赖02有效身份。
+**本卡依赖**　隔离反例可先行。真实读写逐动作依赖02有效身份。
 
 **主责能力（5）**　DLG-008 GL-014 STD-008 XWK-014 XWK-016
 
@@ -12,13 +12,15 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 
 ## 本卡施工速查
 
+**动工边界**　原保留、继承或补证范围 GL-014 XWK-014 XWK-016。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。
+
 先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
 
 | 工作包 | 核差动作与预期结果 | 设计与明细 |
 |---|---|---|
-| [WP-G1-01](#wp-g1-01-scope) · 授权 | 同主合法全序只追加一版。换异主、错修订、缺资格投稿均拒绝且零写入，留前后版本和请求结果。排序与正文语义归08。 | [现行边界及逐项验法](#wp-g1-01-delta) |
-| [WP-G1-04](#wp-g1-04-scope) · 研究控制 | 本人暂停后从原检查点恢复一次，重复请求不重跑。异主读 events 应拒绝并带 private,no-store。对账未知请求后再决定是否续跑。 | [现行边界及逐项验法](#wp-g1-04-delta) |
-| [WP-G7-02](#wp-g7-02-scope) · 岗位 | 核请求当前岗位及对象范围，切岗或撤权后重放旧请求不得写入。仅核获准证据，旁白与预览归08、用户管理归09，本卡只核适用授权。 | [现行边界及逐项验法](#wp-g7-02-delta) |
+| [WP-G1-01](#wp-g1-01-scope) · 授权 | 同主合法全序只追加一版。换异主、错修订、缺资格投稿均拒绝且零写入，留前后版本和请求结果。排序与正文语义归08。 | [权限 §14](../../../../specs/SECURITY_ACCESS_CONTRACT.md) · [API §13](../../../../specs/API_TOOL_CONTRACT.md) · [逐项验法](#wp-g1-01-delta) |
+| [WP-G1-04](#wp-g1-04-scope) · 研究控制 | 本人暂停后从原检查点恢复一次，重复请求不重跑。异主读 events 应拒绝并带 private,no-store。对账未知请求后再决定是否续跑。 | [运行架构 §5—7](../../../../specs/SYSTEM_RUNTIME_ARCHITECTURE.md) · [阶段交接 §11.8.4](../../../../specs/data-production/MoHen_Data_Production_Protocol.md) · [逐项验法](#wp-g1-04-delta) |
+| [WP-G7-02](#wp-g7-02-scope) · 岗位 | 核请求当前岗位及对象范围，切岗或撤权后重放旧请求不得写入。仅核获准证据，旁白与预览归08、用户管理归09，本卡只核适用授权。 | [权限 §12/14](../../../../specs/SECURITY_ACCESS_CONTRACT.md) · [逐项验法](#wp-g7-02-delta) |
 
 **先核身份依赖**　按能力快照定位 STC06_BATCH01_PROD_VERIFY_20261222.json，对五入口逐一核主体、对象、版本、环境、代码与权限是否仍适用。可复用则引用，变化项用现有获准身份补验。若缺02才能提供的身份，完成本卡其余动作后记录受阻入口、缺少角色及所需正例，停在01按 README 处理依赖冲突。不可提前开02。卡末跨域动作只取授权切面，不在01实现页面、正文或管理业务。
 
@@ -144,17 +146,17 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 - **RC-SHARED-05.a**（原E2；配合WP-G1-08/WP-G1G2-02）：通用Operator布尔标签替代具名对象动作许可；restore/rewrite等具体入口不全；验法：逐实际允许路径精确actor/对象/范围/动作及当前授权，越权零写入；Owner-only已修保留。
 - **RC-SHARED-05.b**（原E5/HOLD；配合WP-G5-04）：具名Grant正向路径未证；EXP Owner-only并未走shortcut；验法：明确政策授权后逐动作正反，不制造Grant或假称现有EXP越权。
 - **WP-G7-02-S6-01**（原D2/E2待分）：请求作用域active role与聚合角色的边界未闭合，ownerOnly=false不等价具名许可；验法：分清请求角色、对象许可及跨角色拒绝，不模拟第二主体证实；A17 E2明确逐请求范围；D2仅请求角色选择语义若确有缺：活跃主体、项目、对象、动作、用途、期限及具名Grant已有规定，通用operator bypass明确E；不凭单人多角色推必须新角色切换UI。仅未明请求级有效岗位选择/审计实现映射补D；现行W1b §12.4 / SECURITY §12.1.1/12.2.1/14.4 / 具体身份审批/请求范围技术机制已补；真实Approver/Grant策略未签，不构成新施工授权。
-- **WP-G7-02-S6-IND-02**（原E2）：invite发放和Grant/Membership撤回仍由全局operator/reviewer放行，缺具名GrantIssuer权限；合法Owner审批正证保留；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G7-02-S6-IND-02**（原E2）：invite发放和Grant/Membership撤回仍由全局operator/reviewer放行，缺具名GrantIssuer权限；合法Owner审批正证保留；验法：以同一项目逐项测邀请、Grant 撤回和 Membership 撤回。只具全局 Operator/Reviewer 的异主拒绝且授权记录不变。Owner 按原边界办理，受托人须逐动作命中 SECURITY §14 的具名权限及期限，GrantIssuer 不自动取得成员管理权。01核守卫，09核治理入口。
 - **XWK-014-S6-01**（原E2/E5及历史准入）：E2/E5及历史准入；验法：AUTH-01/AUTH-02直接、S-02依赖；逐入口可信Account/Principal/Project/对象@Revision/Grant/用途、权利资格重验，完整正负权限矩阵；维持第6类生产证据HOLD，不虚构权限。
 - **XWK-016-S6-01**（原E2/E5及历史准入）：E2/E5及历史准入；验法：尊重同一自然人多身份及自审等专业门，按Session/Principal/Grant、项目动作范围、撤权和依法独立角色隔离，实证跨域授权/拒绝；不造第二人或资格。
 - **A-04-FR2.a**（原E2）：projects列表缺可信token及Owner/Membership谓词；验法：逐请求可信actor、精确可授权project谓词、无权0数据；44行非已证泄露。
 - **RC-REVIEW-18.a**（原E2/E5候选）：Principal/Account现存未验证或未映射关系、Membership/GovernanceGrant授权生命周期不全；验法：按正式主体精确绑定对象/具名范围、发起/激活/撤回/期限；无Grant不能制造数据；独立具体工程偏差按子项；A17 E2/E5明确对象；D只ProductLevel另项：Principal/Account现有基础与真实Grant/Membership样本0分别，已有具名生命周期规则；不新增第二主体或将未发生当缺陷；实际受控正例后验。
-- **WP-G7-02-S6-IND-04**（原E2）：有效机器Credential所指ReviewerBinding已失效，过期记录仍active/unrevoked；实际链无有效绑定，不推已发生越权；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G7-02-S6-IND-04**（原E2）：有效机器Credential所指ReviewerBinding已失效，过期记录仍active/unrevoked；实际链无有效绑定，不推已发生越权；验法：保持凭据有效，分别让绑定过期、被撤回或对象不符，均不得签发决定。用另一有效且具资格绑定作对照，留绑定版本和拒绝回执，不改生产授权造样本。
 - **GL-014-S6-01**（原TRACE）：TRACE；验法：原正式能力ID关系追溯或明确保留，不制造历史映射，不新增工程任务。
 - **S02-FINAL-01**（原POS；配合WP-G1-05）：Owner过滤项目及RLS源码证据局部成立；验法：不推生产角色、全路由隔离。
 - **S02-FINAL-02**（原E5）：项目匿名/异主/失效撤权/disabled与切换真实反例未验；验法：真实授权角色矩阵及零写入反例；不假造Membership。
 - **S02-FINAL-07**（原CORRECTION；配合WP-G1-05）：PG SET membership非用户ProjectMembership；验法：不得混同。
-- **X03-FINAL-01**（原POS）：Owner-only应用控制已见，未证明DB角色；验法：保留安全局部。
+- **X03-FINAL-01**（原POS）：Owner-only应用控制已见，未证明DB角色；验法：继承应用层 Owner-only 拒绝样本，02独立验证实际低权角色与 RLS，不能由前者推断后者。
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：S02-FINAL-03→WP-G1-05；G03-FINAL-03→WP-G4-05；P-02-FR1→WP-G6-01；P-02-FR4.b→WP-G6-01；MOH-005-S6-03→WP-G6-02；MOH-005-S6-04→WP-G6-02；A-03-finding-3→WP-G1G2-02；A-03-finding-4→WP-G1G2-02；G05-FINAL-07→WP-G4-04；G04-FINAL-08→WP-G4-04；S01-FINAL-09→WP-G1-03；S01-FINAL-10→WP-G1-04；S02-FINAL-08→WP-G1-03；S02-FINAL-09→WP-G1-05；S03-FINAL-01→WP-G1-03；S03-FINAL-09→WP-G1-03。
 

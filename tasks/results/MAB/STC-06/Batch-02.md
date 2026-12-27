@@ -2,7 +2,7 @@
 
 STC-00／DB、安全、Runtime。先离线对账、只读核实实际连接角色。来源核查时禁止补登记、重跑、回滚、发起 Run 或改权限。必要整改按工作协议§6和B3 §18.6另行过专业门，在同一轮连续执行，先做隔离演练、备份还原及哈希核对，留回滚路径。
 
-**依赖与并行**　先只读核连接身份与迁移来源。与01反例、03清单可并行。
+**本卡依赖**　先只读核连接身份与迁移来源。06/07/09只引用既有同源证据，缺必验依据时记录具体阶段并停卡，不预做后卡。引用01反例，向03交权限与运行基线，不同时开卡。
 
 **主责能力（1）**　DLG-007
 
@@ -12,13 +12,17 @@ STC-00／DB、安全、Runtime。先离线对账、只读核实实际连接角�
 
 ## 本卡施工速查
 
+**动工边界**　原 A 线设计范围 DLG-007。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。
+
+**源端与消费端分验**　先比对当前实际角色、来源和租约；同一任务以有效租约正常推进一次，再测过期持有人、重复投递和未知回执，后两者先对账。不得为验证新合同批量接管历史 Run。具体阶段的业务签发不能由运行身份代签。
+
 先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
 
 | 工作包 | 核差动作与预期结果 | 设计与明细 |
 |---|---|---|
-| [WP-G7-01](#wp-g7-01-scope) · 迁移来源 | 按目标对象比对迁移、ledger 和实际 Catalog，留差异及恢复校验。来源不明不得补造登记或重放。 | [现行边界及逐项验法](#wp-g7-01-delta) |
-| [WP-G7-03](#wp-g7-03-scope) · 数据库权限 | 以实际最低运行角色读写获准对象，再换异主核 RLS、函数权限及拒写，附角色与回滚证据。高权成功不代替低权。 | [现行边界及逐项验法](#wp-g7-03-delta) |
-| [WP-G7-05](#wp-g7-05-scope) · 运行交接 | 按 Run、阶段、租约核一次合法接收，过期租约或重复交接不得二次执行。留阶段及接收回执，旧停滞 Run 不自动重启。 | [现行边界及逐项验法](#wp-g7-05-delta) |
+| [WP-G7-01](#wp-g7-01-scope) · 迁移来源 | 按目标对象比对迁移、ledger 和实际 Catalog，留差异及恢复校验。来源不明不得补造登记或重放。 | [部署](../../../../specs/OPERATIONS_DEPLOYMENT.md) · [持久化](../../../../specs/data-production/PERSISTENCE_BINDING_CONTRACT.md) · [逐项验法](#wp-g7-01-delta) |
+| [WP-G7-03](#wp-g7-03-scope) · 数据库权限 | 以实际最低运行角色读写获准对象，再换异主核 RLS、函数权限及拒写，附角色与回滚证据。高权成功不代替低权。 | [权限 §14](../../../../specs/SECURITY_ACCESS_CONTRACT.md) · [持久化](../../../../specs/data-production/PERSISTENCE_BINDING_CONTRACT.md) · [逐项验法](#wp-g7-03-delta) |
+| [WP-G7-05](#wp-g7-05-scope) · 运行交接 | 按 Run、阶段、租约核一次合法接收，过期租约或重复交接不得二次执行。留阶段及接收回执，旧停滞 Run 不自动重启。 | [运行架构 §5—7](../../../../specs/SYSTEM_RUNTIME_ARCHITECTURE.md) · [阶段交接 §11.8.4](../../../../specs/data-production/MoHen_Data_Production_Protocol.md) · [逐项验法](#wp-g7-05-delta) |
 
 ## WP-G7-01 · REV-G7-01-01 至 05
 
@@ -119,8 +123,8 @@ STC-00／DB、安全、Runtime。先离线对账、只读核实实际连接角�
 - **RC-REVIEW-17**（原E4候选；配合WP-G7-05/WP-G1G2-02/WP-G6-01）：迁移账缺对应来源、现存治理对象与迁移契约差额；不可重放；验法：各缺账版本核实际部署/源迁移及后续状态；先只读来源对账，证明应补账还是差异后才整改；A17 E4候选仅历史来源：迁移账与当前对象源不一致，不能回放历史DDL；需原迁移来源/真实Catalog对账；已有两轮隔离恢复保留。
 - **RC-REVIEW-32.a**（原POS；配合WP-G3-02/WP-G7-05）：WATCH两次迁移、2旧行隔离、148/152表隔离还原已证；验法：保留证据，不重放迁移或重新追缺。
 
-**历史45范围指针**（撤回/父项/候选不重复派工）：
-- MH-A07-E4-001 E4_CANDIDATE_AND_VERIFIED_SLICES：继承WATCH迁移及隔离恢复；其余来源差额按实际账/迁移原文，不能从旧快照外推或盲重放；验收：生产schema可由权威迁移来源重建；每个差异有明确来源、环境、应用状态、备份和回滚证据；源RC-REVIEW-17/RC-SHARED-07.
+**历史问题现行处置**（先读每行首句，原记录仅用于定位，不以旧状态开工）：
+- MH-A07-E4-001 仅对当前差异核迁移来源；已证 WATCH 不重跑。 原记录（仅追溯） · E4_CANDIDATE_AND_VERIFIED_SLICES：继承WATCH迁移及隔离恢复；其余来源差额按实际账/迁移原文，不能从旧快照外推或盲重放；验收：生产schema可由权威迁移来源重建；每个差异有明确来源、环境、应用状态、备份和回滚证据；源RC-REVIEW-17/RC-SHARED-07.
 
 </details>
 
@@ -169,13 +173,13 @@ STC-00／DB、安全、Runtime。先离线对账、只读核实实际连接角�
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-SHARED-10.b→WP-G1G2-02；GL-012-S6-01→WP-G4-05；G03-FINAL-03→WP-G4-05；RC-SHARED-06→WP-G7-03；RC-REVIEW-30→WP-G3-03；RC-REVIEW-17→WP-G7-01；RC-REVIEW-32.a→WP-G7-01；P-02-FR4.a→WP-G6-01。
 
 **历史45范围指针**（撤回/父项/候选不重复派工）：
-- MH-A02-D2-001 D2_CONFIRMED：SYSTEM_RUNTIME_ARCHITECTURE文件仍DESIGN_TARGET_NOT_APPLIED；A18归位统一施工级SAD/边界并引用现有专业合同，不重建设计已明的局部；验收：形成覆盖六面、对象、状态、API/Agent、权限、异常、部署、测试及验收的可施工系统基线，并由A16逐项确认其覆盖范围；源SYSTEM_RUNTIME_ARCHITECTURE.
-- MH-A06-D3-001 D3_CANDIDATE_API_SCOPE：按85 API具体合同义务终核；缺字段/语义才列D3，Route存在不能推出授权；验收：逐行指出缺失字段/语义及对应设计落点；已明确的API不得重复归D3；源API_CURRENT_OBLIGATIONS/RC-REVIEW-16/RC-REVIEW-29.a/G07-FINAL-01.
-- MH-A06-E5-001 E5_VERIFICATION_ONLY：保留静态与真实切片，按适用85 API传递授权、DB角色、幂等、错误、回执验收，不为凑数重跑；验收：85项适用API逐项完成POS/NEG/AUTH、DB角色、撤权和真实运行验证；缺失设计先退回D3；源RC-REVIEW-16/RC-REVIEW-14.
-- MH-A11-D3-001 D3_RUNTIME_CONFIRMED：陈旧Run租约、心跳、终态、接管及对账施工规则不足；另有Admin历史委托投影，与Run不混；验收：明确状态机、租约、心跳、超时、幂等恢复、人工接管、审计与失败关闭，并有测试；源RC-SHARED-10.a.
-- MH-A11-E4-001 E4_CANDIDATE_RETAIN：已核运行规范6543推荐及5432运维用途；实际runtime配置未证，明确后续脱敏对照与目标，不读密钥，不阻断审计；验收：当前生产运行连接串与连接池参数脱敏核验；与Runbook一致并完成并发/错误/恢复验证；源RUNTIME_POOLER_CONFIG_CANDIDATE.
-- MH-A11-E4-002 E4_AND_D3_SEPARATE：68陈旧RUNNING无finished_at原查询为时点事实；清理与恢复须有正式租约/终态设计，历史累积原因保留候选，不重新查个资；验收：每条RUNNING均有有效任务/阶段/租约或明确终态；过期记录按批准策略处理且可审计；源RC-SHARED-10.a.
-- MH-A11-E5-001 E5_RUNTIME_SCOPED：各依赖局部探针有效；部署来源、DB角色、Storage字节、Provider记账与回滚真实验收各自区分；验收：关键依赖、配置、部署来源、回滚、故障与恢复均有当前证据；不得以单次READY代替全范围验证；源RC-REVIEW-16/RC-REVIEW-39.a/RC-REVIEW-14.
+- MH-A02-D2-001 以现行 SAD V2.1 取代旧未落位判断；02核运行约束，业务端由原卡验。 原记录（仅追溯） · D2_CONFIRMED：SYSTEM_RUNTIME_ARCHITECTURE文件仍DESIGN_TARGET_NOT_APPLIED；A18归位统一施工级SAD/边界并引用现有专业合同，不重建设计已明的局部；验收：形成覆盖六面、对象、状态、API/Agent、权限、异常、部署、测试及验收的可施工系统基线，并由A16逐项确认其覆盖范围；源SYSTEM_RUNTIME_ARCHITECTURE.
+- MH-A06-D3-001 只查当前接口的明确增量，按 API 专项条款处理，02不重写85项合同。 原记录（仅追溯） · D3_CANDIDATE_API_SCOPE：按85 API具体合同义务终核；缺字段/语义才列D3，Route存在不能推出授权；验收：逐行指出缺失字段/语义及对应设计落点；已明确的API不得重复归D3；源API_CURRENT_OBLIGATIONS/RC-REVIEW-16/RC-REVIEW-29.a/G07-FINAL-01.
+- MH-A06-E5-001 02交角色与事务证据，各接口主卡测请求，20核覆盖。 原记录（仅追溯） · E5_VERIFICATION_ONLY：保留静态与真实切片，按适用85 API传递授权、DB角色、幂等、错误、回执验收，不为凑数重跑；验收：85项适用API逐项完成POS/NEG/AUTH、DB角色、撤权和真实运行验证；缺失设计先退回D3；源RC-REVIEW-16/RC-REVIEW-14.
+- MH-A11-D3-001 沿 SAD 既定租约状态机核实现，不自定超时或接管政策。 原记录（仅追溯） · D3_RUNTIME_CONFIRMED：陈旧Run租约、心跳、终态、接管及对账施工规则不足；另有Admin历史委托投影，与Run不混；验收：明确状态机、租约、心跳、超时、幂等恢复、人工接管、审计与失败关闭，并有测试；源RC-SHARED-10.a.
+- MH-A11-E4-001 核实际连接用途及池参数，回执只记脱敏结果。 原记录（仅追溯） · E4_CANDIDATE_RETAIN：已核运行规范6543推荐及5432运维用途；实际runtime配置未证，明确后续脱敏对照与目标，不读密钥，不阻断审计；验收：当前生产运行连接串与连接池参数脱敏核验；与Runbook一致并完成并发/错误/恢复验证；源RUNTIME_POOLER_CONFIG_CANDIDATE.
+- MH-A11-E4-002 按当前 Run 逐条对账，旧数量不作重启名单。 原记录（仅追溯） · E4_AND_D3_SEPARATE：68陈旧RUNNING无finished_at原查询为时点事实；清理与恢复须有正式租约/终态设计，历史累积原因保留候选，不重新查个资；验收：每条RUNNING均有有效任务/阶段/租约或明确终态；过期记录按批准策略处理且可审计；源RC-SHARED-10.a.
+- MH-A11-E5-001 核同环境依赖与恢复，03另核部署包。 原记录（仅追溯） · E5_RUNTIME_SCOPED：各依赖局部探针有效；部署来源、DB角色、Storage字节、Provider记账与回滚真实验收各自区分；验收：关键依赖、配置、部署来源、回滚、故障与恢复均有当前证据；不得以单次READY代替全范围验证；源RC-REVIEW-16/RC-REVIEW-39.a/RC-REVIEW-14.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
 - API-003 GET /api/admin/jobs（P/E3/E5）：最近50 Run，不是完整租约/归属/事件治理；A-01/MH-A11-D3-001/E4-002；运行回执及队列；原动作 API-003→FA-061-01。 [查路由](../../../../apps/web/app/api/admin/jobs/route.ts)

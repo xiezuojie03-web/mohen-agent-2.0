@@ -116,6 +116,8 @@
 
 ## 4. STC-06交付入口
 
+- STC06-EXEC-20261227｜Owner 本轮要求直接在原卡与原合同解决施工歧义。按[原入口](../../results/MAB/STC-06/README.md)取当前卡速查与适用条款。08、09、11、14 分别查 [API 合同](../../../specs/API_TOOL_CONTRACT.md) §13.1、15.1、17.1、18.1。仅细化已定目标，不改变 PLAN、策略准入或授权。
+
 - STC06-HANDOFF-01｜Owner于2026-12-21授权一次性交付并确认五条组织约束，原文摘录见同日progress。适用PLAN §4.2、AGENTS §2及协议§1。唯一总入口 [STC-06](../../results/MAB/STC-06/README.md)。本地首项 Batch-00。按[原卡复用规则](../../results/MAB/STC-06/README.md#reuse)继承已验动作。按[现行WP施工条款索引](../../results/MAB/STC-06/Sources.md)定位各包主核ID、原件及复核。
 - **STC06-HOST-20261222**｜Owner 2026-12-22 明确补充 P1-02/E-04 授权，另行启动本地后生效。原答复与范围见 [工作协议 §6](OWNER_WORKING_AGREEMENT.md) 和同日 progress。顺序及准出见 PLAN §3.4，障碍分类见执行协议 §5。断点只见根目录CURRENT。按需追溯Host时查 Batch-04 / WP-G4-04，联读 Batch-01 / WP-G1-04 和 B3 §13.6.1。G-04/G-05联合实施，C-06和M5-02验同源链，Batch-20按B3 §18.6判定。
 - WP-G3-04的XWK-009原始依据已定位 `tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第二百二十九批XWK-009_WATCH至PersonalSpace交接B线定点整改准入核验报告_20261219_V0.1.md`，Blob `54964f419aa949f3c71cb024b7653394fc0153ff`，仅限交接要求。

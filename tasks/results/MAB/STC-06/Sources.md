@@ -2,6 +2,24 @@
 
 交付编制基线 `9b2a6c47ff1c51349a0520e1419cfda53178ac9b`。本包所在提交与其后经核对的 main 变更由 00 记录。40份正式定点依据与40份复核通过卡内链接定位，已裁定且仍适用的整改条款继续用于施工。原件中的环境、版本和进度只代表当时事实。现行WP施工条款在原卡同名小节，保留原件的复核范围。现行规则以 [PLAN §3.4、§4.2](../../../implementation/MAB/PLAN.md) 和对应专业合同为准。原复核使用 B3 V1.69，V1.70 整合已决产品规则，V1.71 更新交接入口，V1.72 补充P-03等实施边界。施工按下方B3现行正文，版本查权威索引，历史复核保持原范围。
 
+<a id="scope-filter"></a>
+
+## 只取当前卡的准入与限制
+
+在仓库根目录运行，下例取14。改卡号即可；查一个动作再填能力 ID。直接读取原策略表，不输出历史报告。策略表的主核是业务归属，零主核保障包按原卡独立核验。准入字段限定可动范围；目标验法不能代替授权。核后续正式决策与同对象回执，不恢复已解除的旧限制。
+
+```powershell
+$batch = '14'
+$ability = ''
+$rows = Import-Csv -LiteralPath 'tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv' -Encoding UTF8
+$selected = @($rows | Where-Object {
+  $_.a18_current_wp_batch -like "*/ $batch" -and
+  (!$ability -or $_.capability_id -eq $ability)
+})
+if (!$selected.Count) { throw '未命中能力，请核对卡号、ID和当前文件版本，不按空结果放行。' }
+$selected | Select-Object capability_id,capability_name,a18_current_wp_batch,step1_4_admission_status,step1_4_admitted_scope,step1_4_hold_or_limit | Format-List
+```
+
 ## 在仓库根目录查一个能力
 
 PowerShell 示例仅向执行窗口返回目标行所需字段。命中“主责能力”行为主卡，包内分类行为唯一主核WP。下表原列保留当时的148项直接及关联ID，不能据此遗漏后续补充。点WP链接查看现行范围、依据与验法。按需查策略并以现行B3及最新证据核余项。

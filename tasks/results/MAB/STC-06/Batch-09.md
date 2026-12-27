@@ -2,7 +2,7 @@
 
 STC-03／治理与专业 Gate。投稿发布链依赖 01 投稿、02 身份、08 精确修订。治理及发布源端归本卡，16 负责消费。
 
-**依赖与并行**　四队列、运营授权和用户治理按01/02可先做，D00决定不得等待成稿。作品裁决另依赖08，发布消费由16接验。
+**本卡依赖**　四队列、运营授权和用户治理按01/02可先做，D00决定不得等待成稿。作品裁决另依赖08，发布消费由16接验。
 
 **主责能力（46）**　ADM-001 ADM-002 ADM-003 ADM-004 ADM-005 ADM-006 ADM-007 ADM-008 ADM-009 ADM-010 ADM-011 ADM-012 ADM-013 ADM-014 ADM-015 ADM-016 ADM-017 ADM-018 ADM-019 ADM-020 ADM-021 ADM-022 ADM-023 ADM-024 ADM-025 ADM-026 ADM-027 ADM-028 ADM-029 ADM-030 ADM-031 ADM-032 DLG-006 DLG-009 GAT-006 GAT-007 GAT-008 GAT-009 GAT-010 KNO-006 KNO-022 KNO-024 KNO-025 KNO-026 STD-D07 XWK-011
 
@@ -12,11 +12,15 @@ STC-03／治理与专业 Gate。投稿发布链依赖 01 投稿、02 身份、08
 
 ## 本卡施工速查
 
+**动工边界**　原 A 线设计范围 DLG-006 KNO-006 KNO-025 ADM-020 ADM-005 ADM-012。原保留、继承或补证范围 KNO-026 KNO-022 KNO-024 ADM-013 ADM-014 ADM-015 ADM-016 ADM-017 ADM-025 ADM-004 ADM-008 ADM-009 ADM-011 ADM-018 ADM-021 ADM-030 ADM-010 ADM-022 GAT-006 GAT-007 GAT-008 GAT-009 GAT-010。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。
+
+**冻结版验收**　用08的同一 work、revision、submission 从列表进入详情，审批前另存新草稿。按 API §15.1 核列表、详情、决定及指针均未换版。错配引用、同主体换号自审、撤权后重放均不得新增决定或发布。合法决定与实际发布分别取证。
+
 先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
 
 | 工作包 | 核差动作与预期结果 | 设计与明细 |
 |---|---|---|
-| [WP-G1G2-02](#wp-g1g2-02-scope) · 治理 | 投稿 v1 后再改 v2，API-010 必须按投稿快照审 v1，缺失不得成功返回空对象。核队列筛选、越权拒绝及发布撤回指针，交16。 | [现行边界及逐项验法](#wp-g1g2-02-delta) |
+| [WP-G1G2-02](#wp-g1g2-02-scope) · 治理 | 投稿 v1 后再改 v2，API-009 返回精确引用，API-010 按 API §15.1 及投稿快照审 v1，缺失不得成功返回空对象。核队列筛选、越权拒绝及发布撤回指针，交16。 | [Admin §9.7–9.9](../../../../tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md) · [API §15、15.1](../../../../specs/API_TOOL_CONTRACT.md) · [权限 §14](../../../../specs/SECURITY_ACCESS_CONTRACT.md) · [逐项验法](#wp-g1g2-02-delta) |
 
 ## WP-G1G2-02 · REV-G1G2-02-01 至 03
 
@@ -115,15 +119,15 @@ STC-03／治理与专业 Gate。投稿发布链依赖 01 投稿、02 身份、08
 - **A-03-finding-4**（原POS；配合WP-G7-02/WP-G3-01）：Gate/Editorial ACL分离与有效资格重算局部已证；不推生产签核或全资格成功；验法：不新增缺陷；沿A-03/AUTH专项继续。
 - **ADM-031-S6-01**（原E2）：E2；验法：对精确WorkRevision校验角色/主体/适用政策、独立Gate，不合规阻断；普通允许同Reviewer/Publisher保留独立动作回执，禁止伪造独立签名。
 - **ADM-004-S6-01**（原CORRECTION/HOLD）：CORRECTION/HOLD；验法：消除误导文案，逐件判断适用政策；若将来有明确触发才按正式合同实现/验证，不新增默认门。
-- **WP-G1G2-02-S6-IND-03**（原E1）：Admin误称Owner创作必需独立责任确认，现行ADM004政策未规定必触发；验法：以原finding所列明确差额和原WP verified_limits/next为边界；已有共享责任只引用，差额须与308逐ID归并，候选及HOLD不作为确认缺陷派工。
+- **WP-G1G2-02-S6-IND-03**（原E1）：Admin误称Owner创作必需独立责任确认，现行ADM004政策未规定必触发；验法：按 SECURITY §14.3/14.3.1 分测普通 Owner 创作与确需外部控制的政策。仅后者展示相应额外确认门；两者均验证同 Principal 跨账号作者自审被拒。
 - **GAT-007-S6-01**（原E3/E5；保留授权范围）：E3/E5；保留授权范围；验法：在合法独立身份下回读候选/证据/精确版本、签发/拒绝/撤销理由及审计；通过现有受控服务，不放开Preview/Operator端旁路、不虚构第二人；正负路径与普通审核发布分离。
 - **ADM-009-S6-01**（原E1/D3候选；配合WP-G3-01）：E1/D3候选；验法：按精确Pointer/Revision及目标资格诚实呈现，未具资格安全拒绝；核已批准计划/历史范围才实施，不建第二目录；A17 E1不可用提示；D3候选定时发布范围：never_qualified仍WATCH入口差额直接E；定时发布政策、确切版/实际Actor/到期重验与取消回执需具体定义，原旧任务不视正式授权；现行W3b §12.9 / Admin V1.7 §9.7—9.9 / API §15 / 具名四队列/治理详情/影响、精确发布配置已补；实际批准/预约/设置键仍分离。
 - **GAT-008-S6-01**（原D3文档一致性＋E5）：内容绑定有效期Owner政策优先，撤回旧无条件日历安全缺陷；具体迁移/用途正向待验，实际身份Credential另时效；验法：验收内容/依赖/权利范围/用途消费者/规则版本五类变化阻断，撤销或停用Reviewer/策略、签发授权过期拒绝；长期资格须有依据与复审条件、NULL到infinity一致、历史legacy不晋级，旧日期不作统一失效。若正式特定授权另有时间限制在对应动作明确拒绝；不再将仅日期变化直接统计安全缺陷，不部署修改；现行W1a §12.3 / SAD Lease / Gate V3.2 / 具体设计已补；实际授权/角色/运行/资格仍独立HOLD，不重放。 **现行定点纠偏：** 内容绑定有效期Owner政策优先，撤回旧无条件日历安全缺陷；具体迁移/用途正向待验，实际身份Credential另时效。
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-SHARED-09→WP-G5-05；RC-SHARED-10.a→WP-G7-05；STD-D05-S6-01→WP-G1-08；RC-SHARED-05.a→WP-G7-02；G03-FINAL-03→WP-G4-05；RC-REVIEW-17→WP-G7-01；RC-REVIEW-19→WP-G1-03；DLG-007-S6-01→WP-G7-05。
 
-**历史45范围指针**（撤回/父项/候选不重复派工）：
-- MH-A08-E2-001 E2_CONFIRMED_SCOPED：跨Account同Principal作者自审判断不能只做文本比较；同非创作者Reviewer/Publisher政策允许时不当然违规，不虚构第二自然人；验收：同一Principal多Account自审正反测试通过；不同Principal合法Reviewer路径通过；审计记录可追溯；源RC-REVIEW-33.a/RC-SHARED-05.a.
+**历史问题现行处置**（先读每行首句，原记录仅用于定位，不以旧状态开工）：
+- MH-A08-E2-001 跨账号同 Principal 禁止自审，角色兼任按实际政策另核。 原记录（仅追溯） · E2_CONFIRMED_SCOPED：跨Account同Principal作者自审判断不能只做文本比较；同非创作者Reviewer/Publisher政策允许时不当然违规，不虚构第二自然人；验收：同一Principal多Account自审正反测试通过；不同Principal合法Reviewer路径通过；审计记录可追溯；源RC-REVIEW-33.a/RC-SHARED-05.a.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
 - API-001 GET /api/admin/assets（P/E5）：listAssets(kind,status,q)，fresh operator，台账非知识资格或完整分页；A-02/ADM资产，按实际授权及当前资格、筛选分页；原动作 API-001→FA-057-01/FA-X-027。 [查路由](../../../../apps/web/app/api/admin/assets/route.ts)
@@ -132,7 +136,7 @@ STC-03／治理与专业 Gate。投稿发布链依赖 01 投稿、02 身份、08
 - API-005 GET /api/admin/metrics/:id（P/E3）：metric_id返回全局engagement且granular:false，不冒单对象统计；A-02，按已批准指标逐对象范围；粒度未定先设计；原动作 API-005→FA-052-02/FA-X-023。 [查路由](../../../../apps/web/app/api/admin/metrics/[id]/route.ts)
 - API-006 GET /api/admin/metrics/engagement（P/E5）：登录operator，全局engagement及available，未证逐对象范围；A-02；适用指标口径；原动作 API-006→FA-056-01/FA-X-026。 [查路由](../../../../apps/web/app/api/admin/metrics/engagement/route.ts)
 - API-009 GET /api/admin/submissions（P/E3）：listSubmitted不接筛选分页请求；A17 E3：GET仅listSubmitted()，无req分页/筛选，Admin队列精确对象和页/筛选回程；保留Owner/Reviewer现有Guard，不新增目录真源；原动作 API-009→FA-053-01/FA-X-028。 [查路由](../../../../apps/web/app/api/admin/submissions/route.ts)
-- API-010 GET /api/admin/submissions/:id（P/E3）：getLatestRevision而非明确提交快照，缺失返回200 null；A17 E3/E2风险：实际getLatestRevision(id)而非冻结SubmissionSnapshot，空返回200/null；现行Admin V1.5精确投稿审核明确，逐对象角色/精确版读取，错版/无权拒；不推实际泄露；原动作 API-010→FA-053-02。 [查路由](../../../../apps/web/app/api/admin/submissions/[id]/route.ts)
+- API-010 GET /api/admin/submissions/:id（P/E3）：getLatestRevision而非明确提交快照，缺失返回200 null；A17 E3/E2风险：实际getLatestRevision(id)而非冻结SubmissionSnapshot，空返回200/null；现行 Admin V1.7 §9.7—9.9 与 API §15.1 按冻结投稿核对，逐对象角色/精确版读取，错版/无权拒；不推实际泄露；原动作 API-010→FA-053-02。 [查路由](../../../../apps/web/app/api/admin/submissions/[id]/route.ts)
 - API-020 GET /api/governance/gates/requests（P/E3）：reviewer/operator读最近50 gate_audits，不是待审candidate；A-03/GAT-007/ADM-029；实际独立审查对象；原动作 API-020→FA-062-01。 [查路由](../../../../apps/web/app/api/governance/gates/requests/route.ts)
 - API-023 GET /api/public/evidence/:id（P/HOLD）：服务端evidence_on_demand、quote scope、UUID，缺资格503及字段白名单；W-04/X-01/GAT-006；不得借其他consumer；原动作 API-023→FA-036-02/FA-048-01。 [查路由](../../../../apps/web/app/api/public/evidence/[id]/route.ts)
 - API-025 GET /api/public/works（P/E2）：listWatchEligible/no-store，共用目标consumer差额；W-01/M5-01/GAT-006；真实目标资格/权利；原动作 API-025→FA-005-01/FA-008-01。 [查路由](../../../../apps/web/app/api/public/works/route.ts)
