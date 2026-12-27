@@ -39212,7 +39212,7 @@
       }
     ]
   },
-  "next": "阶段6：正式母表289项XWK-001（288/308，173详细、115继承，余20）；继续XWK能力交付反查，随后历史45、U07/API及旅程责任终核、实质疑点补证及全文/main回读。",
+  "next": "阶段6：308/308能力交付反查已按唯一ID核销；下一唯一项为历史45条问题登记与当前责任分句/去重范围终交叉核对，随后152 U07/85 API及用户旅程（阶段0—5）实际证据及限制、实质疑点与最终准出五门全文/main回读。不重复根因或运行未整改产品。",
   "stage6_handoff_capability_GAT": {
     "date": "2026-12-27",
     "source_head": "0fff1effeffb81ad90504233087982a66d144ee0",
@@ -42087,5 +42087,1688 @@
       }
     ],
     "next": "阶段6：正式母表289项XWK-001（288/308，173详细、115继承，余20）；继续XWK能力交付反查，随后历史45、U07/API及旅程责任终核、实质疑点补证及全文/main回读。"
+  },
+  "stage6_handoff_capability_XWK": {
+    "date": "2026-12-27",
+    "source_head": "84281bd179e85a15d24ea191dac230ce258d7cf1",
+    "method": "17独立根因原件+3历史行、59去重源文件与两处已变源回读、308母表主责和Mapping交付反查",
+    "summary": {
+      "batch": 20,
+      "current_detailed": 17,
+      "inherited_report_exact_rows": 3,
+      "cumulative": 308,
+      "cumulative_detailed": 190,
+      "cumulative_inherited": 118,
+      "remaining": 0,
+      "precise_scope_or_calibration": 20,
+      "unique_id_coverage": 308,
+      "source_kind_counts": {
+        "DETAILED_CURRENT_CAPABILITY": 63,
+        "INHERITED_HISTORICAL_REPORT": 90,
+        "CURRENT_DETAILED_EVIDENCE": 125,
+        "INHERITED_RECONCILED_HISTORICAL_EVIDENCE": 9,
+        "INHERITED_REPORT_EXACT_ROW": 19,
+        "CURRENT_DETAILED_EVIDENCE_RETAINED": 2
+      }
+    },
+    "records": [
+      {
+        "order": 289,
+        "capability_id": "XWK-001",
+        "name": "HOME→EXP",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-001-20261226.json",
+        "source_blob_sha": "a080ad8dd5ecbbbf450fd3c1808e5f98ff3281c1",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HOME_EXP_LIVE_QUALIFIED_OBJECT_HANDOFF_MISSING",
+          "root_cause_type": [
+            "E3_HOME_LIVE_KNOWLEDGE_CARD_TO_EXP_NOT_CONNECTED",
+            "E3_LIVE_ENVELOPE_AND_TARGET_OBJECT_REVALIDATION_MISSING",
+            "E5_REAL_QUALIFIED_SOURCE_ROUND_TRIP_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-01"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "HOME liveCards=[]，只有Demo可交接知识对象；Live EXP将URL ref标未核、未绑定Focus。",
+          "BE": "home-feed提供主题摘要及独立PublishedWork而非Live知识卡；EXP未连接精确对象详情资格，G-05 Live Envelope未接。",
+          "DATA": "源TypedRef/Revision与真实证据尚无同一次合法目标端回执；URL非权限。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 C-01/§11.3/§14定义精确对象版本、来源证据、目标重验与返回。WP-G4-03 HOME源端、WP-G5-04 EXP目标端；不重做HOM-011/014。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-001-S6-01",
+            "type": "E3/E5",
+            "problem": "HOME Live知识卡为空，EXP URL对象未完成精确资格/Focus重核；HOM-014当前校准仍为同一C-01源目标/Envelope缺口及原触发HOLD，不重复。",
+            "responsibility": "主责 WP-G4-03，原B3连接/专业合同；C-01直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "按C-01复用HOME源与EXP WP-G5-04目标；合法精确TypedRef@Revision/来源证据、目标逐对象重核/持久回执、视角锚点与错版/撤权拒绝；不得以Demo卡冒真实。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-03",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-01-20261225.json",
+            "blob_sha": "06334499d956cf2624af338c7421732a4bd31270"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json",
+            "blob_sha": "8e79b2c3f0dcfc030f172df0cba06cd26045a232"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-014-20261226.json",
+            "blob_sha": "5a2f213f2245f4b346676e8be01f1ccd4ee3f669",
+            "historical_blob_sha": "11dc6512a42a49d9f909064fa793bbc947122380",
+            "change": "当前HOM-014明确C-01合同与Live Focus不接，根因仍共享，不增任务"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+            "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+          },
+          {
+            "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+            "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+          },
+          {
+            "path": "apps/web/app/actions/home-feed.ts",
+            "blob_sha": "f7ba676b94f16d320274b21158a315856a1cbee3"
+          },
+          {
+            "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+            "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 290,
+        "capability_id": "XWK-002",
+        "name": "HOME→WATCH",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-002-20261226.json",
+        "source_blob_sha": "a099b4144eed8e61defeee7cce300ff9945d6fe2",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HOME_WATCH_EXACT_REVISION_POSITIVE_VERIFIED_MISSING_REVISION_FALLBACK_REMAINS",
+          "root_cause_type": [
+            "E3_WATCH_ENTRY_MISSING_REVISION_CAN_SELECT_CURRENT_INSTEAD_OF_EXACT",
+            "E3_G05_ENVELOPE_RECEIPT_NOT_CONNECTED",
+            "E5_NEGATIVE_MISSING_REVISION_AND_END_TO_END_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-02"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "HOME PublishedWork独立卡、精确链接、WATCH返回原卡已运行；parseWatchEntry允许revision缺省，WatchGallery按work当前匹配。",
+          "BE": "目标以listWatchEligible重新查当前公开资格，撤权阻断；缺revision应拒绝而非选新版本。",
+          "DATA": "精确公开版本及指针已有真源；回程URL不等于G-05统一Envelope持久化。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "C-02及§11.9.1/§14精确WorkRevision和安全返回，WP-G4-03源端、W-01/WP-G3-01目标端。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-002-S6-01",
+            "type": "E3/E5",
+            "problem": "HOME→WATCH真实公开卡精确链接及回程已证；WATCH入口revision缺省可选当前版本，跨面指定来源语义不应静默换版；G-05封套未证。",
+            "responsibility": "主责 WP-G4-03，原B3连接/专业合同；C-02直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "保留普通WATCH独立策展入口可按其合同选当前作品；仅C-02 HOME来源和带精确目标的交接强制work+revision/recheck，回原视角/卡位，缺版/错版/撤权拒绝，与WP-G3-01目标协作。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-03",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-02-20261225.json",
+            "blob_sha": "6ed21ba060900b51e282ff5b5aa4823201f9f28e"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-012-20261226.json",
+            "blob_sha": "a02af1b3224f73ca09232e2ef9fe95014c8741bb"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-015-20261226.json",
+            "blob_sha": "6585c38b8459b902fbac07db2d43ae6faceb305d"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+            "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+            "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+          },
+          {
+            "path": "apps/web/lib/watch-entry.ts",
+            "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 291,
+        "capability_id": "XWK-003",
+        "name": "HOME→Studio",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-003-20261226.json",
+        "source_blob_sha": "a6eca05ea8e9780174ce5c41332cbdd3890c0ae6",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "C07_DESIGN_SUPPLEMENT_EXISTS_SHARED_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP_LIVE_HOLD",
+          "root_cause_type": [
+            "D_SHARED_GL013_PRODUCT_LEVEL_AUTHORITY_AND_FORMAL_MAPPING_INDEX_GAP",
+            "E3_C07_SOURCE_AND_U0_ORIGIN_CONTEXT_UNCONNECTED_UNDER_HOLD",
+            "E5_LIVE_C07_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-01",
+            "H-01",
+            "C-06",
+            "G-05"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Live HOME知识卡无进入Studio入口，Studio U0不接收来源预填；无自动建Project。",
+          "BE": "当前Task route不接origin_context；既有U0独立正确，缺精确来源重核及确认幂等绑定。",
+          "DATA": "无同一HOME源Revision→Brief→Project/Root持久化谱系；历史权限边界保持。"
+        },
+        "design_reconciliation": {
+          "status": "PARTIAL",
+          "conclusion": "C-07 §3.7/11.3.7及PD-05/WP-G4-03已补合同，仍缺GL-013 ProductLevel施工级权威与C-07在唯一40登记的承接。与HOM-013同根因，不另造Mapping、不拿C-06冒充。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-003-S6-01",
+            "type": "D2/D3与E3候选/E5",
+            "problem": "C-07/PD-05专属连接合同存在，但GL-013 ProductLevel权威及正式关系索引仍待校；当前无直接Mapping边，不能强派C-06或新Mapping；LIVE来源与U0未接，既有HOLD。",
+            "responsibility": "A18设计归位与原准入后工程 WP-G4-03",
+            "acceptance": "A18定点补GL-013及C-07正式承接，归位B3/MHKA-02/体验合同、现行关系索引；授权后在可编辑草稿重核精确来源与用途，用户确认才建Project/Task，取消零写；保持原HOLD。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-03",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-013-20261226.json",
+            "blob_sha": "8322bb1a004ac91f5b28c19103caf20911c98efa"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+            "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+          },
+          {
+            "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+            "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/route.ts",
+            "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 292,
+        "capability_id": "XWK-004",
+        "name": "EXP→Studio",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-004-20261226.json",
+        "source_blob_sha": "60571144eee74555fd73455e2255b3c2fbc0f607",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "C08_A_LINE_DESIGN_SUPPLEMENT_COMPLETE_LIVE_UNCONNECTED",
+          "root_cause_type": [
+            "E3_C08_LIVE_ENVELOPE_AND_U0_EDITABLE_DRAFT_NOT_CONNECTED",
+            "E3_C08_ORIGIN_REVISION_LINEAGE_NOT_PERSISTED",
+            "E5_C08_FULL_LIVE_AND_CANCEL_ZERO_WRITE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-06",
+            "X-03"
+          ],
+          "context": [
+            "S-01",
+            "X-02"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "EXP Live无进入Studio链接；Studio现有U0但不消费EXP来源。",
+          "BE": "G-05类型已定义，Live requestHandoff未接；既有ResearchTask无精确来源Envelope承接，目标需重新权限核验。",
+          "DATA": "未见C08同一origin@Revision/return→Brief/Task谱系；现有ExploreSession metadata非完整Focus/Trail。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "WP-G5-04及B3 V1.62+ C-08 §11.4.10/11.9已完成A线专属连接合同，原第4类逻辑缺口已补；C-08是连接ID不是新增Mapping，不借C-07/PD-05。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-004-S6-01",
+            "type": "E3/E5",
+            "problem": "C-08设计已形成，EXP Live无Studio来源入口，U0无EXP精确来源Envelope/回读，Live完整旅程未证。",
+            "responsibility": "主责 WP-G5-04，原B3连接/专业合同；C-06、X-03直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "按C-08独立连接与G-05统一封套，合法来源→目标重核→用户可编辑草稿/确认→同Project/Root/Brief/Receipt；取消、错版、撤权零写；不借C-07或新Mapping。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G5-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+            "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-X-03-20261225.json",
+            "blob_sha": "625a3f17441ca161c41644ea731dd12a36d8cfb2"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+            "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+          },
+          {
+            "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+            "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/route.ts",
+            "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 293,
+        "capability_id": "XWK-005",
+        "name": "EXP→WATCH",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-005-20261226.json",
+        "source_blob_sha": "54c065fa0478d040d2d7a009fea4385d5260d09d",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "EXP_WATCH_LIVE_SOURCE_ACTION_DEMO_ONLY",
+          "root_cause_type": [
+            "E3_EXP_LIVE_EXACT_WORKREVISION_HANDOFF_MISSING",
+            "E3_G05_FOCUS_EVIDENCE_RETURN_LINEAGE_INCOMPLETE",
+            "E5_LIVE_EXP_WATCH_AND_BACK_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-03"
+          ],
+          "context": [
+            "G-05",
+            "W-01"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "ExploreWorkbench watchLink非DEMO返回null；Demo可以完整走EXP→WATCH→EXP→HOME。",
+          "BE": "WATCH exact入口和公开资格Guard已有，EXP Live无合格Work关联来源及请求Envelope。",
+          "DATA": "当前真实EXP metadata不代表Focus、Branch、Evidence或合法Work关系，G-05统一Envelope未落。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "C-03及§11.9双向，EXP源端提供合法精确WorkRevision/章节/证据/返回，WATCH目标重新核验；不混同反向XWK-008。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-005-S6-01",
+            "type": "E3/E5",
+            "problem": "EXP Live无合法作品关系及交接入口；WATCH已有目标重验，但反向WATCH→EXP不是本方向。",
+            "responsibility": "主责 WP-G5-04，原B3连接/专业合同；C-03直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "C-03合格EXP Focus/证据→精确WorkRevision/章节→明示选择，WATCH重新核资格，返回相同Focus；无权错版/失效拒绝。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G5-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+            "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-026-20261226.json",
+            "blob_sha": "6a6502e1d7c6e6e94f7c27dff736282620e4a492"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-027-20261226.json",
+            "blob_sha": "c4018d0d4cc209f187f3b500b94a70122ea754fa"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+            "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+            "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+            "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 294,
+        "capability_id": "XWK-006",
+        "name": "Studio→WATCH",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-006-20261226.json",
+        "source_blob_sha": "61913e4cd38db398b5709d31b0401730651d349b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "STUDIO_ADMIN_WATCH_LOCAL_FORMAL_CHAIN_PROVEN_NOT_SAME_USER_FULL_JOURNEY",
+          "root_cause_type": [
+            "E3_STUDIO_TO_ADMIN_PUBLICATION_STATE_AND_EXACT_RESULT_FEEDBACK_NOT_CONNECTED",
+            "E3_FULL_PROJECT_ROOT_AND_CONTEXT_LINEAGE_INCOMPLETE",
+            "E5_SAME_PROJECT_U0_U4_APPROVAL_PUBLIC_WATCH_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-04"
+          ],
+          "context": [
+            "G-05"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Studio U4提交状态及通用/watch入口不等于已发布同一作品；Admin已发布卡精确引导WATCH，Studio未回读退回/发布状态。",
+          "BE": "提交snapshot、Reviewer非自审、Operator发布/撤回、WATCH listWatchEligible真实保护；无同一新U0贯通所有。",
+          "DATA": "Batch08 Project ca12... rev17真实投稿但publication_eligible=false；Batch09是合法样本流程，不能拼接。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "C-04规定精确WorkRevision→独立Reviewer→Operator→合法公开WATCH；资格/发布审批分离完整，Studio回读Admin状态细节缺口已在C-04/相关STD能力登记D，不重复。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-006-S6-01",
+            "type": "E3/E5",
+            "problem": "新稿已投稿但public eligibility=false；Admin/WATCH另件旧作品证据有效但不能拼接，Studio未完整回读退回/决定/发布状态。设计细节差额由C-04相关STD原记录承接。",
+            "responsibility": "主责 WP-G3-01，原B3连接/专业合同；C-04直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "C-04协同WP-G1G2-02与STD，复用同一新Project/Root/WorkRevision→正式投稿→独立审核/退回→合法发布→WATCH实读/撤权及Studio回读，生产资格与公开权限独立。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G3-01",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json",
+            "blob_sha": "83ef182c2fea6ee386d2d43729d16030a8c4fa51"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+            "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+            "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 295,
+        "capability_id": "XWK-007",
+        "name": "Studio→Personal Space",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-007-20261226.json",
+        "source_blob_sha": "ff6deaf4d78bb0382b5664a95e2dce23788ee5a9",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PD06_A_LINE_CLOSED_REFERENCE_LIVE_POSITIVE_COPY_RIGHTS_HOLD",
+          "root_cause_type": [
+            "E3_REFERENCE_COPY_AND_SOURCE_RIGHTS_REVOCATION_LIFECYCLE_PARTIAL",
+            "E5_PRODUCTION_POSITIVE_COPY_RETURN_WITHDRAWAL_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-06"
+          ],
+          "context": [
+            "C-05",
+            "S-03",
+            "P-02",
+            "P-03"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Studio资产drawer真实Reference/Copy，Personal列表真实引用，Copy权限unknown时明确拒绝。",
+          "BE": "studio-personal-repository独立Personal Reference/Copy，校验精确源/Owner/retain；禁止自动复制。",
+          "DATA": "Batch12真实Reference只存最小标签与精确ref，删除软删未改变源；生产Copy 0，合法正向仅隔离。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "WP-G6-07/B3 §11.7.14 PD-06已补Reference默认与Copy显式、权限、删除；原第4类设计缺口已闭合。当前Crosswalk C-06直接为全局连接，原WP没有新增专属Mapping；关系责任冲突留最终复核。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-007-S6-01",
+            "type": "E3/E5",
+            "problem": "Reference真存最小标签、精确Ref且源未变，Copy因许可unknown安全拒绝，合法正向仅隔离；C-06为直接全局关系，不新加专属Mapping。",
+            "responsibility": "主责 WP-G6-07，原B3连接/专业合同；C-06直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "沿PD-06/B3 §11.7.14复用Reference/Copy真源，Reference不复制正文；仅合法retain时验Copy的来源/用途、撤权、成员变化、删除独立及回源；不放宽当前门。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G6-07",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-07_Studio至Personal连接合同与PersonalWorld真源隔离定点审查报告_20261220_V0.1.md",
+            "blob_sha": "c08036e38397d64073bc8bbc3bbf4347b5a66c88"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json",
+            "blob_sha": "eafe2b4cd4c5fd98cb480b2ba4fb9430dbab5cf0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+            "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+          },
+          {
+            "path": "packages/data-access/src/studio-personal-repository.mjs",
+            "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 296,
+        "capability_id": "XWK-010",
+        "name": "Personal Space→来源工作面",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-010-20261226.json",
+        "source_blob_sha": "840c66fb50bc08fba08c70bc968980f0b618135b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PERSONAL_RETURN_JOURNEY_WATCH_ADAPTERS_PRESENT_EXP_STUDIO_DISABLED",
+          "root_cause_type": [
+            "E3_SOURCE_SURFACE_RESUME_ADAPTER_COVERAGE_INCOMPLETE",
+            "E3_PERSONAL_TARGET_SOURCE_EXACT_RESUME_UI_CHAIN_INCOMPLETE",
+            "E5_SAME_USER_PERSONAL_TO_WATCH_EXP_STUDIO_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "C-05"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Personal有Resume/Journey UI，源适配JOURNEY/WATCH可用；EXP/STUDIO明确HOLD，WATCH个人动作仍disabled。",
+          "BE": "registry启用WATCH/JOURNEY，watch-resume-source逐请求查Owner/work/rev/deviceScope与当前资格，ENDED不恢复；EXP/STUDIO无正式适配器。",
+          "DATA": "原域WatchSession独立进度，Personal Resume保存引用，不复制进度正文。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "P-03及§11.7.4—14规定来源域保存Checkpoint、Personal只引用，跨面重新验Owner/精确Revision/资格；C-05共享WATCH。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-010-S6-01",
+            "type": "E3/E5和源准入",
+            "problem": "Personal Resume已验WATCH/JOURNEY窄路径、ENDED拒绝；EXP/STUDIO未准入明示HOLD，源域进度真源独立。",
+            "responsibility": "主责 WP-G6-04，原B3连接/专业合同；P-03直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "按P-03保留已证适配器；源适配获准后真实同Precision/Owner/版本/位置及返回锚点，拒错版、撤权、ENDED，不复活历史，不用WATCH进度代其他源。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G6-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-03-20261225.json",
+            "blob_sha": "eafe2b4cd4c5fd98cb480b2ba4fb9430dbab5cf0"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json",
+            "blob_sha": "410e5dd099e50629bbbd9ab918c8cee5ddf61f38"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+            "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json",
+            "blob_sha": "50ba5cd13d68251280cef5e5ad378dff568747f3"
+          },
+          {
+            "path": "apps/web/lib/personal-resume-source-registry.ts",
+            "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+          },
+          {
+            "path": "apps/web/lib/watch-resume-source.ts",
+            "blob_sha": "12900cb0ab142220410d95710369f26a04571281"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 297,
+        "capability_id": "XWK-012",
+        "name": "全局Host跨面接续",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+        "source_blob_sha": "69c3cda6e00ae02fc5ea5e84c085f74916be7538",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "original": {
+          "exact_row": "| XWK-012 全局Host跨面接续 | 唯一Host、Live任务Store、Studio项目/任务创建、status/events读取与同浏览器Store订阅存在 | 五面缺可信ProjectRef/TaskRef，合法动作仍为空；没有同一新Project/WorkRevision在六面逐一输入、执行、回执、Checkpoint恢复的完整正向链。 |"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-06"
+          ],
+          "context": [
+            "G-04",
+            "G-05"
+          ]
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-012-S6-01",
+            "type": "E3/E5",
+            "problem": "由报告§10.6.1前实际XWK-012及C-06终核继承：唯一Host和M5 Studio任务创建/读取存在，五面缺合法Project/Task上下文及统一Envelope/Checkpoint/Receipt，现有窄链不可外推。",
+            "responsibility": "原主责 WP-G4-04；继承原准入、现行B3/安全/体验合同与Mapping，不解锁无授权事项。",
+            "acceptance": "C-06/G-04/G-05统一单Host，按MOH-006/012/013/014共享整改，从获准六面源发起/重验/恢复同对象任务，非法/过期/跨主/错版拒绝；不重建Task。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE"
+        },
+        "verification_limits": [
+          "继承原报告实证/限制，未新复跑生产或浏览器，不改变已证局部或授权门。"
+        ],
+        "handoff_status": "REVIEWED_INHERITED_PRECISE_HANDOFF"
+      },
+      {
+        "order": 298,
+        "capability_id": "XWK-014",
+        "name": "跨面权限再判断",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+        "source_blob_sha": "69c3cda6e00ae02fc5ea5e84c085f74916be7538",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "original": {
+          "exact_row": "| XWK-014 跨面权限再判断 | 第6类生产证据HOLD；WP-G7-02平台身份底座，WP-G6-01承担Personal消费者端 | 部分目标API按请求重验身份/Owner；生产Grant/Membership为0；通用Operator守卫仍存在，且没有六工作面完整交接与目标端重鉴权正反例 | **已确认：局部目标端重验存在，跨工作面统一授权再判断的完整证据不存在。** 不能把某条Owner-only API的正反例扩张为跨面能力通过。 |"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "AUTH-01",
+            "AUTH-02"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-014-S6-01",
+            "type": "E2/E5及历史准入",
+            "problem": "继承§10.5原行：部分目标API可信Session/Owner重验已证，生产Grant/Membership样本0；通用Operator守卫及全工作面重验未证，不凭局部负例或空表推权限通过/泄漏。",
+            "responsibility": "原主责 WP-G7-02；继承原准入、现行B3/安全/体验合同与Mapping，不解锁无授权事项。",
+            "acceptance": "AUTH-01/AUTH-02直接、S-02依赖；逐入口可信Account/Principal/Project/对象@Revision/Grant/用途、权利资格重验，完整正负权限矩阵；维持第6类生产证据HOLD，不虚构权限。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G7-02",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE"
+        },
+        "verification_limits": [
+          "继承原报告实证/限制，未新复跑生产或浏览器，不改变已证局部或授权门。"
+        ],
+        "handoff_status": "REVIEWED_INHERITED_PRECISE_HANDOFF"
+      },
+      {
+        "order": 299,
+        "capability_id": "XWK-015",
+        "name": "跨面状态不串用",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-015-20261226.json",
+        "source_blob_sha": "5b760d4df982f7c5a4c892dfaa5b258093716f73",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "WATCH_OWNER_REVISION_AND_CALLER_SCOPE_PARTITION_PROVEN_DEVICE_IDENTITY_AND_FULL_CROSS_SURFACE_RESTORE_UNVERIFIED",
+          "root_cause_type": [
+            "E2_SERVER_VERIFIED_SCOPE_AND_PRINCIPAL_BINDING_SCHEMA_GAP_SHARED_W02_W03",
+            "E5_CROSS_SURFACE_OWNER_REVISION_AND_MODE_STATE_ISOLATION_NOT_FULLY_VERIFIED",
+            "E5_PRODUCTION_IN_PLACE_ROLLBACK_STORAGE_AND_ROLE_RESTORE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-03"
+          ],
+          "context": [
+            "C-04"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "WATCH按作品版本及设备范围恢复，Demo独立；各面状态不串用的完整实际切换未证。",
+          "BE": "W-03 repository RLS Owner+exact work/revision/device，Session与资格逐请求重核，CAS和幂等；旧行不读。",
+          "DATA": "继承W-03只读生产17列、13行无缺归属、2条legacy隔离、44 receipts、两项迁移已入账；不重新迁移。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 W-03/H-04/05、C-04边界、精确Owner/WorkRevision/device及Live/Demo隔离；迁移前状态已过时，非设计缺项。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-015-S6-01",
+            "type": "E2/E5",
+            "problem": "W-03历史迁移、旧行隔离、WATCH exact版本/Owner/device、两次还原已核；服务端scope与Principal合同差额共W-02/W-03，未证全跨面隔离。",
+            "responsibility": "主责 WP-G3-02，原B3连接/专业合同；W-03直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "复用既有结构/迁移/备份；验证六面切换不同Owner/Revision/device/Live/Demo隔离，不读旧孤儿行；真实灾备/连接角色还原按原未证范围。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G3-02",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-03-20261225.json",
+            "blob_sha": "573c572f49c54266c706f593c372971b8ec46e3c"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+            "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 300,
+        "capability_id": "XWK-016",
+        "name": "单人多角色权限隔离",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+        "source_blob_sha": "69c3cda6e00ae02fc5ea5e84c085f74916be7538",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "original": {
+          "exact_row": "| XWK-016 单人多角色权限隔离 | 第6类生产证据HOLD；WP-G7-02主责 | 生产未证明多角色Grant/撤权链；Session以动态角色数组表达，没有ActiveRole；通用Operator旁路仍在，特定五入口的收紧只证明局部 | **已确认：多角色角色标签存在，但按Account/Principal/项目/动作/范围隔离的生产行为未证。** |"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "AUTH-01",
+            "AUTH-02"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-016-S6-01",
+            "type": "E2/E5及历史准入",
+            "problem": "继承§10.5原行：单人多角色动态标签已有，Grant/Membership未触发，ActiveRole/Principal/项目动作范围与通用Operator旁路责任见AUTH-01/AUTH-02，5个局部入口限制不可外推。",
+            "responsibility": "原主责 WP-G7-02；继承原准入、现行B3/安全/体验合同与Mapping，不解锁无授权事项。",
+            "acceptance": "尊重同一自然人多身份及自审等专业门，按Session/Principal/Grant、项目动作范围、撤权和依法独立角色隔离，实证跨域授权/拒绝；不造第二人或资格。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G7-02",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE"
+        },
+        "verification_limits": [
+          "继承原报告实证/限制，未新复跑生产或浏览器，不改变已证局部或授权门。"
+        ],
+        "handoff_status": "REVIEWED_INHERITED_PRECISE_HANDOFF"
+      },
+      {
+        "order": 301,
+        "capability_id": "XWK-017",
+        "name": "作品发布与知识资格分离",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-017-20261226.json",
+        "source_blob_sha": "80064b9232ec45d772ea611385683c76e5a604dc",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "FORMAL_PUBLICATION_WATCH_CONSUMER_PURPOSE_MISMATCH_RISK_SHARED_M501",
+          "root_cause_type": [
+            "E1_FORMAL_PUBLISH_AND_WATCH_CONSUMER_PURPOSE_BINDING_MISMATCH_SHARED_M501",
+            "E5_SAME_NEW_QUALIFIED_WORK_PUBLIC_CONSUMPTION_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01",
+            "C-04",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "current_code_facts": {
+          "FE": "Studio正向投稿仍publication_eligible=false，Admin已发布页面与WATCH目录独立，不能以已审标签当专业资格。",
+          "BE": "studio-formal-qualification L124 producer+m5-remediation；formalPublish绕过旧显式watch资格核查；publication-watch-sql回用ga.consumer/ga.purpose，未核目标watch消费上下文。与M5-01同根因，非已证泄漏。",
+          "DATA": "独立Gate、快照、editorial与PublishedPointer分别存；ca12新稿权利unknown正确阻断。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "M5-01/C-04/W-01明确独立Gate、精确用途/消费者/范围、审核发布不等于知识资格。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-017-S6-01",
+            "type": "E1/E2/E5",
+            "problem": "生产者G5与Watch目标consumer的资格差额已在M5-01/GAT-006/009/C-04登记，当前publish/SQL沿ga原consumer核验；现新作品缺公开资格拒绝属正确。",
+            "responsibility": "主责 WP-G3-01，原B3连接/专业合同；W-01、C-04、M5-01直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "以目标WATCH消费用途/consumer/scope/精确Revision/rights逐请求核验，独立Gate≠作品审核，保留新作品正确拒绝，合法同对象及撤权负例；不另立重复任务。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G3-01",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json",
+            "blob_sha": "92ffe061352f25ff048fedcdd2dd5242b193db44"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-01-20261225.json",
+            "blob_sha": "81759d8fd2ec84bc0b3481335c718763aba7a6b1"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json",
+            "blob_sha": "83ef182c2fea6ee386d2d43729d16030a8c4fa51"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+            "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH20_WATCH_QUAL_PROD_VERIFY_20261224.json",
+            "blob_sha": "d9c79156ca36fa4064c159d3c59eff9424a44440"
+          },
+          {
+            "path": "apps/web/lib/studio-formal-qualification.ts",
+            "blob_sha": "c2b374de0d660ab01913f583cef159fb5879a8b9"
+          },
+          {
+            "path": "apps/web/lib/formal-publication-chain.ts",
+            "blob_sha": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+          },
+          {
+            "path": "apps/web/lib/publication-watch-sql.mjs",
+            "blob_sha": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 302,
+        "capability_id": "XWK-018",
+        "name": "用户数据与知识真源分离",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-018-20261226.json",
+        "source_blob_sha": "53cdf43a313d9c476b6144e0f957fcc707a936e5",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PERSONAL_AND_KNOWLEDGE_TRUTH_SEPARATED_LOCAL_PRODUCTION_BUT_GRANT_MIGRATION_RECOVERY_HOLDS",
+          "root_cause_type": [
+            "E5_PERSONAL_MIGRATION_PROVENANCE_AND_RECOVERY_NOT_FULLY_VERIFIED",
+            "E3_CONSUMER_GRANTEE_RESOURCE_SCOPE_GRANT_GUARD_SHARED_P02",
+            "E5_CROSS_DOMAIN_FULL_ACCESS_AND_DELETE_ISOLATION_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-02",
+            "M5-01"
+          ],
+          "context": [
+            "AUTH-02",
+            "S-03"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Personal收藏/副本/删除独立；Batch12真实Reference显式动作及源不变，用户数据不自动作知识。",
+          "BE": "studio-personal-repository源权限与引用分离；P-02 current_grant_allows缺grantee/resource scope的已核局部问题，生产激活HOLD且无消费链。",
+          "DATA": "真实Reference最小标签/精确ref，Copy生产0；历史迁移账本/备份恢复证据待G7核，不据存在表宣称通过。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "WP-G6-07/KALC/P-02/M5-01完整个人数据独立、不自动进入知识真源、Agent授权与源ACL分离。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-018-S6-01",
+            "type": "E3/E5",
+            "problem": "个人Reference源不变的窄链已证；P-02 current_grant_allows grantee/resource scope差额共享，Copy生产0，跨域授权/迁移及还原须按原未证范围。",
+            "responsibility": "主责 WP-G6-07，原B3连接/专业合同；P-02、M5-01直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "Personal默认DENY且独立真源，合法同对象授权与授权终止，Reference/Copy/源删除边界、跨Owner及Agent消费拒绝；复用P-02/G7，不重复验证已有备份。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G6-07",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G6-07_Studio至Personal连接合同与PersonalWorld真源隔离定点审查报告_20261220_V0.1.md",
+            "blob_sha": "c08036e38397d64073bc8bbc3bbf4347b5a66c88"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-P-02-20261225.json",
+            "blob_sha": "5be1d6f98e6f93e6a2fbcfa3980ccc0f89869f89"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json",
+            "blob_sha": "92ffe061352f25ff048fedcdd2dd5242b193db44"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-AUTH-02-20261225.json",
+            "blob_sha": "86236428688685f6b8811920859131a61d7ece06"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json",
+            "blob_sha": "a47d4357b516ef209d2db1614f0cb3fb7686ba47"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-024-20261226.json",
+            "blob_sha": "511ef9033a8013c9a486909907de238ba6dc315a"
+          },
+          {
+            "path": "packages/data-access/src/studio-personal-repository.mjs",
+            "blob_sha": "e14373aeef2fb2e510f015b36f19969e3993f691"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 303,
+        "capability_id": "XWK-019",
+        "name": "失败可解释与可恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-019-20261226.json",
+        "source_blob_sha": "de5a7654f84b866c87774691a66ca75cd77382bc",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "FAILURE_EXPLANATION_SPECIALIST_GUARDS_PRESENT_GLOBAL_EVENTS_FAILURE_SILENT",
+          "root_cause_type": [
+            "E3_LIVE_EVENT_READ_FAILURE_SILENTLY_DISCARDED_SHARED_MOH018",
+            "E3_LIVE_ENVELOPE_AND_RECOVERY_ANCHOR_NOT_CONNECTED_SHARED_G05",
+            "E5_REAL_CROSS_SURFACE_FAILURE_RECOVERY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "G-04",
+            "C-06"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Live Host部分HOLD/错误可见；events读取失败被当null并继续投影；仅Studio能精确恢复任务，其他面缺同根任务重入。",
+          "BE": "live-task-store L228—241事件失败忽略，status正确失败关闭；真实专业任务恢复/权限护栏存在。",
+          "DATA": "真实ResearchTask/Checkpoint/Receipt独立，Live跨面统一Envelope/return锚点未持久化；不伪造事件。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "G-05/§13.6及C-06目标端重核、失败与未知回执分离、ReturnAnchor重入；不重做MOH-018。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-019-S6-01",
+            "type": "E3/E5",
+            "problem": "Host事件读失败仍投影及Live Envelope/return锚点不接共MOH-018/G-05，既有专业对账与任务恢复不等于全链。",
+            "responsibility": "主责 WP-G4-04，原B3连接/专业合同；G-05直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "共用MOH-018事件失败/未知回执对账/G05语义，显示部分历史、拒非法缓存、幂等恢复、原场景返回，验收真实跨面断线/撤权/错版；不造回执。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 304,
+        "capability_id": "XWK-020",
+        "name": "统一版本与依赖连续性",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-020-20261226.json",
+        "source_blob_sha": "65b423f56bc0160157dbd39b1e250b322d06fad2",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "EXACT_REVISION_LOCAL_CAS_EXISTS_SHARED_LEGACY_DEPENDENCY_PROPAGATION_UNVERIFIED",
+          "root_cause_type": [
+            "E1_LEGACY_UNPINNED_DOMAIN_DEPENDENCY_EDGES_SHARED_EXP031_GAT010",
+            "E3_DEPENDENCY_CHANGE_AND_CROSS_SURFACE_CURRENT_RECHECK_INCOMPLETE",
+            "E5_SAME_PROJECT_REVISION_INVALIDATION_RECOVERY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-01"
+          ],
+          "context": [
+            "C-04",
+            "S-03"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Studio真实作品rev15→16→17，目标WATCH拒绝错版已有局部证；用户跨面统一依赖归因与影响未闭环。",
+          "BE": "精确CAS及独立Gate/当前validity已有；旧依赖缺双端Revision限制传播，出处快照不能自动作当前资格。",
+          "DATA": "继承EXP-031/GAT-010 Batch14生产964 edges双端pin 0、22 BLOCKED无APPLIED；不是数据完全不存在，不盲回填。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "M5-01/S-03/C-04及KALC明确精确版本、依赖闭包、当前权利、失效先阻断；不重复设计。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-020-S6-01",
+            "type": "E1/E3/E5",
+            "problem": "精确CAS及独立Gate存在；领域依赖两端版本未绑定与EXP-031/GAT-010共享根因；22 BLOCKED不能当传播放行或完成。",
+            "responsibility": "主责 WP-G1-08，原B3连接/专业合同；M5-01直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "依KALC/M5-01同源精确依赖、先阻断再按授权重审、合法未受影响分支保留；逐工作面重查版本/权利/资格，禁止盲回填及重造谱系。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1-08",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-M5-01-20261225.json",
+            "blob_sha": "92ffe061352f25ff048fedcdd2dd5242b193db44"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-031-20261226.json",
+            "blob_sha": "3d4d1bb4fa4be672f42f405a267c7803d736e060"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json",
+            "blob_sha": "66c620ad1c993965b6e670cf8f6cd1930c475bea"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+            "blob_sha": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "apps/web/lib/publication.ts",
+            "blob_sha": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 305,
+        "capability_id": "XWK-008",
+        "name": "WATCH→EXP",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-008-20261226.json",
+        "source_blob_sha": "a396313007f1cefcdbbd92336ce1f1fada72e5bb",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "WATCH_EXP_MINIMAL_ORIGIN_AND_RETURN_LIVE_VERIFIED_FULL_EXPLORATION_CONTEXT_NOT_CLOSED",
+          "root_cause_type": [
+            "E3_EXP_RETURN_FOCUS_TRAIL_EVIDENCE_AND_UNIFIED_ENVELOPE_INCOMPLETE",
+            "E5_FULL_WATCH_EXP_EXPLORATION_AND_BACK_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-03"
+          ],
+          "context": [
+            "C-02",
+            "C-05",
+            "W-01"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "WatchGallery真实显式按钮，EXP显示ORIGIN_VERIFIED且不冒称合格Focus；返回服务恢复精确章节。",
+          "BE": "POST/GET/return Owner-only、重核精确WorkRevision和资格、归档拒绝；WatchHandoffOrigin白名单不含完整Focus/evidence、无G05 Envelope关联。",
+          "DATA": "public.explore_sessions origin_snapshot真实持久化最小元数据；完整Trail/Branch/Checkpoint HOLD。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "C-03双向精确WorkRevision/chapter/timecode/Focus/Evidence及返回；不能把WATCH资格当EXP资格。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-008-S6-01",
+            "type": "E3/E5",
+            "problem": "WATCH→EXP显式入口、ORIGIN_VERIFIED、精确回程及撤权负例局部已证；真实EXP合格Focus/Evidence/Trail及统一Envelope未闭合。",
+            "responsibility": "主责 WP-G3-05，原B3连接/专业合同；C-03直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "保留现有C-03窄链，合格对象Focus/证据轨迹/Checkpoint及按目标资格重查，精确回作品章节，撤权/失效拒绝；WATCH资格并非EXP资格、不扩C-05。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G3-05",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+            "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G5-04_EXP跨工作面接入交接与返回定点审查报告_20261220_V0.1.md",
+            "blob_sha": "ff0d87df890a2acd74ed82ce068fdaa0f1cfecac"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "apps/web/lib/watch-explore-handoff.ts",
+            "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+          },
+          {
+            "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+            "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          },
+          {
+            "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+            "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 306,
+        "capability_id": "XWK-009",
+        "name": "WATCH→Personal Space",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-009-20261226.json",
+        "source_blob_sha": "76ca14be11193eb85c6811048890a28772848acc",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "WATCH_PERSONAL_EXPLICIT_ACTIONS_DEFER_AND_ADAPTER_PARTIAL",
+          "root_cause_type": [
+            "E3_EXPLICIT_WATCH_SAVE_NOTE_RESUME_ACTIONS_NOT_CONNECTED_UNDER_DEFER",
+            "E5_SAME_USER_EXACT_WATCH_PERSONAL_LINK_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-05",
+            "W-05"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "WatchGallery收藏/札记/继续体验三个按钮disabled；Personal对象API已有，不擅自开放。",
+          "BE": "WATCH Resume verifier/来源发现已有；Personal saves/notes确实存在，WATCH未接明示动作或同对象跨面回执。",
+          "DATA": "WATCH progress/Session独立；Personal只存引用，未证从WATCH真实收藏/札记落同对象后读回。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "C-05/W-05明确用户显式收藏/札记/继续、精确版本、Personal独立真源及Grant；原DEFER按依赖解除，不设自动行为。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-009-S6-01",
+            "type": "E3候选/E5与DEFER",
+            "problem": "WATCH显式收藏/札记/继续体验按钮disabled按DEFER正确；Personal服务、WATCH Resume来源读取窄路径已证不等于C-05；不得绕过H-09/10/14/15。",
+            "responsibility": "主责 WP-G3-04，原B3连接/专业合同；C-05、W-05直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "先按原依赖解除及正式准入，合法Owner显式收藏/札记/Resume、exact WorkRevision/权限/幂等/回读及返回，撤权/错版拒绝，不自动写个人数据。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G3-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-05-20261225.json",
+            "blob_sha": "410e5dd099e50629bbbd9ab918c8cee5ddf61f38"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-W-05-20261225.json",
+            "blob_sha": "2b16bb4d55322f4ef6f080547a753c95d631e3a3"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+            "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+          },
+          {
+            "path": "apps/web/app/watch/WatchGallery.tsx",
+            "blob_sha": "6fde5833854fdfbcc06014b9fc87b286de100e0c"
+          },
+          {
+            "path": "apps/web/lib/personal-resume-source-registry.ts",
+            "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 307,
+        "capability_id": "XWK-011",
+        "name": "Admin→业务对象",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-011-20261226.json",
+        "source_blob_sha": "8bc8a10e5bb7ea07bbb197316d1f2cdf0211bd7f",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "ADMIN_OBJECT_TASK_RETURN_CONTEXT_PARTIAL",
+          "root_cause_type": [
+            "E3_ADMIN_GENERIC_BUSINESS_OBJECT_AND_QUEUE_CONTEXT_NOT_CONNECTED",
+            "E3_LIVE_ENVELOPE_AND_EXACT_RETURN_STATE_NOT_PERSISTED",
+            "E5_REAL_GENERIC_ADMIN_OBJECT_RETURN_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-04"
+          ],
+          "context": [
+            "A-02",
+            "A-03"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "AdminWorkbench L130—162仅选Reviewer pending work触发TypedRef，return /admin无queue/filter/selection；已发布结果WATCH入口精确。",
+          "BE": "Admin分散原领域服务且部分审计/决定；缺通用业务对象交接Envelope/Receipt；不新建第二对象/审核账本。",
+          "DATA": "当前工作区/筛选/目标上下文没有持久化整体返回，已发布指针不是通用GovernanceTask。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 §11.6.3/.7/.9、C-04与A-02/A-03要求精确对象Revision、队列上下文、身份权限、返回位置；保持专业对象真源。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-011-S6-01",
+            "type": "E3/E5",
+            "problem": "Admin只对Reviewer待审作品选TypedRef，回/admin丢队列/筛选/对象状态，真实已发布WATCH入口独立不重复。",
+            "responsibility": "主责 WP-G1G2-02，原B3连接/专业合同；C-04直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "按B3 §11.6.3/.7/.9与G-05复用真实领域业务对象，精确Revision→目标重验→原队列/筛选/选择返回；权限变化显式拒绝，不另建治理账本。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G1G2-02",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-04-20261225.json",
+            "blob_sha": "83ef182c2fea6ee386d2d43729d16030a8c4fa51"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+            "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json",
+            "blob_sha": "4e8fa5395a71687ff282aaf0c4541b2a098d8abc"
+          },
+          {
+            "path": "apps/web/app/admin/AdminWorkbench.tsx",
+            "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 308,
+        "capability_id": "XWK-013",
+        "name": "来源锚点与返回锚点",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-XWK-013-20261226.json",
+        "source_blob_sha": "6a1b0f36540e1f1901980195ee35bd00baf5d2c6",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "G05_ANCHOR_CONTRACT_CONFIRMED_LIVE_FULL_ORIGIN_RETURN_STILL_PARTIAL",
+          "root_cause_type": [
+            "E3_LIVE_CONTEXT_ENVELOPE_RETURN_ANCHOR_AND_SOURCE_REVALIDATION_NOT_CONNECTED_SHARED_G05",
+            "E5_CROSS_SURFACE_EXACT_ANCHOR_RECOVERY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "C-03",
+            "C-06"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "HOME→WATCH精确URL与返回、WATCH→EXP最小origin/return已实证；Personal/Admin通用锚点仅基本路径，Live Host requestHandoff无实际Envelope。",
+          "BE": "专门WATCH/EXP安全解析、exact/recheck与return API已接；未复用全局Live ContextEnvelope，source/evidence/rights/qualification与锚点版本未完整绑定。",
+          "DATA": "已有局部origin_snapshot、精确版本来源，非通用持久化anchor/receipt；不新增第二真源。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 G-05/§13.6、C-03/C-06规定TypedRef@Revision及ReturnAnchor，来源/返回锚点不授予权限；直接关系已核，历史第7类触发未知仍保留。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "XWK-013-S6-01",
+            "type": "E3/E5",
+            "problem": "HOME/WATCH及WATCH/EXP局部精确来源/返回已有，通用Personal/Admin锚点及Live统一Envelope、来源/证据/权利/资格/Anchor版本绑定不足。",
+            "responsibility": "主责 WP-G4-03，原B3连接/专业合同；G-05直接责任与所列共享依赖；不重复派工。",
+            "acceptance": "G-05/C-03/C-06共享整改，复用源域对象与ReturnAnchor，目标重验/原位置，撤权/错版/过期/取消负例；不新增协议或将锚点当权限。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-03",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_CURRENT_308_MOTHER_TABLE",
+          "evidence": "§10.3.1逐ID现行主责；非直接Mapping不改变WP。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前交叉表逐ID重新校验"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-03-20261225.json",
+            "blob_sha": "22760d1dfc6925e502399a2d303b4ed13d096178"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+            "blob_sha": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json",
+            "blob_sha": "1a93705c76339b4d2542d2da7de0e12615fc8159"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "apps/web/lib/watch-entry.ts",
+            "blob_sha": "cfac7739d2fe78c7b2685e7f2f86099b76852378"
+          },
+          {
+            "path": "apps/web/lib/watch-explore-handoff.ts",
+            "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          }
+        ],
+        "verification_limits": [
+          "原件、当前源Blob和实际代码回读；已证局部保留，未新运行、无生产写、无代码修改。",
+          "安全/设计准入及HOLD不解除，不能以静态/局部证据推完整旅程。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF; PRODUCT_STATE_UNCHANGED"
+      }
+    ],
+    "next": "阶段6：308/308能力交付反查已按唯一ID核销；下一唯一项为历史45条问题登记与当前责任分句/去重范围终交叉核对，随后152 U07/85 API及用户旅程（阶段0—5）实际证据及限制、实质疑点与最终准出五门全文/main回读。不重复根因或运行未整改产品。"
   }
 }
