@@ -3055,3 +3055,15 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - **A16 V1.236（2026-12-27，阶段6 STD第三批逐能力交付反查）：** 起点main `1be1d171925b2fb66580eee55aa05890549a5db2`；15当前详细原件、4继承V1.17原行、1历史校准，累计211/308、STD64全覆盖；B3 §19.5.2—.9纠正DLG002广泛设计缺、R07登记、R08 Reader/适配、D08后续研究、R15/16补证与结果冻结共五精化/候选非新增根因数；§10.6.376及同证据stage6_handoff_capability_STD_03、专项入口/CURRENT/progress同步。A16未准出，无新产品运行验证/施工。下一唯一断点：阶段6：能力逐项交付反查继续正式母表第212项ADM-007（GL/HOM/EXP/DLG/KNO/WAT/PER/STD 211/308已反查）；核剩余97能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。 提交消息 audit(A16): reconcile remaining Studio capability handoff; 提交后main/Blob回读。
 
 - **A16 V1.237（2026-12-27，阶段6 ADM逐能力交付反查）：** 起点main `0073c3f97427911bace1eff3318d4daee53d332c`；25详细原件（含2明确保留）、7继承原行，累计243/308；Admin32项覆盖，19精化/纠偏/候选非新增根因数；§10.6.377及同证据stage6_handoff_capability_ADM、专项入口/CURRENT/progress同步。A16未准出，无新产品运行验证/施工。下一唯一断点：阶段6：能力逐项交付反查继续正式母表第244项MOH-001（GL/HOM/EXP/DLG/KNO/WAT/PER/STD/ADM 243/308已反查）；核剩余65能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。 提交消息 audit(A16): reconcile Admin capability handoff; 提交后main/Blob回读。
+
+## A16阶段6｜MOH-001全局在场交付反查（2026-12-27）
+
+- 起始main HEAD：6916bedab8faf827ed95660c04b11e701b0a0940。
+- 读取：AGENTS.md、CAPABILITY_STATUS.md、PLAN V6.30、AUTHORITY_INDEX、TASK_EXECUTION_PROTOCOL、CURRENT及唯一审计状态入口；按§10.6.18 V2.1门5/6/8执行，只读交付反查。
+- MOH-001原根因证据Blob：fc6c8e164617ed26031300fd17ae5593b0c3e56c；308×40交叉表Blob：deb5986cb9b3261de26cc428e29bd8bfa92b9759；G-04终核Blob：d5436ac2877b7cb0882b79e0e5821a295b167f44；G-04子责任审计Blob：7756ad7e5313e46afefefd227f373beffddf74d7。
+- 当前main源码：RootLayout 0461e4d696323d2177c0bdd64f49b6aba4672880；Host UI 7703b9b3bb1be876c5893d10bb15d1bdf53833ab；Host Provider 1e2c63c077afd696c0e83ddf566be2450e13d4fa；Adapter registry 2c41a65cfed4944e86263bf01a69844c62cf670a；StudioWorkbench 43c39127cf0bade3b50a5b14d4a8ee36fff40c6d；AdminWorkbench 1118621589fabe1896a39eff5ecc4f9d2b322684；E2E规格 8107f3a2a913a419b837594f49aced4dbf662079；CI 2b0aaaaf6914b846f332bd36dc01fa0627562b87。
+- 新确认：Studio/Admin Adapter均在useEffect([])注册且未cleanup；registry的registerWorkfaceAdapterIfAbsent对既有ID直接返回，不替换旧闭包；Host Provider按activeSurface取Adapter并使用getContext，存在路由重入后继续读取陈旧Project/Revision/Admin任务上下文的代码路径。保留原D_DESIGN_BASIS_COMPLETE；工程责任确认。当前没有浏览器运行回执，本轮不声称实际用户已观察到故障。
+- WP差额：WP-G4-04是候选共享Host工作包，但G4范围报告及其正式WP报告只列GL-003/GL-017/XWK-012；G04-SR01/SR03关联MOH-001，仍不足以证明唯一主责WP。登记为WP_SCOPE_MISMATCH / WP_OWNER_NOT_VERIFIED，交A17/A18校准，不强行改派或新建WP。
+- E2E规格未覆盖Studio/Admin路由重入；CI仅Playwright --list，不是浏览器运行。既有Batch-04生产证据只继承其真实范围，不扩张为重入通过。
+- 交付状态：REVIEWED_WITH_RETAINED_WP_SCOPE_MISMATCH；能力反查累计244/308，详细原件139、继承105，剩余64；下一项MOH-003。
+- 本轮未运行浏览器/E2E/HTTP/SQL/生产查询；未修改产品代码、设计合同、数据、权限、部署或STC-06施工。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。

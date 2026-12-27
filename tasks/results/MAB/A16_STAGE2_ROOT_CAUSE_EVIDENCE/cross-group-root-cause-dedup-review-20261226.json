@@ -36326,5 +36326,173 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第244项MOH-001（GL/HOM/EXP/DLG/KNO/WAT/PER/STD/ADM 243/308已反查）；核剩余65能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
-  }
+  },
+  "stage6_handoff_capability_MOH": {
+    "date": "2026-12-27",
+    "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
+    "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
+    "summary": {
+      "batch": 1,
+      "current_detailed": 1,
+      "retained_in_detailed": 0,
+      "inherited_report_exact_rows": 0,
+      "cumulative": 244,
+      "cumulative_detailed": 139,
+      "cumulative_inherited": 105,
+      "remaining": 64,
+      "precise_scope_or_calibration": 1,
+      "retained": []
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "mapping_final_review": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-G-04-20261226.json",
+      "blob_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+    },
+    "mapping_subresponsibility": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-04-20261225.json",
+      "blob_sha": "7756ad7e5313e46afefefd227f373beffddf74d7"
+    },
+    "wp_scope_source": {
+      "path": "tasks/results/MAB/MAB_第五步第二阶段G4_HOME与GlobalHost范围核定及工作包分解报告_20261220_V0.1.md",
+      "blob_sha": "8855e6fe9e4a79052893216123f5cc9fc58a30de"
+    },
+    "records": [
+      {
+        "order": 244,
+        "capability_id": "MOH-001",
+        "name": "全局在场",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-001-20261226.json",
+        "source_blob_sha": "fc6c8e164617ed26031300fd17ae5593b0c3e56c",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_SINGLE_GLOBAL_HOST_PRESENT_BUT_STUDIO_ADMIN_ADAPTER_LIFECYCLE_STALE; SIX_WORKFACE_BROWSER_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "E_STUDIO_ADMIN_ADAPTER_REGISTRATION_NOT_CLEANED_UP_OR_REPLACED",
+            "E_GLOBAL_HOST_CONTEXT_CAN_RETAIN_STALE_PROJECT_REVISION_REFS_AFTER_ROUTE_REENTRY",
+            "E_E2E_COVERAGE_MISSES_ADMIN_PERSONAL_AND_REENTRY",
+            "E_CI_ONLY_LISTS_PLAYWRIGHT_SPECS_WITHOUT_BROWSER_EXECUTION"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "G04-SR01",
+          "G04-SR03",
+          "G04-FINAL-08"
+        ],
+        "current_code_facts": [
+          "RootLayout still mounts one root Host provider and Host component; inherited Batch-04 production evidence verifies one Host/Nav/MobileNav/Seal on all six workfaces. This does not prove Adapter closure freshness.",
+          "adapter-contract.ts uses a module-level registry. registerWorkfaceAdapterIfAbsent returns if the workface ID already exists; it does not replace the prior Adapter. unregisterWorkfaceAdapter exists.",
+          "StudioWorkbench registers in useEffect([]) without cleanup; getContext closes over project, stage, revision and research-task refs.",
+          "AdminWorkbench registers in useEffect([]) without cleanup; getContext closes over workspace and selected-task refs.",
+          "Host Provider selects the Adapter by activeSurface and calls getContext; Live previewSubmission uses activeContext. After route re-entry, new registration can be ignored while the prior closure remains, exposing stale context.",
+          "stc01-global-shell.spec.ts omits /personal and /admin from SHELL_ROUTES and has no Studio/Admin route-reentry freshness test. Separate Personal/Admin tests do not assert Host uniqueness or context freshness.",
+          "ci.yml runs Playwright --list for collection, not browser execution."
+        ],
+        "root_cause_reconciliation": {
+          "design": "Preserve D_DESIGN_BASIS_COMPLETE. B3 §11.2 and G-04 require one persistent global Host and the active workface to provide its current Adapter/context; §13.6.1 requires current typed context and task subscription. No new product-level design object is required.",
+          "engineering": "Confirm Studio/Admin Adapter registration not cleaned up or replaced and global Host can retain stale Project/Revision refs after route re-entry. This is a front-end Adapter registry lifecycle/context freshness implementation gap. E2E/CI gaps remain separate verification limitations.",
+          "boundary": "Do not attribute G-05 ContextEnvelope/Receipt/Checkpoint/handoff to MOH-001/G-04. Context/TypedRefs are not authorization credentials; server-side Owner/Grant checks remain required."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-001-S6-01",
+            "type": "E_ENGINEERING_LIFECYCLE_AND_CONTEXT_FRESHNESS",
+            "problem": "The workface registry can retain a Studio/Admin Adapter closure after unmount. registerWorkfaceAdapterIfAbsent refuses to replace an existing entry; Studio/Admin register once and do not unregister. Re-entry can expose stale Project/Revision or Admin task/workspace context to the global Host.",
+            "responsibility": "Engineering: STC-01/G-04 global Host and workface Adapter implementation. WP-G4-04 is the nearest/shared Host candidate, but formal scope lists only GL-003/GL-017/XWK-012 and omits MOH-001. G-04 SR01/SR03 references MOH-001, but unique primary WP remains NOT_VERIFIED.",
+            "acceptance": "Define deterministic Adapter register/unmount/replace behavior; preserve one active Adapter per workface; route away/back must refresh current Project/WorkRevision/ResearchTask or Admin selection; no stale closure after unmount. Add Studio/Admin route-reentry and six-workface Host uniqueness browser E2E; execute browser tests in CI rather than --list only. Preserve server-side Owner/Grant checks and Demo/Live isolation. No new Host, Agent, Task, API, table, schema or permission bypass.",
+            "status": "PRECISE_HANDOFF_WITH_WP_SCOPE_MISMATCH; root cause and engineering responsibility confirmed; unique WP remains NOT_VERIFIED."
+          }
+        ],
+        "wp_traceability": {
+          "candidate_wps": [
+            "WP-G4-04"
+          ],
+          "status": "PARTIAL_NOT_CURRENTLY_RECONCILED",
+          "evidence": "G4 range report and WP-G4-04 report scope only GL-003/GL-017/XWK-012. G-04 final review calls it shared Host main WP, while G04-SR01/SR03 link MOH-001 but WP traceability remains partial. Candidate only, not confirmed unique primary WP."
+        },
+        "verification_limits": [
+          "Static current-main inspection only; no browser/E2E/HTTP/production re-run.",
+          "Inherited Batch-04 production evidence confirms six Host mounts and Studio preview/reject, not Studio/Admin route re-entry.",
+          "CI lists Playwright specs but does not execute browser tests in inspected job.",
+          "No product code, design contract, DB, Storage, RLS/GRANT, permission, production data, environment, deployment or STC-06 change."
+        ],
+        "source_blobs": [
+          {
+            "source": "root",
+            "blob_sha": "0461e4d696323d2177c0bdd64f49b6aba4672880"
+          },
+          {
+            "source": "host",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "source": "context",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "source": "adapter",
+            "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+          },
+          {
+            "source": "studio",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "source": "admin",
+            "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+          },
+          {
+            "source": "test",
+            "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+          },
+          {
+            "source": "ci",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "source": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "source": "g4scope",
+            "blob_sha": "8855e6fe9e4a79052893216123f5cc9fc58a30de"
+          },
+          {
+            "source": "wp04",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          },
+          {
+            "source": "g4final",
+            "blob_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+          },
+          {
+            "source": "g4sub",
+            "blob_sha": "7756ad7e5313e46afefefd227f373beffddf74d7"
+          },
+          {
+            "source": "crosswalk",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+          },
+          {
+            "source": "mo",
+            "blob_sha": "fc6c8e164617ed26031300fd17ae5593b0c3e56c"
+          }
+        ],
+        "handoff_status": "REVIEWED_WITH_RETAINED_WP_SCOPE_MISMATCH"
+      }
+    ],
+    "next": "阶段6：能力交付反查继续正式母表第245项MOH-003（已反查244/308，剩余64项）；不重复已完成根因裁定。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  },
+  "next": "阶段6：能力交付反查继续正式母表第245项MOH-003（已反查244/308，剩余64项）；不重复已完成根因裁定。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }
