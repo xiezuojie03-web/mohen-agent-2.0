@@ -1,0 +1,350 @@
+{
+  "schema": "mohen.stc06.batch05.a18-prod-verify.v1",
+  "verifiedAt": "2026-12-27T10:35:42.282Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "QA 测试账户自有 QA 项目内写入 1 条 local_only 研究任务（HOLD、零外发、零扣费）；不调用 Provider、不改业务数据。",
+  "checks": [
+    {
+      "name": "部署 READY、commit f403f2e7 且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_8tHRh9hJuKbDCgcJBZnzogy6RZpD",
+        "url": "mohen-agent-2-0-deutu810z-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "f403f2e7d4177f081f3d545185bfa29408ed824b"
+      }
+    },
+    {
+      "name": "QA 自有 ACTIVE 项目可用于 local_only 委托",
+      "pass": true,
+      "detail": {
+        "id": "6a0d20bd-d649-4b25-b62a-447ed4cb672b",
+        "project_title": "STC-06 验收测试项目 20261209T03261"
+      }
+    },
+    {
+      "name": "knowledge-read 匿名 → 401",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "knowledge-read QA → 200 且只读标记全 false",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "read_only": {
+          "task_created": false,
+          "provider_called": false,
+          "persisted": false,
+          "discovery_triggered": false
+        },
+        "disposition": "PROJECT_SOURCE_GAP_CONFIRMED"
+      }
+    },
+    {
+      "name": "research-tasks 匿名 → 401",
+      "pass": true,
+      "detail": {
+        "status": 401,
+        "reason": "login_required"
+      }
+    },
+    {
+      "name": "非法 external_processing 约束 → 400 brief_invalid",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "reason": "brief_invalid",
+        "issues": [
+          {
+            "field": "constraints.external_processing",
+            "code": "not_allowed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "local_only 委托 → 200 status=hold 且 missing_requirements 含 LOCAL_ONLY_EXTERNAL_PROCESSING_BLOCKED",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "http": 200,
+        "task_status": "hold",
+        "hold_reason": "research_prerequisites",
+        "missing": [
+          "LOCAL_ONLY_EXTERNAL_PROCESSING_BLOCKED"
+        ]
+      }
+    },
+    {
+      "name": "结构化缺口带来源类别与缺失条件（PREREQUISITE_HOLD / missing_requirement）",
+      "pass": true,
+      "detail": {
+        "kind": "PREREQUISITE_HOLD",
+        "gap_id": "rg_69fdff269c767054",
+        "status": "OPEN",
+        "history": [
+          {
+            "at": "2026-12-27T10:34:54.425Z",
+            "actor": "research_d04",
+            "basis": "OBSERVED_IN_CURRENT_RESEARCH_RESULT",
+            "event": "opened",
+            "gap_id": "rg_69fdff269c767054",
+            "to_status": "OPEN",
+            "from_status": "ABSENT",
+            "affected_refs": [
+              "task:fd702ad1-f507-4cac-be27-b0fa0be1fbac"
+            ]
+          }
+        ],
+        "blocking": true,
+        "opened_at": "2026-12-27T10:34:54.425Z",
+        "statement": "委托限定本地处理：理解与润色都需要外部模型，已拒绝外发，未启动研究也未扣费",
+        "next_action": "SETTLE_UNDERSTANDING_LOCALLY_OR_CHANGE_EXTERNAL_PROCESSING_CONSTRAINT",
+        "affected_refs": [
+          "task:fd702ad1-f507-4cac-be27-b0fa0be1fbac"
+        ],
+        "close_evidence": [],
+        "responsibility": "owner",
+        "source_category": "missing_requirement",
+        "missing_condition": "前置条件 LOCAL_ONLY_EXTERNAL_PROCESSING_BLOCKED 未满足"
+      }
+    },
+    {
+      "name": "缺口历史记录操作者/时间/前后状态（ABSENT → OPEN）",
+      "pass": true,
+      "detail": {
+        "at": "2026-12-27T10:34:54.425Z",
+        "actor": "research_d04",
+        "basis": "OBSERVED_IN_CURRENT_RESEARCH_RESULT",
+        "event": "opened",
+        "gap_id": "rg_69fdff269c767054",
+        "to_status": "OPEN",
+        "from_status": "ABSENT",
+        "affected_refs": [
+          "task:fd702ad1-f507-4cac-be27-b0fa0be1fbac"
+        ]
+      }
+    },
+    {
+      "name": "U0 回执已存在且 Brief 修订已绑定",
+      "pass": true,
+      "detail": {
+        "u0_confirmed": true,
+        "brief_asset_ref": {
+          "asset_id": "7f2779a4-ba90-574e-b9bf-426be20ad613",
+          "revision_id": "2d6b153b-e33f-48f0-80be-cbf05464d3a1",
+          "revision_no": 1
+        }
+      }
+    },
+    {
+      "name": "生产任务行：hold / budgetSpent=0 / reserved=0 / ceiling=3 / studio=U0_CONFIRMED",
+      "pass": true,
+      "detail": {
+        "status": "hold",
+        "spent": "0",
+        "reserved": "0",
+        "ceiling": "3",
+        "hold_reason": "research_prerequisites",
+        "studio_state": "U0_CONFIRMED",
+        "unused": null,
+        "effective_constraints": {
+          "budget_ceiling": 3,
+          "external_processing": "local_only"
+        }
+      }
+    },
+    {
+      "name": "local_only 约束确实写入任务快照",
+      "pass": true,
+      "detail": {
+        "budget_ceiling": 3,
+        "external_processing": "local_only"
+      }
+    },
+    {
+      "name": "生产回执：local_only 下无任何外部/付费工具调用（llm-understand / llm-polish / extract / external 均为 0 条）",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "已结算回执成本合计为 0（零扣费）",
+      "pass": true,
+      "detail": {
+        "settledCost": 0,
+        "receipts": 4
+      }
+    },
+    {
+      "name": "研究事件含 U0 确认、research_started、prerequisites_hold 与 research_gap_opened（带前后状态）",
+      "pass": true,
+      "detail": [
+        "task_created",
+        "brief_asset_saved",
+        "u0_confirmed",
+        "research_started",
+        "prerequisites_hold",
+        "research_gap_opened"
+      ]
+    },
+    {
+      "name": "同键同 Brief 重放 → 200 同一 task_id 且 replayed=true、状态保持 hold",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "task_id": "fd702ad1-f507-4cac-be27-b0fa0be1fbac",
+        "replayed": true,
+        "task_status": "hold"
+      }
+    },
+    {
+      "name": "重放后任务仍为 1 条",
+      "pass": true,
+      "detail": {
+        "taskCount": 1
+      }
+    },
+    {
+      "name": "重放后 Brief 资产仅 1 个修订（未多建委托资产）",
+      "pass": true,
+      "detail": [
+        {
+          "asset_id": "7f2779a4-ba90-574e-b9bf-426be20ad613",
+          "revisions": 1
+        }
+      ]
+    },
+    {
+      "name": "重放未产生新回执（回执数不变）",
+      "pass": true,
+      "detail": {
+        "before": 4,
+        "after": 4
+      }
+    },
+    {
+      "name": "重放未重复写事件（事件数不变）",
+      "pass": true,
+      "detail": {
+        "before": 6,
+        "after": 6
+      }
+    },
+    {
+      "name": "异主 PEER 读 QA 任务状态被拒（403/404 且无非授权数据）",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "reason": "forbidden"
+      }
+    },
+    {
+      "name": "本人状态回读 200 且带来源类别/前后状态历史的缺口投影可回读",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "gaps": [
+          {
+            "gap_id": "rg_69fdff269c767054",
+            "kind": "PREREQUISITE_HOLD",
+            "source": "missing_requirement",
+            "history": [
+              [
+                "opened",
+                "ABSENT",
+                "OPEN"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "raw": {
+    "task_row": {
+      "status": "hold",
+      "spent": "0",
+      "reserved": "0",
+      "ceiling": "3",
+      "hold_reason": "research_prerequisites",
+      "studio_state": "U0_CONFIRMED",
+      "unused": null,
+      "effective_constraints": {
+        "budget_ceiling": 3,
+        "external_processing": "local_only"
+      }
+    },
+    "external_receipts": [],
+    "all_receipts": [
+      {
+        "tool_id": null,
+        "kind": "checkpoint",
+        "stage": "U0",
+        "status": "settled",
+        "cost": "0"
+      },
+      {
+        "tool_id": "retrieve-local",
+        "kind": "tool",
+        "stage": "tool",
+        "status": "reserved",
+        "cost": "0"
+      },
+      {
+        "tool_id": "retrieve-local",
+        "kind": "tool",
+        "stage": "tool",
+        "status": "settled",
+        "cost": "0"
+      },
+      {
+        "tool_id": null,
+        "kind": "checkpoint",
+        "stage": "hold",
+        "status": "hold",
+        "cost": "0"
+      }
+    ],
+    "events": [
+      "task_created",
+      "brief_asset_saved",
+      "u0_confirmed",
+      "research_started",
+      "prerequisites_hold",
+      "research_gap_opened"
+    ]
+  },
+  "observations": [
+    {
+      "item": "QA 测试账户在其自有 QA 项目内新增 1 条 local_only HOLD 研究任务（零外发、零扣费、可重放）；按历史口径作为 QA 测试数据保留，不删除既有表历史。",
+      "task_id": "fd702ad1-f507-4cac-be27-b0fa0be1fbac",
+      "project_id": "6a0d20bd-d649-4b25-b62a-447ed4cb672b",
+      "brief_asset_ref": {
+        "asset_id": "7f2779a4-ba90-574e-b9bf-426be20ad613",
+        "revision_id": "2d6b153b-e33f-48f0-80be-cbf05464d3a1",
+        "revision_no": 1
+      }
+    }
+  ],
+  "deployment": {
+    "id": "dpl_8tHRh9hJuKbDCgcJBZnzogy6RZpD",
+    "url": "mohen-agent-2-0-deutu810z-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "f403f2e7d4177f081f3d545185bfa29408ed824b"
+  },
+  "created_task_id": "fd702ad1-f507-4cac-be27-b0fa0be1fbac",
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T10:36:10.803Z"
+}
