@@ -12,6 +12,7 @@
 
 import { queryRows } from "@mohen/data-access";
 import { consumerContext, contextParams } from "./kad1-policy.mjs";
+import { parsePresentConnections, type HomePresentConnection } from "./home-present-connections";
 
 export interface ProductionEvidenceExcerpt {
   /** 史料原文摘录（display_excerpt，不改写） */
@@ -99,6 +100,12 @@ export interface ProductionRelationSummary {
   openQuestions: ProductionOpenQuestion[];
   /** V1.5：今貌照片（s01 视觉层消费；V3 今日观察，无数据时为空数组） */
   visuals: ProductionVisual[];
+  /**
+   * HOM-009（Batch-13 A18 增量）：同 run / 同 topic 投影 payload.present_connections 的只读投影。
+   * 逐项恒为 PENDING_G4_PL_QUALIFICATION（逐条 L4 FindingRevision / G4 purpose=PL 未闭合），
+   * 在闭合前不作为 Live 卡片内容呈现；无数据时为空数组。
+   */
+  presentConnections?: HomePresentConnection[];
 }
 
 /** Demo/无数据时的中性摘要：不读取生产真源，也不以样例回填。 */
@@ -114,6 +121,7 @@ export function emptyProductionRelationSummary(): ProductionRelationSummary {
     conflicts: [],
     openQuestions: [],
     visuals: [],
+    presentConnections: [],
   };
 }
 
@@ -129,7 +137,7 @@ export async function readProductionRelationSummary(topicKey?: string): Promise<
   try {
     const qualification = consumerContext('visual_stage');
     if (!qualification || qualification.scope.requested_action !== 'display' || (topicKey && topicKey.length > 128))
-      return { entities: [], relations: [], storyCount: 0, available: false, evidence: [], stories: [], timeline: null, conflicts: [], openQuestions: [], visuals: [] };
+      return { entities: [], relations: [], storyCount: 0, available: false, evidence: [], stories: [], timeline: null, conflicts: [], openQuestions: [], visuals: [], presentConnections: [] };
     const qualificationParams = contextParams(qualification);
     const topicPattern = topicKey
       ? topicKey.replace(/#/g, '##').replace(/%/g, '#%').replace(/_/g, '#_') + '%'
@@ -151,7 +159,7 @@ export async function readProductionRelationSummary(topicKey?: string): Promise<
       topicParams
     );
     if (!proj.length) {
-      return { entities: [], relations: [], storyCount: 0, available: false, evidence: [], stories: [], timeline: null, conflicts: [], openQuestions: [], visuals: [] };
+      return { entities: [], relations: [], storyCount: 0, available: false, evidence: [], stories: [], timeline: null, conflicts: [], openQuestions: [], visuals: [], presentConnections: [] };
     }
     // 2) 用目标 run_id 圈定同一次生产的所有 L5 发布（保证只取本主题，不串味）。
     const runId = proj[0].run_id;
@@ -308,9 +316,11 @@ export async function readProductionRelationSummary(topicKey?: string): Promise<
           commonsTitle: String(r.commons_title ?? "").trim(),
         }))
         .filter((v) => v.displayUrl.length > 0 && v.license.length > 0),
+      // HOM-009：同 run/topic 投影 payload.present_connections 只读投影（逐项恒 PENDING_G4_PL_QUALIFICATION）。
+      presentConnections: parsePresentConnections(payload.present_connections, String(proj[0]?.pid ?? "")),
     };
   } catch (e) {
     console.warn("[read-model-bridge] 读取真实发布成果失败：", e instanceof Error ? e.message : String(e));
-    return { entities: [], relations: [], storyCount: 0, available: false, evidence: [], stories: [], timeline: null, conflicts: [], openQuestions: [], visuals: [] };
+    return { entities: [], relations: [], storyCount: 0, available: false, evidence: [], stories: [], timeline: null, conflicts: [], openQuestions: [], visuals: [], presentConnections: [] };
   }
 }

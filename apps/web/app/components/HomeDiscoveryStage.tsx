@@ -647,6 +647,13 @@ export default function HomeDiscoveryStage({
         </div>
       </div>
 
+      {/* HOM-009：当下联系只读投影适配（逐条 L4 FindingRevision / G4 purpose=PL 未闭合前不呈现内容） */}
+      {dataMode === "LIVE" && (
+        <p className="mo-discovery__present-note" role="note" data-present-connections="pending-g4-pl">
+          当下联系（present_connections）只完成同主题只读投影适配；逐条 L4 FindingRevision / G4-PL 资格与父投影资格未闭合前，不在 Live 卡片中呈现，也不作为历史—当下证据。
+        </p>
+      )}
+
       {/* R4 nav-rail：漫游暂停/继续与前进后退，舞台内部浮层 */}
       <div className="r4-nav-rail">
         <button

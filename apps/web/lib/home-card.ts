@@ -5,6 +5,7 @@
 // 本模块是纯函数，不访问 fetch/API/Supabase/Storage/Provider。
 
 import type { TypedRefV1 } from "../app/lib/mohen/types";
+import type { HomePresentConnection } from "./home-present-connections";
 import { buildWatchHref } from "./watch-entry";
 import {
   HOME_DEMO_ALL_ORDER,
@@ -41,6 +42,11 @@ export interface HomeCardViewModel {
   perspectiveKey: string;
   /** Demo 独有：是否仅为候选（不可进入 Live 公众 Feed）。 */
   demoOnly: boolean;
+  /**
+   * HOM-009：同主题（同 run）当下联系的有界生活延展（最多 4 条，由 attachPresentConnections 挂载）。
+   * 每项恒 PENDING_G4_PL_QUALIFICATION；逐条 G4-PL 闭合前 Stage 不渲染其内容。
+   */
+  presentConnections?: HomePresentConnection[];
 }
 
 /** 按材料身份把 motif/category 映射为卡片类型（多尺度异质编排的依据）。 */
