@@ -1,0 +1,139 @@
+{
+  "schema": "mohen.stc06.batch12.rights-prod-verify.v1",
+  "verifiedAt": "2026-12-27T12:29:51.341Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET（/api/personal/exports、/api/personal/deletions、/personal 页面与 chunk）并读计数；不调用 POST（不做导出/删除/预览提交），不触发真实导出或删除。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_9Nkuw6XXqgo5MeVKN5w9SiYoW7eL",
+        "url": "mohen-agent-2-0-q0crqmy0p-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "56ac5ee31558d52c4e73798022e4775a556f093e"
+      }
+    },
+    {
+      "name": "匿名 GET /api/personal/exports 与 /api/personal/deletions → 401",
+      "pass": true,
+      "detail": {
+        "exports": 401,
+        "deletions": 401
+      }
+    },
+    {
+      "name": "QA GET /api/personal/exports → 200 ok 且返回数组（含到期清理计数）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "exports": 0,
+        "cleanedExpired": 0
+      }
+    },
+    {
+      "name": "QA GET /api/personal/deletions → 200 ok 且返回数组",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "deletions": 0
+      }
+    },
+    {
+      "name": "导出/删除记录条数与数据库真源一致（本人范围不越权）",
+      "pass": true,
+      "detail": {
+        "api": {
+          "exports": 0,
+          "deletions": 0
+        },
+        "db": {
+          "exportRequests": 0,
+          "deletionRequests": 0
+        }
+      }
+    },
+    {
+      "name": "生产客户端包含导出/删除面板（范围预览类别、我的导出记录、删除范围、不可逆确认）",
+      "pass": true,
+      "detail": {
+        "pageStatus": 200,
+        "scanned": 9,
+        "scripts": 22,
+        "need": [
+          "选择导出类别（预览中的数量为当前有效记录）",
+          "我的导出记录",
+          "删除范围",
+          "确认执行不可逆删除"
+        ]
+      }
+    },
+    {
+      "name": "全程只读：saves/collections/notes/copies/exportRequests/deletionRequests/writeReceipts 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "saves": 15,
+          "collections": 8,
+          "notes": 9,
+          "copies": 0,
+          "exportRequests": 0,
+          "deletionRequests": 0,
+          "writeReceipts": 178
+        },
+        "after": {
+          "saves": 15,
+          "collections": 8,
+          "notes": 9,
+          "copies": 0,
+          "exportRequests": 0,
+          "deletionRequests": 0,
+          "writeReceipts": 178
+        }
+      }
+    }
+  ],
+  "raw": {
+    "counts": {
+      "before": {
+        "saves": 15,
+        "collections": 8,
+        "notes": 9,
+        "copies": 0,
+        "exportRequests": 0,
+        "deletionRequests": 0,
+        "writeReceipts": 178
+      },
+      "after": {
+        "saves": 15,
+        "collections": 8,
+        "notes": 9,
+        "copies": 0,
+        "exportRequests": 0,
+        "deletionRequests": 0,
+        "writeReceipts": 178
+      }
+    }
+  },
+  "observations": [
+    {
+      "item": "Batch-12 限制性整卡准出（0 新代码）：PER-022／PER-023 按 308 为 HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED（无 B 线实施准入，PD-02／PD-08 已接受但孤儿范围、调度清理、未知回执与真实授权下载仍待整改，不在本卡越权写码）；XWK-007 为 A 线设计补充要求、XWK-018 为 B 线仅要求，均不授权代码。既有导出/删除隔离验证与 2026-12-22 生产只读核验（STC06_PERSONAL_DATA_RIGHTS_ISOLATED_VERIFY_20261222.json、STC06_PERSONAL_DATA_RIGHTS_PROD_READONLY_VERIFY_20261222.json）继承复用；本卡不执行真实导出或删除，生产正向证据单列保持未获准。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_9Nkuw6XXqgo5MeVKN5w9SiYoW7eL",
+    "url": "mohen-agent-2-0-q0crqmy0p-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "56ac5ee31558d52c4e73798022e4775a556f093e"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T12:30:13.879Z"
+}
