@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 1,
-      "current_detailed": 1,
+      "batch": 2,
+      "current_detailed": 2,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 244,
-      "cumulative_detailed": 139,
+      "cumulative": 245,
+      "cumulative_detailed": 140,
       "cumulative_inherited": 105,
-      "remaining": 64,
-      "precise_scope_or_calibration": 1,
+      "remaining": 63,
+      "precise_scope_or_calibration": 2,
       "retained": []
     },
     "current_crosswalk": {
@@ -36490,9 +36490,143 @@
           }
         ],
         "handoff_status": "REVIEWED_WITH_RETAINED_WP_SCOPE_MISMATCH"
+      },
+      {
+        "order": 245,
+        "capability_id": "MOH-003",
+        "name": "对话面板形态控制",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-003-20261226.json",
+        "source_blob_sha": "7c03fe13b637d987e94a786b310a4b2425bf2cad",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_MODE_CONTROLS; CROSS_SESSION_UI_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "E_NO_IMPLEMENTATION_GAP_FOUND_IN_REVIEWED_PANEL_MODE_CONTROLS",
+            "E2E_NOT_VERIFIED",
+            "CROSS_SESSION_DOCK_WIDTH_PREFERENCE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-06"
+          ]
+        },
+        "existing_coverage_refs": [
+          "G04-SR03",
+          "G04-FINAL-09"
+        ],
+        "current_code_facts": [
+          "Root Host provider owns presentation and dockWidth state; initial presentation is overlay and default dock width is 400px.",
+          "Opening Host on supported workfaces EXP/Studio/WATCH at viewport width >=1100px defaults to docked unless the user has manually selected a mode. HOME/Admin/Personal remain overlay.",
+          "setPresentationMode prevents docked mode below 1100px and degrades to overlay; setDockWidth clamps 320-520px.",
+          "MohenHost renders the dock toggle only on dock-capable workfaces and width slider only while docked. The slider exposes min 320/max 520/step 8.",
+          "computeMohenVisibleState prioritizes user-open OPEN/COLLABORATING, then derives from TaskReceipt, then Live QUIET or Demo HINT. Mute controls audio only; autoHint does not block user-initiated tasks. Presentation state does not mutate TaskReceipt.",
+          "AccountPreferences contains audioMuted, proactiveHintsEnabled and promptTypes; preferences API accepts those fields only. It does not persist dockMode or dockWidth.",
+          "Root provider state survives SPA route navigation but resets on full reload. Existing evidence does not establish that cross-session dock/width persistence is a required current product behavior.",
+          "Current Playwright specification covers desktop EXP docked geometry/default 400px/min-max controls, HOME overlay and mobile overlay. It does not prove runtime behavior because CI only collects specs with --list; no browser execution log was found in the reviewed CI job."
+        ],
+        "design_reconciliation": {
+          "current_authority": "B3 V1.73 §11.2/B3-CL-UX-001 and MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4/§2.2 define the single Host, dock-capable workfaces, overlay/docked presentation, controls and responsive boundaries. No current applied clause requires dockMode/dockWidth to persist across a full reload.",
+          "non_authority": "EXPERIENCE_CONTRACT V2.2 is explicitly TARGET_NOT_APPLIED; its generic uiPreferences list (dock mode/visibility/size/position) cannot alone create an applied cross-session persistence obligation.",
+          "verdict": "Preserve D_DESIGN_BASIS_COMPLETE and no confirmed engineering gap in reviewed panel-mode controls. Cross-session persistence remains NOT_VERIFIED, not an established defect."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-003-S6-01",
+            "type": "E5_VERIFICATION_AND_PREFERENCE_SCOPE_LIMITATION",
+            "problem": "The desktop dock/overlay and mobile/home overlay behavior is specified and implemented in static code. Existing Playwright specifications cover selected scenarios but CI only lists them; no browser execution evidence was found. Dock mode and dock width are root-provider state, not persisted by the account preferences API. Current applied design does not establish that they must survive a full reload.",
+            "responsibility": "No confirmed design or engineering remediation owner is required on current evidence. Browser E2E remains NOT_VERIFIED under the existing STC-01/G-04 Host acceptance path; unique primary WP remains NOT_VERIFIED. Do not assign a new WP or create a preference persistence task without a current applied requirement.",
+            "acceptance": "Run actual browser E2E for desktop docked behavior on EXP/Studio/WATCH, HOME/Admin/Personal low-interference overlay, mobile fallback, 320-520px width/default 400px/stage yielding, and independence of presentation/mute/autoHint from TaskReceipt. If cross-session persistence is later required, first establish an applicable current design clause or Owner decision; do not infer it from the un-applied EXPERIENCE_CONTRACT V2.2 uiPreferences field.",
+            "status": "REVIEWED_NO_CONFIRMED_GAP; BROWSER_E2E_AND_CROSS_SESSION_PREFERENCE_REMAIN_NOT_VERIFIED."
+          }
+        ],
+        "wp_traceability": {
+          "candidate_wps": [
+            "WP-G4-04"
+          ],
+          "status": "NOT_VERIFIED_NO_CONFIRMED_REMEDIATION",
+          "evidence": "MOH-003 maps directly to G-04; G04-SR03 covers panel presentation but the formal WP-G4-04 scope lists GL-003/GL-017/XWK-012 and excludes MOH-003. Since no implementation remediation is confirmed, do not force a unique WP assignment."
+        },
+        "verification_limits": [
+          "No browser execution logs or current production browser re-run were performed in this Stage-6 pass.",
+          "CI step uses Playwright --list; this proves test specification discovery only.",
+          "Cross-session dockMode/dockWidth persistence is not present in account preferences, but current applied design does not establish this as a required behavior; retain NOT_VERIFIED rather than classifying as defect.",
+          "No code, schema, preference store, design contract, production data, permission, deployment or STC-06 change."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "7c03fe13b637d987e94a786b310a4b2425bf2cad"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+          },
+          {
+            "name": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "name": "productContract",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "name": "experienceContract",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "name": "hostContext",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "name": "hostUI",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "name": "hostState",
+            "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+          },
+          {
+            "name": "preferences",
+            "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+          },
+          {
+            "name": "preferencesRoute",
+            "blob_sha": "0139c6e8110c0d34c6989839eded69f0ec8c3812"
+          },
+          {
+            "name": "test",
+            "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+          },
+          {
+            "name": "ci",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "name": "g4final",
+            "blob_sha": "d5436ac2877b7cb0882b79e0e5821a295b167f44"
+          },
+          {
+            "name": "g4sub",
+            "blob_sha": "7756ad7e5313e46afefefd227f373beffddf74d7"
+          },
+          {
+            "name": "g4scope",
+            "blob_sha": "8855e6fe9e4a79052893216123f5cc9fc58a30de"
+          },
+          {
+            "name": "wp04",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          }
+        ],
+        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第245项MOH-003（已反查244/308，剩余64项）；不重复已完成根因裁定。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第246项MOH-004（已反查245/308，剩余63项）；MOH-003不确认设计/工程缺陷，保留浏览器E2E与跨会话偏好范围限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第245项MOH-003（已反查244/308，剩余64项）；不重复已完成根因裁定。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第246项MOH-004（已反查245/308，剩余63项）；MOH-003不确认设计/工程缺陷，保留浏览器E2E与跨会话偏好范围限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }
