@@ -176,3 +176,10 @@ curl -X PATCH "https://api.vercel.com/v9/projects/<projectId>?teamId=<orgId>" \
 - 独立执行授权需要 `MOHEN_EXECUTION_AUTH_PUBLIC_KEY`、`MOHEN_EXECUTION_AUTH_VERIFY_URL`、`MOHEN_EXECUTION_AUTH_VERIFY_CREDENTIAL`、`MOHEN_EXECUTION_AUTH_DYNAMIC_URL`、`MOHEN_EXECUTION_AUTH_DYNAMIC_CREDENTIAL`。授权服务保管签名私钥并核验一次性授权。
 - 现有执行器前检还要求 `MOHEN_INDEPENDENT_GATE_VERIFY_URL`、`MOHEN_INDEPENDENT_GATE_VERIFY_CREDENTIAL`、`MOHEN_ORIGINAL_BRIDGE_SECRET`、`MOHEN_ORIGINAL_BRIDGE_KEY_VERSION`。配置后实测 Producer 与 Private Worker 的低权 TLS 登录、角色和私有存储连接。
 - 在 Preview 安全接入服务并重新部署，复验 Creator HTTP 与低权身份。执行范围和 D00 接收标准见 [施工计划](../tasks/implementation/MAB/PLAN.md#studio-d00-handoff)。
+
+
+## A18-W1｜当前Runtime连接与运行状态运维依据（设计补齐，非实测）
+
+- 当前系统共同施工依据见 `specs/SYSTEM_RUNTIME_ARCHITECTURE.md` V2.0 §6—8。Web serverless常规Runtime沿既定transaction pooler（6543）目标、最小职责角色和事务绑定运行；session/直连仅有独立授权的运维/DDL/备份恢复。不得根据旧记录、连接URL或端口猜测当前实际连接角色；运维需输出日期、部署源commit、实际连接模式/端口（不含密码/连接串）、真实数据库角色/策略、健康状态、并发/连接上限和回滚结果的非秘密摘要。实际生产值未核验时保持NOT_VERIFIED。
+- 新增Run活性技术策略由受控CloudControl/专业Runner执行，逻辑契约及参数以系统合同§6.2唯一为准：初始heartbeat 30s、lease 120s，受实际授权和Job deadline约束；不把心跳当进度或资格，不延期授权。旧无lease的记录只诊断，活性未知/到期先阻断新派发并按真实Receipt/Checkpoint/权限/预算对账，再受控停止或获准新attempt；不批量重放历史Run或重新派发未知Provider费用。运营视图显示真实原因、责任、更新时间/恢复条件；租约和实际业务状态区分。
+- 运维上线门是固定职责端口/最低列级权限和真实低权负测，禁止让Web通用DB密钥或浏览器获得控制写能力。隔离故障注入验证重复claim、过期lease、迟到回执、撤权、未知成本、未完成清理及回滚；真实配置、身份/部署/Provider验收另由正式授权本地施工。此节不修改原环境变量、权限、SQL或Provider配置。

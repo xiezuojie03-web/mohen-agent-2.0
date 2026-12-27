@@ -5,6 +5,10 @@
 > `status: DESIGN_CANDIDATE_NOT_APPLIED` · `owner: MHKA-05`。
 > 本文件针对现有真实API和Tool职责给出**最小统一约束**，不声称下列目标请求字段或错误枚举已在现有代码实现。未来可以生成OpenAPI，但不必同时维护人工合同和一份冲突的OpenAPI作为双重权威。
 
+**现行内容资格有效性（Owner 2026-12-10；B3 §19.15.8；A18-W1归位）：** G0—G5的已签内容资格不因历史`valid_until`墙钟值到点一律失效。资格效力取决于独立决定、当前有效投影、实际Artifact精确Revision/内容指纹、上游依赖快照、对象范围/用途/消费者、来源及逐动作权利、有效策略版本与真实撤权状态。长期资格须有明确依据和复审条件；保留原时间、签发身份与审计记录，不批量重签、回填或改写legacy_untrusted。**当前签发/重签/实际操作授权**另按ReviewerBinding/Credential、有效Grant、Session、实际权利/执行授权期限明确校验；过期或撤回不得新签发、派发或扩大访问，已签内容资格是否仍合法按前述内容绑定及真实授权撤回/主体/策略条件判断，不能因历史签发时间到点就推断全部成果失效。真实来源许可/业务范围的时段限制照常生效。目标消费者必须独立匹配当前consumer/purpose/scope；producer、visual_stage、agent、watch等不得互借资格。
+
+接口只传/验证实际对象的目标资格与现行授权，不能自行定义资格日历TTL；旧K3实例中内容资格‘到期’应按最新Owner裁决区分实际内容/权利/授权失效，仍须拒绝过期Session/Grant、实际许可越期及错consumer。保持已有HTTP语义与风险负例，不新增资格端点。
+
 ## 1. 合同唯一性与分类
 
 - API = 软件请求/响应/资源权限的真实机器合同；Skill = MHKA-04的专业任务能力；Tool = 具体原子操作；Production Tool = 受控生产申请入口。`ExperienceAction`是MHKA-02用户行为，不是一条自动定义的API。

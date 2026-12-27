@@ -3239,3 +3239,8 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 ## A17-R3｜承接反证与独立正式准出（2026-12-27｜V1.263）
 - 起点 `19b94c9c65b1324267f3ad5c23a2758a75d4b2d9`，核R1/R2来源/回执与A16五门、20设计责任域及具体专业子段、现有40 WP卡主核308与当前母表一致；Sources计数校准不改变授权。Owner §6既有STC06-HOST权利按正式本地启动后生效，不重复请示或云端施工。
 - 技术结论A17_INDEPENDENT_TECHNICAL_REVIEW_EXIT_MET_WITH_CORRECTIONS_AND_EXPLICIT_PRODUCT_LIMITS（main回读生效）；A16审计准出保持，产品完整PASS 0/40，普通member及阶段3—5 NOT_RUN，作品质量NOT_VERIFIED。下一A18正式定义及真实设计补齐/工程依据、一次性交接；不先回Batch-20。
+
+
+## A18正式启动｜W1a系统架构、资格与控制机制真实设计增量（2026-12-27｜V1.264）
+- 起点 `b191d0aad70472342b83706b5dd485ae9c8c80a8`，A17独立准出已main逐字验证。原位更新SYSTEM_RUNTIME_ARCHITECTURE V2.0；Gate V3.2、Protocol、P5、Security/API、Runbook按Owner内容绑定与实际签发/权限期限、目标consumer规则同步。控制端基于现有固定职责/metadata补Lease 30s/120s技术合同、epoch/授权/未知Receipt对账，未实施代码/生产SQL/权限/部署；旧68RUNNING保留历史。
+- §12正式任务及W1a设计内容，随后唯一A18-W1b具体身份/授权；整体设计未准出，产品0/40 PASS及真实运行边界未变，不本地交接/不启动施工。
