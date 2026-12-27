@@ -3151,3 +3151,10 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 已更新cross-group-root-cause-dedup-review.json中MOH-001/002/003/004/006/007/008/009的wp_traceability与handoff_status。主责WP与Mapping直接边、上下文依赖、子责任完整度分开判断；不改变根因或产品PASS状态。
 - 正式母表顺序校验：MOH-010为order253，虽有历史叙述裁定但尚未做阶段6交付反查；MOH-011为order254。纠正此前MOH-009后“下一项MOH-011”的错误指针，下一项改为MOH-010。
 - 本次仅修正审计交付与WP归属记录，不修改产品设计/代码/数据/权限/部署，不启动施工。
+## A16阶段6｜MOH-010历史继承覆盖与下一断点纠偏（2026-12-27）
+
+- 起始main HEAD：f6c23dc2ea5fe11c5a5d687919fdad7377df6234。
+- 复核historical-nine-root-cause-narrative-reconciliation-20261226.json：MOH-010 order253已存在独立历史叙述行，含C03/C06、F01/F02、根因E、WP-G4-04、验收与历史真实用户证据定位；308底表标记RECONCILED_NARRATIVE。
+- 阶段6累计252/308=147当前详细原件+105继承历史报告/叙述；MOH-010属于105项继承覆盖，不是剩余56项未审计项。纠正此前§10.6.387把MOH-010误列为新Stage6任务的指针。
+- 下一唯一执行项恢复MOH-011（order254）。WP-G4-04主责已按当前308母表与WP终核纠偏，不再依赖历史Stage2窄范围文件。
+- 本次仅校准计数与断点，不改变MOH-010既有根因/证据/责任，不修改产品或启动施工。

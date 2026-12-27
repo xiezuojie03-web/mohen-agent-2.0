@@ -37668,7 +37668,7 @@
         "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006; PRIMARY_WP_G4_04; E5_NOT_VERIFIED"
       }
     ],
-    "next": "阶段6：按正式母表顺序先完成第253项MOH-010（历史叙述裁定已存在，但尚未形成阶段6交付反查）；其后第254项MOH-011。能力已反查252/308，剩余56项。WP-G4-04主责归属已按当前308母表§10.3.1与WP终核§10.6.378校正，不再沿用旧Stage2窄范围。",
+    "next": "阶段6：继续正式母表中尚未纳入既有105条历史继承覆盖的下一项MOH-011（order 254）。MOH-010（order 253）已在historical-nine-root-cause-narrative-reconciliation中完成历史叙述裁定，并计入105条继承覆盖，不重复审计、不另增计数。当前能力交付反查252/308，剩余56项；WP-G4-04主责归属已按308母表§10.3.1及WP终核§10.6.378校正。",
     "wp_scope_reconciliation": {
       "date": "2026-12-27",
       "source_report_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
@@ -37696,7 +37696,17 @@
         "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93",
         "treatment": "historical stage-2 scope snapshot; superseded for current WP denominator by the 308 main-WP table and WP-G4-04 terminal review"
       }
-    }
+    },
+    "inherited_narrative_coverage": [
+      {
+        "capability_id": "MOH-010",
+        "formal_order": 253,
+        "source": "historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "status": "ALREADY_INCLUDED_IN_105_INHERITED_HISTORICAL_NARRATIVE_COVERAGE",
+        "reason": "The current Stage-6 cumulative 252/308 = 147 current detailed originals + 105 inherited report/narrative records. MOH-010 is one of the nine reconciled historical narratives and the 308 ledger marks it RECONCILED_NARRATIVE; it is not an unreviewed new item and must not be counted twice.",
+        "wp_primary": "WP-G4-04"
+      }
+    ]
   },
-  "next": "阶段6：按正式母表顺序先完成第253项MOH-010（历史叙述裁定已存在，但尚未形成阶段6交付反查）；其后第254项MOH-011。能力已反查252/308，剩余56项。WP-G4-04主责归属已按当前308母表§10.3.1与WP终核§10.6.378校正，不再沿用旧Stage2窄范围。"
+  "next": "阶段6：继续正式母表中尚未纳入既有105条历史继承覆盖的下一项MOH-011（order 254）。MOH-010（order 253）已在historical-nine-root-cause-narrative-reconciliation中完成历史叙述裁定，并计入105条继承覆盖，不重复审计、不另增计数。当前能力交付反查252/308，剩余56项；WP-G4-04主责归属已按308母表§10.3.1及WP终核§10.6.378校正。"
 }
