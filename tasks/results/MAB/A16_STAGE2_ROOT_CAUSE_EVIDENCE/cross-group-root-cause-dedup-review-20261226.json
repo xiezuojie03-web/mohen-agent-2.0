@@ -25435,5 +25435,1196 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第19项HOM-003（GL 18/308已反查）；核剩余290能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_HOM": {
+    "date": "2026-12-27",
+    "source_head": "8956b7ecca1a98197a4c30f31660c7f5197e642c",
+    "method": "正式母表第19—34行，16详细能力原件与main树逐Blob匹配。逐能力原D/E判断、证据、主责与既有Mapping/WP责任键关联，历史纠偏及HOLD不派施工。",
+    "summary": {
+      "reviewed": 16,
+      "cumulative": 34,
+      "total": 308,
+      "remaining": 274,
+      "precise_scope_or_calibration": 3,
+      "final_root_cause_count": null
+    },
+    "records": [
+      {
+        "order": 19,
+        "capability_id": "HOM-003",
+        "name": "多主题内容发现",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-003-20261225.json",
+        "source_blob_sha": "c9e12b8bc9e4ff8e3744e8b847b0641e1049dbae",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_PER_CARD_KNOWLEDGE_FEED_NOT_CONNECTED; PRODUCTION_G5_VISUAL_STAGE_QUALIFICATION_ABSENT; FAIL_CLOSED_EMPTY_STATE_IS_CORRECT",
+          "findings": [
+            {
+              "id": "HOM003-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "The server feed returns topic summaries and PublishedWork only; it does not return per-card knowledge TypedRef@artifact_revision/source/evidence/rights/qualification objects."
+            },
+            {
+              "id": "HOM003-F02",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "HomeDiscoveryStage unconditionally sets liveCards=[] for Live mode and no Live HomeCardViewModel constructor exists."
+            },
+            {
+              "id": "HOM003-F03",
+              "type": "UPSTREAM_PRODUCTION_DATA_LIMITATION",
+              "detail": "Current production G5 qualification_current has producer=29, watch=2, agent=0, visual_stage=0; no current knowledge card is legally qualified for HOME visual_stage."
+            },
+            {
+              "id": "HOM003-F04",
+              "type": "LIMITED_PRODUCTION_SUCCESS",
+              "detail": "Batch13 verifies 1/7 eligible PublishedWork card in a separate section and zero knowledge cards with honest empty state; it does not satisfy multi-topic knowledge discovery."
+            },
+            {
+              "id": "HOM003-F05",
+              "type": "WP_AND_MAPPING_TRACE",
+              "detail": "HOM-003 is directly owned by WP-G4-01 and mapped through H-01/G-02; both mapping audits confirm missing per-card Live projection. WP-G4-02's design-only view/recommendation scope is not a substitute."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 H-01; G-02; §11.3.4—§11.3.7; §19.20.6—§19.20.9",
+            "direct_mapping_edges": [
+              "H-01",
+              "G-02"
+            ],
+            "requirements": [
+              "six stable topicKey views and roam-all aggregates only six topics",
+              "per-topic qualified Live card collection",
+              "stable cardId and TypedRef@artifact_revision",
+              "source/evidence typed refs",
+              "rights/qualification/purpose/scope/consumer/updatedAt",
+              "G5 visual_stage current qualification and same-run isolation",
+              "no Demo/summary string fallback",
+              "published works remain separate minimal metadata cards"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-01",
+            "unique_subresponsibility": "HOM-003 Live HOME multi-topic feed: read six G5 visual_stage topics; project per-card typed identity/revision/source/evidence/rights/qualification and topic identity; preserve honest per-topic and aggregate status. WP-G4-02 covers separate HOM-005/006/007/008 design-only view/recommendation/nearby scope, not HOM-003 feed implementation.",
+            "evidence": "WP-G4-01 report lists HOM-003/004/009/010/016 and defines G5 summary→per-card typed reference/qualification projection; H-01 mapping audit maps HOM-003 to WP-G4-01."
+          },
+          "limitations": [
+            "本轮只读当前main、B3、H-01/G-02 Mapping子责任、WP-G4-01/02、Batch13/14生产回执及生产G5资格计数；未修改代码、API、Schema、Migration、RLS/GRANT或生产数据。",
+            "Batch13 26/26 PASS仅限导航/PublishedWork/诚实空态等限定范围，不得包装成HOM-003完整通过。",
+            "生产无visual_stage资格；即使修复客户端也不能绕过G5或从摘要构造卡片。",
+            "HOM-016逐专题状态明细是否被HOME UI消费属于独立能力，不在本项替代裁定。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-01.a",
+          "RC-SHARED-01.b",
+          "RC-REVIEW-36"
+        ],
+        "adjudication_handoff": "共享G-02逐卡合法知识对象投影和HOME消费；独立PublishedWork正证、资格空HOLD分别保留。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 20,
+        "capability_id": "HOM-004",
+        "name": "主题/作品卡片浏览",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-004-20261225.json",
+        "source_blob_sha": "6eee33e0ad9eab084b7d61c27676cec0e854978d",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_KNOWLEDGE_CARD_BROWSING_AND_FOCUS_NOT_CONNECTED; LIMITED_PUBLISHED_WORK_CARD_PATH_PRODUCTION_VERIFIED",
+          "findings": [
+            {
+              "id": "HOM004-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "Live knowledge card model and consumer are absent; HomeDiscoveryStage uses empty liveCards, so no Live card browsing/focus/track occurs."
+            },
+            {
+              "id": "HOM004-F02",
+              "type": "LIMITED_PRODUCTION_SUCCESS",
+              "detail": "One separate eligible PublishedWork card renders and opens the exact WorkRevision in WATCH; this is HOM-010 scope, not Live knowledge-card browsing."
+            },
+            {
+              "id": "HOM004-F03",
+              "type": "UPSTREAM_PRODUCTION_DATA_LIMITATION",
+              "detail": "G5 visual_stage qualification count is zero, so there are no legal Live knowledge cards to render."
+            },
+            {
+              "id": "HOM004-F04",
+              "type": "TEST_EVIDENCE_LIMITATION",
+              "detail": "Batch13 production checks do not cover Live knowledge card focus/track/source/evidence or HOME→EXP; Demo fixtures cannot be used as Live evidence."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 H-01; G-02; §11.3.2—§11.3.7; §13.3",
+            "direct_mapping_edges": [
+              "H-01",
+              "G-02"
+            ],
+            "requirements": [
+              "Live knowledge HomeCardViewModel with stable cardId and exact TypedRef@Revision",
+              "sourceRefs/evidenceRefs typed and actionable",
+              "rightsStatus/qualificationStatus/purpose/scope/consumer/updatedAt",
+              "topicKey preserved through card browse and handoff",
+              "focus/track/roam/pause/keyboard behavior",
+              "Demo/Live isolation",
+              "PublishedWork cards remain separate minimal metadata model and use exact WorkRef@Revision",
+              "return anchor restores same topic/focus/object"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-01",
+            "unique_subresponsibility": "HOM-004 Live theme/work card browsing: consume complete HomeCardViewModel, render card identity/content/source/evidence/rights/qualification and focus/track behavior; preserve exact topicKey and typed reference through EXP/WATCH handoff. HOM-010 PublishedWorkCard is a separate limited path.",
+            "evidence": "WP-G4-01 report scope includes HOM-003/HOM-004/HOM-009/HOM-010/HOM-016; H-01 mapping audit records Live track empty and no Live HomeCardViewModel."
+          },
+          "limitations": [
+            "本轮复用当前Blob未变化的H-01/G-02、WP-G4-01、Batch13/14生产证据；没有重复执行浏览器或生产查询。",
+            "Batch13 26/26 PASS仅限一个PublishedWork卡片和空态，不代表HOM-004全量通过。",
+            "没有G5 visual_stage资格，禁止构造Live知识卡或以Demo补位。",
+            "多尺度语义层级、推荐与附近线索属于HOM-006/007/009等独立能力，不在本项混合裁定。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-01.a",
+          "RC-SHARED-01.b",
+          "RC-REVIEW-36",
+          "RC-REVIEW-34"
+        ],
+        "adjudication_handoff": "同逐卡模型及焦点/轨道消费，未验证知识卡浏览，不重复给HOM-004新投影任务。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 21,
+        "capability_id": "HOM-005",
+        "name": "多视图浏览",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-005-20261225.json",
+        "source_blob_sha": "feb7c2daf19e67ee0514a643b24d7e12eaff8549",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_DESIGN_GAP_SPATIAL_TEMPORAL_RELATIONAL_VIEW_TYPES_AND_SAME_OBJECT_CONTEXT_CONTRACT_NOT_DESIGNED; CODE_NOT_AUTHORIZED",
+          "findings": [
+            {
+              "id": "HOM005-F01",
+              "type": "CONFIRMED_DESIGN_GAP",
+              "detail": "Six topicKey categories are curated subject groups, not the spatial/map, temporal/evolution and relation/comparison knowledge view types."
+            },
+            {
+              "id": "HOM005-F02",
+              "type": "CONFIRMED_DESIGN_GAP",
+              "detail": "No formal viewType/same-object TypedRef@Revision state continuity contract across topic, question, evidence, focus and return anchor."
+            },
+            {
+              "id": "HOM005-F03",
+              "type": "AUTHORIZATION_BOUNDARY",
+              "detail": "WP-G4-02/H-02 explicitly A-line design-only; no code implementation authorized. Existing Demo track and EXP visual scenes do not satisfy HOM-005."
+            },
+            {
+              "id": "HOM005-F04",
+              "type": "MAPPING_AND_WP_TRACE",
+              "detail": "H-02 is the direct Mapping and WP-G4-02 the direct WP; G-02 supplies the HOME legal read model and H-01 the discovery context."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "PARTIALLY_COVERED_DESIGN_GAP_CONFIRMED",
+            "current_b3": "B3 V1.73 H-02; G-02; §11.3.2—§11.3.7; §13.3",
+            "direct_mapping_edges": [
+              "H-02",
+              "G-02"
+            ],
+            "context_edges": [
+              "H-01"
+            ],
+            "designed": "H-02已有漫游控制、对象身份与EXP返回锚点；六个HOME topicKey及roam-all定义；Demo对象卡有视角/焦点/轨道状态。",
+            "missing": [
+              "三种知识组织视图的正式viewType及各自语义边界：spatial/map、temporal/evolution、relation/comparison",
+              "每种视图适用的对象类型、数据源、Evidence/Claim结构、时间/空间/关系不确定性和无结果状态",
+              "同一TypedRef@Revision跨viewType切换的状态合同：topicKey、question、sourceRefs/evidenceRefs、focus、returnAnchor",
+              "视图切换、回退、跨面交入与目标端复核的状态机和验收条件",
+              "空间/时间/关系视图与六个策展topicKey、EXP五类视觉画面的边界"
+            ],
+            "design_gap_found": true,
+            "authorization": "WP-G4-02/H-02将HOM-005明确标为A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE；不得因已有Demo视图或EXP视觉画面而推定代码施工授权。"
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-02",
+            "unique_subresponsibility": "HOM-005多视图浏览设计补充：定义spatial/map、temporal/evolution、relation/comparison三类视图语义、对象适用边界、同一TypedRef@Revision跨视图状态连续性、证据/不确定性表达、异常/空态和可验证验收合同；当前仅A线设计，不授权代码施工。",
+            "evidence": "H-02 mapping audit §H02-SR03/SR04 identifies WP-G4-02 as direct WP for HOM-005/HOM-008; WP-G4-02 report READY_WITH_LIMITATIONS does not establish HOM-005 design completion."
+          },
+          "limitations": [
+            "本轮只读当前main、B3、H-02/G-02 Mapping审计、WP-G4-02和Batch13生产回执；未修改代码、设计、API或数据。",
+            "本项确认设计缺口后，不授权工程执行方自行发明viewType、数据模型或切换状态机。",
+            "HOM-006多尺度语义层级、HOM-007推荐与HOM-008附近线索保持独立，不在本项扩大范围。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "H02-FINAL-01",
+          "RC-REVIEW-28.a",
+          "H02-FINAL-06"
+        ],
+        "adjudication_handoff": "三类知识视图、同一对象/修订跨视图/问题/证据/焦点连续合同缺失，独立D；A线不授权代码。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 22,
+        "capability_id": "HOM-006",
+        "name": "多尺度内容组织",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-006-20261225.json",
+        "source_blob_sha": "59f806da79e00cb3f312266d02d805dd20fbf979",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_DESIGN_GAP_SEMANTIC_HIERARCHY_PARENT_CHILD_MULTIPARENT_AND_STEPWISE_NAVIGATION_NOT_SPECIFIED; CODE_NOT_AUTHORIZED",
+          "findings": [
+            {
+              "id": "HOM006-F01",
+              "type": "CONFIRMED_DESIGN_GAP",
+              "detail": "Macro-topic→place→object→event→specific clue semantic hierarchy is not fully defined."
+            },
+            {
+              "id": "HOM006-F02",
+              "type": "CONFIRMED_DESIGN_GAP",
+              "detail": "Typed parent/child, multi-parent, cross-topic path, relation evidence and stepwise navigation/breadcrumb contracts are missing."
+            },
+            {
+              "id": "HOM006-F03",
+              "type": "VISUAL_SEMANTIC_DISTINCTION",
+              "detail": "CARD_PATTERN large/medium/small visual dimensions and six topicKey groups are not semantic hierarchy."
+            },
+            {
+              "id": "HOM006-F04",
+              "type": "AUTHORIZATION_BOUNDARY",
+              "detail": "WP-G4-02 explicitly A-line design-only; no code implementation authorized."
+            },
+            {
+              "id": "HOM006-F05",
+              "type": "WP_TRACEABILITY",
+              "detail": "WP-G4-02 is direct WP for HOM-006/HOM-007; H-01/G-02 are direct Mapping edges, H-02 is context."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "PARTIALLY_COVERED_DESIGN_GAP_CONFIRMED",
+            "current_b3": "B3 V1.73 H-01; G-02; H-02 context; §11.3.2—§11.3.7; §13.3",
+            "direct_mapping_edges": [
+              "H-01",
+              "G-02"
+            ],
+            "context_edges": [
+              "H-02"
+            ],
+            "existing_visual": "CARD_PATTERN large/medium/small visual card dimensions and six curated topicKey groups exist.",
+            "missing": [
+              "semantic scale taxonomy: macro topic→place→object→event→specific clue, with definitions and inclusion/exclusion",
+              "typed parent/child and multi-parent relationship model; relation predicate/direction/source/evidence/validity and cycle handling",
+              "cross-topic/cross-parent path semantics and canonical identity when same object appears under multiple parents",
+              "stepwise navigation, breadcrumb/current path, back/return, parent switching and focus/topic preservation",
+              "how scale levels map to Entity/Event/RelationClaim and G5-qualified Live objects",
+              "empty/ambiguous/multi-parent/conflicting-parent handling and acceptance criteria"
+            ],
+            "design_gap_found": true,
+            "authorization": "WP-G4-02 marks HOM-006 A_LINE_DESIGN_ONLY_NOT_AUTHORIZED_FOR_CODE. Do not build hierarchy tables, relation APIs, graph algorithms or navigation UI before construction-grade design and authorization."
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-02",
+            "unique_subresponsibility": "HOM-006 multi-scale content organization design: distinguish visual card scale from semantic hierarchy; define macro-topic→place→object→event→clue taxonomy, typed parent/child/multi-parent relationships, relation evidence/validity, cross-path navigation, breadcrumb, same-object identity and focus/return continuity. A-line design only; no code authorization.",
+            "evidence": "H-01 mapping audit assigns WP-G4-02 to HOM-006/HOM-007; WP-G4-02 report scope explicitly includes HOM-006 and identifies semantic hierarchy as an A-line design gap."
+          },
+          "limitations": [
+            "本轮只读当前main、B3、H-01/G-02/H-02 Mapping审计、WP-G4-02、HomeDiscoveryStage及卡片/Fixture模型、Batch13生产回执；未修改代码、Schema、API或生产数据。",
+            "HOM-006确认设计缺口，不代表工程执行方可自行补设计或施工。",
+            "HOM-005多视图、HOM-007推荐和HOM-008附近线索保持独立能力，不合并为一个设计任务。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-28.b"
+        ],
+        "adjudication_handoff": "旧共因标HOLD不足以表达确定的独立D：语义多尺度不是视图类型、推荐或附近线索。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "HOM-006-S6-01",
+            "type": "D2/D3",
+            "status": "CONFIRMED_DISTINCT_DESIGN_GAP",
+            "problem": "宏主题→地点→对象→事件→具体线索语义层次未充分定义；缺typed parent/child、多父级、跨主题路径、关系证据、逐级导航/面包屑。CARD_PATTERN视觉大小不是层次合同。现RC-REVIEW-28.b的A线/HOLD边界不能替代明确D登记。",
+            "responsibility": "HOME产品/交互与知识语义设计 WP-G4-02；上游G-02提供合法逐卡对象与关系证据",
+            "acceptance": "在A18设计补齐中明确对象类型、关系/证据、层级/多父级、逐级与跨主题焦点/返回、失效/缺证、输入输出及可验证验收；不得先编造层级或启动工程。"
+          }
+        ]
+      },
+      {
+        "order": 23,
+        "capability_id": "HOM-009",
+        "name": "当下生活切入",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-009-20261225.json",
+        "source_blob_sha": "98e2cc59b79483fee6e742082d5ef3edfb7678d5",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_PRESENT_CONNECTIONS_NOT_PROJECTED_OR_CONSUMED; G5_VISUAL_STAGE_PARENT_QUALIFICATION_ABSENT; G4_PL_ITEM_QUALIFICATION_NOT_PROVEN",
+          "findings": [
+            {
+              "id": "HOM009-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "home-feed does not project present_connections from L5 world_projections.payload; no per-item FindingRevision/G4-PL purpose=PL tuple reaches HOME."
+            },
+            {
+              "id": "HOM009-F02",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "HomeDiscoveryStage present/nearby cues use Demo card.connections and fixture IDs; no Live typed PresentConnection object or evidence-aware renderer exists."
+            },
+            {
+              "id": "HOM009-F03",
+              "type": "UPSTREAM_QUALIFICATION_LIMITATION",
+              "detail": "Current production G5 visual_stage qualification is zero; parent knowledge objects cannot pass the required G5 gate."
+            },
+            {
+              "id": "HOM009-F04",
+              "type": "NOT_A_SUBSTITUTE",
+              "detail": "A rights-cleared today_photo visual asset is not a PresentConnection and cannot replace a per-item historical-to-present evidence relation."
+            },
+            {
+              "id": "HOM009-F05",
+              "type": "WP_AND_MAPPING_TRACE",
+              "detail": "HOM-009 is directly owned by WP-G4-01 and mapped to H-01/G-02; G02-SR04 specifies the dual qualification gate."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 H-01; G-02; §11.3.4—§11.3.7; §19.20.6—§19.20.9",
+            "direct_mapping_edges": [
+              "H-01",
+              "G-02"
+            ],
+            "requirements": [
+              "present_connections are explicit per-parent-object data, not generic copy",
+              "each item binds exact parent TypedRef@artifact_revision",
+              "each item has FindingRevision and G4 purpose=PL qualification",
+              "parent object must also pass current G5 visual_stage qualification",
+              "source/evidence typed refs and rights/validity are required",
+              "no Demo connection, topic co-occurrence, similar text or today_photo substitutes",
+              "empty/hold/degraded state honest and separate"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-01",
+            "unique_subresponsibility": "HOM-009 present-life entry: project each L5 world_projection.payload.present_connections item with its own L4 FindingRevision and G4-PL purpose qualification, parent G5 visual_stage qualification, source/evidence/rights/validity, and render an explicit observation perspective with fail-closed empty/HOLD behavior.",
+            "evidence": "H-01 mapping audit assigns HOM-009 to WP-G4-01; G02-SR04 directly links HOM-009 and specifies parent G5 + per-item G4-PL dual gate."
+          },
+          "limitations": [
+            "本轮只读当前main、B3、H-01/G-02子责任、WP-G4-01、home-feed/read-model-bridge/HomeDiscoveryStage及生产G5资格计数；未修改代码、API、Schema、RLS/GRANT或生产数据。",
+            "没有G5 visual_stage parent qualification，不能展示或制造Live present_connections。",
+            "没有生产正向PresentConnection样本；不把today_photo、Demo connections、静态主题文案当作正向证据。",
+            "未使用设备定位、个人兴趣或用户位置；本项不授权任何位置读取。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-35",
+          "RC-SHARED-01.b"
+        ],
+        "adjudication_handoff": "G4-PL逐项资格/父G5视觉资格与L5 present_connections投影、Live呈现分责；今日照片不是历史—当下证据。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 24,
+        "capability_id": "HOM-011",
+        "name": "EXP探索入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-011-20261225.json",
+        "source_blob_sha": "8e79b2c3f0dcfc030f172df0cba06cd26045a232",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_HOME_LIVE_SOURCE_ADAPTER_NOT_CONNECTED; EXP_TARGET_TREATS_LIVE_URL_REF_AS_UNVERIFIED; G5_LIVE_OBJECT_INPUT_ABSENT",
+          "findings": [
+            {
+              "id": "HOM011-F01",
+              "type": "CONFIRMED_ENGINEERING_GAP",
+              "detail": "No Live HOME knowledge card can initiate C-01 because liveCards is empty; only Demo cards can explicitly enter EXP."
+            },
+            {
+              "id": "HOM011-F02",
+              "type": "CONFIRMED_ENGINEERING_GAP",
+              "detail": "EXP Live mode displays incoming objectRef/revision/source/evidence as unverified and does not bind focus or perform object-specific revalidation."
+            },
+            {
+              "id": "HOM011-F03",
+              "type": "CONTEXT_INTEGRATION_GAP",
+              "detail": "C-01 path uses URL params; no G-05 ContextEnvelopeV1 receipt/consumer evidence found."
+            },
+            {
+              "id": "HOM011-F04",
+              "type": "PRODUCTION_EVIDENCE_LIMITATION",
+              "detail": "Batch18 Live test is a synthetic demo namespace reference deliberately left unverified; Demo full-chain PASS cannot be represented as Live C-01."
+            },
+            {
+              "id": "HOM011-F05",
+              "type": "WP_BOUNDARY",
+              "detail": "WP-G4-03 owns only HOME source adapter. EXP/G5 target validation remains target-side responsibility and needs explicit WP cross-trace."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 C-01 §3.7/§11.3/§14; G-05 ContextEnvelopeV1/TypedRef/ReturnAnchor",
+            "direct_mapping_edges": [
+              "C-01"
+            ],
+            "context_edges": [
+              "H-01",
+              "H-02"
+            ],
+            "requirements": [
+              "explicit HOME action enters EXP",
+              "exact TypedRef@artifact_revision and topic/question/source/evidence/focus/ReturnAnchor passed",
+              "source does not pass authorization",
+              "EXP/G5 target revalidates subject/object revision/source qualification/rights/purpose/scope",
+              "same object/focus/track restored on return",
+              "revoked or superseded reference fails closed without silent replacement",
+              "reuse unique G-05 ContextEnvelope; no duplicate envelope/event ledger"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-03 for HOME source adapter only",
+            "subresponsibility": "HOM-011/C-01 source side: create the explicit HOME→EXP handoff from an eligible Live knowledge card; pass exact TypedRef@Revision, topic/question/source/evidence/focus and ReturnAnchor; preserve same-origin context; do not pass permission or treat URL as authorization.",
+            "target_side": "EXP/G5 target-side object/rights/qualification revalidation is inherited target-side responsibility and is not owned by WP-G4-03. C-01 audit does not identify a single target-side WP in this source report; retain as cross-WP dependency for the 40-WP final audit.",
+            "evidence": "WP-G4-03 report scope explicitly lists HOM-011 and states it only audits C-01 HOME source side; C-01 mapping audit records target side separately."
+          },
+          "limitations": [
+            "本轮复用已完成的C-01 Mapping子责任审计和WP-G4-03报告，不重做C-01完整审计；只对HOM-011能力语义、当前main和Batch18证据作根因裁定。",
+            "未构造Live对象、未调用G5绕过路径、未创建ContextEnvelope或生产Receipt。",
+            "未把Live模式下展示的demo:entity未核验引用解释为真实Live对象。",
+            "EXP/G5目标侧责任不错误归入WP-G4-03；在40个WP独立复核中继续追踪其唯一责任落点。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-01.a",
+          "RC-SHARED-01.b",
+          "RC-REVIEW-34",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b"
+        ],
+        "adjudication_handoff": "HOME源端与EXP目标端精确对象/资格重核和焦点绑定分别明确，测试缺口独立、不重复经由HOM-014派工。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "RC-SHARED-03.b",
+            "type": "E3",
+            "status": "REFINE_EXISTING_NOT_NEW",
+            "problem": "对于C-01，HOME源端发起依合法卡，EXP目标必须从Live精确TypedRef@Revision重新核验资格/rights、来源证据、绑定专属焦点；现目标仅把URL参数标未核验。独立于源端缺卡。",
+            "responsibility": "WP-G4-03 HOME源，WP-G5-04 EXP方向接收，WP-G5-02会话/焦点与G5合法读模型",
+            "acceptance": "现行C-01合法同对象发起/接受/精确焦点/回退/错版撤权拒绝；生产输入不足不伪造。"
+          }
+        ]
+      },
+      {
+        "order": 25,
+        "capability_id": "HOM-016",
+        "name": "HOME内容稀疏状态",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-016-20261225.json",
+        "source_blob_sha": "508a6139db9c23e3c425523658fcc195c2b50895",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_PER_TOPIC_STATUS_RETURNED_BY_SERVER_BUT_DISCARDED_BY_HOME_UI; AGGREGATE_STATE_AND_HONEST_EMPTY_ALREADY_IMPLEMENTED",
+          "findings": [
+            {
+              "id": "HOM016-F01",
+              "type": "CONFIRMED_ENGINEERING_DEFECT",
+              "detail": "home-feed returns per-topic status/summaryAvailable/qualifiedCardCount/emptyReason, but HomeDiscoveryStage stores only aggregate feed.status and discards feed.topics."
+            },
+            {
+              "id": "HOM016-F02",
+              "type": "PARTIAL_IMPLEMENTATION_PRESENT",
+              "detail": "Global READY/SPARSE/EMPTY/HOLD/ERROR semantics and honest empty state are implemented; no-Demo fallback is production verified."
+            },
+            {
+              "id": "HOM016-F03",
+              "type": "PRODUCTION_EVIDENCE_LIMITATION",
+              "detail": "Batch13 did not verify per-topic status rendering; current G5 visual_stage count zero does not prove all topics have identical status."
+            },
+            {
+              "id": "HOM016-F04",
+              "type": "WP_AND_MAPPING_TRACE",
+              "detail": "HOM-016 is directly owned by WP-G4-01 and H-01; G-05 supplies shared status semantics."
+            }
+          ],
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE",
+            "current_b3": "B3 V1.73 H-01; G-05 shared error/empty/receipt semantics; WP-G4-01 §5.1/§5.2/§6",
+            "direct_mapping_edges": [
+              "H-01"
+            ],
+            "context_edges": [
+              "G-05"
+            ],
+            "requirements": [
+              "per-topic topicKey/status/summaryAvailable/qualifiedCardCount/emptyReason",
+              "READY/SPARSE/EMPTY/HOLD/ERROR semantics exact",
+              "single-topic ERROR does not erase other successful topics",
+              "roam-all aggregates only six topic states and preserves topic identity",
+              "PublishedWork status separate from six-topic knowledge status",
+              "no Demo fallback; error distinct from empty; HOLD not exposed as ordinary empty"
+            ],
+            "design_gap_found": false
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-01",
+            "unique_subresponsibility": "HOM-016 per-topic HOME content state: preserve and render each feed.topics entry (topicKey/status/summaryAvailable/qualifiedCardCount/emptyReason), show accurate per-topic READY/SPARSE/EMPTY/ERROR and internal HOLD handling, retain roam-all six-topic aggregation and separate PublishedWork status.",
+            "evidence": "WP-G4-01 report includes HOM-016 and defines per-topic READY/SPARSE/EMPTY/ERROR coverage; H01-SR12 directly identifies the current client omission."
+          },
+          "limitations": [
+            "本轮复用当前main未变化的H-01/G-05 Mapping子责任、WP-G4-01、home-feed/HomeDiscoveryStage及Batch13生产证据；未重复运行浏览器。",
+            "不将全局聚合状态误认为逐专题状态；不推断六专题当前状态相同。",
+            "HOM-003逐卡知识对象集合和HOM-010公开作品分区保持独立；本项只裁定状态可见性。",
+            "本轮未修改代码/API/Schema或生产数据。"
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "H01-FINAL-03",
+          "WP-G4-01-S6-IND-01"
+        ],
+        "adjudication_handoff": "逐专题状态被丢弃；聚合安全空态正证不能替代；与首请求加载问题独立。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 26,
+        "capability_id": "HOM-001",
+        "name": "产品价值表达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-001-20261226.json",
+        "source_blob_sha": "330104789bdc31569a98b15bdfde22c08aa83454",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "VALUE_EXPRESSION_STATIC_BASELINE_IMPLEMENTED_REAL_KNOWLEDGE_EXPERIENCE_PARTIAL_SHARED_ENGINEERING_AND_DATA_GAP_HISTORICAL_PRODUCTION_HOLD_RETAINED",
+          "findings": {
+            "D": "未找到HOM-001自身施工级设计缺失；B3已明确首屏和真实内容/资格/空态验收，历史未评估不等于设计缺项。",
+            "E": "已确认共享工程缺口为G-02到HOME逐卡投影与UI Live接入；HOM-003/004/009已记录，避免为HOM-001重复登记相同根因。历史门户→连续舞台整改已落实（静态），公开作品独立卡已实证；真实知识主张仍未兑现。",
+            "evidence_limit": "历史HOLD原样保留；真实首次进入认知效果和当前Live正向未验证；既有历史正反证据不可替代。"
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_SUFFICIENT_WITHIN_VALUE_EXPRESSION_SCOPE",
+            "requirements": [
+              "R4和V1.8.3首屏直接进入具体历史发现、全局品牌/页尾与舞台引导，禁止门户Hero/功能入口墙/双区舞台。",
+              "六视角和漫游全部、知识对象具有来源/修订/证据/G5/rights；合格Live内容从G-02已有真源获得。",
+              "无合格内容保留舞台和诚实空态；Demo明确标记且隔离；真实用户首屏DOM、多视口及合法内容验收。",
+              "对象、UI行为、状态、数据/接口、权限/限制及异常恢复由B3 §11.3.1—7、§13.3、H-01/G-02共同规定；静态品牌文案不需独立业务API/DB/Grant/Receipt，也不应新建。"
+            ],
+            "design_gap_found": false,
+            "limitation": "没有专属HOM-001稳定ID条款，历史策略未做能力级B3审查；本次凭现行可定位条款完成独立语义裁定，不把其他能力的施工限制改判为本项设计缺失。真实用户是否从具体内容理解产品价值尚未正向验证。",
+            "references": [
+              {
+                "path": "tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md",
+                "blob_sha": "5e9fc3d0cf07734751d689bb90d54283a62da588",
+                "scope": "§23.2—§24.6及§27.4; Owner签收效果与技术自检分开"
+              },
+              {
+                "path": "tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html",
+                "blob_sha": "77738a04b25a8364194adddf17a571eaefe88ce3",
+                "scope": "HOME V1.8.3继承校准V0.3"
+              },
+              {
+                "path": "tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html",
+                "blob_sha": "0102249b419409ee6696347db81ce9527b0e9435",
+                "scope": "R4全平台唯一基线；内嵌HOME V1.8.3及全局品牌/footer"
+              },
+              {
+                "path": "tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW唯一设计初稿交付包总索引与使用说明_V1.0.md",
+                "blob_sha": "cdd84256b4a5ad8c8bd71540f2e29d1be3d31251",
+                "scope": "PDW签收交付总索引"
+              },
+              {
+                "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md",
+                "blob_sha": "3b547f57952cb9bf028a15120a88713ace5f2e6e",
+                "scope": "§1—6、§9.1—9.6"
+              },
+              {
+                "path": "governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md",
+                "blob_sha": "277c2a1746f5e62bd973d3281f2189049f6fa3dc",
+                "scope": "§15.1"
+              },
+              {
+                "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+                "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536",
+                "scope": "§3.1—3.3"
+              },
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+                "scope": "B3 V1.73 §11.3.1—7、§6.1 H-01/G-02、§13.3"
+              }
+            ]
+          },
+          "wp_responsibility": {
+            "unique_wp": null,
+            "status": "NO_ACTIVE_UNIQUE_WP_FOR_HOM001_HISTORICAL_HOLD_ONLY",
+            "historical_hold_carrier": "WP-G4-01（仅登记HOM-001/002生产证据限制，不分派设计/代码）",
+            "shared_gap_wp": "WP-G4-01主责HOM-003/004/009/010/016；G-02上游资格与读模型独立责任；不得将HOM-001计入WP-G4-01正式主核",
+            "references": [
+              {
+                "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+                "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+                "scope": "§1、2.1范围及排除"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+                "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97",
+                "scope": "历史PASS_WITH_LIMITATIONS仅依据复核"
+              }
+            ]
+          },
+          "limitations": "KEEP_HOLD_PRODUCTION_EVIDENCE_ONLY; NO_NEW_PRODUCTION_TRIGGER",
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-01.a",
+          "RC-SHARED-01.b",
+          "RC-REVIEW-35",
+          "H01-FINAL-10"
+        ],
+        "adjudication_handoff": "静态价值表达已具，不另造设计任务；真实发现依共享责任，原历史窗口HOLD无活动唯一WP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 27,
+        "capability_id": "HOM-002",
+        "name": "策展式知识世界入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json",
+        "source_blob_sha": "d33affe73ce5f83596615929173f8f59a66ac64d",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CONFIRMED_ENGINEERING_GAP_LIVE_CURATED_ENTRY_WITHOUT_KNOWLEDGE_CARDS_AND_EXPLICIT_DEMO_ENTRY; LOADING_MISREPRESENTED_AS_EMPTY; HISTORICAL_HOLD_RETAINED",
+          "findings": {
+            "D": "无确认设计缺失；B3明确HOME空态显式演示入口、状态/权限/数据、恢复和验收。",
+            "E": "HOM002-E-01入口缺失；HOM002-E-02待加载却显示空态（共享状态责任）；G-02/Home逐卡投影未接通为既有根因，不重复计。历史HOLD仍存，不据此授权设计/工程修改。"
+          },
+          "engineering_confirmed_gaps": [
+            {
+              "id": "HOM002-E-01",
+              "type": "E",
+              "finding": "无合格Live知识卡的实际HOME舞台空态没有显式「进入演示体验」操作。HomeDiscoveryStage L619—634仅mark和状态文案，L650—699只有漫游/视角按钮；GlobalNav、GlobalFooter、MobilePrimaryNav无/demo入口；/about帮助页有/demo链接，但用户须另行发现帮助页，不能满足B3 §11.3 L496在HOME空态显式提供入口要求。",
+              "responsibility": "H-01入口/空态 recoverable next action，H01-SR01/SR14；与HOM-016逐专题状态不同，不重复登记。应复用现有/demo与DemoEntry，不新建Demo系统。",
+              "evidence": [
+                {
+                  "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+                  "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+                  "scope": "L619—699"
+                },
+                {
+                  "path": "apps/web/app/components/GlobalNav.tsx",
+                  "blob_sha": "60ac2fd01d959e31cb43dca2016a7e139c1ac7de",
+                  "scope": "GlobalNav完整源码"
+                },
+                {
+                  "path": "apps/web/app/components/GlobalFooter.tsx",
+                  "blob_sha": "0b2b869cb17da2dad2e234d2c3850a69e7213d0e",
+                  "scope": "真实Footer只有about/help/rights/privacy"
+                },
+                {
+                  "path": "apps/web/app/components/MobilePrimaryNav.tsx",
+                  "blob_sha": "b7676b78c5a982f0e42375d233cf0c9e49f343d1",
+                  "scope": "固定五项移动导航"
+                },
+                {
+                  "path": "apps/web/app/demo/page.tsx",
+                  "blob_sha": "b2494bcddc5ec354157273f0bd3c5a782acadbbf",
+                  "scope": "现有/demo路由"
+                },
+                {
+                  "path": "apps/web/app/demo/DemoEntry.tsx",
+                  "blob_sha": "22817503214f5fecae2e5c7fc2ceed8a62e11e3c",
+                  "scope": "DemoEntry真实显式进入"
+                },
+                {
+                  "path": "apps/web/app/about/page.tsx",
+                  "blob_sha": "627043dcad7505a3dea24f7475f2ffbbcc8acf67",
+                  "scope": "帮助中的间接/demo链接"
+                }
+              ]
+            },
+            {
+              "id": "HOM002-E-02",
+              "type": "E_SHARED",
+              "finding": "首次加载状态会被伪装为空。L138初始dataMode=loading；L141 liveStatus=empty，L143 liveCards=[]；L147 liveFeedSettled=false仅用于返回焦点恢复（L369/395），L620—633未判断loading/未settled，首个网络读取未完成即可能显示「暂无通过资格的内容」。公开作品区反而有loading显式状态，知识舞台没有。该证据为确定源码分支，不声称已测量生产闪现时间。",
+              "responsibility": "H-01入口与G-05共享加载合同；与HOM-016逐专题UI根因同属状态展示但不是同一个缺口，最终根因归并时按共同服务/组件责任处理。",
+              "evidence": [
+                {
+                  "path": "apps/web/app/components/HomeDiscoveryStage.tsx",
+                  "blob_sha": "a28b4e31c661875f9a92dc27b41c91678be424b9",
+                  "scope": "L138—147、183—219、369/395、619—634、775—786"
+                }
+              ]
+            },
+            {
+              "id": "HOM002-SHARED",
+              "type": "E_DEPENDENCY",
+              "finding": "Live action无知识卡数组；setLiveCards([])导致所有视角只能切换标题而无合法对象供实际漫游。已在HOM-003/004/009独立裁定，HOM-002不重复根因；HOM-001价值表达同样消费。",
+              "responsibility": "G-02供给和H-01消费；WP-G4-01正式主核能力。"
+            }
+          ],
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE_WITHIN_CURATED_ENTRY_SCOPE",
+            "requirements": [
+              "B3 §11.3、§11.3.2/3：根入口不是门户，连续横向多尺度轨道、六专题+总览，真实卡片对象身份清晰，用户控制。",
+              "§11.3 L496：无合格Live内容保留完整舞台和诚实空态，并显式提供“进入演示体验”；不能自动切换。",
+              "§11.3.4/7：27 Demo fixture仅模拟，Live G5/rights/TypedRef@revision/source/evidence、真实DOM与资格验收；H-01 §6.1无资格/数据安全空态、恢复重读读模型。",
+              "G-05共用加载/空态/错误/恢复要求；已有独立Demo路由、统一DemoSession，非新业务权限或数据结构。不允许引入无资格内容或额外真源。"
+            ],
+            "design_gap_found": false,
+            "references": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+                "scope": "§11.3 L478—496、§11.3.1—7、H-01 §6.1, §13.3"
+              },
+              {
+                "path": "tasks/implementation/PDW/PDW-01_HOME_CEI工程衔接入口与审查报告_V0.1.md",
+                "blob_sha": "5e9fc3d0cf07734751d689bb90d54283a62da588",
+                "scope": "§23.2—24.6，§27.4"
+              },
+              {
+                "path": "tasks/implementation/PDW/prototypes/PDW-01_HOME_CEI_V1.8.3_PDW00视觉统一校准_可操作原型_V0.3.html",
+                "blob_sha": "77738a04b25a8364194adddf17a571eaefe88ce3",
+                "scope": "签收HOME V0.3"
+              },
+              {
+                "path": "tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html",
+                "blob_sha": "0102249b419409ee6696347db81ce9527b0e9435",
+                "scope": "R4内嵌home-source"
+              },
+              {
+                "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/HOME/HOME发现舞台与主题交接技术规范_V1.1.md",
+                "blob_sha": "3b547f57952cb9bf028a15120a88713ace5f2e6e",
+                "scope": "§1—6/§9"
+              },
+              {
+                "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+                "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536",
+                "scope": "§3.1—3.3"
+              }
+            ]
+          },
+          "wp_responsibility": {
+            "unique_wp": null,
+            "status": "NO_ACTIVE_UNIQUE_WP_HISTORICAL_HOLD_ONLY; NEW_CONFIRMED_GAPS_REQUIRE_RESPONSIBILITY_ASSIGNMENT_AT_A18_NOT_PREMATURE_CONSTRUCTION",
+            "historical_hold_carrier": "WP-G4-01仅继承生产证据限制，不把HOM-002追加到已签收WP主核。",
+            "related_wp": "WP-G4-01承接HOM-003/004/009/010/016的实际Live投影和状态；H-01入口空态新增E缺口尚无现行主动WP责任。",
+            "references": [
+              {
+                "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+                "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+                "scope": "明确排除HOM-001/002主动施工"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+                "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97",
+                "scope": "历史独立复核边界"
+              }
+            ]
+          },
+          "limitations": "HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION_RETAINED",
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "H01-FINAL-07.a",
+          "H01-FINAL-07.b",
+          "RC-SHARED-01.a",
+          "H01-FINAL-10"
+        ],
+        "adjudication_handoff": "两个明确工程遗漏已登记，独立主责A18核定，不因旧HOLD掩盖；复用现有/demo。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 28,
+        "capability_id": "HOM-007",
+        "name": "推荐内容发现",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-007-20261226.json",
+        "source_blob_sha": "878520f61f71e003cebfbed361004f83b0442de9",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_DESIGN_GAP_CORRECTED; EDITORIAL_DISCOVERY_DEMO_PRESENT_LIVE_SHARED_PROJECTION_GAP; RECOMMENDATION_DEFER_NO_UNAUTHORIZED_ENGINEERING_FAILURE",
+          "findings": {
+            "D": "历史缺失已由WP-G4-02/B3补齐。",
+            "E": "无新增独立可归责工程漏实现；共享Live逐卡缺口真实存在但不重复；D-02暂不施工。"
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "historical": "V1.39/1.42第4类设计部分覆盖，缺类别、触发、理由/证据、排序、用户控制和隐私。WP-G4-02 A线补充于2026-12-20由B3 V1.53升V1.54，当前V1.73保留§11.3.3 HOM-007明确三类、资格先硬过滤、候选非事实、接受前不改变焦点、PersonalDataGrant默认DENY、禁止行为推断、D-02 DEFER。",
+            "current_status": "ADEQUATE_FOR_APPROVED_A_LINE_AND_CURRENT_CURATED_SCOPE; implementation details for future recommendation are not authorized and must not be invented",
+            "gap": "无确认尚缺本阶段A线设计语义。将来D-02解除时需要按经批准的具体模型/排序抑制/API/状态/测试细化，不是现行可施工要求。",
+            "reference": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+                "scope": "B3 V1.73 §11.3.3 L645—674, §11.3.7; H-01/H-02/G-02"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+                "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+                "scope": "WP-G4-02 §1/2/4/准出；V1.53→V1.54 A线设计补齐"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+                "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e",
+                "scope": "AI独立限定PASS_WITH_LIMITATIONS"
+              },
+              {
+                "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+                "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+                "scope": "SECURITY_ACCESS_CONTRACT §12.2 PersonalDataGrant"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+                "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+                "scope": "HOM-007/008策略旧准入"
+              }
+            ]
+          },
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-28.b",
+          "RC-SHARED-01.a",
+          "WP-G4-02-S6-IND-03"
+        ],
+        "adjudication_handoff": "历史设计缺口已补足A线；当前已批准内容呈现义务与未来个性推荐D-02 DEFER分开；不因无推荐代码确定E。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 29,
+        "capability_id": "HOM-008",
+        "name": "附近线索发现",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-008-20261226.json",
+        "source_blob_sha": "f506809bc4d8808a1c9cd6105ba535007ea38433",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_DESIGN_GAP_CORRECTED; DEMO_NEARBY_SEMANTIC_LABEL_GAP; LIVE_GEO_AND_HISTORICAL_SPACE_A_LINE_ONLY_H18_HOLD",
+          "findings": {
+            "D": "原D缺口已在B3定点补齐，早期H-02 JSON“仍需定义”应校为已完成设计语义/未获准代码和数据。",
+            "E": "Demo标注未能按已定义语义区分策展线索；可见但尚未运行后果验证。其余Live接口/定位/数据缺失受准入/H18限制，不虚构工程遗漏；同一Live feed缺口继承不重复。"
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "historical": "V1.39/1.42第4类部分覆盖：来源、主动授权/退出、精度/范围、失效、地理接近与历史关系缺。",
+            "current_status": "A_LINE_DESIGN_MATERIAL_COMPLETED; NO_B_LINE_AUTHORIZATION",
+            "current": "WP-G4-02于V1.54定点补充B3；V1.73 §11.3.3 HOM-008与B3-CL-HOME-NEARBY-001已区分三类，定义位置/手动优先/主动权限、范围/精度/时效、停止、不后台追踪/跨会话/外传、PersonalDataGrant独立、SpatialEvidenceClaim字段、关系谓词/方向/证据/权利资格与正反失效验收。H-02设计核定完成并不等于空间/API/生产运行完整。",
+            "limitation": "未来地理查询、生产合法空间输入/服务接口实现待授权，当前不伪造接口/半径/算法。",
+            "reference": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+                "scope": "B3 V1.73 §11.3.3 L645—674, §11.3.7; H-01/H-02/G-02"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-02_HOME多视图多尺度推荐与附近线索定点审查报告_20261220_V0.1.md",
+                "blob_sha": "71f689405023eba7f5e65965f84dfb390e20c868",
+                "scope": "WP-G4-02 §1/2/4/准出；V1.53→V1.54 A线设计补齐"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+                "blob_sha": "35c4caef358391c1ee42212f965495e99aec492e",
+                "scope": "AI独立限定PASS_WITH_LIMITATIONS"
+              },
+              {
+                "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+                "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+                "scope": "SECURITY_ACCESS_CONTRACT §12.2 PersonalDataGrant"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+                "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+                "scope": "HOM-007/008策略旧准入"
+              }
+            ]
+          },
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "H02-FINAL-02",
+          "H02-FINAL-03",
+          "H02-FINAL-06",
+          "RC-REVIEW-28.b"
+        ],
+        "adjudication_handoff": "原D已补；Demo语义标注独立E2；Live地理/空间证据及H18仍未授权/未证。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 30,
+        "capability_id": "HOM-010",
+        "name": "公开作品发现",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-010-20261226.json",
+        "source_blob_sha": "832ddb74a2d4b7cbfceec8e470bbbe2021191b9d",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_HOME_METADATA_CARD_ENGINEERING_GAP_CORRECTED_WITH_PRODUCTION_EVIDENCE; SHARED_WATCH_CONSUMER_QUALIFICATION_GAP_RETAINED",
+          "findings": {
+            "D": "No confirmed source-card design gap.",
+            "E": "Original HOME independent metadata projection omission corrected. Confirmed shared consumer binding defect inherited from M5-01/W-01, not separate new HOM-010 root. Current user-visible source card and positive production output labor are genuine but not proof of independent watch permission."
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": {
+            "status": "IMPLEMENTATION_GRADE_COMPLETE_FOR_AUTHORIZED_HOME_SOURCE_CARD",
+            "requirement": "B3 §11.3.4/7 L734、H-01/G-02、W-01、§13.3；独立PublishedWorkCardViewModel、exact WorkRef、7项允许公开最小元数据、唯一listWatchEligible逐件当前资格目录、published_at DESC、不新建目录/DB/资格，C-02完整交接另验。WATCH B3 §11.8 consumer=watch/purpose/scope/rights重核。",
+            "references": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+                "scope": "§11.3.4 L734, §11.3.7, §11.8 W-01/consumer"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv",
+                "blob_sha": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+                "scope": "HOM-010第5类B源端最小投影准入；完整C-02保持原责任"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-01_HOME_LiveFeed卡片投影与稀疏状态定点审查报告_20261220_V0.1.md",
+                "blob_sha": "5e789874b72ae39018526b9fdd3b45b38a9951b0",
+                "scope": "WP-G4-01 HOM-010独立最小卡设计和历史缺口"
+              },
+              {
+                "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-01_AI辅助独立技术复核记录_20261221_V0.1.md",
+                "blob_sha": "f9f97f2e8c8915bdac1adecff884c7005011fb97",
+                "scope": "历史AI复核PASS_WITH_LIMITATIONS"
+              }
+            ]
+          },
+          "wp_responsibility": {
+            "unique_wp": "WP-G4-01",
+            "direct": [
+              "H-01",
+              "G-02"
+            ],
+            "context": [
+              "W-01"
+            ],
+            "subresponsibilities": "H01-SR08独立公开作品卡、SR09精确最小WorkRef导航（目标端/full C-02独立）；G-02共享读模型边界不得混入知识卡；W-01/发布资格独立专业责任",
+            "reference": {
+              "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+              "blob_sha": "0243b59de762c9ab84967d6bb4f266b90df5b646",
+              "scope": "HOM-010 direct/context"
+            }
+          },
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-36",
+          "RC-SHARED-02"
+        ],
+        "adjudication_handoff": "独立作品卡投影已修历史E，现存消费资格是共享缺口，不重复派工。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 31,
+        "capability_id": "HOM-012",
+        "name": "WATCH观看入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-012-20261226.json",
+        "source_blob_sha": "a02af1b3224f73ca09232e2ef9fe95014c8741bb",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "LIVE_EXACT_WORKREF_SOURCE_LINK_CORRECTED; SHARED_C02_TARGET_EXACT_REVISION_AND_WATCH_QUALIFICATION_DEFECTS_RETAINED",
+          "findings": {
+            "design": "B3 V1.73 §3.7 C-02、§11.3.5/7、§11.9.1及§6.1、WP-G4-03 §5；对象、明确点击、精确WorkRef、发布指针/rights重核、源卡与目标权威分离、无合格卡时不显示入口、拒绝和返回已达到该源端能力施工级要求，无新增D。",
+            "engineering": [
+              "HomeDiscoveryStage L817/L856使用publishedWorkWatchHref；HOM-010独立Live公开作品集合提供精确work_id/revision_id；Demo链接保持独立。WP历史缺口已由Batch13源端实施修复。",
+              "watch-entry.ts parseWatchEntry合法格式校验但允许revisionId=null；WatchGallery L191仅当revision存在才比较。from=home缺失/无效revision可能匹配当前其他修订；C02-05现存E缺口主责WATCH目标端/W-01/WP-G3-01，不重复归责HOME源端。",
+              "HOM-010及M5-01已裁定：Studio发布候选SQL用Gate自身producer consumer/purpose，不能证明独立目标watch资格；Batch13、18、20目录事实不能替代该资格。",
+              "B3目标端WatchEntryAccepted/Unavailable/HOLD及G-05统一Envelope/Receipt跨面正式链未取得完整证据；不得用URL点击等价Receipt。"
+            ],
+            "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": "B3 V1.73 §3.7 C-02、§11.3.5/7、§11.9.1及§6.1、WP-G4-03 §5；对象、明确点击、精确WorkRef、发布指针/rights重核、源卡与目标权威分离、无合格卡时不显示入口、拒绝和返回已达到该源端能力施工级要求，无新增D。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G4-03",
+            "direct_formal40_mapping_ids": [
+              "C-02"
+            ],
+            "dependency_mapping_ids": [
+              "H-01"
+            ],
+            "subresponsibility": "C02-01/02 as source; C02-03/05 WATCH target and C02-07 trace separately"
+          },
+          "limitations": [
+            "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+            "No final PASS or claim that different objects form a full journey.",
+            "Code-reviewed missing validation is not proof of a new production exploit/event."
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-36",
+          "RC-REVIEW-13",
+          "RC-SHARED-02",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b"
+        ],
+        "adjudication_handoff": "来源最小精确导航已修；目标缺省revision错误匹配及consumer专属资格两项独立E，WATCH端而非HOME源端。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 32,
+        "capability_id": "HOM-013",
+        "name": "Studio创作入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-013-20261226.json",
+        "source_blob_sha": "8322bb1a004ac91f5b28c19103caf20911c98efa",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "C07_CONTRACT_PRESENT; LOCAL_PRODUCTLEVEL_AUTHORITY_HOLD; SOURCE_AND_U0_ORIGIN_IMPLEMENTATION_NOT_CONNECTED; FORMAL40_INDEX_GAP",
+          "findings": {
+            "design": "B3 V1.73 §3.7 C-07明确列XWK-003/HOM-013、§11.3.7、Studio U0、PD-05与WP-G4-03 §6；C-07已在V1.55/1.56补足对象、Revision/source/evidence、用户确认、权限、返回、异常、origin_context、幂等与Asset/Task持久化合同。GL-013 ProductLevel application/approval/authority仍缺施工级依据，沿先前GL-013主责D保留，不重复列为本能力新根因。B3 §6.1唯一40 Mapping登记没有C-07，C-06不得冒充直接业务责任；确认索引D缺口，源端唯一WP仍可回追。",
+            "engineering": [
+              "HomeDiscoveryStage无从合格Live知识卡进入Studio入口；Live知识卡仍为空。StudioPage仅处理demo并以Session控制Live；不消费C07来源。StudioWorkbench无HOME origin预填接口，当前ResearchTask route不接收origin_context。",
+              "studio-research.ts L275等requestHash未覆盖HOME来源，L286初始checkpoint、L325–334 payload/snapshot/sourceRefs/dependencyRefs未承接来源谱系；无来源Revision/rights重新校验或相关幂等拒绝证据。",
+              "既有U0 Project/API/Asset持久化不等于C07；C07目前未接通是E事实，但受现有GL013局部HOLD，禁止当作可立即施工任务或解除HOLD。GL-013生产无ProductLevel正式实体/审批权威；不可回退roles.creator。"
+            ],
+            "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": "B3 V1.73 §3.7 C-07明确列XWK-003/HOM-013、§11.3.7、Studio U0、PD-05与WP-G4-03 §6；C-07已在V1.55/1.56补足对象、Revision/source/evidence、用户确认、权限、返回、异常、origin_context、幂等与Asset/Task持久化合同。GL-013 ProductLevel application/approval/authority仍缺施工级依据，沿先前GL-013主责D保留，不重复列为本能力新根因。B3 §6.1唯一40 Mapping登记没有C-07，C-06不得冒充直接业务责任；确认索引D缺口，源端唯一WP仍可回追。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G4-03",
+            "direct_formal40_mapping_ids": [],
+            "dependency_mapping_ids": [
+              "S-01",
+              "C-06",
+              "H-01",
+              "G-05"
+            ],
+            "subresponsibility": "B3 §3.7 C-07/ WP-G4-03, outside formal40 registry; C-06 context only"
+          },
+          "limitations": [
+            "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+            "No final PASS or claim that different objects form a full journey.",
+            "Code-reviewed missing validation is not proof of a new production exploit/event."
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "C06-F03.a",
+          "A-04-FR1",
+          "RC-SHARED-03.b",
+          "RC-SHARED-01.b"
+        ],
+        "adjudication_handoff": "C07合同现存、不重复补总体设计；正式40注册缺方向索引独立于GL013 authority HOLD及未接通E事实。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "C07-C08-S6-INDEX-01",
+            "type": "D-TRACE",
+            "status": "CONFIRMED_C07_INDEX_GAP_C08_RECHECK_PENDING",
+            "problem": "B3 §3.7方向C-07在施工合同，§6.1正式40 Mapping表无C-07；C-06仅上下文，不能替代方向直责；C-08待该能力反查同类登记。此差额为正式索引/责任承接，不是重写已有C-07合同。",
+            "responsibility": "产品设计/施工责任索引治理；源WP-G4-03，目标WP-G1-03，G-05共享；GL013独立授权",
+            "acceptance": "核正式表与方向合同一致、明示现有源/目标责任及授权边界，按治理授权校准索引，不自行扩张40 Mapping数或开放C07。"
+          }
+        ]
+      },
+      {
+        "order": 33,
+        "capability_id": "HOM-014",
+        "name": "HOME与EXP情境交接",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-014-20261226.json",
+        "source_blob_sha": "5a2f213f2245f4b346676e8be01f1ccd4ee3f669",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "C01_CONTRACT_SCOPE_AND_TRACE_ONLY_WP_RECONFIRMED_LIVE_FOCUS_CONTEXT_NOT_CONNECTED_ORIGINAL_E00_HOLD_RETAINED",
+          "findings": {
+            "design": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；Batch18 WP-G4-03正式追溯不增项行含HOM-014，补充动作核原来源/返回锚点；不是独立新增设计/工程任务。G-05真实Live交接Receipt仍未取得。",
+            "engineering": [
+              "HOME只投影Live主题/公开作品，无合格Live知识卡；Demo卡构造object/source/evidence等URL。ExplorePage解析；Live ExploreWorkbench explicitly将引用呈为未核验、未绑定焦点，未重核逐对象Revision/rights，使C01缺真实发起/绑定。",
+              "EXP通用只读检索不是交入对象重新鉴权。Batch18真实生产环境的Live注入测试仅验证保留未核验引用、安全降级、detail 423及anon search 401；使用demo命名空间作为未验证参考而非真实知识对象。Demo D1/D2/D3/D4正负和锚点恢复不替代Live；H-12未解除。",
+              "C01/G-05唯一Envelope/Receipt贯通未取得；不把已有URL/返回证明扩展为正式生产链。"
+            ],
+            "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": "B3 V1.73 §3.7 C-01、§11.3.5/7、§11.4.13、§6.1给出对象、行为、Revision、来源、权限、UNKNOWN、失效、返回及验收；与HOM-011入口、XWK-001边共享而非第二条连接。基于当前合同及C01独立核验建立直接范围关系（不是只有名字相似）；Batch18 WP-G4-03正式追溯不增项行含HOM-014，补充动作核原来源/返回锚点；不是独立新增设计/工程任务。G-05真实Live交接Receipt仍未取得。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G4-03_BATCH18_TRACE_ONLY_NO_NEW_TASK",
+            "direct_formal40_mapping_ids": [
+              "C-01"
+            ],
+            "dependency_mapping_ids": [
+              "H-02"
+            ],
+            "subresponsibility": "C01-02/03/04/05/06共享核验；C01-07主责已定位，WP-G5-04供EXP目标证据。"
+          },
+          "limitations": [
+            "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+            "No final PASS or claim that different objects form a full journey.",
+            "Code-reviewed missing validation is not proof of a new production exploit/event."
+          ],
+          "correction": {
+            "source_head": "e85b60c75820389d11b975b4efe974cb93a7926a",
+            "report_section": "§10.6.343",
+            "source": "tasks/results/MAB/STC-06/Batch-18.md",
+            "source_blob_sha": "bf8b1257b6774d1fc1895070237c51097b170508"
+          }
+        },
+        "existing_coverage_refs": [
+          "C-01-FR3",
+          "RC-REVIEW-34",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b"
+        ],
+        "adjudication_handoff": "旧未分主责结论已由Batch18追溯不增项行纠正；不重复立项或解除第7类E00。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 34,
+        "capability_id": "HOM-015",
+        "name": "HOME与WATCH情境交接",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-015-20261226.json",
+        "source_blob_sha": "6585c38b8459b902fbac07db2d43ae6faceb305d",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "C02_SHARED_LIVE_WORKREF_AND_RETURN_PRODUCTION_VERIFIED_LIMITED; SHARED_TARGET_GAPS_AND_FORMAL_ENVELOPE_NOT_CLOSED",
+          "findings": {
+            "design": "B3 V1.73 §3.7、§11.3.7、§11.9.1、WP-G4-03 §5、历史第32批明确HOM-015继承HOM-012/C-02相同WorkRef和ReturnAnchor；该情境契约满足源端对象、返回、拒绝、失效要求；不新建第二套连接。目标端同源安全锚点与HOME来源绑定细化/验证有待确认，不将一般安全检查缺少from绑定误称开放重定向。",
+            "engineering": [
+              "Batch13修复共享HOM010/012来源缺失；publishedWorkWatchHref带精确WorkRef和return/focus/phase；WatchGallery提供returnAnchor。现有源端返回与恢复对真实作品局部可用。",
+              "watch-entry.ts safeReturnAnchor拒绝外域、协议相对、控制字符、反斜杠、超长，但不限制from=home必须返回HOME；如手工构造其他站内路径可以通过；现行B3目标为返回原HOME；该目标端异常绑定未实测，不声称已发现外域漏洞。",
+              "共享C02-05缺失Revision匹配和G5 watch消费者绑定问题沿HOM012/M5-01；不重复登记。完整ContextEnvelope/Receipt和持续任务语义没有生产贯通证据；普通跳转返回不证明完整上下文。"
+            ],
+            "disposition": "Separate confirmed owner/design, implementation, historical correction and evidentiary limitations; no authorization change."
+          },
+          "engineering_confirmed_gaps": null,
+          "design_basis": "B3 V1.73 §3.7、§11.3.7、§11.9.1、WP-G4-03 §5、历史第32批明确HOM-015继承HOM-012/C-02相同WorkRef和ReturnAnchor；该情境契约满足源端对象、返回、拒绝、失效要求；不新建第二套连接。目标端同源安全锚点与HOME来源绑定细化/验证有待确认，不将一般安全检查缺少from绑定误称开放重定向。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G4-03",
+            "direct_formal40_mapping_ids": [
+              "C-02"
+            ],
+            "dependency_mapping_ids": [
+              "H-01"
+            ],
+            "subresponsibility": "C02-02/04/06/07; reuse same C-02, no duplicate"
+          },
+          "limitations": [
+            "No new browser, SQL query, write, Gate action, role/rights change or deployment; existing historical production receipts and source equivalence only.",
+            "No final PASS or claim that different objects form a full journey.",
+            "Code-reviewed missing validation is not proof of a new production exploit/event."
+          ],
+          "correction": null
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-36",
+          "C-02-FR2.a",
+          "RC-REVIEW-13",
+          "RC-SHARED-02",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b"
+        ],
+        "adjudication_handoff": "安全同源锚点不等于from=home来源绑定，保留候选与未验证边界，不称开放重定向。",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第35项EXP-001（GL/HOM 34/308已反查）；核剩余274能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
