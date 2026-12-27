@@ -1,6 +1,7 @@
 import {beforeEach,expect,it,vi} from 'vitest';
 const mocks=vi.hoisted(()=>({guard:vi.fn(),reviseBeat:vi.fn()}));
 vi.mock('../../apps/web/lib/guard',()=>({guardRoute:mocks.guard}));
+vi.mock('../../apps/web/lib/session',()=>({getSession:vi.fn(async()=>({uid:'owner'}))}));
 vi.mock('../../apps/web/lib/studio-director',()=>({reviseBeat:mocks.reviseBeat}));
 import {POST as revision} from '../../apps/web/app/api/studio/works/[id]/revisions/[rev]/route';
 import {POST as narration} from '../../apps/web/app/api/studio/works/[id]/narration/route';
@@ -23,4 +24,11 @@ for(const [name,invoke] of [
 }
 for(const body of [{expected_revision_no:null,beat_index:null,narration:'text'},{expected_revision_no:'1',beat_index:0,narration:'text'},{expected_revision_no:1,beat_index:-1,narration:'text'},{expected_revision_no:1,beat_index:0,narration:' '}])it('rejects invalid narration args '+JSON.stringify(body),async()=>{
  const result=await narration(req(body),{params:Promise.resolve({id:'work'})});expect(result.status).toBe(400);expect(mocks.reviseBeat).not.toHaveBeenCalled();
+});
+it('maps an object-binding refusal to 403 without claiming a saved revision',async()=>{
+ mocks.reviseBeat.mockResolvedValue({revisionId:'',revisionNo:0,conflict:false,forbidden:true});
+ const result=await revision(req({beat_diff:[{index:0,patch:{narration:'valid'}}]}),{params:Promise.resolve({id:'work',rev:'1'})});
+ expect(result.status).toBe(403);
+ expect(result.headers.get('cache-control')).toBe('no-store');
+ expect(await result.json()).toEqual({ok:false,reason:'forbidden'});
 });

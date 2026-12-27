@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { reviseBeat } from "../../../../../../lib/studio-director";
 import { guardRoute } from "../../../../../../lib/guard";
+import { getSession } from "../../../../../../lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,10 +11,13 @@ function privateJson(body: unknown, init: {status?: number} = {}) {
 }
 
 // POST /api/studio/works/:id/narration —— 编辑某段旁白脚本（对齐 FA-026-01）
+// STC-06 Batch-08：写入按对象 Owner 放行，并把可信主体交给服务逐请求绑定（旧 operator 旁路已收紧）。
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const denied = await guardRoute(params, "publication.works");
+  const denied = await guardRoute(params, "publication.works", true);
   if (denied) { denied.headers.set("Cache-Control", "no-store"); return denied; }
   const { id } = await params;
+  const session = await getSession();
+  if (!session) return privateJson({ ok: false, reason: "login_required" }, { status: 401 });
   let expected_revision_no: unknown;
   let beat_index: unknown;
   let narration: unknown;
@@ -31,13 +35,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return privateJson({ ok: false, reason: "invalid_args" }, { status: 400 });
   }
   let result;
-  try { result = await reviseBeat(id, expected_revision_no, [{ index: idx, patch: { narration } }]); }
+  try { result = await reviseBeat(id, expected_revision_no, [{ index: idx, patch: { narration } }], session.uid); }
   catch (error) {
     if (error instanceof Error && error.message === "invalid_beat_diff")
       return privateJson({ ok: false, reason: "invalid_beat_diff" }, { status: 400 });
     throw error;
   }
   if (!result) return privateJson({ ok: false, reason: "no_revision" }, { status: 404 });
+  if (result.forbidden) return privateJson({ ok: false, reason: "forbidden" }, { status: 403 });
   if (result.conflict) return privateJson({ ok: false, reason: "version_conflict", revision_no: result.revisionNo }, { status: 409 });
   return privateJson({ ok: true, revision_id: result.revisionId, revision_no: result.revisionNo });
 }

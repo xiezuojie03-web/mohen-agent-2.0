@@ -1,6 +1,7 @@
 import {beforeEach,expect,it,vi} from 'vitest';
 const mocks=vi.hoisted(()=>({guard:vi.fn(),reviseBeat:vi.fn()}));
 vi.mock('../../apps/web/lib/guard',()=>({guardRoute:mocks.guard}));
+vi.mock('../../apps/web/lib/session',()=>({getSession:vi.fn(async()=>({uid:'owner'}))}));
 vi.mock('../../apps/web/lib/studio-director',()=>({reviseBeat:mocks.reviseBeat}));
 import {POST} from '../../apps/web/app/api/studio/works/[id]/rewrite-beat/route';
 beforeEach(()=>{vi.resetAllMocks();mocks.guard.mockResolvedValue(null);});

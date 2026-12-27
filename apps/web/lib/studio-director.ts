@@ -408,22 +408,49 @@ export async function commitWorkRevision(
   return conflict(observed.length ? Number(observed[0].revision_no) : currentNo);
 }
 
-/** 媒体候选：从资产台账选已登记素材；缺的槽位如实说明，不伪造。 */
+/** 媒体候选：从资产台账返回已登记素材的只读候选卡；逐项标注精确登记 ID、用途声明与 HOLD 原因。
+ *  登记文本（license/author/intended_use）不等于逐动作权利授权；正式选择入口保持 503/HOLD 直到
+ *  精确 WorkRevision + Beat + 媒资修订 + 当前权利绑定具备。缺的槽位如实说明，不伪造。 */
 export async function selectMediaCandidates(): Promise<{
-  assets: Array<{ title: string; license: string; author: string; intendedUse: string }>;
+  assets: Array<{
+    assetId: string;
+    title: string;
+    license: string;
+    author: string;
+    intendedUse: string;
+    kind: string;
+    status: string;
+    state: "REGISTERED_CANDIDATE";
+    selectionState: "HOLD";
+    rightsStatus: "HOLD";
+    holdReason: "exact_revision_and_rights_binding_required";
+    declaredTextOnly: true;
+    revisionId: null;
+    bindingState: "MISSING_REVISION_AND_RIGHTS";
+  }>;
   note: string;
 }> {
   const rows = await queryRows(
-    "select title, license, author, intended_use from public.assets where status = 'verified' order by created_at asc limit 12"
+    "select asset_id::text as asset_id, title, license, author, intended_use, kind, status from public.assets where status = 'verified' order by created_at asc limit 12"
   );
   return {
     assets: rows.map((r) => ({
+      assetId: typeof r.asset_id === "string" ? r.asset_id : "",
       title: String(r.title ?? ""),
       license: String(r.license ?? ""),
       author: String(r.author ?? ""),
       intendedUse: String(r.intended_use ?? ""),
+      kind: String(r.kind ?? ""),
+      status: String(r.status ?? ""),
+      state: "REGISTERED_CANDIDATE" as const,
+      selectionState: "HOLD" as const,
+      rightsStatus: "HOLD" as const,
+      holdReason: "exact_revision_and_rights_binding_required" as const,
+      declaredTextOnly: true as const,
+      revisionId: null,
+      bindingState: "MISSING_REVISION_AND_RIGHTS" as const,
     })),
-    note: "仅返回已登记资产；其余素材槽位缺，E1-8 核权利后补齐",
+    note: "仅返回已登记资产（登记文本不得当作逐动作权利授权）；正式媒体选择仍返回 503/HOLD，需当前权利与精确 WorkRevision/Beat/媒资修订绑定。",
   };
 }
 
@@ -455,15 +482,24 @@ async function appendEditedRevision(
   return { revisionId: "", revisionNo: Math.max(currentNo, observed), conflict: true };
 }
 
-/** 局部改稿：CAS 校验 expected_revision_no，改动即新不可变修订；版本冲突如实返回。 */
+/** 局部改稿：CAS 校验 expected_revision_no，改动即新不可变修订；版本冲突如实返回。
+ * STC-06 Batch-08：给出 actorUserId 时逐请求绑定「作品 Owner + 同 Owner ACTIVE 项目」，
+ * 绑定失败返回 forbidden 且不读取/不写入任何修订（旧 operator 跨 Owner 旁路已收紧）。 */
 export async function reviseBeat(
   workId: string,
   expectedRevisionNo: number,
-  beatDiff: Array<{ index: number; patch: Partial<Beat> }>
-): Promise<{ revisionId: string; revisionNo: number; conflict: boolean } | null> {
+  beatDiff: Array<{ index: number; patch: Partial<Beat> }>,
+  actorUserId?: string
+): Promise<{ revisionId: string; revisionNo: number; conflict: boolean; forbidden?: boolean } | null> {
+  let boundWorkId = workId;
+  if (actorUserId !== undefined) {
+    const binding = await verifyStudioWorkActor(workId, actorUserId);
+    if (!binding.ok) return { revisionId: "", revisionNo: 0, conflict: false, forbidden: true };
+    boundWorkId = binding.workId;
+  }
   const latest = await queryRows(
     "select revision_id::text as rid, revision_no, title, description, content from publication.work_revisions where work_id = :'id' order by revision_no desc limit 1",
-    { id: workId }
+    { id: boundWorkId }
   );
   if (!latest.length) return null;
   const curNo = Number(latest[0].revision_no);
@@ -489,7 +525,7 @@ export async function reviseBeat(
     || (i > 0 && beat.directorTimecodeMs <= beats[i - 1].directorTimecodeMs))) throw new Error("invalid_beat_diff");
   // A saved private edit is not an automatic H1 historical review.
   const newContent = { ...content, beats };
-  return appendEditedRevision(workId, curNo, latest[0], newContent);
+  return appendEditedRevision(boundWorkId, curNo, latest[0], newContent);
 }
 
 /** 分镜重排：按 order（新顺序对应的原始下标全排列）重排 beats，生成新修订（CAS）。

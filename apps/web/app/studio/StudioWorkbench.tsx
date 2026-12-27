@@ -109,6 +109,35 @@ type StudioAssetUseEventView = {
   requested_action:string;rights_decision_ref:string|null;created_at:string;
 };
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
+// STC-06 Batch-08 / STD-C05、C06：登记媒资候选卡（只读，逐项 HOLD，不当作已选）。
+type StudioMediaCandidateView = {
+  assetId?:string;title:string;license:string;author:string;intendedUse:string;
+  kind?:string;status?:string;state?:string;selectionState?:string;rightsStatus?:string;
+  holdReason?:string;declaredTextOnly?:boolean;revisionId?:null;bindingState?:string;
+};
+// STC-06 Batch-08 / STD-C12：服务端精确双修订多维比较（只读唯一正文真源）。
+type StudioRevisionCompareView = {
+  ok:true;work_id:string;
+  base:{revision_id:string;revision_no:string;title:string|null;source_table:string;beat_count:number;content_hash:string|null;qualification:string|null;provenance_refs:string[]};
+  target:{revision_id:string;revision_no:string;title:string|null;source_table:string;beat_count:number;content_hash:string|null;qualification:string|null;provenance_refs:string[]};
+  diff:{
+    title_changed:boolean;content_hash_changed:boolean;qualification_changed:boolean;director_plan_changed:boolean;
+    beats:{added:number[];removed:number[];changed:number[];unchanged_count:number};
+    provenance_refs:{base_only:string[];target_only:string[];identical:boolean};
+    media:{base_only:string[];target_only:string[];identical:boolean};
+    rights_acknowledged:{base:boolean|null;target:boolean|null;changed:boolean};
+  };
+};
+// STC-06 Batch-08 / STD-D02：服务端交付预检投影（只读，不代判也不签发 Gate）。
+type StudioPreflightItemView = {
+  code:string;label:string;layer:string;state:"pass"|"hold"|"missing"|"not_connected"|"unavailable";
+  detail:string;recovery:string;responsible:string;
+};
+type StudioPreflightView = {
+  ok:true;work_id:string;revision_id:string;revision_no:number;latest_revision_no:number;
+  is_latest:boolean;explicit_revision:boolean;items:StudioPreflightItemView[];
+  blocking:string[];unverified:string[];submit_ready:boolean;note:string;
+};
 // The existing Runner writes only bounded terminal diagnostics. A D00
 // candidate or an empty status is never equivalent to an independent G0 PASS.
 type StudioProductionReadback = {
@@ -1634,7 +1663,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   }
 
   // 画面候选素材（从资产台账取的 verified 素材，预览阶段展示）
-  const [mediaCandidates, setMediaCandidates] = useState<Array<{ title: string; license: string; author: string; intendedUse: string }> | null>(null);
+  const [mediaCandidates, setMediaCandidates] = useState<StudioMediaCandidateView[] | null>(null);
 
   const [mediaError, setMediaError] = useState<string | null>(null);
 
@@ -1660,6 +1689,9 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [editBusy, setEditBusy] = useState(false);
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
   const [diffBaseNo, setDiffBaseNo] = useState<number | null>(null);
+  const [compareView, setCompareView] = useState<StudioRevisionCompareView | null>(null);
+  const [compareError, setCompareError] = useState<string | null>(null);
+  const [compareBusy, setCompareBusy] = useState(false);
   // Live 局部改稿：对当前精确修订逐段编辑（title / narration / visual），改动即新不可变修订（CAS）。
   const [editBeatIndex, setEditBeatIndex] = useState(0);
   const [editBeatTitle, setEditBeatTitle] = useState("");
@@ -1667,7 +1699,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [editBeatVisual, setEditBeatVisual] = useState("");
 
   useEffect(() => {
-    if (!savedWork) { setRevisionList(null); setRevisionError(null); setEditBody(""); setDiffBaseNo(null); return; }
+    if (!savedWork) { setRevisionList(null); setRevisionError(null); setEditBody(""); setDiffBaseNo(null); setCompareView(null); setCompareError(null); return; }
     const controller = new AbortController();
     void (async () => {
       try {
@@ -1699,6 +1731,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   }, [savedWork?.revisionId, beats, editBeatIndex, savedWork, demo]);
 
   async function reloadRevisions(workId: string): Promise<StudioRevisionView[] | null> {
+    setCompareView(null);
+    setCompareError(null);
     const response = await apiFetch(`/api/studio/works/${encodeURIComponent(workId)}/revisions`, { cache: "no-store" });
     const body = await response.json() as { ok?: boolean; revisions?: StudioRevisionView[] };
     if (response.ok && body.ok === true && Array.isArray(body.revisions)) {
@@ -1845,6 +1879,33 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setRestoreMsg(`已基于指定历史版本创建新修订 ${newRevisionNo}（不覆盖历史）；请在创作阶段重新确认此版本后再提交。`);
       await reloadRevisions(savedWork.workId);
     } catch { setRestoreMsg("恢复失败，原修订未受影响。"); }
+  }
+
+  // STC-06 Batch-08 / STD-C12：服务端精确双修订多维比较（只读唯一真源，不新建版本历史）。
+  async function compareRevisions(baseRevisionId: string) {
+    if (!savedWork || compareBusy) return;
+    const targetRevisionId = savedWork.revisionId;
+    if (!targetRevisionId || baseRevisionId === targetRevisionId) {
+      setCompareView(null);
+      setCompareError("基线与目标为同一精确修订，无需比较；未改动任何修订。");
+      return;
+    }
+    setCompareBusy(true);
+    setCompareError(null);
+    try {
+      const res = await apiFetch(
+        `/api/studio/works/${encodeURIComponent(savedWork.workId)}/revisions/compare?base=${encodeURIComponent(baseRevisionId)}&target=${encodeURIComponent(targetRevisionId)}`,
+        { cache: "no-store" }
+      );
+      const body = await res.json().catch(() => null) as (Partial<StudioRevisionCompareView> & { ok?: boolean; reason?: string }) | null;
+      if (!res.ok || body?.ok !== true || !body.diff || !body.base || !body.target) throw new Error(body?.reason ?? "compare_failed");
+      setCompareView(body as StudioRevisionCompareView);
+    } catch {
+      setCompareView(null);
+      setCompareError("版本比较暂不可用；未改写任何修订，历史版本保持不变。");
+    } finally {
+      setCompareBusy(false);
+    }
   }
 
   async function ask(q: string) {
@@ -2741,6 +2802,36 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     },
   ];
   const deliveryBlocked = deliveryPreflight.filter((item) => item.verdict === "hold").length;
+
+  // STC-06 Batch-08 / STD-D02：服务端交付预检投影（只读，不代判 Gate，不签发资格）。
+  const [serverPreflight, setServerPreflight] = useState<StudioPreflightView | null>(null);
+  const [serverPreflightError, setServerPreflightError] = useState<string | null>(null);
+  useEffect(() => {
+    if (demo || !savedWork) { setServerPreflight(null); setServerPreflightError(null); return; }
+    const controller = new AbortController();
+    const workId = savedWork.workId;
+    const revisionId = savedWork.revisionId;
+    void (async () => {
+      try {
+        const res = await apiFetch(
+          `/api/studio/works/${encodeURIComponent(workId)}/preflight?revision_id=${encodeURIComponent(revisionId)}`,
+          { cache: "no-store", signal: controller.signal }
+        );
+        const body = await res.json().catch(() => null) as (Partial<StudioPreflightView> & { ok?: boolean; reason?: string }) | null;
+        if (!res.ok || body?.ok !== true || !Array.isArray(body.items)) throw new Error(body?.reason ?? "preflight_unavailable");
+        if (!controller.signal.aborted) {
+          setServerPreflight(body as StudioPreflightView);
+          setServerPreflightError(null);
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setServerPreflight(null);
+          setServerPreflightError("服务端预检投影暂不可用；未改变任何修订或资格。");
+        }
+      }
+    })();
+    return () => controller.abort();
+  }, [savedWork?.workId, savedWork?.revisionId, demo, apiFetch]);
 
   // B3 §11.5.2：同一时刻只有一个中心舞台。默认跟随真实状态派生的阶段；
   // 用户点过阶段入口后由用户决定看哪个阶段，阶段切换不清空 Project/Root/WorkRevision，
@@ -4067,10 +4158,22 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               <div className="studio__empty">暂无可用画面素材（资产台账为空）。</div>
             ) : (
               <div className="studio__media-list">
-                {mediaCandidates.map((m) => (
-                  <div className="studio__media" key={m.title}>
+                {mediaCandidates.map((m, index) => (
+                  <div className="studio__media" key={m.assetId || `${m.title}-${index}`}>
                     <div className="studio__media-title">{m.title}</div>
-                    <div className="studio__media-meta">{m.license || "许可待核"} · {m.author || "作者待核"}</div>
+                    <div className="studio__media-meta">
+                      {m.license || "许可待核"} · {m.author || "作者待核"}
+                      {m.intendedUse ? ` · 登记用途：${m.intendedUse}` : ""}
+                    </div>
+                    <div className="studio__media-meta">
+                      登记资产：{m.assetId || "未提供"} · 状态：{m.state ?? "REGISTERED_CANDIDATE"}
+                      {m.selectionState ? ` · 选择：${m.selectionState}` : ""}
+                      {m.rightsStatus ? ` · 权利：${m.rightsStatus}` : ""}
+                      {m.holdReason ? ` · 原因：${m.holdReason}` : ""}
+                    </div>
+                    <div className="studio__media-meta">
+                      仅登记候选，不是已选媒体；登记许可文字不构成逐动作授权。可补证、替代或返回，当前不写入任何选择。
+                    </div>
                   </div>
                 ))}
               </div>
@@ -4100,6 +4203,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                         {!isCurrent && (
                           <div className="studio__rev-actions">
                             <button type="button" className="studio__ghost-btn" onClick={() => setDiffBaseNo(r.revisionNo)}>对比当前</button>
+                            <button type="button" className="studio__ghost-btn" disabled={compareBusy} onClick={() => void compareRevisions(r.revisionId)}>多维比较当前</button>
                             <button type="button" className="studio__ghost-btn" onClick={() => restoreRevision(r.revisionId)}>恢复到此版</button>
                           </div>
                         )}
@@ -4131,6 +4235,37 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                       <div className="studio__rev-actions">
                         <button type="button" className="studio__ghost-btn" onClick={() => setDiffBaseNo(null)}>收起对比</button>
                       </div>
+                    </div>
+                  );
+                })()}
+
+                {compareError && <p className="studio__gap" role="alert">{compareError}</p>}
+                {compareView && (() => {
+                  const d = compareView.diff;
+                  const b = compareView.base;
+                  const t = compareView.target;
+                  const changed = (v: boolean) => v ? "已变更" : "未变";
+                  const indexes = (list: number[]) => list.length ? list.map((i) => `第 ${i + 1} 段`).join("、") : "无";
+                  return (
+                    <div className="studio__panel studio__diff" aria-label="服务端精确版本多维比较（只读）">
+                      <h3>多维版本比较 · 第 {b.revision_no} 版 → 第 {t.revision_no} 版</h3>
+                      <p className="studio__drawer-note">
+                        基线 {b.revision_id}（{b.source_table}） → 目标 {t.revision_id}（{t.source_table}）。
+                        只读唯一正文真源与资格封套，不另建版本历史，不改写任何修订。
+                      </p>
+                      <ul className="studio__drawer-note">
+                        <li>标题：{changed(d.title_changed)}（{b.title ?? "（无标题）"} → {t.title ?? "（无标题）"}）</li>
+                        <li>内容指纹：{changed(d.content_hash_changed)}</li>
+                        <li>资格：{changed(d.qualification_changed)}（{b.qualification ?? "未知"} → {t.qualification ?? "未知"}）</li>
+                        <li>导演方案：{changed(d.director_plan_changed)}</li>
+                        <li>节拍：新增 {d.beats.added.length} 段（{indexes(d.beats.added)}）· 删除 {d.beats.removed.length} 段（{indexes(d.beats.removed)}）· 修改 {d.beats.changed.length} 段（{indexes(d.beats.changed)}）· 未变 {d.beats.unchanged_count} 段</li>
+                        <li>来源/证据引用：{d.provenance_refs.identical ? "完全一致" : `仅基线 ${d.provenance_refs.base_only.length} 项、仅目标 ${d.provenance_refs.target_only.length} 项`}</li>
+                        <li>媒体引用：{d.media.identical ? "完全一致" : "有变化"}（仅基线 {d.media.base_only.length} 项、仅目标 {d.media.target_only.length} 项）</li>
+                        <li>权利确认：{d.rights_acknowledged.changed ? `已变化（${String(d.rights_acknowledged.base)} → ${String(d.rights_acknowledged.target)}）` : "未变"}</li>
+                      </ul>
+                      <p className="studio__drawer-note">
+                        逐 Beat 字段级明细与发布影响对照尚未接入时不显示为已核对；本比较只读，不签资格、不启媒体权利。
+                      </p>
                     </div>
                   );
                 })()}
@@ -4259,6 +4394,41 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             预检只断言本页可核验的事实。「未接入」项由服务端受控投稿链在提交时逐项核验，本页不代判、不显示为通过；
             「HOLD」项必须先补齐，前端不得解除。
           </p>
+
+          {/* STC-06 Batch-08 / STD-D02：服务端预检投影（只读，逐层原因、恢复动作与责任边界；不签发 Gate）。 */}
+          <div className="studio__preflight" aria-label="服务端交付预检投影">
+            {serverPreflightError && <p className="studio__gap" role="alert">{serverPreflightError}</p>}
+            {serverPreflight === null && !serverPreflightError && (
+              <p className="studio__drawer-note">正在读取服务端预检投影…</p>
+            )}
+            {serverPreflight && (
+              <>
+                <p className="studio__drawer-note">
+                  作品 {serverPreflight.work_id} · 精确修订 {serverPreflight.revision_id}（第 {serverPreflight.revision_no} 版 / 最新第 {serverPreflight.latest_revision_no} 版）。
+                  {serverPreflight.note}
+                </p>
+                {serverPreflight.items.map((item) => (
+                  <div className="studio__preflight-row" key={item.code}>
+                    <div>
+                      <strong>{item.label}</strong>
+                      <small>{item.detail}</small>
+                      <small>恢复动作：{item.recovery} · 责任：{item.responsible} · 层：{item.layer}</small>
+                    </div>
+                    <span className="studio__preflight-verdict">
+                      <StateTag
+                        state={item.state === "pass" ? "CONFIRMED" : item.state === "hold" || item.state === "missing" ? "HOLD" : "NOT_CONNECTED"}
+                        reason={item.state === "missing" ? "缺少证据" : item.state === "unavailable" ? "服务不可用" : undefined}
+                      />
+                    </span>
+                  </div>
+                ))}
+                <p className="studio__drawer-note">
+                  服务端阻断项：{serverPreflight.blocking.length ? serverPreflight.blocking.join("、") : "无"}；未接入层：{serverPreflight.unverified.join("、") || "无"}。
+                  预检通过不替代发布资格。
+                </p>
+              </>
+            )}
+          </div>
 
           <div className="studio__submit">
             <button
