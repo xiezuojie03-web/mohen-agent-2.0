@@ -14733,5 +14733,584 @@
     "product_verdict": "NOT_PASSED; 0/40; ORDINARY_MEMBER_NOT_RUN; WORK_QUALITY_NOT_VERIFIED",
     "next": "A17 independent technical review per formal task definition and Owner authorization, followed only after A17 by A18. No STC-06 implementation or local transfer yet.",
     "scope": "旅程产品未通过；完整审计交付范围与A16最终准出分立；旧main_journey和exit_criteria是历史V2.0时点及整改后验收，当前以V2.1及本节准出审计状态为准。"
+  },
+  "stage17_R1_source_first_review": {
+    "date": "2026-12-27",
+    "source_head": "83f12327443a5c7d81f79f398dce08d109979153",
+    "status": "PASS_R1_WITH_EXPLICIT_CORRECTIONS_NO_PRODUCT_PASS",
+    "source_evidence_files": [
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/A16_STAGE1_EVIDENCE_CHAIN.json",
+        "blob": "379e35f85e3e40eea0c4354f04b5bd056aa967b2"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage1-recover-evidence.json",
+        "blob": "77c871bae0ea633ebb468d045522abade6b8c802"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage1-ui-evidence.json",
+        "blob": "578e2f605666aafef3cdcc2b5d83995eeb40c600"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage1-verify.json",
+        "blob": "63ea412e1b7d0380c1ba9338c69cc43253a7eee4"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage2-drawer-evidence.json",
+        "blob": "d81a5b3b3aa5444dd7c0280d04c3f7a354848ed9"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE1_EVIDENCE/a16-stage2-ui-evidence.json",
+        "blob": "a287ffe1f33dd602e7a0901ac612b0c45e69e5e1"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/308-capability-root-cause-ledger-reconciliation-20261225.json",
+        "blob": "8cefd90a6887f200b9843c3c4352923ade8ab54b"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+        "blob": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/cross-group-root-cause-dedup-review-20261226.json",
+        "blob": "488bc3025960bbf43efbe82d8f82440011209f7f"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/ordinary-user-journey-continuity-and-exit-review-20261227.json",
+        "blob": "9cbc0c6e0a69e399798fd4ed17f1d9c29f5218c0"
+      },
+      {
+        "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/production-source-leads-20261225.json",
+        "blob": "60ff0888afe07e862dfc2a7ee67ff7acbc4608b8"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+        "blob": "f26d0ad4673eb2704212a6412592785500a5238f"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH08_D05_G5_PROD_VERIFY_20261223.json",
+        "blob": "67bf36cc6db3dd1f73b7ff44c830b5d02e76cfb8"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH08_REVISION_SUBMIT_PROD_VERIFY_20261223.json",
+        "blob": "76d0902b13c8ab54e42670f533ff32b65402db2f"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json",
+        "blob": "8c1d9d02106256528e807cc01d13b0e7e04998c8"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json",
+        "blob": "73aca05832c6181f92eaf739e1162c827cac02bc"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+        "blob": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+        "blob": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+      }
+    ],
+    "entry_source_files": [
+      {
+        "path": "AGENTS.md",
+        "blob": "881132dbbb325204f9ea74f115a16fc1e1757fe3"
+      },
+      {
+        "path": "CAPABILITY_STATUS.md",
+        "blob": "cc6f493d406d730b0a0187a0986c2b132774a6e5"
+      },
+      {
+        "path": "CURRENT.md",
+        "blob": "6926a283841bcfc785031f6013e73cb2eaff15df"
+      },
+      {
+        "path": "tasks/implementation/MAB/PLAN.md",
+        "blob": "53dc039b490f81c27bf9efc83575bff392551bf2"
+      },
+      {
+        "path": "tasks/implementation/MAB/AUTHORITY_INDEX.md",
+        "blob": "792e2f18558388c1f748824c88f3fb351cb401dc"
+      },
+      {
+        "path": "tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md",
+        "blob": "97548b4982d5be141746870f593dca66970f42a4"
+      },
+      {
+        "path": "tasks/implementation/MAB/CURRENT_PRODUCT_GAP_AUDIT.md",
+        "blob": "65a9e91140f4471af726ef6a0786e6647d21bd63"
+      },
+      {
+        "path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
+        "blob": "c81f2112a79a75355c2fef6d669907e1ec413a59"
+      }
+    ],
+    "authority_source_files": [
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+      },
+      {
+        "path": "specs/requirements/api-route-contracts.csv",
+        "blob": "d16c8403ac9f7cb9503301126c2c91a7b2bdac14"
+      },
+      {
+        "path": "specs/requirements/u07-action-contracts.csv",
+        "blob": "785e5789fec7e203aea07f0cc577f94253234861"
+      },
+      {
+        "path": "tasks/results/MAB/STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261224.json",
+        "blob": "4214b81936fc4208def076e0ce5976c00e6ebeb1"
+      },
+      {
+        "path": "tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md",
+        "blob": "f07c0c45b2f234c7534460dbde12eefad4fc8254"
+      },
+      {
+        "path": "specs/SYSTEM_RUNTIME_ARCHITECTURE.md",
+        "blob": "51c73e944dcd67cb083f099275b543b750457c81"
+      }
+    ],
+    "deployment_git_tree_comparison": {
+      "deployment_recorded_commit": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+      "deployment_tree": "b9f9125a4241001c6d37fc42db299d0a62dc1a52",
+      "current_tree": "9180f8dc6d0e5e0187a43baa81ee053587949e49",
+      "complete_tree_no_truncation": true,
+      "changed_paths_count": 417,
+      "code_or_specs_changed_count": 0,
+      "scope": "只证明记录部署源与最新main源文件一致，不是重新查验当前生产别名/DB。"
+    },
+    "formal_scope_sets": {
+      "B3_mapping_40": 40,
+      "B3_unique": 40,
+      "B3_matrix_diff": {
+        "missing": [],
+        "extra": []
+      },
+      "API_rows": 85,
+      "API_unique": 85,
+      "API_diff": {
+        "missing": [],
+        "extra": []
+      },
+      "action_rows": 152,
+      "action_unique": 152,
+      "action_diff": {
+        "missing": [],
+        "extra": []
+      },
+      "matrix_mapping_diff": {
+        "missing": [],
+        "extra": []
+      },
+      "numeric_classification_changes": [
+        [
+          "ADM-014",
+          "7 证据不足，待核实",
+          "4 设计依据部分覆盖"
+        ],
+        [
+          "ADM-016",
+          "7 证据不足，待核实",
+          "4 设计依据部分覆盖"
+        ],
+        [
+          "ADM-022",
+          "5 工程实现缺陷，但设计依据完整",
+          "4 设计依据部分覆盖"
+        ],
+        [
+          "ADM-023",
+          "1 设计依据完整",
+          "5 设计完整、工程有缺陷"
+        ],
+        [
+          "MOH-001",
+          "1 设计依据完整",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "MOH-005",
+          "4 设计依据部分覆盖",
+          "5 设计完整、工程有缺陷"
+        ],
+        [
+          "MOH-008",
+          "5 工程实现缺陷，但设计依据完整",
+          "1 设计依据完整"
+        ],
+        [
+          "MOH-009",
+          "7 证据不足，待核实",
+          "5 设计完整、工程有缺陷"
+        ],
+        [
+          "MOH-013",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "MOH-018",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "AST-002",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "AST-004",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "AST-012",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "XWK-004",
+          "4 设计依据部分覆盖",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "XWK-007",
+          "4 设计依据部分覆盖",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "XWK-013",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ]
+      ]
+    },
+    "classification_current": {
+      "strategy_blob": "49f492b9d3870a7cbe970b4bb860f6d8fbf08a03",
+      "prior_blob": "8c1fff38ab6f3100313ac20e60cb1adcdc72babb",
+      "source_rows": 308,
+      "changed_rows": 59,
+      "numeric_class_changes": [
+        [
+          "ADM-014",
+          "7 证据不足，待核实",
+          "4 设计依据部分覆盖"
+        ],
+        [
+          "ADM-016",
+          "7 证据不足，待核实",
+          "4 设计依据部分覆盖"
+        ],
+        [
+          "ADM-022",
+          "5 工程实现缺陷，但设计依据完整",
+          "4 设计依据部分覆盖"
+        ],
+        [
+          "ADM-023",
+          "1 设计依据完整",
+          "5 设计完整、工程有缺陷"
+        ],
+        [
+          "MOH-001",
+          "1 设计依据完整",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "MOH-005",
+          "4 设计依据部分覆盖",
+          "5 设计完整、工程有缺陷"
+        ],
+        [
+          "MOH-008",
+          "5 工程实现缺陷，但设计依据完整",
+          "1 设计依据完整"
+        ],
+        [
+          "MOH-009",
+          "7 证据不足，待核实",
+          "5 设计完整、工程有缺陷"
+        ],
+        [
+          "MOH-013",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "MOH-018",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "AST-002",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "AST-004",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "AST-012",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "XWK-004",
+          "4 设计依据部分覆盖",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "XWK-007",
+          "4 设计依据部分覆盖",
+          "5 工程实现缺陷，但设计依据完整"
+        ],
+        [
+          "XWK-013",
+          "7 证据不足，待核实",
+          "5 工程实现缺陷，但设计依据完整"
+        ]
+      ],
+      "admission_text_changes": [
+        {
+          "id": "ADM-022",
+          "changed_fields": [
+            "final_primary_classification",
+            "strategy_maturity",
+            "classification_basis",
+            "classification_source_locator",
+            "current_professional_design_basis",
+            "design_coverage_and_gap",
+            "FE_evidence",
+            "BE_evidence",
+            "DATA_evidence",
+            "E2E_evidence",
+            "engineering_difference_summary",
+            "production_evidence_state",
+            "inherited_completed_work",
+            "unresolved_issue",
+            "final_disposition_strategy",
+            "specific_execution_task",
+            "dependency_and_related_capabilities",
+            "responsible_workstream",
+            "acceptance_criteria",
+            "required_acceptance_evidence",
+            "current_hold_or_restriction",
+            "owner_decision_boundary",
+            "source_lineage",
+            "evidence_gap_type",
+            "current_B3_V1_42_location",
+            "current_B3_current_version",
+            "step1_4_admission_status",
+            "step1_4_admitted_scope",
+            "step1_4_hold_or_limit",
+            "step1_4_report_locator"
+          ],
+          "old_type": "5 工程实现缺陷，但设计依据完整",
+          "current_type": "4 设计依据部分覆盖",
+          "old_admission": "PARTIAL_ADMIT_B_OWNER_DECISION_FORM_AND_VERIFIED_SOURCE_SERVICE_WRITEBACK; HOLD_UNVERIFIED_SOURCE_SCHEMA",
+          "current_admission": "HOLD_A_DESIGN_SCOPE_CLARIFICATION_REQUIRED_BEFORE_B_REMEDIATION"
+        },
+        {
+          "id": "ADM-023",
+          "changed_fields": [
+            "final_primary_classification",
+            "strategy_maturity",
+            "classification_basis",
+            "classification_source_locator",
+            "current_professional_design_basis",
+            "design_coverage_and_gap",
+            "FE_status",
+            "FE_evidence",
+            "BE_status",
+            "BE_evidence",
+            "DATA_status",
+            "DATA_evidence",
+            "E2E_evidence",
+            "engineering_difference_summary",
+            "production_evidence_state",
+            "inherited_completed_work",
+            "unresolved_issue",
+            "final_disposition_strategy",
+            "specific_execution_task",
+            "dependency_and_related_capabilities",
+            "responsible_workstream",
+            "acceptance_criteria",
+            "required_acceptance_evidence",
+            "current_hold_or_restriction",
+            "owner_decision_boundary",
+            "source_lineage",
+            "code_path_locator_status",
+            "evidence_gap_type",
+            "current_B3_V1_42_location",
+            "current_B3_current_version",
+            "step1_4_admission_status",
+            "step1_4_admitted_scope",
+            "step1_4_hold_or_limit",
+            "step1_4_report_locator"
+          ],
+          "old_type": "1 设计依据完整",
+          "current_type": "5 设计完整、工程有缺陷",
+          "old_admission": "KEEP_EXISTING_IMPLEMENTATION_NO_NEW_TASK_E2E_NOT_VERIFIED",
+          "current_admission": "PARTIAL_ADMIT_B_IDEMPOTENCY_REPLAY_AND_RETIRE_ACTOR_AUDIT_REMEDIATION; KEEP_PRODUCTION_E2E_HOLD"
+        },
+        {
+          "id": "MOH-001",
+          "changed_fields": [
+            "final_primary_classification",
+            "strategy_maturity",
+            "classification_basis",
+            "classification_source_locator",
+            "current_professional_design_basis",
+            "design_coverage_and_gap",
+            "FE_status",
+            "FE_evidence",
+            "BE_evidence",
+            "DATA_evidence",
+            "E2E_evidence",
+            "engineering_difference_summary",
+            "production_evidence_state",
+            "inherited_completed_work",
+            "unresolved_issue",
+            "final_disposition_strategy",
+            "specific_execution_task",
+            "dependency_and_related_capabilities",
+            "responsible_workstream",
+            "acceptance_criteria",
+            "required_acceptance_evidence",
+            "current_hold_or_restriction",
+            "owner_decision_boundary",
+            "source_lineage",
+            "code_path_locator_status",
+            "evidence_gap_type",
+            "current_B3_V1_42_location",
+            "current_B3_current_version",
+            "step1_4_admission_status",
+            "step1_4_admitted_scope",
+            "step1_4_hold_or_limit",
+            "step1_4_report_locator"
+          ],
+          "old_type": "1 设计依据完整",
+          "current_type": "5 工程实现缺陷，但设计依据完整",
+          "old_admission": "INHERIT_READY_NO_NEW_TASK; KEEP_LIVE_RUNTIME_NOT_CONNECTED; KEEP_SIX_WORKFACE_E2E_NOT_VERIFIED; KEEP_G229_G_HOLD; KEEP_A_G_UNRESOLVED",
+          "current_admission": "PARTIAL_ADMIT_B_STUDIO_ADMIN_ADAPTER_LIFECYCLE_AND_SIX_WORKFACE_E2E_REMEDIATION"
+        },
+        {
+          "id": "MOH-013",
+          "changed_fields": [
+            "final_primary_classification",
+            "strategy_maturity",
+            "design_coverage_and_gap",
+            "FE_evidence",
+            "BE_evidence",
+            "DATA_evidence",
+            "E2E_evidence",
+            "engineering_difference_summary",
+            "production_evidence_state",
+            "unresolved_issue",
+            "final_disposition_strategy",
+            "specific_execution_task",
+            "dependency_and_related_capabilities",
+            "responsible_workstream",
+            "acceptance_criteria",
+            "required_acceptance_evidence",
+            "current_hold_or_restriction",
+            "source_lineage",
+            "code_path_locator_status",
+            "evidence_gap_type",
+            "current_B3_stable_clause_id",
+            "current_B3_V1_42_location",
+            "current_B3_current_version",
+            "step1_4_admission_status",
+            "step1_4_hold_or_limit"
+          ],
+          "old_type": "7 证据不足，待核实",
+          "current_type": "5 工程实现缺陷，但设计依据完整",
+          "old_admission": "C_EVIDENCE_GAP_REMAINS_UNRESOLVED; KEEP_CLASSIFICATION_7; KEEP_86_NOT_VERIFIED; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED; KEEP_A_G_UNRESOLVED; NO_A_OR_B_ADMISSION",
+          "current_admission": "A16_ROOT_CAUSE_RECLASSIFIED_5; NO_NEW_IMPLEMENTATION_AUTHORIZATION; KEEP_86_NOT_VERIFIED; KEEP_G229_G_HOLD; KEEP_A_G_UNRESOLVED"
+        }
+      ],
+      "distribution": [
+        35,
+        3,
+        0,
+        39,
+        187,
+        15,
+        29
+      ],
+      "standard_old_blob": "f07c0c45b2f234c7534460dbde12eefad4fc8254",
+      "correction": "只同步真实统计；不改变任何逐行准入、产品、生产或设计；旧步1.4状态字段和当前根因不等价，4处变化/潜在口径冲突R2逐项确认A18的无误承接。"
+    },
+    "observed_stages": [
+      {
+        "stage": "0",
+        "source": "A16_STAGE1_EVIDENCE_CHAIN.json identity/baseline；原j fresh_read_only_queries/deployment/current source tree",
+        "fact": "12/25实际测试为QA member+creator+operator+reviewer，非Owner，也非纯member；证明真实普通UI路径，不能证明普通member授权。12/27只读聚合存在1活跃纯member，未获会话/登录操作。",
+        "countercheck": "本轮Git递归树以报告已记录部署源016ff5a…直接对比最新main：417文件变化全为CAPABILITY_STATUS、CURRENT和tasks文档/证据；apps、packages、pipelines、supabase、tests、scripts、.github等源、专业specs、B3均未变。未新访问部署或读取生产秘密，不能因此断言此刻线上别名或DB无变化。"
+      },
+      {
+        "stage": "1",
+        "source": "Stage1 C01—C07、F01—F08，pass1/pass2/verify原日志",
+        "fact": "原始委托精确输入；确认前无研究POST；首次确认22秒重载，服务端仍完成，第二次显式确认重建不同Project/Task，两者各U0、14回执、10事件、budgetSpent=4/ceiling=16。理解噪声、needsClarification=false与decision问题非空、确认前默认约束未展示、U0投影矛盾均有观测。",
+        "countercheck": "明确两次不同key的确认，不是已实测同一key幂等失效；应处理未知回执/同任务恢复并提供明确新建选项，而不是按文本绝对去重。原4+4是预算结算单位，不作为实际账单金额或未授权收费证据。"
+      },
+      {
+        "stage": "2",
+        "source": "stage2-ui/drawer logs、production-source-leads源JSON",
+        "fact": "两任务5/3仅RESEARCH_LEAD；第二任务点击LOC来源选择POST 200，UI已选择待核验、没有获取按钮、没有acquisition POST、production GET no_production。0正式来源登记、0原件、0生产Run、0 D00 authorization；有28 U0/工具/D04回执但非D00。",
+        "countercheck": "实际观察到选择不是实测LOC获取拒绝；provider registry和代码路由支持范围差额属静态证据。合法政策未知不自动开放provider；现有BOUND原件读取与手动UNBOUND上传缺registration动作不能合并宣称源功能全缺。"
+      },
+      {
+        "stage": "3",
+        "source": "Batch06/08独立生产回执",
+        "fact": "原苏州二Project无合格研究输入及作品修订，认识/创作实际未触发。ca12b00c…独立D00—D02/G0—G2、后续Run7ce6… D05/G5 producer与rev15–17均已有独立源记录；旧root U0/U1待确认，U2—U4局部恢复。",
+        "countercheck": "ca12…并非两苏州Project；历史既有真实窄链保留，不能填原任务阶段3缺口或重造专业生产链。"
+      },
+      {
+        "stage": "4",
+        "source": "Batch08_REVISION_SUBMIT、原只读聚合",
+        "fact": "ca12… formal submission真实，但publication_eligible=false，媒体权利unknown及用途producer，旧同源限制；苏州二Project无Artifact，所以无作品质量评价对象。",
+        "countercheck": "预检/媒资/版本各有独立合同与差额，不能把资格前置失败当作品质量差或把其他作品评价引入原任务。"
+      },
+      {
+        "stage": "5",
+        "source": "Batch13/16/17/19生产回执与Batch20 integration matrix",
+        "fact": "b7334ac0…/98030499…为另一合法旧件的公开卡/撤权复核/精确进度及WATCH→EXP→WATCH局部证据；39/39和16/16属各原范围，media=[]且无合法真实字节200。原苏州二Project无投稿、决定或发布指针；普通member聚合无正式同源链。",
+        "countercheck": "不把其他旧作品拼成同一新作品；C05仍DEFER、EXP/STUDIO Resume来源未准入；Batch20原矩阵overall_judgment未整卡准出、未提交Owner签收。"
+      }
+    ],
+    "quality": {
+      "task": "NOT_ACHIEVED_IN_ACTUAL_QA; ordinary member NOT_RUN",
+      "collaboration": "PARTIAL_WITH_OBSERVED_NEGATIVE_AND_POSITIVE_SLICES; ordinary member NOT_VERIFIED",
+      "work": "NOT_VERIFIED_NO_SAME_ROOT_ARTIFACT"
+    },
+    "workflow_runs": [
+      {
+        "run": 51526234288,
+        "name": "MAB M1 isolated authenticated HTTP acceptance",
+        "sha": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+        "result": "completed/success",
+        "limit": "隔离PostgreSQL/真实HTTP与Chromium所列9规格，非生产纯member任务"
+      },
+      {
+        "run": 51526234448,
+        "name": "ci",
+        "sha": "016ff5a16189d2cefd14ae39e38d3a0bc5ff46b2",
+        "result": "completed/success",
+        "limit": "主CI Playwright --list仅解析；单测/数据生产测试另有执行"
+      },
+      {
+        "run": 51524844310,
+        "name": "MAB isolated PostgreSQL 17 verification",
+        "sha": "58e20b0512cca44263b108b4bc78bb758073f652",
+        "result": "completed/success",
+        "limit": "隔离PG17；不能外推生产身份/连接配置"
+      }
+    ],
+    "independent_conclusion": "按真实原证据比对，A16正式审计准出不被上述事实推翻；两处证据语义收窄（重复提交/收费、选择非获取实测）及CI隔离与主CI区分已明确；策略统计修正。R2需核4条准入变化、当前分类与旧字段冲突及具体D/E。"
   }
 }
