@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 2,
-      "current_detailed": 2,
+      "batch": 3,
+      "current_detailed": 3,
       "retained_in_detailed": 0,
       "inherited_report_exact_rows": 0,
-      "cumulative": 245,
-      "cumulative_detailed": 140,
+      "cumulative": 246,
+      "cumulative_detailed": 141,
       "cumulative_inherited": 105,
-      "remaining": 63,
-      "precise_scope_or_calibration": 2,
+      "remaining": 62,
+      "precise_scope_or_calibration": 3,
       "retained": []
     },
     "current_crosswalk": {
@@ -36624,9 +36624,128 @@
           }
         ],
         "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
+      },
+      {
+        "order": 246,
+        "capability_id": "MOH-004",
+        "name": "面板尺寸调整",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-004-20261226.json",
+        "source_blob_sha": "cf46d33e537e89d5caec342b3ea2d1043b29b022",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "NO_DESIGN_OR_ENGINEERING_GAP_CONFIRMED_IN_REVIEWED_PANEL_SIZE_CONTROLS; CROSS_SESSION_SIZE_PREFERENCE_AND_BROWSER_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "E_NO_IMPLEMENTATION_GAP_FOUND_IN_REVIEWED_SIZE_CONTROLS",
+            "E2E_NOT_VERIFIED",
+            "CROSS_SESSION_DOCK_WIDTH_PREFERENCE_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-06"
+          ]
+        },
+        "existing_coverage_refs": [
+          "G04-SR03"
+        ],
+        "current_code_facts": [
+          "MohenHost renders the width slider only while Docked; min=320, max=520, step=8, value=host.dockWidth.",
+          "Host Provider defaults dockWidth to 400px and clamps updates to 320-520px; while Docked it writes --mohen-dock-width to the root CSS variable.",
+          "five-ui.css uses --mohen-dock-width for both the Docked Host width and .mo-shell-main margin-right, so panel and stage geometry are coupled.",
+          "Floating panel remains a fixed overlay width around 410px with max-height 70vh; mobile and non-dock surfaces do not expose the Dock slider.",
+          "Existing Playwright spec asserts initial 400px panel width, matching stage reduction, slider presence and min/max; it does not move the slider and assert updated geometry at min/mid/max.",
+          "CI only invokes Playwright --list; no browser execution log was found. No cross-session restore test exists."
+        ],
+        "design_reconciliation": {
+          "current_authority": "B3 V1.73 §11.2/B3-CL-UX-001 and MOHEN_PRODUCT_EXPERIENCE_CONTRACT §1.4 define floating/docked geometry, Dock width range/default, breakpoint and stage displacement. No current applied clause requires cross-session Dock width persistence.",
+          "non_authority": "EXPERIENCE_CONTRACT V2.2 is TARGET_NOT_APPLIED. Its generic uiPreferences fields cannot alone establish a current persistence requirement.",
+          "verdict": "Preserve D_DESIGN_BASIS_COMPLETE and no confirmed implementation gap in the reviewed sizing path. Cross-session size persistence and slider interaction runtime remain NOT_VERIFIED."
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-004-S6-01",
+            "type": "E5_BROWSER_VERIFICATION_LIMITATION",
+            "problem": "Static sizing path is consistent: Docked slider clamps 320-520px; CSS uses the same width variable for Host and stage margin. Existing E2E only verifies initial 400px geometry and slider min/max; it does not exercise changing width and measuring the resulting Host/stage geometry. CI lists specs only.",
+            "responsibility": "No confirmed design or implementation remediation owner is required on current evidence. Browser verification remains under the existing STC-01/G-04 Host acceptance path; unique WP remains NOT_VERIFIED. Do not create a new preference persistence task without an applied requirement.",
+            "acceptance": "Run browser E2E and move slider to minimum, midpoint and maximum; verify Host width and stage margin update together and remain 320-520px. Verify Dock/Overlay and floating/mobile geometry. If full-session persistence is required, establish an applied contract or Owner decision first, then test restore; do not infer from TARGET_NOT_APPLIED EXPERIENCE_CONTRACT V2.2.",
+            "status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
+          }
+        ],
+        "wp_traceability": {
+          "candidate_wps": [
+            "WP-G4-04"
+          ],
+          "status": "NOT_VERIFIED_NO_CONFIRMED_REMEDIATION",
+          "evidence": "MOH-004 direct G-04, contextual G-06. G04-SR03 references the presentation/size surface; WP-G4-04 formal scope does not list MOH-004. No confirmed remediation exists, so no unique WP is forced."
+        },
+        "verification_limits": [
+          "No browser execution or production re-run in this Stage-6 pass.",
+          "Current E2E does not exercise slider movement and resulting geometry; CI uses --list only.",
+          "Cross-session dock width persistence remains NOT_VERIFIED and is not a confirmed defect under current applied design.",
+          "No code, CSS, preference store, design contract, DB, permissions, production data or deployment changed."
+        ],
+        "source_blobs": [
+          {
+            "name": "mo",
+            "blob_sha": "cf46d33e537e89d5caec342b3ea2d1043b29b022"
+          },
+          {
+            "name": "crosswalk",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+          },
+          {
+            "name": "b3",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "name": "productContract",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "name": "experienceContract",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "name": "hostContext",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "name": "hostUI",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "name": "hostState",
+            "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+          },
+          {
+            "name": "preferences",
+            "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+          },
+          {
+            "name": "preferencesRoute",
+            "blob_sha": "0139c6e8110c0d34c6989839eded69f0ec8c3812"
+          },
+          {
+            "name": "test",
+            "blob_sha": "8107f3a2a913a419b837594f49aced4dbf662079"
+          },
+          {
+            "name": "ci",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "name": "css",
+            "blob_sha": "3e9ac91492be00c5493b9d4a6f0b0353db553c07"
+          }
+        ],
+        "handoff_status": "REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第246项MOH-004（已反查245/308，剩余63项）；MOH-003不确认设计/工程缺陷，保留浏览器E2E与跨会话偏好范围限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+    "next": "阶段6：能力交付反查继续正式母表第247项MOH-005（已反查246/308，剩余62项）。MOH-004未确认设计/工程缺陷，保留滑杆真实浏览器交互和跨会话尺寸偏好验证限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
   },
-  "next": "阶段6：能力交付反查继续正式母表第246项MOH-004（已反查245/308，剩余63项）；MOH-003不确认设计/工程缺陷，保留浏览器E2E与跨会话偏好范围限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第247项MOH-005（已反查246/308，剩余62项）。MOH-004未确认设计/工程缺陷，保留滑杆真实浏览器交互和跨会话尺寸偏好验证限制，不新增施工任务。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
 }

@@ -3076,3 +3076,12 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - E2E规格覆盖部分桌面/首页/移动场景，但CI仅--list，无浏览器执行日志。保留E2E NOT_VERIFIED及跨会话偏好NOT_VERIFIED，不升级为设计/工程缺陷；WP-G4-04正式范围不含MOH-003，且无已确认整改任务，不强行派工。
 - 交付状态：REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS；能力反查累计245/308，详细原件140、继承105，剩余63；下一项MOH-004。
 - 本轮未运行浏览器/E2E/HTTP/SQL/生产查询；未修改代码、偏好存储、设计合同、数据、权限、部署或STC-06施工。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+## A16阶段6｜MOH-004面板尺寸调整交付反查（2026-12-27）
+
+- 起始main HEAD：3e3347a7cbf790efc0d41865d5bffe38b3dedf8b。
+- MOH-004原根因证据Blob：cf46d33e537e89d5caec342b3ea2d1043b29b022；308×40交叉表Blob：deb5986cb9b3261de26cc428e29bd8bfa92b9759；B3 V1.73 Blob：a26e9eb907580c9a52a76c218a410aeec38a49ba；产品体验合同Blob：0db641a25048096aa31cf8e557489b5d3d06a536；EXPERIENCE_CONTRACT V2.2 Blob：9d001366ffaf8a262abc7883cc5885e0e15bc495。
+- 当前main复核：Host Provider 1e2c63c077afd696c0e83ddf566be2450e13d4fa；Host UI 7703b9b3bb1be876c5893d10bb15d1bdf53833ab；host-state 048c167eeab815a7aea884a4a2d3e48ce0caea3e；布局CSS 3e9ac91492be00c5493b9d4a6f0b0353db553c07；账号偏好 30e11039f1ca559f53049ef5efd67217556b3bf0；偏好API 0139c6e8110c0d34c6989839eded69f0ec8c3812；E2E 8107f3a2a913a419b837594f49aced4dbf662079；CI 2b0aaaaf6914b846f332bd36dc01fa0627562b87。
+- 结论：尺寸/断点/默认400px/320—520px范围及舞台让位有现行设计依据，当前静态实现一致；现有E2E未实际拖动滑杆并测量变化，CI仅--list。Dock宽度跨会话持久化未验证，但TARGET_NOT_APPLIED EXPERIENCE_CONTRACT V2.2不能单独形成当前持久化义务。未确认设计或工程缺陷。
+- WP-G4-04正式范围未列MOH-004；无确认整改任务，不强行分配WP。保留浏览器验收与跨会话尺寸偏好限制。
+- 交付状态：REVIEWED_NO_CONFIRMED_GAP_WITH_VERIFICATION_LIMITS；能力反查累计246/308，详细原件141、继承105，剩余62；下一项MOH-005。
+- 本轮未运行浏览器/E2E/HTTP/SQL/生产查询；未修改代码、CSS、偏好存储、设计合同、数据、权限、部署或STC-06施工。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
