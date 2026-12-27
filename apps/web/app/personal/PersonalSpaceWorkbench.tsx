@@ -101,6 +101,9 @@ interface LiveGrantRow {
   scopeMode?: string;
   dataScope?: Record<string, unknown> | null;
   consentBasis?: string | null;
+  // GL-015 A18：签发 Actor 为 grant 表既有列（issued_by_actor_ref / issued_by_principal_id）的只读投影。
+  issuedByActorRef?: string | null;
+  issuedByPrincipalId?: string | null;
   issuedAt?: string | null;
   expiresAt?: string | null;
   revokedAt?: string | null;
@@ -2215,6 +2218,163 @@ function LiveDeletionManager({ live }: { live: LivePersonalData }) {
   );
 }
 
+/**
+ * GL-015 / PER-024：本人撤回自己的 PersonalDataGrant。
+ * 复用既有 POST /api/personal/grants/[grantId]/revoke（含 expected_version 并发校验），不新增写服务；
+ * 未成功回执一律显示为「未生效」，不把请求发出写成已撤回。
+ */
+function GrantRevokeControl({ grant, onChanged }: { grant: LiveGrantRow; onChanged: () => void }) {
+  const revocable = grant.status === "ACTIVE" || grant.status === "REQUESTED" || grant.status === "SUSPENDED";
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  if (!revocable) return null;
+
+  async function submit() {
+    if (busy) return;
+    const trimmed = reason.trim();
+    if (trimmed.length < 2) {
+      setMsg("请填写撤回理由（至少 2 个字）；理由未填不会发出撤回请求。");
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/personal/grants/${grant.grantId}/revoke`, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ reason: trimmed, expected_version: grant.grantVersion }),
+      });
+      const json = (await res.json()) as { ok?: boolean; reason?: string; reason_code?: string };
+      if (res.ok && json.ok) {
+        setMsg("撤回已生效：后续消费一律拒绝，终态不可恢复。");
+        setOpen(false);
+        setReason("");
+        onChanged();
+      } else {
+        setMsg(`撤回未生效（${json.reason_code ?? json.reason ?? res.status}）：授权保持原状态，未改写任何字段。`);
+      }
+    } catch {
+      setMsg("撤回请求未达服务端：不视为已撤回，请重试并核对状态。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="personal__grant-revoke">
+      {!open ? (
+        <button type="button" className="personal__link-btn" onClick={() => { setOpen(true); setMsg(null); }}>
+          撤回这项授权
+        </button>
+      ) : (
+        <>
+          <p className="personal__grant-note">
+            撤回后立即失效、终态不可恢复；提交需带当前授权版本 {grant.grantVersion ?? "—"}，并发变更会被拒绝。
+          </p>
+          <input
+            aria-label="撤回理由"
+            placeholder="撤回理由（必填，至少 2 个字）"
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
+          <span className="personal__recent-meta" style={{ display: "flex", gap: 8 }}>
+            <button type="button" className="personal__link-btn" disabled={busy} onClick={() => void submit()}>
+              {busy ? "提交中…" : "确认撤回"}
+            </button>
+            <button
+              type="button"
+              className="personal__link-btn"
+              disabled={busy}
+              onClick={() => { setOpen(false); setReason(""); setMsg(null); }}
+            >
+              取消
+            </button>
+          </span>
+        </>
+      )}
+      {msg && <p className="personal__grant-note">{msg}</p>}
+    </div>
+  );
+}
+
+/**
+ * GL-015 / PER-024：本人查看该授权的审计事件（复用既有 GET /api/personal/grants/[grantId]/events）。
+ * 只读；读取失败与「确实没有事件」分开陈述，事件里没有授权则如实标 NOT_CONNECTED。
+ */
+function GrantEventsToggle({ grant }: { grant: LiveGrantRow }) {
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState<"IDLE" | "LOADING" | "READY" | "ERROR">("IDLE");
+  const [events, setEvents] = useState<Array<Record<string, unknown>>>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  async function load() {
+    setState("LOADING");
+    setError(null);
+    try {
+      const res = await fetch(`/api/personal/grants/${grant.grantId}/events`, {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const json = (await res.json()) as { ok?: boolean; events?: Array<Record<string, unknown>>; reason_code?: string };
+      if (res.ok && json.ok && Array.isArray(json.events)) {
+        setEvents(json.events);
+        setState("READY");
+      } else {
+        setEvents([]);
+        setError(json.reason_code ?? "PERSONAL_SERVICE_UNAVAILABLE");
+        setState("ERROR");
+      }
+    } catch {
+      setEvents([]);
+      setError("NETWORK_ERROR");
+      setState("ERROR");
+    }
+  }
+
+  return (
+    <div className="personal__grant-events">
+      {!open ? (
+        <button type="button" className="personal__link-btn" onClick={() => { setOpen(true); void load(); }}>
+          查看审计事件
+        </button>
+      ) : (
+        <>
+          {state === "LOADING" && <p className="personal__grant-note">正在读取该授权的审计事件…</p>}
+          {state === "ERROR" && (
+            <p className="personal__grant-note">
+              审计事件读取失败（{error ?? "PERSONAL_SERVICE_UNAVAILABLE"}）：不当作「没有事件」。
+              <button type="button" className="personal__link-btn" onClick={() => void load()}>重试</button>
+            </p>
+          )}
+          {state === "READY" && (events.length === 0
+            ? <p className="personal__grant-note">已读取成功：该授权当前没有审计事件记录。</p>
+            : (
+              <ul className="personal__grant-event-list">
+                {events.map((e, i) => (
+                  <li key={`${String(e.eventType ?? "event")}-${i}`} className="personal__grant-event">
+                    <span className="personal__grant-meta">
+                      {String(e.eventType ?? "UNKNOWN")}
+                      {e.action ? ` · ${String(e.action)}` : ""}
+                      {e.purposeCode ? ` · ${String(e.purposeCode)}` : ""}
+                      {e.policyVersion ? ` · 策略 ${String(e.policyVersion)}` : ""}
+                      {" · "}{String(e.occurredAt ?? "—")}
+                      {e.requestRef ? ` · 引用 ${String(e.requestRef)}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          <button type="button" className="personal__link-btn" onClick={() => setOpen(false)}>收起</button>
+        </>
+      )}
+    </div>
+  );
+}
+
 function LiveControl({
   identity,
   identityState,
@@ -2298,6 +2458,7 @@ function LiveControl({
           分层表达：Account（账户身份，见上）、Principal（个人主体状态，见上）、AccountStatus（账户状态，见上）、
           ProductLevel（不在本区推断或展示）、Membership（在下方“项目与平台权限”单独呈现）、
           GovernanceGrant（平台治理授权未接入本区）、PersonalDataGrant（见下方“个人数据授权”，默认 DENY）。
+          ProductLevel 当前服务/分配状态未接入：不推测等级、不按角色或权限范围映射等级。
         </p>
       </section>
 
@@ -2341,8 +2502,20 @@ function LiveControl({
           默认 DENY：没有生效授权时，任何 Agent 或服务都不能读取你的个人数据。用途与受托方注册表尚未签认，
           因此新的授权申请会被直接拒绝（PURPOSE_NOT_ALLOWED），这是当前的保守行为。
         </p>
-        {live.grants.length === 0 ? (
-          <p className="personal__empty-note">当前没有任何授权记录。</p>
+        {live.failures.includes("grants") ? (
+          <div className="personal__hold-block" aria-label="授权摘要读取失败">
+            <span className="personal__status">读取失败 · 可重试</span>
+            <p className="personal__hold-note">
+              授权摘要这次没有读回来：这既不是「没有授权」，也不能当作空列表；默认仍为 DENY。
+              <button type="button" className="personal__link-btn" onClick={onRetry}>
+                重试读取
+              </button>
+            </p>
+          </div>
+        ) : live.state === "LOADING" ? (
+          <p className="personal__empty-note">正在读取授权摘要…</p>
+        ) : live.grants.length === 0 ? (
+          <p className="personal__empty-note">已读取成功：当前没有任何授权记录（默认 DENY）。</p>
         ) : (
           <ul className="personal__grant-list">
             {live.grants.map((grant) => (
@@ -2357,6 +2530,7 @@ function LiveControl({
                   <div><dt>数据范围</dt><dd>{grant.scopeMode ?? "未在摘要中提供"}</dd></div>
                   <div><dt>范围明细</dt><dd>{grant.dataScope ? JSON.stringify(grant.dataScope) : "未在摘要中提供"}</dd></div>
                   <div><dt>同意依据</dt><dd>{grant.consentBasis ?? "未在摘要中提供"}</dd></div>
+                  <div><dt>签发 Actor</dt><dd>{grant.issuedByActorRef ?? "未在摘要中提供"}{grant.issuedByPrincipalId ? ` · 主体 ${grant.issuedByPrincipalId}` : ""}</dd></div>
                   <div><dt>签发时间</dt><dd>{grant.issuedAt ?? "—"}</dd></div>
                   <div><dt>有效期至</dt><dd>{grant.expiresAt ?? "未设定"}</dd></div>
                   <div><dt>撤权</dt><dd>
@@ -2368,6 +2542,8 @@ function LiveControl({
                 {grant.status === "REQUESTED" && (
                   <p className="personal__grant-note">这是授权申请，尚未生效；默认 DENY，不授予任何读取能力。</p>
                 )}
+                <GrantEventsToggle grant={grant} />
+                <GrantRevokeControl grant={grant} onChanged={onRetry} />
               </li>
             ))}
           </ul>

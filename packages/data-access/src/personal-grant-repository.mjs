@@ -40,6 +40,8 @@ function mapRow(row) {
     allowedActions: row.allowed_actions,
     status: row.status,
     consentBasis: row.consent_basis ?? null,
+    issuedByActorRef: row.issued_by_actor_ref ?? null,
+    issuedByPrincipalId: row.issued_by_principal_id ?? null,
     issuedAt: row.issued_at,
     expiresAt: row.expires_at,
     revokedAt: row.revoked_at,
@@ -60,6 +62,7 @@ export function createPersonalGrantRepository(pool) {
         const { rows } = await client.query(
           'select grant_id::text as grant_id, grantee_type, grantee_ref, scope_mode, data_scope, ' +
           'purpose_code, allowed_actions, status, consent_basis, ' +
+          'issued_by_actor_ref, issued_by_principal_id::text as issued_by_principal_id, ' +
           'issued_at::text as issued_at, expires_at::text as expires_at, ' +
           'revoked_at::text as revoked_at, revocation_reason, policy_version, grant_version::text as grant_version, ' +
           'supersedes_grant_id::text as supersedes_grant_id, audit_ref::text as audit_ref ' +
