@@ -130,6 +130,14 @@ WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revi
 
 U1与I09决定沿public.research_tasks checkpoint和追加ResearchEvent（Project/Root/Task、真实Actor、snapshot/typed refs、expected_version、幂等/决定/理由/时间），原U1/I09历史不可覆盖。DirectorPlan及选后完整readback仍原真源，新增精确引用至U1/I09及H1/H2/H3版本；U2以同一合法输入的两项真实决定投影，不用前端boolean或plan selected代事实。Work/WorkRevision/AssetRevision及现有Studio封套保存Beat/导演/精确证据/媒体引用，独立版本+CAS/operation_id，媒体选入与实际写回原版本服务/UseEvent关联同一次提交（独立库边界未知先对账），不得另造版本、MediaSelection或引用真源。已有引用不足时最小补字段与审计，不先新增表。提交前的逐项校验结果只作为现有服务引用/真实receipt，正式SubmissionSnapshot/EditorialDecision/PublishedPointer及独立Gate各项状态以原物理真源读取；状态仅派生投影（KALC §22），不得回写正文status冒充真实发布。退回续研或显式新题使用既有ResearchTask/Brief/事件与精准sourceRevision/Submission/Decision引用，新提交是新精确版与新真实Snapshot，既有正式版本不被静默覆盖。不改变任何实际DB、代码、权利或部署。
 
+### 6.5.4 全局独立Conversation、ContextSummary及L6 Trace物理承接（A18-W3a）
+
+现有public.conversations及fine-capabilities.ts为普通对话已有真源（202610290100原messages JSON聚合、后续Owner绑定）；不建立平行Studio conversation或六Host会话库。真实Catalog先核owner_user_id/identity link与真实RLS。原聚合增加/关联PrincipalRef、surface/scope_kind/project/task、row_version/state/retention policy及明确preserved/unknown scope，不猜历史Project。优先原普通会话服务，不将ResearchTask.checkpoint当聊天正文库。消息若当前JSON承载不能保障分页/并发幂等/删除，以同一conversation_id为FK的最小子对象（候选public.conversation_messages: PK message_id, conversation id+seq唯一、role/actor/typed_ref/context_version、状态、request digest/幂等键、权限/时间/删除标志）实现现有真源内部分解；迁移保留原内容/Owner及明确unknown字段，不新建第二长期存储写入；完成后messages兼容只读投影，不双写两个真源。分页查询按当前Principal/project，owner与授权边界核RLS/受控服务；无证明则只保留合法旧本人历史且不得跨scope共享。
+
+ContextSummaryRevision/Proposal/UserDecision/Signal/HintDelivery首先复用真实conversation metadata/现有事件与领域任务checkpoint和已定义Agent/Experience对象。摘要必须可追溯source message/typed refs与明确scope/version/可信状态，用户确认及后续纠错追加版本；历史消息删除或源权限变化使摘要/共享引用及缓存不可消费，审计最小化，普通聊天正文不留在治理审计。不能完整支持必要字段/CAS/删除时在已有Agent/Experience会话聚合最小版本化子记录，而非另建全局任务/信号数据库，无来源事件不造SYSTEM signal。通知/已读用既有NotificationCenter和授权业务事件；提示只持久最小投递/去重/优先/seen/dismiss状态，临时偏好不写personal.account_preferences；可选偏好按既有账户真源和范围覆盖，关键通知不被普通开关禁用。
+
+ContextEnvelope只在真实用户确认后的源/目标领域对象/ResearchTask、Brief/会话或原业务event保存最小typed refs、version/digest及ReturnAnchor，需要恢复的scope按权限执行；纯导航不建任务。TaskReceipt是实际业务状态和既有专业ExecutionReceipt/Checkpoint的版本化投影，不另创第三Receipt或全局任务。L6 trace优先复用现有ExplorationSession/Transition/Trail/Branch、领域事件、真实TaskReceipt refs与Checkpoint；必要的状态version/hash/Action/correlation/previous ref/复现范围在已有L6事件对象最小扩展，临时UI观察默认不持久。Replay只读合法状态，失效先阻断。普通会话删除依有效Retention/LegalHold/备份策略W4，立即阻断相关可撤共享与缓存/投影，实际清理可验证后才标完成；审计与正文分开。未来工程逐真实Catalog/ACL复核原字段，需最小迁移则按W6原WP与批准边界实施；本次未修改实际代码/Schema/RLS或生产。
+
 ## 7｜全局搜索、通知与空间呈现的持久化边界（2026-12-03）
 
 GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、WorkRevision、PublishedPointer、知识资格或来源权利的真源。索引更新应引用精确对象/修订和当前公开资格；来源、权利、资格或发布指针变化时，按既有失效合同更新/移除投影，依赖未知时阻断展示。不得复制私有研究正文进入公共索引。

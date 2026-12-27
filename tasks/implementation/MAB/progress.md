@@ -3263,3 +3263,8 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 ## A18-W2b2｜认识/导演/版本/媒体/交付（2026-12-27｜V1.268）
 - 起点3cdbcd96eb9e751ae78d5aefd618b0f1ec9393cb。B3 V1.77、H1/H2/H3、KALC、产品体验、API、Persistence六份现有设计实改：U1精确确认、I02—10及U2双子决定、H1→H2→H3结构/真实回执、版本精确比较/恢复、合法MediaCandidate/selection及U4、投稿真实状态与再研究。实际正证及HOLD保留。
 - W2范围技术设计已实改；下一W3a全局伙伴、Envelope、L6/Receipt。A18未准出、未本地交接、产品未PASS，未实施代码/生产或费用。
+
+
+## A18-W3a｜全局伙伴、跨面情境与L6（2026-12-27｜V1.269）
+- 起点7c84dcf02a60b238cc0e2ee0622559606a3c4563。AGENT §9、EXPERIENCE §11、API §14、Persistence §6.5.4、产品体验、B3 V1.78实际补齐PD03/04/07会话、摘要、信号与建议提示、精确八连接、TaskReceipt和L6可复现轨迹；保护单Host和Studio局部真实运行、已决政策和原HOLD；不实施生产。
+- 下一W3b Admin治理/对象及发布；A18仍未准出/交接，产品未通过。

@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.77**
+- 内容版本：**V1.78**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -42,6 +42,8 @@
 - **V1.76（2026-12-27，A18-W2b1）**：§19.19/.20与§19.15/.16归位AGENT_PRO KAD6.3、P5契约§9.6—9.7及Protocol/Persistence：W/A/P实际stage job和候选/版本/回执、六类L5/action、P08精确闭包，实际HOLD局部保留。未改Registry、代码及生产。
 
 - **V1.77（2026-12-27，A18-W2b2）**：§11.5.11.3.2补U1可追溯决定、I02—10认识、H1/H2/H3具体接续、版本、合法媒资、精确U4和后续研究；现有五关口/业务真源不变，设计增量未实施生产。
+
+- **V1.78（2026-12-27，A18-W3a）**：C-06及共享设计引用AGENT §9、EXPERIENCE §11、API §14、Persistence §6.5.4及产品体验，精准独立会话/摘要/信号/提示/提案、八连接具体字段、L6和回执层级。已有真实Studio/偏好/通知局部正证保留，未启用真正新Runtime或授权。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -3206,6 +3208,8 @@ C-03必须把PDW03-H13逐边证据校验作为EXP↔WATCH关系引用的前置�
 - **复用：** G-04/G-05共享组件/协议；各面只提供适配器。
 - **验收：** 同一用户跨面仍引用同一任务Root；不同用户/Project隔离；撤权清理受影响上下文；目标端重验权限；静音不影响任务。
 - **状态判定：** 六面注册只证接口存在。按§13.6.1验证同一Root跨面反馈，未通过前H-07/H-11仍阻断集成准出。
+
+**A18-W3a 施工补充：** AGENT §9、EXPERIENCE §11.1—11.2、API_TOOL §14及PERSISTENCE §6.5.4明确全局独立会话/信号/摘要/建议/提示与L6 Trace、八连接精确Envelope及实际TaskReceipt，原六面唯一Host和Studio已实证局部Live Task保留；当前五面合法Project绑定缺时拒绝，不推断。Adapter lifecycle按实例挂载/卸载替换，切面/账户清旧订阅。PD03/04/07已决不重复确认，其他个人授权/真实环境门保持。
 
 ##### C-07｜HOME→Studio U0（XWK-003 / HOM-013）
 

@@ -257,3 +257,29 @@ GET /api/explore/spatial已增加spatialEvidence服务结果。当前只提供�
 - 真实浏览器切换Session身份A→B→A后，通知面板只呈现当前身份通知；禁用账户后通知API拒绝访问。H-17 PASS/CLOSED。
 - 测试使用实际GlobalNav、API-022和数据库运行角色，不使用UI Mock；测试用户及事件均位于一次性隔离数据库。未触发Vercel生产部署。
 - 生产通知表当前0行；生产浏览器托管环境未部署H2 SHA，因此生产域名浏览器测试NOT_RUN。隔离真实浏览器集成证据见H2报告§4、§6及运行47089622117。
+
+
+## 11｜跨面精确绑定、TaskReceipt与L6运行Trace（A18-W3a）
+
+### 11.1 ContextEnvelopeV1版本及八方向
+保留现有types.ts的schemaVersion, envelopeId, correlationId, sourceSurface, targetSurface, actorRef/sessionRef, intent, purpose, scope, object/source/evidenceRefs, returnAnchor, contextVersion, expiresAt, invalidatedAt。现有WorkfaceContext提供projectRef/taskRef；按实际适用扩展封套的typed projectRef/rootTaskRef/taskRef、rights/qualification refs（只引用、非token）、selected user decision ref、dataMode、issued_at、normalized_digest。字段的空/未知不得由最近Project或默认ID补全；同一上下文版本只属于精确Actor/授权范围，目标端重新派生可信主体/核权限与归属、精确对象/来源Revision、资格和当前权利。现有safe relative ReturnAnchor保留surface/path/viewKey/cardId/cursor/scrollOffset/selectedRef/panelState；拒外站/协议相对URL、秘密/凭据/任意return参数且以目标面合法白名单解析。每条业务边需具体目标字段：
+
+|现有连接|source最小对象／目标接收及返回|
+|---|---|
+|C01 HOME→EXP|已选择Live typed knowledge object@revision、topic/perspective/cardId、合法source/evidence refs、question/focus；EXP新或恢复具体Session/Focus，返回原HOME view/card/轨道/selectedRef。历史缺引用→HOLD，不能由topic猜对象。|
+|C02 HOME→WATCH|Work@精确Revision/PublishedPointer、source card与view；WATCH按独立watch资格/rights核合法作品目录，进入该Revision/合法章节，返回HOME原card。|
+|C03 EXP→WATCH 与 WATCH→EXP|前者当前EXP Session/Focus@revision、选中的WorkRevision/chapter及有据source/edge；后者WorkRevision、WatchSession/device作用域、chapter/segment与playhead单位、选中证据/有据目标refs（非字符串推荐）；分别核目标consumer、源端PDW03逐边资格与精确返回，原EXP trail/head和WATCH精确章位各由自己真源恢复。既有窄正证及C03限制维持。|
+|C04 Studio→Admin→WATCH|Project/Root、WorkRevision、真实SubmissionSnapshot/Decision refs、正式PublishedPointer及独立目标资格；Admin接同投稿实际对象而非latest或前端预检，WATCH只从合法PublishedPointer进入；返Studio交付版/治理任务anchor，角色/权限分别核。|
+|C05 WATCH↔Personal|Work/Revision/chapter/segment/playhead+unit、WatchSession/owner、用户明确personalAction/PersonalSave/Note/Resume ref，目标按个人权限/数据Grant及真实WATCH目标重验；返回同章；C05现行DEFER，保留既有真实局部读与Resume正证，不因设计新增业务准入。|
+|C06 六面↔唯一Host|当前activeSurface、同合法project/task/root、精确TypedRef、选定intent/summary decision ref、scope和returnAnchor。工作面Adapter只声明getContext/allowedActions/subscribe，非事件。Studio已实际Live Task局部，其他面没有合法projectRef时拒绝创建Task、不猜项目；跨面任务共享只同授权实际Root或明确引用。|
+|C07 HOME→Studio|原B3 PD05具体对象/证据/返回及U0；可编辑Brief草稿没有任务副作用，实际ProductLevel/owner/来源合法并用户确认后才复用既有Project/Task，原origin_context进入同Brief与fingerprint。GL013实际门不解除。|
+|C08 EXP→Studio|EXP明确选择的object/source/evidence@revision、scope、EXP Session仅引用、ReturnAnchor；同C07目的U0但不复用PD05政策，目标独立核；不搬整个Trail/私聊，源/目标真实判定及幂等回读，既有A/B准入保留。|
+
+仅一次有意义的显式用户交接/correlation key；目标accept须持久域状态真实变更或可验证只读定位回执。由已有领域事件/TaskReceipt记录accept/reject/blocked/version及source/target refs，纯导航可无业务写、不创造第三HandoffReceipt。状态草拟/待用户确认→ATTEMPTED→ACCEPTED或REJECTED/BLOCKED/UNKNOWN，取消过期失效不写；同键异指纹冲突，未知查真实目标而非重建/假恢复。目标方持续重核源旧版/权利/权限，失效回安全入口及原因，同对象可用时恢复原位置和用户最新UI偏好，不能替换新Revision或恢复旧权限。
+
+### 11.2 真实TaskReceipt与L6运行Trace
+产品层TaskReceipt §9.3已有十二状态不新增第十三种：DRAFT/AWAITING_USER_CONFIRMATION/QUEUED/RUNNING/WAITING_INPUT/BLOCKED/PARTIAL/COMPLETED/STOPPED/CANCELLED/FAILED/AUTHORIZATION_REVOKED。目标扩精确task/root/project refs、receipt_version、source/target/action、actual update event/time、progress依据、block reason/责任/解除条件、execution_receipt_refs、checkpoint_ref、result_refs（实际精确Revision）及unknown flags；未知提交映射BLOCKED/PARTIAL+UNKNOWN_COMMIT_RESULT，不能作为完成或自动重试。用户收面板不暂停；暂停是WAITING_INPUT+user PAUSED及合法resume，停止为STOPPED且不自动再次启动。真实数据源由领域Task/ExecutionReceipt投影，不造第三全局ExecutionReceipt，使用W1 Lease及AGENT_PRO KAD6.2。终态与资格/作品发布无直接互推。现有同一Root在Studio Host可通过LiveTaskStore/status/events真实读回 and U0，保护已有正证；不能把五面未绑定任务/无回执当已连接。
+
+L6体验Trace是现有ExperienceState/Action/Patch及ExplorationSession/Trail/Branch的可回放执行轨迹，不新创业务事实、专业任务或个人画像。逻辑trace事件字段`trace_event_id, experience_session_ref, principal_ref, surface, goal_ref, input_state_version/hash, context/envelope_ref, trigger (USER|AUTHORIZED_AGENT|SYSTEM), action_type, proposed_patch/intent ref, authorization/check snapshot refs, applied_state_version/hash, affected_object_refs@revision, result/receipt_refs, checkpoint_ref, branch/head ref, previous_event_ref, reason, status(PROPOSED|COMMITTED|REJECTED|UNKNOWN|ROLLED_BACK), occurred_at, idempotency_key`。普通临时缩放/悬停不自动写长期轨迹；需恢复/可订阅的实际提交以及用户明确保存的状态才持久。对EXP实际轨迹复用已有Transition/Trail/Branch，不复制；WATCH/Studio/Admin各域任务状态继续真源，Trace只引用合法情况。Replan必须由当前目标/已确认变化与合法数据触发，只提出受控Action/Patch，不执行未获确认的写操作；默认patch保留place/time/selected discovery/用户偏好，只有目标真正改变并用户明确采纳时replace。每次应用以expected_state_version、幂等键、精确快照/权限重验提交；失败保持前一个合法状态，新趋向未证不显示。Replay是只读复现合法历史提交事件和已保存状态，不重新运行专业/Provider任务或复活权限；重新执行必须作为获授权明确新Action。若旧源失效、无可读原数据，展示STALE/受限合法摘要/返回安全位置，不替换历史内容或越权还原。复盘不将个人数据活动自动升级L7/L8贡献。
+
+实际Adapter生命周期：现有单根Host及6个adapter按surface和mount instance版本注册/替换；同一surface卸载仅清属于该instance的注册/订阅（不能清后来的instance），route/身份切换先解除旧订阅/私有context并重新订阅，避免旧closure或双事件。无合法project/task显示BLOCKED，不自动创建任务。接口保留现有getContext/getAllowedActions/getReturnAnchor/subscribeTaskState及onSuggestionAdopted(只候选)；真实任务通过唯一store，切面/刷新按可信当前identity和taskRef恢复，已终态停轮询。正反验收六面分别可见同Root真实Receipt/最新语义及目标级权限，快速切面/组件重挂载无旧订阅或双副作用，两个真实账号跨Project拒绝，旧源/权限失效和回程受限、失效相同对象不猜替换、C05/GL013现行限制继续。所有L6验收Gate之外独立运行；不能用静态类型或Demo证明。
