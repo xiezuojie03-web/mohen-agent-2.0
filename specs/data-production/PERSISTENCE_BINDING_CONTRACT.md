@@ -212,3 +212,9 @@ public.notifications新增event_key、source_type、source_ref，建立事件幂
 - H2 Migration已应用于Supabase项目`fwrhxddcpkibsnmddcfl`，Ledger版本`20261203104507`；函数定义回读确认作用范围修复。
 - 生产数据仍为：notifications 0、execution_receipts 27、entities 106、historical_space_claims 0、claim_evidence 0、material_evidence 177、spatial_applicability非空0；PostGIS未安装。没有生产业务数据写入或回填。
 - H2隔离Fixture仅验证关系映射和缺失元数据表达，不是生产证据。H-18真实数据正向验收保持BLOCKED_REAL_DATA。
+
+### 6.5.6 WATCH策展、目录及公开依据物理绑定（A18-W4a）
+
+沿publication.published_pointers/publication.publication_snapshots及studio.work_revisions或publication.work_revisions唯一精确版本读取；按WATCH V1.2 §10，WatchOutlineV1写在原不可变content/Beat封套内（既有Studio beats/frame真实映射），与修订/提交快照同事务，目录位置不复制正文。chapter/segment/Beat身份在同一revision稳定唯一、顺序/覆盖约束、校验digest；兼容旧Beat不回填伪章。策展是独立编辑投影不改修订已发布正文：优先现有编辑发布元数据/治理事件（先核真实Catalog及实际编辑授权）持久精确work/revision、taxonomy version/category keys、curation ref/revision/entry ordinal/确认actor/reason/time/status；确认与撤回用CAS/幂等事件，不与正式出版决定混同，不改变PublishedPointer；仅原聚合不能承载时最小增加该域映射，不创建第二作品库。目录与筛选只读该已确认投影和真实合格作品交集，索引category+curation revision+ordinal/work revision、稳定cursor；未知标签非默认类别。
+
+原public.watch_sessions真实迁移、WATCH进度/结束状态与Personal域独立。实际现有CHAPTER_INDEX为Beat位置；目录组号另为展示值，chapter_ref/segment_ref按同revision的manifest精确解析，不覆盖历史索引、不同Revision或历史孤儿。当前真实物理迁移和正证以最新CAPABILITY_STATUS/Batch/A16证据为准，不沿用前迁移旧快照为当前事实。依据链从现有内容/Beat/CitationSnapshot/@Revision关联、evidence及source.*、studio.private_originals/public.assets等现有真源逐边查询，只有实际权利与资格允许的字段进入公开投影；不新增私有依据复制表、公开原件或任意URL。按W1资格和P08失效，目录/证据/媒体逐请求复验，保留源事件与授权审计，不靠客户端缓存。实际Schema/ACL和浏览器/真实链验证后置。

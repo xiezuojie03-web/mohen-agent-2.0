@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.79**
+- 内容版本：**V1.80**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -46,6 +46,8 @@
 - **V1.78（2026-12-27，A18-W3a）**：C-06及共享设计引用AGENT §9、EXPERIENCE §11、API §14、Persistence §6.5.4及产品体验，精准独立会话/摘要/信号/提示/提案、八连接具体字段、L6和回执层级。已有真实Studio/偏好/通知局部正证保留，未启用真正新Runtime或授权。
 
 - **V1.79（2026-12-27，A18-W3b）**：§11.6.14纠偏所有HOLD转Owner历史投影，Admin V1.7四队列具体分流、对象/权利/影响、正式出版/预约/设置范围，API/Persistence/SECURITY同步。仍不授予真实预约/配置/发布或执行权限。
+
+- **V1.80（2026-12-27，A18-W4a）**：§11.8.9 WATCH策展稳定键、确认投影、独立章节/片段、精确公开依据与媒资上下文；现有Session/消费守卫不回退，C-05/D-01/D-02保持现行门。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -7940,3 +7942,7 @@ H1代码与Migration实施不等于H-17/H-18最终验收。H-17具备进入H2专
 - **V1.68（2026-12-20，MAB第五步第二阶段WP-G7-05 Runtime身份/连接工厂/Cloud Executor定点补充）：** 在既有§13.5、§13.6.1、§13.8原位补充Cloud Control独立身份、control.production_runs最小claim/hold/read权限、Producer/Private Worker/Gate身份隔离、Cloud Executor启用与运行证据边界、Vercel环境变量敏感性及只读DATABASE_URL约束。明确当前通用queryRows路径被用于DML且缺少合格控制面写身份，未授权用postgres/supabase_admin补足；不新增平行规范、不修改生产代码/数据库/环境变量/部署。
 
 - **V1.69（2026-12-20，MAB第五步第二阶段WP-G7-06 Vercel部署源包与部署安全定点补充）：** 在既有§13.8原位补充CLI部署源包与Git commit tree差异、.vercelignore/.gitignore边界、.secrets/.env/work/private-originals/本地数据库/备份目录污染证据、公开可达性未验证限制及干净staging/denylist/allowlist/部署后完整文件树验收合同。未读取Secret、原件、数据库页或备份内容；未执行公开GET、环境变量变更、密钥轮换或部署。
+
+###### 11.8.9 A18 W-01/WAT-009/011施工增量（V1.80）
+
+现行WATCH V1.2 §10是稳定施工细节，API §16/PERSISTENCE §6.5.6落地；R4原签收的place/daily/relation视角及all筛选、真实编辑精选、独立章节导语/目录/片段与精确源证据，无新增产品方向。原§3.6 W-01三层rights与W-04退路完整继承。API025/026复用合格目录、API081以原Beat索引兼容，不用章组序号重写历史；选择/保存/失效回程按真实精确版本。现有代码API081已调用listWatchEligible，Gallery已接真实进度API，生产迁移和Batch中的部分验收证据按最新事实继承；旧§W-02/W-03和§11.8“未接/三列”仅历史形成时快照，不得当作当前缺口。实际普通用户同章恢复、三权限及精确目标消费者资格仍未完全证实；旧媒体代理按任一合格作品asset不能替当前修订确定资格。C-05与分类7等旧门保持，不准入未经授权动作；D-01/D-02仍DEFER。WP-G3-01负责W01目录/依据/readback及撤权；WP-G3-02/03保护当前Session/媒资正证，针对目录定位与媒体上下文差额加正反回归；WP-G3-04/05仅既有Adapter准入。原全部40 Mapping和Batch顺序不变；工程定点职责W6归位。
