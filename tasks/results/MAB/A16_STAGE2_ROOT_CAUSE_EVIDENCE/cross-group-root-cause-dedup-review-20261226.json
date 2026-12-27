@@ -29792,5 +29792,1066 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第123项PER-004（GL/HOM/EXP/DLG/KNO/WAT 122/308已反查）；核剩余186能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_PER": {
+    "date": "2026-12-27",
+    "source_head": "64b2094a9359e52e21406e47648d4fec4914e225",
+    "method": "正式母表123—147行25能力，16当前详细原件按main commit读取，9继承原V1.17 §10.6.13逐行回读；B3 §11.7.11/13当前原文及Mapping/WP交付责任反查，仅审计成果不重测。",
+    "summary": {
+      "reviewed": 25,
+      "cumulative": 147,
+      "total": 308,
+      "remaining": 161,
+      "precise_scope_or_calibration": 3,
+      "final_root_cause_count": null
+    },
+    "source_contract": {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "anchors": [
+        "§11.7.11.2—.6",
+        "§11.7.13 PD-02/PD-08"
+      ]
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "records": [
+      {
+        "order": 123,
+        "capability_id": "PER-004",
+        "name": "兴趣脉络",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-004-20261226.json",
+        "source_blob_sha": "1fdad7b43a18d4beb51d661663db4d70913fd2fc",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_INTEREST_SERVICE_GAP_CORRECTED_WITH_EVIDENCE_VIEW_LIMITATIONS",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.1/3/4/8、WP-G6-03四项正式分母；来源、证据、候选与确认分离。",
+            "engineering": [
+              "PersonalSpaceWorkbench L236—244读取项目，LiveRegionPanels L366—520显示正式主题/关系列表及按表达记录的时间线；Repo create/list/update/archive；Batch11真实新增/重载主题、关系建立/解除、跨主拒绝。关系列表非完整关系地图，时间表达不等于全量EvolutionEvent；合格行为证据与来源失效重评尚无正向证据，G2候选生成仍关闭。"
+            ],
+            "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-03",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "P-02",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "P-02",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR1",
+          "WP-G6-03-S6-IND-05",
+          "RC-SHARED-09"
+        ],
+        "adjudication_handoff": "兴趣主题及表达时间线已有；完整演化/合法来源重评与关系图另核，不能用浏览行为自动推断。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "PER-004-S6-01",
+            "type": "E3/E5候选",
+            "problem": "B3 §11.7.11.2/.6明确domain_events与显式兴趣演变；现有表达时间线不等聚合事件历史，合格来源失效/表达回读及关系图完整性需定点确认，非另建事件系统。",
+            "responsibility": "G6-03兴趣服务/呈现，依G5-05来源失效",
+            "acceptance": "同主体事件、精确来源/资格与变化，失败/撤回后真实状态及用户可理解时间线；先核已批准呈现义务，候选不强派。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 124,
+        "capability_id": "PER-005",
+        "name": "兴趣主题整理",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-005-20261226.json",
+        "source_blob_sha": "f422b00a0d53cba3a17071da5153467625997f4d",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_RELATION_AND_TOPIC_SERVICE_GAP_CORRECTED_NARROW_PRODUCTION",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.4及WP-G6-03；同Owner、ACTIVE两端、规范化标题、关系限定及回执。",
+            "engineering": [
+              "当前POST relations/DELETE relationId、Repo同主检查和去重、FE建立/解除；Batch11 201关系、刷新保持、解除后2主题保留、陈旧CAS409、自环422、Owner覆盖403、peer404、幂等重放与重复409。关系主动备注可成立但不表示源知识事实；逐边证据/资格重验与关系图的完整历史验收未证。"
+            ],
+            "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-03",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "P-02"
+            ]
+          },
+          "production": {
+            "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "P-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR1",
+          "RC-SHARED-09"
+        ],
+        "adjudication_handoff": "关系建/解除、跨主拒绝已证；关系逐边证据/资格不是正式历史关系主张，图呈现完整义务与PER004归并。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 125,
+        "capability_id": "PER-006",
+        "name": "候选兴趣联系",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-006-20261226.json",
+        "source_blob_sha": "3b13144c66cadb58a6345d56ff5ec42b6cdd8e83",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "E_CANDIDATE_READ_AND_DECISION_PRESENT_GENERATION_AND_EVIDENCE_HOLD",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "WP-G6-03/B3 §11.7.3/4/8候选须来源、Revision、证据、不确定性；不得由浏览自动推断。",
+            "engineering": [
+              "Repo L53/759—770明确AGENT_CANDIDATE_GENERATION_CLOSED_UNTIL_G2_CONSUMPTION_CHAIN；LiveRegionPanels L521—565只显示服务端候选、解释、引用数量，未见逐条依据打开与来源资格重评。Batch11正向仅SQL置入QA候选，非真实Agent生成；保持G2/授权门，不改代码或开放生成。"
+            ],
+            "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-03",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "P-02",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "P-02",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR1",
+          "WP-G6-03-S6-IND-05"
+        ],
+        "adjudication_handoff": "候选逐条证据回读缺与Agent生成G2关闭分别登记，SQL QA夹具非真实Agent生成。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 126,
+        "capability_id": "PER-007",
+        "name": "确认加入兴趣",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-007-20261226.json",
+        "source_blob_sha": "197ac87dc7f53079606825addfc5b11e4a2e05cc",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_USER_CONFIRMATION_GAP_CORRECTED_WITH_PROVENANCE_LIMIT",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.3/4及WP-G6-03，版本、幂等及候选状态机；Agent建议不替代用户动作。",
+            "engineering": [
+              "Repo L772—867 PENDING+CAS+本人锁，ACCEPT同事务创建/复用主题并追加表达/事件/Receipt，REJECT/HIDE只改候选。Batch11 UI接受创建正式主题、拒绝无主题、重载状态正确、再决409、cross-owner404；依赖QA SQL夹具，隐藏和来源资格变化不主张已有生产正向验收。"
+            ],
+            "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-03",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "P-02",
+              "M5-02"
+            ]
+          },
+          "production": {
+            "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "P-02",
+            "M5-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR1",
+          "WP-G6-03-S6-IND-05",
+          "RC-SHARED-09"
+        ],
+        "adjudication_handoff": "ACCEPT/REJECT窄正证保留；HIDE/WITHDRAW及来源撤权后动作验收单独保留，不解除生成门。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "PER-007-S6-01",
+            "type": "E5/HOLD",
+            "problem": "B3 §11.7.11.3/.6明确ACCEPT/REJECT/HIDE/WITHDRAW与事件回执，已证前两项不覆盖后两项、来源失效后确认与角色；缺完整证据，不推断路由未实现。",
+            "responsibility": "G6-03用户候选决定/回执，G2授权与源资格",
+            "acceptance": "整改后按明确四动作及合法/失效精确引用验收，未确认绝不进正式图；不激活Agent生成。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 127,
+        "capability_id": "PER-009",
+        "name": "恢复EXP体验",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-009 恢复EXP体验 | B3 §11.7.11.4要求源模块正式Checkpoint；当前`/api/explore/sessions/[id]`及return只提供Owner会话元数据/origin_snapshot，Batch-17 E1/E2生产拒绝创建及恢复EXP来源Resume（409 SOURCE_NOT_READY / BLOCKED）。 | origin_snapshot只是导航上下文，不是正式CheckpointRef；EXP Focus/Trail/Branch及完整Session/Checkpoint持久化、资格/权利复核仍未满足。**B线受控HOLD，源模块/专业合同前置未闭合；不是Personal Resume通用路由缺失。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03",
+            "X-03"
+          ],
+          "context": [
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR3.a",
+          "RC-REVIEW-27.b"
+        ],
+        "adjudication_handoff": "EXP源Checkpoint/资格未接，正确SOURCE_NOT_READY；不重复Personal路由，错误ACTIVE可恢复呈现另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 128,
+        "capability_id": "PER-012",
+        "name": "我的旅程",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-012 我的旅程 | B3 §11.7.11.3/§11.7.11.5；当前Live Journey API/Repository支持用户创建DRAFT、读取、节点/边/阶段关联；Batch-11生产UI创建旅程、添加确认节点、连接边、阶段关联、刷新回读；匿名401、异主404、Owner覆盖403、幂等和CAS冲突均通过。 | 原策略表“Live旅程服务、API、数据模型未接入”已被Batch-11覆盖。**用户主导的个人旅程基本对象及图结构在已测范围内通过。** 但Agent候选生成仍关闭，候选节点生产API缺失；不得把人工QA夹具候选说成Agent生成。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR2.a",
+          "WP-G6-05-S6-SUP-01",
+          "WP-G6-05-S6-SUP-02",
+          "WP-G6-05-S6-SUP-03"
+        ],
+        "adjudication_handoff": "已证本人旅程图；候选生成仍HOLD，unknown回执、孤立事件、未解决问题交互、Checkpoint验证具体记录。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 129,
+        "capability_id": "PER-013",
+        "name": "旅程阶段与Checkpoint",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-013 旅程阶段与Checkpoint | B3 §11.7.11.3—.5；Batch-11真实创建/关联阶段与节点并刷新回读；Batch-17对Journey Resume只保存`journey_id/journey_revision`，恢复前重核来源Revision。 | 个人旅程内部阶段/Checkpoint引用已有真实实现和生产证据；但源EXP/Studio的Checkpoint仍各由源模块拥有，不能将Explore origin_snapshot或Studio通用Task状态转换为Personal Checkpoint。**旅程自身阶段与引用在已测范围内通过；跨源Checkpoint仍受PER-009/011限制。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR2.a",
+          "P-03-FR3.a"
+        ],
+        "adjudication_handoff": "旅程内部阶段与节点已有，外源Checkpoint不能只用导航快照/Task状态替代；保留精确来源检查。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 130,
+        "capability_id": "PER-014",
+        "name": "旅程分叉",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-014 旅程分叉 | B3 §11.7.11.5；Batch-11生产真实创建分支、在分支新增节点、切换分支，并证明原主干节点和分支节点分别保留。 | 原策略表“分叉FE/BE/DATA均未实现”已过时。**分支创建/切换的核心生产路径通过。** 仍须遵守用户主导与明确切换，不允许Agent自动改写主分支。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR2.c",
+          "WP-G6-05-S6-SUP-01"
+        ],
+        "adjudication_handoff": "分支创建切换正证不覆盖from精确Checkpoint缺失，保留幂等差额。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 131,
+        "capability_id": "PER-015",
+        "name": "旅程暂停与恢复",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-015 旅程暂停与恢复 | B3 §11.7.11.5；Batch-11生产验证PAUSE刷新持久化、RESUME/REOPEN事件和状态历史；Batch-17验证Journey来源Resume READY、版本推进后BLOCKED SOURCE_REVISION_INVALID。 | 原策略表“Live旅程状态机未接入”已过时。**暂停/恢复适用状态转移已取得生产证据。** 不等于源EXP/Studio任务自动恢复，也不授权Agent代用户暂停/恢复。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR3.a",
+          "WP-G6-05-S6-SUP-02"
+        ],
+        "adjudication_handoff": "暂停/恢复及Journey版本变更阻断正证，源任务不自动恢复；事件对账和错误ACTIVE另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 132,
+        "capability_id": "PER-016",
+        "name": "旅程归档",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-016 旅程归档 | B3 §11.7.11.5；Batch-11生产验证ARCHIVE后页面隐藏/刷新保持、归档旅程不能直接RESUME（409 JOURNEY_INVALID_TRANSITION），只有显式REOPEN才恢复IN_PROGRESS并保留节点/边/阶段/分支历史。 | 原策略表“归档FE/BE/DATA均未实现”已过时。**归档/显式重开在已测范围内通过。** 归档只改变PersonalJourney，不删除或改写源EXP/Studio对象。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "P-03-FR2.b"
+        ],
+        "adjudication_handoff": "归档/重开状态正证不覆盖归档后普通编辑仍可行，须按明确状态机禁止，且不删除源对象。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 133,
+        "capability_id": "PER-022",
+        "name": "个人数据导出",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-022-20261226.json",
+        "source_blob_sha": "bd29b4d0de826615007a93b7427d1dbd2186d535",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_DESIGN_GAP_CLOSED_AND_EXPORT_IMPLEMENTED_PRODUCTION_POSITIVE_HOLD",
+          "root_cause_type": "D_HISTORICAL_CORRECTED; E_IMPLEMENTED_PROD_POSITIVE_NOT_VERIFIED",
+          "D_E": {
+            "design": "B3 V1.73 §11.7.13 PD-02已Owner接受，ZIP、7天、排除/Manifest、私有下载、撤销/清理、审计完备；WP-G6-06主责明确且无独立40 Mapping。旧设计待决已失效；无直接边不等于设计缺失。",
+            "engineering": [
+              "LiveExportManager L1614—1871及exports/preview/route已有范围、生成、下载凭据、撤销；2026-12-22隔离17/17含ZIP、凭据、撤销、过期清理，生产只读15/15；P03六表纳入隔离8/8、Batch12 copies纳入预览但生产0合法copy。研究/会话等不可用类别需保持诚实排除，生产正向下载、撤销、到期及浏览器逐动作未证。"
+            ],
+            "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-06",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "P-02",
+              "P-03",
+              "AUTH-02"
+            ]
+          },
+          "production": {
+            "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "P-02",
+            "P-03",
+            "AUTH-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR5.a",
+          "P-03-FR5.c",
+          "P-03-FR5.d",
+          "WP-G6-06-S6-IND-02",
+          "WP-G6-06-S6-IND-05"
+        ],
+        "adjudication_handoff": "PD02权利、ZIP、7日已接受；孤儿范围、调度清理、未知回执和真实授权下载待整改，不再请Owner接受。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 134,
+        "capability_id": "PER-025",
+        "name": "跨面体验恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-025-20261226.json",
+        "source_blob_sha": "cb43d18b04b2d87780192d7ce1c3d808b668a0e4",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATED_RESUME_NARROW_VERIFIED",
+          "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED",
+          "D_E": {
+            "design": "G6整体报告§2明确PER025分类7，纳入分母但不产生新任务或Mapping；WP-G6-04承接其他已明确来源适配，不自动转给PER025。",
+            "engineering": [
+              "当前Registry启用JOURNEY/WATCH，EXP/STUDIO SOURCE_NOT_READY；Batch17真实WATCH Resume等窄路径既有证据，不能替代综合跨面体验；撤回C-06/P-03推定直接边、保留来源依赖和分类7 HOLD。"
+            ],
+            "disposition": "Prior HOLD/DEFER retained; scoped historical defects corrected, no new implementation."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "C-06",
+              "P-03",
+              "X-02",
+              "W-02",
+              "S-01"
+            ]
+          },
+          "production": {
+            "history": "Batch11/12, 2026-12-22 isolated and production read-only evidence per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "C-06",
+            "P-03",
+            "X-02",
+            "W-02",
+            "S-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR3.a",
+          "RC-REVIEW-27.a"
+        ],
+        "adjudication_handoff": "第7类综合跨面恢复，不派独立任务；下属合法来源适配不代替。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 135,
+        "capability_id": "PER-001",
+        "name": "个人空间入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-001-20261226.json",
+        "source_blob_sha": "117454235dcff495208cd52395ff60f5c0cd209a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "ENTRY_LIVE_VERIFIED_WITH_RETURN_ROUTE_GAP",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.1/2，P-01；WP-G6-01正式分母，WP-G6-02协作概览；不是授权激活。",
+            "engineering": [
+              "PersonalPage服务端确认会话后进入Workbench，Batch10真登录唯一Host/导航、五区25/25；入口成立。P01-F02 return_anchor region=journey未被页面消费属后续精确返回子责任，不把入口PASS扩张为跨面恢复。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-01",
+            "direct_formal40_mapping_ids": [
+              "P-01"
+            ],
+            "context_dependency_ids": [
+              "AUTH-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-01"
+          ],
+          "context": [
+            "AUTH-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-01-FR1",
+          "RC-REVIEW-27.b"
+        ],
+        "adjudication_handoff": "入口五区正证、精确region/journey返回未消费另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 136,
+        "capability_id": "PER-002",
+        "name": "个人空间访问门",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-002-20261226.json",
+        "source_blob_sha": "b32d5965ae5a70b88cf8d997a5a79ccd0a9d46af",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "ACCESS_GATE_AND_DEFAULT_DENY_VERIFIED_CONSUMER_AUTHORIZATION_HOLD",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.2/3/6/7，SECURITY §12，P-02直接；WP-G6-01。",
+            "engineering": [
+              "page匿名转登录、principal API和受控Repo身份；Batch10匿名401、ACTIVE 200、Owner override403；approve503与0记录为拒绝而非生产授权通过。P02-F03—05精确grantee/scope消费、requested_expires_at未持久化、到期事件调用缺失仍保留，不能以访问门掩盖。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-01",
+            "direct_formal40_mapping_ids": [
+              "P-02"
+            ],
+            "context_dependency_ids": [
+              "AUTH-01",
+              "AUTH-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-02"
+          ],
+          "context": [
+            "AUTH-01",
+            "AUTH-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-02-FR1",
+          "RC-REVIEW-29.a",
+          "RC-REVIEW-29.b",
+          "RC-REVIEW-29.c",
+          "P-02-FR4.a",
+          "P-02-FR4.b"
+        ],
+        "adjudication_handoff": "访问门本人隔离正证、Grant缺失拒绝正确，具名授权/作用域/到期/激活与后续消费未证。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 137,
+        "capability_id": "PER-003",
+        "name": "个人概览",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-003-20261226.json",
+        "source_blob_sha": "806c50ab81be19929a18532b78fadfa92198a4be",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_TAGS_AND_LIVE_PROJECTION_FIXED_OVERVIEW_DESIGN_DRIFT",
+          "root_cause_type": "D_E_PRESENTATION_CONTRACT_DRIFT; HISTORICAL_TAGS_FIXED",
+          "D_E": {
+            "design": "B3 §11.7.1/2及R4六块概览，P-01直接，WP-G6-02。标签应可见但不能推断兴趣。",
+            "engineering": [
+              "Workbench L585—800真实投影、tags L786—792，Batch10 overview/tags实证；历史tags未渲染已修。P01-F03批准六块与当前Live九卡、旧E2E期待七不一致，无更新设计或正向布局验收；不强行把新增卡视为正式设计修订，保留D/E定点校准。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-02",
+            "direct_formal40_mapping_ids": [
+              "P-01"
+            ],
+            "context_dependency_ids": [
+              "P-03",
+              "P-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-01"
+          ],
+          "context": [
+            "P-03",
+            "P-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-01-FR2",
+          "WP-G6-02-S6-SUP-02"
+        ],
+        "adjudication_handoff": "R4六块、Live九卡、旧E2E七不一致，先核设计是否正式变更；标签渲染已修，已读语义模型候选另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 138,
+        "capability_id": "PER-017",
+        "name": "个人札记列表",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-017-20261226.json",
+        "source_blob_sha": "83d03035acfb8b99b3b1c1a8c52c7862906745d5",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "LIVE_NOTE_LIST_AND_TARGET_METADATA_VERIFIED",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.4.5、§11.7.7，P-03直接，WP-G6-02；不等价多对象关联或依据读取。",
+            "engineering": [
+              "GET action-notes事务Owner隔离，Workbench L1159—1167展示正文摘要/targetSource，区分空态与失败；Batch10真实GET六条、target投影正向，历史生产列表与本人增改删回执；不主张所有来源内容可读。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-02",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "W-05"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "W-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G6-02-S6-IND-02",
+          "WP-G6-02-S6-IND-06",
+          "WP-G6-02-S6-IND-07"
+        ],
+        "adjudication_handoff": "札记列表已有且可展开，完整分页尚欠证；targetSource是元数据非来源内容权利。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 139,
+        "capability_id": "PER-021",
+        "name": "个人资料与控制",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-021-20261226.json",
+        "source_blob_sha": "ca82141f78c2dcd380caf20e5f3c10830a4e209c",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "ACCOUNT_CONTROL_PRESENT_PROFILE_SERVICE_UNCONNECTED",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.1/2/12、PD-03已接受，WP-G6-02正式责任、P-01。",
+            "engineering": [
+              "Workbench L2292—2294明确Account身份非独立Profile，Batch10证实状态/分层/控制/偏好显示；2026-12-22偏好保存/恢复真生产HTTP和浏览器已证，独立PersonalProfile可编辑服务未接，不能把认证字段当用户档案；账户注销另属身份服务。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-02",
+            "direct_formal40_mapping_ids": [
+              "P-01"
+            ],
+            "context_dependency_ids": [
+              "P-02",
+              "P-03"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-01"
+          ],
+          "context": [
+            "P-02",
+            "P-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-01-FR3.a",
+          "WP-G6-02-S6-IND-05"
+        ],
+        "adjudication_handoff": "Account非独立Profile；PD03偏好已持久，实际消费者接线与Profile服务不同，账户注销独立。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 140,
+        "capability_id": "PER-023",
+        "name": "个人数据删除/关系清理",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-023-20261226.json",
+        "source_blob_sha": "ca8402b42bf9f9357e5d501a68c56a2919b5fd88",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_DESIGN_GAP_CLOSED_DATA_DELETION_IMPLEMENTED_PROD_POSITIVE_HOLD",
+          "root_cause_type": "D_HISTORICAL_CORRECTED; E_PRODUCTION_POSITIVE_NOT_VERIFIED",
+          "D_E": {
+            "design": "B3 V1.73 §11.7.13 PD-08 Owner已接受，法律保留/技术清理期限属于专业核验；WP-G6-06直接责任，P-03对象清理，P-02/AUTH-02依赖。",
+            "engineering": [
+              "deletions route/preview、Workbench L2090—2192范围及partial回执，隔离17/17、P03六表隔离8/8、Batch12 copies隔离15/15；真生产仅预览及边界，不做真实删除。账户注销未实现，备份周期和最终硬清除未证；旧等待Owner接受不得重提。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-06",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "P-02",
+              "AUTH-02"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "P-02",
+            "AUTH-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR5.b",
+          "P-03-FR5.c",
+          "P-03-FR5.d",
+          "WP-G6-06-S6-IND-04"
+        ],
+        "adjudication_handoff": "PD08权利已接受，预览/删除API已有；Copy/六表、受控回执、法律/备份技术期限、账户注销分责。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "PER-023-S6-01",
+            "type": "D3/HOLD",
+            "problem": "B3 §11.7.13二.6明确备份窗口、延迟硬删除、不可逆条件、LegalHold/Retention、恢复、审计期限和账户注销专业技术参数尚待明确与验证。不能把用户删除权重新标Owner待决，或未经授权删除真实数据。",
+            "responsibility": "Security/Persistence/DB专业设计及G6-06工程消费；账户注销身份服务",
+            "acceptance": "明确适用参数与清理/保留状态、Receipt及复核路径；产品新权利选择才单独Owner裁决。后续真实执行需授权。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 141,
+        "capability_id": "PER-024",
+        "name": "个人隐私边界",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-024-20261226.json",
+        "source_blob_sha": "511ef9033a8013c9a486909907de238ba6dc315a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PRIVACY_TRANSPARENCY_AND_FAIL_CLOSED_VERIFIED_ACTIVE_GRANT_HOLD",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.3/8/13、SECURITY §12；WP-G6-01，P-02授权/AUTH-02安全双切片。",
+            "engineering": [
+              "Workbench L2377—2415隐私面板与ACCOUNT_CLOSURE_NOT_IMPLEMENTED，Batch10 privacy/gate、0 Grant与拒绝、Owner override403；未证明生产活跃Grant消费/撤权、精确grantee/scope/到期事件；参P02-F03—05。移交真实安全证据，默认DENY正确，不解除HOLD。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-01",
+            "direct_formal40_mapping_ids": [
+              "P-02",
+              "AUTH-02"
+            ],
+            "context_dependency_ids": [
+              "P-03"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-02",
+            "AUTH-02"
+          ],
+          "context": [
+            "P-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-02-FR1",
+          "RC-REVIEW-29.a",
+          "RC-REVIEW-29.b",
+          "RC-REVIEW-29.c",
+          "P-02-FR4.a",
+          "P-02-FR4.b"
+        ],
+        "adjudication_handoff": "隐私透明/默认拒绝已证；真实Grant消费撤回及精确scope、到账期限仍保留。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 142,
+        "capability_id": "PER-008",
+        "name": "继续体验总览",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-008 继续体验总览 | B3-CL-ACC-001、§11.7.11.3—.4；Live P-03面板已读取真实ResumeItem，提供JOURNEY/WATCH来源筛选、状态与恢复动作；Batch-17生产UI真实创建/读取WATCH Resume与JOURNEY Resume，并点击恢复。 | 原策略表“Personal Resume入口未接通”已被后续Batch-17覆盖。当前JOURNEY/WATCH适配器已启用；EXP/STUDIO明确显示SOURCE_NOT_READY，不能混成统一Resume全来源通过。**部分通过：总览与两个来源适配器已证，EXP/STUDIO仍HOLD。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "W-02",
+            "W-05",
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR3.a",
+          "RC-REVIEW-27.a",
+          "RC-REVIEW-27.b"
+        ],
+        "adjudication_handoff": "总览及JOURNEY/WATCH正证；来源未READY四ACTIVE错呈现与目标真实恢复另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 143,
+        "capability_id": "PER-010",
+        "name": "恢复WATCH体验",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-010 恢复WATCH体验 | B3 §11.7.11.4；Resume API调用正式WATCH来源验证器；Batch-17生产正向创建精确WorkRevision/WatchSession版本引用、恢复READY；错版409、异主404、来源display权利收紧后404并持久置SOURCE_INVALID、权利恢复后旧索引不复活、新版本需新建绑定、ENDED来源拒绝恢复；无playhead/章节正文复制。 | 原策略表“WATCH Resume未接通”已被Batch-17直接生产证据更新。**WATCH来源Resume在已测范围内通过。** 不等于WATCH作品页C-05“稍后继续”按钮已开放；后者仍是WAT-015独立能力。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "W-02",
+            "C-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-27.a",
+          "RC-SHARED-08",
+          "P-03-FR3.a"
+        ],
+        "adjudication_handoff": "Personal WATCH Resume联结/重验及撤权窄正证；真实点回同章未证，WATCH显式稍后继续仍DEFER。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 144,
+        "capability_id": "PER-011",
+        "name": "恢复Studio相关体验",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.13",
+        "original": {
+          "source_row": "| PER-011 恢复Studio相关体验 | B3 §11.7.11.4；Studio Task/Project/Revision底座存在，但Batch-17 E1/E2生产创建与恢复均返回SOURCE_NOT_READY；通用Studio Task恢复Route仍Owner-only，不被Personal Resume适配器调用。 | Studio正式Checkpoint/TaskReceipt、ProjectMembership/Grant与目标端精确Revision/权利重验尚未形成可供Personal适配的源合同。**B线受控HOLD；不能把Studio通用resume API或项目列表当成个人可恢复Checkpoint。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "S-01",
+            "S-02",
+            "S-03",
+            "C-06"
+          ]
+        },
+        "existing_coverage_refs": [
+          "P-03-FR3.a",
+          "RC-REVIEW-27.b"
+        ],
+        "adjudication_handoff": "Studio源正式Checkpoint/TaskReceipt及Membership、合法目标重验未具备，不归咎通用Personal API。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 145,
+        "capability_id": "PER-018",
+        "name": "新建与编辑札记",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-018-20261226.json",
+        "source_blob_sha": "b8322293060f9870b30478df920ccc30a7e2fb74",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "HISTORICAL_NOTE_EDITOR_GAP_CORRECTED_HTTP_POSITIVE_BROWSER_LIMIT",
+          "root_cause_type": "E_HISTORICAL_CORRECTED_OR_PARTIAL; REMAINING_EVIDENCE_LIMIT",
+          "D_E": {
+            "design": "B3 §11.7.4.5/7，P-03直接、WP-G6-02，W-05仅来源协作且C05保留。",
+            "engineering": [
+              "POST/PATCH/DELETE action-notes、PersonalObjectsRepo事务和CAS，Workbench L1030/1159编辑读取。progress 2026-12-22生产提交90f01ea8回执：标题null、陈旧409、peer PATCH/DELETE404、本人软删除后列表消失、重复404；Batch10空正文422、真实六条读取。未独立重跑浏览器逐编辑动作，不能据此允许WATCH C05跨面写。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "WP-G6-02",
+            "direct_formal40_mapping_ids": [
+              "P-03"
+            ],
+            "context_dependency_ids": [
+              "W-05"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "P-03"
+          ],
+          "context": [
+            "W-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G6-02-S6-IND-03",
+          "WP-G6-02-S6-SUP-01",
+          "RC-SHARED-08"
+        ],
+        "adjudication_handoff": "已有CRUD/CAS、删除与标题null正证；无变化PATCH增版具体E，完整认证浏览器验收及WATCH跨面禁用另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 146,
+        "capability_id": "PER-019",
+        "name": "札记关联",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-019-20261226.json",
+        "source_blob_sha": "b350407a46e9a0b131268b4fdf867f5d9d17e813",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CLASS7_DIRECT_SCOPE_UNVERIFIED_TARGET_REF_METADATA_ONLY",
+          "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED",
+          "D_E": {
+            "design": "WP-G6-02含分类7核证行但明确不准入任务，G6整体§2不产生Mapping；P-03/S-03/X-01为上下文，不将语义边赋为直接责任。",
+            "engineering": [
+              "现有单target_ref、Batch10精确targetSource*显示已证；多对象关联、关系生命周期、撤权未构成能力级合同/生产正向，不创建新表或任务，撤回P03推定直接边。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "P-03",
+              "S-03",
+              "X-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "P-03",
+            "S-03",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G6-02-S6-IND-06"
+        ],
+        "adjudication_handoff": "单target_ref元数据正证，第7类多对象关联合同未定，不能强派任务。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 147,
+        "capability_id": "PER-020",
+        "name": "札记依据查看",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-PER-020-20261226.json",
+        "source_blob_sha": "83276393b402b6eec36398f7a719e30c29134780",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CLASS7_DIRECT_SCOPE_UNVERIFIED_SOURCE_ACCESS_NOT_CONNECTED",
+          "root_cause_type": "D_E_CAPABILITY_LEVEL_SCOPE_UNVERIFIED",
+          "D_E": {
+            "design": "WP-G6-02含分类7核证行但不准入；G6§2第7类不产生Mapping；P-03/S-03/X-01只作上下文。",
+            "engineering": [
+              "Workbench L1166—1167只显示target_ref与修订及不代表读取授权说明；Batch10 notes_target_shape不等于来源证据内容访问。无独立来源资格端到端正向，不将引用当权限，撤回P03推定直接边。"
+            ],
+            "disposition": "Keep existing HOLD/DEFER; no product changes."
+          },
+          "wp_mapping": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "P-03",
+              "S-03",
+              "X-01"
+            ]
+          },
+          "production": {
+            "history": "Existing Batch10/12 and 2026-12-22 production/isolated records scoped per item; no new browser/SQL/test/write."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "P-03",
+            "S-03",
+            "X-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G6-02-S6-IND-07"
+        ],
+        "adjudication_handoff": "第7类札记依据内容未证，显示引用非读权，不强派。",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第148项STD-003（GL/HOM/EXP/DLG/KNO/WAT/PER 147/308已反查）；核剩余161能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
