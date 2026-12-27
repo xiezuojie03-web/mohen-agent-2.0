@@ -287,6 +287,25 @@ PersonalDataGrant是个人数据读取/处理授权对象，唯一授权Owner为
 - **最小Consent和审计：** consent_basis应指向本人已确认范围摘要/确认时间/版本/请求幂等键/Account-Principal绑定的证据；不能信任任意客户端字符串。确认摘要变化要求重新确认；受托方不能批准自身；状态变更、消费记录真实actor、授权版本、精确ref及用途动作、结果/时间、策略/撤权原因，不保存被读正文。查询只本人/依法获准审计投影，隔离不同Principal，失败与空态区分。缓存身份=Principal+grantee+GrantID/version+policy+purpose+action+source@revision，并实施到期/撤权立即拒绝；清理后台延迟不能续权。
 - **正反验收：** 同一真实授权的精确资源、受托方、用途/动作合法读取；错grantee、错category、错source type、错Revision、空scope、正文false、未批准policy、另一账户、未登录、时钟到期、撤回与旧缓存/异步竞态、过期限及直接SQL绕过均拒绝；审批/拒绝/暂停/恢复/撤回/到期审计可回读同一Grant；请求期限与真实有效期分离、同键重试/异摘要冲突，错误不写允许事件。隔离既有8/8和生产只读15/15证据保留，但不足以通过上述全路径，503激活仍HOLD。
 
+
+### 12.2.2 删除、最小保留、备份与同意安全（A18-W4b）
+
+沿Owner PD02/08及已有`personal.data_hold_flags`、导出/删除请求回执，确定生命周期参数合同，不凭本规范制定法律期限：
+
+|类别|默认动作和必要参数|真实确认者与缺失策略|
+|---|---|---|
+|已撤销/到期ZIP临时副本|Owner已决默认7天（较短授权更优先）；expires_at、revoked_at、purge_due_at=最早失效时点；每次读取禁用，清理失败即时阻断并重试、实际purged_at及Receipt|Personal服务执行，Data/DB负责后台清理证据；无已证后台不能宣称按期清除|
+|本人普通私有内容/关系/Copy/会话与派生缓存|明确删除时即时阻断；policy版本化字段soft_deleted_at、restore_until?、purge_due_at（策略允许且有依据）；明确不可逆清除且无hold时主库受控清理，不强制等待恢复期|域Owner/Privacy/DB有实际policy才能提供restore/最长保留时限；未批准期限不自动延长期或恢复，保留隔离并报告PENDING_POLICY|
+|活跃合法源证据、正式出版、他人/共享项目|Personal Reference解除不动源；独立域权利、保留和撤回处理，无默认期限/自动级联|源域Owner+适用独立Reviewer/治理；不核准不得破坏真源|
+|操作审计/必要法定保留|仅最小不可逆action证据；policy明确purpose、basis_ref、data_class、必要字段、retention_start event、review_due_at、purge_due_at或具体持续合法持有复核；正文默认不保留|授权治理/安全负责具名依据，未证不得宣称法定必须永久保存|
+|数据库备份/PITR、对象存储快照、外部合法备份|按数据类别/环境/实际backup id与创建时间、approved_retention_duration、expires_at及verification_method；推荐技术候选正常业务滚动30日，仅作为容量/恢复权衡待DB/Security和适用政策确认，非法律期限；若更严格要求取较短合法时限，独立有效hold仅隔离必要副本|真实备份目录/平台保留期限先核，未批准/未可证则WAITING_BACKUP_POLICY/CYCLE，不能承诺30日已生效或即时清除|
+
+每一生效RetentionPolicyRef记录精确类别、范围、依据、审批人/授权、version、effective_at、expires_at或review_at，以及soft/backup/audit具体数值和清理/验收责任。未知、过期或相冲突政策→隔离受影响数据并交隐私/DB治理复核；不以“不清楚”公开内容或无限期宣称已合法保留。定时清理只针对明确策略下可删类别，记录扫描水位、target version、idempotency、due/actual time、错误、重试及未清范围。
+
+LegalHold/RetentionHold仍只由独立有权治理人员创建、调整/解除（本人可查看最小合法摘要/复核入口，Runtime无写权限）；持有增加或关联hold_id、principal/精确数据scope（已有ALL/SAVES/COLLECTIONS/ACTION_NOTES/TAGS/PREFERENCES/EXPORTS/EXPERIENCE，扩展Copy/Conversation/Account等须按源域权利和可验证scope）、policy/basis、authority_ref、actual actor、placed_at、review_due_at、expires_at?（法律持续要求不得自动删）、release_ref、released_by/at、row version。ACTIVE→REVIEW_DUE（仍阻断）/RELEASED（明确有效权责及依据）；未知到期不自动解禁；新请求、retry、源清除前同事务重核。保留绝不等于允许访问：独立合法授权最小且审计，不可用于新Agent推断/发布/下载；ALL hold原整单BLOCKED且不执行副作用的删除正证保留。用户主动独立撤Grant仍可按Grant合同。恢复至隔离环境先按现行删除/撤权最小tombstone/版本、实际hold与policy逐对象重放阻断并验证，严禁恢复旧凭据、旧ACL或本人已撤权/已删除数据进入在线环境；备份真实过期/销毁需盘点实际副本及回执，未知和第三方无法确认列为留存风险，不标已清。账户关闭遵Personal V1.2 §9.3与身份状态/真实Session撤销，不替代源业务审查。
+
+L7/L8的贡献同意与PersonalDataGrant、用户偏好、L6浏览交互独立。真实本人在可信Session确认精确Contribution/Revision、具体用途/可见范围/接收方、允许操作、来源/媒资权利、决定版本、署名策略与撤回条件；第三方资料另有真实适用权利/同意依据。匿名显示不表示去标识化完成，原身份隔离最小保留。拒绝/撤回/政策失效后禁止新的读取、外传、发布或D00准入，按原P08阻断受影响实际消费者并核查合法留存，原审计最小保留。Agent/Owner声明、操作记录或点赞不替代本人真实授权；无权者不得替用户同意，真实策略/外部使用未准入不开放。
+
 ### 12.3 治理权限与产品等级隔离
 
 ProductLevel只表达平台账户级产品能力上限，不授予ProjectMembership/ProjectRole、ManagementRole/GovernanceGrant、ReviewerCredential或GateCredential，也不能代替AccountStatus、对象Owner或服务端授权。四类身份/资格的模型、申请审批、生命周期、Issuer及责任边界统一见本合同§14.1—§14.4。任何前端入口、ProductLevel展示值、岗位名称、Agent建议或队列状态均不能代替服务端授权。

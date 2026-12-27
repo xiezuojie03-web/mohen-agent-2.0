@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.80**
+- 内容版本：**V1.81**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -48,6 +48,8 @@
 - **V1.79（2026-12-27，A18-W3b）**：§11.6.14纠偏所有HOLD转Owner历史投影，Admin V1.7四队列具体分流、对象/权利/影响、正式出版/预约/设置范围，API/Persistence/SECURITY同步。仍不授予真实预约/配置/发布或执行权限。
 
 - **V1.80（2026-12-27，A18-W4a）**：§11.8.9 WATCH策展稳定键、确认投影、独立章节/片段、精确公开依据与媒资上下文；现有Session/消费守卫不回退，C-05/D-01/D-02保持现行门。
+
+- **V1.81（2026-12-27，A18-W4b）**：§11.7.13.1个人权利/保留与账户生命周期，L7/L8真实同意及D00准入（不直接写知识）；实际保留策略、真实授权与独立工程仍HOLD。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -3113,6 +3115,10 @@ WATCH只消费当前合法发布的精确WorkRevision；Gallery与沉浸消费�
 - 导出是生成用户可取回的数据副本；删除是处理用户数据及其个人关系。导出成功不代表删除，删除/撤权也不代表源业务资产所有权转移。
 - PersonalDataGrant仅按SECURITY_ACCESS_CONTRACT §12.2控制Agent/Provider对个人数据的授权读取/处理，不替代用户本人导出/删除权利，也不替代源Project访问权。Grant的唯一语义Owner仍为SECURITY_ACCESS_CONTRACT。
 - 不新增第二套个人数据权利平台、Preference Store、Mapping、API、表、列、Migration或Storage Bucket；如专业核验确实证明现有服务不能承载，先形成最小差异依据并按既有授权治理。
+
+###### 11.7.13.1 A18 Personal生命周期与L7/L8补充（V1.81）
+
+现行Personal技术V1.2 §9、SECURITY §12.2.2、API §17及Persistence §6.5.7给出精确预览、版本/确认、存储级效果、保留/备份清理/恢复拦截和账户注销独立身份流程。保留现有导出/删除迁移、隔离17/17与线上只读15/15，历史“未实现”仅对应形成时点；当前会话、Copy真实源不得因预览旧文字误称不存在。Owner PD02/08已决：7天默认、ZIP及删除权不重新问；真实保留policy及清理证据未证，正常业务备份30日仅技术候选，不代批准；具体生产删除/账号关闭未执行。L7/L8按L5_L8_CONSUMPTION_FEEDBACK_CONTRACT §6、KALC原consented_feedback及W1权限、W2b1 P08闭包承接；主动提交和真实同意/Reviewer、署名或匿名、撤回与目标D00重新核权，禁止L6自动贡献、直接D01或知识写入。无正式直接Mapping的KNO008/009按A17原责任W6落接点，不扩大M5-01。现行C05及未准入的公共贡献动作保持HOLD/DEFER。
 
 ##### 11.7.14 XWK-007｜Studio→Personal Reference / Copy / Private Collection连接合同##### 11.7.14 XWK-007｜Studio→Personal Reference / Copy / Private Collection连接合同
 
