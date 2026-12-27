@@ -10,6 +10,16 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 
 **整卡准出**　一次建唯一Host、输入确认、意图、订阅、历史、恢复、反馈和适配合同。核桌面与窄屏、搜索与通知、断线、撤权。10供偏好，05/09/10/13/14/16各接本面合法对象与动作，20合验C-06。 缺业务对象只挂对应接线。公共机制可分项验，六面未通不得报全局通过。GL-013依原准入限制核验，不改变注册模式。禁止凭焦点代授权或硬编码项目。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G4-04](#wp-g4-04-scope) · 伙伴 | 从当前焦点确认一次任务，断线重连按同一回执恢复。换会话或撤权不得串读摘要。只交 Host 合同，各业务卡接线。 | [现行边界及逐项验法](#wp-g4-04-delta) |
+| [WP-G4-05](#wp-g4-05-scope) · 导航 | 切工作面与岗位后核唯一入口及焦点恢复，窄屏、200% 和键盘路径留实测。隐藏菜单不能代替服务端拒绝。 | [现行边界及逐项验法](#wp-g4-05-delta) |
+| [WP-G4-06](#wp-g4-06-scope) · 搜索通知 | API-031 按资格分页，下一页不得重复或泄露失效项。API-021 核合法 slug、缺文404和超长ID 400，联查调用者空态。 | [现行边界及逐项验法](#wp-g4-06-delta) |
+
 ## WP-G4-05 · REV-G4-05-01 至 06
 
 **A18现行增量**：同卡末节 “A18 WP-G4-05 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -96,11 +106,16 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g4-04-delta"></a>
+
 ### A18 WP-G4-04 定点工程依据
 
 **现行主核：25项。** GL-003 GL-017 KNO-007 MOH-001 MOH-003 MOH-004 MOH-007 MOH-002 MOH-006 MOH-008 MOH-009 MOH-010 MOH-011 MOH-012 MOH-013 MOH-014 MOH-015 MOH-017 MOH-019 MOH-016 MOH-018 MOH-020 AST-013 XWK-012 XWK-019 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W3a AGENT §9、EXPERIENCE §11、API §14：独立会话/摘要/信号/建议及真实Host/Envelope/L6，P1-02/E04已有授权仅在正式本地启动时生效；唯一Host与Studio真实窄链不重做，五面无合法Project拒绝正确。
+
+<details>
+<summary>展开 WP-G4-04 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接63条；不是63个新工程任务）**：
 
@@ -178,14 +193,14 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 - MH-A12-D3-002 D3_CONNECTION_SPECIFIC：G-05基础接口已定义，逐连接来源/目标、角色、权利、资格和特定失败/回执/返回实施映射存在具体缺口，按XWK直接分责；验收：八条连接各自具备字段级接口、资格/权限、失败/返回、审计和正反验收合同；源RC-SHARED-03.b/RC-REVIEW-13/RC-REVIEW-25/MOH-011-S6-01/C07-C08-S6-INDEX-01.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-007 GET /api/admin/navigation（P/E5）：常量NAV和fresh角色，非实际业务权限矩阵；G-03/A-01；八区四队列及权限；原动作 API-007→FA-051-01。
-- API-024 GET /api/public/policies（P/E5）：政策真实列表与available，普通政策非历史知识G5；G-03；公开政策及失败空态；原动作 API-024→FA-011-02。
-- API-033 GET /api/studio/conversations/:id（P/E5）：Studio conversation本人过滤，不证明全局会话历史；MOH-002/017，API064；原动作 API-033→FA-014-02。
-- API-036 GET /api/studio/research-tasks/:id/events（P/E5）：ownerOnly+token+uid events，消费者忽略错误另属Host；G-05/MOH-018；错误缓存和轨迹；原动作 API-036→FA-016-01。
-- API-039 GET /api/studio/research-tasks/:id/status（P/E5）：显式canAccess false operator，token+Receipts+nextAllowedActions；S-01/G-05/MOH-012，局部不外推；原动作 API-039→FA-029-01。
-- API-064 POST /api/studio/conversations（E2/D3）：可信session.uid已写Owner，静默过滤消息，未见明确限长/数量，200与API_TOOL API064 201目标差额；A17 E2已明确输入及状态（撤泛D候选）：API_TOOL K3-C2 API-033/064逐项明确title≤120、messages≤200、每条role白名单/长度≤10000、空标题/消息兼容、invalid 400、201回执；当前filter静默丢非法项、无限长/数量、200。Owner绑定已实现，不重建全局会话。特定明文201优先通用CSV状态，遵守兼容迁移；原动作 API-064→FA-014-01。
-- API-068 POST /api/studio/research-tasks/:id/messages（P/E5）：session签token追加消息并真实返回；不是全局多轮；S-01/MOH-002/010/015；原动作 API-068→FA-013-02/FA-015-01。
-- API-069 POST /api/studio/research-tasks/:id/resume（P/E5）：ownerOnly，HOLD才resume，额外预算须授权；局部已证；S-03/MOH-012/014；真实授权和恢复；原动作 API-069→FA-029-02。
+- API-007 GET /api/admin/navigation（P/E5）：常量NAV和fresh角色，非实际业务权限矩阵；G-03/A-01；八区四队列及权限；原动作 API-007→FA-051-01。 [查路由](../../../../apps/web/app/api/admin/navigation/route.ts)
+- API-024 GET /api/public/policies（P/E5）：政策真实列表与available，普通政策非历史知识G5；G-03；公开政策及失败空态；原动作 API-024→FA-011-02。 [查路由](../../../../apps/web/app/api/public/policies/route.ts)
+- API-033 GET /api/studio/conversations/:id（P/E5）：Studio conversation本人过滤，不证明全局会话历史；MOH-002/017，API064；原动作 API-033→FA-014-02。 [查路由](../../../../apps/web/app/api/studio/conversations/[id]/route.ts)
+- API-036 GET /api/studio/research-tasks/:id/events（P/E5）：ownerOnly+token+uid events，消费者忽略错误另属Host；G-05/MOH-018；错误缓存和轨迹；原动作 API-036→FA-016-01。 [查路由](../../../../apps/web/app/api/studio/research-tasks/[id]/events/route.ts)
+- API-039 GET /api/studio/research-tasks/:id/status（P/E5）：显式canAccess false operator，token+Receipts+nextAllowedActions；S-01/G-05/MOH-012，局部不外推；原动作 API-039→FA-029-01。 [查路由](../../../../apps/web/app/api/studio/research-tasks/[id]/status/route.ts)
+- API-064 POST /api/studio/conversations（E2/D3）：可信session.uid已写Owner，静默过滤消息，未见明确限长/数量，200与API_TOOL API064 201目标差额；A17 E2已明确输入及状态（撤泛D候选）：API_TOOL K3-C2 API-033/064逐项明确title≤120、messages≤200、每条role白名单/长度≤10000、空标题/消息兼容、invalid 400、201回执；当前filter静默丢非法项、无限长/数量、200。Owner绑定已实现，不重建全局会话。特定明文201优先通用CSV状态，遵守兼容迁移；原动作 API-064→FA-014-01。 [查路由](../../../../apps/web/app/api/studio/conversations/route.ts)
+- API-068 POST /api/studio/research-tasks/:id/messages（P/E5）：session签token追加消息并真实返回；不是全局多轮；S-01/MOH-002/010/015；原动作 API-068→FA-013-02/FA-015-01。 [查路由](../../../../apps/web/app/api/studio/research-tasks/[id]/messages/route.ts)
+- API-069 POST /api/studio/research-tasks/:id/resume（P/E5）：ownerOnly，HOLD才resume，额外预算须授权；局部已证；S-03/MOH-012/014；真实授权和恢复；原动作 API-069→FA-029-02。 [查路由](../../../../apps/web/app/api/studio/research-tasks/[id]/resume/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-011-02 查看权利与联系页面 [P/E5]：G-03，公开政策、权利/联系按现行入口；关联API-024。
@@ -202,13 +217,20 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 - FA-X-004 Studio消息的复制按钮 [SCOPE/E5]：G-04/MOH-002/PersonalDataGrant。
 - FA-X-005 Studio会话标题区双页图标 [SCOPE/D2_D3]：MOH-002/017，按R4/现行体验核。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G4-04 施工范围与验收](#wp-g4-04-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g4-05-delta"></a>
 
 ### A18 WP-G4-05 定点工程依据
 
 **现行主核：9项。** GL-001 GL-004 GL-013 GL-016 GL-018 GL-002 GL-010 GL-011 GL-012 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W1b真实身份/Level投影、W3a合法返回/Host共用、W5b 200%及焦点/真机/读屏，五档/现有导航正证不重做；Level实际治理由09、身份证据01，不把菜单当权责。
+
+<details>
+<summary>展开 WP-G4-05 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接16条；不是16个新工程任务）**：
 
@@ -246,7 +268,7 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 - MH-A15-E5-001 E5_REAL_ACCESSIBILITY：真实读屏、触屏、reduced-motion/键盘和视口各真实辅助技术环境证据缺；保留DOM局部正证不外推；验收：真实读屏、键盘、触屏、reduced-motion及多视口测试有设备/版本/步骤/结果和缺陷回归证据；源RC-REVIEW-14.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-021 GET /api/help/articles/:id（E2）：公共help ID/slug合法；不存在仍200 available:false，K3明确404；A17 E2：API_TOOL明确无文章404、超长ID400；当前GET返回200/available:false，无显式长度检查。公开help不需知识G5，既有slug/ID兼容，适配调用者；原动作 API-021→FA-011-01。
+- API-021 GET /api/help/articles/:id（E2）：公共help ID/slug合法；不存在仍200 available:false，K3明确404；A17 E2：API_TOOL明确无文章404、超长ID400；当前GET返回200/available:false，无显式长度检查。公开help不需知识G5，既有slug/ID兼容，适配调用者；原动作 API-021→FA-011-01。 [查路由](../../../../apps/web/app/api/help/articles/[id]/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-001-01 打开任一产品工作面 [P/E5]：G-01/G-03，合法访问、拒绝与焦点。
@@ -256,13 +278,20 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 - FA-024-02 进入/退出全屏预览 [SCOPE/E5]：G-06/R4，真实用户可及。
 - FA-X-022 EXP右画布全屏展开 [SCOPE/E5]：G-06/X-01。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G4-05 施工范围与验收](#wp-g4-05-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g4-06-delta"></a>
 
 ### A18 WP-G4-06 定点工程依据
 
 **现行主核：5项。** GL-006 GL-007 GL-008 GL-009 GL-005 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：现有G07搜索/通知合法过滤/paging及API031确切E，W3a通知与提示分离、W5b真实可访问；现有cursor/重试已具时继承，补确切正反/实际分页而不反复修旧反馈。
+
+<details>
+<summary>展开 WP-G4-06 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接9条；不是9个新工程任务）**：
 
@@ -279,11 +308,13 @@ STC-01负责唯一Host与适配，STC-03负责既有M5任务服务，STC-00保�
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：MOH-005-S6-02→WP-G6-02。
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-022 GET /api/notifications（CORRECTED/E5）：可信Session token、repository过滤、cursor/limit；旧无Owner过滤已失效；G-07；本人隔离与已读保留，真实cursor往返；原动作 API-022→FA-001-04。
-- API-031 GET /api/search（E3）：retrieveMaterials无qualification，失败关闭degraded，结果slice且无cursor；A17 E3：仅q、retrieveMaterials(terms,12)无合法qualification传参，work slice12，无cursor；API_TOOL §11.1 filters/cursor现有。逐合法公开Ref及资格、失败/空态/续页验证；原动作 API-031→FA-001-03。
+- API-022 GET /api/notifications（CORRECTED/E5）：可信Session token、repository过滤、cursor/limit；旧无Owner过滤已失效；G-07；本人隔离与已读保留，真实cursor往返；原动作 API-022→FA-001-04。 [查路由](../../../../apps/web/app/api/notifications/route.ts)
+- API-031 GET /api/search（E3）：retrieveMaterials无qualification，失败关闭degraded，结果slice且无cursor；A17 E3：仅q、retrieveMaterials(terms,12)无合法qualification传参，work slice12，无cursor；API_TOOL §11.1 filters/cursor现有。逐合法公开Ref及资格、失败/空态/续页验证；原动作 API-031→FA-001-03。 [查路由](../../../../apps/web/app/api/search/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-001-03 全站搜索历史作品与知识入口 [E3]：G-07/GL-005；权限/空态和cursor；关联API-031。
 - FA-001-04 查看通知 [CORRECTED/E5]：G-07/GL-006—009，真实cursor和撤权；关联API-022。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G4-06 施工范围与验收](#wp-g4-06-scope) · [统一准出](README.md#card-close)

@@ -10,6 +10,15 @@ STC-05 负责适配，STC-02/04 各守源端。18 供 EXP 来源，16 负责消�
 
 **整卡准出**　核WATCH与EXP双向交接，按C-05许可核收藏、札记、继续与个人入口，测重试、异主、错版、撤权和返回。 保留WAT-013及014/015/016/018原限制。未准入只核禁用与原因，禁止绕过个人服务或扩大延期。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G3-04](#wp-g3-04-scope) · 个人动作 | 按 C-05 当前许可核收藏、札记与继续入口；已准入动作重试不重复，异主拒绝。未接通项保留限制，复用个人服务。 | [现行边界及逐项验法](#wp-g3-04-delta) |
+| [WP-G3-05](#wp-g3-05-scope) · 双向交接 | 分别从 WATCH 和 EXP 出发，核同版章节、对象及返回焦点。错版或撤权拒绝，两方向分别留回执。 | [现行边界及逐项验法](#wp-g3-05-delta) |
+
 ## WP-G3-05
 
 **A18现行增量**：同卡末节 “A18 WP-G3-05 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -66,11 +75,16 @@ STC-05 负责适配，STC-02/04 各守源端。18 供 EXP 来源，16 负责消�
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g3-04-delta"></a>
+
 ### A18 WP-G3-04 定点工程依据
 
 **现行主核：5项。** WAT-018 WAT-014 WAT-015 WAT-016 XWK-009 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W3a C05 Envelope/目标；W4a/w4b个人范围只引用，不另建Personal表，C05原DEFER/NOT_CONNECTED及未准入动作不放开，实际Resume局部证据非全链。
+
+<details>
+<summary>展开 WP-G3-04 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接3条；不是3个新工程任务）**：
 
@@ -80,13 +94,20 @@ STC-05 负责适配，STC-02/04 各守源端。18 供 EXP 来源，16 负责消�
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：MOH-013-S6-01→WP-G4-04。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G3-04 施工范围与验收](#wp-g3-04-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g3-05-delta"></a>
 
 ### A18 WP-G3-05 定点工程依据
 
 **现行主核：3项。** WAT-012 WAT-013 XWK-008 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W3a C03双方向原适配；W4a精确章/媒资、W5a EXP逐边；已有窄WATCH→EXP及返回局部正证继承，反向真实合法来源未证，XWK013不增加任务。
+
+<details>
+<summary>展开 WP-G3-05 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接3条；不是3个新工程任务）**：
 
@@ -97,10 +118,12 @@ STC-05 负责适配，STC-02/04 各守源端。18 供 EXP 来源，16 负责消�
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-SHARED-03.b→WP-G4-04；MOH-013-S6-01→WP-G4-04；RC-REVIEW-13→WP-G4-03；RC-REVIEW-26→WP-G5-04；X02-FINAL-02→WP-G5-02。
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-060 POST /api/explore/sessions/:id/return（CORRECTED/P/E5）：Owner-only return及精确WATCH revision/chapter重验已有窄证；C-03/XWK-008；其他源独立；原动作 API-060→FA-037-02/FA-049-02。
+- API-060 POST /api/explore/sessions/:id/return（CORRECTED/P/E5）：Owner-only return及精确WATCH revision/chapter重验已有窄证；C-03/XWK-008；其他源独立；原动作 API-060→FA-037-02/FA-049-02。 [查路由](../../../../apps/web/app/api/explore/sessions/[id]/return/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-037-02 从EXP返回对应WATCH位置 [P/E5]：XWK-008/013、API060；关联API-060。
 - FA-049-02 返回WATCH原位置 [P/E5]：API060/XWK-008；关联API-060。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G3-05 施工范围与验收](#wp-g3-05-scope) · [统一准出](README.md#card-close)

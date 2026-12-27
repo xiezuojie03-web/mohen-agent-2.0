@@ -12,6 +12,15 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 - **真实重开续作（07/08）。** 从服务端恢复原委托、研究快照、U2 选案及 adoptedPlanId、分镜、正文与精确版本，检查 hasWorkDraft 与快照一致性。禁止空计划占位或自动确认。关闭重开→原版无改动确认不增版→自然语言修改→新修订→过期写入409不覆盖→恢复成新版本→重验材料及 U3/U4。实测提交失败页面缺项、重试与回读，不以 API 或另一探针替代。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G1-08](#wp-g1-08-scope) · 正文 | 核旁白编辑、预览、版本差异及 CAS，旧版本拒写。保存 U3 后重开，预检并以选定版 U4 投稿，留冻结快照供09核对。 | [现行边界及逐项验法](#wp-g1-08-delta) |
+| [WP-G1-10](#wp-g1-10-scope) · 选材 | 合法资产绑定具体 Beat 和 Revision，撤权后重试不得选入或交付。留权利和预检结果，候选登记不能当真实媒体。 | [现行边界及逐项验法](#wp-g1-10-delta) |
+
 ## WP-G1-08
 
 **A18现行增量**：同卡末节 “A18 WP-G1-08 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -73,11 +82,16 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g1-08-delta"></a>
+
 ### A18 WP-G1-08 定点工程依据
 
 **现行主核：20项。** STD-C08 STD-C10 STD-C12 STD-C14 STD-D02 STD-D03 STD-D05 STD-C07 STD-C11 STD-D01 STD-D04 STD-D06 STD-009 STD-C09 STD-C13 STD-D08 AST-012 AST-011 AST-015 XWK-020 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2b2 API §13／KALC §22精确版本、API044 GET与079 fork映射、独立预检/投稿回执、再研究；保护原正证及已明CAS，旧operator缺陷按01安全守卫，不重复版本系统。
+
+<details>
+<summary>展开 WP-G1-08 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接20条；不是20个新工程任务）**：
 
@@ -114,16 +128,16 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 - MH-A13-E2-002 E2_E3_READ_PATH：同正文、封套的字段和消费条件原已定位，不推今日双写或实际泄露；精确读取资格与版本绑定分别责任；验收：对同一revision逐字段比较权威正文与辅助字段；证明WATCH正文只来自唯一真源，辅助字段不形成第二正文真源；源RC-REVIEW-20/RC-SHARED-02.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-043 GET /api/studio/works/:id/revisions（E2_CORRECTION/E5）：GET存在，额外Owner SQL，旧METHOD_MISSING陈旧；A17 事实纠偏/E5：真实GET在同文件有额外Owned SQL、limit50、no-store，保留POST；旧METHOD_MISSING撤销；具体历史资格/调用正反待验，不用该列表冒充任意单版完整GET；原动作 API-043→FA-020-01。
-- API-044 GET /api/studio/works/:id/revisions/:rev（E1）：当前仅POST，K3明确应有GET精确单修订，不能复制POST负载；A17 E1：同路径唯POST；API_TOOL明确GET精确不可变Revision和Owner/失效拒绝。API043 limit50列表非完整精确接口，复用正文读服务不造同义真源；原动作 API-044→FA-020-02。
-- API-070 POST /api/studio/works/:id/beat-order（CORRECTED/E5）：ownerOnly+session.uid，CAS排序；旧operator旁路已收紧；S-04/AST-011；复用局部；原动作 API-070→FA-025-02。
-- API-071 POST /api/studio/works/:id/fork（E2_CANDIDATE/E5）：fork支持源版本/幂等/CAS但可选，generic guard，未传可信actor；S-04/AST-011；明确Owner/Grant与版本；原动作 API-071→FA-038-01。
-- API-076 POST /api/studio/works/:id/restore（E2_CANDIDATE/E5）：restore复用fork，可选source/version/operation；generic guard；已证局部保留；S-04/AST-011；精确CAS/owner与幂等；原动作 API-076→FA-028-02。
-- API-077 POST /api/studio/works/:id/revisions（P/E2_CANDIDATE）：POST commitWorkRevision与GET共路径，generic guard、CAS；源/Actor逐义务核；S-04/AST-011；真实版本提交与拒绝；原动作 API-077→FA-028-01。
-- API-078 POST /api/studio/works/:id/rewrite-beat（P/E2_CANDIDATE）：rewrite-beat CAS+diff，generic guard；结构patch不等自然语言确认链；S-04/MOH-011；既有CAS与可信Actor；原动作 API-078→FA-021-01。
-- API-079 POST /api/studio/works/:id/rewrite-decisions（E3）：reject调用forkWorkRevision(id)无上一版/CAS/operation，函数返回对象却当revisionId（ok:false也truthy）；accept无独立决策；A17 E3/E2明确：reject未指定source，forkWorkRevision默认latest，实际复制当前拟放弃版而非明确上一版；无CAS/operation且将返回ForkRevisionResult对象塞revision_id、ok:false仍truthy→200。accept kept未形成精确用户决定；工程修现有真源/Ops，不新建版本；原动作 API-079→FA-021-02。
-- API-080 POST /api/studio/works/:id/submissions（P/E5）：ownerOnly+submitOwnedWork精确Revision；正式submit非公开；S-04/C-04/GAT-006；同一合法作品；原动作 API-080→FA-022-01/FA-038-02。
-- API-X01 GET /api/studio/works/:id/revisions/:rev/panels/:panel（E2_E3）：GET现存，Owner join、按revision_no；返回id/panel/value，需核资格/provenance及版本语义；A17 E2/E3精确差额：GET现存，Own join+revision_no、savedPanel只返回价值及Revision，不伪造历史；资格/来源实际readmodel recheck及失败状态缺证，保留精确字段/权限合同与兼容；原动作 API-X01→FA-X-007/FA-X-008/FA-X-009/FA-X-010。
+- API-043 GET /api/studio/works/:id/revisions（E2_CORRECTION/E5）：GET存在，额外Owner SQL，旧METHOD_MISSING陈旧；A17 事实纠偏/E5：真实GET在同文件有额外Owned SQL、limit50、no-store，保留POST；旧METHOD_MISSING撤销；具体历史资格/调用正反待验，不用该列表冒充任意单版完整GET；原动作 API-043→FA-020-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/revisions/route.ts)
+- API-044 GET /api/studio/works/:id/revisions/:rev（E1）：当前仅POST，K3明确应有GET精确单修订，不能复制POST负载；A17 E1：同路径唯POST；API_TOOL明确GET精确不可变Revision和Owner/失效拒绝。API043 limit50列表非完整精确接口，复用正文读服务不造同义真源；原动作 API-044→FA-020-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/revisions/[rev]/route.ts)
+- API-070 POST /api/studio/works/:id/beat-order（CORRECTED/E5）：ownerOnly+session.uid，CAS排序；旧operator旁路已收紧；S-04/AST-011；复用局部；原动作 API-070→FA-025-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/beat-order/route.ts)
+- API-071 POST /api/studio/works/:id/fork（E2_CANDIDATE/E5）：fork支持源版本/幂等/CAS但可选，generic guard，未传可信actor；S-04/AST-011；明确Owner/Grant与版本；原动作 API-071→FA-038-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/fork/route.ts)
+- API-076 POST /api/studio/works/:id/restore（E2_CANDIDATE/E5）：restore复用fork，可选source/version/operation；generic guard；已证局部保留；S-04/AST-011；精确CAS/owner与幂等；原动作 API-076→FA-028-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/restore/route.ts)
+- API-077 POST /api/studio/works/:id/revisions（P/E2_CANDIDATE）：POST commitWorkRevision与GET共路径，generic guard、CAS；源/Actor逐义务核；S-04/AST-011；真实版本提交与拒绝；原动作 API-077→FA-028-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/revisions/route.ts)
+- API-078 POST /api/studio/works/:id/rewrite-beat（P/E2_CANDIDATE）：rewrite-beat CAS+diff，generic guard；结构patch不等自然语言确认链；S-04/MOH-011；既有CAS与可信Actor；原动作 API-078→FA-021-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/rewrite-beat/route.ts)
+- API-079 POST /api/studio/works/:id/rewrite-decisions（E3）：reject调用forkWorkRevision(id)无上一版/CAS/operation，函数返回对象却当revisionId（ok:false也truthy）；accept无独立决策；A17 E3/E2明确：reject未指定source，forkWorkRevision默认latest，实际复制当前拟放弃版而非明确上一版；无CAS/operation且将返回ForkRevisionResult对象塞revision_id、ok:false仍truthy→200。accept kept未形成精确用户决定；工程修现有真源/Ops，不新建版本；原动作 API-079→FA-021-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/rewrite-decisions/route.ts)
+- API-080 POST /api/studio/works/:id/submissions（P/E5）：ownerOnly+submitOwnedWork精确Revision；正式submit非公开；S-04/C-04/GAT-006；同一合法作品；原动作 API-080→FA-022-01/FA-038-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/submissions/route.ts)
+- API-X01 GET /api/studio/works/:id/revisions/:rev/panels/:panel（E2_E3）：GET现存，Owner join、按revision_no；返回id/panel/value，需核资格/provenance及版本语义；A17 E2/E3精确差额：GET现存，Own join+revision_no、savedPanel只返回价值及Revision，不伪造历史；资格/来源实际readmodel recheck及失败状态缺证，保留精确字段/权限合同与兼容；原动作 API-X01→FA-X-007/FA-X-008/FA-X-009/FA-X-010。 [查路由](../../../../apps/web/app/api/studio/works/[id]/revisions/[rev]/panels/[panel]/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-020-01 查看作品版本历史与差异 [P/E5]：AST-011/STD-D03/S-04，历史与真实资格；关联API-043。
@@ -142,13 +156,20 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 - FA-X-009 右作品舞台配音旁白选项卡 [E2_E3/SCOPE]：S-04/API-X01；关联API-X01。
 - FA-X-010 右作品舞台背景音乐选项卡 [E2_E3/SCOPE]：S-04/API-X01；关联API-X01。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-08 施工范围与验收](#wp-g1-08-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g1-10-delta"></a>
 
 ### A18 WP-G1-10 定点工程依据
 
 **现行主核：3项。** STD-C05 STD-C06 AST-010 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2b2 MediaCandidate真实身份/逐动作权益、具体Beat+Revision绑定、合法选择/补证与退路；注册候选与实际媒体不同，现有503保持直到真实准入，禁止外发Provider及随机图。
+
+<details>
+<summary>展开 WP-G1-10 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接6条；不是6个新工程任务）**：
 
@@ -168,8 +189,8 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 - MH-A09-E1-001 WITHDRAWN_E1：503失败关闭不是无条件工程故障；合法媒体选择实现差额按AST-010，待合法源与准入后闭环；验收：先完成合法媒资选择设计；之后若Route仍未按合同实现，再建立独立E1/E3记录；源RC-REVIEW-22.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-042 GET /api/studio/works/:id/media-candidates（P/HOLD）：注册媒资候选≠选择；selection_state HOLD；AST-010/MH-A09；合法权利后验证；原动作 API-042→FA-027-01。
-- API-072 POST /api/studio/works/:id/media-selection（HOLD）：media selection 503明确权利/版本未足；AST-010/MH-A09，合法样本和绑定；原动作 API-072→FA-027-02/FA-X-011。
+- API-042 GET /api/studio/works/:id/media-candidates（P/HOLD）：注册媒资候选≠选择；selection_state HOLD；AST-010/MH-A09；合法权利后验证；原动作 API-042→FA-027-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/media-candidates/route.ts)
+- API-072 POST /api/studio/works/:id/media-selection（HOLD）：media selection 503明确权利/版本未足；AST-010/MH-A09，合法样本和绑定；原动作 API-072→FA-027-02/FA-X-011。 [查路由](../../../../apps/web/app/api/studio/works/[id]/media-selection/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-023-02 播放/暂停可用媒介 [SCOPE/P]：体验§5/8、S-04/W-04。
@@ -178,4 +199,6 @@ STC-03。基于 07 的方案及 06 的权利快照。02 的来源与权限未证
 
 U07跨API配合：FA-X-011→WP-G1-05。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-10 施工范围与验收](#wp-g1-10-scope) · [统一准出](README.md#card-close)

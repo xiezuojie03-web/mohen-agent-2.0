@@ -10,6 +10,14 @@ STC-02。只在 14 有效结果范围内展示，身份依赖 01、02。可独�
 
 **整卡准出**　核双组件、偏好、轨迹、分支、发现写入、回退、异主隔离与刷新。向17提供本人检查点，18处理跨面返回。 内存分支、URL或Demo存储不能证明Live持久恢复。资格失效须降级。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G5-02](#wp-g5-02-scope) · 私有路径 | 同一用户分支、回退再刷新，核焦点和事件回执；异主拒读。区分获准 A 线与未准入 B 线，内存演示不作持久证据。 | [现行边界及逐项验法](#wp-g5-02-delta) |
+
 ## WP-G5-02 · REV-G5-02-01 至 06
 
 **A18现行增量**：同卡末节 “A18 WP-G5-02 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -41,11 +49,16 @@ STC-02。只在 14 有效结果范围内展示，身份依赖 01、02。可独�
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g5-02-delta"></a>
+
 ### A18 WP-G5-02 定点工程依据
 
 **现行主核：9项。** EXP-016 EXP-017 EXP-019 EXP-020 EXP-021 EXP-022 EXP-023 EXP-024 EXP-032 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W5a DiscoveryRecord A线、精确焦点/Trail/Branch与事件/回执；B线保持未获准，Local model不冒持久化。W3a Host上下文，真实状态/原Returning依赖。
+
+<details>
+<summary>展开 WP-G5-02 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接7条；不是7个新工程任务）**：
 
@@ -63,11 +76,11 @@ STC-02。只在 14 有效结果范围内展示，身份依赖 01、02。可独�
 - MH-A12-D2-001 D2_CONNECTION_SPECIFIC：不称八条连接从未设计；各C01-C08具体源目标行为、准入及返回剩余D2按现有XWK归位；验收：每条旅程有源端/目标端用户动作、对象、状态、前置、拒绝、回执、返回锚点及验收；源RC-REVIEW-25/RC-REVIEW-34/RC-REVIEW-27.a/MOH-011-S6-01/C07-C08-S6-INDEX-01.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-015 GET /api/explore/search（P/HOLD）：可信publicAgentContext已注入，缺配置degraded，正向合格材料未证；X-01/X-04/G-07；不重复旧context缺失；原动作 API-015→FA-047-01/FA-X-021。
-- API-016 GET /api/explore/sessions/:id（P/E5）：本人session和origin最小重验，不是完整焦点恢复；X-03/H-10/H-12，私有持久化；原动作 API-016→FA-039-02。
-- API-058 POST /api/explore/sessions（P/E5）：本人创建，WATCH来源重验与同键去重；X-03/C-03；最小metadata非完整Focus；原动作 API-058→FA-006-01/FA-037-01/FA-039-01。
-- API-061 POST /api/explore/sessions/:id/share（P/E3_CANDIDATE）：Owner-only生成URL不等他人授权分享或持久化；X-03；私有返回与共享权限区别；原动作 API-061→FA-041-02。
-- API-X03 PATCH /api/explore/sessions/:id（P/E5）：PATCH本人session有限字段，非完整Focus/Trail；X-03/H-10/H-12；权限及恢复；原动作 API-X03→FA-X-020。
+- API-015 GET /api/explore/search（P/HOLD）：可信publicAgentContext已注入，缺配置degraded，正向合格材料未证；X-01/X-04/G-07；复用14资格核验，本卡只核会话路径及合法输入，不重复实现；原动作 API-015→FA-047-01/FA-X-021。 [查路由](../../../../apps/web/app/api/explore/search/route.ts)
+- API-016 GET /api/explore/sessions/:id（P/E5）：本人session和origin最小重验，不是完整焦点恢复；X-03/H-10/H-12，私有持久化；原动作 API-016→FA-039-02。 [查路由](../../../../apps/web/app/api/explore/sessions/[id]/route.ts)
+- API-058 POST /api/explore/sessions（P/E5）：本人创建，WATCH来源重验与同键去重；X-03/C-03；最小metadata非完整Focus；原动作 API-058→FA-006-01/FA-037-01/FA-039-01。 [查路由](../../../../apps/web/app/api/explore/sessions/route.ts)
+- API-061 POST /api/explore/sessions/:id/share（P/E3_CANDIDATE）：Owner-only生成URL不等他人授权分享或持久化；X-03；私有返回与共享权限区别；原动作 API-061→FA-041-02。 [查路由](../../../../apps/web/app/api/explore/sessions/[id]/share/route.ts)
+- API-X03 PATCH /api/explore/sessions/:id（P/E5）：PATCH本人session有限字段，非完整Focus/Trail；X-03/H-10/H-12；权限及恢复；原动作 API-X03→FA-X-020。 [查路由](../../../../apps/web/app/api/explore/sessions/[id]/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-006-01 进入EXP独立探索 [P/HOLD]：X-01/C-01，合法对象和证据先决；关联API-058。
@@ -80,4 +93,6 @@ STC-02。只在 14 有效结果范围内展示，身份依赖 01、02。可独�
 - FA-X-020 EXP历史会话右侧省略号菜单 [P/HOLD]：X-03/API-X03；关联API-X03。
 - FA-X-021 EXP右栏相关证据查看全部 [P/HOLD]：X-01/W-04；关联API-015。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G5-02 施工范围与验收](#wp-g5-02-scope) · [统一准出](README.md#card-close)

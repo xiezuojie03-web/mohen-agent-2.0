@@ -10,6 +10,15 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 
 **整卡准出**　核D03—D04、G3/G4、事实与解释分离、证据反查、时空关系和多解比较。实测方案差异、导演判断、U2确认及节拍传递，交08同版结果。 禁止扩大Claim读取权。缺模型、资格或依据仅限对应动作，候选与占位不能通过。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G1-02](#wp-g1-02-scope) · 导演 | 分别记录 I09 认识选择与导演方案采纳，同 Root 两项决定可回读并向08交同版节拍。单候选不得伪造对照。 | [现行边界及逐项验法](#wp-g1-02-delta) |
+| [WP-G1-09](#wp-g1-09-scope) · 认识 | 从已确认 U1 回查主张、来源及解释，实测反证和缺证。换快照须重核，不能以生成方案代替用户确认，留 G3/G4 结果。 | [现行边界及逐项验法](#wp-g1-09-delta) |
+
 ## WP-G1-09
 
 **A18现行增量**：同卡末节 “A18 WP-G1-09 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -68,11 +77,16 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g1-02-delta"></a>
+
 ### A18 WP-G1-02 定点工程依据
 
 **现行主核：5项。** STD-C02 STD-C03 STD-C01 STD-C04 AST-009 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2b2 H1/H2/H3 §5及B3 §11.5.11.3.2；同Root U2 I09与DirectorPlan独立子决定、精确输入/对照/采纳、H3下游同版本，不重做既有完整导演方法。
+
+<details>
+<summary>展开 WP-G1-02 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接13条；不是13个新工程任务）**：
 
@@ -93,8 +107,8 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：M5-03-finding-2.b→WP-G1-10。
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-065 POST /api/studio/director-plans（P/E5）：项目/delegation受控Grant、合法材料等HOLD；planA/B等wire保留；S-04/M5-02/03；预算/来源/快照及真实确认；原动作 API-065→FA-017-01。
-- API-066 POST /api/studio/director-plans/:id/select（P/E5）：按plan绑定Grant选择并校验读回；generic guard范围另核；S-04/AST-009/AUTH-02；精确选择/理由；原动作 API-066→FA-018-01/FA-022-02。
+- API-065 POST /api/studio/director-plans（P/E5）：项目/delegation受控Grant、合法材料等HOLD；planA/B等wire保留；S-04/M5-02/03；预算/来源/快照及真实确认；原动作 API-065→FA-017-01。 [查路由](../../../../apps/web/app/api/studio/director-plans/route.ts)
+- API-066 POST /api/studio/director-plans/:id/select（P/E5）：按plan绑定Grant选择并校验读回；generic guard范围另核；S-04/AST-009/AUTH-02；精确选择/理由；原动作 API-066→FA-018-01/FA-022-02。 [查路由](../../../../apps/web/app/api/studio/director-plans/[id]/select/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-017-01 请求有实质差异的A/B导演方案 [P/E5]：S-04/M5-03/AST-009，同源合法材料；关联API-065。
@@ -102,13 +116,20 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 - FA-018-02 切换比较而不覆盖已选稿 [P/E3]：AST-009/STD-C/M5-03。
 - FA-022-02 在提交前选择已采纳导演方案 [P/E3]：AST-009/011、STD-D03/S-04；关联API-066。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-02 施工范围与验收](#wp-g1-02-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g1-09-delta"></a>
 
 ### A18 WP-G1-09 定点工程依据
 
 **现行主核：27项。** DLG-004 DLG-005 KNO-012 KNO-013 KNO-014 KNO-015 KNO-016 KNO-017 KNO-018 KNO-010 KNO-004 KNO-005 STD-I01 STD-I02 STD-I03 STD-I04 STD-I05 STD-I06 STD-I07 STD-I08 STD-I10 STD-I09 GAT-004 GAT-005 AST-005 AST-006 AST-007 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2b1 W/A真实binding与D03/D04，W2b2 I02—10/同Root U1/U2，既有W07/A06独立签发保护，真实候选读取资格、反证、解释/事实不能拼接旧项目。
+
+<details>
+<summary>展开 WP-G1-09 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接22条；不是22个新工程任务）**：
 
@@ -137,4 +158,6 @@ STC-03／知识与创作。05、06 提供研究快照，02 约束读取身份。
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：KNO-011-S6-01→WP-G1-07；M5-03-finding-3.a→WP-G1-02；M5-03-finding-3.b→WP-G1-02；M5-03-finding-4→WP-G1-02；S01-FINAL-06→WP-G1-02；S03-FINAL-02→WP-G7-05。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-09 施工范围与验收](#wp-g1-09-scope) · [统一准出](README.md#card-close)

@@ -19,12 +19,23 @@ foreach ($card in $cards) {
     }
   }
 }
-Import-Csv -LiteralPath 'tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv' -Encoding UTF8 | Where-Object capability_id -eq $id | Select-Object capability_id,capability_name,final_primary_classification,current_B3_stable_clause_id,step1_4_admitted_scope,step1_4_hold_or_limit,step1_4_report_locator,a18_current_wp_batch,a18_current_relation_status,a18_current_root_scope_and_existing_evidence,a18_design_disposition_and_authority,a18_engineering_execution_basis_and_admission,a18_acceptance_route
+Import-Csv -LiteralPath 'tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv' -Encoding UTF8 | Where-Object capability_id -eq $id | Select-Object capability_id,capability_name,acceptance_criteria,final_primary_classification,current_B3_stable_clause_id,step1_4_admitted_scope,step1_4_hold_or_limit,a18_current_wp_batch,a18_current_relation_status,a18_current_root_scope_and_existing_evidence,a18_design_disposition_and_authority,a18_engineering_execution_basis_and_admission,a18_acceptance_route
 ```
 
 [策略表](../MAB_308项能力最终处置策略总表_20261216_V0.2.csv) 与 [承接矩阵](../MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv) 同为308个唯一 ID。原策略表历史Blob `49f492b9d3870a7cbe970b4bb860f6d8fbf08a03` 的第1—7类依次为35、3、0、39、187、15、29（A17-R1按308原始行校正；不改变施工准入）。A18-W6a已在这同一现行CSV原位追加9列 `a18_*`（必须按本项读取现行主责、直接/依赖边、根因、设计/工程处置及验收），原39字段和308行原顺序保留，不建第二表。原准入字段只在原授权范围有效。卡内 ID 包括依赖与限制，不能据此扩大准入。第6类从原生产证据限制核起，第7类不增任务。后续获准动作按[已有结果](README.md#reuse)核新证据，不恢复已解除的限制。旧 A/B/C 仅供追溯。涉及证据时以同一 ID 筛选 FE/BE/DATA/E2E 对应字段。
 
+<a id="contracts"></a>
+
 ## 条款与专业来源
+
+优先按卡内章节号、条款名和对象名查现行正文。下列路径均相对仓库根目录。
+
+- [AGENT_CONTRACT](../../../../specs/AGENT_CONTRACT.md)
+- [AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT](../../../../specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md)
+- [EXPERIENCE_CONTRACT](../../../../specs/EXPERIENCE_CONTRACT.md)
+- [KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT](../../../../specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md)
+- [requirements/api-route-contracts](../../../../specs/requirements/api-route-contracts.csv)
+- [requirements/u07-action-contracts](../../../../specs/requirements/u07-action-contracts.csv)
 
 - [B3](../attachments/MAB-B3_全平台工程施工图册_V1.0.md)　`tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md`
 - [SEC](../../../../specs/SECURITY_ACCESS_CONTRACT.md)　`specs/SECURITY_ACCESS_CONTRACT.md`
@@ -95,4 +106,4 @@ Import-Csv -LiteralPath 'tasks/results/MAB/MAB_308项能力最终处置策略总
 
 ## A18审计后现行施工依据（W6b）
 
-A18现行综合报告§12.14/12.15已实际核308策略九列及原19业务Batch中40个WP的“ A18 WP-… 定点工程依据”段，按原卡/原主核/真实源端与目标配合执行。410精确责任、45历史、85 API、152动作各一主引用定位，旧83共享族/15同义实施引用不得相加为工程量。历史策略Blob保留；W6a实际CSV Blob `da8c51f3c06fe14b122196119c1d54976390d66a`，后续如未变继续引用。原40WP链接和顺序不因A18变更；A18 V1.277终结技术准出，当前实际本地未同步；唯一接收断点见CURRENT与ENGINEERING_HANDOFF_CURRENT。
+按当前卡查询308策略九列及原19业务Batch中40个WP的“ A18 WP-… 定点工程依据”段，按原卡/原主核/真实源端与目标配合执行。410精确责任、45历史、85 API、152动作各一主引用定位，旧83共享族/15同义实施引用不得相加为工程量。历史策略Blob保留；W6a实际CSV Blob `da8c51f3c06fe14b122196119c1d54976390d66a`，后续如未变继续引用。原40WP链接和顺序不因A18变更；A18 V1.277终结技术准出，当前实际本地未同步；唯一接收断点见CURRENT与ENGINEERING_HANDOFF_CURRENT。

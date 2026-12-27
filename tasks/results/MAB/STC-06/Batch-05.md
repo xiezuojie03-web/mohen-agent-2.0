@@ -12,6 +12,15 @@ STC-03。00 后处理委托。任务读取与恢复依赖 01，真实执行身�
 
 - **预算不变量（05）。** studio-research.ts 首次拒绝和遗留对账共用明确登记前拒绝判据。核验同任务、调用、工具、阶段和终态，排除已登记、结算及并发变化。空 run_id 加 hold 不足以释放。超时、production_start_uncertain、登记或回执不明、畸形标识保持预留并查证。验证零费与有费、明确拒绝只释放一次、重复/并发对账、已结算与未知不释放，核对余额和审计一致。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G1-03](#wp-g1-03-scope) · 委托 | 自然语言澄清后锁定 Brief 版本，明确 U0 只生成一组 Project/Root。改约束须重新确认，未知结果先查回执。 | [现行边界及逐项验法](#wp-g1-03-delta) |
+| [WP-G1-06](#wp-g1-06-scope) · 研究计划 | 给同一问题分别提供足够和不足的合法材料，核 R04 计划、缺口及补料后状态。无预算或来源许可不得启动受控执行。 | [现行边界及逐项验法](#wp-g1-06-delta) |
+
 ## WP-G1-03 · REV-G1-03-01
 
 **A18现行增量**：同卡末节 “A18 WP-G1-03 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -67,11 +76,16 @@ STC-03。00 后处理委托。任务读取与恢复依赖 01，真实执行身�
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g1-03-delta"></a>
+
 ### A18 WP-G1-03 定点工程依据
 
 **现行主核：12项。** STD-003 STD-004 STD-001 STD-002 STD-006 STD-007 STD-B01 STD-B02 STD-B04 STD-B05 STD-B06 AST-001 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2a AGENT_PRO KAD6.2、API §12，U0明确多轮澄清/确认同一Brief、未知回执对账、真实Project/Root与来源Context；W2b2 U1用户认定，真实研究snapshot。C07/C08目标接收按W3a原资格门，其他源端配合。
+
+<details>
+<summary>展开 WP-G1-03 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接12条；不是12个新工程任务）**：
 
@@ -94,11 +108,11 @@ STC-03。00 后处理委托。任务读取与恢复依赖 01，真实执行身�
 - MH-A04-E1-001 PARENT_NO_DUPLICATE：只保留父ID，具备施工条件的缺口按实际动作/Route和既有责任单元登记；验收：父级下所有子项有具体action_id、代码路径、API/DB证据和独立关闭条件；父级不再重复计算；源S01-FINAL-02/A-01-finding-2.a.
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-040 GET /api/studio/tasks（P/E5）：listResearchTasks(session.uid)，本人；S-01/G-05；任务列表、版本、恢复；原动作 API-040→FA-009-01。
-- API-041 GET /api/studio/works（P/E5）：本人listWorks+project_id UUID校验，保留Owner路径；S-02/S-04；真实跨主、项目绑定；原动作 API-041→FA-004-01。
-- API-045 GET /api/studio/works/:id/stages（P/E5）：额外Owner及真实任务/导演来源绑定；S-01/S-03/S-04；真实精确回执；原动作 API-045→FA-012-02。
-- API-046 GET /api/studio/works/:id/status（P/E5）：委托stages回读，Owner及材料守卫继承，最新数组次序须核；S-04/AST-011；不另建状态；原动作 API-046→FA-012-01。
-- API-067 POST /api/studio/research-tasks（P/E3/E5）：结构化Brief、project_id/幂等；已有U0局部，与Envelope、多轮/预算错误相关；S-01/MOH-006/009/010；同项目/任务；原动作 API-067→FA-013-01。
+- API-040 GET /api/studio/tasks（P/E5）：listResearchTasks(session.uid)，本人；S-01/G-05；任务列表、版本、恢复；原动作 API-040→FA-009-01。 [查路由](../../../../apps/web/app/api/studio/tasks/route.ts)
+- API-041 GET /api/studio/works（P/E5）：本人listWorks+project_id UUID校验，保留Owner路径；S-02/S-04；真实跨主、项目绑定；原动作 API-041→FA-004-01。 [查路由](../../../../apps/web/app/api/studio/works/route.ts)
+- API-045 GET /api/studio/works/:id/stages（P/E5）：额外Owner及真实任务/导演来源绑定；S-01/S-03/S-04；真实精确回执；原动作 API-045→FA-012-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/stages/route.ts)
+- API-046 GET /api/studio/works/:id/status（P/E5）：委托stages回读，Owner及材料守卫继承，最新数组次序须核；S-04/AST-011；不另建状态；原动作 API-046→FA-012-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/status/route.ts)
+- API-067 POST /api/studio/research-tasks（P/E3/E5）：结构化Brief、project_id/幂等；已有U0局部，与Envelope、多轮/预算错误相关；S-01/MOH-006/009/010；同项目/任务；原动作 API-067→FA-013-01。 [查路由](../../../../apps/web/app/api/studio/research-tasks/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-004-01 打开Studio创建/继续项目 [P/E3/E5]：S-01/S-02/XWK-003、AST-001；不自动建任务；关联API-041。
@@ -107,13 +121,20 @@ STC-03。00 后处理委托。任务读取与恢复依赖 01，真实执行身�
 - FA-012-02 选择状态节点看实际产物 [P/E3]：STD-003/004/S-01/S-04，精确对象非阶段标签；关联API-045。
 - FA-013-01 发送自然语言研究委托 [P/E3]：S-01/MOH-006/010/STD-R15，普通member未证；关联API-067。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-03 施工范围与验收](#wp-g1-03-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g1-06-delta"></a>
 
 ### A18 WP-G1-06 定点工程依据
 
 **现行主核：5项。** STD-R05 STD-R01 STD-R04 STD-R06 STD-R14 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2a R04具体plan/执行与缺口；原WP-G1-06 §3—6已有补料/缺口规则，分类/闭合/真实合法检索E定点，用户/Project/预算/Provider门独立，不重复整套研究。
+
+<details>
+<summary>展开 WP-G1-06 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接5条；不是5个新工程任务）**：
 
@@ -126,9 +147,11 @@ STC-03。00 后处理委托。任务读取与恢复依赖 01，真实执行身�
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：DLG-003-S6-01→WP-G1-05；S03-FINAL-02→WP-G7-05。
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-074 POST /api/studio/works/:id/narration-suggestions（P/HOLD）：外部无auth helper拒绝，带delegation有Grant；不误判未授权产生调用；M5-02/S-04；授权/预算/事实护栏；原动作 API-074→FA-026-02。
+- API-074 POST /api/studio/works/:id/narration-suggestions（P/HOLD）：外部无auth helper拒绝，带delegation有Grant；不误判未授权产生调用；M5-02/S-04；授权/预算/事实护栏；原动作 API-074→FA-026-02。 [查路由](../../../../apps/web/app/api/studio/works/[id]/narration-suggestions/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-026-02 请求AI优化旁白 [P/HOLD]：M5-02/API074/S-04，真实事实护栏与明确确认；关联API-074。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-06 施工范围与验收](#wp-g1-06-scope) · [统一准出](README.md#card-close)

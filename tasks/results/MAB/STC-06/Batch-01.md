@@ -10,6 +10,18 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 
 **整卡准出**　五入口核本人、岗位切换、暂停恢复及幂等。以同主允许、越权拒绝且零写入证明权限边界。09承担管理界面，08承担作品语义。 仅原五处及适用授权。缺Grant或资格继续拒绝，不能将拒绝当成功正例。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G1-01](#wp-g1-01-scope) · 授权 | 同主合法全序只追加一版。换异主、错修订、缺资格投稿均拒绝且零写入，留前后版本和请求结果。排序与正文语义归08。 | [现行边界及逐项验法](#wp-g1-01-delta) |
+| [WP-G1-04](#wp-g1-04-scope) · 研究控制 | 本人暂停后从原检查点恢复一次，重复请求不重跑。异主读 events 应拒绝并带 private,no-store。对账未知请求后再决定是否续跑。 | [现行边界及逐项验法](#wp-g1-04-delta) |
+| [WP-G7-02](#wp-g7-02-scope) · 岗位 | 核请求当前岗位及对象范围，切岗或撤权后重放旧请求不得写入。仅核获准证据，旁白与预览归08、用户管理归09，本卡只核适用授权。 | [现行边界及逐项验法](#wp-g7-02-delta) |
+
+**先核身份依赖**　按能力快照定位 STC06_BATCH01_PROD_VERIFY_20261222.json，对五入口逐一核主体、对象、版本、环境、代码与权限是否仍适用。可复用则引用，变化项用现有获准身份补验。若缺02才能提供的身份，完成本卡其余动作后记录受阻入口、缺少角色及所需正例，停在01按 README 处理依赖冲突。不可提前开02。卡末跨域动作只取授权切面，不在01实现页面、正文或管理业务。
+
 ## WP-G7-02 · REV-G7-02-01 至 06
 
 **A18现行增量**：同卡末节 “A18 WP-G7-02 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -83,19 +95,26 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g1-01-delta"></a>
+
 ### A18 WP-G1-01 定点工程依据
 
 **现行主核：0项。** 原独立共用保障，非零义务。 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W1b SECURITY §12/14；W2b2精确Work/Revision/排序/预检/投稿。保持原跨Owner拒绝/真实资格与actor，合法命令只允许原已准入；向08交实际低权正反例，0主核不免独立保障。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+[回到 WP-G1-01 施工范围与验收](#wp-g1-01-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g1-04-delta"></a>
 
 ### A18 WP-G1-04 定点工程依据
 
 **现行主核：2项。** DLG-008 STD-008 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W1a SAD Lease，W2a真实阶段交接、W3a TaskReceipt。原暂停/停止/恢复和独立身份已有正证不重写；复用真实状态/事件/Checkpoint、未知对账及受控动作，先完成04所依赖本卡范围。
+
+<details>
+<summary>展开 WP-G1-04 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接3条；不是3个新工程任务）**：
 
@@ -105,13 +124,20 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：RC-REVIEW-23.a→WP-G4-04；RC-REVIEW-23.b→WP-G4-04；MOH-014-S6-01→WP-G4-04；G04-FINAL-04.a→WP-G4-04；MOH-012-S6-01→WP-G4-04；RC-REVIEW-24→WP-G4-04；RC-REVIEW-38→WP-G4-04；G05-FINAL-04→WP-G4-04；DLG-007-S6-01→WP-G7-05；KNO-007-S6-01→WP-G4-04；STD-R15-S6-01→WP-G1-07。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-04 施工范围与验收](#wp-g1-04-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g7-02-delta"></a>
 
 ### A18 WP-G7-02 定点工程依据
 
 **现行主核：3项。** GL-014 XWK-014 XWK-016 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W1b SECURITY §12/14，基础Principal/Account/Role已证保留；对象级身份/具名范围/撤销和实际角色证据，G1-01/G4-05/G1G2-02各消费，不授真实策略/配置。
+
+<details>
+<summary>展开 WP-G7-02 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接14条；不是14个新工程任务）**：
 
@@ -133,15 +159,15 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：S02-FINAL-03→WP-G1-05；G03-FINAL-03→WP-G4-05；P-02-FR1→WP-G6-01；P-02-FR4.b→WP-G6-01；MOH-005-S6-03→WP-G6-02；MOH-005-S6-04→WP-G6-02；A-03-finding-3→WP-G1G2-02；A-03-finding-4→WP-G1G2-02；G05-FINAL-07→WP-G4-04；G04-FINAL-08→WP-G4-04；S01-FINAL-09→WP-G1-03；S01-FINAL-10→WP-G1-04；S02-FINAL-08→WP-G1-03；S02-FINAL-09→WP-G1-05；S03-FINAL-01→WP-G1-03；S03-FINAL-09→WP-G1-03。
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-008 GET /api/admin/session（P/E5）：fresh operator会话，不证明具体Grant；AUTH-01/XWK-016；Principal/岗位/动作；原动作 API-008→FA-051-02。
-- API-011 GET /api/admin/users（P/E5）：listAccounts不接分页筛选，账号分类保留；A-04/AUTH-01；个人字段最小化及分页；原动作 API-011→FA-060-01。
-- API-032 GET /api/session/me（P/E5）：动态角色/account_status；env-admin兼容身份非真实Owner；AUTH-01/GL-010，失效和依赖错误；原动作 API-032→FA-001-02。
-- API-034 GET /api/studio/director-plans/:id（P/E2_CANDIDATE）：generic guard含operator例外，读导演方案；S-04/AUTH-02；可信Owner/Grant和版本，不推泄露；原动作 API-034→FA-017-02。
-- API-038 GET /api/studio/research-tasks/:id/stages/:stage（P/E2_CANDIDATE）：generic guard+getTaskStageEvents(id,stage)，待核具体权限及stage；S-03/AUTH-02；中间产物和范围；原动作 API-038→FA-016-02。
-- API-047 POST /api/admin/acl（P/E5）：fresh Session，UUID、角色，DB kad1_change_account；实际DB状态证据独立；AUTH-01/02/ADM；禁自改/末位/撤权；原动作 API-047→FA-059-01。
-- API-057 POST /api/admin/users/:id/status（P/E5）：Session、UUID/status、DB kad1_change_account，失败状态分列；AUTH-01/ADM；真实会话撤权/禁自改；原动作 API-057→FA-060-02。
-- API-073 POST /api/studio/works/:id/narration（E2_CANDIDATE/E5）：narration严格expected revision/CAS；generic guard未向reviseBeat传actor；S-04/AUTH-02；具体作品Owner；原动作 API-073→FA-026-01。
-- API-075 POST /api/studio/works/:id/preview（E2_CANDIDATE）：generic guard后最新rev preview content，无明确版本参数；S-04/AUTH-02；精确冻结版本及Owner；原动作 API-075→FA-023-01。
+- API-008 GET /api/admin/session（P/E5）：fresh operator会话，不证明具体Grant；AUTH-01/XWK-016；Principal/岗位/动作；原动作 API-008→FA-051-02。 [查路由](../../../../apps/web/app/api/admin/session/route.ts)
+- API-011 GET /api/admin/users（P/E5）：listAccounts不接分页筛选，账号分类保留；A-04/AUTH-01；个人字段最小化及分页；原动作 API-011→FA-060-01。 [查路由](../../../../apps/web/app/api/admin/users/route.ts)
+- API-032 GET /api/session/me（P/E5）：动态角色/account_status；env-admin兼容身份非真实Owner；AUTH-01/GL-010，失效和依赖错误；原动作 API-032→FA-001-02。 [查路由](../../../../apps/web/app/api/session/me/route.ts)
+- API-034 GET /api/studio/director-plans/:id（P/E2_CANDIDATE）：generic guard含operator例外，读导演方案；S-04/AUTH-02；可信Owner/Grant和版本，不推泄露；原动作 API-034→FA-017-02。 [查路由](../../../../apps/web/app/api/studio/director-plans/[id]/route.ts)
+- API-038 GET /api/studio/research-tasks/:id/stages/:stage（P/E2_CANDIDATE）：generic guard+getTaskStageEvents(id,stage)，待核具体权限及stage；S-03/AUTH-02；中间产物和范围；原动作 API-038→FA-016-02。 [查路由](../../../../apps/web/app/api/studio/research-tasks/[id]/stages/[stage]/route.ts)
+- API-047 POST /api/admin/acl（P/E5）：fresh Session，UUID、角色，DB kad1_change_account；实际DB状态证据独立；AUTH-01/02/ADM；禁自改/末位/撤权；原动作 API-047→FA-059-01。 [查路由](../../../../apps/web/app/api/admin/acl/route.ts)
+- API-057 POST /api/admin/users/:id/status（P/E5）：Session、UUID/status、DB kad1_change_account，失败状态分列；AUTH-01/ADM；真实会话撤权/禁自改；原动作 API-057→FA-060-02。 [查路由](../../../../apps/web/app/api/admin/users/[id]/status/route.ts)
+- API-073 POST /api/studio/works/:id/narration（E2_CANDIDATE/E5）：narration严格expected revision/CAS；generic guard未向reviseBeat传actor；S-04/AUTH-02；具体作品Owner；原动作 API-073→FA-026-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/narration/route.ts)
+- API-075 POST /api/studio/works/:id/preview（E2_CANDIDATE）：generic guard后最新rev preview content，无明确版本参数；S-04/AUTH-02；精确冻结版本及Owner；原动作 API-075→FA-023-01。 [查路由](../../../../apps/web/app/api/studio/works/[id]/preview/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-001-02 打开角色菜单并切换工作身份 [P/E5]：AUTH-01/GL-010/XWK-016；真实岗位授权重核；关联API-032。
@@ -155,4 +181,6 @@ STC-03／安全，平台证据由 STC-00 核验。00 后可先做隔离反例。
 - FA-060-02 禁用账户并撤销会话 [P/E5]：AUTH-01/API057；关联API-057。
 - FA-X-012 右舞台旁白字数与编辑状态提示 [P/E5]：S-04/API073/078；关联API-073。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G7-02 施工范围与验收](#wp-g7-02-scope) · [统一准出](README.md#card-close)

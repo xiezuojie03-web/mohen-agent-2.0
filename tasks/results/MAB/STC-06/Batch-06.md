@@ -12,6 +12,15 @@ STC-03／来源权利。依赖 05 的项目身份。03 约束字节与备份，0
 
 - **正式生产（05/06）。** 按[生产协议 §10 第2项](../../../../specs/data-production/MoHen_Data_Production_Protocol.md)追踪 studio-production.ts、d00-approved-run.mjs、独立授权服务及 execution-authority.mjs。区分配置缺失、格式错误、输入不符和授权拒绝。核实原入口，缺接线按既有授权补齐。专案绑定仅作受控恢复，另以获准不同输入验证无逐项目改部署、错绑/过期/撤权拒绝及重试不重复。不得改写他项许可、自行签发或降低门槛。
 
+## 本卡施工速查
+
+先核下表对应的现有回执，仍有差额才动工。左列定位原范围、代码与验收，右列核设计增量、限制和明细。中列是重点用例，整卡准出仍覆盖全部适用项。按 [专业合同索引](Sources.md#contracts) 取对应条款。
+
+| 工作包 | 核差动作与预期结果 | 设计与明细 |
+|---|---|---|
+| [WP-G1-05](#wp-g1-05-scope) · 来源 | 核原 D00 批准范围，逐来源登记并用 Reader 读回精确位置。无权或仅元数据不得签发可用证据，留来源及读取结果。 | [现行边界及逐项验法](#wp-g1-05-delta) |
+| [WP-G1-07](#wp-g1-07-scope) · 证据 | 同 Root 补料后只重算受影响依赖。按 B3 §11.5.11.3.2 记录 U1 快照决定，刷新读回，快照变化后旧决定不得继续生效。 | [现行边界及逐项验法](#wp-g1-07-delta) |
+
 ## WP-G1-05
 
 **A18现行增量**：同卡末节 “A18 WP-G1-05 定点工程依据” 为本WP当前审计后依据；仍遵原卡及现行专业授权。
@@ -76,11 +85,16 @@ STC-03／来源权利。依赖 05 的项目身份。03 约束字节与备份，0
 
 本节承接唯一综合审计§12.14—12.15及原308策略表a18_现行字段，原WP/主责/顺序、已验正证与准入纪律不变。下列精确单元按原责任落位，每ID仅此一主记录，其余为配合/共享、保留或检验，不是新施工计划或根因计数。若有冲突，仅按现行正式专业合同、A17收窄、真实差额核定。先看本卡直接适用段和原角色/授权。原旧实现状态只作形成时证据。
 
+<a id="wp-g1-05-delta"></a>
+
 ### A18 WP-G1-05 定点工程依据
 
 **现行主核：16项。** DLG-001 DLG-002 DLG-003 KNO-009 KNO-002 KNO-003 STD-B03 STD-R02 STD-R03 STD-R07 STD-R08 STD-R13 GAT-001 GAT-002 GAT-003 AST-002 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2a Protocol §11.8.4、KALC §21/Reader与合法来源、原D00已授权范围（须回读）及W4b L8具体合法D00接收候选。已有效原件/读回保留；无Registry/来源权利不启动，L8不扩大M5-01。
+
+<details>
+<summary>展开 WP-G1-05 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接16条；不是16个新工程任务）**：
 
@@ -104,9 +118,9 @@ STC-03／来源权利。依赖 05 的项目身份。03 约束字节与备份，0
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：DLG-007-S6-01→WP-G7-05；KNO-001-S6-01→WP-G7-04；KNO-011-S6-01→WP-G1-07；WAT-020-S6-01→WP-G3-03；S01-FINAL-09→WP-G1-03；S01-FINAL-10→WP-G1-04；S02-FINAL-01→WP-G7-02；S02-FINAL-07→WP-G7-02；S02-FINAL-08→WP-G1-03；S03-FINAL-01→WP-G1-03；S03-FINAL-09→WP-G1-03。
 
 **API原逐ID核验入口**（同一服务只做一次；源handler兼容、真实角色/对象/负例；未准入不运行）：
-- API-037 GET /api/studio/research-tasks/:id/materials（P/E5）：真实research-read，503 HOLD、no-store；S-03/AST-003/004；精确源和材料状态；原动作 API-037→FA-019-01。
-- API-049 POST /api/admin/assets/candidates（P/E2_CANDIDATE）：候选标题kind与自由来源/许可字段，缺显式Actor/版本/幂等；不证明正式资格；A17 E2候选：addAssetCandidate仅登记public.assets status=candidate，非自动Gate。title/kind/free source/许可字段、无具名Actor/版本/幂等现证；合法候选字段对应源登记规范，不扩大正式资格；原动作 API-049→FA-058-01。
-- API-063 POST /api/studio/attachments（P/E5）：真实私有字节、项目、幂等、Owner token及源绑定；不自动授权公开；S-03/AST-002；hash、恢复和权利；原动作 API-063→FA-015-02/FA-X-011。
+- API-037 GET /api/studio/research-tasks/:id/materials（P/E5）：真实research-read，503 HOLD、no-store；S-03/AST-003/004；精确源和材料状态；原动作 API-037→FA-019-01。 [查路由](../../../../apps/web/app/api/studio/research-tasks/[id]/materials/route.ts)
+- API-049 POST /api/admin/assets/candidates（P/E2_CANDIDATE）：候选标题kind与自由来源/许可字段，缺显式Actor/版本/幂等；不证明正式资格；A17 E2候选：addAssetCandidate仅登记public.assets status=candidate，非自动Gate。title/kind/free source/许可字段、无具名Actor/版本/幂等现证；合法候选字段对应源登记规范，不扩大正式资格；原动作 API-049→FA-058-01。 [查路由](../../../../apps/web/app/api/admin/assets/candidates/route.ts)
+- API-063 POST /api/studio/attachments（P/E5）：真实私有字节、项目、幂等、Owner token及源绑定；不自动授权公开；S-03/AST-002；hash、恢复和权利；原动作 API-063→FA-015-02/FA-X-011。 [查路由](../../../../apps/web/app/api/studio/attachments/route.ts)
 
 **U07动作验收引用**（不是授权或新增旧页面；按原ID对应真实业务行为正反例）：
 - FA-015-02 上传/关联合法材料附件 [P/HOLD]：S-03/AST-002/MH-A09-E4-001；关联API-063。
@@ -116,16 +130,23 @@ STC-03／来源权利。依赖 05 的项目身份。03 约束字节与备份，0
 - FA-X-011 画面建议缩略图后的加号 [HOLD]：AST-010/API042/072；关联API-063/API-072/API-042。
 
 **API035 来源域主承接（WP-G7-04/03及权限配合）：**
-- API-035 GET /api/studio/materials/:id（E2_CANDIDATE）：guardRoute(null,null)仅认证，public.assets按id读元数据，无对象Owner/资格/版本检查；A17 E2候选：guardRoute(table=null)只认证；SQL public.assets按id取元数据。实际合法公开域、DB权限来源需核，不能声称私有数据泄露；按真实作用域/对象资格、最小字段验证；原动作 API-035→FA-019-02。
+- API-035 GET /api/studio/materials/:id（E2_CANDIDATE）：guardRoute(null,null)仅认证，public.assets按id读元数据，无对象Owner/资格/版本检查；A17 E2候选：guardRoute(table=null)只认证；SQL public.assets按id取元数据。实际合法公开域、DB权限来源需核，不能声称私有数据泄露；按真实作用域/对象资格、最小字段验证；原动作 API-035→FA-019-02。 [查路由](../../../../apps/web/app/api/studio/materials/[id]/route.ts)
 - FA-019-02 展开素材证据与使用权 [P/E2_CANDIDATE]：AST-002/004、AUTH-02、API035；关联API-035。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-05 施工范围与验收](#wp-g1-05-scope) · [统一准出](README.md#card-close)
+
+<a id="wp-g1-07-delta"></a>
 
 ### A18 WP-G1-07 定点工程依据
 
 **现行主核：15项。** KNO-020 KNO-011 KNO-021 KNO-023 STD-005 STD-R09 STD-R10 STD-R11 STD-R12 STD-R15 STD-R16 AST-003 AST-004 AST-008 AST-014 逐项查同一现行策略CSV的a18_字段与原准入，原卡实现和已验正证只复用、不重做。
 
 **新增适用权威及具体边界**：W2a精确source/Reader/L1/L2与集合引用、W2b1依赖/P08、W2b2 U1/I回读；保留原材料记录、R15/R16已有规则，精确locator/权限/依赖修订，不写新图真源。
+
+<details>
+<summary>展开 WP-G1-07 本包逐项核差与验法（按编号查，历史判断以当前合同及证据校正）</summary>
 
 **原A16精确责任单元（原位承接15条；不是15个新工程任务）**：
 
@@ -147,4 +168,6 @@ STC-03／来源权利。依赖 05 的项目身份。03 约束字节与备份，0
 
 **共用/配合引用**（只核本WP实际端口及独立验法，不重复源实施）：KNO-016-S6-01→WP-G1-09；KNO-012-S6-01→WP-G1-09；DLG-002-S6-01→WP-G1-05；KNO-002-S6-01→WP-G1-05；DLG-003-S6-01→WP-G1-05；WAT-011-S6-01→WP-G3-01。
 
-**本包独立验收/准出**：以本卡原验收及A18补充适用的真实专业合同、使用原WP回执，具体源见已有A16附件（cross-group-root-cause-dedup-review-20261226.json原单元、stage6_final_trace_coverage、stage17 R2/R3；ordinary-user-journey-continuity-and-exit-review-20261227.json原API/action records）。所有引用保留原范围；只有原卡明确已准入且现证仍存在的工程差额才允许后续本地逐动作整改，未明实际政策/权利/未准入/DEFER保持条件；不将仅贴条款、证据不足、失败关闭或局部通过当作产品准出。当前云端A18不执行代码/测试/生产或开启本卡。
+</details>
+
+[回到 WP-G1-07 施工范围与验收](#wp-g1-07-scope) · [统一准出](README.md#card-close)
