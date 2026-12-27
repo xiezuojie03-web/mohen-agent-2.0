@@ -69827,5 +69827,1127 @@
     "audit_verdict": "A16_AUDIT_EXIT_MET_WITH_EXPLICIT_RETAINED_PRODUCT_LIMITS",
     "product_verdict": "NOT_PASSED; 0/40; ORDINARY_MEMBER_NOT_RUN; WORK_QUALITY_NOT_VERIFIED",
     "next": "A17 independent technical review per formal task definition and Owner authorization, followed only after A17 by A18. No STC-06 implementation or local transfer yet."
+  },
+  "stage17_R2_responsibility_counterreview": {
+    "date": "2026-12-27",
+    "source_head": "a033e57dfacae8b1bf8fe7064019ee18ba1f9611",
+    "source_first_documents": [
+      {
+        "path": "governance/mhka/MHKA-00_Governance_Charter.md",
+        "blob": "34ce16527640152128f6ce341b48b547414a1f04"
+      },
+      {
+        "path": "governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md",
+        "blob": "277c2a1746f5e62bd973d3281f2189049f6fa3dc"
+      },
+      {
+        "path": "governance/mhka/MHKA-03_Knowledge_World_and_Data_Architecture.md",
+        "blob": "a2276d861c72072be2ab93d7e60b23d9cad18652"
+      },
+      {
+        "path": "governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md",
+        "blob": "5f16a42079d097eff07b5c42574ce05093e278f0"
+      },
+      {
+        "path": "governance/mhka/MHKA-05_Software_Engineering_and_Operations.md",
+        "blob": "32e001d71d58e830867685e4da31678b17ce2a5e"
+      },
+      {
+        "path": "specs/AGENT_CONTRACT.md",
+        "blob": "55acae846b894bedd1337c51e7bf698f04bb3610"
+      },
+      {
+        "path": "specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md",
+        "blob": "1d7a3fdb46302a3c6607bc47ced424a6c1f347e3"
+      },
+      {
+        "path": "specs/API_TOOL_CONTRACT.md",
+        "blob": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+      },
+      {
+        "path": "specs/DATA_CONTRACT.md",
+        "blob": "b6ecd2cd57b3add5bf08e876c03ac79b50330595"
+      },
+      {
+        "path": "specs/EXPERIENCE_CONTRACT.md",
+        "blob": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+      },
+      {
+        "path": "specs/KNOWLEDGE_ASSET_LIFECYCLE_CONTRACT.md",
+        "blob": "ea96bd0c5519e2f2dd0470f67daf841489ea44d7"
+      },
+      {
+        "path": "specs/OPERATIONS_DEPLOYMENT.md",
+        "blob": "8d2a57aa04348e785a6ea1249e0f16e9247e5e44"
+      },
+      {
+        "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+        "blob": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+      },
+      {
+        "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+        "blob": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+      },
+      {
+        "path": "specs/data-production/MoHen_Data_Production_Protocol.md",
+        "blob": "afe86ae7954bc3be1946391219563927fa6ae954"
+      },
+      {
+        "path": "specs/data-production/gates/G0-G5_MACHINE_GATE_CONTRACT_V3.0.md",
+        "blob": "46b3d5a5eb0dc162b1c4c1ca88cb8fb53004c192"
+      },
+      {
+        "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+        "blob": "0db641a25048096aa31cf8e557489b5d3d06a536"
+      },
+      {
+        "path": "specs/experience-ui/H1_H2_H3_AND_COMPONENTS_CONTRACT.md",
+        "blob": "e3a64d198ff9d889ec38b94bbceccc31da84d7f7"
+      },
+      {
+        "path": "specs/data-production/standards/d05/主规_P5_D05可信发布与双读模型_V0.1.md",
+        "blob": "8dbb6ddbaf0279367180c1cb95d9cdfce35753a6"
+      },
+      {
+        "path": "specs/data-production/standards/d05/契约_P5_L5持久化_独立G5与双读消费_V0.1.md",
+        "blob": "4b9cd4be2f138c2428686356980e37ed56e99366"
+      },
+      {
+        "path": "tasks/implementation/PDW/PDW-06_R4_全平台整合HTML交互原型交付与自检报告_V0.1.md",
+        "blob": "bda3ed44157decb0104cb56e5747b026bddd87f3"
+      },
+      {
+        "path": "tasks/implementation/PDW/唯一设计初稿交付包/技术规范/Admin/Admin治理对象权限与审核发布技术规范_V1.1.md",
+        "blob": "aefd99cc4393798436184566b558725686fa6c75"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "f36ea4514d30bcf2e72e3453dfc8828b8c11e1e8"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "0e3de9ca8768e55355b896d3e2e3baa1bbd04694"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-07_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "a6b0be5e2d4f3c93ecff13796dfe8ae6163b1c4e"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G1-09_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "0371afdf9bc88ba7156064902df6b16445e51ab8"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G4-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "394bda00086c9a9b7d9238958f76ef2394f1253a"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-02_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "3125ab6738e4121296ebd096d78a9bf2cf6c0f63"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第三阶段_WP-G7-04_AI辅助独立技术复核记录_20261221_V0.1.md",
+        "blob": "94bdfabe5c120d59130925534ddb44f42cadd995"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_DirectorPlan与H1H2导演判断共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob": "c850fe4db3da6829e76af0ad93ce35538eda5fcb"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-02_H1限制传递与H2七项导演判断规范性定义补充及Owner待决报告_20261220_V0.1.md",
+        "blob": "faf1cc29272d840b662c21e932fd60930b0cbf7b"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04_ResearchTask状态与D链失败恢复共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob": "cea5e8d4b07f5cc45c777df48eb0dc2d8505a50c"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-04本阶段必做事项复核与第四批闭环报告_20261220_V0.1.md",
+        "blob": "963cb840fbf7ffbc954746d1f75eaccb5b5292f3"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07_研究观察Asset浏览补证与研究成果保存共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob": "226b915c9329a66500b023123dc4caa41438f922"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-07本阶段必做事项复核与第七批闭环报告_20261220_V0.1.md",
+        "blob": "fa6b7845f014789e448ea68b087e4ad9f7bc2a30"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_10跨包影响核验与本阶段准出补充报告_20261220_V0.1.md",
+        "blob": "8e7d56a7944a32b6c36d1bf2bb569260d1121256"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-09_认识工作面Claim证据解释比较共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob": "d0e4119a021c6508d7b1dec443885b7210e27708"
+      },
+      {
+        "path": "specs/data-production/standards/d02/主规_P2_D02统一文献理解与证据化观察机制.md",
+        "blob": "a4c8f8a175e69e7d43fb5bcb555210e251c1cbb9"
+      },
+      {
+        "path": "specs/data-production/standards/d02/契约_P2_新G2独立资格与D02-D03交接.md",
+        "blob": "433ad47cc51c26deb1d9a7a95f303a5f8844592f"
+      },
+      {
+        "path": "specs/data-production/standards/d02/契约_P2_新L2证据化观察与L1关联持久化.md",
+        "blob": "b749f5dd6cd908ee0d2fb6fd024d965aa0201e94"
+      },
+      {
+        "path": "specs/data-production/standards/d03/规范_P3_W01-W10历史世界建构专业方法.md",
+        "blob": "68ee5ae30abc7f4f6a61375cdd699208b5a31234"
+      },
+      {
+        "path": "specs/data-production/standards/d04/主规_P4_A01-A12人文发现机制与专业方法.md",
+        "blob": "d3c485e0531d8a0013119b43e848fc65ec5a60a9"
+      },
+      {
+        "path": "specs/data-production/standards/d05/规范_P5_P01-P08可信发布专业方法与双读消费_V0.1.md",
+        "blob": "92e98e2e9a90f4217d309b9e43750cf4d0793562"
+      },
+      {
+        "path": "apps/web/lib/publication-watch-sql.mjs",
+        "blob": "56fe79eff5a924039f53acb93bcab9efafdfaea5"
+      },
+      {
+        "path": "supabase/migrations/20261221170000_stc06_content_bound_formal_chain.sql",
+        "blob": "cea067af36ba7c9fe8fa37c147b3a58dae8041a7"
+      },
+      {
+        "path": "supabase/migrations/20261210120000_gate_qualification_content_bound_validity.sql",
+        "blob": "eb874dd18f502c758284c3574a9917f3bcd0e7fa"
+      },
+      {
+        "path": "supabase/migrations/20261210160000_gate_long_term_qualification.sql",
+        "blob": "9ca1cd117d082d482149e275c8a4724adffa34ef"
+      },
+      {
+        "path": "apps/web/app/api/admin/submissions/route.ts",
+        "blob": "50cb1f25571cb3ed47b2f96a90eb9098bcfd216e"
+      },
+      {
+        "path": "apps/web/app/api/admin/submissions/[id]/route.ts",
+        "blob": "8b9562f5aa20a5dcd7be8db5fa5f9fe7de68c4a0"
+      },
+      {
+        "path": "apps/web/app/api/help/articles/[id]/route.ts",
+        "blob": "9f0c1d04961129833c2fef47128afc2cdd35be2d"
+      },
+      {
+        "path": "apps/web/app/api/search/route.ts",
+        "blob": "889350f839b7a98a459ead813aeb2c7274087c63"
+      },
+      {
+        "path": "apps/web/app/api/studio/materials/[id]/route.ts",
+        "blob": "c2093c9763a60fba827bc6d1949b2944f39b2c5e"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/revisions/route.ts",
+        "blob": "b46dd617f21d4af9ba22445b750313af14176693"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/revisions/[rev]/route.ts",
+        "blob": "c79bc6661698a98e2741d90f32db9d042861f9d5"
+      },
+      {
+        "path": "apps/web/app/api/admin/assets/candidates/route.ts",
+        "blob": "74bfea08d3ccac3314085ddb2dd54d8d9d3aa912"
+      },
+      {
+        "path": "apps/web/app/api/admin/publications/[id]/unpublish/route.ts",
+        "blob": "efabe210e7f9c993bfb8866a9e124060cd7b2ee6"
+      },
+      {
+        "path": "apps/web/app/api/admin/publications/schedules/route.ts",
+        "blob": "9371b67b20a6dd3652da24655fad642fd4770982"
+      },
+      {
+        "path": "apps/web/app/api/admin/settings/route.ts",
+        "blob": "b547b240e7c9e34d52b48ebc866222ef63e7cf59"
+      },
+      {
+        "path": "apps/web/app/api/admin/submissions/[id]/decision/route.ts",
+        "blob": "92990033134d2f11bf3a1c88493a103a41ee890d"
+      },
+      {
+        "path": "apps/web/app/api/admin/submissions/batch/route.ts",
+        "blob": "3a22aa01b491f7dca76a46f08dcc663efdadfd4c"
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+        "blob": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+      },
+      {
+        "path": "apps/web/app/api/studio/conversations/route.ts",
+        "blob": "255966e73d04cd665fcd0cf0f7fc6f5e2c37f8f7"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/rewrite-decisions/route.ts",
+        "blob": "ebcb47ffd1da6b9faf6e408cf6a4b773981170f6"
+      },
+      {
+        "path": "apps/web/app/api/studio/works/[id]/revisions/[rev]/panels/[panel]/route.ts",
+        "blob": "89ca3de1a5823905da12ede1fd5b7adb9a1b1f95"
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/insight-views/route.ts",
+        "blob": "4943cd3f57e2b6bfb30a13480c248926409cb130"
+      },
+      {
+        "path": "apps/web/lib/publication.ts",
+        "blob": "2102c8c64803bc360b51fc4739b55ca942e3eb66"
+      },
+      {
+        "path": "apps/web/lib/formal-publication-chain.ts",
+        "blob": "2a6fe15bf8f1e829a0093565bbc5b763e946eaeb"
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/research-gaps.ts",
+        "blob": "8370bca9f439e86fd82ad04e1fdfe9217d8ce63a"
+      },
+      {
+        "path": "apps/web/app/lib/mohen/live-task-store.ts",
+        "blob": "86f33c57da92145fa778c8e575a94edf1e34c817"
+      },
+      {
+        "path": "apps/web/lib/auth.ts",
+        "blob": "1d774d82cbe3fd8919125783f417d4663281b5f8"
+      },
+      {
+        "path": "apps/web/lib/guard.ts",
+        "blob": "d97bb1ff003c0cce2c334b7183ba7d9479678d9d"
+      },
+      {
+        "path": "apps/web/lib/fine-capabilities.ts",
+        "blob": "ab5a52d6ea9d8cb7f185edcbdc1df64fa7b21620"
+      },
+      {
+        "path": "apps/web/lib/studio-creation.ts",
+        "blob": "5a8b61ff32ba4b68747d01b3935dc97a033a10f7"
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/research.ts",
+        "blob": "10e565c455a2ac57e1da5248909c33bdc7395678"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06_合格知识检索与研究缺口投影共享对象定点整改依据报告_20261219_V1.0.md",
+        "blob": "ecd436e1d04070dcf19db1957e5ecbcfdf936381"
+      },
+      {
+        "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G1-06本阶段必做事项复核与第六批闭环报告_20261220_V0.1.md",
+        "blob": "21a6838b33f6e4240a3680a0df64c20712130325"
+      },
+      {
+        "path": "apps/web/lib/admin-assets.ts",
+        "blob": "109866ebe21121f14dbfb9698b50ae06ef98b02f"
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/research-prerequisites.ts",
+        "blob": "81dea908a21b5ba08af6e6fc1983fbc24238ad15"
+      },
+      {
+        "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+        "blob": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+      }
+    ],
+    "structural_unit_coverage": {
+      "raw_unique": 410,
+      "raw_total": 415,
+      "final_units": 410,
+      "duplicate_final": [],
+      "missing_final": [],
+      "extra_final": [],
+      "missing_required_fields": [],
+      "unknown_type_override": [],
+      "capability_records": 308,
+      "capabilities_unique": 308,
+      "capabilities_no_handoff": [],
+      "family_count": 83
+    },
+    "independent_candidate_decisions": [
+      {
+        "id": "WP-G4-02-S6-IND-03",
+        "disposition": "E3限定＋D3仅候选",
+        "authority": "B3 §11.3.7 HOME焦点/来源/限制与Live逐卡引用、§11.3推荐边界",
+        "reason": "已持有合法evidenceRef须向用户展示可回查依据；只读策展理由/无证状态不得冒语义推荐，D-02继续DEFER。具体未明逐卡推荐字段才补设计。"
+      },
+      {
+        "id": "RC-SHARED-03.a",
+        "disposition": "D3有限增量＋E3既有义务",
+        "authority": "EXPERIENCE §9.3、API_TOOL §10.4、产品体验§2.3、AGENT §7/8",
+        "reason": "通用Envelope/TaskReceipt字段、状态及鉴权已明，撤全局字段未定义假设；仅缺具体方向源/目标落点、持久绑定及跨面接受/恢复责任映射时补D，已明字段丢失E。"
+      },
+      {
+        "id": "RC-REVIEW-23.a",
+        "disposition": "E3限定＋HOLD",
+        "authority": "ContextEnvelope现行合同与Host M5既有合法Studio路径",
+        "reason": "五面合法同Task承接与已有合法动作投影接线归E；无ProjectRef且无授权正确拒绝，不扩大Live授权。"
+      },
+      {
+        "id": "C-02-FR2.a",
+        "disposition": "E5＋精确锚点E3（无泛D）",
+        "authority": "B3 §11.3.7 C02、§11.9逐连接ReturnAnchor",
+        "reason": "现行精确WorkRef/源card/轨道回程已规定；同版正向真实窄证继承，完整字段/真实恢复待验。"
+      },
+      {
+        "id": "XWK-003-S6-01",
+        "disposition": "D3索引与GL013设计；E3待准入",
+        "authority": "B3 C07/PD05、§6.1正式Mapping，SECURITY §12/14",
+        "reason": "C07方向合同已有，ProductLevel审批角色与申请合同未齐；C07索引语义归位；不得强派C06或解除旧HOLD。"
+      },
+      {
+        "id": "X01-FINAL-02.b",
+        "disposition": "E3已明确差额＋HOLD正向输入",
+        "authority": "B3 §11.4.9、§19.10.2—.6",
+        "reason": "现有分类器已接，逐边精确证据/对象/方向的共享源及合法消费投影按既有字段整改；缺合格输入继续诚实降级。"
+      },
+      {
+        "id": "KNO-016-S6-01",
+        "disposition": "E3/E4限定＋实测待验",
+        "authority": "B3 §19.10/19.14；实际Revision边、Legacy无钉扎",
+        "reason": "领域主张真实精确证据和端点、权限/词典已定义，旧候选数据不证明完全未实现，源生产差额与EXP消费者分开。"
+      },
+      {
+        "id": "KNO-012-S6-01",
+        "disposition": "E3/E4限定＋待证",
+        "authority": "B3 §19.16、19.18",
+        "reason": "支持、反驳、语境、独立性完整设计已有；真实关联旧仅supports不是全未实现，按精确Evidence Revision/来源对照补已明差额和正向验收。"
+      },
+      {
+        "id": "RC-SHARED-12.b",
+        "disposition": "E3已有义务＋D3物理依赖",
+        "authority": "D05 Protocol §11.7；P5方法规范§七、P5成果资格§九",
+        "reason": "专业八方法和六类L5产消已定义；真实差额在各类型字段/Registry执行/Receipt与部署绑定，未冻结的具体机器接口才补D；不重写方法。"
+      },
+      {
+        "id": "KNO-025-S6-01",
+        "disposition": "E2/E3＋D3仅实际发布动作映射",
+        "authority": "P5 G5契约§三/八/九、Protocol §11.7、B3 G5",
+        "reason": "消费者、purpose、scope、Revision互相独立已明确，区分producer/visual/agent/watch目标；只补实际publication_action/purpose命名与逐用途绑定缺失，不因0数据判D。"
+      },
+      {
+        "id": "KNO-021-S6-01",
+        "disposition": "E3/E4；D3仅精确物理绑定候选",
+        "authority": "B3 §19.15.3—.7、P5 §9.4",
+        "reason": "依赖图、精确端点和传播义务已明；964旧边不可猜，现物理写/回读/资产绑定实际缺口和LEGACY_UNPINNED隔离；不再造图。"
+      },
+      {
+        "id": "STD-D08-S6-01",
+        "disposition": "D2/D3具体交付后续作对象；E按现有",
+        "authority": "B3 §11.5.11.3 E、C04及Studio合同",
+        "reason": "已经规定交付返回创作/研究，需补同任务补证与已交付版派生新研究的来源Revision/Submission/Decision/Reopen身份/授权与回执区分；不默认新Root。"
+      },
+      {
+        "id": "G04-FINAL-04.a",
+        "disposition": "E2静态候选/E5",
+        "authority": "产品体验§2.4、LiveTaskStore错误/恢复合同",
+        "reason": "同任务offline/online投影失败应明确状态，已有刷新恢复窄证不重跑；具体浏览器竞态留本地复验。"
+      },
+      {
+        "id": "WP-G7-02-S6-01",
+        "disposition": "E2明确逐请求范围；D2仅请求角色选择语义若确有缺",
+        "authority": "SECURITY §14.1/14.3.1/14.4，Admin V1.5 §3—6",
+        "reason": "活跃主体、项目、对象、动作、用途、期限及具名Grant已有规定，通用operator bypass明确E；不凭单人多角色推必须新角色切换UI。仅未明请求级有效岗位选择/审计实现映射补D。"
+      },
+      {
+        "id": "S04-F02.a",
+        "disposition": "E2静态候选（服务/调用方各守门）",
+        "authority": "SECURITY §14.4、API_TOOL §2/CAS、S04",
+        "reason": "ownerOnly=false不能证明真实泄露，源服务Actor参数及明确所有调用方需校验；以现行逐对象授权而不是角色标签定点整改。"
+      },
+      {
+        "id": "RC-REVIEW-18.a",
+        "disposition": "E2/E5明确对象；D只ProductLevel另项",
+        "authority": "SECURITY §14.1，CAPABILITY_STATUS §1.1",
+        "reason": "Principal/Account现有基础与真实Grant/Membership样本0分别，已有具名生命周期规则；不新增第二主体或将未发生当缺陷；实际受控正例后验。"
+      },
+      {
+        "id": "RC-SHARED-06",
+        "disposition": "E2静态差额/运行待证",
+        "authority": "SECURITY §12.4/14.4，PERSISTENCE §6.2",
+        "reason": "EXP Owner-only应用已有，实际RLS/ACL与运行角色分层独立核；无证明不声称泄露，最小低权运行验收。"
+      },
+      {
+        "id": "RC-REVIEW-30",
+        "disposition": "E2/E5候选保留",
+        "authority": "SECURITY §10/12.4，KALC §11/17",
+        "reason": "assets实际RLS/GRANT和Storage角色需非秘密证据验证；已明确逐对象许可与hash，不扩权；未取得合法样本不跑。"
+      },
+      {
+        "id": "S02-FINAL-06.a",
+        "disposition": "E2候选精确权限",
+        "authority": "项目权威对象权限；Data/SECURITY Owner及真实runtime role",
+        "reason": "TITLE UPDATE调用存在与ACL S/I证据冲突，实际应用连接角色当前不可推断；本地非秘密实际角色核验，若缺UPDATE需最小授权或专用端口设计。"
+      },
+      {
+        "id": "RC-REVIEW-17",
+        "disposition": "E4候选仅历史来源",
+        "authority": "OPERATIONS_DEPLOYMENT / 迁移原件 / RC32",
+        "reason": "迁移账与当前对象源不一致，不能回放历史DDL；需原迁移来源/真实Catalog对账；已有两轮隔离恢复保留。"
+      },
+      {
+        "id": "W-03-FR2.a",
+        "disposition": "E2/E3现行逻辑已明；物理映射如确需D3",
+        "authority": "API_TOOL §10.6、PERSISTENCE §6.4",
+        "reason": "chapter_ref/segment_ref、playhead unit、主体/精确Revision/device Scope都有明确义务，旧主键迁移已实证；具体表物理差额不能空谈D。"
+      },
+      {
+        "id": "RC-REVIEW-29.b",
+        "disposition": "D3仅申请与生效期区别；E按已明",
+        "authority": "SECURITY §12.2、API_TOOL §10.1、B3 PersonalDataGrant对象",
+        "reason": "expires_at、撤回及默认拒绝已明；申请回执中具体请求期限需和签发有效期限明确，不暗定默认。持久显示/生效期限不匹配才工程整改。"
+      },
+      {
+        "id": "P-03-FR1",
+        "disposition": "E3已有合法证据读取义务＋候选生成HOLD",
+        "authority": "B3 §11.7.11、API_TOOL §10.1",
+        "reason": "用户主动表达/候选验收明确；具体源可核验Ref应可解释、授权后安全回查。Agent候选未准入不得强接G2/推断兴趣。"
+      },
+      {
+        "id": "PER-004-S6-01",
+        "disposition": "E3/E5限定",
+        "authority": "B3 §11.7.11.2/.6 domain_events",
+        "reason": "事件主体、显式兴趣演变及合法来源既有；源失效与表达回读、图关系真实测试，非新增事件系统。"
+      },
+      {
+        "id": "P-03-FR5.c",
+        "disposition": "E2范围明确；COPY准入HOLD",
+        "authority": "B3 §11.7.13 PD02/08",
+        "reason": "导出/删除预览Copy与Reference区分明确，真实Copy合法写入HOLD；不得漏已有可处理副本，也不得实际执行真实清除。"
+      },
+      {
+        "id": "G04-FINAL-03.b",
+        "disposition": "E3既有PD03消费义务＋D剩余提示生命周期",
+        "authority": "API_TOOL §10.1、产品体验§2.4",
+        "reason": "Live提示缺；已明确的audio/proactive/type开关真实消费者与账号隔离不等所有触发规则都已明。新主动提示去重/再次触发生命周期先D，不能延误已有偏好消费的精确工程。"
+      },
+      {
+        "id": "WP-G4-04-S6-03",
+        "disposition": "D/E分责已经明确",
+        "authority": "Agent/Experience/API已有Proposal/TaskReceipt授权；KALC/PD07/PD04",
+        "reason": "MOH020建议决定生命周期、AST013同意/HOLD是D/准入；MOH011明确提案与回执、Adapter卸载、错误静默属各E；不把复合总结另派。"
+      },
+      {
+        "id": "RC-REVIEW-38",
+        "disposition": "E3引用/动作回执；D3仅缺具体动作映射",
+        "authority": "EXPERIENCE §9.3、AGENT_PRO §8/ExecutionReceipt段",
+        "reason": "ExecutionReceipt属于专业方法/Tool；TaskReceipt属于Experience。撤销创造‘全局独立ExecutionReceipt’要求，补专业Receipt引用、获准普通ActionReceipt/状态映射，不建第三真源。"
+      },
+      {
+        "id": "G06-FINAL-01",
+        "disposition": "E1/E3已明确原语＋E5",
+        "authority": "B3 G-06 §3/6.1",
+        "reason": "共享Button/Input/Focus/Loading/Empty/Error/ReducedMotion已有义务；已有原语保留，统一实际缺口及六面使用验收，不全替换CSS。"
+      },
+      {
+        "id": "G06-FINAL-05",
+        "disposition": "现行已有数值；无确认D（仅命名映射若确需）",
+        "authority": "产品体验§1.3规定4px倍数及8/12/16/24/32/48/64",
+        "reason": "不要因没有命名spacingToken新增产品规则；工程按现有数值/适用组件消费，必要技术Token映射是实现责任。"
+      },
+      {
+        "id": "WP-G1-03-S6-01",
+        "disposition": "D2范围限定",
+        "authority": "B3 Studio委托、API/Agent任务与幂等；S1 F01/F05",
+        "reason": "已有明确结构化Brief、U0与回执；尚缺跨重载未知提交恢复/同Task澄清和明确新委托的具体状态；补可操作用户决策规则，不能用文本同义去重。"
+      },
+      {
+        "id": "WP-G1-03-S6-02",
+        "disposition": "E3已明确",
+        "authority": "STD-B01/B04/B06、B3 §11.5.11.3 A/B",
+        "reason": "Host仅prompt缺结构化默认/约束显示与确认，和已明确Brief/回执义务直接对应；Agent理解不得当作用户确认。"
+      },
+      {
+        "id": "S01-FINAL-03",
+        "disposition": "E5＋既有澄清E",
+        "authority": "阶段1 F01、STD-B02/MOH010明确接线",
+        "reason": "同任务持久澄清/答复纠正为明确义务，已实测问题未显示；实际刷新多轮待真实验收。"
+      },
+      {
+        "id": "WP-G1-04-S6-01",
+        "disposition": "E3/E5现行设计已明；撤整体D候选",
+        "authority": "WP-G1-04定点依据§3—6＋B3 §11.5.11.3/7",
+        "reason": "已明确Run/Stage/Gate/责任/缺失依赖、补正/恢复条件与真实Receipt；用户暂停停止正证保留。DLG007跨阶段物理 handoff单独D，不重写DLG008规则。"
+      },
+      {
+        "id": "WP-G1-06-S6-02",
+        "disposition": "E3/E5现行设计已明；撤D候选",
+        "authority": "WP-G1-06原依据G1-06-C/D及闭环报告§5.4",
+        "reason": "精确缺口条件+对象/Revision+新证据/资格/权利，关闭重开记录Actor、时间及前后状态已定义；现类别/非空关闭、READ_BACK/DECISION_GAP缺路、来源聚合丢失是工程。"
+      },
+      {
+        "id": "WP-G1-06-S6-03",
+        "disposition": "E3已明义务＋Provider HOLD",
+        "authority": "WP-G1-06合格只读检索和B3 §11.5.11/13.6",
+        "reason": "已有合法检索scope及回执、跨Project L0—L4未证；角色恢复按G1-04既有合同，Provider不得未经授权外发。"
+      },
+      {
+        "id": "WP-G1-05-S6-01",
+        "disposition": "E3已明确登记/来源投影＋具体D00运营接口校核",
+        "authority": "B3 §19.1/19.5、D00主规/P0.2、KALC source_anchor",
+        "reason": "已获准项目内来源身份/版本/定位/权利、手动UNBOUND→正式绑定既有规则明确；实际登记入口/用户可读回执缺；仅确实未明的手动绑定字段/来源证明流程补设计。"
+      },
+      {
+        "id": "WP-G1-05-S6-02",
+        "disposition": "E2/E3已明Provider限制＋D3合法无授权路径候选",
+        "authority": "Source Registry/P0.1、KALC九动作权利",
+        "reason": "Commons retrieval-only、LOC/Wikisource无Registry授权明确，不开放；逐来源用户不可用原因和合法人工入账策略若缺才D，不为未批准Provider补工程。"
+      },
+      {
+        "id": "WP-G1-05-S6-03",
+        "disposition": "E3既有任务/来源绑定＋HOLD",
+        "authority": "B3 §19.1、原源选择source-selection代码/真实QA日志",
+        "reason": "选择不是取得；源/Task/Actor/locator逐项绑定已明，Commons discovery违反限制；缺合法Provider仍拒绝。"
+      },
+      {
+        "id": "KNO-002-S6-01",
+        "disposition": "E5＋具体工程差额按明确合同",
+        "authority": "B3 §19.5、D01 P1契约",
+        "reason": "读取质量/定位/异常和交接逻辑已有；历史0质量记录不能单证未实现，精确当前读回/补读链有待验，保留历史单原件真实签发。"
+      },
+      {
+        "id": "DLG-003-S6-01",
+        "disposition": "E3/E5已有主体设计；D3仅未明具体执行绑定",
+        "authority": "B3 §19.7.2—.9与P2契约",
+        "reason": "D02对象、结构树/声音/证据、候选审查、角色、异常、回读/验收已经明确；不增加整套D02工作台设计任务；确需新方法物理绑定才定点D。"
+      },
+      {
+        "id": "KNO-011-S6-01",
+        "disposition": "E3/E4限定＋待验",
+        "authority": "B3 §19.15.2—.8",
+        "reason": "合法精确双向谱系、源Version/Raw/ReadUnit/Evidence/Claim/WorkRevision设计已有；现旧版本边和locator验证不足，具体工程差额与撤权传播分别。"
+      },
+      {
+        "id": "WP-G1-07-S6-05",
+        "disposition": "E2现行精确L2合同",
+        "authority": "KALC §16 AST004、B3 §19.7.5—.6",
+        "reason": "原句位置、声音/转引/反证、精确锚点与内容冲突已有约束，不能任意接受通用JSON；按已明字段进行校验，不新增第二证据模型。"
+      },
+      {
+        "id": "DLG-004-S6-01",
+        "disposition": "D3可执行方法绑定；E3已明专业合同",
+        "authority": "B3 §19.19.3—.7、P3 W01—10方法",
+        "reason": "W/N方法及输入输出/Registry/Receipt共性已给，W07窄正例不外推；只补各实际Job/方法版/具体IO schema/许可绑定未明部分，不重新设计W01—10。"
+      },
+      {
+        "id": "DLG-005-S6-01",
+        "disposition": "D3可执行方法绑定；E3已明专业合同",
+        "authority": "B3 §19.20、P4 A01—12，G4五用途",
+        "reason": "A方法/五用途/独立资格已给；A06窄解释不外推，特定执行Registry/job/字段/Receipt物理绑定才D。"
+      },
+      {
+        "id": "WP-G1-09-S6-02",
+        "disposition": "E3已有专业/用户行为；D仅六项细分责任接口缺口",
+        "authority": "B3 §11.5.11.3 C、§19.10/17/19/20，WP-G1-09只I01/05/09",
+        "reason": "I02事实解释、I03关系变化、I04时空、I06母题、I07当下、I08问题、I10回证具体已有专业合同；组织未归主责部分补职责索引、源/目标对象回执和物理投影，非重做历史方法。"
+      },
+      {
+        "id": "KNO-014-S6-01",
+        "disposition": "E3/E5范围保留",
+        "authority": "B3 §19.6",
+        "reason": "稳定Entity/Revision/身份匹配及合并拆分设计已有，当前0样本不证全工程缺；真实有权样本及回滚路径待验。"
+      },
+      {
+        "id": "KNO-015-S6-01",
+        "disposition": "E3/E5范围保留",
+        "authority": "B3 §19.9、§19.14",
+        "reason": "独立Event/EventParticipation/Change设计明，历史0或56候选区分；真实角色/时空/证据待验，不伪造数据。"
+      },
+      {
+        "id": "KNO-017-S6-01",
+        "disposition": "E3/E4范围保留",
+        "authority": "B3 §19.11、19.14",
+        "reason": "原纪年、历法/精度/区间/冲突合同已有，历史9/98非完整；逐主张合法时空验证与UI时间轴不同。"
+      },
+      {
+        "id": "WP-G1-09-S6-05",
+        "disposition": "E3已明确义务（无整体D）",
+        "authority": "KALC §10/16 AST005/006/007+B3 §19.9—.20",
+        "reason": "三类Asset类型化字段已明，通用kind不够，工程针对类型验证/编辑/真实引用；仅真实物理映射未知才单列D。"
+      },
+      {
+        "id": "WP-G1-07-S6-04",
+        "disposition": "E3已有补证/集合规则；D3仅确需精确顺序语义",
+        "authority": "WP-G1-07原依据§3/4、KALC §16、B3 Studio",
+        "reason": "R15补证版本/原Task/快照、R16正式跨L引用与逐项验权已有；精确服务器验证与回读是E；一般成员顺序如未明确用户必须编辑/还原，先确认适用再D，禁止新表。"
+      },
+      {
+        "id": "M5-03-finding-3.a",
+        "disposition": "E3限定＋D若具体组件执行绑定未明",
+        "authority": "H1/H2/H3合同§4.1—4.6",
+        "reason": "19组件专业定义和最低合同字段已有，不整体重做；每组件实际动作/权利/状态/同版回退若未接归E，未授权外部处理保持HOLD。"
+      },
+      {
+        "id": "STD-C02-S6-01",
+        "disposition": "E1/E3已有比较合同；独立评分非确认D",
+        "authority": "B3 §11.5.11.3 C、H2 D7、WP-G1-02",
+        "reason": "相同字段A/B比较、来源/风险/未选及行为已有，缺结构化差异/选择回读属E；不强加独立数值评分或新意见对象。"
+      },
+      {
+        "id": "WP-G1-02-S6-02",
+        "disposition": "E3既有不可变引用义务；D3仅详细采纳记录物理/理由若缺",
+        "authority": "KALC §2/16/18、WP-G1-02、H2现行合同",
+        "reason": "AST009精确Plan来源/采纳与版本、来源/回读已明；正文public.director_plans保持唯一，封套/采纳记录精确可验证，未明机器字段才补。"
+      },
+      {
+        "id": "STD-C10-S6-01",
+        "disposition": "E3明确accept/reject/CAS；D3候选具体暂缓/理由",
+        "authority": "B3 §11.5.11.3 D、API-079、MOH020",
+        "reason": "精确WorkRevision上用户采纳/拒绝与实际结果映射归E；暂缓、调整、理由是否适用需不混同一般Agent建议流程；不另建版本真源。"
+      },
+      {
+        "id": "STD-C12-S6-01",
+        "disposition": "E1/E3现行版本比较＋D3候选额外比较粒度",
+        "authority": "B3 §11.5.11.3 D及H3合同",
+        "reason": "两精确Revision、内容和来源/权利比较已有；逐Beat差异及真实修改可回查；仅若确需发布影响对照的具体未知规则补设计。"
+      },
+      {
+        "id": "STD-D01-S6-01",
+        "disposition": "E3按既有预检与失败义务；D3候选承载",
+        "authority": "B3 §11.5.11.3 E、§11.5.4、API_TOOL",
+        "reason": "精确Revision、权利/G资格、内容变化重验与逐项原因定义明确；预检服务回执与结果绑定归E。独立签名PreflightSnapshot非已批准对象，不新建第二真源。"
+      },
+      {
+        "id": "A-01-finding-3.b",
+        "disposition": "E3明确Owner原则；D2/D3分流具体桥接",
+        "authority": "Admin V1.5/体验§6与B3 §11.6.14冲突",
+        "reason": "仅实际Owner保留事项可归Owner；全HOLD旧接续冲突需原位校准，已明普通系统/Agent/Studio分流工程；13条误归不是13真实决定。"
+      },
+      {
+        "id": "RC-REVIEW-33.a",
+        "disposition": "D3仅具体逐动作冲突政策；既有规则E2",
+        "authority": "SECURITY §14.3/14.3.1 Admin V1.5",
+        "reason": "单人可兼岗与普通审核发布可兼任已明，非作者独立Reviewer及Gate独立、具名Grant各自，未明具体政策场景才补。不得要求额外Owner签。"
+      },
+      {
+        "id": "ADM-009-S6-01",
+        "disposition": "E1不可用提示；D3候选定时发布范围",
+        "authority": "B3 C04/A03与API052实际旧调度",
+        "reason": "never_qualified仍WATCH入口差额直接E；定时发布政策、确切版/实际Actor/到期重验与取消回执需具体定义，原旧任务不视正式授权。"
+      },
+      {
+        "id": "RC-REVIEW-40.a",
+        "disposition": "E2既有原子预算/尝试义务＋E5实际成本",
+        "authority": "AGENT_PRO/Runtime Tool权限账本、API_TOOL §4",
+        "reason": "已明预算原子预占、幂等/未知回执与真实用量；实际Provider费用未证不推断，外部调用维持授权门。"
+      },
+      {
+        "id": "P-01-FR3.a",
+        "disposition": "E5范围保留",
+        "authority": "产品体验§7.1/PDW R4、PersonalProfile现行合同",
+        "reason": "独立Profile与五区实际体验未完整验，已有身份/资料及局部Personal真实证据继承，具体缺UI按当前设计定点。"
+      },
+      {
+        "id": "WP-G7-04-S6-01",
+        "disposition": "E3/E5已有视觉对象完整设计；撤整体D候选",
+        "authority": "B3 §19.13.2—.7、19.14",
+        "reason": "VisualObject Anchor/Revision、描绘对象、CorrespondenceClaim、locator、四轴权利、状态及验收已明；实际裁切/精确绑定未证或未接，不另造视觉结构；仅确切物理映射需补则D3。"
+      },
+      {
+        "id": "WP-G6-02-S6-SUP-02",
+        "disposition": "E1/E3标签Assignment语义已明；无已读D需求",
+        "authority": "B3 §11.7.4 Tag/TagAssignment字段",
+        "reason": "Tag与Assignment分别有明确生命周期，未定义已读；修正已读错误文案、呈现真实关联，不建立Tag read字段。"
+      },
+      {
+        "id": "KNO-020-S6-01",
+        "disposition": "E3/E4限定",
+        "authority": "KALC §2/11/16、B3 §19.1与19.15",
+        "reason": "资产精确身份/权利/freshness/Storage应分别验证；全unknown合法拒绝与未实现不同，物理链/依赖验证按已明范围。"
+      }
+    ],
+    "alias_review": [
+      {
+        "id": "MOH-009-S6-01",
+        "canonical": "MOH-006-S6-02",
+        "scope": "同一个Brief/Task持久缺焦点refs/Revision；保留焦点源独立准确性、研究与来源范围。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "MOH-009-S6-02",
+        "canonical": "MOH-006-S6-01",
+        "scope": "同一Host→LiveTaskStore→M5丢传情境；焦点/上下文各自对象字段仍验。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "MOH-009-S6-03",
+        "canonical": "MOH-006-S6-05",
+        "scope": "共享完整跨面验证路径，不是新增工程；焦点精确版负例仍保留。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "XWK-005-S6-01",
+        "canonical": "RC-REVIEW-26",
+        "scope": "同一EXP→WATCH源端接线，XWK005的Focus/Evidence及回程验收独立。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "XWK-017-S6-01",
+        "canonical": "RC-SHARED-02",
+        "scope": "同一producer借用WATCH目标consumer差额，目标资格和同版验证各保留。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "G03-FINAL-03",
+        "canonical": "RC-REVIEW-18.b",
+        "scope": "同一注销服务端撤销未证，保留当前cookie-only真实披露、不将空迁移证据当故障。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "XWK-009-S6-01",
+        "canonical": "RC-SHARED-08",
+        "scope": "同一C05 DEFER/NOT_CONNECTED，不列确认缺陷/不授权；Personal窄路径另。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "P-01-FR1",
+        "canonical": "RC-REVIEW-27.b",
+        "scope": "同一Personal深链region/journey未消费；实际WATCH同章回程E5仍独立。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "MOH-016-S6-01",
+        "canonical": "G04-FINAL-03.a",
+        "scope": "同一提示生命周期待定；现有PD03偏好/去重和事件依据不重写，补缺频率/忽略后再提示/投递回执等。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "MOH-005-S6-02",
+        "canonical": "G04-FINAL-03.b",
+        "scope": "仅Runtime主动提示接线共用，保留MOH005既有PD03提示开关/类型真实消费E的独立验收，不因新触发策略D而把已明义务全部推迟或再造Preference。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "WP-G4-04-S6-01",
+        "canonical": "MOH-002-S6-01",
+        "scope": "同一PD07通用会话对象/生命周期设计，现有Studio conversation及ResearchTask独立业务真源不合并。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "MOH-017-S6-01",
+        "canonical": "MOH-002-S6-01",
+        "scope": "PD07同一设计，分页保留删除、跨设备恢复及授权引用作为独立具体验收保留。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "WP-G4-04-S6-02",
+        "canonical": "MOH-007-S6-01",
+        "scope": "同一可确认摘要版本/证据/作用域合同，具体确认/纠错与可读投影不吞并。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "H02-FINAL-01",
+        "canonical": "RC-REVIEW-28.a",
+        "scope": "同一HOM005三视图缺施工级设计；与HOM006层级语义及D02推荐HOLD分开。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      },
+      {
+        "id": "A-02-finding-2.b",
+        "canonical": "A-02-finding-1.a",
+        "scope": "仅合并ImpactAssessment缺闭合规则的设计子责任；保留当前影响评估源关联/状态/读入口E，不作为整个发现关闭。",
+        "verdict": "SAME_SHARED_SUBCLAUSE_ONLY"
+      }
+    ],
+    "api_direct_review": [
+      {
+        "id": "API-009",
+        "disposition": "E3",
+        "finding": "GET仅listSubmitted()，无req分页/筛选，Admin队列精确对象和页/筛选回程；保留Owner/Reviewer现有Guard，不新增目录真源。"
+      },
+      {
+        "id": "API-010",
+        "disposition": "E3/E2风险",
+        "finding": "实际getLatestRevision(id)而非冻结SubmissionSnapshot，空返回200/null；现行Admin V1.5精确投稿审核明确，逐对象角色/精确版读取，错版/无权拒；不推实际泄露。"
+      },
+      {
+        "id": "API-021",
+        "disposition": "E2",
+        "finding": "API_TOOL明确无文章404、超长ID400；当前GET返回200/available:false，无显式长度检查。公开help不需知识G5，既有slug/ID兼容，适配调用者。"
+      },
+      {
+        "id": "API-031",
+        "disposition": "E3",
+        "finding": "仅q、retrieveMaterials(terms,12)无合法qualification传参，work slice12，无cursor；API_TOOL §11.1 filters/cursor现有。逐合法公开Ref及资格、失败/空态/续页验证。"
+      },
+      {
+        "id": "API-035",
+        "disposition": "E2候选",
+        "finding": "guardRoute(table=null)只认证；SQL public.assets按id取元数据。实际合法公开域、DB权限来源需核，不能声称私有数据泄露；按真实作用域/对象资格、最小字段验证。"
+      },
+      {
+        "id": "API-043",
+        "disposition": "事实纠偏/E5",
+        "finding": "真实GET在同文件有额外Owned SQL、limit50、no-store，保留POST；旧METHOD_MISSING撤销；具体历史资格/调用正反待验，不用该列表冒充任意单版完整GET。"
+      },
+      {
+        "id": "API-044",
+        "disposition": "E1",
+        "finding": "同路径唯POST；API_TOOL明确GET精确不可变Revision和Owner/失效拒绝。API043 limit50列表非完整精确接口，复用正文读服务不造同义真源。"
+      },
+      {
+        "id": "API-049",
+        "disposition": "E2候选",
+        "finding": "addAssetCandidate仅登记public.assets status=candidate，非自动Gate。title/kind/free source/许可字段、无具名Actor/版本/幂等现证；合法候选字段对应源登记规范，不扩大正式资格。"
+      },
+      {
+        "id": "API-051",
+        "disposition": "E2候选",
+        "finding": "第一次isOperator fresh，第二次getSessionUser可能无UID而formalWithdraw回退system；静态竞态风险，不声称已越权。真实具名Actor、精确发布指针及审计。"
+      },
+      {
+        "id": "API-052",
+        "disposition": "D3适用政策＋E2",
+        "finding": "schedule仅work_id/publish_at，cancel总true，processDueSchedules以scheduler当前latest路径重验资格但未钉死预约Revision；是否允许未来定时公开需有效政策。不得擅自安排发布。"
+      },
+      {
+        "id": "API-054",
+        "disposition": "D3允许键/值与Actor政策＋E2已明白名单",
+        "finding": "API_TOOL明文要求服务层列举key whitelist与非法key400，当前setSetting泛型upsert；明确允许配置+scope/版本/Actor，其余拒绝。GET/POST当前fresh operator不重补旧鉴权。"
+      },
+      {
+        "id": "API-055",
+        "disposition": "E2/E3",
+        "finding": "approve直接publishWork不产生独立ReviewerDecision；实际formalPublish/legacy eligibility仍需已批准精确版，不能说无审核即可公开。reject直改submitted；已明确失败状态迁移兼容与独立Reviewer合同。"
+      },
+      {
+        "id": "API-056",
+        "disposition": "E2/E3及D3适用范围",
+        "finding": "批量approve同publishWork既有资格门、reject函数update且总true，非字符串skip；不能作为独立逐件真实决定，批量准入/每版/每项失败明确后方支持。"
+      },
+      {
+        "id": "API-059",
+        "disposition": "E3/HOLD",
+        "finding": "guardRoute owner-only后runResearch(question.trim())无ledger/可信session焦点上下文；prerequisite明确PERSISTENT_TOOL_LEDGER_REQUIRED等HOLD且无合法授权不允许外发。"
+      },
+      {
+        "id": "API-064",
+        "disposition": "E2已明确输入及状态（撤泛D候选）",
+        "finding": "API_TOOL K3-C2 API-033/064逐项明确title≤120、messages≤200、每条role白名单/长度≤10000、空标题/消息兼容、invalid 400、201回执；当前filter静默丢非法项、无限长/数量、200。Owner绑定已实现，不重建全局会话。特定明文201优先通用CSV状态，遵守兼容迁移。"
+      },
+      {
+        "id": "API-079",
+        "disposition": "E3/E2明确",
+        "finding": "reject未指定source，forkWorkRevision默认latest，实际复制当前拟放弃版而非明确上一版；无CAS/operation且将返回ForkRevisionResult对象塞revision_id、ok:false仍truthy→200。accept kept未形成精确用户决定；工程修现有真源/Ops，不新建版本。"
+      },
+      {
+        "id": "API-X01",
+        "disposition": "E2/E3精确差额",
+        "finding": "GET现存，Own join+revision_no、savedPanel只返回价值及Revision，不伪造历史；资格/来源实际readmodel recheck及失败状态缺证，保留精确字段/权限合同与兼容。"
+      },
+      {
+        "id": "API-X02",
+        "disposition": "E3/HOLD双前置",
+        "finding": "图见Route owner-only但无auth传generator→helper拒绝null，即便补auth仍runResearch(question)无ledger及合法上下文；必须同时具授权/账本/焦点/资格并保证安全HOLD，不能仅传auth或生成任意图。"
+      }
+    ],
+    "admission_reconciliation": [
+      {
+        "id": "ADM-022",
+        "status": "由B段整改候选校准为A设计范围澄清HOLD",
+        "reason": "Admin V1.5明确只真实Owner保留项；B3 §11.6.14旧全HOLD投影冲突。A18补具体分流；已明工程源回写不扩大，未准入不实施。"
+      },
+      {
+        "id": "ADM-023",
+        "status": "由KEEP改为B线幂等及退役Actor定点整改依据",
+        "reason": "Admin当前规则与动作状态/Receipt明确、A16真实代码差额；PARTIAL_ADMIT_B只解释为整改依据，不是实际施工授权，生产E2E仍HOLD。"
+      },
+      {
+        "id": "MOH-001",
+        "status": "由KEEP改为B线Studio/Admin Adapter生命周期整改依据",
+        "reason": "唯一Host已经实现；具体重复注册/卸载cleanup/replace及六面浏览器待验。不能据B线字段直接施工，不重建全局Host。"
+      },
+      {
+        "id": "MOH-013",
+        "status": "7→5根因再分类且原C线限制保持",
+        "reason": "step1_4_admitted_scope旧文仍称NO_RECLASSIFICATION；该旧语义只保留准入禁止及DEMO限制，当前5类根因与不授权工程并存。A18正式归位策略状态，不把C线门静默改成施工允许。"
+      }
+    ],
+    "stale_strategy_and_scope_rows": [
+      {
+        "id": "GL-002",
+        "scope": "已修桌面/平板导航；旧ADMIT_B_ADMIN_PAGE_SERVER_AUTH_ONLY由AUTH独立责任承接，不能再派导航修复。"
+      },
+      {
+        "id": "GL-004",
+        "scope": "响应式旧缺口已修，保留历史/必要回归。"
+      },
+      {
+        "id": "GL-006",
+        "scope": "搜索错误/超时重试旧缺口已修；可信搜索/结果/分页归GL005，不能重复修同一反馈。"
+      },
+      {
+        "id": "GL-010",
+        "scope": "账户状态展示已修，ProductLevel独立GL013 HOLD。"
+      },
+      {
+        "id": "GL-011",
+        "scope": "邀请码字段UI已具，真实生产注册/模式及登录验证仍E5。"
+      },
+      {
+        "id": "GL-007",
+        "scope": "通知cursor实现已有，真实跨页及授权范围待验。"
+      },
+      {
+        "id": "HOM-010",
+        "scope": "独立公开作品卡已修，目标consumer资格共享根因RC02不重复派。"
+      },
+      {
+        "id": "STD-R01",
+        "scope": "旧合法只读检索入口已接，合法正向与撤权范围待验。"
+      },
+      {
+        "id": "EXP-018",
+        "scope": "单舞台默认收起KEEP，合格上游和会话链各自责任。"
+      },
+      {
+        "id": "MOH-005",
+        "scope": "5类偏好消费者缺，旧A-only限制与根因不等同；MOH016生命周期设计另项。"
+      },
+      {
+        "id": "MOH-008",
+        "scope": "1类适配器机制已具，旧B整改文本须按真实Host生命周期/测试边界校准。"
+      },
+      {
+        "id": "MOH-009/MOH-018/AST-002/004/012/XWK-013",
+        "scope": "已定位E类但旧第7类/HOLD字段仍保留；未证生产触发/权限不得擅自放行，明确A18正式整改依据与后续准入条件。"
+      },
+      {
+        "id": "XWK-004/XWK-007",
+        "scope": "5类工程事实，旧A线设计限定尚未自动转B；C08现行设计和Reference/Copy安全边界保持。"
+      },
+      {
+        "id": "ADM-014/016",
+        "scope": "7→4设计部分覆盖；原旧证据限制不阻止A18在现有权威补明确D，仍不直接授权代码。"
+      }
+    ],
+    "a18_design_input_slices": [
+      {
+        "domain": "SAD统一系统施工级总承接",
+        "ids": "MH-A02-D2-001;全量",
+        "destination": "specs/SYSTEM_RUNTIME_ARCHITECTURE.md；specs/requirements/TRACEABILITY_INDEX.md",
+        "scope": "以MHKA-00—05/B3及现行专业合同为权威来源，给六面/服务/对象真源/状态/调用/身份权限/异常/部署/验收唯一系统级纵向架构；不复写各专业方法、不宣称Runtime已应用。"
+      },
+      {
+        "domain": "统一情境、跨面与回执物理/作用域",
+        "ids": "RC-SHARED-03.a;RC-REVIEW-38;XWK-003;C07-C08-S6-INDEX-01",
+        "destination": "specs/EXPERIENCE_CONTRACT.md §9.3；specs/API_TOOL_CONTRACT.md §10.4；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md §6.5；B3 §11.9/13.6",
+        "scope": "通用Envelope和状态已有，仅补每方向源/目标字段/精确恢复、版本/权限回读及TaskReceipt引用合法专业ExecutionReceipt，不造第三回执或第41 Mapping；C07与C08连接索引准确。"
+      },
+      {
+        "domain": "全局会话与上下文摘要",
+        "ids": "MOH-002-S6-01;MOH-007-S6-01;MOH-017-S6-01",
+        "destination": "specs/AGENT_CONTRACT.md §7/8；specs/EXPERIENCE_CONTRACT.md；specs/API_TOOL_CONTRACT.md；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+        "scope": "PD07会话/消息身份、scope/授权引用、分页、设备、保留删除和回读；PD04可确认摘要来源、可信状态、版本、确认纠错/失效；复用已有Studio会话和Task，不能合并成第二业务真源。"
+      },
+      {
+        "domain": "全局信号、提案与用户决定、主动提示",
+        "ids": "MOH-015-S6-01;MOH-020-S6-01;G04-FINAL-03.a;WP-G4-04-S6-03",
+        "destination": "specs/AGENT_CONTRACT.md；specs/EXPERIENCE_CONTRACT.md；specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §2.3/2.4；API/Persistence",
+        "scope": "信号Actor/Source显式确认/因果/生命周期；建议采纳/拒绝/忽略/暂缓/过期/撤回；提示频率/去重/再提示/投递状态；已定义事件、证据、偏好持久化不重做，真实获准动作执行和拒绝无副作用分开。"
+      },
+      {
+        "domain": "HOME三视图及语义层级",
+        "ids": "RC-REVIEW-28.a;HOM-006-S6-01",
+        "destination": "B3 §11.3 H01/H02；specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §3",
+        "scope": "既有六策展主题与三种知识视图正交；对象适用、来源/精度/不确定性、同版Focus与返回；多父路径/跨主题谓词证据/断链循环；语义推荐D-02及位置范围仍按既有HOLD。"
+      },
+      {
+        "domain": "EXP逐边消费与DiscoveryRecord/图见",
+        "ids": "X01-FINAL-02.a;EXP-023-S6-01;X01-FINAL-04",
+        "destination": "B3 §11.4.6/11.4.9；EXPERIENCE §9.1/2；API_TOOL §10.3；PERSISTENCE §6.2",
+        "scope": "关系主张的源域设计§19.10已有，补消费端typed投影及目标Revision/资格回执映射；DiscoveryRecord只A线物理保存/修订/撤回/原子性不足；图见合法候选schema/授权账本，H13未开放。"
+      },
+      {
+        "domain": "Studio委托和研发子任务计划/阶段责任",
+        "ids": "WP-G1-03-S6-01;WP-G1-06-S6-01;DLG-007-S6-01",
+        "destination": "B3 §11.5.11/13.6；specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md；PERSISTENCE §6.5；Protocol §11.1/11.8",
+        "scope": "同Task未知回执恢复与明确新建/澄清/结构化默认；R04子任务依赖、状态/责任、预算/授权与回执；逐D相邻阶段精确对象/物理交接/失败复核矩阵。既有阶段I/O、DLG008失败恢复、STD-R14 Gap关闭规则不重写。"
+      },
+      {
+        "domain": "L6体验Trace/Replan/Replay",
+        "ids": "KNO-007-S6-01",
+        "destination": "specs/EXPERIENCE_CONTRACT.md；specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md；specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+        "scope": "L6独立运行Trace关联Task/ExecutionReceipt、Checkpoint/版本与用户可见状态、重规划/复现/终态，区别D00—D05生产及Lease，不回写知识。"
+      },
+      {
+        "domain": "专业方法机器绑定与D05六类型生产",
+        "ids": "DLG-004-S6-01;DLG-005-S6-01;RC-SHARED-12.a;KNO-025-S6-01",
+        "destination": "B3 §19.19/.20；specs/AGENT_PROFESSIONAL_CAPABILITIES_CONTRACT.md；specs/data-production/MoHen_Data_Production_Protocol.md；D05 02方法/03成果资格契约",
+        "scope": "W/A/P专业方法输入输出及逻辑对象已有，缺具体Registry job/版本、类型字段映射、Receipt/失败验收及具名publication_action/purpose映射；不重做专业方法或源真源，不给未准入Provider实际执行权。"
+      },
+      {
+        "domain": "Studio认识各行为与导演/版本具体接口",
+        "ids": "WP-G1-09-S6-02;STD-C02;STD-C03;STD-C04;STD-C10;STD-C12;WP-G1-02-S6-02;WP-G1-07-S6-04",
+        "destination": "B3 §11.5.11 C/D；KALC §10/16/18；H1_H2_H3 §§1—4；现有WP-G1-02/07/09",
+        "scope": "现有I01/I05/I09、事实解释/证据、H1/H2/H3与版本逻辑已有；按具体I02/03/04/06/07/08/10职责与物理输出/验收补未明字段。不另建导演方案、修订或证据真源；补料/集合只真实必要结构。"
+      },
+      {
+        "domain": "Studio合法媒资补证、选择、替代",
+        "ids": "RC-REVIEW-22;MH-A09-D1-001;MH-A09-D2-002;AST010",
+        "destination": "B3 Studio D/E；KALC §10/16及权利规则；产品体验§5",
+        "scope": "明确用户选择/补证/替代与同精确Beat/Revision、合法媒资候选、逐动作权利、状态/失败/回退与有效回执的缺失段；现有503/HOLD权利未知必须保留，文字方案非媒资。"
+      },
+      {
+        "domain": "交付预检、投稿状态与再次研究",
+        "ids": "RC-SHARED-11;STD-D01;STD-D08;MH-A13-E2-001",
+        "destination": "B3 §11.5.4/11.5.11 E/C04；KALC §7/11/19；API_TOOL",
+        "scope": "精确版预检的已明规则工程落地；状态投影由SubmissionSnapshot/EditorialDecision/PublishedPointer及Gate各真源派生，锁定退回/重提/撤回/失败/继续研究关系与回执，禁止双写正文物理status。"
+      },
+      {
+        "domain": "Admin Owner/Agent/Studio/HOLD路由及Governance",
+        "ids": "A-01-finding-3.a;ADM029;ADM022;RC-REVIEW-33.a;API052;API054",
+        "destination": "B3 §11.6.3/.14；Admin治理对象权限与审核发布技术规范 V1.5；SECURITY §14；API_TOOL §10.5",
+        "scope": "修订历史全HOLD投影与真实Owner保留政策冲突；具体holdReason与责任/源动作/状态/receipt。审核/知识Gate/发布分离；预约发布/配置key允许范围只按现行政策，不擅明公开授权。"
+      },
+      {
+        "domain": "Admin治理对象、来源权益、影响与详情",
+        "ids": "A-02-finding-1.a;ADM012;ADM014;ADM016;ADM017",
+        "destination": "B3 §11.6；Admin技术规范 §4/9；API_TOOL §10.5；PERSISTENCE §6.3",
+        "scope": "完善治理聚合精确节点/边/locator、字段/范围/分页/异常及源回查，权利/资格/Grant分别，ImpactAssessment基于既有P08依赖闭包、未知与状态/关闭，不新建知识图/审计真源。"
+      },
+      {
+        "domain": "身份、ProductLevel及PersonalGrant范围",
+        "ids": "A-04-FR1;WP-G7-02-S6-01;RC-REVIEW-29.b",
+        "destination": "SECURITY §12/14；API_TOOL §10.1/10.2；B3 P02；PERSISTENCE §6.1",
+        "scope": "ProductLevel独立申请/审查/批准/变更/历史/角色资格；平台政策指定Approver否则PENDING_AUTHORITY，不默认Owner。已有逐对象Grant与激活/撤回不重造，申请与实际授权期限明确分离。"
+      },
+      {
+        "domain": "WATCH策展、分类与章节目录及依据",
+        "ids": "W-01-FR1;WAT-009;WAT-011",
+        "destination": "B3 §3.6 W-01及§11.8；产品体验§8；API_TOOL §10.6；PERSISTENCE §6.4",
+        "scope": "稳定分类/策展结构及独立章节目录/导语/片段组与既有Beat/WatchSession复用；WAT011精确证据链/三权限已明仅补具体物理消费/投影字段，不重写权利与复杂媒介DEFER。"
+      },
+      {
+        "domain": "个人数据导出删除与保留参数",
+        "ids": "PER-023;P-03-FR5；RC-REVIEW-29",
+        "destination": "B3 §11.7.13；SECURITY §12.2；PERSISTENCE §6.1/6.5；API_TOOL §10.1",
+        "scope": "PD02/08 Owner已接受，具体备份/软硬删除/Retention-LegalHold/恢复/审计/账户注销可执行状态、参数与工作职责；真实删除未经授权不运行，避免将技术参数重新定义Owner权利。"
+      },
+      {
+        "domain": "Runtime运行租约和对账",
+        "ids": "RC-SHARED-10.a;MH-A11-D3-001;MH-A11-E4-001 candidate",
+        "destination": "specs/SYSTEM_RUNTIME_ARCHITECTURE.md；specs/OPERATIONS_DEPLOYMENT.md；AGENT_PRO合同",
+        "scope": "具体Lease/heartbeat/过期/失败/未知回执/安全恢复及观测职责，对68陈旧Run不能假宣告发动/结束；真实配置候选/受控低权验收，禁止读取密钥或重放。"
+      },
+      {
+        "domain": "资格内容绑定与授权时效语义同步",
+        "ids": "GAT-008-S6-01;GAT006/009;RC-SHARED-02",
+        "destination": "G0-G5 Gate §2/5；Data Production Protocol §3/11.7；P5 G5契约§五/九；SECURITY/API适用条款",
+        "scope": "按Owner 12-10内容/依赖/权利/策略绑定资格，不普遍墙钟到期；实际Reviewer/签发凭据/Grant/来源许可独立期限拒绝。目标consumer明确、持久签发与公开用途分离。"
+      },
+      {
+        "domain": "全局可达性及真实验收索引",
+        "ids": "RC-REVIEW-15.a;MH-A14-D2-001;G06-FINAL-01/05",
+        "destination": "B3 §2.3/G06、产品体验§11；现有Batch20矩阵和U07/API验收索引",
+        "scope": "5档字号/数值/共享原语已有；只补200%双容器焦点、滚动/折叠顺序、恢复式可验证状态；主CI实际完整验收的范围/依赖/正反例与隔离历史正证对应，不新设测试服务或重复所有测试。"
+      }
+    ],
+    "specific_counterchecks": [
+      "原先D/E候选不是确认D；已有B3/WP完整规则的候选收窄后直接归E/保留边界，避免反复设计（DLG003, WP-G1-04/06/07/09, WP-G7-04, G06 spacing）。",
+      "专业Receipt与产品TaskReceipt不另设全局ExecutionReceipt真源；Live具体业务动作/回执及已有权限传递按角色分责。",
+      "GAT有效期与真实签发授权到期、目标consumer资格不混同；P5契约/安全专业文字需一并按现行Owner内容绑定政策校准。",
+      "API064特定明文目标输入长度/数量/201已经存在，不等PD07通用会话新增设计；API079默认fork latest及结果对象错误已直接证实；API-X02即使传auth仍缺ledger。",
+      "Admin Owner所有HOLD的B3旧投影与签收专业V1.5已接受职责冲突，按上位明确规则定点设计/工程，不重开Owner广泛裁决。"
+    ],
+    "verdict": "PASS_R2_WITH_SCOPED_COUNTERCHECK_CORRECTIONS; NO_MATERIAL_UNASSIGNABLE_SCOPE; A17_R3_PENDING"
   }
 }
