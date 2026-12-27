@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.76**
+- 内容版本：**V1.77**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -40,6 +40,8 @@
 - **V1.75（2026-12-27，A18-W2a委托与研究链）**：§11.5.11.3.1补多轮Clarification、真实起点/恢复、任务计划及合法来源Reader行为；只补确切施工缺项并衔接AGENT_PRO、Protocol、KALC/API/Persistence，保护既有U0和现有局部运行证据、不新增Mapping/专业方法、未实施产品代码。
 
 - **V1.76（2026-12-27，A18-W2b1）**：§19.19/.20与§19.15/.16归位AGENT_PRO KAD6.3、P5契约§9.6—9.7及Protocol/Persistence：W/A/P实际stage job和候选/版本/回执、六类L5/action、P08精确闭包，实际HOLD局部保留。未改Registry、代码及生产。
+
+- **V1.77（2026-12-27，A18-W2b2）**：§11.5.11.3.2补U1可追溯决定、I02—10认识、H1/H2/H3具体接续、版本、合法媒资、精确U4和后续研究；现有五关口/业务真源不变，设计增量未实施生产。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -1553,6 +1555,34 @@ Creator / authenticated Session
 **来源登记与阅读闭环。** 用户在现有研究资料抽屉选择「登记资料」/「查看来源」/「读取原件」。候选线索、手工合法材料及上传三路均回已有Source/SourceVersion/Raw/Original及AssetRevision；登记项目、机构/目录/版本/馆藏/定位、取得方式、rights-by-action及证据、原件校验/范围等按§19.1/19.5/19.7、KALC §21、P0.2/P0.3，不允许直接把URL、文件名或标题当作唯一身份。选择候选仅记录selected，不等于获得；只有保存真实字节且绑定完成读回才显示STORED_VERIFIED / BOUND（原件存储与来源绑定两轴）；声明版权、可访问目录、上传成功、G0/G1/G2分别展示。未明确许可的LOC/Commons等实际适配路径、已有生产HOLD不得经Reader绕过。对存储未知返回不完整状态并可继续查看合法目录，不生成虚构页码/原件。
 
 Reader使用既有单舞台和按需抽屉：页/图选择左侧/上方小导航，主区原貌，在当前选择页范围内展示独立L1技术读文和低置信/缺失区，另可切L2材料观察与引文定位；纯文本按真实UTF8 byte范围，扫描页按原页/像素坐标，其他载体只在合法已支持Adapter时显示真实定位。点击证据返回相应原件区域与读取版本；放大/滚动保持同一locator，不能用原生下载/公开Storage URL代替受控权限。无access_view等权利则不可展示原貌，即使已允许machine_read；文档与原件不一致/缺页/不支持/无权限时保留合法最小元数据和明确HOLD。用户可记观察/标疑/请求补充阅读，观察候选明确来源、用户/Agent声音、定位和资格；不自动变成史实、用户笔记或D03/G2决定。原始证据与引用不可变，修正追加新read/observation并触发受影响下游复核，不改原件。验收以同Project/Root一件合法材料从登记/真实原件、逐动作授权、D00 G0→D01 G1→D02 G2、Reader定位、错页/错SHA/无权/旧资格拒绝及真实恢复证据为准；当前仅有局部适配与生产限制，不声称整链PASS。
+
+###### 11.5.11.3.2 A18认识、导演/创作、合法媒资及交付的精确施工行为（W2b2）
+
+**U1研究边界确认不是事实签发。** 在研究舞台原确认按钮提交真实Project/Root/Task、当前BriefRevision、研究checkpoint/version、精确已见Source/Asset/Evidence refs、有效资格/权利范围、已知缺口状态的稳定摘要及明确用户决定；用户可以继续补证、稍后再决定、暂停、接受当前合法有界证据。以既有ResearchTask checkpoint+ResearchEvent追加用户DecisionReceipt（status、actor、time、fingerprint、key/version）并读回；当前evidenceAccepted前端布尔值不得当持久确认。研究任务仍HOLD时只允许已有合法有界材料的明确接受，不解除专业/费用/权利HOLD；没有合法研究成果/校验失败则拒绝接受。点击生成导演方案/切阶段均非U1。若研究快照改变，原U1作为历史，当前要求重新确认受影响范围，不动原证据/作品。断网、重开/换设备、重复同键/异指纹冲突均应读回同一决定而不是默认false或true。
+
+**认识舞台（I02—I10；I01/I05/I09已有定义保留）**：共用一个Project/Root和U1确认快照，主张投影从现有world.claim_revisions / evidence_links / source及合法meaning.findings准确读取。以下不新设世界图/解释真源，按既有Claim/Finding精确修订引用构建Studio读模型：
+
+|能力|读取与操作（同一研究快照）|具体输出/失败/验收|
+|---|---|---|
+|I02 事实与解释区分|ClaimRevision主体与命题、证据类型、source_voice、epistemic_status、解释FindingRevision/G4及unknown|分别标事实主张/材料声称/有界解释/假设/未知；同源文字非事实承诺，未资格标UNASSESSED；点击返真实证据，不将故事文案当主张|
+|I03 关系与变化梳理|现有Entity/Relation/Change及predicate、方向、前后状态、时空范围、Evidence/Conflict|只展示可定位的关系边及变化链；共现/时间相邻不自动因果，缺边标未知；边选择显示依据/反证，回原件可定位|
+|I04 时空演变分析|Claim time_scope/精度、historical_space_claim及G3 purpose、具体地图/原件定位|以真实可比时点和范围表达变化；无配准/同一对象证据时转并列/关系文字，不虚构坐标或中间状态；选节点不写世界事实|
+|I06 五母题认知线索|H1 M1—M5九项检查与真实问题、合法证据/反证、适用限制|主/辅母题候选与为何适用、已知认识增量/待查、禁用与有界退路；用户选择只工作方向，未完整检查不伪H1完成|
+|I07 当下生活联系|L4有界解释、真实历史/当下两端对象和身份/用途连续性证据、PL资格（若消费正式解释）|成立/未定/不可比与依据并列；位置/同名、情感联想不当持续证据；没有联系亦可完成作品，不能强制M5|
+|I08 未决与不确定性|现有GapReport/Conflict/反证/覆盖状态、具体受影响ref/范围/关闭条件|区别未检索、范围部分、冲突、证据不足及权利/资格未知；接受当前范围不关闭Gap；新增证据经既有WP-G1-06规则追加事件、重新评估|
+|I10 成果与证据回查|当前认识快照、精确Claim/Finding/Source/ReadUnit/AssetRevision refs与User DecisionReceipt|选择/展开主张打开合法Reader locator/证据返回相同对象版本焦点；源换版/撤权显示STALE/HOLD而非替展示旧或新内容；保存认识成果引用按现有13资产规范不复制知识正文|
+
+I05真实比较相同口径候选，差异及时空或证据范围不相容先揭示，单候选诚实显示；I09记录采用/待查/拒绝/暂缓的认识方向及原因、精确claims/finding/evidence snapshot。I09选认识方向与DirectorPlan.selected选导演方案为两个真实子动作；仍只有一个U2（不新增UGate）。U2须在现行流程合法知悉／明确选择认识方向后绑定用户真实采纳的导演方向、同一研究输入及回执；允许在同一次明确操作提交两项各自决定（不能偷代另一个）。缺某项、用户拒绝、未读回/旧研究快照时当前U2不成立，已存在局部DirectorPlan采纳继续保留局部正证。后续用户改变认识或导致历史含义变化时回I/H1/研究，不以重新点A/B解决事实缺口。
+
+**导演与版本**：H1/H2/H3原九项、D1—D7及原比较/编辑逻辑保持。H1认识输入按H1合同§5保存于既有DirectorPlan及研究快照，D1—D7结构化、两方案相同字段比较真实差异/成本/风险和所依赖证据，未生成另一真实方案不虚构比较。选择提交精确plan id/revision/option/option digest、认识选择Receipt、project/root/research_snapshot_hash、用户权限、idempotency key/expected_version；已有API-066完整选后读回保护。不因plan选择获得媒体/付费调用权；节拍生成与采纳决定分开，失败保留决策但不宣称已生成Beat。Beat必须绑定采用的DirectorPlan、实际引用及图片权限，先预览后显式保存为正式WorkRevision。
+
+创作阶段同Work/Project的当前精确Revision和CAS为锚点：用户局部改稿仅提交目标Beat/字段、基础版、预期版本、operation id、建议引用及明确选择，采纳保留或生成新不可变Revision、放弃必须显式指定修改前source_revision_id并fork新草稿，非latest；暂缓/调整只记录候选或回当前未确认草稿，不自动写版本。若已有候选Revision，拒绝不能消除历史或无授权改回。版本比较用同Work两个精确ID、按Beat稳定ID比较文本/顺序/源证据/素材权利/导演选择及历史含义改动标记；无历史绑定不可推差异。任何事实或权利改变使当前U3及预检重新评估；已有U3保存成功正证继承。真实提交核验失败不更新current pointer；未知先查同一operation receipt。恢复旧版不复活旧权限，若适用HOLD继续有界编辑、不可提交。具体接口见API §13。
+
+**媒资选择与替代**：编辑选中Beat/WorkRevision，只在同一舞台现有媒体区显示来源/版本、原貌/衍生类型、可合法查阅的最小预览，动作权利（access_view、machine_read、retain、download、quote、display、adapt、redistribute、external_processing）和许可证据/范围/用途、必须补证原因分别说明。注册is candidate不等合法选择。用户可以保留待查候选、提请补证/换合法来源、改为已有有依据文字或示意（非真实媒资）；未经授权不获取/生成新媒资，不将未知图权默认为可用。只有真实精确MediaCandidate/源AssetRevision+当前Work/Beat、逐动作必要许可（创作和公共用途分开）及适用资格、明确用户确认都通过才可保存到既有Work媒体引用/asset revision及关联，返回新WorkRevision或确切未提交状态及Receipt。选择后重新核内容、权利/依赖，失败保留旧合法修订及未确认候选。当前media-selection 503 fail-closed，保留到canonical binding和授权正/反验收成立，不能绕开后端或用文字/纯候选冒选择。
+
+**提交及后续研究**：U4提交对精确当前U3 WorkRevision preflight逐项检查内容/来源/引用/媒资逐动作权利、Project/Owner、真实独立G和适用终态；预检结果投影（view token/digest+检查结果/理由/依赖/时间/版）引用现有资格及正式提交服务，不新建第二Preflight真源、不自动申请/签G/公开。用户确认同一精确预检摘要后调用既有owner-scoped正式投稿，提交时重核全部前提；真实已落SubmissionSnapshot及回执方为U4。失败/未知仍在交付状态，保留合法草稿、同键对账。正式提交并非审核通过/发布（C04）。被退回、拒绝、申请撤回及重新投稿的状态按KALC §22投影真实来源。若源作品已交付：选择同任务补证明确关联已有Root、原Work/Revision/Submission/Decision，不误覆盖已发布修订；若用户明确另一个研究问题/新作品，使用现有U0新任务/新Root显式决定并引用原来源，不默认开新项目，也不无授权重用个人/源权利。实际WATCH继续消费只有正式合法PublishedPointer。
+
+**同Root验收**：真实普通creator从U0→U1（刷新后同证据快照回执）→I09认识与导演采纳两项→真实Beat、合法媒体选择及U3精确保存→预检及U4同对象持久化→Admin真实状态回读；反例包含无权、冲突/撤权/旧Revision、缺材料、选择拒绝、未知费用/回执、比较只有一候选、无配准不冒地图、旧修订撤权不复活、重复同键、提交失败、再研究同Root/显式新Root区别。现有不同Project局部正证不能拼接；不得以设计稿或模拟产物代替真实验收。
 
 ###### 11.5.11.4 五阶段与M5既有生产能力映射矩阵
 

@@ -126,6 +126,10 @@ WatchSession的逻辑唯一作用域至少包括principal/owner、work_id、revi
 
 沿§6.5.1、AGENT_PRO KAD6.3保存真实method-source/implementation version、既有ProductionRun/Stage/attempt/Receipt与candidate Revision引用及执行manifest；保留现行method-binding JSON真实HOLD。六类L5优先既有read_model表及精确内容修订机制，profile与purpose/consumer/Gate各自独立。P08从world.dependency_edges真实两端版本、Gate候选dependency_snapshot及L5/实际Publication快照构造完整反向闭包（P5契约§9.7），一次变更事件沿既有control.invalidation_events持久精确分面、路径、未知原因/阻断与重审Receipt；不得按object id猜旧绑定，不以旧表字段存在宣称实际闭包已处理。未证方向/修订的旧边隔离。Admin ImpactAssessment引用同一控制事件，EXP/WATCH读端逐facet重验、缓存与恢复核同Revision资格权限。实际DDL/权限/源数据保持不变，后续受控工程按真实Catalog验收。
 
+### 6.5.3 认识/版本/媒资/投稿持久化（A18-W2b2）
+
+U1与I09决定沿public.research_tasks checkpoint和追加ResearchEvent（Project/Root/Task、真实Actor、snapshot/typed refs、expected_version、幂等/决定/理由/时间），原U1/I09历史不可覆盖。DirectorPlan及选后完整readback仍原真源，新增精确引用至U1/I09及H1/H2/H3版本；U2以同一合法输入的两项真实决定投影，不用前端boolean或plan selected代事实。Work/WorkRevision/AssetRevision及现有Studio封套保存Beat/导演/精确证据/媒体引用，独立版本+CAS/operation_id，媒体选入与实际写回原版本服务/UseEvent关联同一次提交（独立库边界未知先对账），不得另造版本、MediaSelection或引用真源。已有引用不足时最小补字段与审计，不先新增表。提交前的逐项校验结果只作为现有服务引用/真实receipt，正式SubmissionSnapshot/EditorialDecision/PublishedPointer及独立Gate各项状态以原物理真源读取；状态仅派生投影（KALC §22），不得回写正文status冒充真实发布。退回续研或显式新题使用既有ResearchTask/Brief/事件与精准sourceRevision/Submission/Decision引用，新提交是新精确版与新真实Snapshot，既有正式版本不被静默覆盖。不改变任何实际DB、代码、权利或部署。
+
 ## 7｜全局搜索、通知与空间呈现的持久化边界（2026-12-03）
 
 GlobalSearch索引是可重建的公开内容检索投影，不得成为Work、WorkRevision、PublishedPointer、知识资格或来源权利的真源。索引更新应引用精确对象/修订和当前公开资格；来源、权利、资格或发布指针变化时，按既有失效合同更新/移除投影，依赖未知时阻断展示。不得复制私有研究正文进入公共索引。

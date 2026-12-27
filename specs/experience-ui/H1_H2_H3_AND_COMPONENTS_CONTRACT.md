@@ -197,3 +197,10 @@ Owner主要判断：作品是否愿意继续读、记住什么、哪里无聊/�
 ## 10｜B0.3六工作面与三工作面双组件边界（2026-12-02）
 
 本节仅校准本专业合同中的产品模式引用，不重定义MHKA-02的产品职责或PDW交付细节。Studio、EXP、WATCH分别保留创作、探索、观看舞台；全局墨痕唯一，按当前工作面情境承担不同协作职责。HOME、Admin、Personal Space不强制舞台容器、双栏或双组件布局。Personal Space为F06正式工作面，不是普通账户设置页；账户入口只承担身份/导航，不吞并个人兴趣脉络、继续体验、旅程、收藏、札记与个人数据控制。移动端五项主导航和Admin账户/授权入口按MHKA-02 §13.1执行。
+
+
+## 5｜H1→H2→H3的精确Studio承载与回执（A18-W2b2）
+
+不重写前述45项H1专业检查、7项H2判断、H3验证或19组件。以同Project/Root已确认U1 snapshot与用户I09认识选择作为DirectorPlan来源，在既有研究快照及plan A/B内容中绑定H1主/辅motif、research_question、每项检查状态/理由/具名evidence/claim/finding_revision、understanding_delta、necessary_understanding、counterevidence、scope/uncertainty、适用/禁用及合法素材引用；未知检查须保留，不能靠任意模型文字补为PASS。每个H2 plan以相同字段D1—D7（promise/audience、opening、reveal sequence、rhythm、visual/audio intent、closure、comparison/revision reason）引用具体H1发现/限制，记录合理差异、风险和实际成本范围，未生成真实替代项明确为单候选。无须新造独立数值评分，比较判断为用户可见的真实证据化差异。
+
+U2采纳方案与I09认识选择分别保存原有ResearchEvent/checkpoint及DirectorPlan选择回执，须绑定相同input snapshot；方案选择不签知识资格或开启Provider/媒体权利。H3 Beat输出以稳定beat_ref、plan_ref@revision、order、intent、text/narration、visual intent与合法source/claim/finding@revision refs、uncertainty、duration或未知、asset rights及候选状态表达；同一节拍复用现有WorkPanel/WorkRevision正文封套，不创建第二Beat实体真源。表演/构图/顺序修改若不改变历史意义可H2完成；人物/引用/事实/因果/时空或来源含义改动需标SEMANTIC_REVIEW_REQUIRED，回H1并实际重新确认必要步骤，不在草稿中伪造确认。U3保存不可变WorkRevision后，H3验证对应实际版本、观察结果/不足、备选及来源返查，不混同产品验收或Reviewer/Gate。缺媒资回真实权利/来源流程，候选文字仅替代呈现不虚构图片。具体Studio对象接口见B3 §11.5.11.3.2 / API_TOOL §13；现有选后完整读回正证保护，不宣称全部认识/创作已实现。

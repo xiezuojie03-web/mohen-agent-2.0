@@ -355,3 +355,15 @@ API-081的逻辑资源必须以主体+精确作品修订+观看会话/设备作�
 |POST .../{id}/production及阶段resume|现有每阶段独立批准、Registry/Run/scope、exact original/Gate/previous receipt与W1 lease，不扩大一次请求成全阶段无授权执行。返run_id / stage / authorization_ref /实际Receipt/HOLD原因，不把已排队/开始误为完成。|
 
 共同异常：AUTH_REQUIRED、PROJECT_FORBIDDEN/NOT_FOUND、BRIEF_INVALID/INCOMPLETE、REVISION_STALE/VERSION_CONFLICT、IDEMPOTENCY_CONFLICT、RIGHTS_DENIED/UNKNOWN、LOCATOR_INVALID、QUALIFICATION_INVALID、UNKNOWN_COMMIT_RESULT、HOLD/NOT_CONNECTED；区分未知与已知拒绝；API只执行和投影，实际授权按SECURITY，专业真实输出与交接按Protocol §11.8.4。既有具体Wire/错误和确认正证优先兼容，不擅改现有接口返回状态或独立Grant；缺字段在授权工程批次版本化兼容迁移，当前不部署、不执行生产。
+
+
+## 13｜Studio认识、创作、媒体及交付的精确操作合同（A18-W2b2）
+
+- 原研究status/events或现有受控领域服务负责U1证据快照、I02—10认识投影。若无等价操作，优先在既有 /api/studio/research-tasks/{id} 资源内的精确选项/决定子操作承载，不造第二Decision表；明确 `evidence_accept`、`insight_direction` 两个动作，分别传Project/root/task、expected_checkpoint_version、brief/claim/finding/evidence refs@revision、snapshot_digest、decision(Accept/Reject/Defer/Continue)、reason（可空非强制逐用户说法）、idempotency_key，服务重验权限和快照并返真实event/decision receipt。I09选认识方向不得靠API-066 selected推导。status读回最新合法决定及历史有效性，未知冲突保留旧决定。
+- API-065/066 /api/studio/director-plans、/{id}/select 及现有panels：沿现有A/B方案与project/delegation/root/research_snapshot_hash，增加对当前U1/I09收据引用及plan version/option digest/expected revision幂等契约；真实选择与节拍生成状态分离，保留选择后的完整回读校验，不能用模型返回内存冒持久化。生成/改稿外部处理依实际Grant、预算和当前源权限，不自动启用。
+- 现有 /api/studio/works/{id}/revisions、restore、fork、rewrite-beat、rewrite-decisions（API-079）、beat-order、narration：要求精确Work/Project/SourceRevision、current expected_revision_no、operation_id、beat/field、proposal_ref及用户意图，服务端可信Owner/同项目校验。已规定reject=显式fork修改前版，accept=精确当前建议/修订的用户确认及可读决定；不得fork默认latest或把ForkRevisionResult对象塞revision_id，ok:false必须拒绝。defer/adjust只存可回查候选状态或明确新草稿，无擅写版本；返回实际revision_id+revision_no、operation receipt、变更范围及合法下一步。比较两具体Revision via 现有GET，按Beat ID/typed refs呈现内容/权利/证据变化；恢复不升过期权利。缺版/错归属/并发 or idempotency_conflict分别404/403/409，UNKNOWN先按operation回查。
+- GET media-candidates须传work revision/beat及purpose/action范围，仅返回合法最小候选与注册/已核动作/权利未知明确状态；POST media-selection请求上述精确对象、candidate@asset_revision、rights evidence/intent/extent、expected_revision_no及operation_id/明确确认，成功返回真实MediaSelection引用和新revision/receipt，选择结果与候选注册分开。当前GET注册候选非合法选入，POST固定503继续保持至绑定和真实安全验收；不实现新Provider。补证使用现有来源/原件服务。
+- 交付preflight复用existing formal qualification/提交服务中已明确检查，无独立等价读可增加同作品资源的只读校验操作，必须无写入/签G，仅返回exact revision+checklist status/reason/dependency digest与实际资格/权限引用、核验时点。现有formal qualification若包含候选生产/签发副作用不能直接用作只读预检。POST /api/studio/works/{id}/submissions 优先唯一Owner-scoped入口，具体精确revision_id必填、u3 receipt/preflight_digest、用户明确授权与idempotency_key，提交时重新核全量权利/资格/版本；成功须真实SubmissionSnapshot/id/revision/status/receipt。旧 /api/works/{id}/submit若用于该Studio作品，须相同Owner及Project/Revision检查，不允许operator旁路或缺版本默认为latest；保持旧合法路由兼容且错误状态确定。
+- GET现有作品状态/Submission及后续Admin决定/Pointer读投影：按KALC §22的精确版本状态、来源refs/理由/可执行动作；UNKNOWN_COMMIT_RESULT核同幂等键Snapshot/receipt后再行动。返回研究/补料、延期/撤回请求及再研究分别为原Project/root的显式受控操作或新U0，保存原work/revision/submission/editorial decision refs及确认，不重写历史投稿/正文，不从编辑操作直接发布。所有写入与关键判断受现行权限、实际生产和费用门约束。
+
+本节不是接口已部署声明。原已有正确选后读回、U3、局部正式提交证据及旧合法应用需继承；此处给精确字段/状态/错误/回执实施增量，不创建第二业务链。
