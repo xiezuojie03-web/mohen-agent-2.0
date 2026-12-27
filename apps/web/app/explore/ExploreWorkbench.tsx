@@ -36,6 +36,19 @@ import { linkForExpObject } from "../lib/watch/watch-demo-links";
 import ExploreSpatialPanel from "./ExploreSpatialPanel";
 import { deriveSpatialPanelState, spatialEvidenceUrl, type SpatialPanelState } from "../../lib/spatial-evidence-view";
 import {
+  LIVE_COMPARE_DIMENSIONS,
+  LIVE_TIMELINE_BOUNDARY,
+  buildLiveCompare,
+  deriveLiveRelationEdges,
+  deriveLiveTimelineView,
+  groupLiveMaterials,
+  liveMaterialStatusLine,
+  toCompareSide,
+  type LiveCompareDimension,
+  type LiveRelationEdgeView,
+  type LiveTimelineView,
+} from "../../lib/explore-live-views";
+import {
   notifyWorkfaceContextChange,
   registerWorkfaceAdapter,
   unregisterWorkfaceAdapter,
@@ -178,6 +191,10 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
   const [liveSpatial, setLiveSpatial] = useState<LiveSpatialState>({ kind: "loading" });
   const [liveSpatialNonce, setLiveSpatialNonce] = useState(0);
   const liveSearchSeq = useRef(0);
+  // EXP-011：并置对照两侧与维度只存在页面内存（ComparisonSet 不持久化），由用户明确选择。
+  const [compareA, setCompareA] = useState<LiveMaterial | null>(null);
+  const [compareB, setCompareB] = useState<LiveMaterial | null>(null);
+  const [compareDimension, setCompareDimension] = useState<LiveCompareDimension>("time");
 
   const runLiveSearch = useCallback(async (raw: string) => {
     const query = raw.trim();
@@ -219,6 +236,9 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         materials: toLiveMaterials(record?.materials),
         degraded: record?.degraded === true,
       });
+      // 新一轮检索后旧的对照侧不再属于本次结果：清空，避免引用过期材料。
+      setCompareA(null);
+      setCompareB(null);
     } catch {
       if (seq !== liveSearchSeq.current) return;
       setLiveSearch({ kind: "error", reason: "network" });
@@ -259,9 +279,12 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
         }
         const payload: unknown = await response.json();
         if (cancelled) return;
+        const record = asRecord(payload);
         setLiveSpatial({
           kind: "ready",
-          panel: deriveSpatialPanelState(asRecord(payload)?.spatialEvidence),
+          panel: deriveSpatialPanelState(record?.spatialEvidence),
+          timeline: deriveLiveTimelineView(record?.timeline),
+          relationEdges: deriveLiveRelationEdges(record?.relations),
         });
       } catch {
         if (!cancelled) setLiveSpatial({ kind: "error", reason: "network" });
@@ -859,15 +882,49 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
                 </div>
 
                 {liveSearch.kind === "result" && liveSearch.materials.length > 0 && (
-                  <ul className="explore__list">
-                    {liveSearch.materials.map((material, index) => (
-                      <li className="explore__material" key={`${material.id}-${index}`}>
-                        <span className="explore__material-badge">{liveMaterialBadge(material)}</span>
-                        <p className="explore__material-snippet">{material.snippet}</p>
-                        <p className="explore__material-source">来源：{material.sourceRef || "未标注来源"}</p>
-                      </li>
+                  <>
+                    {groupLiveMaterials(liveSearch.materials).map((group) => (
+                      <section
+                        key={group.key}
+                        className="explore__live-group"
+                        aria-label={`结果分组：${group.label}`}
+                        data-group={group.key}
+                      >
+                        <h3 className="explore__section-title">
+                          {group.label}（{group.items.length}）
+                        </h3>
+                        <p className="explore__note">{group.note}</p>
+                        <ul className="explore__list">
+                          {group.items.map((material, index) => (
+                            <li className="explore__material" key={`${material.id}-${index}`}>
+                              <span className="explore__material-badge">{liveMaterialBadge(material)}</span>
+                              <p className="explore__material-snippet">{material.snippet}</p>
+                              <p className="explore__material-source">来源：{material.sourceRef || "未标注来源"}</p>
+                              <p className="explore__material-status">{liveMaterialStatusLine(material)}</p>
+                              <span className="explore__compare-pick">
+                                <button
+                                  type="button"
+                                  className="explore__insight-btn"
+                                  aria-pressed={compareA?.id === material.id}
+                                  onClick={() => setCompareA(material)}
+                                >
+                                  {compareA?.id === material.id ? "已选对照 A" : "选为对照 A"}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="explore__insight-btn"
+                                  aria-pressed={compareB?.id === material.id}
+                                  onClick={() => setCompareB(material)}
+                                >
+                                  {compareB?.id === material.id ? "已选对照 B" : "选为对照 B"}
+                                </button>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
                     ))}
-                  </ul>
+                  </>
                 )}
 
                 {liveSearch.kind === "error" && (
@@ -880,6 +937,36 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
                   材料来自既有只读接口 GET /api/explore/search，只含通过 G5 独立资格校验的已发布成果；未命中处如实留白。
                 </p>
               </div>
+
+              <section className="exp-surface" aria-label="并置对照" data-compare-surface="live">
+                <div className="exp-surface-head">
+                  <small>LIVE COMPARE · 并置对照（EXP-011 有限适配）</small>
+                  <p className="exp-surface-reason">
+                    由用户明确选择两侧对象与对照维度；两侧字段只来自本次检索已返回的只读数据，不新增比较接口。
+                  </p>
+                </div>
+                <div className="explore__compare-dimensions" role="group" aria-label="对照维度">
+                  {LIVE_COMPARE_DIMENSIONS.map((dimension) => (
+                    <button
+                      key={dimension.key}
+                      type="button"
+                      className="explore__insight-btn"
+                      aria-pressed={compareDimension === dimension.key}
+                      onClick={() => setCompareDimension(dimension.key)}
+                    >
+                      对照维度：{dimension.label}
+                    </button>
+                  ))}
+                </div>
+                {compareA && compareB ? (
+                  <LiveCompareResult a={compareA} b={compareB} dimension={compareDimension} />
+                ) : (
+                  <p className="explore__note" role="status">
+                    {compareA ? "已选对照侧 A" : "尚未选择对照侧 A"}；{compareB ? "已选对照侧 B" : "尚未选择对照侧 B"}。
+                    两侧都选好后才会给出对照结论；不足两侧时不给结论，也不自动配对。
+                  </p>
+                )}
+              </section>
             </div>
 
             <div className="r4-exp-demo-aside">
@@ -1002,6 +1089,78 @@ export default function ExploreWorkbench({ origin }: { origin: ExploreOrigin }) 
                 visuals={[]}
                 onRetry={retryLiveSpatial}
               />
+            )}
+            {liveSpatial.kind === "ready" && (
+              <>
+                <section className="explore__live-timeline" aria-label="时间投影（只读）">
+                  <p className="explore__section-title">
+                    时间线索 · 复用 GET /api/explore/spatial 的 timeline
+                    {liveSpatial.timeline.kind === "present" ? ` · ${liveSpatial.timeline.title}` : ""}
+                  </p>
+                  {liveSpatial.timeline.kind === "present" ? (
+                    <>
+                      <ul className="explore__list">
+                        {liveSpatial.timeline.events.map((event, index) => (
+                          <li className="explore__timeline-event" key={`${event.entity}-${index}`}>
+                            <span className="explore__material-badge">
+                              {event.nodeKind === "change" ? "有据变化节点" : "年代标签（无变化证据）"} · {event.precisionLabel}
+                            </span>
+                            <p className="explore__material-snippet">
+                              {event.entity}
+                              {event.dynasty ? ` · ${event.dynasty}` : ""}
+                              {event.year != null ? ` · ${event.year}` : ""}
+                            </p>
+                            {event.nodeKind === "change" && (
+                              <p className="explore__material-source">
+                                变化类型：{event.changeType || "未在摘要中提供"} · 变化后状态：
+                                {event.afterState || "未在摘要中提供"}
+                              </p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="explore__note">{LIVE_TIMELINE_BOUNDARY}</p>
+                    </>
+                  ) : (
+                    <p className="explore__note" role="status">
+                      {liveSpatial.timeline.kind === "absent"
+                        ? "当前响应没有时间投影（timeline 为空）：不补造年份、不推断年代变化。"
+                        : "时间投影存在但没有带实体的年代节点：只有有据变化才形成节点，空投影按无着录呈现。"}
+                    </p>
+                  )}
+                </section>
+                <section className="explore__live-relations" aria-label="关系边证据状态（只读）">
+                  <p className="explore__section-title">
+                    关系线索 · 复用 GET /api/explore/spatial 的 relations（逐边证据状态）
+                  </p>
+                  {liveSpatial.relationEdges.length > 0 ? (
+                    <>
+                      <ul className="explore__list">
+                        {liveSpatial.relationEdges.map((edge, index) => (
+                          <li className="explore__relation-edge" key={`${edge.text}-${index}`}>
+                            <span className="explore__material-badge">{edge.stateLabel}</span>
+                            <p className="explore__material-source">
+                              {edge.a} · {edge.pred || "未记录谓词"} · {edge.b}
+                            </p>
+                            <p className="explore__note">
+                              缺 {edge.missingFieldCount} 项逐边证据字段（来源/证据/两端修订/方向/出处/冲突/权利资格快照）；
+                              冲突并存字段未提供，不推断为「无冲突」。
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="explore__note">
+                        关系详情接口（/api/explore/relations/:id）在合格关系投影就绪前仍返回 423；
+                        这些字符串边只作未验证线索，不当作已验证关系，也不彼此覆盖。
+                      </p>
+                    </>
+                  ) : (
+                    <p className="explore__note" role="status">
+                      当前响应没有关系摘要（relations 为空）：不补造关系边。
+                    </p>
+                  )}
+                </section>
+              </>
             )}
             <p className="explore__note">
               本面板只呈现真实返回的空间主张、证据状态与缺口；几何验证与地图投影均未实现，因此不绘制历史地图。
@@ -1318,7 +1477,12 @@ type LiveSpatialState =
   | { kind: "loading" }
   | { kind: "login_required" }
   | { kind: "error"; reason: "forbidden" | "unavailable" | "network" }
-  | { kind: "ready"; panel: SpatialPanelState };
+  | {
+      kind: "ready";
+      panel: SpatialPanelState;
+      timeline: LiveTimelineView;
+      relationEdges: LiveRelationEdgeView[];
+    };
 
 type LiveSessionMetaState =
   | { kind: "idle" }
@@ -1423,4 +1587,43 @@ function liveSearchErrorText(reason: LiveSearchError): string {
     case "network":
       return "网络请求失败，未取得任何材料；可以重试。";
   }
+}
+
+/** EXP-011：并置对照结论（两侧各自独立引用、独立来源；口径不一致标 INCOMPARABLE）。 */
+function LiveCompareResult({
+  a,
+  b,
+  dimension,
+}: {
+  a: LiveMaterial;
+  b: LiveMaterial;
+  dimension: LiveCompareDimension;
+}) {
+  const view = buildLiveCompare(toCompareSide(a), toCompareSide(b), dimension);
+  return (
+    <div className="explore__compare-result" role="status" data-compare-verdict={view.verdict}>
+      <dl className="explore__evidence-facts">
+        <div>
+          <dt>对照侧 A</dt>
+          <dd>
+            {view.a.side.ref} · {view.a.side.label} · 来源 {view.a.side.sourceRef || "未标注来源"} ·{" "}
+            {view.a.value ?? view.a.missingReason ?? "无值"}
+          </dd>
+        </div>
+        <div>
+          <dt>对照侧 B</dt>
+          <dd>
+            {view.b.side.ref} · {view.b.side.label} · 来源 {view.b.side.sourceRef || "未标注来源"} ·{" "}
+            {view.b.value ?? view.b.missingReason ?? "无值"}
+          </dd>
+        </div>
+        <div>
+          <dt>对照维度</dt>
+          <dd>{view.dimensionLabel}</dd>
+        </div>
+      </dl>
+      <p className="explore__note">{view.verdictText}</p>
+      <p className="explore__note">{view.boundary}</p>
+    </div>
+  );
 }
