@@ -1,6 +1,6 @@
 # 墨痕 MoHen｜权威输入与MAB当前任务索引
 
-> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.30。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
+> 本文件只负责导航。**唯一全景施工计划为 `tasks/implementation/MAB/PLAN.md` V6.31。** 本索引、CURRENT、分类标准、策略表及专项报告均不得改变PLAN定义的工作范围、阶段顺序、准入/准出或责任边界。
 
 ## 1. 权威分工
 
@@ -24,7 +24,7 @@
 - **A18施工级设计补齐与一次性交付（技术准出；本地待正式启动）**：读取唯一审计入口、综合报告§12（V1.277任务定义/设计增量与断点）及§11.7准出输入。SAD `specs/SYSTEM_RUNTIME_ARCHITECTURE.md` V2.1及W1b SECURITY §12.1.1/12.2.1/14.4.1、API/PERSISTENCE、B3 V1.83及W2a AGENT_PRO KAD6.2、Protocol §11.8.4、KALC §21及W2b1 AGENT_PRO KAD6.3、P5契约§9.6—9.7及W2b2 B3 §11.5.11.3.2、H1/H2/H3 §5、KALC §22及W3a AGENT §9/EXPERIENCE §11/API §14及W3b Admin技术V1.7 §9.7—9.9/API §15、W4a WATCH技术V1.2 §10/API §16/Persistence §6.5.6/B3 §11.8.9及W4b Personal V1.2 §9/SECURITY §12.2.2/L5_L8 §6/API §17/Persistence §6.5.7/B3 §11.7.13.1、W5a HOME V1.2 §10/EXP V1.3 §10/API §18/Persistence §6.5.8/Experience §11.3、W5b 全局底座V1.3 §10/B3 G06/18.6及Batch20现行统一验收索引、W6a原308正式策略表追加a18_九列与综合报告§12.14—12.16及原19业务Batch各40WP现行增量、TRACEABILITY_INDEX与ENGINEERING_HANDOFF_CURRENT为适用权威；不改PLAN施工门、不实施产品或生产。
 
 - **能力状态权威快照：根目录 `CAPABILITY_STATUS.md`**。记录墨痕当前已具备/已验证的能力、已决策不再提交Owner的事项、当前真实技术缺口与Owner保留权范围。任何"是否具备/是否已解决/是否提交Owner"判断的第一入口；执行方先读它，再读progress和历史HOLD清单，禁止把已验证能力或已决策事项重复提出。
-- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.30。
+- 唯一施工计划：`tasks/implementation/MAB/PLAN.md` V6.31。
 - 当前状态镜像：根目录 `CURRENT.md`。
 - MAB第五步分类与成果标准：`tasks/implementation/MAB/MAB_STEP5_CLASSIFICATION_AND_ACCEPTANCE_STANDARD.md` V1.5（在V1.2基础上明确MAB依据准出与STC施工/生产验证的阶段归属，HOLD判定必须定位MAB自身依据缺口）。
 - 唯一308项能力母集/前序承接总账：`tasks/results/MAB/MAB_第二步—第三步—第四步完整承接关系矩阵_20261216_V0.3.csv`。
@@ -116,6 +116,8 @@
 
 ## 4. STC-06交付入口
 
+- STC06-OWNER-20261227｜Owner 2026-12-27 同意四次验收分级执行。见 [PLAN §3.4](PLAN.md) Owner体验触发条件，适用09→10、16联验、19→20及阶段C签收。
+
 - STC06-EXEC-20261227｜Owner 本轮要求直接在原卡与原合同解决施工歧义。按[原入口](../../results/MAB/STC-06/README.md)取当前卡速查与适用条款。08、09、11、14 分别查 [API 合同](../../../specs/API_TOOL_CONTRACT.md) §13.1、15.1、17.1、18.1。仅细化已定目标，不改变 PLAN、策略准入或授权。
 
 - STC06-HANDOFF-01｜Owner于2026-12-21授权一次性交付并确认五条组织约束，原文摘录见同日progress。适用PLAN §4.2、AGENTS §2及协议§1。唯一总入口 [STC-06](../../results/MAB/STC-06/README.md)。本地首项 Batch-00。按[原卡复用规则](../../results/MAB/STC-06/README.md#reuse)继承已验动作。按[现行WP施工条款索引](../../results/MAB/STC-06/Sources.md)定位各包主核ID、原件及复核。
@@ -163,4 +165,4 @@
 - **接口约束：** `specs/API_TOOL_CONTRACT.md` §10.1，包含Preference及用户本人导出/删除的逻辑操作要求；条款不表示对应API/Job已实现。
 - **持久化约束：** `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` §6.1、§6.5，约束Preference真源、个人数据生命周期、临时导出副本、删除关系与备份/审计状态；不预设新表或Migration。
 - **原始决策追溯：** `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`（MAB-OWNER-PD-20261216-01 §PD-02/03/08）。该报告仅为历史来源/追溯证据，不是后续执行必须反复读取的日常规则入口。
-- **继承执行规则：** PLAN V6.30 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.5 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。
+- **继承执行规则：** PLAN V6.31 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.5 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。
