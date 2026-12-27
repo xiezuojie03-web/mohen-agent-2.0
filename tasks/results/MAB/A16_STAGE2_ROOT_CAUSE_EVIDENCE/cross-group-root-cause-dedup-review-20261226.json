@@ -26626,5 +26626,1349 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第35项EXP-001（GL/HOM 34/308已反查）；核剩余274能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_EXP": {
+    "date": "2026-12-27",
+    "source_head": "77afa9e28ce16c3d0a8f7985ed8419bc57890cb1",
+    "method": "正式母表第35—66行32详细能力原件与main树逐Blob匹配，逐能力原裁定/责任/现有记录/差额交付反查。对原登记冲突及确定责任义务定点只读B3、query及关系分类器源，非新产品运行。",
+    "summary": {
+      "reviewed": 32,
+      "cumulative": 66,
+      "total": 308,
+      "remaining": 242,
+      "precise_scope_or_calibration": 8,
+      "final_root_cause_count": null
+    },
+    "contract_source": {
+      "path": "https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/77afa9e28ce16c3d0a8f7985ed8419bc57890cb1/tasks/results/MAB/attachments/MAB-B3_%E5%85%A8%E5%B9%B3%E5%8F%B0%E5%B7%A5%E7%A8%8B%E6%96%BD%E5%B7%A5%E5%9B%BE%E5%86%8C_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "anchors": [
+        "§11.4.6 DiscoveryRecord第7条",
+        "§11.4.9 CompareSurface",
+        "§11.9 C-07/C-08"
+      ]
+    },
+    "targeted_source_refs": [
+      {
+        "path": "apps/web/lib/mohen-agent/retrieve.ts",
+        "blob_sha": "07aace7410cba04d391516225a9119c7c8ad6fb2"
+      },
+      {
+        "path": "apps/web/lib/relation-edge-evidence.ts",
+        "blob_sha": "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+      },
+      {
+        "path": "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+        "blob_sha": "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+      },
+      {
+        "path": "apps/web/lib/mohen-agent/research-prerequisites.ts",
+        "blob_sha": "81dea908a21b5ba08af6e6fc1983fbc24238ad15"
+      }
+    ],
+    "records": [
+      {
+        "order": 35,
+        "capability_id": "EXP-001",
+        "name": "多入口自主探索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-001-20261226.json",
+        "source_blob_sha": "40b646ff22e6fa9a6f86afb4e97296a15fcf8565",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DESIGN_CONTRACT_PRESENT; READONLY_DEGRADED_LIVE_PARTIAL; QUALIFIED_OBJECT_AND_SESSION_RUNTIME_GAPS_RETAINED",
+          "findings": {
+            "design": "B3 V1.73 §3.2 X-01/X-02、§11.4、EXP技术规范§9.1—9.6含12×10意图矩阵、八对象/事件、候选确认、来源/权利、UNKNOWN、返回、错误/并发/恢复及23项真实验收，具施工级逻辑依据；专业物理与授权依赖仍HOLD。G5范围§3.1和WP-G5-01明确列EXP-001且主Mapping X-01，旧直接X-02纠正为会话依赖，C-03为具体跨面入口；无新本项设计缺口。",
+            "engineering": [
+              "Live ExploreWorkbench 174–273只GET search/spatial，298只以已知session_id GET元数据；Demo model、候选及Trail有本地实现；Live对象/来源/证据未核验不绑定焦点。",
+              "API-015已由Batch14注入服务端受信publicAgentContext，topic空间参数接通；对象详情仍423，不能裸读或伪造；缺真实合格知识投影、逐边证据和多类型对象读取。",
+              "Batch15恢复仅Owner会话元数据不是八对象/实际Focus/Trail/Branch/Transition/Checkpoint完整持久化；H-10 DB隔离未闭合；H-12/H-13和G5数据依赖保持。"
+            ],
+            "disposition": "Distinguish direct WP/related E and authorization or unknown; no code change."
+          },
+          "design_basis": "B3 V1.73 §3.2 X-01/X-02、§11.4、EXP技术规范§9.1—9.6含12×10意图矩阵、八对象/事件、候选确认、来源/权利、UNKNOWN、返回、错误/并发/恢复及23项真实验收，具施工级逻辑依据；专业物理与授权依赖仍HOLD。G5范围§3.1和WP-G5-01明确列EXP-001且主Mapping X-01，旧直接X-02纠正为会话依赖，C-03为具体跨面入口；无新本项设计缺口。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "X-02",
+              "C-03"
+            ],
+            "formal_wp_trace": "G5 scope §3.1, WP-G5-01 formal nine-item capability scope; other mappings retain subsystem boundary."
+          },
+          "limitations": [
+            "Existing production receipts only; no new browser, SQL, authorization, test object, deployed change or Provider execution.",
+            "No final A16 PASS or unauthorized HOLD removal.",
+            "For EXP-003 root-cause adjudication records confirmed limitations, not proof of a complete ability/mapping."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25",
+          "X01-FINAL-03",
+          "X01-FINAL-05",
+          "RC-SHARED-06",
+          "X01-FINAL-02.a"
+        ],
+        "adjudication_handoff": "多入口Live只读/缺合法焦点与状态；G5-01/X01直接，X02/G5-02会话依赖；H12/H13/H10保留。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 36,
+        "capability_id": "EXP-002",
+        "name": "自然语言追问",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-002-20261226.json",
+        "source_blob_sha": "d9167f1ce22ec2311f0119bd4ccc03ee7469ad8f",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DESIGN_CONTRACT_PRESENT; STATELESS_SEARCH_ONLY; SESSION_QUERY_CALL_MISSING_CONTEXT_AND_REQUIRED_LEDGER",
+          "findings": {
+            "design": "B3 §3.2 X-01/X-02、§11.4.3—7及EXP规范§9.1/9.2/9.4—9.6清楚规定原始问题保留、必要澄清、合法情境与焦点证据同步、用户确认、幂等、版本、回执、恢复和失败关闭。WP-G5-01/X-01明确负责既有无状态检索与连续追问差异；M5-02/G-05/X-02为执行/情境/会话依赖，不用跨组执行Owner替代唯一能力WP。",
+            "engineering": [
+              "Live Workbench检索框只GET API-015，不POST session query；只读取URL指定的会话元数据。连续输入不会形成同一Focus/Trail/Branch/Agent执行谱系。",
+              "POST sessions/[id]/query先Owner guard、校验question，再runResearch(question.trim())；没有session_id、焦点、来源、context envelope、topic、持久tool ledger或EXP purpose/scope绑定。runResearch(question,topic='generic', ledger?,studioContext?)首行调用requireResearchPrerequisites；后者无ledger必添加PERSISTENT_TOOL_LEDGER_REQUIRED并throw ResearchPrerequisiteHold。现有route未catch该错误；静态调用链可确认正向调用无法满足必须前提，不能声称当前生产实际HTTP状态码已测。",
+              "Batch14伪scope忽略和degraded是正确失败关闭；Batch15异主query 403不证明Owner成功query。全局Host存在真实委托确认/Task接口，不等价EXP同会话追问，M5共享边界继续独立审计。"
+            ],
+            "disposition": "Distinguish direct WP/related E and authorization or unknown; no code change."
+          },
+          "design_basis": "B3 §3.2 X-01/X-02、§11.4.3—7及EXP规范§9.1/9.2/9.4—9.6清楚规定原始问题保留、必要澄清、合法情境与焦点证据同步、用户确认、幂等、版本、回执、恢复和失败关闭。WP-G5-01/X-01明确负责既有无状态检索与连续追问差异；M5-02/G-05/X-02为执行/情境/会话依赖，不用跨组执行Owner替代唯一能力WP。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "M5-02",
+              "G-05",
+              "X-02"
+            ],
+            "formal_wp_trace": "G5 scope §3.1, WP-G5-01 formal nine-item capability scope; other mappings retain subsystem boundary."
+          },
+          "limitations": [
+            "Existing production receipts only; no new browser, SQL, authorization, test object, deployed change or Provider execution.",
+            "No final A16 PASS or unauthorized HOLD removal.",
+            "For EXP-003 root-cause adjudication records confirmed limitations, not proof of a complete ability/mapping."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25",
+          "RC-SHARED-03.b",
+          "X01-FINAL-05"
+        ],
+        "adjudication_handoff": "无状态检索非同一会话追问，query route缺session context与必需ledger，明确代码路径差额独立于UI/持久化。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "EXP-002-S6-01",
+            "type": "E3",
+            "status": "CONFIRMED_DISTINCT_QUERY_INTEGRATION",
+            "problem": "会话query路由仅runResearch(question.trim())，未传当前Session/Focus/来源、purpose/scope及持久tool ledger；必需前提缺失，静态调用链不能满足正向执行。与仅前端GET及H12存储区别。",
+            "responsibility": "G5-01/X-01追问主责；G5-02会话与M5-02 Research Runtime/专业ledger协同，G-05合法Context",
+            "acceptance": "沿既有Owner/权利/Gate/ledger，只有获准同Session和精确焦点执行，持久Tool/Event/回执/失败关闭；不新造Provider授权或断言实际HTTP状态码。",
+            "source_blob_refs": [
+              [
+                "apps/web/app/api/explore/sessions/[id]/query/route.ts",
+                "37b88bfd99fb4034b1d21d6234920f1adc7081e6"
+              ],
+              [
+                "apps/web/lib/mohen-agent/research-prerequisites.ts",
+                "81dea908a21b5ba08af6e6fc1983fbc24238ad15"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "order": 37,
+        "capability_id": "EXP-003",
+        "name": "情境识别",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-003-20261226.json",
+        "source_blob_sha": "1a919b5e2bb08351c8a1f39d4432b861d7ed4e38",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "GENERAL_EXP_CONTEXT_DESIGN_PRESENT; CAPABILITY_ID_LEVEL_FORMAL_MAPPING_AND_WP_UNVERIFIED; LIVE_ADAPTER_CONTEXT_LIMITATION_CONFIRMED",
+          "findings": {
+            "design": "EXP技术规范 §9.1—9.6明确一般Context归一化、意图、12×10、焦点/证据/权限及候选硬门；B3 §3.2/G05提供一般状态与Envelope规则。第35批及当前G5正式范围§3.2明确EXP-003等12项第7类，缺能力ID级原始领域01/02、精确B3条款和可验证Mapping，未进入5WP。证明存在相关施工级一般合同，但不能从Agent或X语义直接指定本能力主责或判定本能力独立D/E。撤回旧双向表强推M5-02，归待核关系；不等于无依赖。",
+            "engineering": [
+              "ExplorePage解析来源、问题、返回锚点和typed引用；Live只展示未核验入口并读取搜索/空间/会话元数据。ExploreWorkbench注册Adapter L359–433：typedObjectRefs/sourceRefs/evidenceRefs/current selectedRef均硬编码DEMO，只携带current demo focus；intent取surfaceIntent/originQuestion；没有真实Live Focus/source/evidence/Revision、会话授权上下文绑定。此为已确认共享EXP/G-05 E事实，不据此自动改判EXP003分类。",
+              "全局Host Live以activeContext预览用户委托，存在一般真实委托能力，不证明上述Live EXP对象情境可识别。无能力级正反生产样本、无已获准独立施工任务。"
+            ],
+            "disposition": "Distinguish direct WP/related E and authorization or unknown; no code change."
+          },
+          "design_basis": "EXP技术规范 §9.1—9.6明确一般Context归一化、意图、12×10、焦点/证据/权限及候选硬门；B3 §3.2/G05提供一般状态与Envelope规则。第35批及当前G5正式范围§3.2明确EXP-003等12项第7类，缺能力ID级原始领域01/02、精确B3条款和可验证Mapping，未进入5WP。证明存在相关施工级一般合同，但不能从Agent或X语义直接指定本能力主责或判定本能力独立D/E。撤回旧双向表强推M5-02，归待核关系；不等于无依赖。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "G-05",
+              "M5-02",
+              "X-01",
+              "X-02"
+            ],
+            "formal_wp_trace": "G5 scope §3.2 excludes class7; contextual leads not verified direct."
+          },
+          "limitations": [
+            "Existing production receipts only; no new browser, SQL, authorization, test object, deployed change or Provider execution.",
+            "No final A16 PASS or unauthorized HOLD removal.",
+            "For EXP-003 root-cause adjudication records confirmed limitations, not proof of a complete ability/mapping."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-03.b",
+          "RC-REVIEW-25",
+          "X01-FINAL-06"
+        ],
+        "adjudication_handoff": "第7类，相关适配器Live引用只携Demo焦点事实归共享；无能力级直接WP或独立派工。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 38,
+        "capability_id": "EXP-004",
+        "name": "墨痕叙事引导",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-004-20261226.json",
+        "source_blob_sha": "62b5b41b7a86e156fb0789818d5d1ce1eaa38acc",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DESIGN_CONTRACT_PRESENT; DEMO_NARRATIVE_AND_SPECIALIZED_VISUAL_STAGE_ONLY; GENERIC_LIVE_GUIDANCE_NOT_PROVEN",
+          "findings": {
+            "design": "B3 §3.2 X-01/X-02、§11.4与EXP规范§9.1—9.7定义双组件职责、四层导演、意图/候选0—3、证据硬门、原因/未知/拒绝、用户采纳才改变焦点及回退/版本/验收。WP-G5-01明确EXP-004可用只读G5投影范围；M5-02和X-02为执行/状态依赖，不是主责。未确认独立D缺口；通用Consumer/purpose/主题与明确执行授权仍需按G5专业合同复核。",
+            "engineering": [
+              "Workbench Live narrative仅会话元数据/未核验引用/只读材料与空间状态；Demo候选和叙事采用本地模型。MohenHost仅Demo mode提供DEMO_MOHEN_SUGGESTIONS；Live一般委托确认不是EXP语义叙事导演。",
+              "Jinze专用ProductionDiscovery读stories/openQuestions并标“墨痕的解释/尚未证实”；read-model-bridge只读visual_stage G5，按topic/默认最近形式，不能把专用投影授权外推通用EXP或用visual_stage资格作agent资格。sessions/:id/surfaces仅summary counts，不能证明真实叙事生成、澄清和用户确认后的路径。",
+              "Batch14/15历史生产agent/visual_stage G5均0；带来源/关系/版本合法性的通用叙事、候选采纳、同一Focus路径回执未取得；H12/H13等共享依赖继续HOLD。"
+            ],
+            "disposition": "Distinguish direct WP/related E and authorization or unknown; no code change."
+          },
+          "design_basis": "B3 §3.2 X-01/X-02、§11.4与EXP规范§9.1—9.7定义双组件职责、四层导演、意图/候选0—3、证据硬门、原因/未知/拒绝、用户采纳才改变焦点及回退/版本/验收。WP-G5-01明确EXP-004可用只读G5投影范围；M5-02和X-02为执行/状态依赖，不是主责。未确认独立D缺口；通用Consumer/purpose/主题与明确执行授权仍需按G5专业合同复核。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "M5-02",
+              "X-02"
+            ],
+            "formal_wp_trace": "G5 scope §3.1, WP-G5-01 formal nine-item capability scope; other mappings retain subsystem boundary."
+          },
+          "limitations": [
+            "Existing production receipts only; no new browser, SQL, authorization, test object, deployed change or Provider execution.",
+            "No final A16 PASS or unauthorized HOLD removal.",
+            "For EXP-003 root-cause adjudication records confirmed limitations, not proof of a complete ability/mapping."
+          ]
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-04",
+          "RC-REVIEW-25",
+          "X01-FINAL-05",
+          "RC-REVIEW-23.a"
+        ],
+        "adjudication_handoff": "专用Jinze视觉投影不等于通用Live叙事/有据候选导演；H13不授权dispatch。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "EXP-004-S6-01",
+            "type": "E3/HOLD",
+            "status": "PRECISE_SHARED_OBLIGATION",
+            "problem": "通用EXP合格上下文下的叙事引导、1–3有据候选/理由及用户确认后Focus改变未完整承接；专用Jinze视觉投影不是Agent资格，H13 dispatch未获准。",
+            "responsibility": "G5-01只读合格叙事候选及舞台，G5-02 Focus/状态，M5-02/G-05执行前提",
+            "acceptance": "已有合法只读投影范围先按明确合同；需Agent生成时先获专业授权，候选不是事实与自动焦点，不借视觉资格越权。"
+          }
+        ]
+      },
+      {
+        "order": 39,
+        "capability_id": "EXP-015",
+        "name": "证据面板状态控制",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-015-20261226.json",
+        "source_blob_sha": "387c70a521bb94a80a706983eb36a1e926545470",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "RELATED_DRAWER_UI_PRESENT; CAPABILITY_LEVEL_FORMAL_MAPPING_AND_WP_UNVERIFIED; HOLD_RETAINED",
+          "findings": {
+            "design": "B3 §11.4.2证据抽屉默认关闭、按需展开、Focus变化同步、关闭保留舞台/路径；§11.4.9及EXP规范定义来源/Revision/权利；一般合同明确。但第37批和G5现行范围§3.2将本能力列为第7类缺能力ID级直接证据、精确条款、可核Mapping且不入WP，不能只用一般UI合同强判独立D/E或擅自派工。撤回先前X-01直接关系推定。",
+            "engineering": [
+              "ExploreWorkbench L115 evidenceOpen默认false，ExplorePresentation aria-controls/aria-expanded、独立抽屉 role=dialog/aria-modal=false、显隐开关和Escape路径；本地操作存在，非持久化。",
+              "组件关闭后未见显式焦点回归到触发按钮，键盘焦点恢复需实测；不因静态观察宣称所有浏览器均失败。Live证据内容依赖未核验证据与合格对象焦点，不能将Demo/静态抽屉当正式来源核验。"
+            ],
+            "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+          },
+          "design_basis": "B3 §11.4.2证据抽屉默认关闭、按需展开、Focus变化同步、关闭保留舞台/路径；§11.4.9及EXP规范定义来源/Revision/权利；一般合同明确。但第37批和G5现行范围§3.2将本能力列为第7类缺能力ID级直接证据、精确条款、可核Mapping且不入WP，不能只用一般UI合同强判独立D/E或擅自派工。撤回先前X-01直接关系推定。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-01",
+              "G-04",
+              "X-02"
+            ]
+          },
+          "limitations": [
+            "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+            "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25",
+          "G04-FINAL-09",
+          "X01-FINAL-06"
+        ],
+        "adjudication_handoff": "第7类，不独立派工；抽屉开合局部存在，焦点返回未证，合法来源/证据未绑定依共享。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 40,
+        "capability_id": "EXP-016",
+        "name": "叙事面板状态控制",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-016-20261226.json",
+        "source_blob_sha": "be78483480bf1b54baffdc1769403cd13d91ef83",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "LOCAL_CLOSED_OPEN_AND_ESCAPE_IMPLEMENTED; APPROVED_TRANSIENT_MULTI_LEVEL_STATE_NOT_COMPLETE; PERSISTENCE_HOLD_RETAINED",
+          "findings": {
+            "design": "B3 §11.4.2/3/6、EXP规范§9.5/9.6与第38批有限FE施工要求明确关闭/轻提示或摘要/展开及Escape、可访问性、保持临时状态；当前WP-G5-02明确EXP-016直接X-02，而非X-01舞台责任（上下文）。设计本地状态范围明确，无新D。",
+            "engineering": [
+              "ExplorePresentation narrativeOpen布尔state默认false，两态开合、aria-expanded和Escape（证据优先关闭）；固定caption与独立工具按钮存在。未见独立轻提示/摘要态的明确状态转换，caption常驻不是可选择叙事面板中间态。有限FE目标多级语义未完整承接。",
+              "History/Focus/Trail/布局恢复不由此局部state解决；无独立跨刷新持久服务；H-12仍HOLD。可见键盘焦点返回未实测。"
+            ],
+            "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+          },
+          "design_basis": "B3 §11.4.2/3/6、EXP规范§9.5/9.6与第38批有限FE施工要求明确关闭/轻提示或摘要/展开及Escape、可访问性、保持临时状态；当前WP-G5-02明确EXP-016直接X-02，而非X-01舞台责任（上下文）。设计本地状态范围明确，无新D。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "X-01",
+              "G-04"
+            ]
+          },
+          "limitations": [
+            "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+            "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25",
+          "G04-FINAL-09"
+        ],
+        "adjudication_handoff": "已批准有限FE叙事面板多级状态缺轻提示/摘要中间态；不与H12持久化混同。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "EXP-016-S6-01",
+            "type": "E2",
+            "status": "CONFIRMED_AUTHORIZED_LOCAL_FE_GAP",
+            "problem": "已批准有限FE多级面板关闭/轻提示或摘要/展开，仅boolean两态；常驻caption不是可选择中间态。",
+            "responsibility": "WP-G5-02 EXP前端，X-02；G-04共享布局",
+            "acceptance": "按已有轻提示/摘要/展开/关闭状态、Escape、可达性与临时保持验证；不解锁H12持久化或创建第二Host。"
+          }
+        ]
+      },
+      {
+        "order": 41,
+        "capability_id": "EXP-017",
+        "name": "双组件独立布局",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-017-20261226.json",
+        "source_blob_sha": "5d00a0c5519066a5d5d5b73a53376fa764438c12",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "CORE_UNIQUE_HOST_DOCK_OVERLAY_AND_REFLOW_IMPLEMENTED; RESPONSIVE_GEOMETRY_ACCEPTANCE_NOT_VERIFIED; PREFERENCE_PERSISTENCE_SEPARATE",
+          "findings": {
+            "design": "B3-CL-HOST-001、§11.4.2/8、§11.10及WP-G5-02 EXP017明确唯一Host、独立状态轴、尺寸320–520、默认400、窄屏覆盖、六宽度验收；G-04为唯一Host合同直接边，EXP侧唯一明确WP-G5-02，不将WP-G4-04误作EXP-017直接范围或新Mapping；无新D。",
+            "engineering": [
+              "RootLayout单MohenHost provider/instance；host-context openPanel默认宽视口并列（用户手动选择后优先）、useState width400/320–520 clamp、>=1100且适用surface/open，窄屏转overlay，body dock状态和CSS margin-right让位；G04独立任务与面板状态。",
+              "证据和路径为独立辅助抽屉而非第二Agent。两抽屉固定右侧且z-index50/55，和dock Host右侧可能覆盖交互；仅静态布局风险，不声称已复现遮挡。六宽度/同时打开/焦点返回实际几何验收仍缺，布局持久化另归EXP019。"
+            ],
+            "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+          },
+          "design_basis": "B3-CL-HOST-001、§11.4.2/8、§11.10及WP-G5-02 EXP017明确唯一Host、独立状态轴、尺寸320–520、默认400、窄屏覆盖、六宽度验收；G-04为唯一Host合同直接边，EXP侧唯一明确WP-G5-02，不将WP-G4-04误作EXP-017直接范围或新Mapping；无新D。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "G-04"
+            ],
+            "context_dependency_ids": [
+              "X-02"
+            ]
+          },
+          "limitations": [
+            "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+            "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+          ]
+        },
+        "existing_coverage_refs": [
+          "G04-FINAL-09",
+          "G04-FINAL-02",
+          "RC-REVIEW-37"
+        ],
+        "adjudication_handoff": "已实现唯一Host并列/覆盖；实际同开遮挡、几何、焦点回归E5；布局偏好独立G5-02。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 42,
+        "capability_id": "EXP-018",
+        "name": "视觉舞台优先",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-018-20261226.json",
+        "source_blob_sha": "ea21e3dacbda6b0aa7f8b3852d491e644b6626d8",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DESIGN_SUFFICIENT; SINGLE_STAGE_DEFAULT_COLLAPSED_PANELS_IMPLEMENTED; NO_NEW_INDEPENDENT_ENGINEERING_GAP_CONFIRMED",
+          "findings": {
+            "design": "B3 §11.4.2明确舞台主体、默认收起辅助域、按需入口、响应式布局与禁止三栏；WP-G5-01明确EXP018 KEEP，无新增任务；G04 Host本身不重复计入。",
+            "engineering": [
+              "ExplorePresentation 单 r4-exp-stage/full-width dynamic stage，narrativeOpen默认false、evidenceOpen默认false、Host open默认false；工具按钮可唤起，CSS主舞台flex、border0。旧固定三栏/Narrative默认OPEN描述已被现行源码修复。",
+              "实际Live内容依赖EXP001/002/G5，不把空白/降级内容判作新舞台优先布局D/E；尺寸与辅助域同时展开响应式验收未完成，风险沿EXP017记录不重复。"
+            ],
+            "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+          },
+          "design_basis": "B3 §11.4.2明确舞台主体、默认收起辅助域、按需入口、响应式布局与禁止三栏；WP-G5-01明确EXP018 KEEP，无新增任务；G04 Host本身不重复计入。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "G-04"
+            ]
+          },
+          "limitations": [
+            "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+            "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+          ]
+        },
+        "existing_coverage_refs": [
+          "G04-FINAL-09",
+          "RC-REVIEW-37",
+          "RC-REVIEW-25"
+        ],
+        "adjudication_handoff": "POS：单舞台默认收起已修，真实内容属于上游，不另派布局。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 43,
+        "capability_id": "EXP-019",
+        "name": "用户布局偏好保持",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-019-20261226.json",
+        "source_blob_sha": "c39a6bc5f0d2bddc8a1380dc8a22dcf7912a8642",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "UI_PREFERENCES_LOGICAL_CONTRACT_PRESENT; SPA_STATE_PARTIAL; DISTINCT_LAYOUT_PREFERENCE_PERSISTENCE_AND_RESTORE_ABSENT",
+          "findings": {
+            "design": "EXPERIENCE_CONTRACT §2明确uiPreferences四字段独立于语义状态，历史快照恢复保留用户最新UI偏好；B3-CL-HOST-001与WP-G5-02 EXP019只准现有Root SPA状态继承，持久化专业边界HOLD。现有逻辑设计与D/E范围足以判定执行缺口，但未授权新增偏好真源；独立完整API/persistence/restore专业合同是否充分仍待授权限定，不把无实现当新设计缺项。",
+            "engineering": [
+              "Host context useState(open=false,presentation=overlay,dockWidth=400)，root provider跨SPA可保留，页面抽屉local state；无跨刷新/设备layout保存与读取。窄屏效应将presentation设overlay，用户手动docked后userPresentationRef仍true，恢复宽屏是否恢复偏好未验，静态有条件覆盖风险；不得视为已通过。",
+              "personal.account_preferences及Host preferences.ts只读audioMuted/proactiveHintsEnabled/promptTypes/rowVersion等，非dock/visibility/size/position；不能把已实现账号提示偏好冒充EXP布局偏好；禁止第二真源。"
+            ],
+            "disposition": "No new product code or authorization; scope differences and empirical limits retained."
+          },
+          "design_basis": "EXPERIENCE_CONTRACT §2明确uiPreferences四字段独立于语义状态，历史快照恢复保留用户最新UI偏好；B3-CL-HOST-001与WP-G5-02 EXP019只准现有Root SPA状态继承，持久化专业边界HOLD。现有逻辑设计与D/E范围足以判定执行缺口，但未授权新增偏好真源；独立完整API/persistence/restore专业合同是否充分仍待授权限定，不把无实现当新设计缺项。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "G-04"
+            ],
+            "context_dependency_ids": [
+              "G-06"
+            ]
+          },
+          "limitations": [
+            "No new browser/layout geometry test, SQL, writes, or deployment; only source review and historical browser/production evidence.",
+            "No final PASS; for EXP-015 unresolved direct WP and mapping kept explicit."
+          ]
+        },
+        "existing_coverage_refs": [
+          "G04-FINAL-02",
+          "G04-FINAL-08"
+        ],
+        "adjudication_handoff": "独立语义布局偏好逻辑存在，SPA跨页不等跨刷新；现有音频/提示偏好非布局，不新增真源或未经批准物理实现。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 44,
+        "capability_id": "EXP-020",
+        "name": "探索轨迹",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-020-20261226.json",
+        "source_blob_sha": "ecff414b3082e6220712737333b44a96a925f072",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DEMO_TRAIL_PRESENT; LIVE_APPEND_ONLY_TRANSITION_AND_TRAIL_NOT_IMPLEMENTED_H12_HOLD",
+          "findings": {
+            "design": "B3 X-02、§11.4.3—5、§11.4.7、Experience §9、API及Persistence §6.2规定追加式Transition、Trail对象、事件接口、幂等/版本/COMMITTED回执、证据同步。无新增D类行为缺口；候选Schema尚未授权落地。",
+            "engineering": [
+              "exploration-model.ts L268—357根焦点/追加Transition，committed恒false；Demo repository L557—586只写DemoSession.expState/sessionStorage。Workbench L460—548、L1055—1117呈现Demo路径；Live L276、L769—815明确仅元数据。POST/GET/PATCH只会话元数据；query L22仅runResearch(question)，不追加Transition。/events与Checkpoint Route未发现；stc06-g15-exp-session-hold.test.ts L40明确缺失。缺连续探索服务端事件、路径、版本与证据绑定及恢复。"
+            ],
+            "disposition": "保留现行专业HOLD/DEFER；差距供A18，不在审计整改。"
+          },
+          "design_basis": "B3 X-02、§11.4.3—5、§11.4.7、Experience §9、API及Persistence §6.2规定追加式Transition、Trail对象、事件接口、幂等/版本/COMMITTED回执、证据同步。无新增D类行为缺口；候选Schema尚未授权落地。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "X-03",
+              "X-01",
+              "G-05"
+            ]
+          },
+          "limitations": [
+            "No new browser, SQL or test run; source SHA comparison and prior evidence only.",
+            "H-10/H-12/H-13/G229 retained; no construction, new API, migration, permission or deployment."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25"
+        ],
+        "adjudication_handoff": "追加式Transition/Trail、版本/COMMITTED服务端持久事件H12；Demo本地不等正式。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 45,
+        "capability_id": "EXP-021",
+        "name": "返回起点与上一步",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-021-20261226.json",
+        "source_blob_sha": "7dec28c71dce6b8c41e833148eafb771230ae98d",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DEMO_BACK_FORWARD_ROOT_PRESENT; LIVE_INTERNAL_CURSOR_FOCUS_RESTORE_ABSENT_H12_HOLD",
+          "findings": {
+            "design": "B3 §11.4.4—5明确BACK_STEP/FORWARD_STEP、RETURN_START、EXIT_TO_ORIGIN及head移动、保留历史与重核；X-02/API/Persistence事件合同明确，无新D类行为缺口。",
+            "engineering": [
+              "exploration-model.ts L251—263、L459—520通过headIndex定位toFocus/rootFocus，不删除transitions；Workbench L600—616/L1055—1072本地按钮；单元规格L240—300覆盖前后和根焦点。Live无内部游标/事件、Focus及EvidenceContext恢复；GET元数据无该内容。/return L22—69针对origin_snapshot及WATCH精确修订/章节当前资格重核；Batch19真实跨面返回不是内部回退。共享EXP-020 H12持久化根因，独立验收内部导航/证据恢复。"
+            ],
+            "disposition": "保留现行专业HOLD/DEFER；差距供A18，不在审计整改。"
+          },
+          "design_basis": "B3 §11.4.4—5明确BACK_STEP/FORWARD_STEP、RETURN_START、EXIT_TO_ORIGIN及head移动、保留历史与重核；X-02/API/Persistence事件合同明确，无新D类行为缺口。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "X-03",
+              "X-01",
+              "G-05"
+            ]
+          },
+          "limitations": [
+            "No new browser, SQL or test run; source SHA comparison and prior evidence only.",
+            "H-10/H-12/H-13/G229 retained; no construction, new API, migration, permission or deployment."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25",
+          "X02-FINAL-02"
+        ],
+        "adjudication_handoff": "共享H12，内部前后/根焦点与证据恢复验收独立于跨面WATCH返回。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 46,
+        "capability_id": "EXP-022",
+        "name": "分支探索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-022-20261226.json",
+        "source_blob_sha": "d31b17eb7eb02da7d867b54fb88c2ab3816ab5de",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DEMO_FORK_SWITCH_PRESENT; LIVE_BRANCH_LIFECYCLE_INDEPENDENT_HEAD_ABSENT_H12_HOLD",
+          "findings": {
+            "design": "B3 X-02、§11.4.4—5明确Branch parent/fork/head/version、创建/切换和Focus/EvidenceContext恢复，API/Persistence明确版本/幂等/回执；基本手动分支设计已有，D03高级自动分支明确延期。",
+            "engineering": [
+              "exploration-model.ts BRANCH_CREATED/BRANCH_SWITCHED使用独立BranchState和fork引用；Workbench L618—628及L1073—1090本地命令/分支显示。Live无Branch事件入口、持久fork/head及恢复；现有会话元数据不承载分支。共享EXP-020 H12服务端状态缺口，独立验收分叉、原路径保留、切换后精确焦点与证据。"
+            ],
+            "disposition": "保留现行专业HOLD/DEFER；差距供A18，不在审计整改。"
+          },
+          "design_basis": "B3 X-02、§11.4.4—5明确Branch parent/fork/head/version、创建/切换和Focus/EvidenceContext恢复，API/Persistence明确版本/幂等/回执；基本手动分支设计已有，D03高级自动分支明确延期。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "X-03",
+              "X-01",
+              "G-05"
+            ]
+          },
+          "limitations": [
+            "No new browser, SQL or test run; source SHA comparison and prior evidence only.",
+            "H-10/H-12/H-13/G229 retained; no construction, new API, migration, permission or deployment."
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-25"
+        ],
+        "adjudication_handoff": "共享H12，手动分支fork/head恢复与保留原路径验收；D03高级自动分支DEFER。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 47,
+        "capability_id": "EXP-023",
+        "name": "发现记录",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-023-20261226.json",
+        "source_blob_sha": "149863f3b1ce6e759d67aa9d6d5797849f9475f7",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_LOGICAL_DESIGN_GAP_CORRECTED_A_LINE; LIVE_DISCOVERY_RECORD_B_LINE_HOLD; PHYSICAL_CONTRACT_NOT_RELEASED",
+          "findings": {
+            "design": "旧第4类逻辑缺口由WP-G5-02、B3 V1.60 §11.4.6 A线补充，V1.73保留：稳定record/revision、Owner、TypedRef@Revision及locator、来源证据/权利、PRIVATE_SAVED→HANDOFF_REQUESTED→HANDED_OFF/WITHDRAWN、失效阻断、D04独立Finding/G4。第7项明示仅逻辑设计，物理映射归Persistence/MHKA-05，不指定表字段/授权。API一般事件合同不等于DiscoveryRecord保存/修订/读回/撤回操作及版本原子性合同；完整可施工物理接口仍应定点补齐/准入，不能一律归工程。",
+            "engineering": [
+              "Workbench Demo候选采纳仅路径；未见Live InsightCapture保存/DiscoveryRecord服务，stc06-g15-exp-session-hold.test.ts L40明确无Live服务；Batch15明确B线未开放。PersonalSave/Bookmark/Follow、Studio humanistic_insight与D04 L4 Finding不是私有发现记录；未见真实保存、追加revision、撤回、失效阻断回执。B线尚未准入，不擅自设计/写生产。"
+            ],
+            "disposition": "保留现行专业HOLD/DEFER；差距供A18，不在审计整改。"
+          },
+          "design_basis": "旧第4类逻辑缺口由WP-G5-02、B3 V1.60 §11.4.6 A线补充，V1.73保留：稳定record/revision、Owner、TypedRef@Revision及locator、来源证据/权利、PRIVATE_SAVED→HANDOFF_REQUESTED→HANDED_OFF/WITHDRAWN、失效阻断、D04独立Finding/G4。第7项明示仅逻辑设计，物理映射归Persistence/MHKA-05，不指定表字段/授权。API一般事件合同不等于DiscoveryRecord保存/修订/读回/撤回操作及版本原子性合同；完整可施工物理接口仍应定点补齐/准入，不能一律归工程。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "X-03",
+              "S-03",
+              "M5-01"
+            ]
+          },
+          "limitations": [
+            "No new browser, SQL or test run; source SHA comparison and prior evidence only.",
+            "H-10/H-12/H-13/G229 retained; no construction, new API, migration, permission or deployment."
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G5-02-S6-IND-03",
+          "RC-REVIEW-25"
+        ],
+        "adjudication_handoff": "私有记录逻辑A线补齐，但保存/修订/读回/撤回可施工物理接口不足独立D3；B线未准入。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "EXP-023-S6-01",
+            "type": "D3/HOLD",
+            "status": "LOGICAL_A_COMPLETE_PHYSICAL_CONTRACT_NOT_RELEASED",
+            "problem": "B3 §11.4.6第7条明确只逻辑定义，PERSISTENCE/MHKA-05物理映射未指定；专属保存/追加修订/读回/撤回及版本原子性接口合同未给出可施工依据；不是重做逻辑A线，亦非B线代码缺陷。",
+            "responsibility": "EXP私有DiscoveryRecord设计 WP-G5-02、Persistence/MHKA-05与权限设计；D04独立交接",
+            "acceptance": "设计依据明确既有或经批准真源、操作/Revision幂等/CAS、OWNER_PRIVATE、证据失效、D04独立接收与撤回验收；未准入保持HOLD，不预创表。",
+            "contract_blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          }
+        ]
+      },
+      {
+        "order": 48,
+        "capability_id": "EXP-024",
+        "name": "以对象继续探索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-024-20261226.json",
+        "source_blob_sha": "c2ca58796d0c437141eb25d7643f1e88101cf0f4",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "DEMO_OBJECT_TRANSITION_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_FOCUS_HOLD",
+          "findings": {
+            "design": "B3 §11.4.3—5通用对象驱动动作和Focus/Transition规则存在，但G5正式范围§3.2将EXP-024列为第7类无能力级直接Mapping、WP及新任务准入；X-02与X-03首轮均明确不能接受语义推定直接边。不能将一般合同或EXP-020的共享缺口当作本ID完备D/E裁定。",
+            "engineering": [
+              "Workbench L552—566 moveFocus取Demo对象并发CANDIDATE_ACCEPTED/FOCUS_SET；L1192—1204 Demo采纳按钮。Live L960—979入口对象明确未核验焦点，不能打开详情423；只读检索不是对象继续探索，H12/H13仍HOLD。Batch19 WATCH快照未成为EXP焦点。"
+            ],
+            "disposition": "No engineering change; preserve class7/HOLD, refer A18 as applicable."
+          },
+          "design_basis": "B3 §11.4.3—5通用对象驱动动作和Focus/Transition规则存在，但G5正式范围§3.2将EXP-024列为第7类无能力级直接Mapping、WP及新任务准入；X-02与X-03首轮均明确不能接受语义推定直接边。不能将一般合同或EXP-020的共享缺口当作本ID完备D/E裁定。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-02",
+              "X-03",
+              "X-01"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X02-FINAL-06",
+          "RC-REVIEW-25",
+          "X01-FINAL-03"
+        ],
+        "adjudication_handoff": "第7类对象继续探索无直接WP，Live焦点事实由共享根因记录。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 49,
+        "capability_id": "EXP-025",
+        "name": "EXP与Studio交接",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-025-20261226.json",
+        "source_blob_sha": "724d245c0308abcd1128352aa0676c37b5e4a0f3",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "C08_DIRECTIONAL_CONTRACT_PRESENT_UNDER_XWK004; EXP025_CLASS7_UNASSIGNED; LIVE_HANDOFF_NOT_CONNECTED",
+          "findings": {
+            "design": "B3 §11.4.10/§11.9 C-08源端专属合同已由WP-G5-04完成：用户明确确认→G-05 Envelope、精确引用→U0草稿→再确认后真Task；目标端重新鉴权。C-08是连接ID，不是第41 Mapping；WP-G5-04明确排除EXP-025/026，XWK-004 A线及EXP-027相关，不能把该合同推作第7类EXP-025直接主责。",
+            "engineering": [
+              "当前Workbench仅HOME/WATCH来源和只读Live检索，无Studio明确交接按钮或C08持久Envelope。WP-G5-04明确C08 Live未接。Batch18/19仅HOME/EXP/WATCH窄路径不替代Studio U0；C06唯一Host也不是有效本人项目及C08回执。明确记录相关C08工程缺口，而EXP025独立责任待证。"
+            ],
+            "disposition": "No engineering change; preserve class7/HOLD, refer A18 as applicable."
+          },
+          "design_basis": "B3 §11.4.10/§11.9 C-08源端专属合同已由WP-G5-04完成：用户明确确认→G-05 Envelope、精确引用→U0草稿→再确认后真Task；目标端重新鉴权。C-08是连接ID，不是第41 Mapping；WP-G5-04明确排除EXP-025/026，XWK-004 A线及EXP-027相关，不能把该合同推作第7类EXP-025直接主责。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "C-06",
+              "X-03",
+              "S-01",
+              "G-05"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "C06-F03.a",
+          "RC-SHARED-03.b",
+          "C07-C08-S6-INDEX-01"
+        ],
+        "adjudication_handoff": "第7类不能直接派工；C08合同明确是连接ID非Mapping, 不构成41项/索引遗漏，修正上一批待核范围。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "C07-C08-S6-INDEX-01",
+            "type": "D-TRACE-CORRECTION",
+            "status": "C08_EXPLICIT_NOT_MAPPING",
+            "problem": "现行B3 §11.9 C-08逐字规定其为专属跨面连接ID、不是308 Mapping；故C08不加入正式40表。C07同节明确称Mapping/分类但§6.1缺项，其索引语义冲突仍需设计治理定点校准；不将两者合并为缺两条Mapping。",
+            "responsibility": "方向合同索引治理；G5-04/XWK004/C08；C07 G4-03/GL013独立",
+            "acceptance": "保留C08非Mapping明确边界；C07仅校准现行索引/责任一致性，不自行增项。",
+            "contract_blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          }
+        ]
+      },
+      {
+        "order": 50,
+        "capability_id": "EXP-028",
+        "name": "证据不足的诚实表达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-028-20261226.json",
+        "source_blob_sha": "9b1b3b85d6f00481b9bb696978f1d330d397a50d",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "RELATED_SAFE_DEGRADED_AND_UNKNOWN_UI_VERIFIED; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+          "findings": {
+            "design": "B3 X-01、§11.4.3/9/11规定UNKNOWN/DEFER、禁止假造关系，X04管空间缺失，G5正式范围§3.2及X01首轮仍将EXP028列第7类；一般原则不能补造独立Mapping或WP。",
+            "engineering": [
+              "当前Live检索200 degraded/无材料、401/403错误、空间NO_SPATIAL_CLAIMS、对象详情423，Workbench如实展示、不注入Demo；Batch14真实生产相应守门20/20，浏览器无假几何。该证据不证明所有主张/冲突/逐边UNKNOWN均通过，不改变本ID第7类责任缺口。"
+            ],
+            "disposition": "No engineering change; preserve class7/HOLD, refer A18 as applicable."
+          },
+          "design_basis": "B3 X-01、§11.4.3/9/11规定UNKNOWN/DEFER、禁止假造关系，X04管空间缺失，G5正式范围§3.2及X01首轮仍将EXP028列第7类；一般原则不能补造独立Mapping或WP。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-01",
+              "X-04",
+              "G-05"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-03",
+          "X04-FINAL-02",
+          "X01-FINAL-06"
+        ],
+        "adjudication_handoff": "第7类；实际安全降级切片正证，不作全部事实/冲突/UNKNOWN通过。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 51,
+        "capability_id": "EXP-029",
+        "name": "空间不确定性表达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-029-20261226.json",
+        "source_blob_sha": "c723e0b2609771e6adfb4864d6957582f35afd49",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "SAFE_EMPTY_AND_UNVERIFIED_SPACE_EXPRESSION_IMPLEMENTED; H18_DATA_AND_S5_LIMITS_RETAINED",
+          "findings": {
+            "design": "B3 X-04、S1—S5及WP-G5-03唯一1项EXP029明确证据等级、geometry/权利/资格及缺失的降级规则。H18高级空间真实数据限制与本能力的诚实表达不等价。",
+            "engineering": [
+              "spatial-evidence-repository L42—43 geometryRenderable恒false，L60 qualification NOT_VERIFIED、L82空/未证状态；ExploreSpatialPanel呈现缺项。旧WP和X04的topic未传缺口当前已修复：Workbench L242 spatialEvidenceUrl(origin.topicKey)，spatial-evidence-view L105—108仅有明确topic才传递；Batch14浏览器GET topic=home-water-city、无主题全局标记、零几何及空态20/20。S5 visuals=[]未接，H18专用空间主张/证据0、PostGIS缺失为既有快照，未重查；不宣称高级空间或真实未证claim正向验收。"
+            ],
+            "disposition": "No engineering change; preserve class7/HOLD, refer A18 as applicable."
+          },
+          "design_basis": "B3 X-04、S1—S5及WP-G5-03唯一1项EXP029明确证据等级、geometry/权利/资格及缺失的降级规则。H18高级空间真实数据限制与本能力的诚实表达不等价。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-03",
+            "direct_formal40_mapping_ids": [
+              "X-04"
+            ],
+            "context_dependency_ids": [
+              "X-01"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X04-FINAL-02",
+          "X04-FINAL-03",
+          "X04-FINAL-05",
+          "X04-FINAL-07"
+        ],
+        "adjudication_handoff": "唯一X04/G5-03，topic参数旧缺口已修，诚实降级正证留下；H18和S5合法原图无正证。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 52,
+        "capability_id": "EXP-030",
+        "name": "关系不确定性表达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-030-20261226.json",
+        "source_blob_sha": "2cca049f5db72daecc8d1c9abedb07343fde331a",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "HISTORICAL_STRING_EDGE_OVERPROMOTION_CORRECTED; LIVE_QUALIFIED_PER_EDGE_RELATION_STILL_ABSENT",
+          "findings": {
+            "design": "B3 X-01、§11.4.4/9与WP-G5-01明确谓词、端点TypedRef@Revision、Claim/Source/Evidence、出处、认识/冲突、rights/qualification。已有施工级语义和失败关闭规则，未新增D类行为缺口。",
+            "engineering": [
+              "当前retrieve.ts L208—215已将裸关系三元组vstatus从SUPPORTED降为UNVERIFIED_STRING_EDGE，mapEpistemic L255—271默认UNKNOWN；relation-edge-evidence分类器已有。旧WP/X01的固定SUPPORTED是历史缺陷已源码修复。仍无可信逐边投影与Live关系详情/图接线，当前API详情423、API015真实0材料degraded，Batch14验证守门而非有据/冲突/未知逐边正例。不得假称历史风险已在生产错误展示或全量通过。"
+            ],
+            "disposition": "No engineering change; preserve class7/HOLD, refer A18 as applicable."
+          },
+          "design_basis": "B3 X-01、§11.4.4/9与WP-G5-01明确谓词、端点TypedRef@Revision、Claim/Source/Evidence、出处、认识/冲突、rights/qualification。已有施工级语义和失败关闭规则，未新增D类行为缺口。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "X-02",
+              "H-01"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-02.a",
+          "X01-FINAL-02.b",
+          "X01-FINAL-03"
+        ],
+        "adjudication_handoff": "当前裸字符串已降UNKNOWN且调用分类器，旧E候选的分类器未接纠正；真实逐边证据与Live关系详情未接另留。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "X01-FINAL-02.b",
+            "type": "CORRECTED_E_SCOPE",
+            "status": "OLD_CLASSIFIER_OMISSION_SUPERSEDED",
+            "problem": "当前retrieve.ts实际import并L439调用classifyRelationEdge，SQL L215为UNVERIFIED_STRING_EDGE；classifier无条件降未证，旧“未接”已修。仍欠合法逐边精确证据投影和Live关系详情；具体字段/适用合同缺口仅候选，不重做已安全部分。",
+            "responsibility": "G5-01/X-01；上游知识投影设计与工程",
+            "acceptance": "继承UNKNOWN守门正证，仅针对正式逐边/详情及证据、资格、权利、认识状态，合法正反和失效；无样本不伪造。",
+            "source_blob_refs": [
+              [
+                "apps/web/lib/mohen-agent/retrieve.ts",
+                "07aace7410cba04d391516225a9119c7c8ad6fb2"
+              ],
+              [
+                "apps/web/lib/relation-edge-evidence.ts",
+                "7ddb9164301ff8e2d09d37541d36c6bd51cd7620"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "order": 53,
+        "capability_id": "EXP-032",
+        "name": "EXP会话恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-032-20261226.json",
+        "source_blob_sha": "baaf9ab2f0dcf29e78e1ccaab05359c48c059e69",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "AUTHORIZED_METADATA_RESTORE_IMPLEMENTED_PROD_VERIFIED; FULL_LIVE_SESSION_STATE_RESTORE_H12_HOLD",
+          "findings": {
+            "design": "B3 X-02、§11.4.4—7规定会话生命周期、GET完整状态、版本、恢复与重核；WP-G5-02只准入FE元数据读取，H12全量状态明确HOLD。",
+            "engineering": [
+              "page.tsx L29解析session_id；Workbench L276—329仅LIVE no-store GET；parseExploreSessionMeta只取元数据，L782—815清楚标注不恢复状态；Batch15 18/18真实本人200、匿名401、异主/不存在403；404仅FE规格。Batch19明确归档WATCH快照拒绝返回，非会话状态恢复。旧FE未接GET的缺陷已修复，完整状态持久化/Checkpoint和资格恢复不具备，沿EXP020 H12。X03数据库Owner policy及连接主体仍未证。"
+            ],
+            "disposition": "Keep all relevant HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 X-02、§11.4.4—7规定会话生命周期、GET完整状态、版本、恢复与重核；WP-G5-02只准入FE元数据读取，H12全量状态明确HOLD。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-02",
+            "direct_formal40_mapping_ids": [
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "X-03",
+              "G-05"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X02-FINAL-02",
+          "RC-REVIEW-25",
+          "RC-SHARED-06",
+          "RC-REVIEW-16"
+        ],
+        "adjudication_handoff": "本人会话元数据GET已修且有实证，完整状态/Checkpoint与RLS非元数据读取。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 54,
+        "capability_id": "EXP-012",
+        "name": "典籍与原件线索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-012-20261226.json",
+        "source_blob_sha": "fbf6ff96f867d57c4d97b6ec062131f55a1fbaeb",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "RELATED_G5_EVIDENCE_READ_CONTRACT_AND_UI_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+          "findings": {
+            "design": "B3 X-01、§11.4.9及S-03上游L0来源链定义一般证据/权利要求；G5正式范围§3.2明确EXP012第7类、未进入直接WP，不可仅从上游合同推定直接承接。",
+            "engineering": [
+              "read-model-bridge.ts L172—185对evidence_pointers按G5 visual_stage资格读取摘要；现行Live Workbench只消费spatialEvidence和只读search材料，未消费通用evidence原件摘要为有据焦点，详情423；Demo evidence卡不替代Live原件。Batch14 G5 agent/visual_stage=0，真实无材料degraded，未证原件正向读取；Studio合法原件能力不等于EXP入口。"
+            ],
+            "disposition": "Keep all relevant HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 X-01、§11.4.9及S-03上游L0来源链定义一般证据/权利要求；G5正式范围§3.2明确EXP012第7类、未进入直接WP，不可仅从上游合同推定直接承接。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-01",
+              "S-03"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-03",
+          "X04-FINAL-03",
+          "X01-FINAL-06"
+        ],
+        "adjudication_handoff": "第7类，相关证据读合同/界面存在，未形成Live精确原件焦点；不从Studio原件主责强派。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 55,
+        "capability_id": "EXP-014",
+        "name": "证据面板按需查看",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-014-20261226.json",
+        "source_blob_sha": "99ce9e56c56c8afd62cfb4c1da1fcce04e9c5eee",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "LOCAL_ON_DEMAND_DRAWER_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED; LIVE_EVIDENCE_BOUND_FOCUS_NOT_VERIFIED",
+          "findings": {
+            "design": "B3 §11.4.2/9定义按需证据抽屉，G5正式范围§3.2列EXP014第7类无直接WP；与EXP015面板状态控制区分，本次不重复计其局部实现。",
+            "engineering": [
+              "ExplorePresentation L71—76 aria-controls/expanded开关、L108—122条件抽屉关闭；Workbench Live可展示空间缺口，Demo有当前对象来源证据。当前Live无合格对象焦点/逐条来源原件链，Batch14仅空间证据空态及无假几何，不是合法原件按需展示的真实正例；无独立按需展示验收。"
+            ],
+            "disposition": "Keep all relevant HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 §11.4.2/9定义按需证据抽屉，G5正式范围§3.2列EXP014第7类无直接WP；与EXP015面板状态控制区分，本次不重复计其局部实现。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-01",
+              "G-04",
+              "X-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-03",
+          "X01-FINAL-06",
+          "RC-REVIEW-25"
+        ],
+        "adjudication_handoff": "第7类，按需局部抽屉非合法对象证据；与EXP015状态区分。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 56,
+        "capability_id": "EXP-031",
+        "name": "资料或资格失效降级",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-031-20261226.json",
+        "source_blob_sha": "3d4d1bb4fa4be672f42f405a267c7803d736e060",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "SAFE_DEFAULT_DENIAL_VERIFIED; TARGETED_INVALIDATION_PROPAGATION_AND_REMAINING_VALID_RESULTS_NOT_VERIFIED",
+          "findings": {
+            "design": "B3 §19.15.8、X-01/X-02和Gate/Persistence/SECURITY/KALC现行失效规则已定义BLOCKED非完成、精确Revision、逐项降级与再次核验。WP-G5-05明确CROSS_CUTTING_NO_SINGLE_MAPPING；X01/X02共享直接切片，不是新增单一Mapping，H01仅上下文；无需新平行真源。",
+            "engineering": [
+              "Batch14实际生产22条invalidation_events均BLOCKED、无APPLIED，964条dependency_edges两端Revision绑定均0；20条直接Gate删除并非领域传播完成，2条P08样本不可计真实。Batch14 200 degraded/0、423、空间诚实降级并未触发单条失效，不能证明只失效一条而合法其余仍显。read-model-bridge逐请求G5筛选、现有Gate撤权机制可继承；API015现行已传publicAgentContext()，生产配置缺失导致fail-closed，不等于逐项降级；Live UI无完整事件/Focus恢复。WATCH独立同修订撤回验证不替代EXP。"
+            ],
+            "disposition": "Keep all relevant HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 §19.15.8、X-01/X-02和Gate/Persistence/SECURITY/KALC现行失效规则已定义BLOCKED非完成、精确Revision、逐项降级与再次核验。WP-G5-05明确CROSS_CUTTING_NO_SINGLE_MAPPING；X01/X02共享直接切片，不是新增单一Mapping，H01仅上下文；无需新平行真源。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-05",
+            "direct_formal40_mapping_ids": [
+              "X-01",
+              "X-02"
+            ],
+            "context_dependency_ids": [
+              "H-01",
+              "H-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-09",
+          "WP-G5-05-S6-IND-02"
+        ],
+        "adjudication_handoff": "精确Revision依赖边缺/22事件BLOCKED，未实证单条失效且其余保持；CROSS_CUTTING不新增单一Mapping。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 57,
+        "capability_id": "EXP-005",
+        "name": "视觉舞台呈现",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-005-20261226.json",
+        "source_blob_sha": "c136ab9466cf3f12657220f76722088ff03573a0",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "SINGLE_STAGE_SHELL_AND_READONLY_LIVE_PRESENT; CLASS7_DIRECT_WP_MAPPING_UNVERIFIED",
+          "findings": {
+            "design": "B3 §11.4.2/3/6规定单一主舞台、按意图动态表达。G5 §3.2把EXP005列第7类而EXP018独立KEEP、WP-G5-01已明确其范围；不把EXP018的裁定或一般舞台规则直接赋给EXP005。",
+            "engineering": [
+              "ExplorePresentation单舞台和默认收起辅助域，Workbench Live L720—1000只读搜索与空间缺口；ExploreSurface对象驱动表达主要Demo。Batch14真实生产舞台诚实降级，无真实合格对象的时空/关系/比较舞台正向证据。保留相关局部实现及H12/H13；不假定第7类已独立施工。"
+            ],
+            "disposition": "Keep all relevant HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 §11.4.2/3/6规定单一主舞台、按意图动态表达。G5 §3.2把EXP005列第7类而EXP018独立KEEP、WP-G5-01已明确其范围；不把EXP018的裁定或一般舞台规则直接赋给EXP005。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-01",
+              "G-04"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-06",
+          "RC-REVIEW-25",
+          "X01-FINAL-01"
+        ],
+        "adjudication_handoff": "第7类，单舞台相关现状不直接承接，EXP018独立KEEP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 58,
+        "capability_id": "EXP-006",
+        "name": "时空连续表达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-006-20261226.json",
+        "source_blob_sha": "d7b0b6637f6f8100a4790fc4c05e62aca52ce8f4",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "E_LIVE_INTEGRATED_TIME_SPACE_STAGE_INCOMPLETE",
+          "findings": {
+            "design": "G5 §3.2第5类、WP-G5-01与B3 §11.4.9承担真实时空舞台；X-04为空间证据切片，X-02为探索轨迹依赖，均不替代主责。",
+            "engineering": [
+              "API-018含timeline/entities/relations/visuals，Workbench当前实际消费spatialEvidence而非联动时间线；Batch14 topic隔离及空态修复已证，零合格投影不能证明真实时间-空间焦点联动。H12/H13/H18保留。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "G5 §3.2第5类、WP-G5-01与B3 §11.4.9承担真实时空舞台；X-04为空间证据切片，X-02为探索轨迹依赖，均不替代主责。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "X-04",
+              "X-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-01",
+          "X04-FINAL-05",
+          "X04-FINAL-02"
+        ],
+        "adjudication_handoff": "G5-01/X01真实时空联动；X04仅空间，X02轨迹依赖；API timeline/relations未消费。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 59,
+        "capability_id": "EXP-007",
+        "name": "地图与空间线索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-007-20261226.json",
+        "source_blob_sha": "4b91c045a9b6c137dad3389a70c748601291fb30",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATED_SPATIAL_READONLY",
+          "findings": {
+            "design": "G5 §3.2第7类；X-04 S1—S5和H-02邻近语义只提供上下文，未确立独立直接WP。",
+            "engineering": [
+              "Demo有空间精度表达，生产空间读取0条合格claim；repository geometryRenderable=false，无已证几何呈现或PostGIS环境。此为相关能力证据，不把第7类当成独立已准入施工。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "G5 §3.2第7类；X-04 S1—S5和H-02邻近语义只提供上下文，未确立独立直接WP。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-04",
+              "H-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X04-FINAL-04",
+          "X04-FINAL-02"
+        ],
+        "adjudication_handoff": "第7类，仅相关空间安全降级，无直WP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 60,
+        "capability_id": "EXP-008",
+        "name": "历史地图与原图叙事",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-008-20261226.json",
+        "source_blob_sha": "cdb04717bc2ea6410f98c8e3260a20cd9c2e5fe9",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_NO_QUALIFIED_ORIGINAL_MAP",
+          "findings": {
+            "design": "G5 §3.2第7类；X-04 S5一般设计可参考但非能力级合同，未确立直接WP；不把PostGIS缺失一概解释为原件展示阻断。",
+            "engineering": [
+              "当前API-018 visuals为空；未见合法原图/精确版本与权利、定位、真实舞台正向链。相关局部诚实降级，独立资格保持待核。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "G5 §3.2第7类；X-04 S5一般设计可参考但非能力级合同，未确立直接WP；不把PostGIS缺失一概解释为原件展示阻断。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-04",
+              "H-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X04-FINAL-04",
+          "X04-FINAL-03"
+        ],
+        "adjudication_handoff": "第7类；S5原图合格版本/权利/定位需独立，PostGIS缺不必然阻断原图。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 61,
+        "capability_id": "EXP-009",
+        "name": "时间线与年代表达",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-009-20261226.json",
+        "source_blob_sha": "1a8307f3c0d03ae79e5df6808698c84e448e1223",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "E_HISTORICAL_TIMELINE_LIVE_PRESENTATION_NOT_CONNECTED",
+          "findings": {
+            "design": "G5 §3.2第5类、WP-G5-01、B3 §11.4.9时空证据；X-02只负责探索Trail连续而非历史年代。",
+            "engineering": [
+              "API-018/compare读模型可读取已有timeline，Workbench未消费；ExploreSurface时间锚点为Demo；Batch14 timeline=null、agent/visual_stage无合格数据，不构成正向验收。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "G5 §3.2第5类、WP-G5-01、B3 §11.4.9时空证据；X-02只负责探索Trail连续而非历史年代。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "X-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-01",
+          "X02-FINAL-06"
+        ],
+        "adjudication_handoff": "历史年代时间线直X01/G5-01，探索Trail不代替。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 62,
+        "capability_id": "EXP-010",
+        "name": "人物/事件/地点关系探索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-010-20261226.json",
+        "source_blob_sha": "d2a9a742f1deb5a59c31854a6a4a130220be8d7c",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_RELATION_DETAIL_HOLD",
+          "findings": {
+            "design": "G5 §3.2第7类，不在WP-G5-01正式能力分母；X-01证据与X-02焦点仅上下文，撤回语义推定直接边。",
+            "engineering": [
+              "对象/事件/关系详情守门423；Demo导航图不构成历史事实，EXP030裸字符串降UNKNOWN，逐边精确证据与Live详情未闭合。保留既有HOLD。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "G5 §3.2第7类，不在WP-G5-01正式能力分母；X-01证据与X-02焦点仅上下文，撤回语义推定直接边。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "X-01",
+              "X-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-02.a",
+          "X01-FINAL-02.b",
+          "X01-FINAL-03",
+          "X01-FINAL-06"
+        ],
+        "adjudication_handoff": "第7类；关系详情/焦点仅相关，现423安全拒绝。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 63,
+        "capability_id": "EXP-011",
+        "name": "对照与比较",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-011-20261226.json",
+        "source_blob_sha": "0b203c41d5e66caea596450c3721198be796d575",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "E_LIVE_COMPARISON_NOT_CONNECTED",
+          "findings": {
+            "design": "B3 §11.4.9、G5 §3.2第5类和WP-G5-01规定比较对象、单位、时间、证据边界；X-02为焦点连续性依赖。",
+            "engineering": [
+              "spatial/compare返回既有summary.timeline/counts，非两组对象合格证据对照；Batch14 available=false、timeline=null；ExploreSurface固定Demo比较/诚实缺口。Workbench未接Live对照舞台，不新造比较API，H12/H13保留。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 §11.4.9、G5 §3.2第5类和WP-G5-01规定比较对象、单位、时间、证据边界；X-02为焦点连续性依赖。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "X-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "WP-G5-01-S6-IND-05",
+          "X01-FINAL-01",
+          "X01-FINAL-05"
+        ],
+        "adjudication_handoff": "B3明确用户选择比较对象、维度、时间口径、两侧独立来源；已确认E3对照输入/可用舞台未承接，不要求新API路径。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "WP-G5-01-S6-IND-05",
+            "type": "E3",
+            "status": "CALIBRATED_EXISTING_NOT_NEW",
+            "problem": "现行B3 §11.4.9 CompareSurface明确用户选对象/维度/时间口径、两侧独立来源，已有比较义务。API-019只有summary，Live无该用户流程；不能以已有时间线上报替代，也不因此要求新API。",
+            "responsibility": "WP-G5-01/X-01读模型与舞台，G5资格上游",
+            "acceptance": "合法各侧对象、维度、时间口径、独立来源与不可比/未知降级；使用现行授权接口，物理差异须按合同处理。",
+            "contract_blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          }
+        ]
+      },
+      {
+        "order": 64,
+        "capability_id": "EXP-013",
+        "name": "发现与解释呈现",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-013-20261226.json",
+        "source_blob_sha": "7e5ffea21614e9a413e3181a1f2f8c69fd7cc8c2",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "E_LIVE_EVIDENCE_DISCOVERY_EXPLANATION_NOT_CONNECTED",
+          "findings": {
+            "design": "B3 §11.4.9与G5 §3.2第5类、WP-G5-01；M5-02 Agent解释为依赖，不授权研究Agent额外运行。",
+            "engineering": [
+              "读模型含stories/openQuestions/conflicts/evidence，Workbench只消费检索及空间证据；Demo解释/未知不是真实Live解释；缺G5合格对象正向回执，不用EXP023保存或Studio D04证据替代。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 §11.4.9与G5 §3.2第5类、WP-G5-01；M5-02 Agent解释为依赖，不授权研究Agent额外运行。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-01",
+            "direct_formal40_mapping_ids": [
+              "X-01"
+            ],
+            "context_dependency_ids": [
+              "M5-02"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "X01-FINAL-04",
+          "X01-FINAL-05",
+          "RC-REVIEW-25"
+        ],
+        "adjudication_handoff": "Live有据发现/解释与未决/冲突摘要未接，M5-02依赖，不将EXP023保存和D04产出替代。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "EXP-013-S6-01",
+            "type": "E3",
+            "status": "PRECISE_SHARED_OBLIGATION",
+            "problem": "通用已获准读模型含stories/openQuestions/conflicts/evidence，但Live Workbench未消费有据发现解释；与叙事导演/候选生成与私有保存区分。",
+            "responsibility": "G5-01/X01读模型与真实舞台，G5资格输入；M5-02仅Agent解释依赖",
+            "acceptance": "按证据/来源/认识状态呈现正式合格解释、冲突和未决问题，失效拒绝/降级，不引入未授权Agent产出。"
+          }
+        ]
+      },
+      {
+        "order": 65,
+        "capability_id": "EXP-026",
+        "name": "EXP与WATCH交接",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-026-20261226.json",
+        "source_blob_sha": "6a6502e1d7c6e6e94f7c27dff736282620e4a492",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "D_E_CLASS7_SCOPE_UNVERIFIED_WATCH_ORIGIN_NARROW_VERIFIED",
+          "findings": {
+            "design": "G5 §3.2第7类、WP-G5-04不含其直接责任；C-03已有XWK-005/008/WAT-012等明确责任、X-03权限与G-05上下文；不将其转赋EXP026。",
+            "engineering": [
+              "Batch19证实WATCH→EXP→原WATCH精确章节/修订重核、错版/归档拒绝；Workbench独立EXP来源watchLink仅Demo；不代表Live EXP→WATCH源端。撤回C-03/X-03原直接边，保持HOLD。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "G5 §3.2第7类、WP-G5-04不含其直接责任；C-03已有XWK-005/008/WAT-012等明确责任、X-03权限与G-05上下文；不将其转赋EXP026。",
+          "wp_responsibility": {
+            "primary_wp": "UNASSIGNED_CLASS7_NO_TASK",
+            "direct_formal40_mapping_ids": [],
+            "context_dependency_ids": [
+              "C-03",
+              "X-03",
+              "G-05"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "C-03-FR2",
+          "RC-REVIEW-26",
+          "X02-FINAL-02"
+        ],
+        "adjudication_handoff": "第7类；正向WATCH→EXP→原章与未接EXP→WATCH分别保留，不重派EXP026。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 66,
+        "capability_id": "EXP-027",
+        "name": "跨面返回锚点",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-EXP-027-20261226.json",
+        "source_blob_sha": "c4018d0d4cc209f187f3b500b94a70122ea754fa",
+        "source_kind": "DETAILED_CURRENT_CAPABILITY",
+        "original": {
+          "verdict": "E_PARTIAL_RETURN_ANCHOR_VERIFIED_GENERIC_LIVE_CHECKPOINT_HOLD",
+          "findings": {
+            "design": "B3 §11.4.10 C01/C03/C08及G-05共享Checkpoint/ReturnAnchor语义；WP-G5-04直接承接，C-01/C-03/C-06为具体路径依赖。",
+            "engineering": [
+              "Batch18 HOME入口URL清洗、视角返回局部成立，知识卡缺失无伪卡；Demo卡/阶段恢复不等于Live；Batch19 POST return精确重核原WATCH作品/修订/章并拒错版归档，未覆盖HOME知识对象、Studio源端、C08和通用Live Envelope/Checkpoint。"
+            ],
+            "disposition": "Keep all applicable HOLD/DEFER; no engineering change."
+          },
+          "design_basis": "B3 §11.4.10 C01/C03/C08及G-05共享Checkpoint/ReturnAnchor语义；WP-G5-04直接承接，C-01/C-03/C-06为具体路径依赖。",
+          "wp_responsibility": {
+            "primary_wp": "WP-G5-04",
+            "direct_formal40_mapping_ids": [
+              "G-05"
+            ],
+            "context_dependency_ids": [
+              "C-01",
+              "C-03",
+              "C-06"
+            ]
+          }
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-34",
+          "RC-REVIEW-26",
+          "C-03-FR2",
+          "RC-SHARED-03.a",
+          "RC-SHARED-03.b",
+          "C06-F03.a"
+        ],
+        "adjudication_handoff": "WP-G5-04直接；窄返回实证与通用Live Restore/Envelope、C08分离。",
+        "precise_scope_or_calibration": []
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第67项DLG-001（GL/HOM/EXP 66/308已反查）；核剩余242能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
