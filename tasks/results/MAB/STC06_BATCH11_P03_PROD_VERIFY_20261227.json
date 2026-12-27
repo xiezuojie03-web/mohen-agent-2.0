@@ -1,0 +1,166 @@
+{
+  "schema": "mohen.stc06.batch11.p03-prod-verify.v1",
+  "verifiedAt": "2026-12-27T12:28:11.270Z",
+  "base": "https://mohen-agent-2-0.vercel.app",
+  "constraint": "全程只读：只发 GET 接口与页面 chunk；不调用任何 POST/PATCH/DELETE（不以写请求验状态机），不造兴趣/旅程/候选。",
+  "checks": [
+    {
+      "name": "部署 READY、commit 匹配且别名已绑定",
+      "pass": true,
+      "detail": {
+        "id": "dpl_9Nkuw6XXqgo5MeVKN5w9SiYoW7eL",
+        "url": "mohen-agent-2-0-q0crqmy0p-napoles1.vercel.app",
+        "alias": [
+          "mohen-agent-2-0.vercel.app",
+          "mohen-agent-2-0-napoles1.vercel.app"
+        ],
+        "readyState": "READY",
+        "commitSha": "56ac5ee31558d52c4e73798022e4775a556f093e"
+      }
+    },
+    {
+      "name": "匿名 GET /api/personal/interests 与 /api/personal/journeys → 401",
+      "pass": true,
+      "detail": {
+        "interests": 401,
+        "journeys": 401
+      }
+    },
+    {
+      "name": "QA GET /api/personal/interests → 200 ok，主题/候选均为数组且候选生成门关闭",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "items": 0,
+        "candidates": 2,
+        "closed": true
+      }
+    },
+    {
+      "name": "兴趣主题与候选条数与数据库真源一致（限定本人 Principal）",
+      "pass": true,
+      "detail": {
+        "api": {
+          "topics": 0,
+          "candidates": 2
+        },
+        "db": {
+          "topics": 0,
+          "candidates": 2
+        }
+      }
+    },
+    {
+      "name": "QA GET /api/personal/journeys → 200 ok 且条数与数据库一致（限定本人 Principal）",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "api": 0,
+        "db": 0
+      }
+    },
+    {
+      "name": "生产客户端包包含候选依据逐条回读与生成门关闭文案",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "scanned": 9,
+        "scripts": 11,
+        "need": [
+          "候选依据回读",
+          "无依据引用：不按行为推断补齐候选依据。",
+          "依据引用只是只读引用标识，不代表获得来源内容阅读权；候选也尚未成为正式兴趣。",
+          "关系地图"
+        ]
+      }
+    },
+    {
+      "name": "本人 Principal 下 journeys/topics/candidates 计数前后一致（只读）",
+      "pass": true,
+      "detail": {
+        "before": {
+          "journeys": 0,
+          "topics": 0,
+          "candidates": 2
+        },
+        "after": {
+          "journeys": 0,
+          "topics": 0,
+          "candidates": 2
+        }
+      }
+    },
+    {
+      "name": "全程只读：journeys/topics/candidates/relations/domain_events 计数前后一致",
+      "pass": true,
+      "detail": {
+        "before": {
+          "journeys": 5,
+          "topics": 4,
+          "candidates": 2,
+          "relations": 2,
+          "domainEvents": 199
+        },
+        "after": {
+          "journeys": 5,
+          "topics": 4,
+          "candidates": 2,
+          "relations": 2,
+          "domainEvents": 199
+        }
+      }
+    }
+  ],
+  "raw": {
+    "qaPrincipal": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff",
+    "mine": {
+      "before": {
+        "journeys": 0,
+        "topics": 0,
+        "candidates": 2
+      },
+      "after": {
+        "journeys": 0,
+        "topics": 0,
+        "candidates": 2
+      }
+    },
+    "counts": {
+      "before": {
+        "journeys": 5,
+        "topics": 4,
+        "candidates": 2,
+        "relations": 2,
+        "domainEvents": 199
+      },
+      "after": {
+        "journeys": 5,
+        "topics": 4,
+        "candidates": 2,
+        "relations": 2,
+        "domainEvents": 199
+      }
+    },
+    "personal_page": {
+      "status": 200,
+      "scripts": 11
+    }
+  },
+  "observations": [
+    {
+      "item": "PER-016 归档状态机在生产为只读核验：部署源经 DEPLOY_SOURCE_VERIFIED 证实包含本提交 personal-experience-repository.mjs 的 ARCHIVED 拒绝分支，单测断言该分支位于状态命令分支之后、ADD_NODE 之前；生产未对真实旅程执行写命令（避免制造数据）。 PER-006 候选依据回读已在生产客户端包验证；生产 interest_candidates 为 0 行，逐条依据渲染只在单测/源码层可验。 KNO-008（L7 参与记录）按 308 为 B 线仅要求且 G229 HOLD，未写码；PER-004/005/007/012/013/014/015 既有实现（兴趣主题/关系/候选决定/旅程 CRUD/分支/暂停恢复/归档重开）未重复施工；PER-013 外源 Checkpoint 精确来源检查仍按准入保留；Agent 候选生成门（G2）保持关闭。"
+    }
+  ],
+  "deployment": {
+    "id": "dpl_9Nkuw6XXqgo5MeVKN5w9SiYoW7eL",
+    "url": "mohen-agent-2-0-q0crqmy0p-napoles1.vercel.app",
+    "alias": [
+      "mohen-agent-2-0.vercel.app",
+      "mohen-agent-2-0-napoles1.vercel.app"
+    ],
+    "readyState": "READY",
+    "commitSha": "56ac5ee31558d52c4e73798022e4775a556f093e"
+  },
+  "allPass": true,
+  "verifiedAtEnd": "2026-12-27T12:28:36.068Z"
+}
