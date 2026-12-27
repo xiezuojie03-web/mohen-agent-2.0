@@ -1,7 +1,7 @@
 # 墨痕 2.0｜MAB-B3 全平台工程施工图册
 
 - 文档ID：`MAB-B3-BLUEPRINT-01`（唯一文档ID，沿用原V1.0）
-- 内容版本：**V1.81**
+- 内容版本：**V1.82**
 - 正式状态：`MAB_HANDOFF_WITH_LIMITATIONS_P03_LOCAL_IMPLEMENTATION_CONTRACT_READY_STC04_OWNED / STC06_INTEGRATION_ACCEPTANCE_NOT_READY / M5_CAPABILITY_PRESERVATION_CONFIRMED / PRODUCTION_OWNER_EXPERIENCE_AUTHORIZED / SECURITY_POLICY_TARGETS_DEFINED_NOT_APPLIED / MOHEN_HOST_RUNTIME_NOT_CONNECTED / UPSTREAM_STC_GAPS_RETAINED`
 - 唯一施工计划：`tasks/implementation/MAB/PLAN.md`（按main现行正文及权威索引定位；本册仅提供B3设计依据）
 - 唯一成果总报告：`tasks/results/MAB/墨痕_全平台统一工程交接审查与实施基线_20261201_V1.1.md`（当前内容版本V1.13）
@@ -50,6 +50,8 @@
 - **V1.80（2026-12-27，A18-W4a）**：§11.8.9 WATCH策展稳定键、确认投影、独立章节/片段、精确公开依据与媒资上下文；现有Session/消费守卫不回退，C-05/D-01/D-02保持现行门。
 
 - **V1.81（2026-12-27，A18-W4b）**：§11.7.13.1个人权利/保留与账户生命周期，L7/L8真实同意及D00准入（不直接写知识）；实际保留策略、真实授权与独立工程仍HOLD。
+
+- **V1.82（2026-12-27，A18-W5a）**：HOME V1.2与EXP V1.3三视图/多父路径、逐边消费/DiscoveryRecord A线与图见两门，API/Persistence/Experience同步，保留现有HOLD。
 
 ## 0. 文档身份、权威、范围与阅读规则
 
@@ -625,6 +627,10 @@ HOME在既有舞台内支持以下正交知识视图，不新增页面/路由或
 - 缺少关系证据时不显示子项路径；关系冲突、来源失效、Revision变化、权利/资格撤回时停止该路径并重新读取，不复活旧焦点。多入口对象返回时保留用户进入时的原路径/焦点。
 - HOME只呈现可理解的下一层线索和返回路径；深层对象关系分析进入EXP。不得为本功能新增第二套对象层级真源或持久化导航树。
 
+###### 11.3.2.1 A18 HOME施工字段与数据消费补充
+
+HOME V1.2 §10及API §18/Persistence §6.5.8为HOM005/006三种正交视图、稳定真实卡、路径typed refs和逐边权利/资格具体实现规范。已有六topic/公开作品独立正证保护，缺逐卡输入不成READY；目标仍保留R4同轨道，不增加页面或自动语义推荐。D-02及位置功能门保持。
+
 ##### 11.3.3 HOME交互行为合同与状态转换（C）
 
 | 行为 | 确定规则 | 验收结果 |
@@ -1120,6 +1126,10 @@ PDW-03 R6定义的八类EXP状态对象是状态模型，不是八个页面或�
 
 禁止把组件名称、静态DOM、CSS类、原型交互或Adapter注册视为目标能力已实现。
 
+
+###### 11.4.6.1 A18 EXP逐边/DiscoveryRecord/图见施工补充
+
+EXP V1.3 §10及API §18/Persistence §6.5.8/Experience §11.3明确逐边typed对象/Revision/实际目标资格与消费、DiscoveryRecord原七条A线的稳定head/revision/CAS/Receipt/撤回效果，以及API-X02真实授权且持久账本二者并具后才允许图候选生成，逐边证据验证。旧API014 423保护；原API018接线、窄WATCH→EXP真实返回核验与已有Owner session正证保护。H13及EXP023 B线工程未获准，不实际开放。
 
 ##### 11.4.7 EXP数据、API和持久化合同
 

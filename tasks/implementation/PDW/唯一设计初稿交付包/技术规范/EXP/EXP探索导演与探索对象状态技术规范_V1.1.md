@@ -1,6 +1,6 @@
 # EXP探索导演与探索对象状态技术规范
 
-版本：V1.2  
+版本：V1.3  
 文件身份：PDW-03已签收设计成果的工程继承整理件。  
 适用范围：EXP探索舞台、探索导演、对象关系、路径/分支、证据同步、全局墨痕协同及跨面返回。
 
@@ -168,3 +168,25 @@ T01同地点不同意图产生不同候选；T02同遗址不同时间切换正�
 - 全部情形：证据不足时允许退回UNKNOWN/原图阅读/无可靠空间对应，不得编造控制点、锚点、精度或历史边界。
 
 以上为产品呈现与证据边界合同，不代表本轮已运行GIS算法、完成真实历史地图配准或通过浏览器/数据服务验收。
+
+## 10. A18具体消费边、DiscoveryRecord与图见候选（不扩大A/B/C准入）
+
+### 10.1 逐边精确消费
+
+原B3 §19.10定义RelationClaim源域，EXP只通过现有L5合格投影消费。统一RelationViewEdgeV1至少包含 edge_ref（真实RelationClaimRevision或明确非事实类型的原候选引用）@revision、source/target exact typed refs、原predicate及direction（无反向依据不画反向因果）、relation_kind/epistemic/conflict、historical_time/scope/precision、claim/source/evidence refs@revision与locator（公开仅许可字段）、artifact_ref@revision、qualification_ref及实际consumer/purpose/scope、rights各分面、last_checked_at。关系两端分别校验合法身份和目标精确版，二者均可见也不等边获准；同一事实与竞争主张保留不同edge revision和认识状态，不把字符串“甲—乙—丙”、标题、模型推断或裸world行当作edge。用户探索Trail与知识关系边独立；非事实比较需明确两端各自来源/共同维度/不可比，不进入EstablishedFacts关系集合。没有足够合法证据时出UNKNOWN/证据缺口或无可靠关系，不生成虚假边。
+
+资格源沿W1实际目标consumer/purpose+scope及P08阻断，服务端读取原world claim/dependency/read_model 六类合格分面，并绑定当前Session合法Focus与请求范围；每次读取、接受候选、恢复、进入证据或跨面时重核。候选与真实事实分别投影；已合法公共视觉关系不自动授予Agent、公开导出、quote或原图展示。当前read-model-bridge的relations及entities仍字符串摘要；API014 当前423 qualified_projection_required正确保留拒绝，在真正逐边投影/API/实际身份验证后最小接通，不裸读world原表。API018已有空间证据窄链保护，用户明确topic/对象/边界作为查询范围；不以NULL/global latest代精确上下文，现有S1—S5约束保持，文字不转几何。
+
+### 10.2 DiscoveryRecord A线持久化目标（EXP-023）
+
+保持B3 §11.4.6七条与Personal W4b数据权利；本节只定义A线可施工物理逻辑，并不授予B线API/DB施工。明确用户SAVE_INSIGHT输入{session_ref/focus_version?、subject_refs@rev、record_type、用户确认text/认识类别、source/claim/evidence refs及locator适用权限、known conflict/questions、rights/qualification snapshots、expected_session_version、request_digest、idempotency key}；纯临时Draft无Record和成功回执。服务端有权本人/精确上下文复验→原领域持久事务创建稳定record_id、revision_id、supersedes、owner_principal、actual actor、created_at、state=PRIVATE_SAVED、source provenance（可区分USER/AGENT及用户确认）和有效性标记，并同操作记录L6 SAVE_INSIGHT事件与唯一Receipt；同Key同摘要查原结果，异摘要冲突，失败/未知不得用前端保存状态。更新/撤回由expected current revision CAS，不修改旧正文，终止修订保留最小引用/撤回原因不复制正文，旧版本消费阻断；合法审计与真实删除范围按W4b、受权私有readback不等永久恢复旧权限。参考原public.explore_sessions/领域事件与个人记录Owner权限，只有实际原聚合无法承载不可变L7独立内容/归属时最小独立同域聚合，不能用PersonalSave/Studio humanistic_insight/八类EXP对象代存，更不能写正式Claim/Finding。
+
+私人读取按Principal、精确Record版本及源权益逐次检查；来源STALE/INVALIDATED/UNKNOWN不阻断本人合法自述的私有可读性（源正文不可读），阻止引用素材/跨域D04请求。显式请求D04需真实合法的Project/Root/任务、适用权利/Consent或Grant和当前source/evidence链；HANDOFF_REQUESTED与实际HANDED_OFF分开（精确原Task/Execution receipt），不自动创建D04成品、G4或新授权。当前未开放真实接口，NOT_SUPPORTED/HOLD而非完成；任何未来实施按明确准入。
+
+### 10.3 API-X02 图见候选与持久合法执行前置（H13仍HOLD）
+
+图见是对用户当前Focus的“候选解释表达”，不是正式关系图或本地自由生成图片。受控输入：trusted actor/session、exact Focus/version/selected refs及用户question、真实Project/Root或原已授权执行scope、purpose/consumer、授权与provider policy ref、request digest/idem key，全部合法才能调用。图候选GraphCandidateV1={candidate_ref@rev, session/focus ref/version, actual ExecutionReceiptRef, input_claim/source/evidence refs@rev, nodes[{object_ref@rev,label,source/evidence refs}], edges[RelationViewEdgeV1, verification status, uncertainty/limitations], presentation kind, provider/method version, generated_at, state CANDIDATE/UNVERIFIED/HOLD/INVALIDATED, missing/rejected edges}。图节点不是模型自造ID的事实；未绑定端点/证据的结果可作为私有待核文本候选但不得画成可信历史边；材料不存在或权利缺时不外发、不给新效果。
+
+执行前必须同时具备：①真实授权、目的/范围以及实际Provider/来源许可；②可持久化的既有任务/执行账本和实际操作键、费用/预算/计费及ExecutionReceipt绑定（写前核可用，未登记不调用）。任一缺失都失败关闭；不能只由Owner session guard触发generateInsightView(question)。调用后实际结果以账本状态接收，旧同Key核对账本而不复发，未知停；按逐边规则校验合法节点/边，与Focus快照不一致不替换舞台。用户明确接受一个已资格候选时才由原Transition/CAS同时提交Focus、EvidenceContext、Trail/Branch及Receipt。GRAPH只保合法原候选结果，不签新Gate；H13、Provider未获准、私有未证数据禁止运行。API-X02当前只guard+question，缺上述两个前置及证据关联，本批不开放。
+
+验收：真实两个端点+方向+证据精确及冲突分支、错/失效Revision、缺资格/撤权/跨Principal/跨会话、L6路径不混关系；DiscoveryRecord保存/修改/撤回/断源、真实CAS/重复/未知，正式D04另门；API-X02两前置交叉反例（任一不满足零副作用）、节点端点/逐边合法及用户拒绝不进Trail。原23种T场景和空间S1—S5继续适用；设计而非实际PASS。

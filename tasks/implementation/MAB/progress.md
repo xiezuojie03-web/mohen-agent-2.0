@@ -3279,3 +3279,6 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 
 ## A18-W4b｜Personal数据权利、保留与L7/L8（2026-12-27｜V1.272）
 - 起点b009945634bcb8b2cfa642dc027559d5eb422b1e。Personal V1.2、SECURITY、L5_L8、API、Persistence、产品体验、B3 V1.81正式设计实改：真实类别及分项删除、Copy/会话/账户独立域、hold/备份政策/清理及恢复阻断，L7/8精确本人同意/Reviewer/D00和P08。保留已有隔离及生产只读证据；无实际政策/权限/数据或代码改动。W4完成，下一W5 HOME/EXP及可达性/验收；A18未准出/未本地交接。
+
+## A18-W5a｜HOME三视图与EXP逐边/图见（2026-12-27｜V1.273）
+- 起点2b79be8a658351613f227a38146825a73d7f5ce1。HOME V1.2/EXP V1.3、API、Persistence、Experience、产品体验、B3 V1.82实际补齐三视图/多父路径、真实卡片、逐边消费、DiscoveryRecord A线、API-X02双前置及Graph候选。保留实际Topic/公开作品/API081和窄WATCH→EXP正证、D02/H13及A线门，未实施代码或生产。下一W5b 200%可达性及真实验收索引，A18未准出。

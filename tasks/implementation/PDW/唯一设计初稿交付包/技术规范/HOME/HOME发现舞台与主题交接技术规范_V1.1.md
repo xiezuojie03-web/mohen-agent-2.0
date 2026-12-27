@@ -1,6 +1,6 @@
 # HOME发现舞台与主题交接技术规范
 
-版本：V1.1  
+版本：V1.2  
 文件身份：PDW-01已签收设计成果的工程继承整理件。  
 适用范围：HOME发现舞台、策展内容、横向漫游卡片、观察视图、主题进入EXP及返回恢复。
 
@@ -106,3 +106,31 @@ V1.8.3必须保留连续横向漫游、六种视角切换、多尺度错落卡�
 - 真实L5读模型、G5资格、逐动作权利、EXP正式交接和真实Agent未验证时保持HOLD/NOT_VERIFIED/NOT_RUN。
 
 本规范前文列出的PDW-01正式入口及关闭章节仅作来源追溯；六视角、模块、关系、样本身份和行为规则已在本包明确，不要求工程执行者回读PDW历史材料。
+
+## 10. A18施工级补充：三种视图与真实层级（HOM-005/006）
+
+### 10.1 策展范围、对象及聚合
+
+原已确认六专题的key依唯一HOME_PERSPECTIVES：water-city/home-water-city、objects-life/home-objects-life、ruins-civilization/home-ruins-civilization、writing-thought/home-writing-thought、art-people/home-art-people、exchange-journey/home-exchange-journey；roam-all仅为六组聚合，不是新专题/第七个topic。保持既有六组排序、自动横向漫游和27条Demo数据隔离。三种视图view_type=SPACE/TIME/RELATION是同一专题的对象观察组织，不与六topic合并，不要求每卡三种都有资格。初始沿当前签收策展轨道，只有用户选择具体对象和视图才显示该观察表达，不新增独立页面。
+
+每张真实知识卡HomeQualifiedCardV1至少有稳定card_id（由精确object@Revision、合法策展入口/主题身份、显示分面与策展版本决定，不用数组下标、题名或重新生成随机ID）、topic/perspective key、typed object_ref@revision、合法的具体L5 artifact_ref@revision及真实G5/purpose/consumer/scope引用、source/evidence refs@revision、kind/identity、title/公开摘要/问题、时代与地点的真实精度/认识类别/冲突状态、各可用view descriptors、可选typed relation refs及已合法显示媒资。服务端逐卡验有效版本/关系链/权利/资格；无完整身份、合法来源证据或目标visual_stage分面不投卡，仅保留内部原因。准备中的设计夹具或仅L5摘要字符串不是卡。多topic同精确对象可独立策展入口，聚合roam-all可按同对象版本去重而保留真实topic memberships和原来源路径；同一对象不同版禁止自动拼合；已发布作品分区仍只通过现有合法作品目录最小卡片（不得计入G5六组）。
+
+Per-topic output保留现有READY/SPARSE/EMPTY/HOLD/ERROR及原因码：只以实际逐卡合格结果及各合法请求正确完成为准；EMPTY只在范围成功核验无合法卡，HOLD为尚无完整资格/权利输入，ERROR为读取失败。现有摘要可读/计数/标题不能提升状态；公共不得泄露私有对象存在。查询固定范围、稳定策展排序和opaque cursor（版本/筛选/作用域绑定），聚合分页无相同对象重复；读取错误仅影响相关分面。
+
+### 10.2 三种视图输入/状态/输出
+
+同一HomeObservationState=perspective/topic+card_id+object@revision+view_type+focus_ref+question+source/evidence refs+path_ref/track_phase+returnAnchor（仅体验投影，不是权限）。目标视图请求服务端重验实际对象、指针/版本、对应用途/consumer/权利和来源。同一身份/Focus/用户问题不变；LOADING→READY/EMPTY_NO_APPLICABLE_PROJECTION/HOLD_RIGHTS_OR_EVIDENCE/INVALIDATED/ERROR，失败不自动更换对象或Demo；返回在原合法路径保留焦点、滚动、所选视图及原明确暂停/恢复偏好。
+
+|view_type|适用/准确投影|验收/失败|
+|---|---|---|
+| SPACE | 地点/遗址/空间元素、事件地点、材料所指位置或具合法空间证据的其他类型；SpatialEvidenceClaim@revision、原geometry type/coordinate space/precision、valid historical time/window、source/evidence/方法/认识状态、G3用途及当前G5与display；区分S1—S5及原图局部 | 无真实geometry仅文本地点、证据/精度不足或UNKNOWN；不能把地名转坐标、用位置估算冒史实；同一对象可明确无空间视图；测试S1—S5原限制与撤权/较低精度。 |
+| TIME | 适用于具真实时间主张、事件/变化/时期/对象年代或可比时间窗；event/claim@revision、原纪年与转换来源、interval bounds及open/approx/unknown、precision、变化前后/冲突及可信来源，当前合法目标分面 | 同时段不同主张并列、精度不足不插值；未着录精确断代显示时间未知；不把作品出版/系统created_at当历史时点。 |
+| RELATION | 适用于真实RelationClaim或有可信来源的研究解释、编辑并置/同时代比较及用户已选线索；edge_ref@revision、两端typed refs、predicate/direction/time scope、relation kind、证据/限制、比较维度/差异/不可比项、实际资格 | 事实、解释、策展、比较、用户线索明确标不同语义；无证边不入已证关系网，不能用邻近/相似/字符串猜关系；RESEARCH_INTERPRETATION不冒FACT。 |
+
+用户在视图内缩放、改变布局或选择节点细节不记录正式知识路径/个人兴趣；明确进入另一个语义对象或EXP才形成对应用户动作，目标重新鉴权。HOME轻量图/时/关系呈现不替代EXP五空间子型专业复杂研究或D-02语义推荐；位置范围仅原授权/精度/时效规则，未验证仍HOLD。无真实三视图能力时公开明确状态，不把空态说成产品完整。
+
+### 10.3 多父关系路径与跨主题
+
+HomePathStep={from@rev,to@rev,edge_ref@rev,actual predicate/direction,relation_kind,source/evidence refs,epistemic/conflict,rights/qualification,topic context,ordinal}。尺度标签可按主题、地方/空间、对象、事件/变化、材料具体线索描述，不是强制固定5级，也不是D/L/G。只有原世界/主张有确证结构谓词（例如“组成/隶属/包含”，必须来自实际predicate registry、适用时空及正式资格，例子不是新增注册名）且端点具体合法时才以父→子展开；若为地理相邻/历史关系/比较/解释/编辑并置则用独立横向线索，不可冒父子。检索读取精确边两端合法对象，双向导航仅在该谓词有明确inverse/方向语义时呈现。一个节点多父均为独立edge；路径由用户实际选中的入口+边序列决定，面包屑显示该序列而非任意数据库parent；切换父路径由用户明确选另一真实路径，保留原回退。沿当前路径的visited set=(type,id,revision)，循环边提示“已在路径中”而不递归扩张，断边/权限撤销只截断失效后缀并返回最后合法节点；跨topic切换须明确显示来源组与当前关联，不能推导主题中的所有内容为关系事实。每边重新核验；无合法边只显示无需进一步动作或EXP开放问题（不自动推荐）。保持附近线索最多4与真实语义，位置服务默认不启用。
+
+验收：同一真实合法对象在三视图切换严格same revision/focus/path/return；六专题与roam状态不串味、两专题同对象明确去重/路径、无三分面时诚实降级；冲突/未知/精度、源权利/资格撤销、不同版本、明确两父及循环断边、跨主题策展并置负例、键盘返回；保护既有HOM010独立作品卡生产证据、G5摘要/Topic隔离真实正证，不以这些代替完整知识卡。真实浏览器与同一对象运行未验。
