@@ -36332,15 +36332,15 @@
     "source_head": "6916bedab8faf827ed95660c04b11e701b0a0940",
     "method": "逐项原件→当前main代码/测试→308×40关系→既有根因→WP范围→精确责任差额；只做交付反查，不重复产品运行。",
     "summary": {
-      "batch": 10,
-      "current_detailed": 10,
+      "batch": 20,
+      "current_detailed": 19,
       "retained_in_detailed": 0,
-      "inherited_report_exact_rows": 0,
-      "cumulative": 253,
-      "cumulative_detailed": 148,
-      "cumulative_inherited": 105,
-      "remaining": 55,
-      "precise_scope_or_calibration": 28,
+      "inherited_report_exact_rows": 1,
+      "cumulative": 263,
+      "cumulative_detailed": 157,
+      "cumulative_inherited": 106,
+      "remaining": 45,
+      "precise_scope_or_calibration": 45,
       "retained": []
     },
     "current_crosswalk": {
@@ -37668,6 +37668,58 @@
         "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_GAPS_SHARED_WITH_MOH006; PRIMARY_WP_G4_04; E5_NOT_VERIFIED"
       },
       {
+        "order": 253,
+        "capability_id": "MOH-010",
+        "name": "用户意图理解",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+        "source_blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e",
+        "source_kind": "INHERITED_RECONCILED_HISTORICAL_EVIDENCE",
+        "original": {
+          "capability_id": "MOH-010",
+          "chain_ids": [
+            "C03",
+            "C06"
+          ],
+          "findings": [
+            "A16-S1-F01",
+            "A16-S1-F02",
+            "A16-S1-F08"
+          ],
+          "wp_scope": "WP-G4-04",
+          "root_type": "E",
+          "root": "真实LLM理解持久化；结构化理解含噪声、澄清标志与decision矛盾，澄清问题未呈现；已有M5理解不替代用户纠错。",
+          "acceptance": "在唯一Host呈现理解/澄清，绑定真实任务和Receipt，用户能纠正并回读；不把模型焦点当事实。",
+          "current_direct_edges": [
+            "M5-02"
+          ],
+          "current_context_edges": [
+            "G-05"
+          ],
+          "relation_basis": "M5-02 owns Agent intent understanding; G-05 supplies minimal authorized context and task Receipt. Agent proposal is not user confirmation.",
+          "original_stage1_report_section": "§10.6.20第5节",
+          "additional_stage2_sections": [],
+          "current_strategy_classification": "5（继承现有分类；本次补历史叙述，不改变准入）",
+          "runtime_boundary": "继承2026-12-25真实用户证据；未重新运行，不代表A16整链通过。"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "M5-02"
+          ],
+          "context": [
+            "G-05"
+          ]
+        },
+        "precise_scope_or_calibration": [],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "INHERITED_FORMAL_SCOPE_CONFIRMED"
+        },
+        "verification_limits": [
+          "原历史叙述及责任/验收已明，不重新审计，仅补唯一ID集合的记录缺口。"
+        ],
+        "handoff_status": "INHERITED_EXISTING_NARRATIVE_EXPLICIT_ID_RECORD"
+      },
+      {
         "order": 254,
         "capability_id": "MOH-011",
         "name": "建议与用户确认",
@@ -37751,9 +37803,1376 @@
           "No code, API, Schema, Migration, RLS/GRANT, production data, Runtime, Provider or deployment changed."
         ],
         "handoff_status": "REVIEWED_WITH_CONFIRMED_E1_E3_E4_GAPS_AND_E5_NOT_VERIFIED; PRIMARY_WP_G4_04_CONFIRMED"
+      },
+      {
+        "order": 255,
+        "capability_id": "MOH-012",
+        "name": "受授权动作执行",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-012-20261226.json",
+        "source_blob_sha": "ab4b602261c899f3295e94f84c32708d71c6adb9",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "SPECIALIST_OWNER_SCOPED_RESEARCH_CONTROLS_AND_RECEIPTS_VERIFIED; LIVE_HOST_CREATION_AND_READS_CONNECTED; SERVER_ALLOWED_ACTION_PROJECTION_EXCLUDES_EXISTING_MUTATIONS_AND_HOST_HAS_NO_AUTHORIZED_ACTION_DISPATCH",
+          "root_cause_type": [
+            "E3_EXISTING_DOMAIN_ACTIONS_NOT_PROJECTED_OR_DISPATCHED_THROUGH_SINGLE_LIVE_HOST",
+            "E3_LIVE_ACTION_SCOPE_AND_RECEIPT_CHAIN_NOT_CONNECTED",
+            "E5_HOST_INITIATED_AUTHORIZED_ACTION_JOURNEY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05",
+            "AUTH-02"
+          ],
+          "context": [
+            "AUTH-01",
+            "M5-02"
+          ]
+        },
+        "current_code_facts": {
+          "live_host": {
+            "status": "PARTIAL",
+            "facts": [
+              "MohenHost L217-273确认用户研究委托并显示真实TaskStatus/结果/检查点；不是后续Action执行入口。",
+              "live-task.ts L21-26仅projects/createResearchTask/status/events；L327-331过滤服务端action枚举，L450-459投影到TaskReceipt。LiveTaskStore仅提交研究委托、轮询任务，不派发pause/stop/resume/production。",
+              "Status route L25-39 Owner、ACTIVE project范围核验并由computeResearchNextAllowedActions生成列表；research-task-view.ts L33-57仅提供open_result/return_anchor（完成/hold），running/未知空；即便已有专业pause/stop/resume服务也未进入Host许可与执行链。空列表对于未接入动作合法，不应直接视为权限缺陷。"
+            ]
+          },
+          "specialist_actions": {
+            "status": "PARTIAL_PRODUCTION_VERIFIED_IN_STUDIO_SCOPE",
+            "facts": [
+              "pause/stop routes按guardRoute(...,true)和Session Owner，写入userState与研究事件；resume route仅hold任务，禁止额外预算请求自行授权。",
+              "STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222记录本人HOLD任务实际暂停、重复幂等、状态与事件、一次续跑，且status.next_allowed_actions=[return_anchor]；STC06_BATCH01_PROD_VERIFY_20261222记录匿名/异主拒绝等专业路径。不得重新判专业服务缺失。",
+              "production route L36-120绑定任务、项目、原件、授权与恢复Run；studio-production.ts L165-202已有受控Cloud Dispatch和Registry门；Delegation repository L35,85-159保存不可变/幂等Receipt，不自行dispatch。专业功能/权限和隔离证据不能外推为全局Host动作PASS。"
+            ]
+          },
+          "persistence": {
+            "status": "SPECIALIST_EXISTING_HOST_ACTION_TRACE_NOT_CONNECTED",
+            "facts": [
+              "研究任务checkpoint/ResearchEvent为既有用户控制真源；Delegation/ExecutionReceipt为专业执行真源。Host缺少授权动作级触发与确认、对象/版本核验及同源回执闭环；不建议新增平行数据库。"
+            ]
+          },
+          "test": {
+            "status": "NOT_RUN",
+            "facts": [
+              "继承原专业HTTP证据；本轮未新运行CI、浏览器、生产或DB；未验证Host发起授权动作、重复、跨Owner、撤权及失败对账全链。"
+            ]
+          }
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 §13.6.1、G-05/AUTH-02及Experience/API/Agent/Security合同完整定义服务端动作许可、确认、Owner/对象/Revision/rights/scope重验、幂等及真实Receipt；不得绕过专业Gate。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-012-S6-01",
+            "type": "E3",
+            "problem": "Host 当前只能发起及读取研究任务，服务端 next_allowed_actions 未投影已存在的专业暂停/停止/续跑等动作；用户无法在统一伙伴中授权执行后续操作。",
+            "responsibility": "WP-G4-04 Host接线；G-05/AUTH-02；专业控制复用WP-G1-04，沿用 B3 §13.6.1、API_TOOL §10.4与Security。",
+            "acceptance": "仅投影当前服务端可授权动作；从同一Host确认、派发既有专业Route，重验Session/Owner/对象@Revision/rights/purpose/scope及状态版本；幂等、实际回执与状态重读；撤回/异主/过期/无许可拒绝。禁止前端自生成许可，不重建专业任务。"
+          },
+          {
+            "id": "MOH-012-S6-02",
+            "type": "E5",
+            "problem": "Host发起、回执、跨主和撤权全链未运行；专业HTTP局部正负证据不可外推。",
+            "responsibility": "WP-G4-04验收；复用既有 Batch-01 生产证据。",
+            "acceptance": "整改后实测Host正向动作及跨主、过期、撤权、重复、未知提交对账；保留既有专业HTTP证据。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-012属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+            "blob_sha": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/lib/research-task-view.ts",
+            "blob_sha": "c962c156ffcf98cb3526716c9c2d05aa81f28248"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/[id]/status/route.ts",
+            "blob_sha": "5e600714231724d986e6c3aaffe1d5b615a2edd5"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/[id]/pause/route.ts",
+            "blob_sha": "251230b5a3f61d000e8f085909f07385bf05efb8"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/[id]/stop/route.ts",
+            "blob_sha": "f9e47a08aebf2d835896b8a8a170a89ab6b4ab0e"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/[id]/resume/route.ts",
+            "blob_sha": "de7e84dde9df5d2c2e5c309960c172f3d4027926"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/[id]/production/route.ts",
+            "blob_sha": "cb60f34bab99aae016b338c2992c1290f75e3cd4"
+          },
+          {
+            "path": "apps/web/lib/studio-production.ts",
+            "blob_sha": "fd3eafdac4deb78e1604b0c8114a6b29b74a7aa4"
+          },
+          {
+            "path": "packages/data-access/src/studio-delegation-repository.mjs",
+            "blob_sha": "bfeaf023a66b5cd8fa7a75ed4aaffdef371f4671"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json",
+            "blob_sha": "475c35352dce3447aca3300b425c456cbfe5818a"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH01_PROD_VERIFY_20261222.json",
+            "blob_sha": "9629f11eb8682859359d3748c2ad4d04ebea7181"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "已有领域授权动作不得重建，不允许从前端枚举推导许可；仅在服务实际支持且服务端授权时开放；无正向授权时安全拒绝。",
+          "MOH-011建议/确认与MOH-006 ContextEnvelope共享根因，跨组去重时合并共同接线原因，不重复立项。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 256,
+        "capability_id": "MOH-013",
+        "name": "跨面上下文交接",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-013-20261226.json",
+        "source_blob_sha": "83fd7a6f9294a83d31600bed40d4520366b78688",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CURRENT_C06_DESIGN_AND_MAPPING_CONFIRMED; GLOBAL_LIVE_HANDOFF_EXPLICITLY_DISABLED_AND_ENVELOPE_ONLY_DEMO; SPECIALIST_WATCH_EXP_ROUNDTRIP_PRODUCTION_VERIFIED_NOT_GLOBAL_HOST",
+          "root_cause_type": [
+            "E1_LIVE_GLOBAL_HANDOFF_CONTEXT_AND_RECEIPT_LINEAGE_OMITTED",
+            "E3_GLOBAL_HOST_HANDOFF_TARGET_REAUTHORIZATION_AND_RETURN_NOT_CONNECTED",
+            "E5_REAL_SIX_WORKFACE_HANDOFF_JOURNEY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-06"
+          ],
+          "context": [
+            "G-05",
+            "G-04"
+          ]
+        },
+        "current_code_facts": {
+          "global_host": {
+            "status": "DEMO_ONLY_HANDOFF",
+            "facts": [
+              "host-context.tsx L450-454 Envelope唯一来源是DemoSession.handoffTrail；L543-573 requestHandoff遇Live直接return。",
+              "Demo Envelope含actor、工作面、对象、intent、scope、ReturnAnchor、expiry，但sourceRefs/evidenceRefs固定空；仅appendDemoHandoff到sessionStorage。",
+              "MohenHost L342-380交接UI仅Demo；目标导航router.push(SURFACE_PATHS[targetSurface])；returnToOrigin仅读当前Demo envelope.path。Live无真实目标消费、授权重验、交接接收/失败回执。",
+              "全局唯一Host与LiveTaskStore已接真实任务创建/状态，模块级singleton跨面状态共享不是业务上下文交接，不证明目标接收及恢复。"
+            ]
+          },
+          "specialist_path": {
+            "status": "LOCAL_PRODUCTION_PASS",
+            "facts": [
+              "watch-explore-handoff.ts复用public.explore_sessions.origin_snapshot、白名单/sourceSurface/ReturnAnchor/handoff_key；return route guardRoute ownerOnly并重验当前资格、精确Revision、章节和未归档。",
+              "Batch-19生产测试原始JSON verdict=true，16条checks全部pass；B1真实WATCH→EXP，B2经/return恢复同一WorkRevision/章节，H4幂等，H5异主拒绝，H6/H7错版或章节拒绝，H8恶意锚点拒绝，H9/H10过期/归档拒绝。证据只覆盖已准入C-03窄路径，不是C-06全局Agent交接。"
+            ]
+          },
+          "test": {
+            "status": "NOT_RUN",
+            "facts": [
+              "C-06首轮Mapping证据PARTIAL_WITH_FINDINGS；现有六工作面Host唯一性/Studio拒绝与恢复局部证据保留。完整六面交接、目标重验、回执、刷新/撤权及失败未验证；未新运行浏览器/CI/生产。"
+            ]
+          }
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 §3.7 C-06、§11.9.1—2、§13.1/§13.6.1及Experience/API §10.4定义唯一ContextEnvelope、TypedRef@Rev、ReturnAnchor、目标鉴权、接收结果、失效及恢复；V1.73 Crosswalk确证C-06直接边，旧第7类依据缺失已解除。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-013-S6-01",
+            "type": "E1/E3",
+            "problem": "Live requestHandoff直接返回，Envelope及回源只在Demo；同一任务内存共享非真实交接。",
+            "responsibility": "WP-G4-04，直接C-06，G-05/G-04；B3 §3.7 C-06/§11.9.1—2/§13.6.1、API_TOOL §10.4；复用WP-G3-05/G3-04已证C-03。",
+            "acceptance": "六面适用授权源触发最小TypedRef@Rev、来源证据、ReturnAnchor；目标重验Session/ACL/purpose/scope/rights/qualification/撤权后回读交接接收或失败回执；精确回源；无权、陈旧、失效拒绝。C-03已验证窄链不重建，历史准入HOLD未自动解除。"
+          },
+          {
+            "id": "MOH-013-S6-02",
+            "type": "E5",
+            "problem": "六面Live交接全链未验证，Batch-19 WATCH→EXP→WATCH只证明C-03。",
+            "responsibility": "WP-G4-04验收",
+            "acceptance": "整改后按各已准入工作面交接、目标权限重核、刷新、撤权、精确同版本返回做正负证据；不以Demo充当实测。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-013属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+            "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/lib/watch-explore-handoff.ts",
+            "blob_sha": "7f62a60c162a6fdf045caf3df819d136cd11fffb"
+          },
+          {
+            "path": "apps/web/app/api/explore/sessions/[id]/return/route.ts",
+            "blob_sha": "4747fa4174c3dd701c00c86be19ee4a8a016b333"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "分类更新仅A16根因裁定，不自动准入施工、不解除原历史C线安全限制。",
+          "与MOH-006、MOH-009同一Envelope断点及XWK-012交叉复核时统一去重。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 257,
+        "capability_id": "MOH-014",
+        "name": "上下文恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-014-20261226.json",
+        "source_blob_sha": "67032320149ad5e9dea2ed0e3171dcbeeba80286",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "STUDIO_TASK_RELOAD_AND_PERSONAL_JOURNEY_WATCH_RECOVERY_NARROW_PATHS_VERIFIED; LIVE_GLOBAL_CONTEXT_RECOVERY_AND_EXACT_RETURN_ANCHOR_NOT_CONNECTED; EXP_STUDIO_PERSONAL_ADAPTERS_CORRECTLY_HOLD",
+          "root_cause_type": [
+            "E1_LIVE_GLOBAL_CONTEXT_ENVELOPE_RECOVERY_LINEAGE_NOT_PERSISTED",
+            "E3_HOST_EXACT_ORIGIN_CONTEXT_AND_SOURCE_CHECKPOINT_RECOVERY_NOT_CONNECTED",
+            "E5_GLOBAL_CROSS_WORKFACE_RECOVERY_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "C-06",
+            "G-04"
+          ]
+        },
+        "current_code_facts": {
+          "host": {
+            "status": "PARTIAL",
+            "facts": [
+              "host-context L319-343根据LIVE research_task ref adoptTask，online/visibility只refresh现有task；store L456-478仅无跟踪任务时接管引用、内存快照，不恢复跨面完整Envelope。Studio L809-813从合法持久任务恢复不自动重发。",
+              "host-context L450-454 Envelope来自DemoSession；returnToOrigin L574-580仅path导航；Live无原工作面view/focus/object@revision/来源证据/ReturnAnchor持久化恢复链。C-06/G-05首轮证据保留Studio正向重开与断网重连异常，非六面PASS。"
+            ]
+          },
+          "personal": {
+            "status": "LOCAL_PRODUCTION_VERIFIED_WITH_LIMITS",
+            "facts": [
+              "PersonalSpaceWorkbench实际GET /api/personal/resume与watch-sources；LiveRegionPanels L610-840创建并调用recover，显示READY/BLOCKED和锚点。旧策略表所称无Resume Route/HOLD已过时。",
+              "POST /api/personal/resume/[resumeItemId]/recover验证可信Session、拒绝Owner覆盖、解析幂等键、调用repository与registry；返回RecoveryContext/ReturnAnchor及真实receipt_id（存在时）。",
+              "Registry只有JOURNEY/WATCH ready，EXP/STUDIO disabled；repository resume_items/domain_events承载索引与事件，不复制源状态。Batch-17原始39/39验证C3-C7本人Journey恢复、错版/删除/异主，D1-D5 WATCH精确版本/权利/失效/非复活，E1-E3 EXP/STUDIO未就绪拒绝，F1-F2真实UI。该安全门按现行设计，不将未准入源判工程遗漏。",
+              "Batch-19 C-03 WATCH→EXP→WATCH精确原章节恢复16/16另有证据，仅专业窄路径。"
+            ]
+          },
+          "test": {
+            "status": "NOT_RUN",
+            "facts": [
+              "未知提交/重新登录/切换身份、六面从同一源恢复与完整锚点未在本轮重跑；仅继承局部已验证生产证据。"
+            ]
+          }
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 V1.73 §11.7.11.3—4、§11.9.2、§13.6.1、Experience/API §10.4明确Context/Checkpoint/ReturnAnchor、源域真源、逐次重验、READY/BLOCKED、失效及最小恢复摘要；按源适配器准入，不强行启用EXP/STUDIO。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-014-S6-01",
+            "type": "E1/E3",
+            "problem": "Host可读取既有M5任务，但无完整Live来源、对象修订与ReturnAnchor恢复持久化；Personal JOURNEY/WATCH窄路径已验证。",
+            "responsibility": "WP-G4-04；G-05直接；C-06/G-04上下文；B3 §11.7.11.3—4/§11.9.2/§13.6.1、API_TOOL §10.4；复用WP-G6-04/WP-G1-04已证路径。",
+            "acceptance": "以原源域Checkpoint和真实Receipt恢复精确工作面/对象@Rev/焦点/返回锚点；刷新/重新认证/断线后重核源资格，READY/BLOCKED和失败解释；EXP/STUDIO Personal来源未准入继续拒绝，不重复建设Resume。"
+          },
+          {
+            "id": "MOH-014-S6-02",
+            "type": "E5",
+            "problem": "全局跨面上下文恢复未验证；Batch17 39/39、Batch19 16/16及Studio重开局部证据范围保留。",
+            "responsibility": "WP-G4-04验收",
+            "acceptance": "整改后同一源、同身份、精确版本与撤权/错版/换身份负例；不以已有WATCH/JOURNEY替代其他工作面。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-014属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/personal/PersonalSpaceWorkbench.tsx",
+            "blob_sha": "539f37e8e5fd7145f18b7540eaffad3bc2164945"
+          },
+          {
+            "path": "apps/web/app/personal/components/LiveRegionPanels.tsx",
+            "blob_sha": "aea2663d9ff0594eb57f305cdef6f2ac01c88150"
+          },
+          {
+            "path": "apps/web/app/api/personal/resume/route.ts",
+            "blob_sha": "ad284c8c4e4e8458c6f0c7dca22a6adedd3955f2"
+          },
+          {
+            "path": "apps/web/app/api/personal/resume/[resumeItemId]/recover/route.ts",
+            "blob_sha": "465700bc05b4a37bcd75eb36295f79d053b43614"
+          },
+          {
+            "path": "apps/web/lib/personal-resume-source-registry.ts",
+            "blob_sha": "57e43e845c15a2436ab44059e29852edb4f58743"
+          },
+          {
+            "path": "packages/data-access/src/personal-experience-repository.mjs",
+            "blob_sha": "c5304592a4adb67b6d7d6743f63db78eda30b311"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json",
+            "blob_sha": "77d8d0f05b1055685305829773c0e6b06462c1ed"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH19_PROD_VERIFY_20261224.json",
+            "blob_sha": "c414198e7525216273cb75f2c6856e5bd39a6f7a"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-C-06-20261225.json",
+            "blob_sha": "1c0f84d6d5c5755e65e6c3094de67137acbe138c"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "不要重复重建Personal Resume、WATCH已验证适配器、Studio研究任务恢复；EXP/STUDIO源条件未满足保持SOURCE_NOT_READY。",
+          "与MOH-013共享全局Envelope断点；跨组去重，不重复立项。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 258,
+        "capability_id": "MOH-015",
+        "name": "用户信号与Agent信号",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-015-20261226.json",
+        "source_blob_sha": "e2212701c0a6e263acee89d3b623cc4886f5f69b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_PARTIAL_SIGNAL_TAXONOMY_PROVENANCE_CONFIRMATION_LIFECYCLE_NOT_SPECIFIED; LIVE_RESEARCH_TASK_EVENTS_RENDERED_AS_MOHEN; STUDIO_U0_EXPLICIT_CONFIRMATION_VERIFIED_NARROW_PATH",
+          "root_cause_type": [
+            "D2_GLOBAL_SIGNAL_TAXONOMY_AND_LIFECYCLE_CONSTRUCTION_DESIGN_INCOMPLETE",
+            "D3_SIGNAL_PROVENANCE_CONFIRMATION_BINDING_TRANSPORT_PERSISTENCE_AUDIT_CONTRACT_INCOMPLETE",
+            "E3_LIVE_SYSTEM_RESEARCH_EVENTS_COLLAPSED_INTO_MOHEN_DISPLAY_ROLE_WITHOUT_SOURCE_DISTINCTION",
+            "E5_GLOBAL_SIGNAL_SOURCE_CONFIRMATION_REVOCATION_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "M5-02",
+            "G-04"
+          ]
+        },
+        "current_code_facts": {
+          "FE": {
+            "status": "PARTIAL",
+            "findings": [
+              "live-task.ts L467—490 将prompt转user，所有可描述ResearchEvent转mohen；research_done仅kind=receipt，其余text，本身无可信Actor/Source/Provenance/Explicitness；MohenHost L207—215只用role CSS及文本显示。不是全局三类信号，也不能以role判定用户授权。",
+              "types.ts AgentMessage只有id/role/kind/text/simulated/createdAt；Proposal.requiresConfirmation代表要求而非决定。DemoMohenAdapter以模拟消息/任务推进，不证明Live。"
+            ]
+          },
+          "BE": {
+            "status": "PARTIAL",
+            "findings": [
+              "live-task-store L276—330、368—430 预览仅客户端pending；拒绝清理并零任务写，确认调用既有Studio研究任务；不是Agent Proposal决策接口。events Route L16—26按可信Session/任务Owner读取真实系统事件。",
+              "Studio research task Route与studio-research.ts U0Receipt/ResearchEvent是局部领域真实链；没有证据证明通用Agent生成/推断、用户确认/拒绝、系统事件共用信号来源及精确授权闭环。"
+            ]
+          },
+          "DATA": {
+            "status": "PARTIAL",
+            "findings": [
+              "已有真实ResearchTask/ResearchEvent/U0Receipt和Brief版本/请求Hash、Actor；不应重建这些真源。受查Host types/API/专业合同未证明全局Signal持久化/审计或三类来源恢复，未重新查询生产Schema，不能断言所有数据表均缺失。"
+            ]
+          }
+        },
+        "design_reconciliation": {
+          "status": "PARTIAL",
+          "conclusion": "B3 V1.73 G-04/G-05、§11.2、§13.6.1及Agent §4/7/8、Experience §9.2/9.3/10.3、API §10.4已有唯一Host、Agent输出、真实任务事件、明确确认及权限分离；PD-07禁止历史消息升级为授权/事实/偏好。仍缺三类信号语义Owner、来源/可信Actor/显式性/因果与审计、精确确认关联、生命周期、API/持久化与异常验收。",
+          "existing_admission": "既有MOH-015 V0.2仅准入A线设计补充，不代表已完成。未发现B3 V1.73及受查现行合同将其补齐；不另开Owner产品政策决策。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-015-S6-01",
+            "type": "D2/D3",
+            "problem": "USER/AGENT/SYSTEM信号归属、可信来源、显式确认、因果关系与生命周期、传输/持久化/审计规则未到施工级；A线仅准入设计。",
+            "responsibility": "A18 产品/系统/Agent设计：MHKA-04、AGENT_CONTRACT、EXPERIENCE_CONTRACT及API_TOOL的相应信号、事件、确认和授权条款，B3 §11.2/§13.6.1归位；主责WP-G4-04。",
+            "acceptance": "定义信号对象与三类来源、可信Actor、Provenance、Explicitness、时序、关联ID/确认版本/撤销、作用域、持久化及审计分离、错误与验收；保留U0、ResearchEvent、TaskReceipt真源，不把模型推断或历史升级为授权。"
+          },
+          {
+            "id": "MOH-015-S6-02",
+            "type": "E3/E5",
+            "problem": "live-task.ts 467—492将研究事件统一role=mohen；无来源区分，当前Host UI仅role呈现。",
+            "responsibility": "WP-G4-04；G-05直接、M5-02产出、G-04呈现；等待上述设计补齐。",
+            "acceptance": "按正式信号合同区分来源和确认，真实用户明确确认绑定版本；跨主、推断、历史、撤回不得伪装授权；用真实任务事件验收，未运行不算PASS。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-015属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "path": "governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md",
+            "blob_sha": "5f16a42079d097eff07b5c42574ce05093e278f0"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md",
+            "blob_sha": "6f556dd6dba9ce815373b47a8d5ec3e0b48ca25b"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十四批MOH-015用户信号与Agent信号A线设计补充准入核验报告_20261218_V0.2.md",
+            "blob_sha": "0dd3cad92a78487e3faba21e2a59d2d947045ab4"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第二阶段WP-G4-04_GlobalHostContextSession连续性定点审查报告_20261220_V0.1.md",
+            "blob_sha": "78533583c44d6e65aa77964031e8ea8cf9fdcb93"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-04-20261225.json",
+            "blob_sha": "7756ad7e5313e46afefefd227f373beffddf74d7"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-G-05-20261225.json",
+            "blob_sha": "e0f293725de92872a5379710ca63f898e83fe697"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/demo/DemoMohenAdapter.ts",
+            "blob_sha": "6daa1dfb98761c15721b5d10ba6fc3bbf8242787"
+          },
+          {
+            "path": "packages/agent-runtime/src/types.ts",
+            "blob_sha": "ee9bb130da648b1cbc8a2e523c31a9a8a872c982"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/route.ts",
+            "blob_sha": "1265e85265580e75cf5b19dc626b3af414683528"
+          },
+          {
+            "path": "apps/web/app/api/studio/research-tasks/[id]/events/route.ts",
+            "blob_sha": "9e7422a529990fbc0c28f0b5aa6761ef4467f76c"
+          },
+          {
+            "path": "apps/web/lib/studio-research.ts",
+            "blob_sha": "729d4f064ebe7aa9dd0fe905d0d81973c558cea2"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+            "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+            "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+          },
+          {
+            "path": "tests/e2e/stc01-demo-mohen.spec.ts",
+            "blob_sha": "b718edd348dc1b547053f25d12650c34948f3fb6"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 259,
+        "capability_id": "MOH-017",
+        "name": "对话历史连续性",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-017-20261226.json",
+        "source_blob_sha": "34a9149e5c1b9bccd8e2a3297ee389c7ffc78b40",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PD07_ACCEPTED_HISTORY_LIFECYCLE_CONTRACT_INCOMPLETE; LIVE_TASK_MESSAGE_PROJECTION_NOT_CONVERSATION_HISTORY; LOCAL_STUDIO_CONVERSATION_SCHEMA_VERIFIED_BUT_NO_ATTRIBUTED_ROWS",
+          "root_cause_type": [
+            "D2_CONVERSATION_HISTORY_SCOPE_SESSION_LIFECYCLE_NOT_TRANSLATED",
+            "D3_LIST_PAGINATION_CROSS_DEVICE_RECOVERY_RETENTION_DELETE_AND_AUTHORIZED_REFERENCE_CONTRACT_INCOMPLETE",
+            "E5_REAL_MULTI_TURN_HISTORY_RECOVERY_AND_PERMISSION_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "M5-02",
+            "G-04"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "Live Host real prompt + ResearchEvent 最近12条投影；Demo同Tab sessionStorage，不具备账号级完整历史列表、恢复或删除。",
+          "BE": "Studio conversations POST/GET及fine-capabilities owner过滤和append helper存在，不能外推全局；Host不调用会话API，只有研究Task status/events。",
+          "DATA": "继承MOH-002当时生产只读Schema：public.conversations有owner_user_id，RLS两策略、Runtime无DELETE；1条NULL Owner孤儿、0条归属，未读内容，不猜测归属。旧迁移缺列与生产已核事实区分；此次未刷新DB。"
+        },
+        "design_reconciliation": {
+          "status": "PARTIAL",
+          "conclusion": "PD-07已接受一个Agent身份、独立会话、合法授权摘要/引用、保留删除、历史不自动变授权。B3 §11.2/G-05、Experience §9.3明确ContextEnvelope不是完整历史；仍缺会话与消息生命周期、唯一持久化、列表/分页/追加、跨设备恢复、删除传播、审计分离及验收。与MOH-002共享同一D2/D3根因，不重复新增平行设计任务。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-017-S6-01",
+            "type": "D2/D3",
+            "problem": "与MOH-002同一PD-07会话历史合同缺口；列表分页、跨设备恢复、保留删除与授权引用未施工级闭合。",
+            "responsibility": "A18 Agent/Experience/API/Persistence正式合同；主责WP-G4-04，G-05直接。合并MOH-002设计任务，不新增第二历史系统。",
+            "acceptance": "唯一ConversationSession/Message真源与用户/工作上下文范围、分页追加/恢复/删除传播/保留及审计隔离、授权引用，现有Studio会话表等价性评估；NULL Owner旧行隔离，禁止猜测归属。"
+          },
+          {
+            "id": "MOH-017-S6-02",
+            "type": "E5",
+            "problem": "Live Host仅近期Task事件（最近12条）投影，Demo同Tab；未验证通用多轮/重登入/跨设备历史。",
+            "responsibility": "WP-G4-04后续实施验收，复用既有Studio API与MOH-002责任。",
+            "acceptance": "按补齐的设计验收账号级独立历史、分页、恢复、删除、跨Project/跨Owner拒绝；真实TaskReceipt不是历史记录。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-017属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "tests/unit/stc06-live-host-integration.test.ts",
+            "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+            "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十五批MOH-017_MOH-019全局会话与Host状态协调双项施工准入核验报告_20261218_V0.1.md",
+            "blob_sha": "d66e79937acb73a78d5bb58b3a989fe3ad75b512"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-002-20261226.json",
+            "blob_sha": "93a3e5865b9fcc7a10c2efccd9e00f394e890faa"
+          },
+          {
+            "path": "specs/data-production/PERSISTENCE_BINDING_CONTRACT.md",
+            "blob_sha": "fcc33aacbb571e99e70afdfb83726e6b221a63ae"
+          },
+          {
+            "path": "apps/web/app/api/studio/conversations/route.ts",
+            "blob_sha": "255966e73d04cd665fcd0cf0f7fc6f5e2c37f8f7"
+          },
+          {
+            "path": "apps/web/app/api/studio/conversations/[id]/route.ts",
+            "blob_sha": "e8c0fa2eaec0346ae7364ab392120629e4dd5e18"
+          },
+          {
+            "path": "apps/web/lib/fine-capabilities.ts",
+            "blob_sha": "ab5a52d6ea9d8cb7f185edcbdc1df64fa7b21620"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+            "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+          "当前根因裁定不代替历史触发准出、不自动准入施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 260,
+        "capability_id": "MOH-019",
+        "name": "Host与工作面状态协调",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-019-20261226.json",
+        "source_blob_sha": "a47dc51e44f1c8ab7c2545ac4186f70bfe7feaf4",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "SHARED_LIVE_HOST_TASK_SUBSCRIPTION_PRESENT; STUDIO_ADMIN_ADAPTER_STALE_REENTRY_AND_ACTIVE_TASK_SWITCH_COORDINATION_GAP",
+          "root_cause_type": [
+            "E3_STALE_ADAPTER_REGISTRATION_AND_TASK_PROJECTION_CONTEXT_MISMATCH",
+            "E5_MULTI_TASK_SWITCH_AND_SIX_WORKFACE_COORDINATION_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "G-05",
+            "C-06"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "host-context L293—328按pathname读取Adapter并换面退订；Studio/Admin IfAbsent无卸载, 重入可能复用旧Ref（MOH-001共同根因）；Studio L415—423同步只在无当前Project时选择新Project；live-task-store L456—478只在无任何taskId时adopt，新本人历史任务不能覆盖仍跟踪终态的旧任务，未见显式任务切换协调。保留旧任务身份的安全意图，不能直接用新情境替换旧回执。",
+          "BE": "同一真实M5 status/events已有Owner隔离与轮询；不新建第二Task真源。空getAllowedActions为安全降级，不作为缺陷；六面订阅并非旧no-op。",
+          "DATA": "共享Host内存投影/任务事件源与工作面Project/Revision不是同一对象；未见精确协调任务选择和消费确认回执；本轮不改数据，不要求新增平行存储。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "B3 G-04/G-05 §11.2/13.6.1、Experience §10.1/10.3规定唯一Host、三轴独立、当前Adapter、唯一任务真源、目标重验；现有设计足以施工。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-019-S6-01",
+            "type": "E3",
+            "problem": "Adapter IfAbsent与Studio/Admin无卸载同MOH-001；live-task-store 456—478拒绝覆盖任何已有taskId，合法新任务无法显式切换，可能旧任务投影与新工作面情境不一致。",
+            "responsibility": "WP-G4-04 G-04直接、G-05/C-06支持；B3 §11.2/§13.6.1、Experience §10.1/§10.3。与MOH-001共用Adapter生命周期整改。",
+            "acceptance": "保持唯一Host/Task源、按实际任务身份显式受控切换并校验Owner/Project、切换前后旧回执语义不变、重入口取得新Adapter、新旧异步回包不能串任务；多任务/六面切换真实E2E。不得静默覆盖正在执行的旧任务。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-019属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "tests/unit/stc06-live-host-integration.test.ts",
+            "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+            "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十五批MOH-017_MOH-019全局会话与Host状态协调双项施工准入核验报告_20261218_V0.1.md",
+            "blob_sha": "d66e79937acb73a78d5bb58b3a989fe3ad75b512"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-008-20261226.json",
+            "blob_sha": "951b4933112476d2c94a5b401003cde7d377f152"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+            "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-task-sync.ts",
+            "blob_sha": "6ff1ca08d7947d8c68b3d704cb59abba51be77fe"
+          },
+          {
+            "path": "apps/web/app/studio/StudioWorkbench.tsx",
+            "blob_sha": "43c39127cf0bade3b50a5b14d4a8ee36fff40c6d"
+          },
+          {
+            "path": "apps/web/app/admin/AdminWorkbench.tsx",
+            "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+          "当前根因裁定不代替历史触发准出、不自动准入施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 261,
+        "capability_id": "MOH-016",
+        "name": "自动提示与轻提示",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-016-20261226.json",
+        "source_blob_sha": "3cbdc5c2eb249cbe4c4e5d61e258379260cd28ff",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PD03_PREFERENCE_POLICY_COMPLETE_AND_ACCOUNT_READ_WRITE_VERIFIED; LIVE_HINT_GENERATION_ABSENT_IN_REVIEWED_HOST; HINT_LIFECYCLE_DEDUP_AND_FREQUENCY_CONTRACT_PARTIAL",
+          "root_cause_type": [
+            "D2_HINT_CANDIDATE_TRIGGER_DEDUP_SUPPRESSION_LIFECYCLE_DESIGN_PARTIAL",
+            "D3_HINT_DELIVERY_EVENT_AND_PERSISTENCE_CONTRACT_INCOMPLETE",
+            "E3_LIVE_PROACTIVE_HINT_GENERATION_AND_PROMPT_TYPES_NOT_CONNECTED",
+            "E5_HISTORICAL_TRIGGER_AND_LIVE_E2E_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-04"
+          ],
+          "context": [
+            "M5-02",
+            "G-05"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "host-context L405—411仅DEMO且无任务生成固定建议；dismissHint L500—502只记录单个工作面内存Ref；host-state L77按autoHint与hint显示。MohenHost L106—107仅渲染可关闭Hint。",
+          "BE": "现有偏好API真实读写；Live情境提示生成/投递、类型过滤及重复候选抑制未见接线；未把NotificationCenter必送达等同主动提示。",
+          "DATA": "账号偏好已实证，临时工作面覆盖为客户端；Demo忽略状态非账号持久化候选事件或去重记录。是否需持久化按正式合同补齐后定，不擅定所有Hint写库。"
+        },
+        "design_reconciliation": {
+          "status": "PARTIAL",
+          "conclusion": "B3 §11.7.12已补PD-03账号默认/工作面临时覆盖/类型/必送达；Experience UI §2.4规定可核事件/证据/原因/有效期/去重键/可选动作。历史偏好缺口已解决，不重复。全局候选触发/频率和相关性约束、去重作用域、已忽略后再次提示条件及提示投递/回执生命周期仍未施工级闭合。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-016-S6-01",
+            "type": "D2/D3",
+            "problem": "PD-03账户偏好已定义并已证；提示候选触发、频率/收益、去重作用域、忽略后再提示、送达/回执生命周期仍不完整。",
+            "responsibility": "A18 Experience/MOHEN_PRODUCT_EXPERIENCE_CONTRACT §2.4、B3 §11.7.12与Agent/API/Persistence相应条款，主责WP-G4-04。",
+            "acceptance": "定义可核候选、事件/证据/原因/有效期、抑制/去重/再次提示条件、临时覆盖与必送达分离、投递/失败回执及持久化边界；不擅定所有Hint写库，不重复偏好Store。"
+          },
+          {
+            "id": "MOH-016-S6-02",
+            "type": "E3/E5",
+            "problem": "Host仅Demo生成固定Hint及内存关闭，Live提示和类型过滤未接；账号偏好读写已证。",
+            "responsibility": "WP-G4-04，G-04直接、G-05/M5-02支持；与MOH-005偏好消费者共享责任，设计补齐后实施。",
+            "acceptance": "真实Live触发按偏好/权限/相关性/频率/去重，在静音与勿扰条件下分别验证普通提示、必送达、撤权、过期和恢复；未运行保留。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-016属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "tests/unit/stc06-live-host-integration.test.ts",
+            "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+            "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md",
+            "blob_sha": "269f65e29ddd717fb4f4191102d8c97db15bdaf7"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-005-20261226.json",
+            "blob_sha": "9235cf8e6c6f8c7e15b33ce82114ff7335aa3d0b"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/preferences.ts",
+            "blob_sha": "30e11039f1ca559f53049ef5efd67217556b3bf0"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-state.ts",
+            "blob_sha": "048c167eeab815a7aea884a4a2d3e48ce0caea3e"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_PERSONAL_PREFERENCES_UI_RELOAD_VERIFY_20261222.json",
+            "blob_sha": "f600255ce017856e55696f5f5f429d226fbdee30"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+          "当前根因裁定不代替历史触发准出、不自动准入施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 262,
+        "capability_id": "MOH-018",
+        "name": "失败与不可执行说明",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-018-20261226.json",
+        "source_blob_sha": "07833357ccc133a56bd1b610a272f5ee29819521",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "CURRENT_B3_TYPED_FAILURE_AND_RECOVERY_CONTRACT_COMPLETE; EXISTING_SPECIALIST_FAILURE_GUARDS_VERIFIED; LIVE_EVENTS_FETCH_FAILURE_SILENTLY_DISCARDED; HISTORICAL_TRIGGER_REMAINS_UNVERIFIED",
+          "root_cause_type": [
+            "E3_LIVE_EVENT_READ_FAILURE_SILENTLY_DISCARDED_WITH_FALSE_FRESH_PROJECTION",
+            "E3_HOLD_PROJECTION_DOES_NOT_RELIABLY_EXPOSE_RESPONSIBILITY_AND_RECOVERY_ACTION",
+            "E5_REAL_LIVE_FAILURE_JOURNEY_AND_HISTORICAL_TRIGGER_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "G-04"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "live-task-store L202—264 status失败/401/403/404有清晰提示和清理；events请求未知或非OK时eventsBody=null，流程继续派生messages并emit error:null；终态停止轮询，事件不可用被投影为仅prompt且无明确不完整提醒。live-task.ts L235—258普通hold映射可解释原因，但未知hold、missingRequirements、settlement直接呈现内部码且无统一责任/解除动作保证。",
+          "BE": "真实专业Owner-only状态和事件、未知提交同幂等对账、reconciliation_required控制存在，不能把它们当全局错误降级PASS；TaskReceipt next_allowed_actions仍按服务端返回。",
+          "DATA": "已有任务/Checkpoint/事件与对账回执；事件读取失败不等于数据不存在；仅证明现有消费者未表达失败，不重建持久化真源。"
+        },
+        "design_reconciliation": {
+          "status": "COMPLETE",
+          "conclusion": "旧第7类仅因旧触发证据未知。B3 §2.5/11.2/13.6.1/G-05、Experience §9.3、API §10.7与产品体验§2.4已明示状态区分、失败关闭、责任原因和恢复/未知提交对账条件，G-05直接边现已确认；当前设计足以核现有实现，不更改85历史触发裁定。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-018-S6-01",
+            "type": "E3",
+            "problem": "status成功但events请求unknown/非OK时eventsBody=null，仍emit error:null、终态停轮询；历史不完整被当成新鲜投影。Hold内部码解释/责任/恢复操作不稳定。",
+            "responsibility": "WP-G4-04，G-05直接；B3 §2.5/§11.2/§13.6.1、Experience §9.3、API_TOOL §10.7与产品体验§2.4，现有设计足以施工。",
+            "acceptance": "事件读失败保留最后有效事实并显示缺失/陈旧/可重试，终态也须明确解释；区分权限、Hold、Provider、未知提交对账、恢复条件；仅服务端许可展示后续动作；输入/任务/回执归属不可混淆。"
+          },
+          {
+            "id": "MOH-018-S6-02",
+            "type": "E5",
+            "problem": "已有专业错误/未知提交对账不代表统一Host错误旅程，历史第7类触发仍未证。",
+            "responsibility": "WP-G4-04验证",
+            "acceptance": "整改后实测status成功/events失败、终态失败、HOLD、断线恢复、跨主拒绝/未知提交同幂等回读；不将未证历史触发判通过。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-018属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "tests/unit/stc06-live-host-integration.test.ts",
+            "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+            "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md",
+            "blob_sha": "269f65e29ddd717fb4f4191102d8c97db15bdaf7"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH01_RECONCILE_PROD_VERIFY_20261222.json",
+            "blob_sha": "f9b992500f9c66f9a950929d1aed4eed3cf207a3"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH05_PROD_WRITE_VERIFY_20261223.json",
+            "blob_sha": "77cfc7d2a583a8273ee30b7c2ca51418106361ab"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+          "当前根因裁定不代替历史触发准出、不自动准入施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
+      },
+      {
+        "order": 263,
+        "capability_id": "MOH-020",
+        "name": "用户采纳/忽略建议",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-020-20261226.json",
+        "source_blob_sha": "cf93125ff3d69e75e188b91bda9aaf603e866941",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "GLOBAL_SUGGESTION_DECISION_LIFECYCLE_CONTRACT_PARTIAL; DEMO_ADOPTION_ONLY_WITH_EXP_PENDING_CANDIDATE; LIVE_TASK_CONFIRMATION_NOT_SUGGESTION_DECISION",
+          "root_cause_type": [
+            "D2_GLOBAL_SUGGESTION_ACCEPT_DEFER_IGNORE_WITHDRAW_EXPIRY_STATE_SEMANTICS_INCOMPLETE",
+            "D3_SUGGESTION_DECISION_AUDIT_AND_DELIVERY_CORRELATION_CONTRACT_INCOMPLETE",
+            "E5_LIVE_ADOPTION_IGNORE_AND_HISTORICAL_TRIGGER_NOT_VERIFIED"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "G-05"
+          ],
+          "context": [
+            "M5-02",
+            "G-04"
+          ]
+        },
+        "current_code_facts": {
+          "FE": "MohenHost L77—100仅Demo选择固定suggestion，采纳启动模拟任务并notifySuggestionAdopted；EXP L426—433仅生成待目标确认候选；忽略Hint仅内存Ref。Live委托预览确认不是采纳Agent建议。",
+          "BE": "adapter-contract L94—96只是本地回调；未见Live通用建议服务或采纳/忽略事件接口；不把已有Studio U0专业确认为建议决定。",
+          "DATA": "DemoSession模拟候选/任务，内存忽略，无Live建议决定来源/版本/授权与可回读审计证明；不推断专业域决策不存在。"
+        },
+        "design_reconciliation": {
+          "status": "PARTIAL",
+          "conclusion": "B3 §11.2/Studio §11.5.6、Experience §9.1/9.2给出用户确认和EXP候选/Focus分离；产品体验§2.4给出有效期/去重；缺全局Suggestion ID/版本/Actor/来源与采纳、忽略、暂缓、过期、撤回状态/决策事件、再提示和副作用隔离合同。与MOH-015/011关联但不可把执行确认与建议采纳混同。"
+        },
+        "precise_scope_or_calibration": [
+          {
+            "id": "MOH-020-S6-01",
+            "type": "D2/D3",
+            "problem": "全局建议采纳、忽略、暂缓、过期、撤回与再提示的状态及决定事件合同不完整；不等于Agent执行确认。",
+            "responsibility": "A18 Experience/Agent/API/Persistence及产品体验§2.4、B3 §11.2/§11.5.6；主责WP-G4-04。与MOH-015/016/011共用来源、提示、决策设计但保留语义区别。",
+            "acceptance": "定义Suggestion ID/版本/Actor/来源/关联、状态/决策事件、授权与是否有副作用、暂缓/忽略/撤回/过期/再提示、持久化和回执；采纳若触发专业动作仍须独立授权，忽略非事实或长期授权。"
+          },
+          {
+            "id": "MOH-020-S6-02",
+            "type": "E5",
+            "problem": "仅Demo采纳/忽略及EXP待确认候选，Live用户委托预览不是Agent建议决定；未证真实通用链。",
+            "responsibility": "WP-G4-04后续验收，G-05直接、M5-02/G-04支持；无设计前不强派独立工程缺陷。",
+            "acceptance": "正式设计完成后验证采纳、暂缓、忽略、撤回、过期/再提示、拒绝无副作用、精确决定回读；不把历史触发或Demo作为PASS。"
+          }
+        ],
+        "wp_traceability": {
+          "primary_wp": "WP-G4-04",
+          "status": "PRIMARY_WP_CONFIRMED_FROM_308_MOTHER_TABLE_AND_WP_TERMINAL_REVIEW",
+          "evidence": "现行报告§10.3.1明确MOH-020属WP-G4-04 / 04，§10.6.378 25主核名单确认；早期WP范围报告不是现行分母；Mapping子责任及共享依赖仍需按原合同。"
+        },
+        "source_blobs": [
+          {
+            "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+            "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+          },
+          {
+            "path": "specs/EXPERIENCE_CONTRACT.md",
+            "blob_sha": "9d001366ffaf8a262abc7883cc5885e0e15bc495"
+          },
+          {
+            "path": "specs/AGENT_CONTRACT.md",
+            "blob_sha": "55acae846b894bedd1337c51e7bf698f04bb3610"
+          },
+          {
+            "path": "specs/API_TOOL_CONTRACT.md",
+            "blob_sha": "275da5be7b21dd9a5b6d95efdc9ee92b2a49658f"
+          },
+          {
+            "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+            "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759",
+            "historical_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "change": "当前crosswalk已校准，按当前行重核，无新增关系计数"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/host-context.tsx",
+            "blob_sha": "1e2c63c077afd696c0e83ddf566be2450e13d4fa"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task-store.ts",
+            "blob_sha": "86f33c57da92145fa778c8e575a94edf1e34c817"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/live-task.ts",
+            "blob_sha": "f29db497f1fd02717ea19593bdb2f951e83d8573"
+          },
+          {
+            "path": "apps/web/app/components/MohenHost.tsx",
+            "blob_sha": "7703b9b3bb1be876c5893d10bb15d1bdf53833ab"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/types.ts",
+            "blob_sha": "bd7d17e7fa853dbd29bd402d7fea7bf2034930a3"
+          },
+          {
+            "path": "tests/unit/stc06-live-host-integration.test.ts",
+            "blob_sha": "27582d7c7855999d1c14f6dec5822d61553414e6"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "blob_sha": "2b0aaaaf6914b846f332bd36dc01fa0627562b87"
+          },
+          {
+            "path": "tasks/results/MAB/STC06_BATCH04_HOST_PROD_VERIFY_20261223.json",
+            "blob_sha": "6495dfa00743a64787c6ae8f976bdaf34d450c7a"
+          },
+          {
+            "path": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百九十六批MOH-016_MOH-018_MOH-020提示_失败说明与建议采纳忽略三项施工准入核验报告_20261218_V0.1.md",
+            "blob_sha": "269f65e29ddd717fb4f4191102d8c97db15bdaf7"
+          },
+          {
+            "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-MOH-011-20261226.json",
+            "blob_sha": "b2e75848566548232c6fc2dbf9bf348c2753b33c"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/adapter-contract.ts",
+            "blob_sha": "2c41a65cfed4944e86263bf01a69844c62cf670a"
+          },
+          {
+            "path": "apps/web/app/explore/ExploreWorkbench.tsx",
+            "blob_sha": "d611a60ec371db1a8fff2c6ca7460e8277dc2f93"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/demo/demo-session.ts",
+            "blob_sha": "0730af876ba2d6e7d666694ca06daa2433444b1a"
+          },
+          {
+            "path": "apps/web/app/lib/mohen/demo/DemoMohenAdapter.ts",
+            "blob_sha": "6daa1dfb98761c15721b5d10ba6fc3bbf8242787"
+          }
+        ],
+        "verification_limits": [
+          "既有设计/实现/证据Blob回读及本轮当前静态实现核验；未运行产品、浏览器、HTTP、生产或CI。",
+          "不解除旧施工准入和产品HOLD，不把Demo或其他对象局部验证视作真实全链PASS。",
+          "仅只读证据审核；未新增运行、生产Schema查询、浏览器、CI、代码/设计/数据库/权限/部署操作。",
+          "当前根因裁定不代替历史触发准出、不自动准入施工。"
+        ],
+        "handoff_status": "REVIEWED_PRECISE_HANDOFF_WITH_PRIMARY_WP_CONFIRMED; PRODUCT_STATE_UNCHANGED"
       }
     ],
-    "next": "阶段6：能力交付反查继续正式母表第255项MOH-012（已反查253/308，剩余55项）。MOH-011确认Proposal/Decision持久化、Live Agent Proposal接入、服务端Action授权执行边界E1/E3/E4缺口，主责WP-G4-04，M5-02/G-05为直接Mapping依赖；Demo确认不作Live证据。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。",
+    "next": "阶段6：能力交付反查继续正式母表第264项GAT-001（已反查263/308，剩余45项）。MOH九项交付精化及MOH-010明确历史继承记录已闭合至本阶段，MOH-015/017/016/020设计缺口及MOH-012/013/014/019/018工程差额归位；主责WP-G4-04，产品状态及HOLD不变。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证与全文/main回读。",
     "wp_scope_reconciliation": {
       "date": "2026-12-27",
       "source_report_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.54.md",
@@ -37787,11 +39206,11 @@
         "capability_id": "MOH-010",
         "formal_order": 253,
         "source": "historical-nine-root-cause-narrative-reconciliation-20261226.json",
-        "status": "ALREADY_INCLUDED_IN_105_INHERITED_HISTORICAL_NARRATIVE_COVERAGE",
-        "reason": "The current Stage-6 cumulative 252/308 = 147 current detailed originals + 105 inherited report/narrative records. MOH-010 is one of the nine reconciled historical narratives and the 308 ledger marks it RECONCILED_NARRATIVE; it is not an unreviewed new item and must not be counted twice.",
+        "status": "EXPLICIT_INHERITED_ID_ROW_ADDED_WITHOUT_REAUDIT",
+        "reason": "V1.249现存253条records唯一ID中确实不含MOH-010；105继承为其他既有ID，不可同时声称包含此项。原独立历史叙述可回读，新增显式继承记录，不重做根因或行为。",
         "wp_primary": "WP-G4-04"
       }
     ]
   },
-  "next": "阶段6：能力交付反查继续正式母表第255项MOH-012（已反查253/308，剩余55项）。MOH-011确认Proposal/Decision持久化、Live Agent Proposal接入、服务端Action授权执行边界E1/E3/E4缺口，主责WP-G4-04，M5-02/G-05为直接Mapping依赖；Demo确认不作Live证据。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证，完成全文/main回读后再裁定A16准出。"
+  "next": "阶段6：能力交付反查继续正式母表第264项GAT-001（已反查263/308，剩余45项）。MOH九项交付精化及MOH-010明确历史继承记录已闭合至本阶段，MOH-015/017/016/020设计缺口及MOH-012/013/014/019/018工程差额归位；主责WP-G4-04，产品状态及HOLD不变。随后继续历史45、U07/API及旅程交叉核对、实质疑点定点补证与全文/main回读。"
 }

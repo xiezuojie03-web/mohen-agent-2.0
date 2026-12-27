@@ -3167,3 +3167,9 @@ Owner授权有限文件校准及已实现工程复核。输入 main 2a2ea009b09c
 - 设计完整：B3/AGENT_CONTRACT/Experience/API合同已定义Proposal、ExperienceAction、显式决策、服务端授权与Receipt。主责WP-G4-04已由当前308母表与WP终核确认；M5-02/G-05为直接Mapping依赖，G-04为Host上下文。
 - 交付状态：REVIEWED_WITH_CONFIRMED_E1_E3_E4_GAPS_AND_E5_NOT_VERIFIED; PRIMARY_WP_G4_04_CONFIRMED；能力反查累计253/308，详细原件148、继承105，剩余55；下一项MOH-012。
 - 本轮未运行真实浏览器/CI/生产Action；未修改代码、API、Schema、Migration、RLS/GRANT、数据、权限、Runtime、Provider或部署。唯一综合报告、状态入口、CURRENT、progress及既有跨组归并证据同一提交同步。
+
+## A16阶段6｜MOH剩余9项交付反查与ID集合校准（2026-12-27）
+
+- 起点main `7af5afd982cc6145a6d4fd7a77e5cb01655c6ef4`。按现行V2.1 §10.6.18第5/6/8款执行，9份正式根因原件、69个去重源文件及Blob核验；crosswalk已变化但九项当前关系一致。详见唯一报告§10.6.390及现有cross-group-root-cause-dedup-review-20261226.json stage6_handoff_capability_MOH。
+- 现行主责WP-G4-04已由§10.3.1/§10.6.378确认。明确D/E、共因和后续验收边界，复用已有专业链，保留产品与授权限制。
+- 253个既有独立records不含MOH-010；回读原历史九项叙述，补显式继承记录并按现有ID集合重算。累计263/308，157详细、106继承，余45；下一项GAT-001。没有修改设计/代码/数据库/权限/部署，也未运行产品，A16未准出。
