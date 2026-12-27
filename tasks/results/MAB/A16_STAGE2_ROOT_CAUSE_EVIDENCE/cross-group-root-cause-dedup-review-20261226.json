@@ -34376,5 +34376,1955 @@
       "reason": "现行B3 §19.5.2—.9已有逻辑多载体、精确定位/质量/异常恢复/验收，不将已设计逻辑判为缺失；具体适配器、物理映射与原HOLD另责。"
     },
     "next": "阶段6：能力逐项交付反查继续正式母表第212项ADM-007（GL/HOM/EXP/DLG/KNO/WAT/PER/STD 211/308已反查）；核剩余97能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_ADM": {
+    "date": "2026-12-27",
+    "source_head": "0073c3f97427911bace1eff3318d4daee53d332c",
+    "method": "逐项原件→当前双向关系→既有根因覆盖→精确差额/边界；仅交付反查，不重复产品验证。",
+    "summary": {
+      "batch": 32,
+      "current_detailed": 25,
+      "retained_in_detailed": 2,
+      "inherited_report_exact_rows": 7,
+      "cumulative": 243,
+      "cumulative_detailed": 138,
+      "cumulative_inherited": 105,
+      "remaining": 65,
+      "precise_scope_or_calibration": 19,
+      "retained": [
+        "ADM-013",
+        "ADM-015"
+      ]
+    },
+    "source_contract": {
+      "screen": {
+        "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+        "blob": "adf2b93171b418bdfec640851cbcc23637a21012",
+        "sections": "§3.4—3.8及§4"
+      },
+      "security": {
+        "path": "specs/SECURITY_ACCESS_CONTRACT.md",
+        "blob": "52021384a27e3da8ddec0e24e9e1cb9bddecdff9",
+        "sections": "§14.3/14.3.1"
+      },
+      "mapping_final_reviews": [
+        {
+          "source": "https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/0073c3f97427911bace1eff3318d4daee53d332c/tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-01-20261226.json",
+          "blob": "7b80937dd551ae60c67707486272c2ec732b1e49"
+        },
+        {
+          "source": "https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/0073c3f97427911bace1eff3318d4daee53d332c/tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-final-review-A-03-20261226.json",
+          "blob": "18f1393db6d2da82e144a05aa916015c305efeef"
+        }
+      ]
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "historical_reconciliation": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/historical-nine-root-cause-narrative-reconciliation-20261226.json",
+      "blob_sha": "9fa7cc8af64d85bc7fe772de7342ea758dbb091e"
+    },
+    "records": [
+      {
+        "order": 212,
+        "capability_id": "ADM-007",
+        "name": "作品版本比较",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.16",
+        "original": {
+          "row": "| ADM-007 精确版本比较 | §3.4 Admin治理工作面、§11.6.3；无专属稳定Admin Clause ID | \\`/api/admin/works/compare\\`及AdminWorkbench比较面板存在；Batch-09真实比较title、content hash、Beat、provenanceRefs、media、rights、DirectorPlan；只允许同一Work精确Revision，跨Work拒绝 | 版本比较服务和主要UI已生产验证；旧策略表“比较服务未接入”已过时。剩余为更多字段/Revision组合和权限边界覆盖。**本次验证范围内能力正向通过，不得继续登记为完全缺失。** |",
+          "classification": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03"
+          ],
+          "context": [
+            "A-02",
+            "S-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-20",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "同Work精确版本多维比较与生产回执已有；保留权限/修订组合范围，不把Studio C12比较缺口转嫁Admin。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 213,
+        "capability_id": "ADM-013",
+        "name": "知识资产检索",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-013-20261226.json",
+        "source_blob_sha": "ea9549bfd811bee811d202bb34499c71497ed0d9",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE_RETAINED",
+        "original": {
+          "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_SEARCH_IMPLEMENTATION_EXISTS",
+          "root_cause_type": [
+            "UNRESOLVED_CAPABILITY_SCOPE_AND_DIRECT_MAPPING_EVIDENCE"
+          ],
+          "formal_ruling": {
+            "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+            "prior_evidence_blob": "e05a861fc14532265adcee7309d5cc2557c3d26e",
+            "date": "2026-12-26",
+            "status": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+            "classification": "7 证据不足，待核实",
+            "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_SEARCH_IMPLEMENTATION_EXISTS",
+            "root_cause_type": [
+              "UNRESOLVED_CAPABILITY_SCOPE_AND_DIRECT_MAPPING_EVIDENCE"
+            ],
+            "design": "PDW-04 §3.3确实历史描述项目内资产列表/分页/检索；现行屏幕级施工补充§3.4只定义资产身份、内容/原件、来源证据等分区，未规定跨类复合检索必须包含来源、关系、consumer/action的字段、权限与验收。A-02所管任务/影响/审计不因此自动取得直接检索职责。",
+            "FE": "KnowledgeChainAssets支持按kind、关键词、分页、详情；Inspector支持当前有权Project q与cursor，不是全平台跨Owner复合搜索。",
+            "BE": "/api/admin/knowledge只读Operator门控，admin-knowledge-assets按固定kind描述与关键词查；/api/studio/assets browse按Owner Project查询，不能合并权限。",
+            "DATA": "继承ADM-010已读生产20类1664行、Studio heads 165与revisions169；存在数据不等于检索覆盖全平台；未重读私有正文。",
+            "production_and_test": "目前无能力级新增权威证据。维持A-02候选、S-03/M5-01上下文；第7类，不强判D/E或新WP，不把额外筛选设成既定需求。",
+            "new_runtime_test": "NOT_RUN",
+            "mapping": {
+              "direct": [],
+              "context": [
+                "S-03",
+                "M5-01"
+              ],
+              "candidate": [
+                "A-02"
+              ]
+            },
+            "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+            "accept": "后续如有产品正式范围或独立WP责任原文再定，现有基础搜索保留；A18登记范围证据空白而非实施任务。",
+            "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+            "source_blobs": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+                "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+              },
+              {
+                "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+                "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+              },
+              {
+                "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+                "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+              },
+              {
+                "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+                "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+                "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+                "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+              },
+              {
+                "path": "apps/web/lib/admin-knowledge-assets.ts",
+                "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+              },
+              {
+                "path": "apps/web/app/admin/knowledge-asset-view.ts",
+                "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+              },
+              {
+                "path": "apps/web/app/admin/AdminWorkbench.tsx",
+                "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/route.ts",
+                "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+                "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+                "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+                "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+              }
+            ]
+          },
+          "verification_limits": {
+            "tests": "NOT_RUN",
+            "production": "NOT_RECHECKED",
+            "owner_browser": "NOT_RUN",
+            "scope": "Read-only; no code, schema, permissions or production data changed."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "S-03",
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [],
+        "adjudication_handoff": "明确第7类保留，基础搜索存在，跨类复合搜索独立能力范围/直接边未证，不判D/E或新增任务；A18登记范围证据空白。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 214,
+        "capability_id": "ADM-014",
+        "name": "知识来源追溯",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-014-20261226.json",
+        "source_blob_sha": "e190619989c3b1dff0d3e491dbfd1abf29b69a6b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "MINIMUM_SOURCE_LINEAGE_VIEW_DESIGN_EXPLICIT_FULL_CONTRACT_PARTIAL",
+          "root_cause_type": [
+            "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+            "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+            "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+          ],
+          "formal_ruling": {
+            "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+            "prior_evidence_blob": "a96b2c3b6377e8cf2947b28e48aeaf321beb39a7",
+            "date": "2026-12-26",
+            "status": "ADJUDICATED",
+            "classification": "4 设计依据部分覆盖",
+            "verdict": "MINIMUM_SOURCE_LINEAGE_VIEW_DESIGN_EXPLICIT_FULL_CONTRACT_PARTIAL",
+            "root_cause_type": [
+              "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+              "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+              "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+            ],
+            "design": "新增定点核对屏幕级施工补充§3.4（来源链、证据链、主张与解释，各自身份和关系）及§4 Evidence/SourcePanel（定位、资格、权利、原始来源可回查、UNKNOWN不隐藏），ADM-V06明确验收；B3 §11.6.11 STC03-A05 Source/AssetRevision/Rights可回查。故最小来源追溯正式目标已证，不再等同无设计依据；但未定义全链节点边/locator、分页、断链、逐对象权限及完整验收，不能要求工程自译。",
+            "FE": "Inspector显示保存来源/依赖、backlink、使用及revision历史；目录按kind看source/version/raw/read_unit/evidence/claim，但未连成从资产点击原始定位到证据关系的可回查链。",
+            "BE": "单对象detail和references只读存在；没有可验证的统一逐级Source/Evidence/Claim lineage读模型；不新建真源。",
+            "DATA": "20类真实底表及Studio引用存在；原始字段/摘要或已保存refs不等于当前精确源对象资格，不能用目录计数代替追溯。",
+            "production_and_test": "当前A-02直接已有证据；生产继承ADM-010只读存量，真实Operator逐对象原件追溯、断链/异主/撤权负例未证。",
+            "new_runtime_test": "NOT_RUN",
+            "mapping": {
+              "direct": [
+                "A-02"
+              ],
+              "context": [
+                "S-03",
+                "M5-01"
+              ],
+              "candidate": []
+            },
+            "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+            "accept": "A18补施工级最小trace合同（从精确资产修订逐级回查合法来源、定位与证据；断链/无权/未知显式），再接真实受控只读链；完整高级图不作为已批准功能。",
+            "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+            "source_blobs": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+                "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+              },
+              {
+                "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+                "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+              },
+              {
+                "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+                "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+              },
+              {
+                "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+                "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+                "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+                "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+              },
+              {
+                "path": "apps/web/lib/admin-knowledge-assets.ts",
+                "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+              },
+              {
+                "path": "apps/web/app/admin/knowledge-asset-view.ts",
+                "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+              },
+              {
+                "path": "apps/web/app/admin/AdminWorkbench.tsx",
+                "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/route.ts",
+                "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+                "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+                "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+                "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+              }
+            ]
+          },
+          "verification_limits": {
+            "tests": "NOT_RUN",
+            "production": "NOT_RECHECKED",
+            "owner_browser": "NOT_RUN",
+            "scope": "Read-only; no code, schema, permissions or production data changed."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "S-03",
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-1.a"
+        ],
+        "adjudication_handoff": "V1.152后第4类；来源链最小目标与全链可施工合同分开，非第7类。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-014-S6-01",
+            "type": "D2/E3",
+            "problem": "Admin屏幕补充§3.4、§4及ADM-V06明确来源链/证据链定位、资格、权利、原始来源回查；缺精确节点/边/locator、权限、断链、分页和验收；现单对象detail/refs不能连到精确来源。",
+            "responsibility": "STC-03 Admin A-02及源域；唯一WP未核定",
+            "acceptance": "从精确资产修订逐级回查合法SourceVersion/Raw/ReadUnit/Evidence，unknown/异主/撤权显式；先补具体合同，不造新真源。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 215,
+        "capability_id": "ADM-015",
+        "name": "知识关系查看",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-015-20261226.json",
+        "source_blob_sha": "033b04f92e9e9c1a7b319a7d3293115924b28728",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE_RETAINED",
+        "original": {
+          "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_RELATION_VIEW_PARTIAL",
+          "root_cause_type": [
+            "UNRESOLVED_CAPABILITY_SCOPE_AND_DIRECT_MAPPING_EVIDENCE"
+          ],
+          "formal_ruling": {
+            "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+            "prior_evidence_blob": "9f5a8d375164270f2cee952c3dc3035882e28b55",
+            "date": "2026-12-26",
+            "status": "UNRESOLVED_EVIDENCE_GAP_KEEP_UNVERIFIED",
+            "classification": "7 证据不足，待核实",
+            "verdict": "RETAIN_CLASS7_SCOPE_UNVERIFIED_RELATION_VIEW_PARTIAL",
+            "root_cause_type": [
+              "UNRESOLVED_CAPABILITY_SCOPE_AND_DIRECT_MAPPING_EVIDENCE"
+            ],
+            "design": "屏幕级施工补充§3.4确实要求Source/Evidence/Claim/Finding/解释各自身份与关系；但没有明确ADM-015作为独立图形关系能力的节点/边/交互/范围/验收，也不等于EXP关系图合同适用于Admin。A-02影响分析不能从相似语义扩展。",
+            "FE": "Inspector来源与依赖摘要，知识目录独立关系主张条目；Admin明确完整关系词表/Claim解释图未接。",
+            "BE": "现有单对象detail与Gate、refs摘要，非跨层关系图读模型；不据此判工程遗漏。",
+            "DATA": "继承ADM-010实际world.relation_claims 89、Claim revisions 98、finding59，非关系图真实性或完整证据。",
+            "production_and_test": "缺独立能力级范围与直接Mapping，保留A-02候选、M5-01/S-03上下文；真实运营关系图未证，不定D/E。",
+            "new_runtime_test": "NOT_RUN",
+            "mapping": {
+              "direct": [],
+              "context": [
+                "M5-01",
+                "S-03"
+              ],
+              "candidate": [
+                "A-02"
+              ]
+            },
+            "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+            "accept": "A18记录待确认的范围及直接边；必须保留已实现目录/refs，后续只依据正式关系表达范围裁定。",
+            "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+            "source_blobs": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+                "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+              },
+              {
+                "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+                "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+              },
+              {
+                "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+                "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+              },
+              {
+                "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+                "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+                "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+                "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+              },
+              {
+                "path": "apps/web/lib/admin-knowledge-assets.ts",
+                "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+              },
+              {
+                "path": "apps/web/app/admin/knowledge-asset-view.ts",
+                "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+              },
+              {
+                "path": "apps/web/app/admin/AdminWorkbench.tsx",
+                "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/route.ts",
+                "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+                "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+                "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+                "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+              }
+            ]
+          },
+          "verification_limits": {
+            "tests": "NOT_RUN",
+            "production": "NOT_RECHECKED",
+            "owner_browser": "NOT_RUN",
+            "scope": "Read-only; no code/schema/permissions/production data changed."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [],
+          "context": [
+            "M5-01",
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [],
+        "adjudication_handoff": "第7类保留：现有关系目录/依赖摘要，不强推独立图形关系能力、Mapping或新WP。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 216,
+        "capability_id": "ADM-016",
+        "name": "权利与用途矩阵",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-016-20261226.json",
+        "source_blob_sha": "d0a6fcc077eb318b783e6527c8fc88535510f5bd",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "MINIMUM_RIGHTS_MATRIX_SCREEN_CONTRACT_EXPLICIT_FULL_MATRIX_CONTRACT_PARTIAL",
+          "root_cause_type": [
+            "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+            "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+            "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+          ],
+          "formal_ruling": {
+            "source_head": "d39cdcb3f651ea545f02a562556b3c15268765a8",
+            "prior_evidence_blob": "3685c21058a5d95ba201e5f03731216f147a9391",
+            "date": "2026-12-26",
+            "status": "ADJUDICATED",
+            "classification": "4 设计依据部分覆盖",
+            "verdict": "MINIMUM_RIGHTS_MATRIX_SCREEN_CONTRACT_EXPLICIT_FULL_MATRIX_CONTRACT_PARTIAL",
+            "root_cause_type": [
+              "D2_MINIMUM_ADMIN_VIEW_EXPLICIT_BUT_IMPLEMENTABLE_FULL_CONTRACT_INCOMPLETE",
+              "E3_MINIMUM_VIEW_REQUIRED_BUT_ONLY_PARTIAL_PROJECTION_PRESENT",
+              "E5_OPERATOR_REAL_USER_JOURNEY_NOT_VERIFIED"
+            ],
+            "design": "屏幕级施工补充§3.4明确权利矩阵按动作、purpose、范围呈现，UNKNOWN不能显示允许，ADM-V06列权利/依赖；B3 §11.6.11 STC03-A05及§19.1九动作/权利证据。最小矩阵明确是施工目标，不是占位推断；缺跨对象聚合粒度、行列/筛选、有效期与撤权/资格重核、失败及验收具体合同。",
+            "FE": "Inspector已有九动作、权限范围、使用事件/consumer/action/purpose；AdminWorkbench权利矩阵按动作/purpose/范围明确NOT_CONNECTED；非全局矩阵。",
+            "BE": "现有引用报告/单对象权利和UseEvent，未见按精确对象×用途/范围的矩阵读服务；需逐请求源权利、Grant与Gate分别查。",
+            "DATA": "真实source/asset/use_event及资格真源；保存权利不能代替逐消费当前权利，不把未知当允许，不建第二权利台账。",
+            "production_and_test": "A-02直接关系确认，A-04/AUTH-02/S-03依赖；当前生产存量继承，真实Operator矩阵完整浏览和撤权/未知/权限未证。",
+            "new_runtime_test": "NOT_RUN",
+            "mapping": {
+              "direct": [
+                "A-02"
+              ],
+              "context": [
+                "A-04",
+                "AUTH-02",
+                "S-03"
+              ],
+              "candidate": []
+            },
+            "wp": "NOT_VERIFIED；STC-03 Admin专业责任与现有源域职责保留",
+            "accept": "A18先补最小矩阵施工合同与具体列/精确作用域/未知失败，后实现受控只读矩阵；不扩大既定用途、不自动放权。",
+            "scope": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK；历史准入及85/G229/E00/79限制不变，不自动准入。",
+            "source_blobs": [
+              {
+                "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+                "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+                "blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9"
+              },
+              {
+                "path": "tasks/implementation/PDW/PDW-04_Admin完整治理工作面设计正式入口_V0.1.md",
+                "blob_sha": "841610e20373b23a7762ec84bdbd3e26e6ea4a0e"
+              },
+              {
+                "path": "specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md",
+                "blob_sha": "0db641a25048096aa31cf8e557489b5d3d06a536"
+              },
+              {
+                "path": "tasks/results/MAB/attachments/MAB-STC-03-ADMIN-SCREEN-LEVEL-CONSTRUCTION-SUPPLEMENT_20261210_V1.0.md",
+                "blob_sha": "adf2b93171b418bdfec640851cbcc23637a21012"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeChainAssets.tsx",
+                "blob_sha": "4a0711522a17c2bab1cc4319d91fc85174997c8e"
+              },
+              {
+                "path": "apps/web/app/admin/KnowledgeAssetInspector.tsx",
+                "blob_sha": "dbfa76f0589dff5d9e8bbdd07e584744b6b81464"
+              },
+              {
+                "path": "apps/web/lib/admin-knowledge-assets.ts",
+                "blob_sha": "2f3e70a796237235b797a3bc7ad8f2b93bdbc569"
+              },
+              {
+                "path": "apps/web/app/admin/knowledge-asset-view.ts",
+                "blob_sha": "8d0ecf69224b05ad21247a753c5a185bf2c89200"
+              },
+              {
+                "path": "apps/web/app/admin/AdminWorkbench.tsx",
+                "blob_sha": "1118621589fabe1896a39eff5ecc4f9d2b322684"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/route.ts",
+                "blob_sha": "c2c05ec51cf5a9e3516e5b8092d13ae1ff294604"
+              },
+              {
+                "path": "apps/web/app/api/admin/knowledge/asset/route.ts",
+                "blob_sha": "2dcc59da387da685a94efd0bf36c1fe9a221d799"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+                "blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094"
+              },
+              {
+                "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+                "blob_sha": "1f1f2063055af18c1d8ae55e51bcb129d5a2bfc8"
+              }
+            ]
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "A-04",
+            "AUTH-02",
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-1.a",
+          "RC-SHARED-05.a"
+        ],
+        "adjudication_handoff": "V1.152改第4类；单对象九动作显示与跨对象用途矩阵分开。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-016-S6-01",
+            "type": "D2/E3",
+            "problem": "§3.4屏幕规定动作/purpose/scope和UNKNOWN不允许，B3九动作已明确；跨对象矩阵精确行列/聚合/筛选、撤权/到期、实时权利与Gate/Grant分别重核及失败验收欠合同，单对象Inspector非全矩阵。",
+            "responsibility": "STC-03 Admin A-02及权限/权利源域；WP未核定",
+            "acceptance": "先补最小矩阵精确对象/Revision×动作/purpose/scope与未知拒绝；复用权利/Gate/Grant真源，不扩权限。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 217,
+        "capability_id": "ADM-017",
+        "name": "失效与依赖影响查看",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-017-20261226.json",
+        "source_blob_sha": "f407948040fceba285eb8435adc1998b35915d54",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D2_IMPACT_CLOSURE_RULES_INCOMPLETE_AND_E3_IMPACT_ASSESSMENT_SERVICE_READ_MODEL_MISSING",
+          "root_cause_type": [
+            "D2_TRANSITIVE_DEPENDENCY_IMPACT_CLOSURE_AND_COMPLETENESS_RULES_UNDERSPECIFIED",
+            "E3_IMPACT_ASSESSMENT_DOMAIN_SERVICE_SNAPSHOT_AND_READ_MODEL_NOT_IMPLEMENTED",
+            "E1_ADMIN_IMPACT_ASSESSMENT_VIEW_EXPLICITLY_NOT_CONNECTED",
+            "WP_OWNERSHIP_NOT_ASSIGNED_IN_CURRENT_G2_PACKAGE"
+          ],
+          "wp": {
+            "professional_responsibility": "STC-03 / STC03-A05 / H-01",
+            "current_wp_owner": "NOT_ASSIGNED",
+            "finding": "WP-G1G2-02 formal eight-capability scope excludes ADM-017; no existing MAB WP assignment found. Do not invent or create a new WP during A16 audit; preserve as an A18 responsibility-allocation item.",
+            "evidence": "tasks/results/MAB/MAB_第五步第二阶段WP-G1G2-02_G2八项共享能力逐项收敛与正式准出报告_20261220_V0.1.md",
+            "blob_sha": "ef5d800bc5f86c237e39831bb4b4a5237a21a4a0"
+          },
+          "verification_limits": {
+            "tests": "NOT_RUN",
+            "production": "NOT_RECHECKED",
+            "owner_browser": "NOT_RUN",
+            "scope": "Read-only; no code/schema/permissions/production data changed."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "M5-01",
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-1.a",
+          "A-02-finding-2.b",
+          "RC-SHARED-09"
+        ],
+        "adjudication_handoff": "最小治理ImpactAssessment投影有设计；传递影响范围规则不足，区别共享P08精确失效执行。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-017-S6-01",
+            "type": "D2/E3",
+            "problem": "B3影响对象、受影响WorkRevision/Pointer及治理Task已明；完整传递依赖闭包、循环/断链/未知、消费者用途及重新评价完整性标准欠；最小ImpactAssessment服务和读视图未接。",
+            "responsibility": "STC-03 Admin A-02与G5-05失效源服务；未获唯一WP",
+            "acceptance": "定义并展示精确影响与未知、再评估、合法后续动作；复用依赖图，不另建影响真源或自动撤权。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 218,
+        "capability_id": "ADM-019",
+        "name": "用户详情",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-019-20261226.json",
+        "source_blob_sha": "b0830e1e6e8fcbb1b22433c1243ab2dddd0f1b8b",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "E1_ADMIN_SELECTED_USER_DETAIL_VIEW_MISSING_AND_E3_PER_USER_IDENTITY_PERMISSION_PROJECTION_MISSING",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "E1_SELECTED_USER_DETAIL_UI_NOT_IMPLEMENTED",
+            "E3_PER_USER_PRINCIPAL_ACCOUNT_SESSION_MEMBERSHIP_GRANT_INVITE_PROJECTION_MISSING",
+            "WP_OWNERSHIP_NOT_ASSIGNED_IN_CURRENT_G2_PACKAGE"
+          ],
+          "wp": {
+            "current_wp_owner": "NOT_ASSIGNED",
+            "finding": "WP-G1G2-02 scope excludes ADM-019; no existing MAB WP assignment found. Do not invent a WP or create a new task during A16; preserve for later implementation allocation."
+          },
+          "verification_limits": {
+            "tests": "NOT_RUN",
+            "production": "NOT_RECHECKED",
+            "owner_browser": "NOT_RUN",
+            "scope": "Read-only; no schema/permissions/production data changed."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-04"
+          ],
+          "context": [
+            "AUTH-01",
+            "A-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-18.a",
+          "RC-SHARED-05.a"
+        ],
+        "adjudication_handoff": "屏幕级用户详情设计充分，用户列表非详情。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-019-S6-01",
+            "type": "E1/E3",
+            "problem": "已明确选中用户Principal/Account/Session/Level/Membership/Grant/Invite及权限对象、动作、范围、期限、发起批准、撤销入口；现无逐用户精确权限投影与详情。",
+            "responsibility": "Admin A-04及Identity/SECURITY源服务，G2当前未指定唯一WP",
+            "acceptance": "授权管理员从用户列表进入精确用户详情，数据层次清楚、失效/拒绝明确；不将Account标签升格Grant。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 219,
+        "capability_id": "ADM-020",
+        "name": "等级申请处理",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-020-20261226.json",
+        "source_blob_sha": "fa7dfdc02518c163153ccfe62e8a94ecdd5ac586",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "D2_PRODUCTLEVEL_APPLICATION_CONTRACT_INCOMPLETE",
+          "root_cause_type": [
+            "D2_PRODUCTLEVEL_APPLICATION_OBJECT_AND_STATE_MACHINE_DESIGN_INCOMPLETE",
+            "B_LINE_ENGINEERING_HOLD_NOT_AN_ENGINEERING_OMISSION"
+          ],
+          "formal_ruling": "仅确认D2设计缺口；当前代码无等级申请流程是B线未准入后的预期状态，不裁定工程遗漏。",
+          "wp": {
+            "direct": [
+              "A-04"
+            ],
+            "context": [
+              "A-03",
+              "AUTH-01"
+            ],
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "status": "CURRENT_EDGE_RECONFIRMED"
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-04"
+          ],
+          "context": [
+            "A-03",
+            "AUTH-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-04-FR1"
+        ],
+        "adjudication_handoff": "产品等级申请独立对象/状态机、Approver权责、资格、期限与变更、回执及接口D2已登记；B线未获准，不能作为工程遗漏。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 220,
+        "capability_id": "ADM-024",
+        "name": "质量问题追踪",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-024-20261226.json",
+        "source_blob_sha": "a98f54577dd2ba636516a02786511068c7ae113a",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_IMPLEMENTATION_WITH_AUTHORIZED_HOLD",
+          "root_cause_type": [
+            "NO_CONFIRMED_DESIGN_GAP",
+            "E1_FE_FINDING_DETAIL_READ_MODEL_NOT_CONNECTED",
+            "E3_BE_FINDING_QUERY_DISPOSITION_AND_REVIEW_SERVICES_NOT_CONNECTED",
+            "E3_DATA_INDEPENDENT_FINDING_ENTITY_AND_LIFECYCLE_NOT_PRESENT",
+            "AUTHORIZED_HOLD_NOT_AN_UNAUTHORIZED_ENGINEERING_OMISSION"
+          ],
+          "formal_ruling": "Design basis is sufficient; the user-visible quality-tracking capability remains partial. Confirmed current engineering gap is the missing per-Finding read model and object-level detail in the admitted read-only layer. Independent Finding persistence and human disposition/review are explicitly held by the existing admission decision, so their absence is an authorized scope boundary, not an unauthorized engineering omission. Production contains zero rules, approved machine checks, CheckRuns, governance actions and read-quality checks; therefore no live finding lifecycle or real machine-check execution is evidenced. Mapping A-02 direct edge is confirmed; exact WP subresponsibility owner remains unverified. E2E is NOT_VERIFIED.",
+          "admission_boundary": {
+            "report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md",
+            "verdict": "PARTIAL_ADMIT_B_READ_ONLY_CHECKRUN_QUALITYREPORT_DETAILS_ONLY; HOLD_FINDING_ENTITY_AND_HUMAN_DISPOSITION",
+            "permitted": "Read-only CheckRun/QualityReport detail; machine summaries must remain explicitly machine-originated.",
+            "held": "Independent Finding entity, Finding persistence, assignment, human disposition/review service and receipts; no new Finding Schema/Migration/RLS/GRANT or human-disposition write service."
+          },
+          "wp": {
+            "direct": [
+              "A-02"
+            ],
+            "context": [
+              "A-03"
+            ],
+            "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "mapping_audit": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+            "relation": "A-02 direct edge is confirmed by current V1.73 crosswalk and A-02 audit. A-02 audit explicitly says no complete WP-to-exact-subresponsibility assignment has been verified for its nine direct capabilities; do not invent a single WP owner for ADM-024."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "A-03",
+            "M5-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-2.a"
+        ],
+        "adjudication_handoff": "只读CheckRun/QualityReport细节已准入，Finding实体/分派/人工处置明确HOLD。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-024-S6-01",
+            "type": "E1/E3/HOLD",
+            "problem": "允许的只读对象、精确Revision、机器证据/位置及质量详情未接足；独立Finding生命周期、写入和人工处置尚未授权，不能要求一并施工。",
+            "responsibility": "STC-03 Admin A-02质量读侧与机器源服务；唯一WP未核",
+            "acceptance": "先落实获准只读详情与机器来源区分；未获准Finding保持HOLD，不伪造人工决定或新表。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 221,
+        "capability_id": "ADM-025",
+        "name": "治理记录",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-025-20261226.json",
+        "source_blob_sha": "a0a1ed711b7c6316cba3dd83b8f16391abd59472",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_IMPLEMENTATION_WITH_DETAIL_QUERY_GAP",
+          "root_cause_type": [
+            "NO_CONFIRMED_DESIGN_GAP",
+            "E1_FE_AUDIT_FILTER_AND_EVENT_DETAIL_DRILLDOWN_NOT_CONNECTED",
+            "E3_BE_AUDIT_QUERY_FILTER_AND_SOURCE_DETAIL_RETRIEVAL_NOT_CONNECTED",
+            "DOMAIN_EVENT_SOURCES_RETAINED_WITH_PARTIAL_LIVE_POPULATION",
+            "NO_SECOND_AUDIT_TRUTH_SOURCE_REQUIRED"
+          ],
+          "formal_ruling": "The capability is partially implemented. The design is sufficiently explicit and intentionally calls for a read-only projection over original event sources; a separate GovernanceRecord table or second audit truth source would be incorrect. The current frontend/backend provide a compact latest-N cross-domain timeline, grouped quality counts and migration index, but omit the designed object/user/action/time/project filters and event-detail/source drill-through with full actor/authority/object-revision/before-after context. This is a confirmed E1/E3 implementation gap. Production has 832 gate audit rows and 22 invalidation events; access_events and governance_actions are real but empty at this snapshot. No production write, migration, permission change, or E2E user journey was run. Exact WP subresponsibility ownership remains unverified.",
+          "wp": {
+            "direct": [
+              "A-02"
+            ],
+            "context": [
+              "A-03"
+            ],
+            "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "mapping_audit": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-02-20261225.json",
+            "relation": "A-02 direct and A-03 context edges are present in the current V1.73 crosswalk. A-02 audit does not verify exact WP-to-subresponsibility ownership for its nine direct capabilities; no WP owner is inferred for ADM-025."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "A-03",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-2.a"
+        ],
+        "adjudication_handoff": "跨域compact timeline已有，筛选/源详情欠。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-025-S6-01",
+            "type": "E1/E3",
+            "problem": "屏幕补充§3.7明确筛选、完整事件、原始真源及返回。现latest-N索引未具对象/人/动作/时间/项目筛选、完整Actor/authority/Revision/前后状态/Receipt及源记录跳转；区别ADM003任务全过程聚合。",
+            "responsibility": "STC-03 Admin A-02跨域事件只读聚合及源域；WP索引未核",
+            "acceptance": "按精确对象/事件检索、原始授权和决定读回、返回筛选；源域失败/空态显式，不建第二治理记录表。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 222,
+        "capability_id": "ADM-027",
+        "name": "异常诊断与恢复",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-027-20261226.json",
+        "source_blob_sha": "6e7dc2c36839a93bdb67815dfc6d7d7fa5afb46d",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_IMPLEMENTATION_WITH_AUTHORIZED_RECOVERY_HOLD",
+          "root_cause_type": [
+            "NO_CONFIRMED_DESIGN_GAP",
+            "E1_FE_PER_RUN_DIAGNOSTIC_DETAIL_AND_NEXT_STEP_GUIDANCE_INCOMPLETE",
+            "E3_BE_JOB_DETAIL_AND_ERROR_CONTEXT_READ_SERVICE_INCOMPLETE",
+            "RECOVERY_EXECUTION_EXPLICITLY_HELD_BY_ADMISSION",
+            "NO_AUTHORIZED_RECOVERY_ENGINE_OR_RECOVERY_RECEIPT"
+          ],
+          "formal_ruling": "Design is sufficiently explicit. Current implementation provides a truthful but coarse read-only operational summary: configuration, DB-only health, explicit NOT_CONNECTED states and production-run counts. It lacks per-run diagnostic detail and actionable next-step guidance needed to diagnose an actual exception. The existing jobs endpoint only returns run ID/status/current stage/start time. Recovery execution and any new recovery engine are explicitly held by the existing admission; that absence is an authorized boundary, not an unauthorized engineering omission. Production has 68 RUNNING rows with old start times but no Runner heartbeat, so actual process liveness is UNKNOWN. Root cause is partial read-only diagnostics plus an authorized recovery hold; E2E diagnosis-to-recovery is NOT_VERIFIED. No production writes or recovery attempts were performed.",
+          "admission_boundary": {
+            "report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md",
+            "verdict": "PARTIAL_ADMIT_B_READ_ONLY_DIAGNOSTIC_AND_NEXT_STEP_GUIDANCE; HOLD_RECOVERY_EXECUTION_AND_NEW_ENGINE",
+            "permitted": "Read-only diagnostic view, source/error/update-time display and authorized next-step guidance.",
+            "held": "Recovery execution, new Runner/Registry/Incident/RecoveryAttempt engine, automatic retry, or writing source business state. Governance action ledger is not a recovery receipt."
+          },
+          "wp": {
+            "direct": [
+              "A-02"
+            ],
+            "context": [
+              "G-05",
+              "G-04"
+            ],
+            "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "relation": "Current V1.73 crosswalk marks A-02 direct and G-05/G-04 context/dependencies. The A-02 mapping audit does not establish exact WP-to-subresponsibility ownership for its direct capabilities; no WP owner is inferred."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "G-05",
+            "G-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b"
+        ],
+        "adjudication_handoff": "配置、DB探活、Run统计已有；逐Run诊断/下一步缺，恢复执行/新引擎HOLD。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-027-S6-01",
+            "type": "E1/E3/HOLD",
+            "problem": "获准只读异常诊断应展示精确Run/错误/证据/责任/恢复前置和合法下一步；当前jobs仅基本字段。恢复执行和新的Incident/RecoveryAttempt/Runner明确不准入，不能用治理账本替代恢复Receipt。",
+            "responsibility": "STC-03 A-02诊断消费者与现有Runner/Runtime源；WP未核",
+            "acceptance": "区分配置就绪/实际健康/真实运行，单Run源证据与未知状态；仅接获准诊断，不触发真实恢复。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 223,
+        "capability_id": "ADM-028",
+        "name": "治理动作确认",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-028-20261226.json",
+        "source_blob_sha": "f830d97e7cd5f943be4d667ff4c9cc6639bd56f9",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_IMPLEMENTATION_WITH_CONFIRMED_ENGINEERING_DEFECTS",
+          "root_cause_type": [
+            "NO_CONFIRMED_DESIGN_GAP",
+            "E1_FE_CONFIRM_DIALOG_AND_IMPACT_PREVIEW_NOT_IMPLEMENTED",
+            "E3_BE_EXPECTED_VERSION_NOT_ENFORCED",
+            "E3_BE_IDEMPOTENCY_REPLAY_PAYLOAD_NOT_COMPARED",
+            "E3_BE_TASK_REF_NOT_BOUND_TO_SOURCE_OBJECT",
+            "E2E_PRODUCTION_ACTION_JOURNEY_NOT_VERIFIED"
+          ],
+          "formal_ruling": "Design basis is complete. The FE action panel submits immediately without the admitted second confirmation and impact preview, omits expected_version and generates a new idempotency key for every click. The production database function has confirmed integrity defects: expected_version is stored but not checked; idempotency replay does not compare payloads; task_ref is not bound to the source object. Existing authorization/source-table/reason checks and RECORDED_NOT_ROUTED semantics are correct and must be preserved. No new schema is authorized. Production governance_actions is empty, so the real user journey remains NOT_VERIFIED. This is a confirmed engineering defect, not a design gap; it must be corrected using the existing action ledger and source services before any claim of completion.",
+          "admission_boundary": {
+            "report": "tasks/results/MAB/MAB_第五步第一阶段步骤1.4_第一百五十七批4项施工准入核验报告_20261218_V0.1.md",
+            "verdict": "ADMIT_B_LINE_CONFIRM_DIALOG_AND_IMPACT_PREVIEW_REUSE_EXISTING_ACTION_AND_SOURCE_SERVICES; NO_NEW_SCHEMA",
+            "permitted": "Implement FE two-stage confirmation and impact preview; validate current source object/revision/authority at confirmation time; reuse existing idempotency and source services.",
+            "held": "No new confirmation/preview Schema; no direct source business write from the Admin ledger; do not treat RECORDED_NOT_ROUTED as business success."
+          },
+          "wp": {
+            "direct": [
+              "A-03"
+            ],
+            "context": [
+              "A-02",
+              "G-05"
+            ],
+            "crosswalk": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "responsibility_audit": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/mapping-subresponsibility-audit-A-03-20261225.json",
+            "relation": "A-03 owns confirmation and separation of Owner/Reviewer/Gate responsibilities; A-02 stores the governance object/action record; G-05 supplies action Receipt/Checkpoint context. A-03 audit says full 11 capability→WP→exact subresponsibility tracing remains open; no single WP owner is inferred."
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03"
+          ],
+          "context": [
+            "A-02",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-3.a",
+          "A-02-finding-3.b",
+          "A-01-finding-2.b"
+        ],
+        "adjudication_handoff": "原确认/影响预览B线准入、直接提交缺，幂等/版本/任务绑定已共享登记。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-028-S6-01",
+            "type": "E1",
+            "problem": "UI无二次确认、具体影响预览和精确受影响对象，直接POST；后端CAS、幂等payload与task_ref差额引用已有两责任，不重复计。",
+            "responsibility": "STC-03 Admin A-03确认体验与源动作服务；WP未核",
+            "acceptance": "用户看到对象/Revision/影响/权限并显式复核确认，过期拒绝、失败保留；账本不代表源动作成功，不新表。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 224,
+        "capability_id": "ADM-004",
+        "name": "作品治理入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-004-20261226.json",
+        "source_blob_sha": "ff1cc8c409fd3297181fa409eabae70019ee2a16",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_IMPLEMENTATION_WITH_OWNER_RELEASE_CONFIRMATION_GAP",
+          "root_cause_type": "ENGINEERING_SERVICE_AND_PERSISTENCE_GAP",
+          "formal_ruling": {
+            "design": "D类：未发现施工级设计缺口；Owner确认是条件触发而非普遍发布门，责任主体与对象边界明确。",
+            "engineering": "E类：OwnerReleaseConfirmation独立服务、Route/交互、持久化回执及其与正式作品治理流程的必要接续未形成；当前EditorialDecision/ReviewerDecision、work_publication_decisions和Gate记录均不能替代。",
+            "data": "owner_reviews存在但0行；work_publication_decisions 8条旧approved记录不具备可证明的OwnerReleaseConfirmation语义。未要求新增表，先核清现有真源与绑定/回执。",
+            "production": "正式提交/审核/发布/撤回对象有生产数据，但没有OwnerReleaseConfirmation正向样本或真实触发场景旅程；不能据此宣称所有发布链未实现。"
+          },
+          "wp": {
+            "status": "NOT_VERIFIED",
+            "reason": "A-03仍有11项直接能力到精确WP施工子责任的追溯开放；当前证据不足以为ADM-004指定唯一WP主责。不得以A-03组级责任或历史WP状态推定。"
+          },
+          "verification_limits": [
+            "本轮为GitHub main源码与Supabase生产只读核验；未使用真实Operator/Owner账号执行完整浏览器旅程。",
+            "未验证哪些现行政策场景具体触发OwnerReleaseConfirmation；故不把该条件扩展到所有作品。",
+            "未确认owner_reviews是否为OwnerReleaseConfirmation唯一持久化真源；其存在不等于服务已接通。",
+            "未验证A-03精确WP子责任主责；保留NOT_VERIFIED。"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03",
+            "C-04"
+          ],
+          "context": [
+            "A-01",
+            "A-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "WP-G1G2-02-S6-IND-03",
+          "RC-REVIEW-33.a"
+        ],
+        "adjudication_handoff": "SECURITY §14.3及G1G2-02当前政策无强制触发；条件性Owner确认尚无实证，不把旧'服务未形成'当当前必须整改。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-004-S6-01",
+            "type": "CORRECTION/HOLD",
+            "problem": "原ADM004曾将缺OwnerReleaseConfirmation独立Route/服务/样本登记E，现行规范只在有效政策明确保留事项触发，现未识别强制触发；缺独立服务不是当前普遍工程遗漏。实际Admin文案误称Owner作品必须单独确认是既有E1。",
+            "responsibility": "G1G2-02治理政策及Admin呈现；Owner仅在实际适用政策触发",
+            "acceptance": "消除误导文案，逐件判断适用政策；若将来有明确触发才按正式合同实现/验证，不新增默认门。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 225,
+        "capability_id": "ADM-005",
+        "name": "作品列表",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.16",
+        "original": {
+          "row": "| ADM-005 作品管理列表与决策回读 | §3.4 Admin治理工作面、§11.6.3；无专属稳定Admin Clause ID | AdminWorkbench有待审、已决、已发布等工作区；Batch-09对18个只读区及DecidedWork读取进行生产验证，回读包含decision_id、operator、notes、snapshot、content hash、artifact Revision、GateAudit和rights gaps | 管理列表和决策回读主路径已存在；仍需核对全量筛选、状态边界、异常/撤回/权限受限记录是否都能被一致读取。**本次生产验证通过的字段不应继续登记为“完全未实现”，但全列表验收仍未全量完成。** |",
+          "classification": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "W-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-20",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "列表/决定详情及字段生产正证保留，实际DecidedWork读封套正文、混合状态筛选与权限验收另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 226,
+        "capability_id": "ADM-006",
+        "name": "作品审核",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.16",
+        "original": {
+          "row": "| ADM-006 正式作品审核与退回 | Mapping A-03/C-04、§3.4、§11.6.3 | Admin Reviewer UI提供APPROVED/CHANGES_REQUESTED/REJECTED及理由；Governance decisions Route调用formalDecide；Batch-09真实验证CHANGES_REQUESTED、理由持久化、幂等、重新审核及自审拒绝 | 正式审核/退回主路径已有真实生产证据；剩余是更广泛多Reviewer、异常回滚和所有Gate/Owner审批组合的覆盖，不应再把“不能退回/不能留理由”当作当前事实。**指定审核链路正向通过，全面治理E2E仍有限。** |",
+          "classification": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03",
+            "C-04"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-33.a",
+          "RC-REVIEW-33.b",
+          "A-03-finding-3",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "退回/理由/重审及幂等局部正证，当前编辑幂等查找及跨Principal审查、具名权限仍缺，不重复判退回未实现。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 227,
+        "capability_id": "ADM-008",
+        "name": "发布与撤回控制",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.16",
+        "original": {
+          "row": "| ADM-008 正式发布与撤回控制 | Mapping A-03/C-04、§3.4、§11.6.6 | formalPublish要求精确Revision、独立Publication G5及权利；formalUnpublish撤销PublishedPointer；Batch-09对既有合格作品验证WATCH GET 200，撤回后GET 404 | 发布/撤回机制及WATCH消费隔离已有真实生产证据；Batch-08新作品不可发布是该作品权利unknown和Producer/Publication消费者资格不匹配，不是ADM-008接口不存在。**本能力主路径正向通过；同一新建作品完整研究→投稿→发布→撤回仍受资格前提阻断。** |",
+          "classification": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03",
+            "C-04"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-02",
+          "RC-SHARED-05.a",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "发布/撤回窄正证；旧'requires independent Publication G5'不能覆盖后续证实Studio正式分支绕过独立资格、WATCH producer错误消费；授权分责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 228,
+        "capability_id": "ADM-009",
+        "name": "公开目录管理",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-009-20261226.json",
+        "source_blob_sha": "9eebecf4c23c82e6ca1ad0bac2ec9a7dd5b62dc1",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_IMPLEMENTATION_WITH_WATCH_CONSUMER_QUALIFICATION_BOUNDARY_GAP_AND_PRODUCTION_E2E_HOLD",
+          "root_cause_type": "ENGINEERING_QUALIFICATION_CONSUMER_BOUNDARY_GAP",
+          "formal_ruling": {
+            "design": "The core PublishedPointer/WorkRevision/G5 consumer-purpose-scope/rights/withdrawal rules are explicit in B3. The Admin catalog's scheduled-publication and withdrawal-history detail is not fully specified in the B3 clauses located; keep this as a bounded design-coverage question, not an assumed complete design.",
+            "engineering": "E1: the scheduled-publication and withdrawal-history UI tabs have no connected data source. E2: the Admin UI still renders a WATCH entry link without disabling it for never_qualified items. E3: the Studio listWatchEligible path does not enforce WATCH consumer-specific qualification and can admit a producer-context G5 row. E3 is cross-cutting with W-01/KNO-025 and must be assigned to the proper WP owner rather than incorrectly assigned entirely to ADM-009.",
+            "data": "Existing PublishedPointer/snapshot/withdrawal records are the authoritative publication state; do not create a second catalog. Current seven pointers comprise six legacy and one Studio. Six legacy items have no WATCH G5 rows; Studio item has producer-only G5.",
+            "production": "True Operator-authenticated browser journey for list refresh, qualification status, publish, WATCH access, withdrawal, pointer removal and post-withdrawal blocking remains NOT_VERIFIED. Runtime logs on the latest production deployment returned no request records in the queried 30-minute window; that is not proof of no usage."
+          },
+          "wp": {
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "direct_edges": [
+              "A-01"
+            ],
+            "context_or_dependency_edges": [
+              "A-02",
+              "W-01"
+            ],
+            "wp_owner": "NOT_VERIFIED",
+            "note": "Do not attribute W-01 consumer qualification implementation to ADM-009 as sole owner. ADM-009 owns Admin-side catalog management; W-01 is the downstream consumer dependency. Exact WP subresponsibility remains unverified."
+          },
+          "verification_limits": [
+            "Do not treat Admin published-list rows as proof of WATCH eligibility.",
+            "Do not treat the producer-context G5 as a WATCH consumer G5.",
+            "Do not treat SQL-only pointer counts as a browser journey or HTTP response.",
+            "Do not change production data, Schema, RLS/GRANT, code or deployment during A16 read-only audit."
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "W-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-02",
+          "RC-REVIEW-19"
+        ],
+        "adjudication_handoff": "PublishedPointer/withdrawal真源已有；never_qualified仍可跳WATCH，计划发布/撤回历史规格另有边界。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-009-S6-01",
+            "type": "E1/D3候选",
+            "problem": "当前Admin目录对never_qualified仍展示WATCH入口，应明确不可用；计划发布及撤回历史视图没有数据接线，其具体交互、调度状态/API/验收未完全定位，不从tab自行发明调度系统。",
+            "responsibility": "Admin目录消费者；G1G2-02发布与G3-01目标资格共享既有根因",
+            "acceptance": "按精确Pointer/Revision及目标资格诚实呈现，未具资格安全拒绝；核已批准计划/历史范围才实施，不建第二目录。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 229,
+        "capability_id": "ADM-011",
+        "name": "知识资产列表",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-011-20261226.json",
+        "source_blob_sha": "9a6a3997d291e4c54b33bbefaf44d3694bb2d092",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+          "root_cause_type": "PRODUCTION_EVIDENCE_GAP_ONLY_FOR_LIST_CAPABILITY",
+          "formal_ruling": {
+            "design": "No design gap identified for the ADM-011 list scope. The Admin screen supplement separately specifies the wider knowledge-asset governance workspace; its non-list modules must be audited under their own capability IDs.",
+            "engineering": "No list-specific code omission identified in the current main/deployed code checked. The canonical list contains 13 asset classes plus 7 supporting read/reading/evidence/read-model kinds, clearly grouped into six layers; it supports counts, type/layer selection, search, pagination, empty/error states, row-level qualification labels and exact detail/audit retrieval.",
+            "data": "All 20 registry tables exist and contain 1,664 rows; the 13 canonical classes account for 1,320 rows and 7 supporting kinds account for 344. Seven separate public image assets are marked verified. No data write was performed.",
+            "production": "No authenticated Operator browser/HTTP E2E receipt was available for opening the knowledge workspace, checking per-kind totals, searching/paging, opening unsigned/stale details and confirming session/role rejection. The queried 30-minute Vercel runtime-log window contained no /api/admin/knowledge log records; this does not establish that the feature is unused or broken."
+          },
+          "wp": {
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "direct_edges": [
+              "A-01"
+            ],
+            "context_or_dependency_edges": [
+              "A-02",
+              "S-03"
+            ],
+            "wp_owner": "NOT_VERIFIED",
+            "note": "A-01 owns the Admin knowledge-asset workspace; A-02 governs records; S-03 owns canonical asset/source lineage. Do not promote S-03 dependency into direct Mapping ownership."
+          },
+          "verification_limits": [
+            "Do not call ADM-011 PASS: production Operator E2E is still unverified.",
+            "Do not treat the 22-object any-current-gate aggregate as consumer-specific eligibility.",
+            "Do not fold the broader rights/impact/AssetReviewDecision/archive gaps into ADM-011 list capability.",
+            "Do not treat the SQL connector's postgres role as proof of the Vercel application runtime identity.",
+            "Do not modify code, Schema/Migration, RLS/GRANT, production data, Storage or deployment during A16 read-only audit."
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-4.a"
+        ],
+        "adjudication_handoff": "名单、六层20类、搜索分页和资格标签已有；真实Operator入口及权限反例未证，独立列表无新增工程遗漏。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 230,
+        "capability_id": "ADM-012",
+        "name": "知识资产详情",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-012-20261226.json",
+        "source_blob_sha": "e2b46f20eb8f5f0fdba5772a0cc564f1bd5ecb21",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_PARTIALLY_COVERED_AND_ENGINEERING_DETAIL_AGGREGATION_GAP_WITH_PRODUCTION_E2E_HOLD",
+          "root_cause_type": "D4_DESIGN_COVERAGE_GAP_PLUS_E_PARTIAL_IMPLEMENTATION",
+          "formal_ruling": {
+            "design": "D4 remains: the current screen supplement specifies the broad sequence but lacks the field-level, authoritative-source, exact-revision, null/unknown, permission, failure and acceptance contract for the canonical AssetDetail aggregation.",
+            "engineering": "E partial: the canonical detail API returns one raw object row and a reduced GateAudit projection; the UI renders raw JSON. The richer KnowledgeAssetInspector covers only Project-owner Studio-private AssetRevision, not canonical formal knowledge objects. The required aggregation and structured detail interactions are missing.",
+            "data": "Underlying source/version/raw-item/read-unit/evidence/claim/relation tables and fields exist, but production relationship coverage is uneven as enumerated above. The detail must distinguish absent, unbound, unknown, restricted and genuinely empty; no data repair was performed.",
+            "production": "Real Operator browser/HTTP E2E remains NOT_VERIFIED. Code presence, SQL row counts and the source-health probe do not prove the end-to-end detail view."
+          },
+          "wp": {
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "direct_edges": [
+              "A-02"
+            ],
+            "context_or_dependency_edges": [
+              "C-04"
+            ],
+            "mapping_basis": "A-02 directly owns governance record/AssetReviewDecision/ImpactAssessment/Audit index semantics; C-04 is adjacent Studio→Admin→WATCH flow and is not a direct detail-view owner.",
+            "wp_owner": "NOT_VERIFIED"
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-02"
+          ],
+          "context": [
+            "C-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-1.a",
+          "ADM-014-S6-01",
+          "ADM-016-S6-01"
+        ],
+        "adjudication_handoff": "屏幕层次已有，canonical AssetDetail目前raw JSON/单行与缩减Gate；与私有Inspector区别。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-012-S6-01",
+            "type": "D2/E1/E3",
+            "problem": "正式知识资产聚合详情字段、权威源、精确修订、null/unknown/断链/权限和失败验收不足；当前raw JSON不能满足已明最小结构。来源/权利两子能力引用共享，不重复构建。",
+            "responsibility": "STC-03 Admin A-02与各正式知识源；WP未核",
+            "acceptance": "最小可施工AssetDetail字段与对象关系/权限、源失败可见，结合已批准字段接真实结构化详情，禁止跨Owner私有正文泄露。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 231,
+        "capability_id": "ADM-018",
+        "name": "用户与权限治理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.1",
+        "original": {
+          "row": "| ADM-018 用户与权限治理 | 第6类生产证据HOLD；WP-G1G2-02主责，复用WP-G7-02身份证据 | Admin治理路径P5仍HOLD；Membership/Grant/Invite生产表均0行；Admin服务没有完整Grant签发/Membership创建闭环的证据 | **已确认：治理授权生命周期缺少生产正向证据，且服务能力不完整。** 不据此新增A/B/C整改，也不把旧账户管理功能当作Grant生命周期完成。 |",
+          "classification": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "AUTH-01",
+            "A-04"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-18.a",
+          "RC-REVIEW-18.b",
+          "WP-G7-02-S6-IND-02",
+          "RC-SHARED-05.b"
+        ],
+        "adjudication_handoff": "账户与权限基础已有；具名Grant/Membership/Invite授权生命周期/生产正向仍HOLD，0行不证明所有服务缺失。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 232,
+        "capability_id": "ADM-021",
+        "name": "角色与授权管理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.1",
+        "original": {
+          "row": "| ADM-021 角色与授权管理 | 第6类生产证据HOLD；WP-G1G2-02主责，复用WP-G7-02身份证据 | 生产Membership/Grant均0；动态读取的roles数组仍用于通用Operator角色判断；没有证据证明管理岗位、项目角色和Grant按对象/动作/用途/期限逐请求闭环 | **已确认：角色标签与细粒度Grant授权尚未形成可验证的生产治理闭环。** |",
+          "classification": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "AUTH-01",
+            "A-04"
+          ],
+          "context": [
+            "S-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-05.a",
+          "RC-SHARED-05.b",
+          "WP-G7-02-S6-IND-02"
+        ],
+        "adjudication_handoff": "通用角色数组非对象/动作/用途/期限Grant；明确逐动作授权、撤回以及原第6类正证门限。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 233,
+        "capability_id": "ADM-026",
+        "name": "平台运行观察",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-026-20261226.json",
+        "source_blob_sha": "bef14c20f635fc96aea853324cbd1d4113394883",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_ENGINEERING_PARTIAL_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+          "root_cause_type": "E_ENGINEERING_DIAGNOSTIC_AND_RECEIPT_PROJECTION_GAP",
+          "formal_ruling": {
+            "design": "No design gap identified for the three-layer platform runtime observation contract. Configuration/health/task-execution are explicitly separated; unprobed services remain HOLD.",
+            "engineering": "E partial: Admin displays only aggregate production_run counts and timestamps. The jobs API is not wired to the UI and itself returns only 50 basic fields without filters, detail, failure causes, receipt linkage or recovery context. The platform runtime projection does not correlate production_runs with existing execution receipts/events. The migration ledger is a count only and does not surface version reconciliation. No new incident store is authorized.",
+            "data": "154 production_runs include 68 unfinished RUNNING rows, all with empty metadata; 67 lack current_stage. There are separate execution receipt/event tables but no explicit production_run_id relation. Migration ledger has 65 rows versus 99 timestamped migration files; latest shared version matches, but historical differences require reconciliation.",
+            "production": "Real Operator browser/HTTP E2E for manual refresh, three-layer status, individual stale/failed/HOLD run inspection, receipt correlation and migration mismatch display remains NOT_VERIFIED. Relevant deployed code matches main."
+          },
+          "wp": {
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "direct_edges": [
+              "A-01"
+            ],
+            "context_or_dependency_edges": [
+              "G-04",
+              "G-05"
+            ],
+            "basis": "A-01 owns Admin operations workspace; G-04/G-05 supply unique Host/runtime status and Receipt/Checkpoint context.",
+            "wp_owner": "NOT_VERIFIED"
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "G-04",
+            "G-05"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-10.a",
+          "RC-SHARED-10.b",
+          "RC-REVIEW-17",
+          "ADM-027-S6-01"
+        ],
+        "adjudication_handoff": "三层运行设计充分，jobs未接UI及回执关联、迁移明细；与ADM027诊断复用源，不增运行平台。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-026-S6-01",
+            "type": "E3",
+            "problem": "三层指标需要真实run/receipt/event关联，当前仅聚合及迁移计数，jobs最多50字段少且未接；迁移历史差异归RC17，真实进程liveness未知。",
+            "responsibility": "Admin A-02运行观测及Runtime/Runner/Persistence源",
+            "acceptance": "同运行ID显示实时证据/最后更新时间、回执及迁移来源可回查；unknown不宣称健康或失败，不执行恢复。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 234,
+        "capability_id": "ADM-029",
+        "name": "四类治理队列分流",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-029-20261226.json",
+        "source_blob_sha": "118efd7ef0097958b4fe0d34db21e724d141ea0e",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_ENGINEERING_QUEUE_ROUTING_AND_TASK_PROJECTION_GAPS_WITH_PRODUCTION_E2E_HOLD",
+          "root_cause_type": "E_ENGINEERING_QUEUE_SOURCE_FILTER_AND_TASK_CONTRACT_GAPS",
+          "formal_ruling": {
+            "design": "No D-class design gap identified for the four queue model. The signed Owner supplement resolves HOLD research tasks into Owner queue. The latest B3 contract clearly defines primary queue, task fields, responsibility, filters, reviewer binding and action boundaries.",
+            "engineering": "E partial: expired/revoked delegations are included as Agent tasks; static sourceTables shown to operators do not match actual SQL sources; Independent queue omits active reviewer-binding context; task projection lacks required identity/version/permission/evidence/rights/latest-event/deadline/action fields; UI exposes only latest eight without filtering/pagination; action UI omits expected_version/evidence_refs and the DB function does not enforce expected_version.",
+            "data": "Production data confirms 32 expired delegations, four revoked execution controls, 33/45 independent candidates without a matching active binding, 13 Owner HOLD research tasks, 47 content-changed re-review tasks and 22 blocked invalidation events. No governance_actions rows exist, so no real dispatch/receipt evidence is available.",
+            "production": "Real Operator browser/HTTP E2E for all four queues, task selection, reviewer assignment, source/permission display, queue movement and version-bound action receipt remains NOT_VERIFIED. The relevant code is deployed."
+          },
+          "wp": {
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "direct_edges": [
+              "A-01"
+            ],
+            "context_or_dependency_edges": [
+              "G-04",
+              "G-05"
+            ],
+            "wp_owner": "NOT_VERIFIED"
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "A-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-01-finding-1.a",
+          "A-01-finding-2.a",
+          "A-01-finding-3.a",
+          "A-01-finding-3.b",
+          "A-01-finding-4",
+          "A-02-finding-3.b"
+        ],
+        "adjudication_handoff": "四队列设计已确立；旧'Owner补充解决全部HOLD归Owner'被ADM022和A01定点纠正；队列字段/筛选分页、ReviewerBinding、过期委托、源动作各责。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-029-S6-01",
+            "type": "E1/E3及D2校准",
+            "problem": "四队列结构无需重做；源任务状态/证据/权限/期限及主队列、仅最近8、过期/revoked Agent等待与binding缺是E；HOLD→Owner须按具体责任判别合同补齐，不能把所有系统HOLD归Owner。",
+            "responsibility": "STC-03 Admin A-01与身份/研究/风险源；唯一WP索引未核",
+            "acceptance": "各真实源对象只有一个主队列，按明确责任判别、完整筛选分页/精确返回与可核动作回执；未明确HOLD类别先A线。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 235,
+        "capability_id": "ADM-030",
+        "name": "单人Owner多角色隔离",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_REPORT_EXACT_ROW",
+        "source_section": "§10.6.1",
+        "original": {
+          "row": "| ADM-030 单人Owner多角色隔离 | 第6类生产证据HOLD；WP-G1G2-02主责，关联A-03/A-04 | SECURITY §14.3.1的AccountRef连续审批去重合同明确；生产多角色标签并存，但没有同一Principal跨Account、最高节点Grant、跳过节点审计的完整实证；代码无ActiveRole | **已确认：规范语义已定义，运行时上下文与生产审计证据未闭合。** 不得把角色数组中有多个角色当成多角色隔离已实现。 |",
+          "classification": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03",
+            "A-04"
+          ],
+          "context": [
+            "AUTH-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-33.a",
+          "RC-REVIEW-33.b",
+          "WP-G7-02-S6-01"
+        ],
+        "adjudication_handoff": "SECURITY §14.3.1已规定同Account连续普通节点、最高权限与SKIPPED记录，不等跨Account同Principal双人通过；不再补通用语义，具名许可/运行证据未闭合。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 236,
+        "capability_id": "ADM-031",
+        "name": "运营审核与知识Gate分离",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-031-20261226.json",
+        "source_blob_sha": "931a4c279d5241af9278c7ea679a437ee146684e",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_ENGINEERING_PROFESSIONAL_GATE_INDEPENDENCE_GUARD_GAP_WITH_NO_CURRENT_COLLISION_AND_PRODUCTION_E2E_HOLD",
+          "root_cause_type": "E_FORMAL_PUBLICATION_CHAIN_MISSING_GATE_ACTOR_SEPARATION_CHECK",
+          "formal_ruling": {
+            "design": "No D-class design gap identified. The policy explicitly distinguishes ordinary Reviewer/Publisher co-assignment from professional Gate independence; one account may hold multiple roles, so independence must be enforced per WorkRevision.",
+            "engineering": "E gap: the formal Studio publication path verifies Creator separation, exact Revision, current G5 and rights, but neither publication.decide_editorial nor publication.publish_exact_revision checks that the professional Gate signer is distinct from the Reviewer and Publisher. The Gate signing function itself blocks producer self-sign but does not provide the later publication-chain cross-check. The formal decision audit stores the Reviewer actor in operator_id/operator_role='editorial_operator', obscuring role attribution.",
+            "data": "Current production has 11 formal editorial decisions, 10 publication snapshots, five current Studio pointers and active Gate bindings. No Gate signer/Reviewer/Publisher collision was found in these snapshots. Three same Reviewer/Publisher records are policy-permitted ordinary content, not violations.",
+            "production": "No real Operator/Reviewer/Gate negative-case browser E2E proves same-Gate-signer rejection at decision and publish boundaries. Relevant code is deployed."
+          },
+          "wp": {
+            "direct_edges": [
+              "A-03"
+            ],
+            "context_or_dependency_edges": [
+              "C-04",
+              "A-02"
+            ],
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "wp_owner": "NOT_VERIFIED"
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03",
+            "C-04"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-33.a",
+          "RC-REVIEW-33.b",
+          "A-03-finding-4"
+        ],
+        "adjudication_handoff": "普通Reviewer/Publisher可按政策同人、分别动作；专业Gate独立，不把同Reviewer/Publisher当违规。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-031-S6-01",
+            "type": "E2",
+            "problem": "旧证据formal decide/publish没有专业Gate signer与Reviewer/Publisher的责任冲突重核，Reviewer actor又写operator_id/role；当前快照无实际碰撞，不能推越权已发生；按适用政策独立验证及准确角色审计。",
+            "responsibility": "G1G2-02正式审核发布及独立Gate/Identity安全专业",
+            "acceptance": "对精确WorkRevision校验角色/主体/适用政策、独立Gate，不合规阻断；普通允许同Reviewer/Publisher保留独立动作回执，禁止伪造独立签名。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 237,
+        "capability_id": "ADM-001",
+        "name": "治理总览",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-001-20261226.json",
+        "source_blob_sha": "e46b6ffcc9c3ccb42142378bc486385dbeae2b67",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_ENGINEERING_OVERVIEW_RESPONSIBILITY_VIEW_GAPS_WITH_PRODUCTION_E2E_HOLD",
+          "root_cause_type": "E_ENGINEERING_WEEKLY_RESPONSIBILITY_GROUP_AND_EVENT_COVERAGE_GAPS",
+          "formal_ruling": {
+            "design": "No D-class design gap identified. The Admin first-viewport contract and the weekly Owner/Reviewer/Professional Gate/Agent responsibility model are explicit.",
+            "engineering": "E gap: admin-weekly-view.ts projects Agent/Independent(Gate candidates)/Owner(research tasks)/Risk(invalidation events), rather than Owner/independent Reviewer/professional Gate/Agent. It omits work-level Reviewer decisions, active delegations, and failed runs from the corresponding responsibility views; Gate completion time is derived from the first audit rather than terminal completion. The recent-event stream and OwnerReleaseConfirmation are explicitly marked NOT_CONNECTED/HOLD, which is honest but incomplete.",
+            "data": "Production contains 13 HOLD research tasks, 0 unresolved owner_reviews, 8 legacy approved Reviewer decisions, 11 formal editorial decisions, 1 active delegation, 68 RUNNING/16 FAILED production runs, 35 submitted/10 hold/111 consumed Gate candidates and 22 blocked invalidation events.",
+            "production": "The relevant overview and weekly-view code is identical to the latest READY deployment. No real Operator browser E2E was performed to validate first-view reading, metric provenance and weekly responsibility trends."
+          },
+          "wp": {
+            "direct_edges": [
+              "A-01"
+            ],
+            "context_or_dependency_edges": [
+              "A-02",
+              "A-03"
+            ],
+            "crosswalk_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+            "crosswalk_blob_sha": "5a7d02d5dea74ee4b10a004204ab57c2743cdfe9",
+            "wp_owner": "NOT_VERIFIED"
+          }
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "A-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-01-finding-1.a",
+          "A-01-finding-3.b"
+        ],
+        "adjudication_handoff": "概览真实状态/统计已有，周责任视图分组与源缺口不等四队列完整。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-001-S6-01",
+            "type": "E1/E3",
+            "problem": "现周责任投影Agent/Independent(Gate)/Owner(HOLD)/Risk而非已设计Owner/独立Reviewer/专业Gate/Agent，遗漏作品Reviewer、真实委托和失败运行，完成时间取首次audit；事件流诚实NOT_CONNECTED。",
+            "responsibility": "Admin A-01概览与各源域，正式WP未核",
+            "acceptance": "已批准周责任统计按真实主体/终态/时间段，明示覆盖/未知、保留源精确对象可回查；不造新的治理真源。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 238,
+        "capability_id": "ADM-002",
+        "name": "待治理工作队列",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-002-20261226.json",
+        "source_blob_sha": "2aaf86b2573a4c157504c3f9f46547f95c8769b8",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "formal_ruling": "E_ENGINEERING_UNKNOWN_RESULT_RECONCILIATION_GAP"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "A-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-01-finding-2.a",
+          "A-01-finding-2.b",
+          "A-02-finding-3.a",
+          "A-02-finding-3.b",
+          "ADM-028-S6-01"
+        ],
+        "adjudication_handoff": "队列未知提交恢复：fresh key、漏expected_version/evidence及catch失败；与ADM028共享动作幂等/版本，未知结果恢复为独立客户端验收。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-002-S6-01",
+            "type": "E1/E3",
+            "problem": "未知结果需保留同一次操作key，查询源Receipt/状态并显示UNKNOWN_PENDING_RECONCILIATION；不把请求失败当实际源失败，已有API接收字段不等客户端/数据库已安全。",
+            "responsibility": "Admin A-01动作面及原源服务；与A-02/03通用动作合同同根",
+            "acceptance": "重放同key同payload、查真实源状态后显式恢复，异payload/版本冲突拒绝，保留用户草稿及证据。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 239,
+        "capability_id": "ADM-003",
+        "name": "任务治理与迁移轨迹",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-003-20261226.json",
+        "source_blob_sha": "e2b8362747ce1ad1bc3bf612c666e8d2e898b842",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "PARTIAL_READ_ONLY_CROSS_DOMAIN_RECORD_INDEX_WITH_TASK_LINEAGE_AND_MIGRATION_PROJECTION_GAPS",
+          "root_cause_type": "ENGINEERING_TASK_LEVEL_EVENT_PROJECTION_AND_TRACEABILITY_GAP",
+          "formal_ruling": {
+            "design": "D类：未发现施工级设计缺口。对象字段、状态轴、只读源复用、未知状态、源记录回查及禁止新增第二事件真源均已有明确约束。",
+            "engineering": "E类：只读跨域索引已经局部接入，但没有按用户当前任务聚合各域可验证事件的完整时间线；索引投影丢失task_ref/精确Revision/前后状态/Receipt引用，无法证明创建→派发→处理→决定→失败/重试→关闭链；动作账本为0行且不得将其缺失推断为没有发生业务动作。",
+            "data": "各域事件源实际存在但分布、键和字段语义不同；部分既定来源在生产为空（governance_actions/access_events/check_runs/read_quality_checks），这仅表示本次快照未观察到记录，不表示相应事件从未发生。Migration账本有65项，但迁移事件不是业务任务状态事件。",
+            "production": "本轮只读数据库结构/计数和main代码核查；未执行真实Operator浏览器完整旅程，也未触发业务状态变化。完整任务时间线E2E为NOT_VERIFIED。"
+          },
+          "wp": {
+            "status": "NOT_VERIFIED",
+            "candidate_group": "WP-G1G2-02 / WP-G1G2-09（策略行及旧代码定位记录的组级线索）",
+            "reason": "当前读取到的Mapping反向边不能唯一定位ADM-003唯一主责WP施工子责任；未取得与该能力对应的WP验收子项直接证据，不能以组级归属或历史代码路径推定。"
+          },
+          "verification_limits": [
+            "生产Operator/Reviewer真实浏览器旅程未执行；列表筛选、详情、状态迁移逐条回查、未知结果对账和返回位置保持均未实测。",
+            "尚未验证所有事件源的角色可见性/RLS在真实登录会话下与UI一致。",
+            "精确WP唯一主责、40项Mapping正反向完整闭合、Studio→Admin→WATCH同一作品谱系仍NOT_VERIFIED。",
+            "没有事件记录不证明没有业务事件；无法关联的来源不得推断因果关系。"
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "M5-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "ADM-025-S6-01",
+          "RC-REVIEW-17",
+          "RC-REVIEW-38"
+        ],
+        "adjudication_handoff": "治理事件索引已有，但与单任务精确生命周期关联不同；迁移事件非任务事件。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-003-S6-01",
+            "type": "E3",
+            "problem": "按task_ref/精确Revision聚合源事件含创建→派发→处理→决定→失败重试→关闭，当前跨域索引丢task_ref/前后状态/Receipt，迁移索引不可代替。",
+            "responsibility": "Admin A-02治理Task只读聚合，各原始事件源；不建第二事件源",
+            "acceptance": "明确任务引用与状态轴，逐域可回查原始回执，缺域/关联明示UNKNOWN，不用零行判从未操作。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 240,
+        "capability_id": "ADM-010",
+        "name": "知识资产治理入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-010-20261226.json",
+        "source_blob_sha": "707132bcff0a10f8eb1446081a064f3cc8254094",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "IMPLEMENTATION_PRESENT_WITH_PRODUCTION_OPERATOR_E2E_HOLD",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "FE_BE_DATA_ENTRY_IMPLEMENTED",
+            "PRODUCTION_OPERATOR_E2E_NOT_VERIFIED"
+          ],
+          "formal_ruling": {
+            "design": "No design root cause for the ADM-010 entry capability.",
+            "engineering": "No entry-level FE/BE/DATA omission found: six-layer navigation, 20-kind source registry, list/search/pagination/detail, Gate qualification summary and private project asset inspection are implemented. Explicitly partial/not_connected subareas (AssetReviewDecision/Archive, ImpactAssessment, global rights matrix, full claim graph) are not silently included in ADM-010; they have separate capability IDs and are not a basis to reclassify this entry as incomplete.",
+            "production": "Production data exists across all 20 configured knowledge kinds (1664 rows total; world.events currently 0), plus private Studio asset and image asset sources. This proves source data presence, not that an Operator completed the real Admin browser journey.",
+            "result": "ADM-010 capability scope is implemented; real Operator production E2E remains NOT_VERIFIED."
+          },
+          "wp": {
+            "status": "NOT_REQUIRED_FOR_ENTRY_CAPABILITY; NO_NEW_WORK_PACKAGE",
+            "basis": "Formal strategy row prescribes KEEP_EXISTING_IMPLEMENTATION_NO_NEW_TASK_E2E_NOT_VERIFIED; 164th-batch admission report states retain existing implementation, no new task. Sub-capability gaps belong to their own capability IDs and authorized work packages."
+          },
+          "verification_limits": [
+            "No real Operator browser session was run in this audit pass; cross-kind navigation, search, pagination, detail, source-revision correctness and role-denial behavior remain NOT_VERIFIED.",
+            "No production writes, migrations, RLS/GRANT changes, code changes or deployment were made.",
+            "ADM-012 asset-detail aggregation, ADM-016 rights matrix, ADM-017 ImpactAssessment, and ADM-018/other cross-domain governance must remain separately adjudicated."
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-01"
+          ],
+          "context": [
+            "A-02",
+            "S-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-4.a"
+        ],
+        "adjudication_handoff": "知识治理入口、20类分类和详情入口主体已具；子能力012/016/017、资产人工审核独立，不新设实施任务；Operator真实旅程待证。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 241,
+        "capability_id": "ADM-022",
+        "name": "Owner决策事项",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-022-20261226.json",
+        "source_blob_sha": "de9d8fe11b17fa72aa4542b370b7ee5376f3b455",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_PARTIAL_COVERAGE_WITH_ENGINEERING_OWNER_QUEUE_FALSE_ATTRIBUTION_AND_NO_OWNER_DECISION_SOURCE_WRITEBACK; PRODUCTION_E2E_NOT_VERIFIED",
+          "formal_ruling": {
+            "design": [
+              {
+                "id": "D-ADM022-01",
+                "type": "D2",
+                "finding": "B3 §11.6.14 adds every public.research_tasks row with status='hold' to the Owner queue, while §11.6.2 describes Owner queue items as owner_reviews and work_publication_decisions explicitly requiring Owner decisions. The later clause does not define a holdReason/owner_decision_required discriminator or map each hold category to an Owner decision versus Studio/Creator supplementation or Agent reconciliation.",
+                "evidence": [
+                  "B3 §11.6.2",
+                  "B3 §11.6.3",
+                  "B3 §11.6.14",
+                  "Admin governance specification §4-§6, §9.3, §9.5"
+                ]
+              },
+              {
+                "id": "D-ADM022-02",
+                "type": "D2",
+                "finding": "The generic task action contract specifies actor, evidence, expectedVersion, idempotency and returned decision/audit/new-state references, but the current Owner queue's research-task actions are not mapped to concrete source-service commands and state transitions. The decision vocabulary implied by UI copy (continue, supplement, terminate) is not defined as an executable contract against ResearchTask state/checkpoint."
+              }
+            ],
+            "engineering": [
+              {
+                "id": "E-ADM022-01",
+                "finding": "projectGovernanceTasks unconditionally routes every public.research_tasks row with status='hold' into the Owner queue. responsibility() then hardcodes who='Owner' and describes the task as waiting for Owner judgment or supplementation. AdminWorkbench labels the summary as matters requiring Owner product/governance decisions. No explicit per-task Owner-decision marker or hold-reason mapping is checked."
+              },
+              {
+                "id": "E-ADM022-02",
+                "finding": "GovernanceTaskActions exposes only generic DISPATCH/OBSERVE/RECEIPT for non-review tasks. It does not expose an Owner-specific decision action for research-task HOLD items. The Admin governance actions route prefilters GET/POST to Operator/Reviewer sessions; an Owner-only session is rejected before the database function can apply its Owner check."
+              },
+              {
+                "id": "E-ADM022-03",
+                "finding": "control.record_governance_action inserts an append-only governance_actions row and does not update the source ResearchTask or create a business decision receipt. p_expected_version is stored but not compared with a source row version. For generic DISPATCH/OBSERVE/RECEIPT it returns RECORDED while explicitly leaving the source state unchanged; this is not completion of an Owner decision."
+              }
+            ],
+            "data": [
+              {
+                "id": "DATA-ADM022-01",
+                "finding": "The connected Supabase project contains control.owner_reviews with 0 rows. Its schema is a D-stage review record (run_id, stage, object_type/object_id, decision enum ACCEPT/DEEPEN/DROP, note, reviewed_at), not a general OwnerDecision entity for arbitrary research-task HOLD items."
+              },
+              {
+                "id": "DATA-ADM022-02",
+                "finding": "The connected database contains 75 research_tasks: 62 done and 13 hold. All 13 HOLD rows have owner_user_id, all 13 have work_id null, and they belong to 3 distinct owner_user_id values. holdReason distribution is 12 research_prerequisites and 1 budget; no owner_decision_required key is present in the HOLD checkpoint key inventory. This establishes that the current projection has 13 source rows to classify, but does not prove each requires a product/governance decision by Owner."
+              },
+              {
+                "id": "DATA-ADM022-03",
+                "finding": "control.work_publication_decisions contains 8 approved and 0 rejected rows; its schema has no explicit Owner-required discriminator. These rows must not be swept into the Owner queue as generic publication decisions. control.governance_actions has 0 rows in the connected database snapshot."
+              }
+            ]
+          },
+          "verification_limits": [
+            "No authenticated Owner browser session or real production Owner task journey was executed.",
+            "The connected Supabase project is not proven to be the production database; its read-only counts are context only, not production proof.",
+            "No production source write, Owner decision, task resume, task termination, or governance action was generated.",
+            "The historical 85-item trigger state remains NOT_VERIFIED; the 229-item G-class HOLD remains retained and is not changed by this capability audit.",
+            "V1.73 bidirectional crosswalk confirms A-03 direct and A-01/A-02 contextual; unique WP owner remains NOT_VERIFIED."
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03"
+          ],
+          "context": [
+            "A-01",
+            "A-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-01-finding-3.a",
+          "A-01-finding-3.b",
+          "A-01-finding-2.b",
+          "ADM-029-S6-01"
+        ],
+        "adjudication_handoff": "B3 §11.6.14将HOLD全部Owner与§11.6.2显式Owner决定矛盾，holdReason区分及源服务动作合同缺；Owner-only路由前置拒绝、账本不写源状态。13条旧HOLD不能证明均需Owner裁决。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 242,
+        "capability_id": "ADM-023",
+        "name": "质控与治理规则",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-023-20261226.json",
+        "source_blob_sha": "dba9912a7de687bf7a313dd5c393ad13318f013f",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_ENGINEERING_IDEMPOTENCY_REPLAY_AND_RETIRE_ACTOR_ATTRIBUTION_GAPS; PRODUCTION_OWNER_OPERATOR_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "E_FRONTEND_IDEMPOTENCY_KEY_NOT_STABLE_AND_NO_UNKNOWN_RESULT_RECONCILIATION",
+            "E_BACKEND_OWNER_GOVERNANCE_OPERATIONS_DO_NOT_REPLAY_IDEMPOTENT_RESULTS",
+            "E_DATA_RETIRE_REVOKE_ACTOR_ATTRIBUTION_MISSING",
+            "PRODUCTION_E2E_NOT_VERIFIED"
+          ],
+          "formal_ruling": [
+            {
+              "id": "E-ADM023-01",
+              "layer": "FE",
+              "finding": "QualityGovernance.post generates crypto.randomUUID() on every invocation; the key is not retained across retries. On network/response failure the catch branch reports failure without source-state or operation-receipt reconciliation."
+            },
+            {
+              "id": "E-ADM023-02",
+              "layer": "BE",
+              "finding": "The route forwards idempotency_key, but issue_quality_rule only checks same active business key and returns ok without comparing key/payload; approve_machine_check returns already_approved; issue_escalation_rule returns already_active; retire_quality_rule, revoke_machine_check and retire_escalation_rule accept p_idempotency_key but do not use it. A replay after a successful mutation returns version_conflict/inactive-state error instead of the original success."
+            },
+            {
+              "id": "E-ADM023-03",
+              "layer": "DATA",
+              "finding": "quality_rules, approved_machine_checks and escalation_rules have no persisted operation key/receipt. Unique active business-key indexes prevent duplicate active rows but do not replay original results. Retirement/revocation update time and reason but do not record retired_by_user_id/revoked_by_user_id; functions do not append corresponding governance_actions."
+            }
+          ],
+          "verification_limits": [
+            "Connected Supabase project is not mapped to production; zero-row counts are not production evidence.",
+            "No real Owner/Operator browser journey or production write/readback was executed.",
+            "No unique WP owner is established; retain NOT_VERIFIED.",
+            "Historical 85-item trigger state remains NOT_VERIFIED and 229-item G-class HOLD remains retained."
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03"
+          ],
+          "context": [
+            "A-02",
+            "M5-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-02-finding-3.a",
+          "A-02-finding-3.b"
+        ],
+        "adjudication_handoff": "Owner规则操作不同于通用治理action，专用6动作幂等/归因独立。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-023-S6-01",
+            "type": "E2/E3",
+            "problem": "issue/approve/retire/revoke六Owner规则操作，前端fresh key、部分DB忽略key或返回active/conflict而非原成功，未持久operation/result且退役撤销缺实际actor；机器CheckRun自身幂等/独立角色保留。",
+            "responsibility": "Admin质量治理Owner规则服务及Persistence/权威审计；不与通用ledger混同",
+            "acceptance": "每个专属动作同key/payload返回原结果，异payload拒绝、未知对账，retire/revoke记录真实actor/authority/reason/target版本；不改变Owner-only与机器只读独立。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 243,
+        "capability_id": "ADM-032",
+        "name": "风险阻断与复核入口",
+        "source_path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-ADM-032-20261226.json",
+        "source_blob_sha": "c7d3a9f76b2a14d8277b52704e80eea3f4125f11",
+        "source_kind": "CURRENT_DETAILED_EVIDENCE",
+        "original": {
+          "verdict": "DESIGN_COMPLETE_ENGINEERING_RISK_DETAIL_PROJECTION_SOURCE_ROUTING_AND_QUEUE_ESCALATION_GAPS; PRODUCTION_E2E_NOT_VERIFIED",
+          "root_cause_type": [
+            "D_DESIGN_BASIS_COMPLETE",
+            "E_RISK_DETAIL_PROJECTION_DROPS_SOURCE_EVIDENCE",
+            "E_GOVERNANCE_ACTION_LEDGER_NOT_SOURCE_SERVICE_ROUTING",
+            "E_STALLED_RUNNING_TASKS_NOT_ESCALATED_TO_RISK",
+            "E_REVIEW_CHANGE_CLASSIFICATION_INPUTS_INCOMPLETE",
+            "E_GOVERNANCE_ACTION_EXPECTED_VERSION_IDEMPOTENCY_AND_RECEIPT_GAPS",
+            "PRODUCTION_E2E_NOT_VERIFIED"
+          ],
+          "formal_ruling": [
+            {
+              "id": "E-ADM032-01",
+              "layer": "FE/BE",
+              "finding": "Admin overview risk panel shows only aggregate invalidation_events counts by disposition; the risk queue task card shows title/object_id/status/who/wait/risk/next/timestamps but not exact affected revisions, affected consumers, dependency paths, source event/evidence refs, permission basis or source-service entry link."
+            },
+            {
+              "id": "E-ADM032-02",
+              "layer": "BE/DATA",
+              "finding": "projectGovernanceTasks selects only invalidation_event reason/id/disposition/created_at and failed production_run research_intent/run_id/status/started_at/finished_at. It drops invalidation_events.changed_dependency_ref, affected_publication_revisions, affected_purpose_scope_consumers, dependency_paths, suspension_request, recheck_request, revoked_gate_audit_id and producer method; for production_runs it drops current_stage, scope and metadata."
+            },
+            {
+              "id": "E-ADM032-03",
+              "layer": "FE/BE",
+              "finding": "GovernanceTaskActions posts only to /api/admin/governance/actions. That API and record_governance_action append a governance_actions row only; they do not call the source-specific rights/Gate/publication/D00 authorization services. DISPATCH has no assignee/recipient input or assigned_to column; it records a note but does not create a task assignment or route to a service. effect_ref exists in the table but is not populated."
+            },
+            {
+              "id": "E-ADM032-04",
+              "layer": "BE/DATA",
+              "finding": "The governance action function stores expected_version but does not compare it with the source object. If an idempotency_key already exists it returns 'ok' without verifying actor/source/action/payload equivalence; the wrapper then reads the previous effect_state by key. The UI creates a fresh UUID per click and does not preserve the key across retries. Thus the action ledger is not a reliable source-result receipt or safe retry protocol."
+            },
+            {
+              "id": "E-ADM032-05",
+              "layer": "BE",
+              "finding": "The risk queue SQL routes invalidation_events and production_runs status='FAILED' only. Stale RUNNING tasks are marked stalled in the Agent queue after 72 hours, and the responsibility copy says transfer to risk, but no query or queue-migration event actually transfers them to risk."
+            },
+            {
+              "id": "E-ADM032-06",
+              "layer": "BE",
+              "finding": "projectReReviewTasks reads gate_audits and compares artifact_revision/current qualification. classifyReReview receives only contentMoved/current; only content_changed can be proven, while rights_or_scope_changed, purpose_or_consumer_changed and policy_version_changed cannot be distinguished from current query inputs and remain undetermined. Fail-closed routing is correct, but the intended five-category re-review coverage is incomplete."
+            }
+          ],
+          "verification_limits": [
+            "Supabase project is not confirmed production; counts are not production evidence.",
+            "No authenticated Owner/Operator browser journey or source-service action was executed.",
+            "No WP unique owner is established; retain NOT_VERIFIED.",
+            "Historical 85-item trigger state remains NOT_VERIFIED and 229-item G-class HOLD remains retained."
+          ]
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "A-03"
+          ],
+          "context": [
+            "A-02",
+            "AUTH-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "A-01-finding-1.a",
+          "A-01-finding-2.b",
+          "A-02-finding-3.a",
+          "A-02-finding-3.b",
+          "RC-SHARED-09",
+          "RC-SHARED-10.b"
+        ],
+        "adjudication_handoff": "风险卡丢精确影响证据、源动作仅账本、陈旧Run未转风险、五类重审输入不足；具体子责不被共享根因吞并。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "ADM-032-S6-01",
+            "type": "E1/E3",
+            "problem": "risk读投影丢changed_dependency_ref/affected consumers/revisions/paths/资格证据与run stage/scope；DISPATCH无实际assignee/effect_ref，陈旧RUNNING72h只文案转风险无事件；重审分类仅contentMoved/current不能区分rights/scope/purpose/consumer/policy。",
+            "responsibility": "Admin A-01/A-02/A-03风险投影/路由与G5-05失效、Runtime及治理服务；共用幂等版本记录",
+            "acceptance": "精确风险源、影响范围、真实主队列迁移/分派和源Receipt，按真实变更信号独立重审，unknown保持HOLD，禁止自动解锁或再发布。",
+            "status": "PRECISE_HANDOFF; preserved historical evidence and limits; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第244项MOH-001（GL/HOM/EXP/DLG/KNO/WAT/PER/STD/ADM 243/308已反查）；核剩余65能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
