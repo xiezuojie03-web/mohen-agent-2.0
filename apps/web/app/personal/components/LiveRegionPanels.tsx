@@ -1002,11 +1002,26 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
           </p>
         ) : (
           <ul className="personal__save-list">
-            {visibleItems.map((item) => (
-              <li key={item.id} className="personal__save">
+            {visibleItems.map((item) => {
+              const sourceInfo = describeResumeSourceSurface(item.sourceSurface);
+              const statusLabel = RESUME_STATUS_LABEL[item.resumeStatus] ?? item.resumeStatus;
+              return (
+              <li
+                key={item.id}
+                className="personal__save"
+                data-source-ready={sourceInfo.ready ? "true" : "false"}
+                data-resume-status={item.resumeStatus}
+              >
                 <span className="personal__save-label">
-                  来源 {item.sourceSurface} · {RESUME_STATUS_LABEL[item.resumeStatus] ?? item.resumeStatus}
+                  {sourceInfo.ready
+                    ? `来源 ${item.sourceSurface} · ${statusLabel}`
+                    : `来源 ${item.sourceSurface} · 来源暂不可恢复（SOURCE_NOT_READY） · 索引状态 ${statusLabel}`}
                 </span>
+                {!sourceInfo.ready && (
+                  <span className="personal__empty-detail">
+                    {sourceInfo.note}该索引不作为可恢复项呈现：恢复请求只会在目标端被阻断，不会返回 READY。
+                  </span>
+                )}
                 <span className="personal__empty-detail">{item.recoverySummary}</span>
                 {item.nextStep && <span className="personal__empty-detail">下一步：{item.nextStep}</span>}
                 <span className="personal__save-revision">
@@ -1014,8 +1029,14 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
                   上次恢复 {formatTime(item.lastRecoveredAt)}
                 </span>
                 <span className="personal__recent-meta">
-                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => recover(item)}>
-                    继续（恢复）
+                  <button
+                    type="button"
+                    className="personal__link-btn"
+                    disabled={busy || !sourceInfo.ready}
+                    title={sourceInfo.ready ? undefined : "来源适配器未启用：不提供恢复"}
+                    onClick={() => recover(item)}
+                  >
+                    {sourceInfo.ready ? "继续（恢复）" : "来源暂不可恢复（SOURCE_NOT_READY）"}
                   </button>
                   {item.resumeStatus === "ACTIVE" && (
                     <button type="button" className="personal__link-btn" disabled={busy} onClick={() => markStatus(item, "PAUSED")}>
@@ -1037,7 +1058,8 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
                   </button>
                 </span>
               </li>
-            ))}
+              );
+            })}
           </ul>
         )}
       </section>
