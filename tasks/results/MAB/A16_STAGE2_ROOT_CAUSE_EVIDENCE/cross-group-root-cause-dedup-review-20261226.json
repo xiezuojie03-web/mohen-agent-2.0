@@ -29157,5 +29157,640 @@
       }
     ],
     "next": "阶段6：能力逐项交付反查继续正式母表第102项WAT-002（GL/HOM/EXP/DLG/KNO 101/308已反查）；核剩余207能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
+  },
+  "stage6_handoff_capability_WAT": {
+    "date": "2026-12-27",
+    "source_head": "fb660eda07fdbceaa202f9f2e82054c60644a104",
+    "method": "正式母表102—122行21继承能力，V1.17原Blob §10.6.11/12及当前B3 §3.6 W-01/W-04原段回读，与当前双向关系及独立WP/Mapping责任反查；仅交付核对，不重测产品。",
+    "summary": {
+      "reviewed": 21,
+      "cumulative": 122,
+      "total": 308,
+      "remaining": 186,
+      "precise_scope_or_calibration": 4,
+      "final_root_cause_count": null
+    },
+    "source_contract": {
+      "path": "tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md",
+      "blob_sha": "a26e9eb907580c9a52a76c218a410aeec38a49ba",
+      "anchors": [
+        "§3.6 W-01",
+        "§3.6 W-04",
+        "§11.7.5.4（历史裁定已回读）"
+      ]
+    },
+    "current_crosswalk": {
+      "path": "tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/b3-v173-308x40-bidirectional-crosswalk-20261225.json",
+      "blob_sha": "deb5986cb9b3261de26cc428e29bd8bfa92b9759"
+    },
+    "records": [
+      {
+        "order": 102,
+        "capability_id": "WAT-002",
+        "name": "作品分类发现",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-002 作品分类发现 | B3 W-01及R4有地方/空间、日常/生活、历史关系等主题方向；策略表明确缺分类ID、元数据字段、分类来源、标签映射/聚合和空态规则。Batch-16生产目录只有一件合格作品，API-029相关作品返回0；没有证明真实分类数据链。 | 主题筛选仍停留Demo策展样例，真实Published Work缺分类元数据和正式分类投影；属于**A线设计补充**，不是已有Live功能的生产故障。当前仅有设计准入，明确禁止未经授权扩展分类字段/数据/API/代码。**部分设计覆盖，Live分类发现未实现且未获B线准入。** |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "G-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "W-01-FR1"
+        ],
+        "adjudication_handoff": "分类ID/元数据、来源、标签映射聚合、空态和分类合法读取属于已登记A线设计缺；API029合格相关列表非语义推荐，不扩B。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 103,
+        "capability_id": "WAT-007",
+        "name": "章节与片段导航",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-007 章节与片段导航 | B3 W-01；WorkRevision beats、精确Revision与资格重验存在。Batch-16真实浏览器验证4章目录、精确进入第3章、章节轴高亮和错修订拒绝。 | 原策略表E2E无法验证已被Batch-16真实生产章节导航证据更新。现有章节/Beat导航在已测作品范围内通过；更复杂片段级目录/时间轴仍须与WAT-009、D-01范围区分。**章节导航适用范围通过，不另建章节数据真源。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "W-01-FR3"
+        ],
+        "adjudication_handoff": "四章目录/精确第三章导航正证保留；复杂片段独立目录归WAT009，不新建章节真源。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 104,
+        "capability_id": "WAT-008",
+        "name": "节目时码与历史时间区分",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-008 节目时码与历史时间区分 | B3作品节拍保存`directorTimecodeMs`，WATCH页面显示导演时码；Batch-16真实浏览器检查导演时码与作品历史内容分别标注，确认未把时码作为历史年代。 | 设计字段与显示标签均存在，已取得生产页面证据；当前回执证明的是时间语义分离和标签呈现，不是完整连续音视频播放时钟。**时码/历史时间区分在当前图文章节舞台范围内通过；不外推到复杂音视频同步。** |",
+          "prior_strategy": "1 设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "W-01-FR3"
+        ],
+        "adjudication_handoff": "导演时码与历史年代标签已证；复杂连续音视频时钟不在此准入。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 105,
+        "capability_id": "WAT-009",
+        "name": "章节目录",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-009 章节目录 | B3有章节轴、标题、Beat序列和当前位置；当前UI具备章节按钮/轴，但策略表指出缺独立目录/索引结构、章节导语字段/投影和章节层级/片段分组。Batch-16只验证4章轴与导航。 | 已有章节轴不是独立章节目录合同；缺项属于**A线设计补充**，不能新建第二章节真源或把Beat旁白自动提升为章节导语。当前仅设计准入，不准入B线代码/数据写入。**部分覆盖，独立目录/层级/导语仍未定义。** |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "W-01-FR3",
+          "W-03-FR2.a"
+        ],
+        "adjudication_handoff": "WatchSession章/片段typed ref不等独立作品章节目录索引、导语、层级及片段分组。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "WAT-009-S6-01",
+            "type": "D2/D3",
+            "problem": "独立目录身份及投影、导语/层级/片段分组的施工级数据/呈现合同欠缺，既有Beat与WatchSession章ref继续复用。",
+            "responsibility": "WATCH设计G3-01及G3-02持久化",
+            "acceptance": "A线定义同精确WorkRevision内独立ID与Beat/章/片段关系、导航和空/错章；不自动把旁白认导语，不新目录真源、不启动B。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 106,
+        "capability_id": "WAT-012",
+        "name": "作品与EXP连接",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-012 作品与EXP连接 | B3 C-03；`watch-explore-handoff.ts`；Batch-19 16/16真实生产往返PASS | WATCH端交接、最小来源快照、目标端重验和返回恢复已在准入范围内实现。反向Live EXP→WATCH仍受XWK-005/H-13、EXP详情423、Live Focus/Source→公开WorkRevision映射及Envelope/Receipt前置限制。**部分通过：WATCH→EXP已证；EXP→WATCH Live未证且未接通。** 不得将C-03整体判PASS。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-03"
+          ],
+          "context": [
+            "W-01",
+            "X-01",
+            "X-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "C-03-FR2",
+          "RC-REVIEW-26"
+        ],
+        "adjudication_handoff": "WATCH→EXP→原WATCH窄往返已证；反向EXP→WATCH独立范围未证，原门禁。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 107,
+        "capability_id": "WAT-013",
+        "name": "带版本起源锚点",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-013 带版本起源锚点 | B3 C-03明确WAT-013/XWK-013为第7类，不得推测来源锚点或新建任务；Batch-19保留原限制 | WAT-012的origin_snapshot只证明WATCH来源到EXP的白名单导航上下文，不能自动证明其他方向、来源类型或WAT-013自身的起源/Revision谱系。能力级B3精确条款与Mapping关系边仍未建立。**保持证据不足、未裁定**；不新增A/B/C任务。 |",
+          "prior_strategy": "7 证据不足，待核实"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "C-03-FR4"
+        ],
+        "adjudication_handoff": "第7类起源/Revision谱系仍保留，origin_snapshot非普遍谱系证据，不派新任务。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 108,
+        "capability_id": "WAT-018",
+        "name": "进入Personal Space",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-018 进入Personal Space | B3 P-01/P-03、W-05/C-05；Personal Space页面及API存在；WatchGallery个人入口/三个个人动作仍disabled | Personal Space独立工作面已建设，个人对象可在该面读取；但WATCH未把当前Work/Revision/Chapter TypedRef与ReturnAnchor交给Personal入口，C-05仍HOLD/DEFER。**WATCH上下文入口未接通，保持DEFER。** 不把通用导航或Personal页面可访问判为WAT-018通过。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "C-05"
+          ],
+          "context": [
+            "W-05",
+            "P-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-08",
+          "W-05-FR2"
+        ],
+        "adjudication_handoff": "WATCH→Personal明确入口、同版章return anchor 与通用导航不同，DEFER保持。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 109,
+        "capability_id": "WAT-019",
+        "name": "结束本次体验",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-019 结束本次体验 | B3 V1.73 §11.7.5.4明确ACTIVE/ENDED、END_SESSION、completion_state、ended_at、exit_reason、CAS及幂等回执；`watch-progress.ts`和`/api/watch/sessions`已实现 | 原308策略表分类4“B3未定义结束事件/幂等回执”已被后续B3 V1.48及当前V1.73 §11.7.5.4正式合同覆盖，属于**历史设计判定过时**。代码与生产20项检查均证明显式结束、重复结束、ENDED不复活及继续新建ACTIVE。**当前设计依据完整，结束/继续状态机适用范围已生产验证。** MARK_COMPLETE仍明确未授权，不得将结束等同完成作品。 |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-02",
+            "W-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "W-02-FR1",
+          "RC-SHARED-07"
+        ],
+        "adjudication_handoff": "B3已补END_SESSION及CAS/幂等，结束与新ACTIVE已有正证，不等MARK_COMPLETE；主体设备根因独立。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 110,
+        "capability_id": "WAT-001",
+        "name": "作品世界浏览",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-001 作品世界浏览 | B3 W-01/C-04/M5-01；`WatchWorld.tsx`提供作品世界导语、精选区、卡片网格、空态和继续体验卡；`WatchGallery.tsx`加载当前合格目录并按精确WorkRevision进入。Batch-16生产34/34验证目录、详情、公开白名单、无资格旧指针拒绝、浏览器实际渲染和撤权后拒读。 | 原策略表86 NOT_VERIFIED是Batch-16之前的历史状态。当前真实作品目录与精确修订浏览已取得生产证据；但完整策展分类、来源证据、个人动作和全部作品类型不能由单一合格作品外推。**核心作品世界浏览链在已测范围内通过；策展/个人行为不并入本项通过。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01",
+            "C-04",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "W-01-FR2",
+          "RC-REVIEW-13",
+          "RC-SHARED-02"
+        ],
+        "adjudication_handoff": "已测目录及合格作品消费、撤回正证不外推混合目录、精确Revision缺省与资格。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 111,
+        "capability_id": "WAT-004",
+        "name": "正式作品进入",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-004 正式作品进入 | B3 W-01/C-04/M5-01；精确Work/Revision入口与`listWatchEligible`当前资格校验存在。Batch-09同一作品真实发布后WATCH 200；Batch-16再验证合格作品精确入口、错修订/无资格旧指针404及撤权拒读。 | 原策略表86 NOT_VERIFIED及“Studio正式指针为0”的早期事实已被后续Batch-09真实发布、Batch-16消费和指针更新覆盖。**正式PublishedPointer→WATCH精确作品入口在已测生产范围内通过。** 不把同源新建项目投稿资格不足（DLG-009/KNO-006）混成WAT-004入口故障。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01",
+            "C-04",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "W-01-FR2",
+          "RC-REVIEW-13",
+          "RC-SHARED-02"
+        ],
+        "adjudication_handoff": "历史同作品PublishedPointer→WATCH已证，缺省Revision和独立WATCH资格仍有工程差额；不与新Studio作品链混同。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 112,
+        "capability_id": "WAT-017",
+        "name": "保存当前位置",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-017 保存当前位置 | B3 W-02/API-081及§11.7.5；`watch-progress.ts`、`/api/watch/sessions`；Batch-17真实生产进度写入、切章、刷新恢复、CAS/异主/错版负例 | 原策略表“UI无保存入口/自动保存”是Batch-17之前的历史差异。当前生产回执证明章节变化保存并刷新恢复，后续Batch-17又证明精确Revision、device scope、expected_version、幂等和异主隔离。**原工程根因已在受控范围内整改并有生产证据；当前位置保存/恢复的适用范围已通过生产验证。** 不外推到WAT-019或C-05。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-02"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-07",
+          "W-02-FR2.a"
+        ],
+        "adjudication_handoff": "既有保存/CAS/刷新正证保留，服务端可信device/Principal范围与真实多设备验收尚缺。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 113,
+        "capability_id": "WAT-021",
+        "name": "公开作品撤权处理",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-021 公开作品撤权处理 | B3 W-01/C-04；Batch-09同一作品生产链明确WATCH 200→撤回→WATCH 404→重复撤回幂等→重发恢复；Batch-16另证来源display权利收紧时不撤回指针也即时拒列、恢复后重新可读 | 308策略表原第6类生产证据HOLD与后续Batch-09/16真实证据发生时序冲突。当前直接证据已覆盖撤回、拒读、幂等和重发恢复；Batch-16还覆盖作品未撤回但来源display权利收紧的即时失效。**原生产证据HOLD已被后续直接证据解除其对应行为范围；能力级B3精确条款/Mapping完整验收仍需后续全量复核。** |",
+          "prior_strategy": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01",
+            "W-04"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "W-01-FR2",
+          "RC-SHARED-09"
+        ],
+        "adjudication_handoff": "旧HOLD已被撤回/拒读/重发及display收紧窄正证覆盖；混合目录、结果级精准传播仍独立。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 114,
+        "capability_id": "WAT-003",
+        "name": "作品详情",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-003 作品详情 | 当前作品详情Route/精确WorkRevision内容读取存在，Batch-16生产验证合格作品详情200、无资格旧作品详情404、公开字段白名单及内部出处不泄漏；但策略表没有WAT-003精确B3稳定ID和已验证Mapping边。 | “有作品详情页面/接口”与“WAT-003能力级详情、原件、Claim/Evidence来源脉络完整”不是同一结论。B3只有W-01范围级条款，能力级定义/Mapping关系及触发条件尚未完成核验。**保持第7类证据不足，不把详情200外推为能力通过，也不推定设计缺项。** |",
+          "prior_strategy": "7 证据不足，待核实"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "W-01-FR3"
+        ],
+        "adjudication_handoff": "第7类能力级证据不足；详情200不是完整证据链，不能由W-01范围推定缺设计/强派任务。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 115,
+        "capability_id": "WAT-005",
+        "name": "沉浸式作品阅读/播放",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-005 沉浸式作品阅读/播放 | B3 W-01定义作品阅读舞台；WATCH V1.1明确WATCH不是视频播放器入口，复杂音视频/流式/字幕轨道按D-01 DEFER。当前页面提供图文/扫描页、章节旁白、导演时码、章节轴与自动推进；Batch-16真实浏览器验证精确作品与章节渲染。 | 必须按已批准产品范围判断：图文、原件图像、章节和旁白阅读舞台已有实现；复杂音视频播放器并非当前必做能力，不能把D-01 DEFER记为工程遗漏。真实合法媒体字节仍受WAT-020限制。**基础沉浸阅读链在已测范围内成立；复杂音视频明确延期，不计为本轮缺陷。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01",
+            "C-04",
+            "M5-01"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "W-01-FR3",
+          "RC-REVIEW-21.b"
+        ],
+        "adjudication_handoff": "基础阅读舞台/章已证；复杂D01 DEFER，合法媒体样本另责。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 116,
+        "capability_id": "WAT-006",
+        "name": "播放控制",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-006 播放控制 | Batch-16验证章节轴、上一章/下一章、自动翻页、精确章节与时码呈现；Batch-17进一步验证观看位置写入/CAS/幂等/异主隔离和迟到恢复竞态。 | 前端章节/自动推进控制存在；但策略表第6类原证据要求是播放控制与位置回执的能力级生产验证，不能把WAT-017保存进度的回执完全代替播放控制本身。Batch-16/17已有部分直接正反例，尚缺覆盖所有播放状态/暂停/恢复及权利失效的独立能力级验收。**局部播放控制已证；原第6类生产HOLD只可按已测动作缩小，不得直接全项PASS。** |",
+          "prior_strategy": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-04"
+          ],
+          "context": [
+            "W-02"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-07",
+          "W-02-FR2.a"
+        ],
+        "adjudication_handoff": "播放控制与保存当前位置分开，现有章节/自动推进正证保留。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "WAT-006-S6-01",
+            "type": "E5/HOLD",
+            "problem": "独立播放状态/暂停恢复与权利失效完整验收欠证，不由当前位置保存回执代替，非复杂音视频未实现。",
+            "responsibility": "WP-G3-02 WATCH行为及G3-03权利降级",
+            "acceptance": "整改获授权后核当前合法媒介范围暂停/恢复、权利失效安全停止、恢复状态；不重测已证CAS或扩D01。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 117,
+        "capability_id": "WAT-010",
+        "name": "阅读进度",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-010 阅读进度 | Batch-17回执证明慢响应恢复不覆盖用户手动切章、对照组正常恢复；生产真实进度API、CAS、精确修订及个人Resume来源另有独立证据。 | 慢恢复竞态修复和用户选择保护已证，但策略表第6类原触发条件及完整能力级历史证据边界并未因此自动解除；Batch-17明确本轮不改第6类历史窗口判定。**部分行为有生产证据，原第6类保留HOLD/待核，不将单一慢响应探针升级为全能力PASS。** |",
+          "prior_strategy": "6 生产证据HOLD，暂不能完成判定"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-02",
+            "W-03"
+          ],
+          "context": []
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-07",
+          "W-03-FR2.a",
+          "W-02-FR2.a"
+        ],
+        "adjudication_handoff": "迟到恢复不覆盖手动切章正证保留；原第6类触发窗口仍待核，不外推完整设备scope。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 118,
+        "capability_id": "WAT-011",
+        "name": "作品依据查看",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.12",
+        "original": {
+          "source_row": "| WAT-011 作品依据查看 | B3 W-01/§11.8及知识证据/权利合同规定公开出处、引用、quote/display分层、精确Revision和失败关闭；Batch-16验证页面不泄露内部read_unit、原件文件名、UUID出处；无来源时诚实提示未提供可读出处。 | 当前已验证的是隐私白名单和缺失来源时诚实降级，不是完整公开证据链、Claim/Evidence回查、引用定位与逐动作权利呈现。策略表将其列为第4类A线设计补充，No B-line code/API。**设计补充未完成；现有安全脱敏行为已证，不得将其等同完整依据查看。** |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-01"
+          ],
+          "context": [
+            "C-04"
+          ]
+        },
+        "existing_coverage_refs": [
+          "W-01-FR3",
+          "W-01-FR5.a"
+        ],
+        "adjudication_handoff": "B3现已明列逐层逻辑证据路径与独立权限；物理及精确投影合同若缺才需补设计，B线未授权。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "WAT-011-S6-01",
+            "type": "D3/HOLD校准",
+            "problem": "B3 §3.6 W-01已明确WorkRevision→Beat→Claim→Evidence→SourceVersion→ReadUnit→RawItem位置及三权限；旧全局设计未完成表述须缩窄。物理/投影/typed字段精确合同及依赖仍须核定，不以安全空态冒充证据链。",
+            "responsibility": "G3-01 WATCH依据查看A线及G1-07证据来源",
+            "acceptance": "按B3精确链/公开白名单/权限，明确剩余物理与投影合同；保持No B-line，不自动解除授权。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      },
+      {
+        "order": 119,
+        "capability_id": "WAT-014",
+        "name": "收藏作品",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-014 收藏作品 | B3 W-05/C-05；WatchGallery个人按钮disabled；Batch-19生产浏览器确认收藏按钮disabled；Personal Collection/CollectionItem API与表存在 | Personal集合/typed-ref后端底座已存在，Batch-12证明Studio→Personal引用路径，不证明WATCH→Personal收藏入口。C-05仍HOLD/DEFER，缺适用Grant/权限与跨面交接解除依据。**WATCH动作接线未完成，按DEFER保持禁用。** |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-05"
+          ],
+          "context": [
+            "C-05",
+            "P-02",
+            "P-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-08",
+          "W-05-FR2"
+        ],
+        "adjudication_handoff": "C05显式收藏未接；Personal Collection正证不能替代WATCH动作，DEFER零写。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 120,
+        "capability_id": "WAT-015",
+        "name": "稍后继续",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-015 稍后继续 | B3 W-05/C-05及P-03 Resume；Batch-17证明Personal Resume可引用精确WATCH来源并恢复READY；WatchGallery的C-05继续体验按钮仍disabled | 必须区分“Personal端主动创建/恢复WATCH来源Resume”（PER-010/XWK-010已有生产证据）与“用户在WATCH作品页主动加入稍后继续”（WAT-015/C-05仍未接通）。前者不能代替后者。**WATCH端稍后继续仍DEFER/NOT_CONNECTED**；Personal端Resume来源适配在其独立范围内已证。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-05"
+          ],
+          "context": [
+            "W-02",
+            "P-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-08",
+          "W-05-FR2",
+          "RC-REVIEW-27.a",
+          "P-03-FR3.a"
+        ],
+        "adjudication_handoff": "WATCH显式继续DEFER；Personal Resume READY窄正证，与真实同章返回和来源非READY纠偏分开。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 121,
+        "capability_id": "WAT-016",
+        "name": "个人札记",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-016 个人札记 | B3 W-05/C-05；`/api/personal/action-notes`支持本人私有、typed target_ref、幂等创建/读取；WatchGallery札记按钮disabled，Batch-19生产复核确认 | Personal札记服务存在不等于WATCH已提供作品/章节上下文入口；札记正文默认私有，Agent不得静默写入。**工程差距为Watch UI/跨面适配未接通；权限边界要求保持用户主动和目标端鉴权。** WATCH端札记仍DEFER/NOT_CONNECTED。 |",
+          "prior_strategy": "5 工程实现缺陷，但设计依据完整"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-05"
+          ],
+          "context": [
+            "P-03"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-SHARED-08",
+          "W-05-FR2"
+        ],
+        "adjudication_handoff": "C05明确WATCH札记入口未接；已有Private ActionNote服务不代替显式许可，保持DEFER。",
+        "precise_scope_or_calibration": []
+      },
+      {
+        "order": 122,
+        "capability_id": "WAT-020",
+        "name": "媒体缺失与权利降级",
+        "source_path": "tasks/results/MAB/墨痕2.0_当前有效产品设计与真实工程实现差距终结性审计报告_20261225_V1.17.md",
+        "source_blob_sha": "aa33de627ad766601501719c240a33043c534fef",
+        "source_kind": "INHERITED_HISTORICAL_REPORT",
+        "source_section": "§10.6.11",
+        "original": {
+          "source_row": "| WAT-020 媒体缺失与权利降级 | B3 §11.8.4/§11.8.7有私有媒资代理、逐请求rights及失败关闭；Batch-16生产34/34 PASS | 生产验证无资格作品、非法/不存在asset、无效引用拒绝及来源display权利收紧后目录/详情即时拒绝；但当前唯一合格作品media=[]，登记资产Bucket对象不存在，带媒体新作品因display/download等权利unknown不可发布，故没有真实合法媒体字节200。B3仍未完整定义图文/文本/字幕替代的降级优先级与恢复条件。**设计责任部分覆盖；生产媒资正向证据受样本/权利前置限制。** |",
+          "prior_strategy": "4 设计依据部分覆盖"
+        },
+        "current_relationship": {
+          "direct_edges": [
+            "W-04"
+          ],
+          "context": [
+            "W-01"
+          ]
+        },
+        "existing_coverage_refs": [
+          "RC-REVIEW-31.a",
+          "RC-REVIEW-31.b",
+          "RC-REVIEW-21.a",
+          "RC-REVIEW-21.b"
+        ],
+        "adjudication_handoff": "现行B3已定义降级规则，静态工程/合法样本问题分别归责。",
+        "precise_scope_or_calibration": [
+          {
+            "id": "WAT-020-S6-01",
+            "type": "E2/E5/HOLD校准",
+            "problem": "B3 §3.6 W-04（V1.49）明确同修订合法替代与hash→授权文字/旁白→停止，三权独立、禁止私链/跨修订/cache回退。旧'降级优先级不完整'过时；现有代理精确WorkRevision、独立access/display、onError及合法样本/Storage尚缺。",
+            "responsibility": "G3-03媒体权限/代理/前端，G1-05合法来源与Storage",
+            "acceptance": "按既定优先序实现并在授权整改后证合法媒体字节/hash、失败降级与撤权不泄露；不重复A线设计或造样本。",
+            "status": "PRECISE_HANDOFF; historical observations not new product test; candidate/HOLD not confirmed independent defect"
+          }
+        ]
+      }
+    ],
+    "next": "阶段6：能力逐项交付反查继续正式母表第123项PER-004（GL/HOM/EXP/DLG/KNO/WAT 122/308已反查）；核剩余186能力与已登记Mapping/WP责任差额（不得重复裁定已完成能力），随后历史45、U07/API及既有旅程，实质责任疑点定点补证，最终全文/main回读裁定；不重复运行未整改产品。"
   }
 }
