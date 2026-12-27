@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getSession } from "../../../../lib/session";
 import { createPrivateSourceRegistrationRepository } from "../../../../../../packages/data-access/src/private-source-registration-repository.mjs";
 import { signDatabaseSessionToken } from "../../../../lib/auth";
+import { evaluateOriginalPreview, projectOriginalRegistration } from "../../../../lib/studio-source-projection";
 import { getNodePgPool, createPrivateOriginalRepository, createPrivateOriginalWorkflow, createPrivateOriginalStorage, createLocalPrivateOriginalStorage, MAX_ORIGINAL_BYTES } from "@mohen/data-access";
 
 export const runtime = "nodejs";
@@ -123,30 +124,81 @@ export async function GET(req:Request){
    // source binding. A stored byte object is NOT yet an eligible D00 source.
    const checked=[];
    for(const original of originals){
-    let registrationState="UNBOUND",sourceVersionId:string|null=null;
+    let registration:unknown=null;
     try{
-     const registration=await registrations.lookup(original.original_id,token);
-     if(registration.project_id===projectId&&registration.original_id===original.original_id&&
-        registration.sha256===original.sha256&&registration.content_type===original.content_type&&
-        Number(registration.byte_size)===Number(original.byte_size)&&
-        registration.asset_revision_id===original.asset_revision_id){
-       registrationState="BOUND";sourceVersionId=registration.source_version_id;
-     }
+     const candidate=await registrations.lookup(original.original_id,token);
+     // 精确绑定校验统一由只读投影完成（项目/原件 ID/内容类型/字节数/SHA/资产修订全部相符）。
+     registration=candidate;
     }catch(error){
      if(!(error instanceof Error&&ABSENT_REGISTRATION.has(error.message)))throw error;
     }
+    const projection=projectOriginalRegistration(original,registration,projectId);
     checked.push({
      original_id:original.original_id,project_id:original.project_id,
      asset_revision_id:original.asset_revision_id,file_name:original.file_name,
      content_type:original.content_type,sha256:original.sha256,
      byte_size:original.byte_size,state:original.state,
-     registration_state:registrationState,source_version_id:sourceVersionId,
+     registration_state:projection.registration_state,
+     source_version_id:projection.source_version_id,
+     // STD-R07 / STD-R13：来源身份、定位、九动作有效权利与登记回执只读投影；不含 storage_ref/存储键/字节。
+     source:projection.source,
+     locator:projection.locator,
+     locator_verified:projection.locator_verified,
+     rights:projection.rights,
+     registration_receipt:projection.registration_receipt,
+     next_action:projection.next_action,
     });
    }
    return NextResponse.json({ok:true,project_id:projectId,originals:checked},{headers:noStore});
   }catch(e){return errorResult(e);}
  }
  if (!originalId||projectId!==null||!UUID.test(originalId))return fail("bad_request",400);
+ if (url.searchParams.get("preview")==="1") {
+  // STD-R08：Studio 原件读取与定位预览（只读草稿）。逐请求复核绑定/精确修订与 access_view 权利，
+  // 未绑定或权利未显式允许不返回字节；不写 ReadUnit（正式 ReadUnit 仅授权生产运行 Worker）。
+  try {
+   const token=signDatabaseSessionToken(session);
+   const repo=createPrivateOriginalRepository(getNodePgPool());
+   const record=await repo.getStored(originalId,token) as null|{
+    original_id:string;project_id:string;asset_revision_id:string;file_name:string;
+    content_type:string;sha256:string;byte_size:number;state:string;
+   };
+   if(!record)return fail("not_found",404);
+   const registrations=createPrivateSourceRegistrationRepository(getNodePgPool());
+   let registration:unknown=null;
+   try{registration=await registrations.lookup(originalId,token);}
+   catch(error){if(!(error instanceof Error&&ABSENT_REGISTRATION.has(error.message)))throw error;}
+   const binding={original_id:record.original_id,project_id:record.project_id,
+    asset_revision_id:record.asset_revision_id??"",content_type:record.content_type,
+    sha256:record.sha256,byte_size:Number(record.byte_size)};
+   const verdict=evaluateOriginalPreview(binding,registration,record.project_id);
+   const preview={
+    original_id:record.original_id,project_id:record.project_id,file_name:record.file_name,
+    content_type:record.content_type,byte_size:Number(record.byte_size),sha256:record.sha256,state:record.state,
+    registration_state:verdict.projection.registration_state,
+    source_version_id:verdict.projection.source_version_id,
+    source:verdict.projection.source,locator:verdict.projection.locator,
+    locator_verified:verdict.projection.locator_verified,rights:verdict.projection.rights,
+    registration_receipt:verdict.projection.registration_receipt,next_action:verdict.projection.next_action,
+    access_view_allowed:verdict.access_view_allowed,
+    inline_preview_supported:verdict.inline_preview_supported,
+    bytes_preview_allowed:verdict.bytes_preview_allowed,
+    bytes_preview_reason:verdict.reason,
+    read_unit_written:false as const,
+    read_unit_note:"正式 ReadUnit 仅授权生产运行 Worker 写入；本预览为只读草稿，不落库。",
+   };
+   if(url.searchParams.get("bytes")!=="1")return NextResponse.json({ok:true,preview},{headers:noStore});
+   if(!verdict.bytes_preview_allowed)
+    return NextResponse.json({ok:false,reason:verdict.reason??"SOURCE_PREVIEW_NOT_ALLOWED",preview},{status:403,headers:noStore});
+   const {record:verified,bytes}=await workflow().download(originalId,token);
+   if(verified.sha256!==record.sha256||bytes.length!==Number(record.byte_size))return fail("preview_integrity_failed",409);
+   return new NextResponse(new Uint8Array(bytes),{status:200,headers:{...noStore,
+    "Content-Type":record.content_type,"Content-Length":String(bytes.length),
+    "X-Content-Type-Options":"nosniff","Content-Disposition":"inline; filename=\"original-preview\"",
+    "Content-Security-Policy":"default-src 'none'; sandbox",
+   }});
+  } catch(e) { return errorResult(e); }
+ }
  try{
   const {record,bytes}=await workflow().download(originalId,signDatabaseSessionToken(session));
   return new NextResponse(new Uint8Array(bytes),{status:200,headers:{

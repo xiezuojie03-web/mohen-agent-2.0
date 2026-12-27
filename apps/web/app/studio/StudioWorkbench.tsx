@@ -59,6 +59,50 @@ type StudioUploadApiBody = {
   ok?:boolean;reason?:string;original_id?:string;asset_id?:string;revision_id?:string;
   sha256?:string;byte_size?:number;state?:string;rights_status?:string;
 };
+// STC-06 Batch-06 A18 / WP-G1-05：私有原件清单投影（来源身份、定位、九动作有效权利与登记回执只读）。
+type StudioSourceRightsActionView = {action:string;disposition:string;allowed:boolean;evidence_recorded:boolean};
+type StudioSourceRightsView = {
+  actions:StudioSourceRightsActionView[];allowed_actions:string[];blocked_actions:string[];
+  issues:Array<{code:string;detail:string}>;note?:string;
+};
+type StudioSourceIdentityView = {
+  source_id:string;source_version_id:string;provider:string;title:string;source_type:string;
+  carrier_type:string;provenance_status:string;content_availability:string;
+};
+type StudioRegistrationReceiptView = {
+  schema:string;original_id:string;project_id:string;source_version_id:string;asset_revision_id:string;
+  sha256:string;byte_size:number;content_type:string;source_version_artifact_revision:string;
+  artifact_revision:string;bound:boolean;matches_original:boolean;
+};
+type StudioPrivateSourceView = {
+  original_id:string;file_name:string;sha256:string;content_type:string;
+  registration_state:"BOUND"|"UNBOUND";source_version_id:string|null;
+  source?:StudioSourceIdentityView|null;
+  locator?:Array<{key:string;value:string|number|boolean}>;
+  locator_verified?:boolean;
+  rights?:StudioSourceRightsView;
+  registration_receipt?:StudioRegistrationReceiptView|null;
+  next_action?:string|null;
+};
+// WP-G1-05 / STD-R08：原件读取与定位预览回执（只读草稿，不写 ReadUnit）。
+type StudioOriginalPreviewView = {
+  original_id:string;project_id:string;file_name:string;content_type:string;byte_size:number;
+  sha256:string;state:string;registration_state:"BOUND"|"UNBOUND";source_version_id:string|null;
+  source:StudioSourceIdentityView|null;locator:Array<{key:string;value:string|number|boolean}>;
+  locator_verified:boolean;rights:StudioSourceRightsView;registration_receipt:StudioRegistrationReceiptView|null;
+  next_action:string|null;access_view_allowed:boolean;inline_preview_supported:boolean;
+  bytes_preview_allowed:boolean;bytes_preview_reason:string|null;read_unit_written:boolean;read_unit_note?:string;
+};
+// WP-G1-07 / STD-R12：资产版本历史与使用记录（只读回查，不重算权利）。
+type StudioAssetRevisionView = {
+  revision_id:string;revision_no:number;asset_kind?:string;epistemic_class?:string|null;
+  content_state?:string|null;access_state?:string|null;validation?:{status?:string}|null;
+  payload?:Record<string,unknown>;created_at?:string;
+};
+type StudioAssetUseEventView = {
+  use_event_id:string;asset_revision_id:string;consumer:string;purpose:string;
+  requested_action:string;rights_decision_ref:string|null;created_at:string;
+};
 type StudioProject = {project_id:string;project_title:string;research_scope?:unknown};
 // The existing Runner writes only bounded terminal diagnostics. A D00
 // candidate or an empty status is never equivalent to an independent G0 PASS.
@@ -624,7 +668,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [knowledgeResult, setKnowledgeResult] = useState<{
     queryTerms: string[];
     g5: { coverage: string; count: number; degraded: boolean; refs: Array<{ id: string; epistemic: string; source_ref: string }> };
-    formal: { coverage: string; sharedCoverage: string; count: number; degraded: boolean; refs: Array<{ layer: string; gate: string; objectId: string; revision: string }> };
+    formal: { coverage: string; sharedCoverage: string; count: number; degraded: boolean; truncated: boolean; refs: Array<{ layer: string; gate: string; objectId: string; revision: string }> };
     disposition: string;
     nextAction: string;
     mayReuseL5: boolean;
@@ -1138,10 +1182,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
 
   const [productionBusy, setProductionBusy] = useState(false);
   const [productionError, setProductionError] = useState<string | null>(null);
-  const [privateSources, setPrivateSources] = useState<Array<{
-    original_id:string;file_name:string;sha256:string;content_type:string;
-    registration_state:"BOUND"|"UNBOUND";source_version_id:string|null;
-  }>>([]);
+  const [privateSources, setPrivateSources] = useState<StudioPrivateSourceView[]>([]);
+  // WP-G1-05 / STD-R08：原件读取与定位预览（每次请求重新核权利与精确修订；只读草稿）。
+  const [originalPreview,setOriginalPreview]=useState<{
+    originalId:string;busy:boolean;busyBytes:boolean;data:StudioOriginalPreviewView|null;
+    error:string|null;inlineUrl:string|null;inlineText:string|null;
+  }|null>(null);
   // WP-G1-05：上传成功后递增此键，触发上方私有原件 effect 重读清单。
   const [sourceRefreshKey,setSourceRefreshKey]=useState(0);
   const [sourceChoice,setSourceChoice]=useState("");
@@ -1149,18 +1195,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [sourceReadError,setSourceReadError]=useState<string|null>(null);
   const acquiredOriginalId = sourceAcquisition?.taskId === currentResearch?.taskId ? sourceAcquisition?.originalId : undefined;
   useEffect(()=>{
-    if(!projectId || !currentResearch){setPrivateSources([]);setSourceChoice("");setSourceReadError(null);return;}
+    if(!projectId || !currentResearch){setPrivateSources([]);setSourceChoice("");setSourceReadError(null);setOriginalPreview(null);return;}
     const controller=new AbortController();
-    setPrivateSources([]);setSourceChoice("");setSourceReadError(null);
+    setPrivateSources([]);setSourceChoice("");setSourceReadError(null);setOriginalPreview(null);
     void(async()=>{
       try{
         const response=await apiFetch(`/api/studio/attachments?project_id=${encodeURIComponent(projectId)}`,{
           cache:"no-store",signal:controller.signal
         });
-        const body=await response.json() as {ok?:boolean;originals?:Array<{
-          original_id:string;file_name:string;sha256:string;content_type:string;
-          registration_state:"BOUND"|"UNBOUND";source_version_id:string|null;
-        }>};
+        const body=await response.json() as {ok?:boolean;originals?:StudioPrivateSourceView[]};
         if(!response.ok||body.ok!==true||!Array.isArray(body.originals))throw Error("source_unavailable");
         if(!controller.signal.aborted) {
           setPrivateSources(body.originals);
@@ -1226,6 +1269,54 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setAssetDetail({asset,references:null,error:"引用与九动作决策当前不可用。"});
     }
   },[apiFetch,projectId]);
+  // WP-G1-07 / STD-R12：资产版本历史与使用记录界面接线（复用既有 history=1 / use_events=1 只读接口）。
+  // 空记录与加载失败分开呈现；选择旧修订只展示该修订的来源引用与实际使用事件，不在前端重算权利。
+  const [assetHistory,setAssetHistory]=useState<{
+    assetId:string;revisionId:string;loading:boolean;revisions:StudioAssetRevisionView[]|null;
+    events:StudioAssetUseEventView[]|null;historyError:string|null;eventsError:string|null;
+    selectedRevisionId:string|null;selectedEvents:StudioAssetUseEventView[]|null;
+    selectedLoading:boolean;selectedError:string|null;
+  }|null>(null);
+  const reloadAssetHistory=useCallback(async(targetProjectId:string,assetId:string,revisionId:string)=>{
+    setAssetHistory(prev=>({assetId,revisionId,loading:true,revisions:prev?.assetId===assetId?prev.revisions:null,
+      events:prev?.assetId===assetId?prev.events:null,historyError:null,eventsError:null,
+      selectedRevisionId:prev?.assetId===assetId?prev.selectedRevisionId:null,
+      selectedEvents:prev?.assetId===assetId?prev.selectedEvents:null,selectedLoading:false,
+      selectedError:prev?.assetId===assetId?prev.selectedError:null}));
+    const revisionParams=new URLSearchParams({project_id:targetProjectId,asset_id:assetId,revision_id:revisionId});
+    const historyParams=new URLSearchParams(revisionParams);historyParams.set("history","1");
+    const eventParams=new URLSearchParams(revisionParams);eventParams.set("use_events","1");
+    try{
+      const response=await apiFetch(`/api/studio/assets?${historyParams.toString()}`,{cache:"no-store"});
+      const body=await response.json() as {ok?:boolean;revisions?:StudioAssetRevisionView[]};
+      if(!response.ok||body.ok!==true||!Array.isArray(body.revisions))throw Error("history_unavailable");
+      setAssetHistory(prev=>prev&&prev.assetId===assetId?{...prev,loading:false,revisions:body.revisions!,historyError:null}:prev);
+    }catch{
+      setAssetHistory(prev=>prev&&prev.assetId===assetId?{...prev,loading:false,revisions:null,historyError:"版本历史读取失败（可能已撤权或当前不可见），未展示任何历史详情。"}:prev);
+    }
+    try{
+      const response=await apiFetch(`/api/studio/assets?${eventParams.toString()}`,{cache:"no-store"});
+      const body=await response.json() as {ok?:boolean;events?:StudioAssetUseEventView[]};
+      if(!response.ok||body.ok!==true||!Array.isArray(body.events))throw Error("events_unavailable");
+      setAssetHistory(prev=>prev&&prev.assetId===assetId?{...prev,events:body.events!,eventsError:null}:prev);
+    }catch{
+      setAssetHistory(prev=>prev&&prev.assetId===assetId?{...prev,events:null,eventsError:"使用记录读取失败（可能已撤权或当前不可见），未展示任何使用详情。"}:prev);
+    }
+  },[apiFetch]);
+  const selectAssetHistoryRevision=useCallback(async(targetProjectId:string,assetId:string,selectedRevisionId:string)=>{
+    setAssetHistory(prev=>prev&&prev.assetId===assetId?{...prev,selectedRevisionId,selectedEvents:null,selectedLoading:true,selectedError:null}:prev);
+    const params=new URLSearchParams({project_id:targetProjectId,revision_id:selectedRevisionId,use_events:"1"});
+    try{
+      const response=await apiFetch(`/api/studio/assets?${params.toString()}`,{cache:"no-store"});
+      const body=await response.json() as {ok?:boolean;events?:StudioAssetUseEventView[]};
+      if(!response.ok||body.ok!==true||!Array.isArray(body.events))throw Error("events_unavailable");
+      setAssetHistory(prev=>prev&&prev.selectedRevisionId===selectedRevisionId
+        ?{...prev,selectedLoading:false,selectedEvents:body.events!,selectedError:null}:prev);
+    }catch{
+      setAssetHistory(prev=>prev&&prev.selectedRevisionId===selectedRevisionId
+        ?{...prev,selectedLoading:false,selectedEvents:null,selectedError:"该修订的实际使用记录读取失败（可能已撤权），不返回私有详情。"}:prev);
+    }
+  },[apiFetch]);
   // G6 Studio→Personal（B3 §11.7.14 / XWK-007）：Reference 默认只登记精确 TypedRef@Revision；Copy 仅用户显式动作
   // 且源权利 retain 显式允许时才形成独立个人副本；失败按真实 reason 呈现，不推断放行、不自动触发。
   const [personalHandoff,setPersonalHandoff]=useState<{
@@ -1271,6 +1362,52 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     // 上传成功后重取私有原件清单：复用既有 effect 依赖（fingerprint 递增触发重读）。
     setSourceRefreshKey(k=>k+1);
   },[]);
+  // WP-G1-05 / STD-R08：原件读取与定位预览。每次点击都重新向服务端请求（逐请求权利与精确修订），
+  // 未绑定或 access_view 未显式允许时不展示任何字节；ReadUnit 不落库（只读草稿）。
+  const loadOriginalPreview=useCallback(async(originalId:string)=>{
+    setOriginalPreview(prev=>({originalId,busy:true,busyBytes:false,
+      data:prev?.originalId===originalId?prev.data:null,error:null,
+      inlineUrl:prev?.originalId===originalId?prev.inlineUrl:null,inlineText:prev?.originalId===originalId?prev.inlineText:null}));
+    try{
+      const response=await apiFetch(`/api/studio/attachments?original_id=${encodeURIComponent(originalId)}&preview=1`,{cache:"no-store"});
+      const body=await response.json() as {ok?:boolean;preview?:StudioOriginalPreviewView};
+      if(!response.ok||body.ok!==true||!body.preview){
+        setOriginalPreview({originalId,busy:false,busyBytes:false,data:null,error:"原件读取与定位预览当前不可用，未返回任何字节。",inlineUrl:null,inlineText:null});return;
+      }
+      setOriginalPreview(prev=>prev&&prev.originalId===originalId
+        ?{...prev,busy:false,data:body.preview!,error:null}
+        :{originalId,busy:false,busyBytes:false,data:body.preview!,error:null,inlineUrl:null,inlineText:null});
+    }catch{
+      setOriginalPreview({originalId,busy:false,busyBytes:false,data:null,error:"原件读取与定位预览当前不可用，未返回任何字节。",inlineUrl:null,inlineText:null});
+    }
+  },[apiFetch]);
+  const loadOriginalPreviewBytes=useCallback(async(originalId:string,contentType:string)=>{
+    setOriginalPreview(prev=>prev&&prev.originalId===originalId?{...prev,busyBytes:true,error:null}:prev);
+    try{
+      const response=await apiFetch(`/api/studio/attachments?original_id=${encodeURIComponent(originalId)}&preview=1&bytes=1`,{cache:"no-store"});
+      if(!response.ok){
+        const body=await response.json().catch(()=>({})) as {reason?:string};
+        setOriginalPreview(prev=>prev&&prev.originalId===originalId
+          ?{...prev,busyBytes:false,error:`原件字节预览未放行（${body.reason??"SOURCE_PREVIEW_NOT_ALLOWED"}）：access_view 未显式允许或该类型不支持内联预览；元数据与定位仍可读，未写 ReadUnit。`}:prev);
+        return;
+      }
+      if(contentType==="text/plain"){
+        const text=await response.text();
+        setOriginalPreview(prev=>prev&&prev.originalId===originalId
+          ?{...prev,busyBytes:false,inlineText:text.slice(0,4000),inlineUrl:null,error:null}:prev);
+        return;
+      }
+      const blob=await response.blob();
+      const inlineUrl=URL.createObjectURL(blob);
+      setOriginalPreview(prev=>{
+        if(!prev||prev.originalId!==originalId){URL.revokeObjectURL(inlineUrl);return prev;}
+        if(prev.inlineUrl)URL.revokeObjectURL(prev.inlineUrl);
+        return {...prev,busyBytes:false,inlineUrl,inlineText:null,error:null};
+      });
+    }catch{
+      setOriginalPreview(prev=>prev&&prev.originalId===originalId?{...prev,busyBytes:false,error:"原件内联预览请求失败，未展示任何字节。"}:prev);
+    }
+  },[apiFetch]);
 
   // WP-G1-05：受控手动上传。复用 POST /api/studio/attachments（开关/大小/类型/Origin/SHA 全在服务端
   // fail-closed）；前端仅勾选 rights_declared 并透传，成功展示真实回执、rights 恒 declared_unverified。
@@ -2343,7 +2480,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         reason?: string;
         query?: { terms?: string[] };
         g5_l5?: { coverage?: string; count?: number; degraded?: boolean; refs?: Array<{ id: string; epistemic: string; source_ref: string }> };
-        project_formal?: { coverage?: string; shared_coverage?: string; count?: number; degraded?: boolean; refs?: Array<{ layer: string; gate: string; objectId: string; revision: string }> };
+        project_formal?: { coverage?: string; shared_coverage?: string; count?: number; degraded?: boolean; truncated?: boolean; refs?: Array<{ layer: string; gate: string; objectId: string; revision: string }> };
         knowledge_route?: { disposition?: string; next_action?: string; may_reuse_l5?: boolean; may_reuse_formal?: boolean };
         gaps?: { gaps?: StructuredGapView[] };
       };
@@ -2358,7 +2495,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setKnowledgeResult({
         queryTerms: json.query?.terms ?? [],
         g5: { coverage: json.g5_l5?.coverage ?? "UNAVAILABLE", count: json.g5_l5?.count ?? 0, degraded: !!json.g5_l5?.degraded, refs: json.g5_l5?.refs ?? [] },
-        formal: { coverage: json.project_formal?.coverage ?? "UNAVAILABLE", sharedCoverage: json.project_formal?.shared_coverage ?? "NOT_VERIFIED", count: json.project_formal?.count ?? 0, degraded: !!json.project_formal?.degraded, refs: json.project_formal?.refs ?? [] },
+        formal: { coverage: json.project_formal?.coverage ?? "UNAVAILABLE", sharedCoverage: json.project_formal?.shared_coverage ?? "NOT_VERIFIED", count: json.project_formal?.count ?? 0, degraded: !!json.project_formal?.degraded, truncated: json.project_formal?.truncated === true, refs: json.project_formal?.refs ?? [] },
         disposition: json.knowledge_route?.disposition ?? "UNKNOWN",
         nextAction: json.knowledge_route?.next_action ?? "",
         mayReuseL5: !!json.knowledge_route?.may_reuse_l5,
@@ -3138,6 +3275,11 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   当前项目 G0—G4 正式知识：{knowledgeResult.formal.count} 条 · 覆盖 {knowledgeResult.formal.coverage}
                   {knowledgeResult.formal.degraded ? " · 降级" : ""} · 共享 L0—L4：{knowledgeResult.formal.sharedCoverage}
                 </p>
+                {knowledgeResult.formal.truncated && (
+                  <p className="studio__receipt-meta" role="note">
+                    正式知识结果已截断：只展示真源返回的前若干条，不代表当前项目全部正式知识；未展示的条目仍以真源为准。
+                  </p>
+                )}
                 {knowledgeResult.formal.refs.length > 0 && (
                   <ul className="studio__receipt-meta">
                     {knowledgeResult.formal.refs.map((ref) => (
@@ -4286,6 +4428,76 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                                     </>
                                   );
                                 })()}
+                                <button type="button" className="studio__link-btn"
+                                  disabled={assetHistory?.assetId===asset.asset_id&&assetHistory.loading}
+                                  onClick={()=>void reloadAssetHistory(projectId,asset.asset_id,asset.revision_id)}>
+                                  {assetHistory?.assetId===asset.asset_id&&assetHistory.loading?"正在读取版本历史…":"版本历史与使用记录"}
+                                </button>
+                                {assetHistory?.assetId===asset.asset_id && (
+                                  <div className="studio__asset-detail">
+                                    {assetHistory.historyError && <p role="alert" className="studio__drawer-note">{assetHistory.historyError}</p>}
+                                    {!assetHistory.historyError && assetHistory.revisions && assetHistory.revisions.length===0 && (
+                                      <p className="studio__drawer-note">真源返回空版本历史（这不等于资产不存在）。</p>
+                                    )}
+                                    {assetHistory.revisions && assetHistory.revisions.length>0 && (
+                                      <>
+                                        <h4>版本历史（旧修订不可变）</h4>
+                                        <ul className="studio__drawer-list">
+                                          {assetHistory.revisions.map(rev=>(
+                                            <li key={rev.revision_id}>
+                                              rev {rev.revision_no ?? "?"} · {rev.revision_id} · {rev.content_state ?? "—"} · {rev.access_state ?? "—"}
+                                              {rev.created_at ? ` · ${rev.created_at}` : ""}
+                                              <button type="button" className="studio__link-btn"
+                                                disabled={assetHistory.selectedLoading&&assetHistory.selectedRevisionId===rev.revision_id}
+                                                onClick={()=>void selectAssetHistoryRevision(projectId,asset.asset_id,rev.revision_id)}>
+                                                查看该修订使用记录
+                                              </button>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                        {assetHistory.selectedRevisionId && (
+                                          <div>
+                                            <p className="studio__drawer-note">
+                                              已选旧修订 {assetHistory.selectedRevisionId}：只展示该修订的实际使用事件，不返回新版来源或私有详情；版本来源引用以「查看引用与九动作决策」的精确 revision 为准。
+                                            </p>
+                                            {assetHistory.selectedError && <p role="alert" className="studio__drawer-note">{assetHistory.selectedError}</p>}
+                                            {assetHistory.selectedLoading && <p role="status" className="studio__drawer-note">正在读取该修订使用记录…</p>}
+                                            {!assetHistory.selectedLoading && !assetHistory.selectedError && assetHistory.selectedEvents && assetHistory.selectedEvents.length===0 && (
+                                              <p className="studio__drawer-note">该修订暂无实际使用事件（空记录不等于可使用许可）。</p>
+                                            )}
+                                            {assetHistory.selectedEvents && assetHistory.selectedEvents.length>0 && (
+                                              <ul className="studio__drawer-list">
+                                                {assetHistory.selectedEvents.map(evt=>(
+                                                  <li key={evt.use_event_id}>
+                                                    {evt.created_at} · {evt.consumer} · {evt.requested_action} · 用途 {evt.purpose}
+                                                    {evt.rights_decision_ref ? ` · 决策 ${evt.rights_decision_ref}` : " · 无决策引用"}
+                                                  </li>
+                                                ))}
+                                              </ul>
+                                            )}
+                                          </div>
+                                        )}
+                                      </>
+                                    )}
+                                    {assetHistory.eventsError && <p role="alert" className="studio__drawer-note">{assetHistory.eventsError}</p>}
+                                    {!assetHistory.eventsError && assetHistory.events && assetHistory.events.length===0 && (
+                                      <p className="studio__drawer-note">当前修订暂无实际使用记录（空记录不等于可使用许可）。</p>
+                                    )}
+                                    {assetHistory.events && assetHistory.events.length>0 && (
+                                      <>
+                                        <h4>当前修订实际使用记录</h4>
+                                        <ul className="studio__drawer-list">
+                                          {assetHistory.events.map(evt=>(
+                                            <li key={evt.use_event_id}>
+                                              {evt.created_at} · {evt.consumer} · {evt.requested_action} · 用途 {evt.purpose}
+                                              {evt.rights_decision_ref ? ` · 决策 ${evt.rights_decision_ref}` : " · 无决策引用"}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </>
+                                    )}
+                                  </div>
+                                )}
                                 {(asset.asset_kind==="reading_note"||asset.asset_kind==="evidence_note"||
                                   asset.asset_kind==="research_collection") && (
                                   <button type="button" className="studio__link-btn"
@@ -4371,6 +4583,120 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                         </ul>
                       )}
                     </div>
+                  )}
+                  {projectId && (
+                    <>
+                      <h3>来源登记、定位与权利回执（WP-G1-05）</h3>
+                      <p className="studio__drawer-note">
+                        只读投影既有来源登记真源：来源身份/版本/定位、九动作有效权利（只有显式 allowed 才可消费）与登记回执。
+                        未绑定（UNBOUND）不得当作可用证据；上传字节成功不等于正式来源登记，也不构成 G0。
+                      </p>
+                      {sourceReadError && <p role="alert" className="studio__drawer-note">{sourceReadError}</p>}
+                      {!sourceReadError && privateSources.length===0 && (
+                        <p className="studio__drawer-note">当前项目暂无可回查的私有原件登记。这不代表其他项目没有原件。</p>
+                      )}
+                      {privateSources.map(item=>(
+                        <div className="studio__material" key={item.original_id}>
+                          <details>
+                            <summary className="studio__material-summary">
+                              <span className="studio__material-badge">{item.registration_state}</span>
+                              <span className="studio__material-snippet">{item.file_name}</span>
+                              <span className="studio__material-source">{item.content_type} · {item.sha256.slice(0,12)}…</span>
+                            </summary>
+                            <div className="studio__material-detail">
+                              {item.registration_state==="BOUND" ? (
+                                <>
+                                  <p className="studio__drawer-note">
+                                    来源身份：{item.source?.title||"（真源未返回标题）"} · {item.source?.provider||"—"} ·
+                                    {item.source?.source_type||"—"}/{item.source?.carrier_type||"—"}
+                                  </p>
+                                  <p className="studio__drawer-note">
+                                    来源版本：{item.source_version_id} · 来源状态 {item.source?.provenance_status||"—"} ·
+                                    内容可得性 {item.source?.content_availability||"—"}
+                                  </p>
+                                  <p className="studio__drawer-note">
+                                    定位：{item.locator&&item.locator.length>0
+                                      ?item.locator.map(f=>`${f.key}=${String(f.value)}`).join(" · ")
+                                      :"真源未记录可读定位（不推断）"}
+                                  </p>
+                                  {item.registration_receipt && (
+                                    <p className="studio__drawer-note">
+                                      登记回执：{item.registration_receipt.schema} · 资产修订 {item.registration_receipt.asset_revision_id} ·
+                                      {item.registration_receipt.byte_size} 字节 · 绑定一致 {String(item.registration_receipt.matches_original)}
+                                    </p>
+                                  )}
+                                  {item.rights && (
+                                    <ul className="studio__drawer-list" aria-label={`来源九动作权利 ${item.original_id}`}>
+                                      {item.rights.actions.map(act=>(
+                                        <li key={act.action}>
+                                          {act.action}：{act.disposition}{act.allowed?"":"（不可消费）"}
+                                          {act.evidence_recorded?" · 有单次决定记录":""}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  )}
+                                  {item.rights && <p className="studio__drawer-note">{item.rights.note}</p>}
+                                </>
+                              ) : (
+                                <p className="studio__drawer-note" role="status">
+                                  尚未完成正式来源登记（UNBOUND）。下一步：{item.next_action ?? "COMPLETE_SOURCE_REGISTRATION_WITH_IDENTITY_VERSION_LOCATOR_AND_RIGHTS"}；
+                                  未绑定不得签发可用证据，不越 G0。
+                                </p>
+                              )}
+                              {item.registration_state==="BOUND" && (
+                                <>
+                                  <button type="button" className="studio__link-btn"
+                                    disabled={originalPreview?.originalId===item.original_id&&originalPreview.busy}
+                                    onClick={()=>void loadOriginalPreview(item.original_id)}>
+                                    {originalPreview?.originalId===item.original_id&&originalPreview.busy
+                                      ?"正在读取定位预览…":"原件读取与定位预览（只读）"}
+                                  </button>
+                                  {originalPreview?.originalId===item.original_id && (
+                                    <div className="studio__asset-detail">
+                                      {originalPreview.error && <p role="alert" className="studio__drawer-note">{originalPreview.error}</p>}
+                                      {originalPreview.data && (
+                                        <>
+                                          <p className="studio__drawer-note">
+                                            读取定位：{originalPreview.data.locator.length>0
+                                              ?originalPreview.data.locator.map(f=>`${f.key}=${String(f.value)}`).join(" · ")
+                                              :"真源未记录可读定位"}
+                                          </p>
+                                          <p className="studio__drawer-note">
+                                            精确修订：{originalPreview.data.registration_receipt?.asset_revision_id ?? "—"} ·
+                                            {originalPreview.data.access_view_allowed?" access_view 显式允许":" access_view 未显式允许（不返回字节）"} ·
+                                            {originalPreview.data.inline_preview_supported?" 支持内联预览":" 该类型不支持内联预览"} ·
+                                            {originalPreview.data.read_unit_written?" ReadUnit 已写":" ReadUnit 未写（只读草稿）"}
+                                          </p>
+                                          {originalPreview.data.bytes_preview_allowed ? (
+                                            <button type="button" className="studio__link-btn"
+                                              disabled={originalPreview.busyBytes}
+                                              onClick={()=>void loadOriginalPreviewBytes(item.original_id,item.content_type)}>
+                                              {originalPreview.busyBytes?"正在读取预览字节…":"查看原件内联预览"}
+                                            </button>
+                                          ) : (
+                                            <p className="studio__drawer-note">
+                                              未提供原件字节预览（{originalPreview.data.bytes_preview_reason ?? "SOURCE_PREVIEW_NOT_ALLOWED"}）；
+                                              元数据与定位仍可读，不落库 ReadUnit。
+                                            </p>
+                                          )}
+                                          {originalPreview.inlineText !== null && (
+                                            <pre className="studio__drawer-note" aria-label="原件文本预览">{originalPreview.inlineText}</pre>
+                                          )}
+                                          {originalPreview.inlineUrl && (
+                                            /* eslint-disable-next-line @next/next/no-img-element */
+                                            <img alt="原件内联预览" src={originalPreview.inlineUrl} style={{maxWidth:"100%"}} />
+                                          )}
+                                        </>
+                                      )}
+                                    </div>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          </details>
+                        </div>
+                      ))}
+                    </>
                   )}
                   {projectId && (
                     <>
