@@ -9,6 +9,8 @@ const m = vi.hoisted(() => ({
   studioObjectBody: vi.fn(),
   studioAssetFailure: vi.fn(),
   saveRevision: vi.fn(),
+  verifyOrigin: vi.fn(),
+  recordSupplement: vi.fn(),
 }));
 
 vi.mock("../../apps/web/lib/session", () => ({ getSession: m.getSession }));
@@ -17,6 +19,10 @@ vi.mock("../../apps/web/lib/studio-assets", () => ({
   studioAssetStore: m.studioAssetStore,
   studioObjectBody: m.studioObjectBody,
   studioAssetFailure: m.studioAssetFailure,
+}));
+vi.mock("../../apps/web/lib/studio-supplement", () => ({
+  verifyOriginTaskForSupplement: m.verifyOrigin,
+  recordSupplementOnOriginTask: m.recordSupplement,
 }));
 
 import { POST as assetsPost } from "../../apps/web/app/api/studio/assets/route";
@@ -27,13 +33,14 @@ import {
 } from "../../packages/data-access/src/rights-actions.mjs";
 
 const taskId = "123e4567-e89b-42d3-a456-426614174002";
+const baseBodyProject = "123e4567-e89b-42d3-a456-426614174001";
 const post = (body: unknown) => new Request("http://localhost/api/studio/assets", {
   method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
 });
 
 beforeEach(() => {
   for (const fn of [m.getSession, m.signDatabaseSessionToken, m.studioAssetStore,
-    m.studioObjectBody, m.studioAssetFailure, m.saveRevision]) fn.mockReset();
+    m.studioObjectBody, m.studioAssetFailure, m.saveRevision, m.verifyOrigin, m.recordSupplement]) fn.mockReset();
   m.getSession.mockResolvedValue({ uid: "owner" });
   m.signDatabaseSessionToken.mockReturnValue("server-signed");
   m.studioAssetStore.mockReturnValue({ saveRevision: m.saveRevision });
@@ -42,26 +49,50 @@ beforeEach(() => {
     new Response(JSON.stringify({ ok: false, reason: error instanceof Error ? error.message : "error" }),
       { status: 400, headers: { "content-type": "application/json" } }));
   m.saveRevision.mockResolvedValue({ asset_id: "asset", revision_id: "rev", revision_no: 1 });
+  m.verifyOrigin.mockResolvedValue({
+    ok: true,
+    task: { task_id: taskId, project_id: baseBodyProject, status: "done",
+      snapshot: { schema: "mohen.studio-task-snapshot.v1", task_id: taskId, project_id: baseBodyProject, status: "done" } },
+  });
+  m.recordSupplement.mockResolvedValue({
+    ok: true,
+    supplement: { supplement_id: "sup-1" },
+    evidence_snapshot: { current_digest: "d".repeat(64), checkpoint_version: 0, decision: null },
+  });
 });
 
 describe("STC-06 Batch-06 WP-G1-07 补证 Task 快照透传", () => {
   const baseBody = {
-    project_id: "123e4567-e89b-42d3-a456-426614174001",
+    project_id: baseBodyProject,
     asset_id: "123e4567-e89b-42d3-a456-426614174003",
     asset_kind: "humanistic_insight",
     idempotency_key: "key-12345",
     payload: { schema: "mohen.studio-insight.v1", text: "观察" },
   };
 
-  it("将 origin_task_id 与 origin_task_snapshot 原样透传给 Repository", async () => {
+  it("origin_task_id 先经服务端核验，落库快照用服务端真值而非客户端声称", async () => {
     const snapshot = { task_id: taskId, checkpoint: "interpretation", note: "补证快照" };
     const res = await assetsPost(post({ ...baseBody, origin_task_id: taskId, origin_task_snapshot: snapshot }));
     expect(res.status).toBe(200);
+    expect(m.verifyOrigin).toHaveBeenCalledWith({
+      originTaskId: taskId, projectId: baseBodyProject, actorUserId: "owner", clientSnapshot: snapshot,
+    });
     expect(m.saveRevision).toHaveBeenCalledTimes(1);
     const input = m.saveRevision.mock.calls[0][0];
     expect(input.originTaskId).toBe(taskId);
-    expect(input.originTaskSnapshot).toEqual(snapshot);
+    expect(input.originTaskSnapshot).toEqual({
+      schema: "mohen.studio-task-snapshot.v1", task_id: taskId, project_id: baseBodyProject, status: "done",
+    });
+    expect(m.recordSupplement).toHaveBeenCalledWith(expect.objectContaining({ taskId, projectId: baseBodyProject }));
     expect(m.signDatabaseSessionToken).toHaveBeenCalledWith({ uid: "owner" });
+  });
+
+  it("来源任务核验不通过时 409 且零写入", async () => {
+    m.verifyOrigin.mockResolvedValueOnce({ ok: false, reason: "origin_task_not_accessible" });
+    const res = await assetsPost(post({ ...baseBody, origin_task_id: taskId, origin_task_snapshot: {} }));
+    expect(res.status).toBe(409);
+    expect(m.saveRevision).not.toHaveBeenCalled();
+    expect(m.recordSupplement).not.toHaveBeenCalled();
   });
 
   it("未提供补证字段时保持 Repository 默认（null / {}），不伪造快照", async () => {

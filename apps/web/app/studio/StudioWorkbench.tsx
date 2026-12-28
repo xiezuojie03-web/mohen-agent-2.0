@@ -550,6 +550,29 @@ function parseJsonField<T>(value: unknown, fallback: T): T {
   return (value ?? fallback) as T;
 }
 
+// WP-G1-07 / STD-R15：补证保存后服务端回写原任务并重评证据快照；前端只如实显示回执。
+type SupplementWriteBackView = {
+  recorded?: boolean; reason?: string; supplement_id?: string;
+  evidence_snapshot?: {
+    current_digest?: string; checkpoint_version?: number;
+    decision?: { receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null;
+  } | null;
+} | null;
+function supplementNoteOf(
+  supplement: SupplementWriteBackView | undefined,
+  applyDecision: (receipt: { receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null) => void,
+): string {
+  if (!supplement) return "未绑定补证任务：仅保存资产修订，未回写原研究任务。";
+  if (supplement.recorded !== true) return `补证回写未完成：${supplement.reason ?? "unknown"}（资产修订已保存，任务未更新）。`;
+  const snapshot = supplement.evidence_snapshot;
+  applyDecision(snapshot?.decision ?? null);
+  const id = supplement.supplement_id ? supplement.supplement_id.slice(0, 8) : "—";
+  if (!snapshot?.decision) return `补证已回写原任务 ${id}…；证据快照已更新（摘要 ${snapshot?.current_digest?.slice(0, 8) ?? "—"}…）。`;
+  return snapshot.decision.current_valid
+    ? `补证已回写原任务 ${id}…；当前 U1 决定仍与证据快照一致（版本 ${snapshot.checkpoint_version ?? "?"}）。`
+    : `补证已回写原任务 ${id}…；证据快照已变化，旧 U1 决定仅保留历史，需按新快照重新确认（版本 ${snapshot.checkpoint_version ?? "?"}）。`;
+}
+
 export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId?: string; demo?: boolean } = {}) {
   // S10（B3 §11.5.5）：DEMO 只走本地 Fixture；forceDemo 保证无会话时绝不回落到真实网络。
   const apiFetch = useCallback(
@@ -1577,7 +1600,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [observationBusy,setObservationBusy]=useState(false);
   const [observationError,setObservationError]=useState<string|null>(null);
   const [observationReceipt,setObservationReceipt]=useState<{
-    asset_id:string;revision_id:string;revision_no?:number;content_hash?:string;
+    asset_id:string;revision_id:string;revision_no?:number;content_hash?:string;supplement?:string;
   }|null>(null);
   const [collectionTitle,setCollectionTitle]=useState("");
   const [collectionSummary,setCollectionSummary]=useState("");
@@ -1586,7 +1609,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [collectionBusy,setCollectionBusy]=useState(false);
   const [collectionError,setCollectionError]=useState<string|null>(null);
   const [collectionReceipt,setCollectionReceipt]=useState<{
-    asset_id:string;revision_id:string;revision_no?:number;content_hash?:string;
+    asset_id:string;revision_id:string;revision_no?:number;content_hash?:string;supplement?:string;
   }|null>(null);
   const boundOriginals=privateSources.filter(
     (item): item is StudioBoundOriginal => item.registration_state==="BOUND" && Boolean(item.source_version_id)
@@ -1609,6 +1632,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       });
       const body=await response.json() as {
         ok?:boolean;reason?:string;asset?:{asset_id?:string;revision_id?:string;revision_no?:number;content_hash?:string};
+        supplement?:SupplementWriteBackView;
       };
       if(!response.ok||body.ok!==true||!body.asset?.asset_id||!body.asset?.revision_id){
         setObservationError(`观察保存未完成：${body.reason??"asset_unavailable"}`);return;
@@ -1619,7 +1643,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setObservationExpectedRevisionId(asset.revision_id);
       setObservationOriginalId(original.original_id);
       setObservationReceipt({asset_id:asset.asset_id,revision_id:asset.revision_id,
-        revision_no:asset.revision_no,content_hash:asset.content_hash});
+        revision_no:asset.revision_no,content_hash:asset.content_hash,
+        supplement:supplementNoteOf(body.supplement,setU1DecisionReceipt)});
       await loadAssetBrowse(targetProjectId,{q:assetQuery,kind:assetKind});
     }catch{
       setObservationError("观察保存未完成，未覆盖既有修订。");
@@ -1648,6 +1673,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       });
       const body=await response.json() as {
         ok?:boolean;reason?:string;asset?:{asset_id?:string;revision_id?:string;revision_no?:number;content_hash?:string};
+        supplement?:SupplementWriteBackView;
       };
       if(!response.ok||body.ok!==true||!body.asset?.asset_id||!body.asset?.revision_id){
         setCollectionError(`成果归档未完成：${body.reason??"asset_unavailable"}`);return;
@@ -1657,7 +1683,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setCollectionAssetId(asset.asset_id);
       setCollectionExpectedRevisionId(asset.revision_id);
       setCollectionReceipt({asset_id:asset.asset_id,revision_id:asset.revision_id,
-        revision_no:asset.revision_no,content_hash:asset.content_hash});
+        revision_no:asset.revision_no,content_hash:asset.content_hash,
+        supplement:supplementNoteOf(body.supplement,setU1DecisionReceipt)});
       await loadAssetBrowse(targetProjectId,{q:assetQuery,kind:assetKind});
     }catch{
       setCollectionError("成果归档未完成，未覆盖既有修订。");
@@ -5087,6 +5114,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                           <li>观察资产：{observationReceipt.asset_id}</li>
                           <li>修订：{observationReceipt.revision_id}（rev {observationReceipt.revision_no ?? "?"}）</li>
                           <li>内容哈希：{observationReceipt.content_hash ?? "—"}</li>
+                          {observationReceipt.supplement && <li>{observationReceipt.supplement}</li>}
                         </ul>
                       )}
                       <h3>主动归档研究成果（WP-G1-07）</h3>
@@ -5116,6 +5144,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                           <li>成果资产：{collectionReceipt.asset_id}</li>
                           <li>修订：{collectionReceipt.revision_id}（rev {collectionReceipt.revision_no ?? "?"}）</li>
                           <li>内容哈希：{collectionReceipt.content_hash ?? "—"}</li>
+                          {collectionReceipt.supplement && <li>{collectionReceipt.supplement}</li>}
                         </ul>
                       )}
                     </>

@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { getSession } from '../../../../lib/session';
 import { signDatabaseSessionToken } from '../../../../lib/auth';
 import { studioAssetStore, studioObjectBody, studioAssetFailure } from '../../../../lib/studio-assets';
+import {
+  recordSupplementOnOriginTask, verifyOriginTaskForSupplement, type VerifiedOriginTask,
+} from '../../../../lib/studio-supplement';
 
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
@@ -73,15 +76,42 @@ export async function POST(request: Request) {
   }
   try {
     if (body.origin_kind!==undefined && body.origin_kind!=='human') throw new Error('STUDIO_ORIGIN_BINDING_REQUIRED');
-    // REV-G1-07-01: 透传补证 Task 身份与快照；Repository 已按 requireId/快照校验
-    // 且 fail-closed（originTaskId 非空需 UUID、快照非空对象、无 Task 时快照须为空）。
-    // Route 不重算、不伪造快照，缺失时保持 Repository 默认（null / {}）。
-    const originTaskId=(body.origin_task_id??null) as string|null;
-    const originTaskSnapshot=(body.origin_task_snapshot??{}) as Record<string,unknown>;
+    // REV-G1-07-01 / STD-R15：补证来源任务由服务端逐请求核验（Task→Project→Owner→ACTIVE
+    // 且快照不得自相矛盾），落库快照一律用服务端真值；保存后回写同一任务并重评证据快照。
+    const rawOriginTaskId=body.origin_task_id??null;
+    let originTaskId=rawOriginTaskId as string|null;
+    let originTaskSnapshot=(body.origin_task_snapshot??{}) as Record<string,unknown>;
+    let verifiedOrigin:VerifiedOriginTask|null=null;
+    if (rawOriginTaskId!==null&&rawOriginTaskId!==undefined) {
+      const verified=await verifyOriginTaskForSupplement({
+        originTaskId:rawOriginTaskId,projectId:body.project_id,actorUserId:session.uid,
+        clientSnapshot:body.origin_task_snapshot,
+      });
+      if (!verified.ok) return privateJson({ok:false,reason:verified.reason},409);
+      verifiedOrigin=verified.task;
+      originTaskId=verified.task.task_id;
+      originTaskSnapshot=verified.task.snapshot;
+    }
     const asset=await studioAssetStore().saveRevision({projectId:body.project_id as string,assetId:body.asset_id as string,
       kind:body.asset_kind as string,expectedRevisionId:body.expected_revision_id as string|null,
       idempotencyKey:body.idempotency_key as string,payload:body.payload,sourceRefs:body.source_refs as unknown[]|undefined,
       dependencyRefs:body.dependency_refs as unknown[]|undefined,originTaskId,originTaskSnapshot},signDatabaseSessionToken(session));
-    return privateJson({ok:true,asset});
+    let supplement:unknown=null;
+    if (verifiedOrigin&&asset&&typeof asset.asset_id==='string'&&typeof asset.revision_id==='string') {
+      const sourceRefs=Array.isArray(body.source_refs)?body.source_refs as Array<{type?:unknown;id?:unknown}>:[];
+      const originalIds=sourceRefs.filter(ref=>ref?.type==='private_original'&&typeof ref.id==='string')
+        .map(ref=>ref.id as string);
+      const recorded=await recordSupplementOnOriginTask({
+        taskId:verifiedOrigin.task_id,projectId:verifiedOrigin.project_id,actorUserId:session.uid,
+        asset:{asset_id:asset.asset_id,revision_id:asset.revision_id,
+          revision_no:typeof asset.revision_no==='number'?asset.revision_no:null,
+          content_hash:typeof asset.content_hash==='string'?asset.content_hash:null},
+        assetKind:String(body.asset_kind??''),originalIds,
+      });
+      supplement=recorded.ok
+        ?{recorded:true,supplement_id:recorded.supplement.supplement_id,evidence_snapshot:recorded.evidence_snapshot}
+        :{recorded:false,reason:recorded.reason};
+    }
+    return privateJson({ok:true,asset,...(verifiedOrigin?{supplement}:{})});
   } catch(error) { return privateFailure(error); }
 }

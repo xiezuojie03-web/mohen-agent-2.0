@@ -224,6 +224,21 @@ function briefRef(studio:unknown):CreatedTask['briefAssetRef'] {
   return {asset_id:v.asset_id,revision_id:v.revision_id,revision_no:v.revision_no};
 }
 
+/** 证据账本键（U1 决定 / 历史 / 补证）：checkpoint 整份重写时不得静默丢失，
+ *  否则旧决定连历史都读不回，也无法区分“快照变化后失效”与“从未有决定”。 */
+const EVIDENCE_LEDGER_KEYS = ["u1Decision", "u1DecisionHistory", "supplements"] as const;
+function evidenceLedgerOf(saved: Record<string, unknown> | undefined | null): Record<string, unknown> {
+  const ledger: Record<string, unknown> = {};
+  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return ledger;
+  for (const key of EVIDENCE_LEDGER_KEYS) if (saved[key] !== undefined) ledger[key] = saved[key];
+  return ledger;
+}
+export function withEvidenceLedger<T extends Record<string, unknown>>(
+  next: T, saved: Record<string, unknown> | undefined | null
+): T {
+  return { ...evidenceLedgerOf(saved), ...next } as T;
+}
+
 async function taskResult(taskId:string,status:string,saved:Record<string,unknown>,replayed=true,sessionToken?:string):Promise<CreatedTask> {
   const {currentTaskCheckpoint}=await import("./studio-task-material-read");
   const checkpoint=await currentTaskCheckpoint(saved,sessionToken);
@@ -245,9 +260,9 @@ async function taskResult(taskId:string,status:string,saved:Record<string,unknow
 
 async function holdResearchPrerequisites(
   taskId:string,prompt:string,topic:TopicKey,budget:BudgetState,error:ResearchPrerequisiteHold,
-  studioContext:Record<string,unknown>={}, gapProjection?:ResearchGapProjection
+  studioContext:Record<string,unknown>={}, gapProjection?:ResearchGapProjection, carried?:Record<string,unknown>
 ):Promise<CreatedTask> {
-  const checkpoint={prompt,topic,holdReason:'research_prerequisites',missingRequirements:error.missingRequirements,
+  const checkpoint={...(carried??{}),prompt,topic,holdReason:'research_prerequisites',missingRequirements:error.missingRequirements,
     partial_result:error.partialResult,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
     holdAt:{toolId:error.settledUnderstanding?'retrieve-local':'llm-understand'},
     settledUnderstanding:error.settledUnderstanding,retry_requires_reconciliation:false,studio:studioContext,
@@ -265,10 +280,10 @@ async function holdResearchPrerequisites(
 async function holdUncertainTool(
   taskId:string,prompt:string,topic:TopicKey,budget:BudgetState,
   error:ToolExecutionUncertainError|ToolReceiptPersistenceError,studioContext:Record<string,unknown>={},
-  gapProjection?:ResearchGapProjection
+  gapProjection?:ResearchGapProjection, carried?:Record<string,unknown>
 ):Promise<CreatedTask> {
   const holdReason=error instanceof ToolReceiptPersistenceError?'receipt_uncertain':'execution_uncertain';
-  const checkpoint={prompt,topic,holdReason,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
+  const checkpoint={...(carried??{}),prompt,topic,holdReason,budgetSpent:budget.spent,reserved:budget.reserved,ceiling:budget.ceiling,
     toolId:error.toolId,invocationId:error.invocationId,retry_requires_reconciliation:true,studio:studioContext,
     ...(gapProjection?{gapProjection}:{})};
   await run("update public.research_tasks set status='hold',checkpoint=:'cp'::jsonb,updated_at=now() where task_id=:'id'",
@@ -1110,7 +1125,7 @@ export async function resumeResearchTask(
       const result = await holdResearchPrerequisites(taskId, prompt, topic, budget, new ResearchPrerequisiteHold(
         valid ? ["FORMAL_READ_RESUME_READY"] : ["PROVIDER_UNDERSTANDING_NOT_VERIFIED"], undefined,
         valid ? recovered : undefined
-      ), studioContext);
+      ), studioContext, undefined, evidenceLedgerOf(saved));
       return { ...result, holdReason: valid ? "understanding_recovered" : result.holdReason };
     }
     const { decision, degraded, researchLeads, knowledgeRoute, qualifiedL5Refs, formalRefs, structuredGaps } = await runResearch(prompt, topic, ledger,
@@ -1125,7 +1140,7 @@ export async function resumeResearchTask(
     const gap=projectGapState(priorGapRaw,{decisionGaps:decisionGapInputs(structuredGaps,decision.gaps,routeGapText,degraded),
       knowledgeRoute,degraded,evidence,qualifiedRead:true,affectedRefs:evidence.map((item)=>item.ref)},
       {at:readBackAt,actor:'research_resume'});
-    const checkpoint = { prompt, topic, degraded, decision, researchLeads, knowledgeRoute, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, studio:studioContext, gapProjection:gap.projection };
+    const checkpoint = withEvidenceLedger({ prompt, topic, degraded, decision, researchLeads, knowledgeRoute, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, studio:studioContext, gapProjection:gap.projection }, saved);
     await run(
       "update public.research_tasks set status = 'done', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
       { id: taskId, cp: JSON.stringify(checkpoint) }
@@ -1143,7 +1158,7 @@ export async function resumeResearchTask(
         degraded:e.partialResult?.degraded===true,affectedRefs:[`task:${taskId}`]},{at:new Date().toISOString(),actor:'research_resume'});
       const result=await holdResearchPrerequisites(taskId,prompt,topic,budget,
         canResumeFormalRead && budget.spent === spent && budget.reserved === 0
-          ? new ResearchPrerequisiteHold(e.missingRequirements,e.partialResult,understanding) : e,studioContext,gap.projection);
+          ? new ResearchPrerequisiteHold(e.missingRequirements,e.partialResult,understanding) : e,studioContext,gap.projection,evidenceLedgerOf(saved));
       await recordGapEvents(taskId,gap.events);
       return result;
     }
@@ -1151,14 +1166,14 @@ export async function resumeResearchTask(
       const holdReason=e instanceof ToolReceiptPersistenceError?'receipt_uncertain':'execution_uncertain';
       const gap=projectGapState(priorGapRaw,{executionHoldReason:holdReason,affectedRefs:[`task:${taskId}`]},
         {at:new Date().toISOString(),actor:'research_resume'});
-      const result=await holdUncertainTool(taskId!, prompt, topic, budget, e,studioContext,gap.projection);
+      const result=await holdUncertainTool(taskId!, prompt, topic, budget, e,studioContext,gap.projection,evidenceLedgerOf(saved));
       await recordGapEvents(taskId,gap.events);
       return result;
     }
     if (e instanceof BudgetHoldError) {
       const gap=projectGapState(priorGapRaw,{executionHoldReason:'budget',affectedRefs:[`task:${taskId}`]},
         {at:new Date().toISOString(),actor:'research_resume'});
-      const checkpoint = { prompt, topic, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, holdReason: "budget", holdAt: e.checkpoint, studio:studioContext, gapProjection:gap.projection };
+      const checkpoint = withEvidenceLedger({ prompt, topic, budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, holdReason: "budget", holdAt: e.checkpoint, studio:studioContext, gapProjection:gap.projection }, saved);
       await run(
         "update public.research_tasks set status = 'hold', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
         { id: taskId, cp: JSON.stringify(checkpoint) }
@@ -1168,8 +1183,8 @@ export async function resumeResearchTask(
       return { taskId, status: "hold", decision: null, degraded: false, holdReason: "budget", researchLeads: [],
         briefAssetRef:briefRef(studioContext), u0Receipt:u0ReceiptOf(studioContext), gapProjection:gap.projection };
     }
-    const checkpoint = {prompt,topic,budgetSpent:budget.spent,reserved:budget.reserved,
-      ceiling:budget.ceiling,holdReason:"research_failed_review_required",resume_claim_ref:next.resume_claim_ref,retry_requires_reconciliation:true,studio:studioContext};
+    const checkpoint = withEvidenceLedger({prompt,topic,budgetSpent:budget.spent,reserved:budget.reserved,
+      ceiling:budget.ceiling,holdReason:"research_failed_review_required",resume_claim_ref:next.resume_claim_ref,retry_requires_reconciliation:true,studio:studioContext}, saved);
     await run("update public.research_tasks set status = 'hold', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
       {id:taskId,cp:JSON.stringify(checkpoint)});
     return {taskId,status:"hold",decision:null,degraded:false,
@@ -1219,10 +1234,10 @@ export async function appendResearchMessage(
       message, topic, { taskId, budget }, {projectId:studioContext.project_id,sessionToken}
     );
     if (degraded) throw new ResearchPrerequisiteHold(['SOURCE_OR_QUALIFICATION_UNAVAILABLE'],{decision,degraded,researchLeads});
-    const checkpoint = {
+    const checkpoint = withEvidenceLedger({
       prompt: message, topic, degraded, decision, researchLeads, knowledgeRoute,
       budgetSpent: budget.spent, reserved: budget.reserved, ceiling: budget.ceiling, studio:studioContext,
-    };
+    }, saved);
     await run(
       "update public.research_tasks set status = 'done', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id' and status = 'running'",
       { id: taskId, cp: JSON.stringify(checkpoint) }
@@ -1233,20 +1248,20 @@ export async function appendResearchMessage(
     return { ok: true };
   } catch (error) {
     if (error instanceof ResearchPrerequisiteHold) {
-      const result=await holdResearchPrerequisites(taskId,message,topic,budget,error,studioContext);
+      const result=await holdResearchPrerequisites(taskId,message,topic,budget,error,studioContext,undefined,evidenceLedgerOf(saved));
       return {ok:false,reason:result.holdReason};
     }
     if (error instanceof ToolExecutionUncertainError ||
         error instanceof ToolReceiptPersistenceError) {
-      const result = await holdUncertainTool(taskId, message, topic, budget, error,studioContext);
+      const result = await holdUncertainTool(taskId, message, topic, budget, error,studioContext,undefined,evidenceLedgerOf(saved));
       return { ok: false, reason: result.holdReason };
     }
     if (error instanceof BudgetHoldError) {
-      const checkpoint = {
+      const checkpoint = withEvidenceLedger({
         prompt: message, topic, budgetSpent: budget.spent,
         reserved: budget.reserved, ceiling: budget.ceiling,
         holdReason: "budget", holdAt: error.checkpoint, studio:studioContext,
-      };
+      }, saved);
       await run(
         "update public.research_tasks set status = 'hold', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
         { id: taskId, cp: JSON.stringify(checkpoint) }
@@ -1258,12 +1273,12 @@ export async function appendResearchMessage(
     }
     // Unknown research failure may also have reached a remote provider.
     // Do not auto-resume or silently treat spent as zero.
-    const checkpoint = {
+    const checkpoint = withEvidenceLedger({
       prompt: message, topic, budgetSpent: budget.spent,
       reserved: budget.reserved, ceiling: budget.ceiling,
       holdReason: "research_failed_review_required",
       retry_requires_reconciliation: true, studio:studioContext,
-    };
+    }, saved);
     await run(
       "update public.research_tasks set status = 'hold', checkpoint = :'cp'::jsonb, updated_at = now() where task_id = :'id'",
       { id: taskId, cp: JSON.stringify(checkpoint) }

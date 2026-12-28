@@ -58,6 +58,16 @@ export function computeEvidenceSnapshotDigest(checkpoint: Record<string, unknown
     ? checkpoint.decision as Record<string, unknown> : null;
   const gaps = checkpoint.gapProjection && typeof checkpoint.gapProjection === "object"
     ? (checkpoint.gapProjection as Record<string, unknown>).gaps ?? null : null;
+  // 补证（同 Root 补料）也是证据快照的一部分：任何新增/换版修订都会改变摘要，
+  // 旧 U1 决定因此只保留历史而不再生效（B3 §11.5.11.3.2）。
+  const supplements = Array.isArray(checkpoint.supplements)
+    ? (checkpoint.supplements as Array<Record<string, unknown>>).map((item) => ({
+        supplement_id: item?.supplement_id ?? null,
+        asset_id: item?.asset_id ?? null,
+        revision_id: item?.revision_id ?? null,
+        content_hash: item?.content_hash ?? null,
+      }))
+    : null;
   const snapshot = {
     task_id: taskId,
     project_id: studio.project_id ?? null,
@@ -73,6 +83,7 @@ export function computeEvidenceSnapshotDigest(checkpoint: Record<string, unknown
     gap_projection: gaps,
     material_read: checkpoint.materialRead ?? null,
     source_selection: checkpoint.sourceAcquisitionSelection ?? null,
+    supplements,
   };
   return createHash("sha256").update(stable(snapshot)).digest("hex");
 }

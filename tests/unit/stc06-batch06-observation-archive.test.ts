@@ -9,6 +9,8 @@ const m = vi.hoisted(() => ({
   studioObjectBody: vi.fn(),
   studioAssetFailure: vi.fn(),
   saveRevision: vi.fn(),
+  verifyOrigin: vi.fn(),
+  recordSupplement: vi.fn(),
 }));
 vi.mock("../../apps/web/lib/session", () => ({ getSession: m.getSession }));
 vi.mock("../../apps/web/lib/auth", () => ({ signDatabaseSessionToken: m.signDatabaseSessionToken }));
@@ -16,6 +18,10 @@ vi.mock("../../apps/web/lib/studio-assets", () => ({
   studioAssetStore: m.studioAssetStore,
   studioObjectBody: m.studioObjectBody,
   studioAssetFailure: m.studioAssetFailure,
+}));
+vi.mock("../../apps/web/lib/studio-supplement", () => ({
+  verifyOriginTaskForSupplement: m.verifyOrigin,
+  recordSupplementOnOriginTask: m.recordSupplement,
 }));
 
 import { POST as assetsPost } from "../../apps/web/app/api/studio/assets/route";
@@ -36,15 +42,29 @@ const bound = { original_id: originalId, sha256, content_type: "text/plain", reg
 
 beforeEach(() => {
   for (const fn of [m.getSession, m.signDatabaseSessionToken, m.studioAssetStore,
-    m.studioObjectBody, m.studioAssetFailure, m.saveRevision]) fn.mockReset();
-  m.getSession.mockResolvedValue({ uid: "owner" });
+    m.studioObjectBody, m.studioAssetFailure, m.saveRevision, m.verifyOrigin, m.recordSupplement]) fn.mockReset();
+  m.getSession.mockResolvedValue({ uid: "123e4567-e89b-42d3-a456-426614174099" });
   m.signDatabaseSessionToken.mockReturnValue("server-signed");
   m.studioAssetStore.mockReturnValue({ saveRevision: m.saveRevision });
   m.studioObjectBody.mockImplementation(async (req: Request) => ({ ...(await req.json()) }));
   m.studioAssetFailure.mockImplementation((err: unknown) =>
     new Response(JSON.stringify({ ok: false, reason: err instanceof Error ? err.message : "unknown" }),
       { status: 409, headers: { "cache-control": "no-store" } }));
-  m.saveRevision.mockResolvedValue({ asset_id: assetId, revision_id: "rev-1", revision_no: 1, content_hash: sha256 });
+  m.saveRevision.mockResolvedValue({ asset_id: assetId, revision_id: "123e4567-e89b-42d3-a456-426614174006",
+    revision_no: 2, content_hash: sha256 });
+  m.verifyOrigin.mockResolvedValue({
+    ok: true,
+    task: { task_id: taskId, project_id: projectId, status: "done",
+      snapshot: { schema: "mohen.studio-task-snapshot.v1", task_id: taskId, project_id: projectId, status: "done" } },
+  });
+  m.recordSupplement.mockResolvedValue({
+    ok: true,
+    supplement: { supplement_id: "sup-0000-0000-0000-000000000001" },
+    evidence_snapshot: {
+      current_digest: "d".repeat(64), checkpoint_version: 1,
+      decision: { receipt_id: "r-1", decision: "Continue", checkpoint_version: 1, current_valid: false },
+    },
+  });
 });
 
 describe("Batch-06 观察编辑与成果归档写入契约", () => {
@@ -109,7 +129,7 @@ describe("Batch-06 观察编辑与成果归档写入契约", () => {
     expect(projectRightsDecisions(null)).toEqual([]);
   });
 
-  it("POST /api/studio/assets 将观察写入请求原样透传给 Repository 且 no-store", async () => {
+  it("POST /api/studio/assets 先服务端核验来源任务，再以服务端快照落库并回写补证与证据快照重评", async () => {
     const req = buildObservationWriteRequest({
       projectId, assetId, kind: "reading_note", expectedRevisionId: null,
       idempotencyKey: "obs:route", title: "阅读笔记", body: "逐段摘录。",
@@ -120,12 +140,58 @@ describe("Batch-06 观察编辑与成果归档写入契约", () => {
     }));
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(m.verifyOrigin).toHaveBeenCalledWith(expect.objectContaining({
+      originTaskId: taskId, projectId, actorUserId: "123e4567-e89b-42d3-a456-426614174099",
+    }));
     expect(m.saveRevision).toHaveBeenCalledWith(
       expect.objectContaining({
         projectId, assetId, kind: "reading_note", originTaskId: taskId,
         sourceRefs: req.source_refs, dependencyRefs: req.dependency_refs,
+        originTaskSnapshot: { schema: "mohen.studio-task-snapshot.v1", task_id: taskId, project_id: projectId, status: "done" },
       }),
       "server-signed",
     );
+    expect(m.recordSupplement).toHaveBeenCalledWith(expect.objectContaining({
+      taskId, projectId, assetKind: "reading_note",
+      asset: { asset_id: assetId, revision_id: "123e4567-e89b-42d3-a456-426614174006", revision_no: 2, content_hash: sha256 },
+      originalIds: [originalId],
+    }));
+    const body = await res.json() as { supplement?: { recorded?: boolean; evidence_snapshot?: { decision?: { current_valid?: boolean } } } };
+    expect(body.supplement?.recorded).toBe(true);
+    expect(body.supplement?.evidence_snapshot?.decision?.current_valid).toBe(false);
+  });
+
+  it("来源任务异主/跨项目/不可写时拒绝补证：409 且零资产写入、零回写", async () => {
+    for (const reason of ["origin_task_not_accessible", "origin_task_project_mismatch",
+      "origin_task_not_settled", "origin_task_snapshot_mismatch"] as const) {
+      m.verifyOrigin.mockResolvedValueOnce({ ok: false, reason });
+      const req = buildObservationWriteRequest({
+        projectId, assetId, kind: "reading_note", expectedRevisionId: null,
+        idempotencyKey: `obs:deny:${reason}`, title: "阅读笔记", body: "不得写入。",
+        original: bound, originTask: { taskId, status: "done" },
+      });
+      const res = await assetsPost(new Request("http://localhost/api/studio/assets", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(req),
+      }));
+      expect(res.status).toBe(409);
+      expect((await res.json() as { reason?: string }).reason).toBe(reason);
+    }
+    expect(m.saveRevision).not.toHaveBeenCalled();
+    expect(m.recordSupplement).not.toHaveBeenCalled();
+  });
+
+  it("回写冲突时不静默：资产已保存但如实报告 supplement.recorded=false", async () => {
+    m.recordSupplement.mockResolvedValueOnce({ ok: false, reason: "checkpoint_conflict" });
+    const req = buildObservationWriteRequest({
+      projectId, assetId, kind: "reading_note", expectedRevisionId: null,
+      idempotencyKey: "obs:conflict", title: "阅读笔记", body: "并发冲突。",
+      original: bound, originTask: { taskId, status: "done" },
+    });
+    const res = await assetsPost(new Request("http://localhost/api/studio/assets", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(req),
+    }));
+    expect(res.status).toBe(200);
+    expect((await res.json() as { supplement?: { recorded?: boolean; reason?: string } }).supplement)
+      .toEqual({ recorded: false, reason: "checkpoint_conflict" });
   });
 });
