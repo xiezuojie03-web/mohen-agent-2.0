@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { readStudioResearchProject } from "./studio-research-read";
 import { readJsonColumn } from "./db-json";
+import { currentTaskCheckpoint } from "./studio-task-material-read";
 import { canonicalActorId, ownedResearchTaskPredicate, verifyStudioWorkActor } from "./studio-object-authorization";
 import { queryRows, queryValue, run } from "@mohen/data-access";
 import {
@@ -264,7 +265,8 @@ export async function selectDirectorPlan(
   planId: string,
   which: "A" | "B",
   auth?: unknown,
-  actorUserId?: string
+  actorUserId?: string,
+  sessionToken?: string
 ): Promise<SelectDirectorPlanOutcome | null> {
   const row = await getDirectorPlan(planId);
   if (!row) return null;
@@ -282,8 +284,11 @@ export async function selectDirectorPlan(
     { id: taskId, owner: actor }
   );
   if (taskRows.length !== 1) return { ok: false, reason: "u2_task_binding_missing" };
-  const checkpoint = readCheckpointObject(taskRows[0].checkpoint);
-  if (!checkpoint) return { ok: false, reason: "u2_task_binding_missing" };
+  const rawCheckpoint = readCheckpointObject(taskRows[0].checkpoint);
+  if (!rawCheckpoint) return { ok: false, reason: "u2_task_binding_missing" };
+  // 证据快照摘要按“当前核验后”的检查点计算（与 getTaskStatus / evidence-accept / U2 路由同源）。
+  // 原始存档不含动态 materialRead 与重验材料，直接对它计算会与路由已记录的决定摘要不一致。
+  const checkpoint = await currentTaskCheckpoint(rawCheckpoint, sessionToken);
 
   const direction = readInsightDirectionProjection(checkpoint, taskId);
   if (!direction.can_adopt_direction || !direction.decision) {
@@ -348,7 +353,8 @@ export async function selectDirectorPlan(
         and ${ownedResearchTaskPredicate()}`,
     { id: taskId, owner: actor }
   );
-  const afterCheckpoint = afterRows.length === 1 ? readCheckpointObject(afterRows[0].checkpoint) : null;
+  const afterRaw = afterRows.length === 1 ? readCheckpointObject(afterRows[0].checkpoint) : null;
+  const afterCheckpoint = afterRaw ? await currentTaskCheckpoint(afterRaw, sessionToken) : null;
   const current = afterCheckpoint
     ? readU2PlanProjection(afterCheckpoint, taskId, { plan_id: planId, selected: which, beats: generatedBeats }).decision
     : null;

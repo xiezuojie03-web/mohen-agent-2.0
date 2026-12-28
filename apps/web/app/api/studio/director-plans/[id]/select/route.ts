@@ -28,8 +28,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
   let auth: unknown;
   const session = await getSession();
+  // H3 Provider 调用最坏 30s，回执在此之后用该令牌写入；默认 30s 令牌会过期，
+  // 按既有 300s 生产运行跨度先例显式放宽。同一令牌也用于 U2 证据快照的当前核验。
+  const sessionToken = session ? signDatabaseSessionToken(session, 300_000) : undefined;
   if (typeof delegationId === "string" && delegationId) {
-    if (!session) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
+    if (!session || !sessionToken) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
     const row = await getDirectorPlan(id);
     if (!row || typeof row.project_id !== "string")
       return NextResponse.json({ok:false,state:"HOLD",reason:"director_plan_project_binding_missing"},
@@ -37,9 +40,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     const sids = typeof row.source_ids === "string" ? JSON.parse(row.source_ids) : row.source_ids;
     const sourceIds = Array.isArray(sids) ? sids.filter((s: unknown) => typeof s === "string") : [];
     const outcome = await grantForStudioLlm({
-      // H3 Provider 调用最坏 30s，回执在此之后用该令牌写入；默认 30s 令牌会过期，
-      // 按既有 300s 生产运行跨度先例显式放宽。
-      delegationId, projectId: row.project_id, sessionToken: signDatabaseSessionToken(session, 300_000),
+      delegationId, projectId: row.project_id, sessionToken,
       actions: ["llm_director_h3"], sourceIds, maxCalls: 1,
     });
     if (!("grant" in outcome))
@@ -47,7 +48,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         { status: 409, headers: { "Cache-Control": "no-store" } });
     auth = outcome.grant;
   }
-  const result = await selectDirectorPlan(id, which, auth, session?.uid ?? undefined);
+  const result = await selectDirectorPlan(id, which, auth, session?.uid ?? undefined, sessionToken);
   if (!result) {
     return NextResponse.json({ ok: false, reason: "plan_not_found_or_llm" });
   }

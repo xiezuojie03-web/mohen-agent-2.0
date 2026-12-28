@@ -3,6 +3,9 @@ const db = vi.hoisted(() => ({ queryRows: vi.fn(), queryValue: vi.fn(), run: vi.
 const llm = vi.hoisted(() => ({ generateDirectorPlans: vi.fn(), generateBeats: vi.fn(), generateWorkPanels: vi.fn() }));
 vi.mock("../../packages/data-access/src/index.mjs", () => db);
 vi.mock("../../apps/web/lib/studio-creation", () => llm);
+vi.mock("../../apps/web/lib/studio-task-material-read", () => ({
+  currentTaskCheckpoint: vi.fn(async (cp: Record<string, unknown>) => cp),
+}));
 import { selectDirectorPlan, getWorkPanels, commitWorkRevision, reviseBeat, reorderBeats } from "../../apps/web/lib/studio-director";
 import { computeEvidenceSnapshotDigest } from "../../apps/web/lib/studio-evidence-accept";
 import { checkPublishEligibility } from "../../apps/web/lib/publication";

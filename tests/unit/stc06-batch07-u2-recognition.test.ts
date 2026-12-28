@@ -14,6 +14,7 @@ const m = vi.hoisted(() => ({
   signDatabaseSessionToken: vi.fn(),
   getTaskStatus: vi.fn(),
   readStudioRecognition: vi.fn(),
+  currentTaskCheckpoint: vi.fn(),
 }));
 
 vi.mock("../../packages/data-access/src/index.mjs", () => ({
@@ -43,6 +44,9 @@ vi.mock("../../apps/web/lib/studio-recognition", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../apps/web/lib/studio-recognition")>();
   return { ...actual, readStudioRecognition: m.readStudioRecognition };
 });
+vi.mock("../../apps/web/lib/studio-task-material-read", () => ({
+  currentTaskCheckpoint: (cp: unknown, token?: unknown) => m.currentTaskCheckpoint(cp, token),
+}));
 
 import {
   computeEvidenceSnapshotDigest,
@@ -178,6 +182,7 @@ beforeEach(() => {
   m.guardRoute.mockResolvedValue(null);
   m.signDatabaseSessionToken.mockReturnValue("signed-token");
   m.getSession.mockResolvedValue({ uid: OWNER, r: ["owner"] });
+  m.currentTaskCheckpoint.mockImplementation(async (cp: Record<string, unknown>) => cp);
   resetDb();
 });
 
@@ -433,6 +438,37 @@ describe("02-02：selectDirectorPlan 先持久化两决定再生成节拍、失�
     expect(result).toEqual(expect.objectContaining({ ok: false, reason: "u2_adoption_superseded" }));
     expect(planRow.selected).toBeNull();
     expect(planRow.beats).toBeNull();
+  });
+
+  it("原始检查点缺少动态 materialRead：先按当前核验重算摘要再判断方向，会话令牌透传", async () => {
+    await adoptDirection();
+    const verifiedDigest = digestNow();
+    const rawStored = { ...checkpoint };
+    delete rawStored.materialRead;
+    checkpoint = rawStored;
+    planRow = makePlanRow();
+    // 生产路径：路由传入签发的数据库会话令牌，currentTaskCheckpoint 重验后补回 materialRead。
+    m.currentTaskCheckpoint.mockImplementation(async (cp: Record<string, unknown>) => ({
+      ...cp, materialRead: { state: "CURRENT" },
+    }));
+    const result = await selectDirectorPlan(PLAN, "A", undefined, OWNER, "db-session-token");
+    expect(m.currentTaskCheckpoint).toHaveBeenCalledWith(rawStored, "db-session-token");
+    expect(result?.ok).toBe(true);
+    if (!result || result.ok !== true) return;
+    expect(result.u2.adoption_receipt.evidence_snapshot_digest).toBe(verifiedDigest);
+    expect(result.u2.direction_receipt_id).toBe(readInsightDirectionProjection(checkpoint, TASK).decision?.receipt_id);
+  });
+
+  it("当前核验判材料 HOLD（摘要改变）→ 旧方向不再可采纳，零生成", async () => {
+    await adoptDirection();
+    planRow = makePlanRow();
+    m.currentTaskCheckpoint.mockImplementation(async (cp: Record<string, unknown>) => ({
+      ...cp, decision: null, materialRead: { state: "HOLD", reason: "MATERIAL_REVOKED_OR_CHANGED" },
+    }));
+    const result = await selectDirectorPlan(PLAN, "A", undefined, OWNER, "db-session-token");
+    expect(result).toEqual({ ok: false, reason: "u2_direction_required" });
+    expect(m.generateBeats).not.toHaveBeenCalled();
+    expect(planRow.selected).toBeNull();
   });
 
   it("源码契约：采纳回执写入先于 generateBeats（H3）", async () => {
