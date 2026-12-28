@@ -1,0 +1,373 @@
+{
+  "schema": "mohen.stc06-batch07-02-02-recognition-u2-prod-verify.v1",
+  "at": "2026-12-28T14:20:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-07",
+  "requirement": "SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §02-02｜I认识投影及U2两项独立决定（P0/E；对应卡 07 `02-02 V01、02-07`）。准出条件：同一U1快照，真实I投影回原件，缺证UNKNOWN、异主拒绝；两真实决定均有回执；故意令下游失败、刷新仍读两决定，未确认/拒绝/退研究无生成，换快照重确认；交轨迹+回读+失败回归。",
+  "verbatim_anchor": "I09认识方向与导演选择分别记录精确snapshot/plan/option/digest/key/actor，先持久化再生成Beat。权限或Provider不足保持H/downstream失败，不吞选择。",
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "commit": "e942ca7067fdec978c7faf4cf0c76f2998be1291",
+  "local_commit_before_rewrite": "c9365616",
+  "deployment": "dpl_AQw25a2a5vtkQ7cRs3FwZkfNbEC9",
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404，无法做部署源包/部署树逐文件校验；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha 与 GitHub main HEAD e942ca7067fdec978c7faf4cf0c76f2998be1291 一致，别名 mohen-agent-2-0.vercel.app 指向该部署。",
+  "deployment_chain": [
+    {
+      "commit": "1be4157d (1be4157db8dcf496752062beb6035cb0b8c13dda)",
+      "deployment": "dpl_DhEHZfuczptFguekZGsbJnspuGMd",
+      "readyState": "READY",
+      "content": "02-02 功能主体：insight-direction 路由、U2 独立回执与先持久化、recognition 只读投影、StudioWorkbench U2/认识投影区块"
+    },
+    {
+      "commit": "e942ca7067fdec978c7faf4cf0c76f2998be1291",
+      "deployment": "dpl_AQw25a2a5vtkQ7cRs3FwZkfNbEC9",
+      "readyState": "READY",
+      "content": "缺陷修复：selectDirectorPlan 方向判定改用与 status/evidence-accept/U2 路由同源的当前核验后检查点，并回传已签名会话令牌"
+    }
+  ],
+  "network_path": "工作区 shell 对 api.vercel.com/*.vercel.app 直连不稳定/失败；生产 HTTP 由 IDE 内置浏览器 CDP 真实 QA 会话执行（先 /api/auth/me?bypass 取 bypass cookie，再 Runtime.evaluate fetch credentials include）；GitHub main 经 REST API 精确重建并校验 tree/commit SHA；Vercel 生产部署经 REST API forceNew=1 触发（curl 直连）。",
+  "qa_account": {
+    "email": "stc06.qa@mohen.test",
+    "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d"
+  },
+  "peer_account": {
+    "email": "stc06.peer@mohen.test",
+    "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a"
+  },
+  "inherited_evidence": [
+    "tasks/results/MAB/STC06_BATCH06_R15_SUPPLEMENT_PROD_VERIFY_20261228.json（任务 5607b54f… 的 U1 证据接受 v5 回执 f163376d… 与摘要 0af977d2…）",
+    "tasks/results/MAB/STC06_BATCH07_U2_D03_D04_PROD_VERIFY_20261223.json（Batch-07 原整卡：D03/G3 09957c05…、D04/G4 252fa662…、U2 选案 A/H3 四章节拍、Claim 读取权未扩大）",
+    "tasks/results/MAB/STC06_BATCH07_A18_PROD_VERIFY_20261227.json（Batch-07 A18 25/25 只读回执、commit 8521902f…；其中 STD-I01—I10 认识工作面读取与 U2 独立回执「未在本卡实现」的观察即本轮 02-02 所补差额）",
+    "tasks/results/MAB/STC06_BATCH06_A18_DEPLOY_SOURCE_VERIFY_20261227.json、STC06_BATCH07_A18_DEPLOY_SOURCE_VERIFY_20261227.json 等已登记部署源证据按原范围继承，不因本轮 Git 部署 404 而回退"
+  ],
+  "scope_of_this_run": "仅覆盖 02-02「认识投影 I01—I10 只读工作面 + U2 认识方向与导演方案采纳两项独立决定」的新增/修复范围，以及卡 07 的退出条件实测（同一 U1 快照、真实 I 投影回原件、缺证 UNKNOWN、异主拒绝、两真实决定回执、故意令下游失败后刷新仍读回两决定、未确认/拒绝/退研究零生成、换快照重确认）。卡 07 其余项（STD-C01—C04 等）继承原回执，不因本轮重做或回退。",
+  "defects_found_and_fixed": [
+    {
+      "symptom": "生产上先通过 POST /api/studio/research-tasks/{id}/insight-direction 持久化 Accept 方向回执 447f4c8e…（版本 2）后，POST /api/studio/director-plans/5d9fd807…/select {which:\"A\"} 返回 409 u2_direction_required，即使方向与快照本应一致。",
+      "root_cause": "selectDirectorPlan 用原始数据库 checkpoint（不含动态 materialRead 核验投影）计算 computeEvidenceSnapshotDigest，而 insight-direction 路由、getTaskStatus 与 evidence-accept 均以 currentTaskCheckpoint 核验后的检查点计算，两侧摘要不一致，导致已持久化的 Accept 方向被判为不当前有效。",
+      "fix": "apps/web/lib/studio-director.ts 的 selectDirectorPlan 改为先 await currentTaskCheckpoint(rawCheckpoint, sessionToken)，再计算 readInsightDirectionProjection/摘要；H3 后回读同样以 currentTaskCheckpoint 计算 readU2PlanProjection；apps/web/app/api/studio/director-plans/[id]/select/route.ts 生成并透传已签名会话令牌给 selectDirectorPlan（授权分支与核验分支同源）。",
+      "commit": "c9365616（本地）→ e942ca7067fdec978c7faf4cf0c76f2998be1291（推送重建）；部署 dpl_AQw25a2a5vtkQ7cRs3FwZkfNbEC9",
+      "regression_tests": [
+        "tests/unit/stc06-batch07-u2-recognition.test.ts 新增 2 项：①「原始检查点缺少动态 materialRead：先按当前核验重算摘要再判断方向，会话令牌透传」（断言 currentTaskCheckpoint 收到 rawStored 与 db-session-token，select ok、回执 evidence_snapshot_digest 等于核验摘要）；②「当前核验判材料 HOLD（摘要改变）→ 旧方向不再可采纳，零生成」（断言 {ok:false, reason:\"u2_direction_required\"}、generateBeats 未调用、planRow.selected 仍为 null）",
+        "tests/unit/studio-jsonb.test.ts 与 tests/unit/stc06-batch07-a18-contract.test.ts 同步 currentTaskCheckpoint mock 与契约断言"
+      ]
+    }
+  ],
+  "observed_provider_flakiness_not_code_defect": {
+    "note": "POST /api/studio/director-plans 首次多次返回 409 llm_dispatch_failed；DB studio.execution_receipts 显示失败尝试 error_code=PROVIDER_CONTENT_TRUNCATED、acceptance_state=HOLD、cost=null（DeepSeek 推理模型在 H2 输出触达 4096 token 上限）；重试后成功。非仓内代码缺陷，按真实 Provider 行为如实记录。",
+    "delegation_retry_evidence": "同一 delegation 后续 attempt 6（H1/H2 重试）与 attempt 7（H3 选案 A）成功"
+  },
+  "positive_production_verification": {
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23",
+    "bound_original": {
+      "original_id": "84f942a5-202c-49db-ac0b-b56678eef0ed",
+      "asset_revision_id": "6459da6e-a314-4a34-8fc2-65b4d5546ab4",
+      "file_name": "shl-dmz-b6f030537b16.json.txt",
+      "byte_size": 1015,
+      "sha256": "b6f030537b…",
+      "read_unit_id": "b06d2a53-b459-3be7-c399-dcb8bcac03f5",
+      "evidence_link_id": "673886e8-7607-c002-8b69-538f8f7cce1f",
+      "source_version_id": "e322afad…",
+      "raw_item_id": "8308e624…",
+      "rights_state": "DECLARED_UNVERIFIED"
+    },
+    "baseline_before": {
+      "u1_decision": "Accept v5 receipt f163376d-2a33-4ea9-b042-b7573d578577，digest 0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef，materialRead CURRENT",
+      "insight_direction": "无（version 0，decision null）",
+      "u2_plan_decision": "无",
+      "plans_on_task": "0（d0210ac4…、2ff83246… 属任务 0b287f41…，非本任务）",
+      "db_counts": {
+        "research_events": 622,
+        "study_asset_receipts": 801,
+        "director_plans": 25,
+        "studio_delegations": 33,
+        "studio_asset_revisions": 178,
+        "studio_asset_heads": 174,
+        "studio_private_originals": 101
+      }
+    },
+    "dispatch_authorization": {
+      "request": "POST /api/studio/dispatch-authorizations {project_id, idempotency_key(UUID), actions[h1,h2,h3], budget_usd:1, ttl_minutes:120, task_id}",
+      "status": 200,
+      "delegation_id": "8ce6e851-efaf-4580-92c3-b464e5bc228a",
+      "source_ids_count": 3,
+      "rights_recorded": "3 个来源标题已登记",
+      "note": "真 Provider 调用授权来源，H1/H2/H3 均在授权内"
+    },
+    "plan_creation_h1_h2": {
+      "request": "POST /api/studio/director-plans {brief, project_id, delegation_id}",
+      "status": 200,
+      "plan_id": "5d9fd807-a37b-4739-9eb0-a585d2d698e0",
+      "delegation_id": "8ce6e851-efaf-4580-92c3-b464e5bc228a",
+      "root_task_ref": "studio-research:5607b54f-0efc-4619-8519-42cfa8ba9a23",
+      "research_snapshot_hash": "f85ded87a7ec4db8ddc579e2f9128bbfdfbf32ea0d356178d6c0562111014f9b",
+      "facts_count": 4,
+      "finding_code": "M4",
+      "limitations_count": 4,
+      "scheme_A": "先讲清“金泽”这个名字从何而来——湖荡泽地、肥沃物产与“穑人获泽如金”之说，再看委托要的万安桥、普济桥与水网，落在一句诚实的“材料尚未回答”。",
+      "scheme_B": "先说清楚：委托点名要万安桥、普济桥与水网，但可核验材料里没有它们；然后说明现有材料真正能讲的是金泽的泽地物产与地名由来。",
+      "structural_decisions": "A/B 各含 D1—D7 七项结构化 directorDecisions（均 applicable=true，字段齐全），由既有 parseDirectorCandidates 规范化"
+    },
+    "insight_direction_before_decision": {
+      "request": "GET /api/studio/research-tasks/5607b54f…/insight-direction",
+      "status": 200,
+      "cache_control": "private, no-store",
+      "checkpoint_version": 0,
+      "decision": null,
+      "u1_accept_valid": true,
+      "can_adopt_direction": false,
+      "current_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef",
+      "status_route_projection": "GET /api/studio/research-tasks/5607b54f…/status 的 u2_insight_direction 为 {version:0, can_adopt:false, decision:null, u1_accept_valid:true}"
+    },
+    "recognition_before_decisions": {
+      "request": "GET /api/studio/research-tasks/5607b54f…/recognition?plan_id=5d9fd807-a37b-4739-9eb0-a585d2d698e0",
+      "status": 200,
+      "cache_control": "private, no-store",
+      "schema": "mohen.studio-recognition.v1",
+      "scope": {
+        "recognition_digest": "64d40f10…",
+        "evidence_snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef",
+        "research_snapshot_hash": "f85ded87a7ec4db8ddc579e2f9128bbfdfbf32ea0d356178d6c0562111014f9b"
+      },
+      "decisions": {
+        "u1": {"decision": "Accept", "receipt_id": "f163376d-2a33-4ea9-b042-b7573d578577", "current_valid": true},
+        "u2_direction": null,
+        "u2_plan_adoption": null
+      },
+      "overview_counts": {
+        "originals": 1,
+        "read_units": 1,
+        "evidence_links": 1,
+        "assets": 7,
+        "by_kind": {"research_collection": 1, "evidence_note": 1, "research_brief": 4, "source_anchor": 1}
+      },
+      "fact_and_interpretation": {
+        "categories_count": 4,
+        "note": "分类为固定三类（原件材料与观察 / 假设与候选 / 编辑判断与解释 / 其他工作资产），真实类别未提供的以空数组 + UNKNOWN 说明呈现，不冒充「不存在」"
+      },
+      "evidence_lookup_returns_to_original": {
+        "is_array": true,
+        "items": 7,
+        "research_collection": "PARTIAL：originals[84f942a5… shl-dmz-b6f030537b16.json.txt 1015 字节 sha256 b6f030537b… revision 6459da6e… rights DECLARED_UNVERIFIED] + read_units[b06d2a53… read_run c6733230-8c35-dffd-0786-5c2a64c46e98 source_version e322afad… raw_item 8308e624… locator utf8_byte_range/v1 0—1015] + evidence[673886e8… link 7936c2cd… qualification UNASSESSED literal_reading「在县境西南部，沪青平公路东侧。…」]",
+        "evidence_note": "PARTIAL（同上原件/阅读单元/证据链接）",
+        "source_anchor": "RESOLVED（同原件 + 同阅读单元 + 同证据链接，unresolved=[]）",
+        "research_brief_x4": "UNRESOLVED_NOT_EVIDENCE（非证据类资产，明确标注，不计入证据）",
+        "unresolved_reason": "source_version: REF_TYPE_NOT_RESOLVED_IN_RECOGNITION_PROJECTION（按设计诚实报未解析，不伪造引用）"
+      },
+      "missing_evidence_is_unknown": {
+        "relations": "items=[]，unknowns 明示「当前项目尚无关系假设候选资产：关系与变化判断为 UNKNOWN（不是“不存在关系”）。」",
+        "changes": "空 + UNKNOWN",
+        "spacetime": "items=[] + UNKNOWN",
+        "interpretations": "items=[] + UNKNOWN，note 说明「人文洞察候选与 H1/H2 导演 A/B 方案是不同对象」",
+        "motifs_before_plan": "全 UNKNOWN",
+        "present_connections": "items=[] + UNKNOWN",
+        "open_questions": {"system_hold": "全 null/[]", "material_read": "CURRENT", "gaps": []}
+      },
+      "not_connected": "两条边界说明：未扩大 world.claim_revisions 读取权；本投影不写库、不调 Provider、不改 D00/U1/U2/导演方案"
+    },
+    "real_u2_decisions": {
+      "u2_decisions_table": [
+        {"seq": 1, "route": "POST insight-direction", "decision": "Reject", "u2_outcome": "U2_RETURNED", "receipt_id": "4918ed45-64e0-434d-ae4a-a384369798bb", "checkpoint_version": 1, "snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef", "idempotency_key": "b5a081dd-89ee-4eca-84e9-f96923338cbb", "reason": "Batch-07: 退回研究补证（真实 U2 决定）", "decided_at": "2026-12-28T13:44:47.593Z", "actor": "QA 2029d87a-…"},
+        {"seq": 2, "route": "POST insight-direction", "decision": "Accept", "u2_outcome": "U2_DIRECTION_ADOPTED", "receipt_id": "447f4c8e-0ac9-4ccb-bcbe-d4e123675b1d", "checkpoint_version": 2, "snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef", "idempotency_key": "2f1be466-829a-4ef1-a26f-5c280707c641", "reason": "Batch-07: 采纳认识方向（真实 U2 决定）", "decided_at": "2026-12-28T13:45:23.828Z", "actor": "QA 2029d87a-…"},
+        {"seq": 3, "route": "POST director-plans/5d9fd807…/select {which:\"A\"}", "decision": "ADOPT_PLAN", "receipt_id": "e0967605-9b49-4dfb-8cc6-821d640dc4e6", "option": "A", "previous_option": null, "plan_digest": "cd7f722ebabf4aee14ea9c632f192d607d33705a0510fede676c012dc958ff7e", "evidence_snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef", "direction_receipt_id": "447f4c8e-0ac9-4ccb-bcbe-d4e123675b1d", "idempotency_key": "38c10f03433c18bbe133b484113fd897bf2e8a4a509e03c3ba8dc879d935a6a1", "decided_at": "2026-12-28T13:52:08.972Z", "outcome": "首次无 delegation 调用：回执先持久化，H3 无授权返回 null → 409 beats_generation_failed，adoption 回执保留；随后带 delegation 重试同键回放同一回执并成功生成 4 拍", "note": "direction_receipt_id 存在于回执中且与 seq 2 一致"},
+        {"seq": 4, "route": "POST /api/studio/research-tasks/…/evidence-accept", "decision": "Accept（U1，补证后重确认）", "receipt_id": "53e48e43-e56c-476b-b985-feea76f8e7eb", "checkpoint_version": 6, "snapshot_digest": "e0a91d47ea6612adad7777557ef1d2a75a0ad430ffa1a8436c14424093035eae", "idempotency_key": "822912a0-7d4c-4485-bd69-c33d04de74a0", "reason": "Batch-07: 补证后按新快照重新确认证据"},
+        {"seq": 5, "route": "POST insight-direction", "decision": "Accept", "u2_outcome": "U2_DIRECTION_ADOPTED", "receipt_id": "ad141dad-ee60-4fe5-880c-b0d869607b25", "checkpoint_version": 3, "snapshot_digest": "e0a91d47ea6612adad7777557ef1d2a75a0ad430ffa1a8436c14424093035eae", "u1_receipt_id": "53e48e43-e56c-476b-b985-feea76f8e7eb", "idempotency_key": "9dac03c1-8ddc-4744-b922-4ada29dc5a78", "reason": "Batch-07: 换快照后重新采纳认识方向", "decided_at": "2026-12-28T13:54:38.610Z"},
+        {"seq": 6, "route": "POST director-plans/5d9fd807…/select {which:\"B\"}", "decision": "RESELECT_PLAN", "receipt_id": "954646ec-491e-4a01-9668-14affce38413", "option": "B", "previous_option": "A", "plan_digest": "37ef68ad99570fea8f2acb83655793263174c2f01ab8b89e404a6a64943ec154", "evidence_snapshot_digest": "e0a91d47ea6612adad7777557ef1d2a75a0ad430ffa1a8436c14424093035eae", "direction_receipt_id": "ad141dad-ee60-4fe5-880c-b0d869607b25", "idempotency_key": "3a1818244d8984e9179a80568155c9589ca75274d8655e69b0b8b70cf0cb5f08", "decided_at": "2026-12-28T13:55:15.969Z", "outcome": "无 delegation 调用（H3 无授权）→ 409 beats_generation_failed；adoption 回执已持久化（current_valid:true），beats_state NOT_GENERATED；旧方案 A 已生成节拍未被覆盖"
+        }
+      ],
+      "u1_history_note": "U1 evidence_accept 历史 6 条；本轮以前已由 Batch-05/06 R15 建立 v1—v5，本轮补证后重确认新增 v6"
+    },
+    "beats_generation_and_reselect": {
+      "h3_success_select_A": {
+        "request": "POST /api/studio/director-plans/5d9fd807…/select {which:\"A\", delegation_id:\"8ce6e851-efaf-4580-92c3-b464e5bc228a\"}",
+        "status": 200,
+        "selected": "A",
+        "beats_count": 4,
+        "beats_chars": 2170,
+        "first_beat_title": "白苎里：一个泽地聚落的底子",
+        "beats_provenance": "每拍带 provenanceRefs，指向真实事实来源（private original 84f942a5… / read unit b06d2a53… / evidence 673886e8…；项目资产 bbbbbbbb@7d5e97be、2599ffe6@6459da6e）",
+        "research_snapshot_hash": "f85ded87a7ec4db8ddc579e2f9128bbfdfbf32ea0d356178d6c0562111014f9b",
+        "root_task_ref": "studio-research:5607b54f-0efc-4619-8519-42cfa8ba9a23",
+        "u2": {"direction_receipt_id": "447f4c8e-0ac9-4ccb-bcbe-d4e123675b1d", "adoption_receipt": "e0967605-9b49-4dfb-8cc6-821d640dc4e6（同键回放，非重复持久化）"},
+        "execution_receipt": "attempt 7 ACCEPT_AS_CANDIDATE，cost 0.001703 USD",
+        "recognition_after": "decisions.u2_direction Accept 447f4c8e… current_valid true；decisions.u2_plan_adoption current_valid true，beats_state GENERATED，history_len 1；motifs M4 CITED_BY_H1；与 A/B 方案无关的人文洞察类按 UNKNOWN 保留"
+      },
+      "deliberate_downstream_failure": {
+        "step_1_no_direction": "POST select {which:\"A\"}（任务仅有 Reject 后、尚未 Accept 方向）→ 409 {ok:false, state:\"HOLD\", reason:\"u2_direction_required\", adoption_receipt:null, direction_receipt_id:null}，零节拍生成，DB director_plans 行未改动",
+        "step_2_h3_failure_with_direction": "POST select {which:\"A\"}（已有 Accept 方向 447f4c8e…，但无 delegation）→ 409 {ok:false, state:\"HOLD\", reason:\"beats_generation_failed\", direction_receipt_id:\"447f4c8e-0ac9-4ccb-bcbe-d4e123675b1d\", adoption_receipt:{receipt_id:\"e0967605-9b49-4dfb-8cc6-821d640dc4e6\", schema:\"mohen.studio-u2-plan-adoption.v1\", action:\"ADOPT_PLAN\", plan_id:\"5d9fd807…\", option:\"A\", previous_option:null, plan_digest:\"cd7f722e…\", research_snapshot_hash:\"f85ded87…\", evidence_snapshot_digest:\"0af977d2…\", direction_receipt_id:\"447f4c8e…\", idempotency_key:\"38c10f03…\", decided_at:\"2026-12-28T13:52:08.972Z\"}}",
+        "readback_after_failure": "GET recognition 与 /status 刷新后仍读回两决定：u2_direction{Accept, U2_DIRECTION_ADOPTED, 447f4c8e…, current_valid:true}；u2_plan_adoption{decision:{receipt_id:e0967605…, action:ADOPT_PLAN, plan_id, option:A, previous_option:null, evidence_snapshot_digest:0af977…, direction_receipt_id:447f4c8e…, current_valid:true}, history_len:1, checkpoint_version:1, beats_state:\"NOT_GENERATED\"}；plan.selected 仍 null（H3 失败未写 selected）",
+        "conclusion": "「故意令下游失败、刷新仍读两决定」成立：adoption 回执先于 H3 持久化，不被 H3 失败吞掉；节拍不生成、selected 不被写。"
+      }
+    },
+    "snapshot_change_and_reconfirm": {
+      "supplement_causing_snapshot_change": {
+        "request": "POST /api/studio/assets {origin_task_id:\"5607b54f…\", origin_task_snapshot:{}, idempotency_key:\"stc06-b07:snapshot-change-1\", payload:{schema:\"mohen.studio-observation.v1\", kind:\"evidence_note\", title:\"Batch-07 补证观察（快照变更验证）\", body:\"原件记录再次核读；仅记观察与定位，不作事实裁决。\", sha256, original_id, source_version_id}, source_refs:[private_original, source_version]}",
+        "status": 200,
+        "asset_id": "b7b7b7b7-0707-4707-8707-070707070707",
+        "revision_id": "7afd98b5-46b0-4b5f-bfae-02681f12a41d",
+        "revision_no": 1,
+        "content_hash": "14d90d12…",
+        "supplement": {"recorded": true, "replayed": false, "supplement_id": "feba9d6a-d43e-46e3-bbe9-ab4c9ebf77dc", "evidence_snapshot": {"current_digest": "e0a91d47ea6612adad7777557ef1d2a75a0ad430ffa1a8436c14424093035eae", "checkpoint_version": 5, "decision": {"receipt_id": "f163376d-2a33-4ea9-b042-b7573d578577", "decision": "Accept", "checkpoint_version": 5, "current_valid": false}}}
+      },
+      "old_decisions_invalidated": "GET insight-direction：digest 变为 e0a91d47…，version 2，u1_accept_valid:false，can_adopt_direction:false；最新方向 Accept 447f4c8e… current_valid:false（旧 digest 0af977…）；历史 2 条仍保留。POST select {which:\"B\"} → 409 u2_direction_required，adoption null，零生成（换快照未重确认无生成）。",
+      "reconfirm_u1": "POST evidence-accept Accept {expected_checkpoint_version:5, snapshot_digest:e0a91d47…, idempotency_key:\"822912a0-7d4c-4485-bd69-c33d04de74a0\", reason:\"Batch-07: 补证后按新快照重新确认证据\"} → 200 receipt 53e48e43-e56c-476b-b985-feea76f8e7eb，checkpoint_version 6",
+      "reconfirm_direction": "POST insight-direction Accept {expected_checkpoint_version:2, snapshot_digest:e0a91d47…, idempotency_key:\"9dac03c1-8ddc-4744-b922-4ada29dc5a78\", reason:\"Batch-07: 换快照后重新采纳认识方向\"} → 200 receipt ad141dad-ee60-4fe5-880c-b0d869607b25，U2_DIRECTION_ADOPTED，checkpoint_version 3，u1_receipt_id 53e48e43…；GET 回读 version 3、u1_accept_valid:true、can_adopt_direction:true、历史 [4918ed45 Reject, 447f4c8e Accept, ad141dad Accept]",
+      "readback_before_reselect": "recognition：u1 Accept 53e48e43… valid；u2_direction ad141dad… valid；u2_plan_adoption 仍为 e0967605… ADOPT_PLAN A，但 current_valid:false（旧 digest 0af977…），history_len 1，beats_state GENERATED（指针 plan.selected 仍 A，旧节拍）",
+      "reselect_after_reconfirm": "POST select {which:\"B\"}（无 delegation）→ 409 beats_generation_failed，direction_receipt_id ad141dad…，adoption_receipt 954646ec-491e-4a01-9668-14affce38413：action RESELECT_PLAN、option B、previous_option A、plan_digest 37ef68ad…、evidence_snapshot_digest e0a91d47…、direction_receipt_id ad141dad…；recognition 回读 u2_plan_adoption decision 954646ec… current_valid:true，history_len 2（两回执并列），beats_state NOT_GENERATED；DB plan P 仍 selected A、beats_len 2170、beats_n 4、updated_at 2026-12-28T13:53:04.346Z（失败 B 未覆盖旧节拍）"
+    },
+    "final_recognition_readback": {
+      "scope": {
+        "evidence_snapshot_digest": "e0a91d47ea6612adad7777557ef1d2a75a0ad430ffa1a8436c14424093035eae",
+        "research_snapshot_hash": "f85ded87a7ec4db8ddc579e2f9128bbfdfbf32ea0d356178d6c0562111014f9b",
+        "recognition_digest": "ab43e0ac97acaeffabb2b97b9f8b4546897249627433839a18608314ce7b064b"
+      },
+      "decisions": {
+        "u1": {"decision": "Accept", "receipt_id": "53e48e43-e56c-476b-b985-feea76f8e7eb", "current_valid": true},
+        "u2_direction": {"decision": "Accept", "u2_outcome": "U2_DIRECTION_ADOPTED", "receipt_id": "ad141dad-ee60-4fe5-880c-b0d869607b25", "current_valid": true},
+        "u2_plan_adoption": {"decision": {"receipt_id": "954646ec-491e-4a01-9668-14affce38413", "action": "RESELECT_PLAN", "plan_id": "5d9fd807-a37b-4739-9eb0-a585d2d698e0", "option": "B", "previous_option": "A", "evidence_snapshot_digest": "e0a91d47ea6612adad7777557ef1d2a75a0ad430ffa1a8436c14424093035eae", "current_valid": true}, "history_len": 2, "checkpoint_version": 1, "beats_state": "NOT_GENERATED"}
+      },
+      "overview_counts": {
+        "originals": 1,
+        "read_units": 1,
+        "evidence_links": 1,
+        "assets": 8,
+        "by_kind": {"evidence_note": 2, "research_collection": 1, "research_brief": 4, "source_anchor": 1},
+        "blocked": 0,
+        "snapshot_asset_refs": 4,
+        "layer_coverage": "与决策前一致"
+      },
+      "fact_and_interpretation_categories": {
+        "ORIGINAL_MATERIAL_OBSERVATION": ["evidence_note Batch-07 补证观察（快照变更验证）UNASSESSED_CANDIDATE", "evidence_note Batch-06 R15 补证观察（真实）", "source_anchor"],
+        "HYPOTHESIS": [],
+        "EDITORIAL_INTERPRETATION": ["research_collection Batch-06 R15 成果归档（真实）", "research_brief×4"],
+        "OTHER_CANDIDATE": []
+      },
+      "motifs": "M4 item 含 historical_question / understanding_delta / support_scope / limitations(4)，evidence_state:\"H1_FINDING_ONLY_CANDIDATE_NOT_FACT\"，all_motifs：M4 CITED_BY_H1，M1—M3/M5 NOT_CITED_BY_H1",
+      "relations_spacetime_interpretations_present_connections": "均 items=[] + UNKNOWN + 说明性 note（缺证不冒充不存在）",
+      "open_questions": {"system_hold": "全 null/[]", "material_read": "CURRENT", "gaps": []},
+      "evidence_lookup": "8 项（2 evidence_note PARTIAL + research_collection PARTIAL + source_anchor RESOLVED + 4 research_brief UNRESOLVED_NOT_EVIDENCE）；每项 unresolved 含 source_version: REF_TYPE_NOT_RESOLVED_IN_RECOGNITION_PROJECTION"
+    },
+    "status_route_projection_after": "GET /status 的 u1_evidence_accept 为 Accept v6 53e48e43…（有效）；u2_insight_direction 方向 ad141dad… 有效",
+    "claim_read_scope_unchanged": "world.claim_revisions 读取权限未扩大；本投影仅读取既有 Claim/Finding/Evidence/Source 与 Studio 资产/原件/快照，不新建知识存储、不新建 Schema/引擎"
+  },
+  "negative_production_verification": [
+    {"name": "匿名 GET insight-direction", "status": 401, "reason": "login_required", "zero_write": true},
+    {"name": "匿名 GET recognition", "status": 401, "reason": "login_required", "zero_write": true},
+    {"name": "匿名 POST select", "status": 401, "reason": "login_required", "zero_write": true},
+    {"name": "insight-direction 非法 decision", "status": 400, "reason": "invalid_decision", "zero_write": true},
+    {"name": "insight-direction 错误 snapshot_digest", "status": 409, "reason": "snapshot_digest_mismatch", "zero_write": true},
+    {"name": "insight-direction 错误 expected_checkpoint_version", "status": 409, "reason": "checkpoint_version_conflict", "zero_write": true},
+    {"name": "insight-direction 缺 idempotency_key", "status": 400, "reason": "idempotency_key_required", "zero_write": true},
+    {"name": "insight-direction 错误 project_id", "status": 403, "reason": "task_not_accessible", "zero_write": true},
+    {"name": "同 idempotency_key 改 decision（同键异决定）", "status": 409, "reason": "idempotency_key_reused", "zero_write": true},
+    {"name": "同键同决定但旧 expected_checkpoint_version 重放", "status": 409, "reason": "checkpoint_version_conflict", "zero_write": true},
+    {"name": "同键同快照同决定正确重放", "status": 200, "reason": "replayed:true，同 receipt 4918ed45…（不新增事件/回执）", "zero_write": "否（幂等回放，无新行）"},
+    {"name": "select 未确认方向（version 0 / 仅 Reject / 换快照未重确认）", "status": 409, "reason": "u2_direction_required，adoption_receipt null，零节拍", "zero_write": true},
+    {"name": "select 异主（peer 会话）", "status": 409, "reason": "u2_task_binding_missing，adoption_receipt null", "zero_write": true}
+  ],
+  "peer_isolation_verification": {
+    "session": "stc06.peer@mohen.test（8909fac2-62d1-4c93-a95b-586a95901b4a）在 IDE 内置浏览器同一浏览器会话登录后：",
+    "results": [
+      {"request": "GET /api/studio/research-tasks/5607b54f…/insight-direction", "status": 403, "body_reason": "forbidden"},
+      {"request": "POST /api/studio/research-tasks/5607b54f…/insight-direction", "status": 403, "body_reason": "forbidden"},
+      {"request": "GET /api/studio/research-tasks/5607b54f…/recognition", "status": 403, "body_reason": "forbidden"},
+      {"request": "POST /api/studio/director-plans/5d9fd807…/select {which:\"B\"}", "status": 409, "body_reason": "u2_task_binding_missing", "adoption_receipt": null}
+    ],
+    "db_check": "异主尝试后任务 checkpoint / director_plans / research_events / study_asset_receipts 无新增行；随后重新以 QA 登录（me 返回 stc06.qa@mohen.test）",
+    "conclusion": "异主拒绝成立（读写路由 403，导演选择按任务绑定校验拒绝）"
+  },
+  "db_ledger": {
+    "task_checkpoint": {
+      "u1_decision_history_len": 6,
+      "u1_decision_latest": "Accept receipt 53e48e43… digest e0a91d47…（v6）",
+      "insight_direction_history_len": 3,
+      "insight_direction_latest": "Accept ad141dad…（v3，u2_outcome U2_DIRECTION_ADOPTED，u1_receipt_id 53e48e43…）",
+      "u2_plan_decision_history_len": 2,
+      "u2_plan_decision_latest": "RESELECT_PLAN 954646ec… option B previous_option A evidence digest e0a91d47…",
+      "supplements_len": 3,
+      "ledger_keys_preserved": "u1Decision/u1DecisionHistory/supplements/insightDirection/insightDirectionHistory/u2PlanDecision/u2PlanDecisionHistory 均在 EVIDENCE_LEDGER_KEYS 内，checkpoint 整份重写路径保留"
+    },
+    "research_events_u2": [
+      {"stage": "U2", "event": "insight_direction", "receipt_id": "4918ed45-64e0-434d-ae4a-a384369798bb", "checkpoint_version": 1, "decision": "Reject", "u2_outcome": "U2_RETURNED"},
+      {"stage": "U2", "event": "insight_direction", "receipt_id": "447f4c8e-0ac9-4ccb-bcbe-d4e123675b1d", "checkpoint_version": 2, "decision": "Accept", "u2_outcome": "U2_DIRECTION_ADOPTED"},
+      {"stage": "U2", "event": "u2_plan_adopted", "receipt_id": "e0967605-9b49-4dfb-8cc6-821d640dc4e6", "action": "ADOPT_PLAN", "option": "A", "direction_receipt_id": "447f4c8e…", "evidence_snapshot_digest": "0af977d2…"},
+      {"stage": "U2", "event": "insight_direction", "receipt_id": "ad141dad-ee60-4fe5-880c-b0d869607b25", "checkpoint_version": 3, "decision": "Accept", "u2_outcome": "U2_DIRECTION_ADOPTED"},
+      {"stage": "U2", "event": "u2_plan_adopted", "receipt_id": "954646ec-491e-4a01-9668-14affce38413", "action": "RESELECT_PLAN", "option": "B", "previous_option": "A", "direction_receipt_id": "ad141dad…", "evidence_snapshot_digest": "e0a91d47…"}
+    ],
+    "study_asset_receipts_stage_counts_for_task": {"D04": 1, "tool": 8, "U0": 1, "U1": 9, "U2": 5},
+    "u2_receipts": "5 条 settled 回执，output_locator 即回执 ID；2 条为 u2_plan_adopted 但均以 checkpoint 回执形式落库（e0967605… 与 954646ec…）",
+    "u1_events_since_snapshot_change": [
+      {"stage": "U1", "event": "supplement_archived", "supplement_id": "feba9d6a-d43e-46e3-bbe9-ab4c9ebf77dc", "asset_id": "b7b7b7b7-0707-4707-8707-070707070707"},
+      {"stage": "U1", "event": "evidence_accept", "decision": "Accept", "receipt_id": "53e48e43-e56c-476b-b985-feea76f8e7eb", "checkpoint_version": 6}
+    ],
+    "director_plans": {
+      "plan_P": {"plan_id": "5d9fd807-a37b-4739-9eb0-a585d2d698e0", "selected": "A", "beats_len": 2170, "beats_n": 4, "updated_at": "2026-12-28T13:53:04.346Z", "note": "旧快照 0af977… 下生成的节拍保留；最新 U2 方案决定为 RESELECT B（954646ec…，e0a91d47… 有效）但 H3 无授权未生成，selected 未被失败调用覆盖"},
+      "other_plans_untouched": ["d0210ac4…", "2ff83246…"]
+    },
+    "new_asset_supplement": {"asset_id": "b7b7b7b7-0707-4707-8707-070707070707", "revision_id": "7afd98b5-46b0-4b5f-bfae-02681f12a41d", "revision_no": 1, "idempotency_key": "stc06-b07:snapshot-change-1", "content_hash": "14d90d12…"},
+    "counts": {"before": {"research_events": 622, "study_asset_receipts": 801, "director_plans": 25, "studio_delegations": 33, "studio_asset_revisions": 178, "studio_asset_heads": 174, "studio_private_originals": 101}, "after": {"research_events": 629, "study_asset_receipts": 808, "director_plans": 26, "studio_delegations": 34, "studio_asset_revisions": 179, "studio_asset_heads": 175, "studio_private_originals": 101}, "delta_note": "events +7 = 5 U2 + supplement_archived + evidence_accept；receipts +7 = 5 U2 + 1 U1 supplement + 1 U1 Accept；plans +1、delegations +1、asset_revisions/heads +1（补证资产）；originals +0"}
+  },
+  "negative_zero_write_db_check": "全部负向请求（非法决定/错误摘要/陈旧版本/缺键/错项目/同键异决定/旧版本重放/未确认方向选案/异主）后，任务 checkpoint 版本与历史、director_plans 行、research_events/study_asset_receipts 计数均无新增；仅正向 5 条 U2 事件 + 对应回执与补证资产/事件按账本追加。",
+  "provider_calls": {
+    "delegation_id": "8ce6e851-efaf-4580-92c3-b464e5bc228a",
+    "execution_attempts": 7,
+    "accepted_attempts": [1, 6, 7],
+    "failed_attempts_error": "PROVIDER_CONTENT_TRUNCATED（HOLD，cost null）",
+    "total_cost_usd": 0.007495,
+    "h3_success_cost_usd": 0.001703,
+    "note": "真实 DeepSeek 调用；无伪造、无跳过 Provider 的直接生成；超出重试由外部真实 Provider 截断致 H2 重试，最终 200 成功"
+  },
+  "browser_ui_verification": {
+    "path": "IDE 内置浏览器（QA 会话）→ /studio → 全局墨痕回读既有任务 5607b54f…（提示「已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求」）",
+    "rendered_blocks": {
+      "stage3_recommended": "「U2 · 认识与方向确认（已确认）」，标题「方向已采纳，可进入创作」，说明「认识方向（I09）与导演方案采纳是两项独立决定；选择不等于事实被证明，未采纳的方案保留，不被删除。」",
+      "snapshot_block": "认识方向回执 ad141dad…（当前有效）；研究快照文本块「已采纳方向 2ff83246-…」（该文本为研究快照的已采纳方向字段，与 U2 导演方案采纳回执分属不同对象）",
+      "u2_direction_block": "标题「U2 · 认识方向确认（I09）」；事实：当前认识方向 Accept（U2_DIRECTION_ADOPTED）、快照一致性「与当前证据快照一致」、方向回执 ad141dad… · 版本 3、方案采纳回执「尚未采纳导演方案」；按钮：采纳当前认识方向 / 退回研究补证 / 暂缓 / 继续比较",
+      "recognition_block": "标题「认识投影（I01—I10）：事实、假设、解释与回证」；概览 原件 1 / 阅读单元 1 / 证据链接 1 / 候选资产 8；研究快照哈希 ce71bc69…；证据快照摘要 e0a91d47…；候选资格 UNASSESSED_CANDIDATE；I02 分类（原件材料与观察：Batch-07 补证观察（快照变更验证）、Batch-06 R15 补证观察（真实）、source_anchor；编辑判断与解释：research_collection、research_brief×4；假设与候选、其他工作资产：真实为空）；I03/I04/I05 显式 UNKNOWN 与说明；I06 M4 细节；I07/I08/I10 存在",
+      "headings_present": "I02、I03、I04、I05、I06、I07、I08、I10 全部存在；旧 NOT_CONNECTED 占位文本已移除",
+      "console": "无 console error"
+    },
+    "limitations": [
+      "页面状态使用该任务的 planId 为 2ff83246…（既有导演方案记录，同项目 ca12b00c），因此 UI 的 recognition 请求带 plan_id=2ff83246…，其「方案采纳回执」显示「尚未采纳导演方案」与该 plan 的 u2_plan_adoption 一致；新计划 5d9fd807… 的两项决定与采纳回执已通过 API 与 DB 完整核验（见 positive_production_verification 与 db_ledger）",
+      "recognition 接口冷启动耗时约 24—25 秒（浏览器 resource timing 记录 status 200，dur 25199/23873 ms），属性能观察而非失败；BrowserNetwork 面板曾显示 no response（仅因等待时间短）",
+      "UI 按钮（采纳/退回/暂缓/继续）在浏览器中未逐个重新点击（避免追加冗余 U2 决定与资产），交互分支由 API 真实调用 + 单测覆盖"
+    ]
+  },
+  "local_checks": {
+    "targeted_unit_tests": "npx vitest run --config vitest.unit.config.ts 受影响 4 文件（stc06-batch07-u2-recognition 29、stc06-batch07-a18-contract、studio-jsonb 等）91/91 PASS",
+    "full_unit_suite": "CI=true npx vitest run --config vitest.unit.config.ts：228 文件，227 passed / 1 failed；用例 1957：1956 passed / 1 failed。唯一失败为既有无关用例 tests/unit/commons-materials.test.ts（Wikimedia Commons 外部网络抓取，本轮未改该文件/该依赖）",
+    "typecheck": "pnpm --filter @mohen/web typecheck PASS"
+  },
+  "test_data_cleanup": {
+    "retained_immutable": [
+      {"table": "studio.asset_heads / studio.asset_revisions / studio.private_originals", "asset_id": "b7b7b7b7-0707-4707-8707-070707070707", "revision_id": "7afd98b5-46b0-4b5f-bfae-02681f12a41d", "asset_kind": "evidence_note", "note": "追加式账本不可删除，保留为真实补证观察证据（revision_no 1）"},
+      {"table": "public.director_plans", "plan_id": "5d9fd807-a37b-4739-9eb0-a585d2d698e0", "note": "真实 H1/H2 方案与 H3 生成节拍，保留为 Batch-07 正向证据"},
+      {"table": "studio.delegations", "delegation_id": "8ce6e851-efaf-4580-92c3-b464e5bc228a", "note": "真实 Provider 调用授权回执，保留"},
+      {"table": "public.research_events / public.study_asset_receipts", "note": "5 条 U2 事件与 5 条 U2 回执 + 1 条 supplement_archived + 1 条 U1 Accept 事件/回执，追加式留证"}
+    ],
+    "retained_positive_evidence_task": "5607b54f-0efc-4619-8519-42cfa8ba9a23（项目 ca12b00c-…），保留为 Batch-05 + Batch-06 R15 + Batch-07 02-02 正向证据",
+    "deleted": "无（无临时任务创建；未修改/未删除既有计划 d0210ac4…、2ff83246…；未触碰其他项目或其他用户任务）"
+  },
+  "known_unrelated_issues": [
+    "tests/unit/commons-materials.test.ts 失败源自外部 Wikimedia Commons 网络请求，本轮类型检查与相关测试均不涉及该模块；属既有环境性失败",
+    "DeepSeek 推理模型偶发 PROVIDER_CONTENT_TRUNCATED（409 llm_dispatch_failed）为外部 Provider 瞬时截断，重试后成功，非本轮改动缺陷"
+  ],
+  "scope_notes": [
+    "STD-I01—I10 认识投影为只读纯投影（buildRecognitionProjection / readStudioRecognition），输入为既有 Studio 资产、原件/阅读单元/证据链接、项目快照与既有 Claim/Finding 候选；不新建知识存储、不改 world.claim_revisions 读取权、不触发 D00/U1/U2/生成",
+    "投影中关系 / 时空 / 人文洞察 / 在场连接类候选在本 QA 项目为 0（适合如实 UNKNOWN，不伪造「不存在」）；对应未知层在 note 与 unknowns 中说明",
+    "evidence_lookup 的 source_version 引用按设计以 REF_TYPE_NOT_RESOLVED_IN_RECOGNITION_PROJECTION 标记未解析；source_anchor 项完全 RESOLVED 并回指真实原件（original_id/sha256/byte_size/locator/证据链接）",
+    "U2 认识方向（I09）与导演方案采纳为两项独立决定：各自独立路由、独立回执、独立幂等键；方案采纳方向判定以当前核验快照为准，方向未被采纳（含仅 Reject / 换快照未重确认 / U1 非 Accept）时拒绝生成节拍",
+    "H3 无授权/失败 → 409 beats_generation_failed 且保留已持久化的方案采纳回执与方向回执，不吞选择、不生成节拍、不覆盖既有 selected 与节拍",
+    "本卡退出条件要求的「交轨迹+回读+失败回归」已由上述 research_events 轨迹、recognition//status 回读、失败后回读与 2 项新增回归单测闭合"
+  ],
+  "limitations": [
+    "部署源未校验（Git 部署 files 端点 404），不写 DEPLOY_SOURCE_VERIFIED；上一卡/本卡既有源包校验按原证据继承",
+    "plan 5d9fd807… 的指针 selected=A、节拍为旧快照 0af977… 下 H3 生成（现 current_valid:false）；最新方案决定为 RESELECT B（954646ec…，对当前快照 e0a91d47… 有效）但 H3 因无授权未生成（beats_state NOT_GENERATED），未用伪造/绕过 Provider 方式补生成；该「选择已记录、节拍待生成」即本卡要求的故意下游失败状态，如实保留",
+    "UI 识别投影展示的 plan_id 取自页面状态的 2ff83246…（同项目既有方案）而非 5d9fd807…；UI 未逐一点击 U2 按钮（由真实 API 调用与单测覆盖）；UI 中「已采纳方向 2ff83246-…」为研究快照字段，不等同于 U2 方案采纳回执",
+    "STD-I01—I10 的实现范围是「读取既有 Claim/Finding/Evidence/Source 与 Studio 资产/原件的只读投影」，不包含新建关系/时空/洞察候选资产的动作；对应模板中候选为空的 UNKNOWN 分支已实测",
+    "未在任务 0b287f41…（材料 HOLD）上重跑；未重复卡 07 的其他项（STD-C01—C04 等继承 2026-12-27 A18 与 2026-12-23 原回执）",
+    "recognition 生产首响应冷启动约 24—25 秒"
+  ],
+  "next_step": "Batch-07 整卡技术准出（本轮补齐 02-02 I认识投影 + U2 两项独立决定差额；原卡 2026-12-23/27 回执继承）；按 AGENTS.md §2 与 README 唯一顺序，下一张唯一允许卡 = Batch-08。四次 Owner 体验门未动。"
+}
