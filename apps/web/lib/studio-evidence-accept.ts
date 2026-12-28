@@ -198,12 +198,12 @@ export async function recordEvidenceAcceptDecision(
   };
   const next = { ...saved, u1Decision: receipt, u1DecisionHistory: [...history, receipt] };
   const updated = await queryRows(
-    `update public.research_tasks
+    `update public.research_tasks t
         set checkpoint = :'next'::jsonb, updated_at = now()
-      where task_id = :'id' and owner_user_id = :'owner'
-        and checkpoint = :'expected'::jsonb
+      where t.task_id = :'id' and t.owner_user_id = :'owner'
+        and t.checkpoint = :'expected'::jsonb
         and ${ownedResearchTaskPredicate()}
-      returning task_id`,
+      returning t.task_id`,
     { id: taskId, owner: actor, next: JSON.stringify(next), expected: JSON.stringify(saved) }
   );
   if (updated.length !== 1) return { ok: false, reason: "checkpoint_conflict" };

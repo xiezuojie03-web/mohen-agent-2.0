@@ -151,6 +151,22 @@ describe("02-01 U1 决定持久化", () => {
     expect(db.run).not.toHaveBeenCalled();
     expect(ledger.writeReceipt).not.toHaveBeenCalled();
   });
+
+  it("CAS 更新 SQL 与所有权谓词统一使用 t 别名，避免在 PostgreSQL 上缺失 FROM 子句", async () => {
+    await recordEvidenceAcceptDecision(TASK, ACTOR, {
+      decision: "Accept", expected_checkpoint_version: 0,
+      snapshot_digest: computeEvidenceSnapshotDigest(checkpoint, TASK), idempotency_key: KEY,
+    }, currentCheckpoint);
+    const sql = String(db.queryRows.mock.calls.find((c: unknown[]) =>
+      String(c[0]).includes("update public.research_tasks"))?.[0] ?? "");
+    expect(sql).toMatch(/^update public\.research_tasks t\b/);
+    expect(sql).toContain("where t.task_id");
+    expect(sql).toContain("and t.checkpoint =");
+    expect(sql).toContain("returning t.task_id");
+    expect(sql).toContain("t.checkpoint->'studio'->>'project_id'");
+    expect(sql).not.toContain("and checkpoint = :'expected'");
+    expect(sql).not.toMatch(/returning task_id/);
+  });
 });
 
 describe("evidence-accept 路由", () => {
