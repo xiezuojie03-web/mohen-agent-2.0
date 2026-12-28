@@ -1,0 +1,109 @@
+{
+  "schema": "mohen.stc06.batch12-targeted-remediation-prod-verify.v1",
+  "at": "2026-12-28T16:30:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-12",
+  "card": "12｜私有收藏、导出与删除（WP-G6-07 / WP-G6-06 主责 4 项，本轮定点整改：0 新代码，只读核验与既有证据继承）",
+  "requirement": "STC-06 第二轮定点整改 Batch-12 按准备文档 §0 表第 12 行与 §2 04-01 定位：WP-G6-07 个人关系授权与源端引用（收藏/Reference/Copy/私有专题集/札记，10 提供主体、08/06 提供来源权利、02/03 提供数据保护；不扩大为生产删除专项）；04-01 当前准备状态 HOLD_AFFECTED_ACTION_ONLY（允许原准入内无依赖动作或既有证据核证，不越原卡）。按 308 策略表 Batch-12 四项准入核差：无 B 线实施授权、无新代码，既有 Batch-12 实现与 2026-12-24 / 2026-12-27 证据继承，在当前生产部署上补只读回归。",
+  "verbatim_anchors": {
+    "card_scope": "STC-04，Studio 负责来源重验。10 确定本人，08 提供来源版本，02、03 约束迁移与恢复。只用隔离测试对象，禁止真实导出或删除。PD-06 约束收藏。用户数据导出、删除与受托 Agent 授权分开。",
+    "card_close": "核私有收藏、引用与复制、撤权、导出删除覆盖P-03六表、过期清理、例外与重试。札记复用10，19仅接WATCH动作。只用隔离测试对象。禁止真实用户导出或删除，生产正向证据未获准时单列，不能推算通过。",
+    "card_quick_ref": "动工边界　原保留、继承或补证范围 PER-022 PER-023。按本卡筛准入，后续明确授权仅覆盖对应动作；未列项也须核原限制。／隔离对象　同一预览同时放入引用、本人合法副本及有保留限制的对象。改变其中一项后用旧预览提交应拒绝；重新确认后逐项核结果和未删理由。验证七日导出清理应在无下载请求下执行。清理政策未获准不得碰生产备份，保留项不报全部删除。",
+    "wp_g6_07_acceptance": "撤权后引用不可读，Copy 按独立权利处理。删除收藏不删来源。迁移和备份限制回指 02、03，无新 Mapping。／补 Studio 来源类型、适配及回执。默认 Reference 精确到修订，每读重验。仅明确授权和主动操作可 Copy 成独立个人资产。私有专题集与 Project 分离。",
+    "wp_g6_06_acceptance": "单对象软删除不能代替用户级清理。按已接受的 PD-02/08 分设本人导出与删除。预览范围、排除项与版本，ZIP 含 Manifest，私有可撤销下载默认7天或更短。删除分范围、二次确认，先停消费和撤 Grant，再清关系、缓存及副本。／异主、过期、撤销均拒绝下载，临时副本清理留证。重试不重复，LegalHold、备份延迟、审计例外分别列示，不误删他人或来源对象。PD-02/08（PER-022/023）已决。服务缺失由本专业补实现和隔离验证，不操作真实用户数据，生产限制单列。",
+    "a18_wp_g6_06": "W4b Personal V1.2 §9、SECURITY §12.2.2、API17；十类导出/分项删除、hold/备份真实清理/restore，现有17/17隔离与15只读正证不重做。实际policy/账户注销/生产删除未获证不运行。",
+    "a18_wp_g6_07": "W4b独立Copy与Reference/真实源益，Owner PD06既有裁决，保护已证窄Reference。A线/旧限制继续，真正本人合法Copy才清理，不删源或发布链。",
+    "a18_p03_fr4": "P-03-FR4（原E2）：Reference Owner/Revision重验已具，仍欠逐读rights/access/purpose；验法：同精确修订逐请求权限/用途/来源撤权，拒绝后不继续读；Copy正向归12。",
+    "a18_xwk_018_s6_01": "XWK-018-S6-01（原E3/E5）：E3/E5；验法：Personal默认DENY且独立真源，合法同对象授权与授权终止，Reference/Copy/源删除边界、跨Owner及Agent消费拒绝；复用P-02/G7，不重复验证已有备份。",
+    "a18_xwk_007_s6_01": "XWK-007-S6-01（原E3/E5）：E3/E5；验法：沿PD-06/B3 §11.7.14复用Reference/Copy真源，Reference不复制正文；仅合法retain时验Copy的来源/用途、撤权、成员变化、删除独立及回源；不放宽当前门。",
+    "a18_c06_f03_b": "C06-F03.b（原E5）：PD-06合法Copy生产正向和完整来源恢复未证；Reference 201局部已证；验法：真实合法Copy及来源重验/撤权/恢复；不把403或隔离库作正向。",
+    "a18_wp_g6_07_ind_02": "WP-G6-07-S6-IND-02（原E2）：Copy触发器只验写入rights_snapshot.retain，不从权威Studio修订重核；应用也缺当前access/purpose，保留禁止未授权写入；验法：伪造 retain=true 但源修订已撤权时拒绝且无副本。获准正例逐请求重验权威修订、当前 access、purpose 与 retain；未准入时仅核拒绝及门，不造写入。",
+    "prep_batch12_row": "|12|04-01 / V06|[12](Batch-12.md) WP-G6-07；原个人关系授权和源端引用；不扩导出删除专项|",
+    "prep_section_04_01": "04-01｜WATCH收藏、札记、稍后继续：当前WATCH三按钮disabled、个人watchEndpointConnected=false；19只验禁用零写；已有本人saves/notes服务、观看进度不代表跨面行为。剩余动作：目前保持禁用、合法进度/本人关系独立保留；正式解冻后调用STC04既有服务，WATCH不得直写私人表。未获准不启用。当前准备状态：HOLD_AFFECTED_ACTION_ONLY（允许原准入内无依赖动作或既有证据核证，不越原卡）；未发生新的工程施工、测试、生产验收或授权变更。",
+    "prep_table_row_04_01": "|12|04-01 V06，本人收藏/Reference/私有札记服务|10主体、08/06来源权利、02/03保护；不扩大为生产删除专项。|",
+    "prep_h6": "H6 WATCH C05个人行为：逐核H03–05/09/10/14/15及W05、合格WorkRevision、本人权利、真实来源恢复与目标服务；已有H04进度和H09 RLS局部证明继承，不推为全解。责任方先提交逐行动作的证据和最小准入要求，Owner决策原DEFER的收藏/札记/稍后继续是否释放。未批准按钮禁用。",
+    "308_admission_batch12": [
+      "PER-022：HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED（NONE: no B-line implementation admitted；No export API/job/file contract exists in current main；PersonalDataGrant is Agent/Provider read authorization, not a user data export permission or export job；a18_engineering：原准入字段 HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED 与限制/Owner门保持有效，设计依据已补不解除HOLD或产生新代码授权）",
+      "PER-023：HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED（NONE: no B-line implementation admitted；Existing per-note soft DELETE only removes one PersonalActionNote; Grant revoke only withdraws access; No deletion request/job/receipt contract exists in current main；a18_engineering：原准入字段与限制/Owner门保持有效，设计依据已补不解除HOLD或产生新代码授权）",
+      "XWK-007：ALINE_ADMIT_STUDIO_TO_PERSONAL_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY（仅准入A线Studio→Personal专属设计补充，不准入代码/API/Schema/RLS/GRANT/Runtime/Production实施；未新准入施工）",
+      "XWK-018：BLINE_ADMIT_PERSONAL_WORLD_SOURCE_ISOLATION_REQUIREMENTS_ONLY（仅准入B线Personal/world真源隔离、TypedRef精确Revision、Principal/Grant/purpose/grantee默认拒绝、迁移账本/真实Schema对账及备份恢复定点整改要求；本批不执行生产DB/Schema/Migration/RLS/GRANT/数据/备份操作；未新准入施工）"
+    ],
+    "source": "tasks/results/MAB/STC-06/Batch-12.md（主责 4 项、本卡口径、WP-G6-07/06 验收、A18 定点依据）；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 12 行、§2 04-01、§4 H6；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-12 四项准入字段"
+  },
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "start_commit": "6561fb9e",
+  "code_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+  "new_code_in_this_batch": false,
+  "new_code_note": "本批 0 新代码、0 迁移、0 新路由：三项 308 准入均无代码实施授权（PER-022/PER-023 HOLD_A 点级设计补充前置；XWK-007 仅 A 线设计补充；XWK-018 仅 B 线定点整改要求且明确不执行生产 DB/Schema/Migration/RLS/GRANT/数据/备份操作）。按 04-01 HOLD_AFFECTED_ACTION_ONLY，仅执行原准入内既有证据核证与当前部署只读回归。",
+  "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+  "deployment_ready_state": "READY",
+  "deployment_target": "production",
+  "deployment_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+  "deployment_note": "沿用 Batch-11 已部署的当前生产 READY 部署（commit bdc12bb6 与 main 一致），本批 0 新代码不重新部署；Git 部署 /v6/deployments/{id}/files 404，不写 DEPLOY_SOURCE_VERIFIED。",
+  "inherited_evidence": [
+    "tasks/results/MAB/STC06_BATCH12_PRIVATE_SAVES_EXPORT_DELETE_PROD_VERIFY_20261224.json（提交 6e55cd42 / dpl_Ea3gcWfvrr4fYVAgGpyCYGDC4btS：生产 HTTP+浏览器 31/31 verdict true，Reference 201 精确修订与标题、Copy 403 SOURCE_RIGHTS_NOT_ALLOWED、跨 Owner 404、Owner 覆盖 403、幂等重放同 ID 同行版本、同键异体 409 IDEMPOTENCY_KEY_REUSED、副本 0、导出/删除预览列出 personal_copies 类别、副本删除负向、引用夹具清理与 DB 回读）",
+    "tasks/results/MAB/STC06_BATCH12_STUDIO_PERSONAL_ISOLATED_VERIFY_20261224.json（隔离库真实角色 15/15 PASS）",
+    "tasks/results/MAB/STC06_BATCH12_RIGHTS_PROD_VERIFY_20261227.json（只读 7/7 PASS：匿名 exports/deletions 401，QA GET 200 且含 cleanedExpired，条数与 DB 一致）",
+    "tasks/results/MAB/STC06_PERSONAL_DATA_RIGHTS_ISOLATED_VERIFY_20261222.json（个人权利隔离验证 17/17：导出 ZIP+Manifest、分项删除、保留例外、撤权）",
+    "tasks/results/MAB/STC06_PERSONAL_DATA_RIGHTS_PROD_READONLY_VERIFY_20261222.json（生产只读预览/拒绝）",
+    "tasks/results/MAB/STC06_12_WAT010_P03_PROD_VERIFY_20261222.json（WAT-010 + P-03 导出/删除只读预览）",
+    "tasks/results/MAB/STC06_BACKUP_RESTORE_DRILL_20261224_PRE_BATCH12.json（153 表 BACKUP_RESTORE_DRILL_PASS）"
+  ],
+  "scope_of_this_run": {
+    "reconciliation_result": "按 308 准入与 A18 逐项核差：PER-022（导出：导出请求/任务/回执契约缺位，HOLD_A 需点级设计补充）、PER-023（删除：删除范围/保留/跨对象清理/回执契约缺位，HOLD_A 需点级设计补充）、XWK-007（A 线设计补充，不实施代码）、XWK-018（B 线仅要求，不执行 DB/Schema/Migration/RLS/GRANT/数据/备份操作）。A16 在 WP-G6-06/07 独立终核指出的 E 类项（typed_ref_state 未检查 rights_by_action/content/access/consumer purpose；Copy 应用与 SECURITY DEFINER 触发器只验 rights_snapshot.retain、未回查 Studio 权威修订/当前 access；导出查询未过滤已软删父对象、deleteTag 未解除 TagAssignment；ZIP 七日过期清理仅惰性触发、无调度清除；data_hold_flags 无 COPIES、personal_copies 在用户级删除函数被无条件删除；删除预览未显示 copies 计数、sourceObjects 文案仍称无 Copy 存储；历史回执缺 P-03 六表/Copy 计数；LiveExportManager 每次生成新幂等键、未知结果误报未生成且不刷新列表）均落在上述无代码准入的 HOLD/仅要求范围内，本轮仅登记保留，不越权实施、不新增 API/表/列/迁移/复制权限、不改触发器/RLS/GRANT、不造 Copy 写入。",
+    "actions_executed": "仅只读：当前生产部署（别名）匿名与 QA 会话 GET /api/personal/exports、/api/personal/deletions、/personal 页面与客户端 chunk 文案扫描、DB 只读计数前后比对；未调用任何 POST/PATCH/PUT/DELETE，未做真实导出/下载/删除/撤权/预览提交，未触碰真实用户数据。",
+    "no_new_tables_or_grants": "零新表/列/Schema/写入/权限/迁移/新路由；未改 PersonalDataGrant（仍 503 HOLD、生产 grants 0 行）。"
+  },
+  "files_changed": [],
+  "production_verification": {
+    "deployment": {
+      "alias": "https://mohen-agent-2-0.vercel.app",
+      "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+      "commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+      "client_chunk": "/_next/static/chunks/app/personal/page-8fd43f232c176ef6.js"
+    },
+    "anonymous": {
+      "webfetch_exports": { "body": { "ok": false, "reason": "login_required" } },
+      "webfetch_deletions": { "body": { "ok": false, "reason": "login_required" } },
+      "browser_credentials_omit": { "exports": { "status": 401, "body": { "ok": false, "reason": "login_required" }, "cache_control": "private, no-store, max-age=0" }, "deletions": { "status": 401, "body": { "ok": false, "reason": "login_required" }, "cache_control": "private, no-store, max-age=0" } }
+    },
+    "qa_session_readonly": {
+      "exports": { "request": "GET /api/personal/exports（QA 会话）", "status": 200, "cache_control": "private, no-store, max-age=0", "body": { "ok": true, "exports": [], "cleanedExpired": 0 }, "note": "本人导出记录 0 条，与 DB data_export_requests 0 一致；cleanedExpired 0。" },
+      "deletions": { "request": "GET /api/personal/deletions（QA 会话）", "status": 200, "cache_control": "private, no-store, max-age=0", "body": { "ok": true, "deletions": [] }, "note": "本人删除请求 0 条，与 DB data_deletion_requests 0 一致。" }
+    },
+    "bundle": {
+      "scanned_from": "/personal 页面全部 script src（11 个）",
+      "contains": ["选择导出类别（预览中的数量为当前有效记录）", "我的导出记录", "删除范围", "确认执行不可逆删除", "副本", "导出与删除"],
+      "note": "导出/删除面板文案在部署当前客户端 chunk 中存在（既有实现继承，本批未改动）；未在浏览器点击任何导出/删除按钮。"
+    },
+    "db_reconciliation": {
+      "method": "生产只读 SELECT（.secrets/supabase-db-url.txt），只读核验前后各一轮（.mohen/_b12_counts.mjs → .mohen/b12_counts_before.json / .mohen/b12_counts_after.json）",
+      "before": { "saves": 15, "qa_active_saves": 1, "collections": 8, "collection_items": 1, "copies": 0, "notes": 9, "export_requests": 0, "export_receipts": 0, "deletion_requests": 0, "deletion_receipts": 0, "hold_flags": 0, "write_receipts": 188, "typed_refs": 3, "grants": 0 },
+      "after": { "saves": 15, "qa_active_saves": 1, "collections": 8, "collection_items": 1, "copies": 0, "notes": 9, "export_requests": 0, "export_receipts": 0, "deletion_requests": 0, "deletion_receipts": 0, "hold_flags": 0, "write_receipts": 188, "typed_refs": 3, "grants": 0 },
+      "snapshot_equal": true,
+      "saves_by_type": [{ "source_type": "studio_reading_note", "n": 12, "active": 0 }, { "source_type": "work_revision", "n": 3, "active": 3 }],
+      "conclusion": "前后两轮完全一致，零写入；copies 0、export/deletion requests 与 receipts 均 0，与只读 API 返回空列表一致。"
+    }
+  },
+  "local_checks": {
+    "code_changes": "无。本批未修改任何源码、测试、迁移或路由；未运行部署。",
+    "inherited_tests": "既有相关单测与隔离验证按 2026-12-24/2026-12-27 回执继承（个人数据权利隔离 17/17、Studio→Personal 隔离 15/15、P-03 导出/删除隔离 8/8、生产 31/31）；本轮未重跑全量单测（无代码变更，前一轮 Batch-11 全量 230 文件 2046 passed / 2 skipped 覆盖当前 HEAD）。"
+  },
+  "ci_known_unrelated_failures": [
+    "GitHub Actions build job：AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（scripts/guards/check-authority-routing.mjs，本地 EXIT=1，既有无关失败）",
+    "isolated-m1-http（既有无关失败）"
+  ],
+  "known_retained_boundaries": [
+    "PER-022 导出：308 准入 HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED（无 ExportRequest/ExportJob/ExportReceipt 契约，无 B 线实施授权）；本轮不新增导出 API/任务/文件契约，不把 PersonalDataGrant 当导出许可，不复制源模块内容、不推断导出范围；导出契约点级设计补充待独立审查后再核准入。",
+    "PER-023 删除：308 准入 HOLD_A_POINT_DESIGN_SUPPLEMENT_REQUIRED（无删除请求/任务/回执契约，无 B 线实施授权）；单札记软删与 Grant 撤回不构成用户级删除；本轮不新增删除 API/任务/回执，不跨模块硬删或级联，不执行任何真实用户导出或删除。",
+    "XWK-007：仅 A 线 Studio→Personal 专属设计补充准入，不允许代码/API/Schema/RLS/GRANT/Runtime/生产实施；PD-06 Reference/Copy 真源、私有专题集与 Project 分离、删除收藏不删来源等既有实现继承，不新增改动。",
+    "XWK-018：仅 B 线 Personal/world 真源隔离、TypedRef 精确 Revision、Principal/Grant/purpose/grantee 默认拒绝、迁移账本/真实 Schema 对账及备份恢复定点整改要求；本批不执行生产 DB/Schema/Migration/RLS/GRANT/数据/备份操作，未改触发器或权限。",
+    "A16 指出的 WP-G6-06/07 E 类差额（typed_ref_state 逐读 rights/access/purpose；Copy 应用与触发器回查 Studio 权威修订；导出过滤软删父对象并解除 TagAssignment；导出七日到期调度清除；data_hold_flags 增 COPIES 与删除函数按保留例外处理；删除预览显示 copies 计数与 sourceObjects 文案修正；历史回执补 P-03 六表/Copy 计数；LiveExportManager 幂等键复用与未知回执对账）均无当前代码准入，只登记保留，未实施、未造 Copy/导出/删除数据。",
+    "C-05 DEFER：WATCH 收藏/札记/稍后继续三按钮保持 disabled，未接个人动作（04-01 HOLD_AFFECTED_ACTION_ONLY；Batch-16/19 范围）；WATCH 不得直写私人表。",
+    "生产 Copy 仍 0 行（Copy 写入门保持拒绝，生产无合法 Copy 正例）；导出/删除请求与回执均 0 行；真实导出/删除/撤权与七日期限清理正向证据保持未获准、单列不推算通过。",
+    "PersonalDataGrant 激活保持 503 GRANT_ACTIVATION_HOLD（grants 0 行），未做任何 Grant 写入。",
+    "四次 Owner 体验门未动：本轮未做 09→10 第一次 Owner 验收，不代签；按用户指令不停等验收、按 README 唯一顺序推进。"
+  ],
+  "test_data_cleanup": "本批全程只读，未写入任何数据、未创建夹具、未调用写接口；DB 前后计数一致（snapshot_equal=true）。",
+  "next_step": "Batch-12 整卡技术准出（限制性，0 新代码 + 只读回归 + 既有证据继承）。按 README §18 唯一顺序 11→12→14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-14（EXP 证据、空间与失效）；先核既有 2026-12-24/12-27 回执与 308 准入，仍有准入内差额才动工，不得并行或跳卡。"
+}
