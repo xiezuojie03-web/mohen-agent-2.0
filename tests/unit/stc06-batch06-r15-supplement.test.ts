@@ -61,6 +61,8 @@ describe("R15 补证回写与 U1 快照重评", () => {
       u1DecisionHistory: [{ receipt_id: "r1", decision: "Accept", snapshot_digest: digestBefore, checkpoint_version: 1 }],
     };
     expect(readEvidenceAcceptProjection(withDecision, TASK).decision?.current_valid).toBe(true);
+    // 无补证时摘要口径不变：不因新增空数组字段就把未变化的旧决定判为失效。
+    expect(computeEvidenceSnapshotDigest({ ...saved, supplements: [] }, TASK)).toBe(digestBefore);
     const supplemented = {
       ...withDecision,
       supplements: [{ supplement_id: "s1", asset_id: ASSET, revision_id: REV, content_hash: HASH }],
