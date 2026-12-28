@@ -3643,3 +3643,8 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 - 起始 main 1da5fb975da01b50beff0a5808a2ec3061b022df，前次七文件回读一致。入口和设计基线按立项记录复核，AUTHORITY_INDEX 67fd05c00e722612556a6d012e315ff768be960b，PLAN V6.31 未变。读专项入口和 02-Focus §1—4、sample/interaction.js 2dde0abbdd97232020cc96a4614d7e6e9cd19330。
 - Owner 暂不评价 V0.2，授权继续。ChatGPT 执行「design(studio): 保留 V0.2 待评，增加从已有稿件出发的伴读与局部试改 V0.3」，更新专项 README、新增 03-Reading.md 与 reading/ 两文件，本条追加。提交见 Git 历史并按协议 §4 回读。
 - 两种样稿载体各六个视口本地交互验证见 03-Reading §4。两版结论待反馈。无正式合同和生产变更，真实模型、工程审计、线上运行和 Owner 验收 NOT_RUN。
+
+## 2026-12-28｜STUDIO-UX-20261228-04 · 从问题进入材料
+
+- 执行方 ChatGPT，起始 main ae8cdafc2d2075131708c14ccbb0ba89e40398b1，上批五文件已回读。沿用立项与上批六入口 SHA，PLAN V6.31。复核专项 README、03-Reading 和其样稿，读取维基文库两篇张岱小品，出处见 04-Discovery §4。
+- 提交「design(studio): 从自然语言到材料发现，试验同一舞台内的墨痕协作 V0.4」。更新专项入口、AUTHORITY_INDEX §8 和本条，新增 04-Discovery.md、lake/ 两源文件。提交 SHA 见 Git 历史。六视口目录和单文件交互检查范围见 §4。未定正式布局，真实检索、AI、工程与生产验证 NOT_RUN，验收保留。

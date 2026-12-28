@@ -171,3 +171,5 @@
 
 - **STUDIO-UX-20261228**｜[《Studio 沉浸式研究与创作体验重新构思》](../../results/Studio/Immersive/README.md) §1—3 为 Owner 反馈、授权和设计起点，§4—7 为待验证假设、取舍及成果导航。适用本次 Studio 体验研究与后续经确认的设计修订。专项独立于 STC-06 施工和验收，不修改 R4 现行适用范围，不作为工程变更指令。正式体验修订按 MHKA-02 §16 回到原权威文件。
 - **STUDIO-UX-20261228-02**｜[第二轮样稿与 Owner 反馈 §1—2](../../results/Studio/Immersive/02-Focus.md)。Owner 认可 V0.1 方向，继续研究舞台、墨痕及操作入口的注意力分配。适用本专项后续提案与试用，未签收 V0.2 或更改正式体验合同。
+
+- **STUDIO-UX-20261228-04**｜[自然语言起步与嵌入式协作试验 §1—3](../../results/Studio/Immersive/04-Discovery.md)。适用后续 Studio 体验研究。Owner 提出假设，未裁定嵌入方式或签收样稿。
