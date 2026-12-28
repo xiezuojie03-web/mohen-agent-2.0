@@ -3624,3 +3624,10 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
   - tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md §1—3 ed6f44e49b4774b5396eb5af7d73bf57cc2162b8
   - governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md §4—6 5f16a42079d097eff07b5c42574ce05093e278f0
 - 提交「docs(studio): 成立《Studio 沉浸式研究与创作体验重新构思》独立专项，保存 Owner 认可的设计起点」。新增 tasks/results/Studio/Immersive/README.md，更新 AUTHORITY_INDEX §8 和本记录。核对 R4 入口和宽度 320—520、默认 400、五阶段含回退、验收保留与设计假设分界。提交 SHA 见本条 Git 历史，提交后按同一提交回读。没有施工变更、能力状态变化或代签。工程测试、生产及用户验证 NOT_RUN。
+
+## 2026-12-28｜STUDIO-UX-20261228 · 首轮体验推演与样稿
+
+- main 基线 59ed66e0457142a6db434de3a52356bf4ba9de74，立项提交 3 文件逐一按 Blob 和全文回读相符。沿用上一条六入口与设计依据，AUTHORITY_INDEX 现为 20a8e2d989473f8cfc547773a6f462fd7eb57720；其余入口未变，PLAN V6.31、当前施工断点及 Owner 验收状态不变。
+- 执行方 ChatGPT，提交「design(studio): 用一扇门推演共同观察、原处试写和安静通读，附独立交互样稿 V0.1」。在 tasks/results/Studio/Immersive/ 增补 README 链接、01-Experience.md 与 sample/index.html、sample/interaction.js。此处为隔离交互样稿，不接生产，不改变现行体验合同、STC 或任何实际工作面。
+- Edge 159，目录样稿与单文件体验版均在 1440×900、1280×720、1920×1080、390×844、320×700 执行预设路径。滚动与近景画面边界复核后，修正近景遮住翻幕控件问题。两版复测均完成指认、对照、字号、札记、试改、撤销、未定稿回查、返回、通读、刷新及清除，未检出页头/舞台/讨论区横向溢出或页面异常。范围见 01-Experience §6。提交和回读按 §4 以本条对应 Git 提交为准。
+- Owner 实际体验待反馈；工程审计、生产、真实模型、真实研究和交付测试 NOT_RUN。下次按首轮反馈改样稿，再用长文异读和已有草稿反证，不以样稿代签。
