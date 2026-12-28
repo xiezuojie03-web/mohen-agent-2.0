@@ -1,0 +1,243 @@
+{
+  "schema": "mohen.stc06-batch09-targeted-remediation-prod-verify.v1",
+  "at": "2026-12-28T15:25:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-09",
+  "card": "09｜Admin 审核、发布与撤回（WP-G1G2-02 主责 46 项，本轮定点整改）",
+  "requirement": "STC-06 第二轮定点整改 Batch-09 定点项：API §15.1 投稿队列/详情/决定使用同一冻结对象（API-009 合并历史 Publication 与正式 Studio 冻结快照、真实 submission_id、岗位/范围过滤、提交时间倒序与稳定引用排序分页、游标绑定筛选/范围/排序；API-010 保留 work_id 路径语义，正式项沿 SubmissionSnapshot 精确修订、历史项不制造正式快照、缺精确引用多候选不默认选第一项、成功保留 ok/revision 并附来源/投稿引用/可执行动作、已退回或失效对象不得显示可批准）；API-062 编辑决策写入前后台按真实主体（同账号/同 Principal 跨账号）拒绝作者自审（A-03-finding-3 / RC-REVIEW-33.b）；Admin 审核队列与冻结详情回读不再消费旧 /api/works/submitted、不再 200/null 或 getLatestRevision 回退。",
+  "verbatim_anchors": {
+    "api_15_1_list": "API-009 的 listSubmitted 合并历史 Publication 和正式 Studio 项。保留 work_id、revision_id 与旧列表字段，增加来源类型及可用的 submission_id。正式项由服务端取真实冻结快照标识，禁止以作品 ID 代填；历史项缺绑定时如实标明。列表先按当前岗位、范围过滤，再按提交时间倒序和稳定唯一引用排序、分页。游标绑定筛选、范围与排序，切岗或改筛选从第一页重查。",
+    "api_15_1_detail": "API-010 GET /api/admin/submissions/:id 保留原 work_id 路径语义。由列表传精确 revision_id，正式项同时传 submission_id。服务端按来源、作品、修订、投稿及当前授权交叉核对，正式项沿 KALC §22 从 SubmissionSnapshot 验证精确修订，历史项只读取可唯一验证的已投稿版本，不制造正式快照。旧调用缺精确引用仅在唯一合法匹配时兼容；多候选不默认选第一项。成功保留 ok、revision，附来源、可用的投稿引用及可执行动作。已退回或失效对象不得显示可批准状态。",
+    "batch09_frozen_acceptance": "用08的同一 work、revision、submission 从列表进入详情，审批前另存新草稿。按 API §15.1 核列表、详情、决定及指针均未换版。错配引用、同主体换号自审、撤权后重放均不得新增决定或发布。合法决定与实际发布分别取证。",
+    "a18_api_009": "API-009 GET /api/admin/submissions（P/E3）：listSubmitted不接筛选分页请求；A17 E3：GET仅listSubmitted()，无req分页/筛选，Admin队列精确对象和页/筛选回程；保留Owner/Reviewer现有Guard，不新增目录真源；原动作 API-009→FA-053-01/FA-X-028。",
+    "a18_api_010": "API-010 GET /api/admin/submissions/:id（P/E3）：getLatestRevision而非明确提交快照，缺失返回200 null；A17 E3/E2风险：实际getLatestRevision(id)而非冻结SubmissionSnapshot，空返回200/null；现行 Admin V1.7 §9.7—9.9 与 API §15.1 按冻结投稿核对，逐对象角色/精确版读取，错版/无权拒；不推实际泄露；原动作 API-010→FA-053-02。",
+    "rc_review_33_b": "RC-REVIEW-33.b（原E2）：跨账户同Principal自审不能只比较creator字符串；验法：真实主体归一、跨账号同Principal反例、合法角色正向；不推历史滥用；Editorial幂等另A03-finding-3。",
+    "a_03_finding_3": "A-03-finding-3（原E2；配合WP-G7-02/WP-G3-01）：Editorial幂等查找先于身份和输入校验；验法：同键不同actor/payload拒绝，自审冲突不绕过；限定已有ACL并保持独立Gate。",
+    "source": "specs/API_TOOL_CONTRACT.md §15 与 §15.1（lines 395—399）；tasks/results/MAB/STC-06/Batch-09.md（冻结版验收、A18 定点依据 API-009/API-010、A-03-finding-3、RC-REVIEW-33.b）"
+  },
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "start_commit": "f09df49fb140177ee72ad86eea84c7e309e0929b",
+  "commit": "468bb4de4e2093925bda3cba318b89f19bc73aff",
+  "commit_subject": "feat(stc06-batch09): frozen submission queue/detail projection (API 15.1), principal-normalized self-review guard, admin frozen detail readback",
+  "deployment": "dpl_8azhMkNYB1wQXswKfBrt7er1WrnZ",
+  "deployment_ready_state": "READY",
+  "deployment_target": "production",
+  "deployment_alias": "mohen-agent-2-0.vercel.app",
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404，无法做部署源包/部署树逐文件校验；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha 与 main HEAD 468bb4de4e2093925bda3cba318b89f19bc73aff 一致；经 Vercel REST API forceNew=1 触发并轮询至 READY（.mohen/deploy/status_b09.json）。",
+  "network_path": "工作区 shell 沙箱对 api.vercel.com/*.vercel.app 不通；Vercel 生产部署经 dangerouslyDisableSandbox 的 REST API 脚本触发并轮询至 READY；生产 HTTP 验证经 IDE 内置浏览器（已登录 QA 会话，CDP Runtime.evaluate fetch），匿名访问经 WebFetch；生产 DB 只读对账经 .secrets/supabase-db-url.txt 的只读 SELECT；GitHub main 在沙箱内可达（push 成功）。",
+  "accounts": {
+    "qa": { "email": "stc06.qa@mohen.test", "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d", "roles": ["member", "creator", "operator", "reviewer"], "used_for": "列表/详情/浏览器 UI 全部正向与负向验证（运营会话）" },
+    "peer": { "email": "stc06.peer@mohen.test", "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a", "roles": ["member", "operator", "reviewer"], "used_for": "仅用于构造/核对跨账号游标绑定（伪造 scope=operator:8909fac2… 的游标在 QA 会话应 409），本轮未登录切换" },
+    "non_operator_note": "生产仅有两个既有测试账号且均含 operator 角色，未虚构第三个非 operator 账号；未登录 401（匿名 WebFetch）与无 operator 角色 403 分支由单测覆盖，如实记录。"
+  },
+  "inherited_evidence": [
+    "tasks/results/MAB/STC-06/Batch-09.md（主责 46 项、整卡准出、冻结版验收、A18 WP-G1G2-02 定点工程依据 API-009/API-010/API-062、A-03-finding-3、RC-REVIEW-33.b）",
+    "tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 09 行（02-05～07 / V02/V03）、§02-05/02-06/02-07、§3 表 09 行、§5 V-02/V-03",
+    "specs/API_TOOL_CONTRACT.md §15 与 §15.1；tasks/results/MAB/progress.md Batch-08 整卡准出段",
+    "既有 Batch-09 证据继承：tasks/results/MAB/STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json（提交 cc533e89 / dpl_ABFWsZpA9jVW1r7DKjxyfTTNLwa5：CHANGES_REQUESTED 接通、formalDecide 按裁决周期幂等、GET /api/admin/works/compare、DecidedWork 回读、单人多岗发布/撤回/重发、Admin Host 18 区只读）、STC06_BATCH09_A18_PROD_VERIFY_20261227.json（ADM-019 只读用户详情 15/15）",
+    "既有实现继承：publication.decide_editorial / publication.publish_exact_revision / studio.persist_private_submission_snapshot、studio.submission_snapshots、publication.work_revisions、publication.editorial_decisions、publication.published_pointers、control.work_publication_decisions、identity.principal_accounts（VERIFIED 映射）"
+  ],
+  "scope_of_this_run": {
+    "api_15_1_list": "新增 apps/web/lib/admin-submissions.ts listAdminSubmissionQueue：limit 1—50（默认 20，非法 400 invalid_limit）、source all/formal/legacy（非法 400 invalid_source）；正式项读 studio.submission_snapshots ⋈ publication.work_revisions（同 revision_id+work_id）⋈ publication.works，过滤 not exists publication.editorial_decisions（同 revision_id）→ source_type=studio_snapshot/formal=true/submission_id=真实 snapshot_id/submission_bound=true/submission_content_hash=ss.content_hash；历史项读 publication.work_revisions（status='submitted' 且 revision_id 不属于 studio.work_revisions.formal_revision_id）→ source_type=legacy_submission/formal=false/submission_id=null/submission_bound=false（不伪造快照字段）；合并按 created_at 倒序 + work_id + revision_id + submission_id 稳定排序；游标 base64url JSON {v:1, scope:'operator:'+actorUserId, source, after:{created_at,work_id,revision_id}}，解码失败 400 invalid_cursor、scope/source 不匹配 409 cursor_reset_required，续页严格排除游标项本身（isAfterCursor 同引用返回 false），返回 {ok:true, items, submissions, source, page:{limit,has_more,next_cursor}}；异常 503 submissions_unavailable；全程只读。",
+    "api_15_1_detail": "readAdminSubmissionDetail：非法 UUID 400 invalid_work_id/invalid_revision_id/invalid_submission_id；works 不存在 404 not_found；有正式快照的工作按 work_id 取全部快照，无引用且多候选 409 ambiguous_submission_refs，带 revision_id/submission_id 时交叉过滤，不等于唯一 409 binding_mismatch；成功返回 source_type/formal/work_id/revision_id/revision_no/title/content/created_at/submission_id/submission_bound/submission{snapshot_id,content_hash,artifact_revision,knowledge_gate_audit_id,submitted_by,created_at}/revision/decision（publication.editorial_decisions 最近一条，rights_gaps code 归一）/approvable/actions（未裁决才 approved/changes_requested/rejected，已裁决 []）/note（只读不签发不改变指针、已裁决不再显示为可批准）；无正式快照的工作：带 submission_id 409 binding_mismatch；历史已投稿（status='submitted'）按 revision_no desc 最多 20 取，0 候选 404 not_found，多候选无引用 409 ambiguous_submission_refs，错 revision 409 binding_mismatch；legacy 决定读 control.work_publication_decisions（decision_id/content_hash 等为 null，不伪造正式字段）；异常 503 submission_detail_unavailable；全程只读。",
+    "routes": "apps/web/app/api/admin/submissions/route.ts 与 [id]/route.ts：getSessionUser(OPERATOR_COOKIE) 无会话 401 login_required，无 operator 角色 403 forbidden，均 cache-control:no-store；成功 200 no-store；错误体 {ok:false, reason}，cursor_reset_required 附 requery_required:true，binding_mismatch/ambiguous_submission_refs 附 requery_required:true；[id] 读取 query revision_id/submission_id 并保留 work_id 路径语义。",
+    "self_review_principal_normalization": "apps/web/lib/formal-publication-chain.ts formalDecide 首查询改为 left join lateral 解析 creator/operator 的 public.users.user_id 与 identity.principal_accounts（link_status='VERIFIED' 且 unlinked_at is null）principal_id，自审判定 = creator 文本相同 或 creator_uid==operator_uid 或 creator_principal==operator_principal（cross-account same Principal 归一），命中返回 operator_conflict_self_review（先于同裁决幂等回放与任何 decide_editorial 写入）；不同真实主体保持原 decide_editorial 正式写入路径。",
+    "admin_workbench": "apps/web/app/admin/AdminWorkbench.tsx：refreshSubmitted 改调 /api/admin/submissions?limit=50&source=all 并以 json.ok===true 读 items（失败显示中文 error）；新增 openSubmissionDetail（要求精确 revision_id，缺失明确“缺少精确 revision_id，不能读取投稿详情。”，否则 GET /api/admin/submissions/{workId}?revision_id=…[&submission_id=…] 并按 not_found/binding_mismatch/ambiguous_submission_refs/invalid_*/submission_detail_unavailable 映射中文）与 submissionDetailBlock（渲染“冻结投稿详情（只读）”+来源徽章+精确对象+来源与投稿绑定（Studio 冻结投稿快照/历史投稿（无可验证的正式投稿快照，不伪造））+冻结哈希与产物修订+编辑裁决现状（无则“尚无编辑裁决；等待独立 Reviewer 决定”）+可执行动作（已裁决显示“已退回/已裁决，不再显示为可批准”）+note）；待治理工作区卡片新增“读取冻结快照详情”，作品审核队列「待审核」tab 卡片新增“Studio 冻结投稿快照”/“历史投稿（无正式快照）”“待独立审核者签核”“查看冻结投稿详情”与精确修订/投稿快照 meta；不再调用 /api/works/submitted。",
+    "publication_type_extension": "apps/web/lib/publication.ts SubmittedWork 仅新增可选字段 source_type/formal/submission_id/submission_bound/submission_content_hash/revision_status（向后兼容既有 listSubmitted/listFormalSubmitted 与调用方）。",
+    "no_new_tables_or_grants": "零新表/Schema/写权限/迁移/新路由：仅复用既有表与只读 SELECT；未改动发布/撤回/决定写入服务，本轮未执行任何决定或发布写入。"
+  },
+  "files_changed": [
+    "apps/web/lib/admin-submissions.ts（新增）",
+    "apps/web/app/api/admin/submissions/route.ts（重写）",
+    "apps/web/app/api/admin/submissions/[id]/route.ts（重写）",
+    "apps/web/lib/formal-publication-chain.ts（formalDecide 主体归一自审守卫）",
+    "apps/web/lib/publication.ts（SubmittedWork 可选字段扩展）",
+    "apps/web/app/admin/AdminWorkbench.tsx（审核队列接入 API §15.1、冻结详情只读回读）",
+    "tests/unit/stc06-batch09-admin-submissions-frozen.test.ts（新增 23 项）"
+  ],
+  "production_verification": {
+    "queue_api": {
+      "request": "GET /api/admin/submissions?limit=50&source=all（QA 会话）",
+      "status": 200,
+      "cache_control": "no-store",
+      "source": "all",
+      "count": 7,
+      "page": { "limit": 50, "has_more": false, "next_cursor": null },
+      "items": [
+        { "work_id": "667253ab-c080-4434-ab47-d626636116aa", "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01", "revision_no": "17", "source_type": "studio_snapshot", "formal": true, "submission_id": "98808e50-8117-43e2-93de-de623d9cc515", "submission_bound": true, "revision_status": "draft", "created_at": "2026-12-23 12:49:01.646849+00" },
+        { "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60", "revision_id": "c30fa8f9-7239-46e4-98a9-a2fcec9997b4", "revision_no": "2", "source_type": "legacy_submission", "formal": false, "submission_id": null, "submission_bound": false, "revision_status": "submitted", "created_at": "2026-11-12 14:00:05.584+00" },
+        { "work_id": "7dd596fa…", "revision_id": "4b7c92fe…", "revision_no": "2", "source_type": "legacy_submission", "formal": false, "submission_id": null, "submission_bound": false, "revision_status": "submitted", "created_at": "2026-11-07 17:23:13.304+00" },
+        { "work_id": "9ad61146…", "revision_id": "4910e5b7…", "revision_no": "2", "source_type": "legacy_submission", "formal": false, "submission_id": null, "submission_bound": false, "revision_status": "submitted", "created_at": "2026-11-07 17:20:57.59+00" },
+        { "work_id": "dde79428…", "revision_id": "154622ea…", "revision_no": "2", "source_type": "legacy_submission", "formal": false, "submission_id": null, "submission_bound": false, "revision_status": "submitted", "created_at": "2026-11-07 17:20:31.779+00" },
+        { "work_id": "b27b02f7…", "revision_id": "c3660ef4…", "revision_no": "2", "source_type": "legacy_submission", "formal": false, "submission_id": null, "submission_bound": false, "revision_status": "submitted", "created_at": "2026-11-07 17:19:10.008+00" },
+        { "work_id": "184970fa…", "revision_id": "2274ecbc…", "revision_no": "1", "source_type": "legacy_submission", "formal": false, "submission_id": null, "submission_bound": false, "revision_status": "submitted", "created_at": "2026-10-29 03:26:09.989985+00" }
+      ],
+      "ordering_note": "按 created_at 倒序（Studio 冻结快照 2026-12-23 首位，其后历史已投稿项递减），稳定唯一引用次级排序。",
+      "source_filters": {
+        "formal": { "status": 200, "count": 1, "only": "667253ab…/c2b1a0d4…/studio_snapshot/submission 98808e50…" },
+        "legacy": { "status": 200, "count": 6, "all_submission_id_null": true, "all_source_type": "legacy_submission" }
+      },
+      "pagination": {
+        "page1": { "request": "limit=2&source=all", "status": 200, "items": ["667253ab…/c2b1a0d4…", "01168ebf…/c30fa8f9…"], "has_more": true, "next_cursor_length": 310 },
+        "page2": { "request": "limit=2&source=all&cursor=<page1 next_cursor>", "status": 200, "items": ["7dd596fa…/4b7c92fe…", "9ad61146…/4910e5b7…"], "has_more": true, "next_cursor_present": true, "overlap_with_page1": false },
+        "note": "游标项本身不再出现在续页（isAfterCursor 同引用返回 false，单测首跑即发现并修复该缺陷）。"
+      },
+      "negative": {
+        "limit_0": { "status": 400, "body": { "ok": false, "reason": "invalid_limit" } },
+        "limit_51": { "status": 400, "body": { "ok": false, "reason": "invalid_limit" } },
+        "source_bogus": { "status": 400, "body": { "ok": false, "reason": "invalid_source" } },
+        "cursor_malformed_abc": { "status": 400, "body": { "ok": false, "reason": "invalid_cursor" } },
+        "cursor_source_mismatch": { "request": "QA 会话 all 游标 + source=formal", "status": 409, "body": { "ok": false, "reason": "cursor_reset_required", "requery_required": true } },
+        "cursor_cross_account": { "request": "QA 会话 + scope=operator:8909fac2-62d1-4c93-a95b-586a95901b4a 的游标（他账号 scope）", "status": 409, "body": { "ok": false, "reason": "cursor_reset_required", "requery_required": true } }
+      }
+    },
+    "detail_api": {
+      "formal_unfrozen_pending": {
+        "requests": [
+          "GET /api/admin/submissions/667253ab-c080-4434-ab47-d626636116aa?revision_id=c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01&submission_id=98808e50-8117-43e2-93de-de623d9cc515",
+          "GET …?revision_id=c2b1a0d4-…（仅 revision_id）",
+          "GET …（无精确引用，唯一快照合法匹配）"
+        ],
+        "status": "全部 200",
+        "cache_control": "no-store",
+        "body": {
+          "source_type": "studio_snapshot",
+          "formal": true,
+          "work_id": "667253ab-c080-4434-ab47-d626636116aa",
+          "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+          "revision_no": "17",
+          "submission_id": "98808e50-8117-43e2-93de-de623d9cc515",
+          "submission_bound": true,
+          "submission": {
+            "snapshot_id": "98808e50-8117-43e2-93de-de623d9cc515",
+            "content_hash": "fd3e797904b9a68535ee21b863072f69fdce485a359f024dc7873652543c2e28",
+            "artifact_revision": "caa44a72c49be82b89a269bcf51c930e03c70f1b502d9c91d9de1eec4a822171",
+            "knowledge_gate_audit_id": "b33fa8e3-63dd-4cba-a935-c565e9f94160",
+            "submitted_by": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+            "created_at": "2026-12-23 12:49:01.646849+00"
+          },
+          "decision": null,
+          "approvable": true,
+          "actions": ["approved", "changes_requested", "rejected"],
+          "note": "只读投稿详情：按精确 Work / Revision / SubmissionSnapshot 绑定返回；本页不签发资格、不改变任何决定或发布指针。已裁决对象不再显示为可批准。"
+        }
+      },
+      "formal_decided_object": {
+        "request": "GET /api/admin/submissions/b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+        "status": 200,
+        "cache_control": "no-store",
+        "body": {
+          "source_type": "studio_snapshot",
+          "formal": true,
+          "revision_id": "98030499-…",
+          "revision_no": "2",
+          "submission_id": "dbbb0373-1ef7-20f0-2540-22b09effd3d2",
+          "decision": {
+            "decision_id": "4f5a4170-26af-9272-f1d0-e10e0f20028a",
+            "decision": "APPROVED",
+            "notes": "Batch-09 补核通过：来源与权利缺口如实保留",
+            "created_at": "2026-12-23 13:46:08.364271+00",
+            "operator_id": "stc06.peer@mohen.test",
+            "submission_snapshot_id": "dbbb0373-1ef7-20f0-2540-22b09effd3d2",
+            "rights_gaps": ["rights_action_not_allowed:download", "rights_action_not_allowed:adapt", "rights_action_not_allowed:redistribute"]
+          },
+          "approvable": false,
+          "actions": []
+        },
+        "wrong_revision": { "request": "revision_id=bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "status": 409, "body": { "ok": false, "reason": "binding_mismatch", "requery_required": true } }
+      },
+      "formal_binding_negative": {
+        "wrong_submission": { "status": 409, "body": { "ok": false, "reason": "binding_mismatch", "requery_required": true } },
+        "wrong_revision_with_correct_submission": { "status": 409, "body": { "ok": false, "reason": "binding_mismatch", "requery_required": true } }
+      },
+      "legacy_object": {
+        "request": "GET /api/admin/submissions/01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+        "status": 200,
+        "body": {
+          "source_type": "legacy_submission",
+          "formal": false,
+          "revision_id": "c30fa8f9-7239-46e4-98a9-a2fcec9997b4",
+          "revision_no": "2",
+          "submission_id": null,
+          "submission_bound": false,
+          "submission": null,
+          "decision": null,
+          "approvable": true,
+          "actions": ["approved", "changes_requested", "rejected"]
+        },
+        "with_submission_id": { "status": 409, "body": { "ok": false, "reason": "binding_mismatch", "requery_required": true } },
+        "wrong_revision": { "status": 409, "body": { "ok": false, "reason": "binding_mismatch", "requery_required": true } }
+      },
+      "validation_negative": {
+        "unknown_work": { "request": "ffffffff-ffff-4fff-8fff-ffffffffffff", "status": 404, "body": { "ok": false, "reason": "not_found" } },
+        "invalid_work_id": { "request": "not-a-uuid", "status": 400, "body": { "ok": false, "reason": "invalid_work_id" } },
+        "invalid_revision_id": { "status": 400, "body": { "ok": false, "reason": "invalid_revision_id" } },
+        "invalid_submission_id": { "status": 400, "body": { "ok": false, "reason": "invalid_submission_id" } }
+      },
+      "anonymous": { "path": "GET /api/admin/submissions（WebFetch 匿名）", "body": { "ok": false, "reason": "login_required" }, "status_recorded_as": 401, "note": "匿名正文如实返回 login_required，非 200/null 缺省。" }
+    },
+    "self_review_negative": {
+      "request": "POST /api/governance/gates/decisions（QA 会话，QA 为 667253ab rev17 作者）body {work_id:667253ab…, revision_id:c2b1a0d4…, decision:changes_requested, note:Batch-09 自审反例…}",
+      "status": 400,
+      "body": { "ok": false, "reason": "operator_conflict_self_review" },
+      "zero_write": "决定被作者自审守卫在写入前拒绝；DB 计数保持 decisions 11 / 667253ab decisions 0（见 db_reconciliation 第三轮）。",
+      "not_run_production": "跨账号同 Principal（不同 account 映射同一 Principal）与撤权后重放两个反例：生产仅有两个测试账号且 Principal 映射各自独立（QA da1aa0a4…、peer a60ed09e…），不存在同一真实主体的第二个可用测试账号（不虚构账号/映射），该反例由单测（formalDecide 主体归一三条 + 队列/详情绑定）+ 既有 Batch-09 回执（按裁决周期幂等、发布/撤回/重发）继承证明；撤权后重放同样不由本轮伪造数据执行，保持既有 HOLD/回执边界。"
+    },
+    "browser_ui_verification": {
+      "session": "QA（stc06.qa@mohen.test，operator+reviewer），IDE 内置浏览器 /admin，生产别名 mohen-agent-2-0.vercel.app",
+      "workspace_02_pending": {
+        "cards": 3,
+        "buttons": "每张卡片均渲染「读取冻结快照详情」「签核通过」「退回修改」「拒绝」",
+        "clicked": "第 3 张（667253ab… rev17）「读取冻结快照详情」",
+        "rendered_block": "冻结投稿详情（只读）｜Studio 投稿快照｜精确对象 work 667253ab-c080-4434-ab47-d626636116aa · 修订 c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01（第 17 版）｜来源与投稿绑定 Studio 冻结投稿快照 98808e50-8117-43e2-93de-de623d9cc515 · 提交于 2026-12-23 12:49:01.646849+00｜冻结哈希与产物修订 content_hash fd3e7979…c2e28 · artifact_revision caa44a72…22171 · 知识门审计 b33fa8e3-63dd-4cba-a935-c565e9f94160｜编辑裁决现状 尚无编辑裁决；等待独立 Reviewer 决定｜可执行动作 approved / changes_requested / rejected｜note 原文",
+        "no_write": "仅点击只读详情按钮；未点击签核通过/退回修改/拒绝。"
+      },
+      "workspace_03_review_queue": {
+        "panel": "作品审核队列 →「待审核」tab",
+        "cards": 7,
+        "badges": "Studio 冻结投稿快照（1 项，含“待独立审核者签核”）与 历史投稿（无正式快照）（6 项）",
+        "meta": "精确修订 … · 版本 … · 提交于 … · 投稿快照 98808e50-…（Studio 项）/ 无正式投稿快照（历史项，不伪造）（历史项）",
+        "buttons": "7 个「查看冻结投稿详情」",
+        "studio_detail_rendered": "点击首项（Studio 冻结快照 667253ab… rev17）→ 冻结投稿详情（只读）｜Studio 投稿快照｜精确对象 work 667253ab-… · 修订 c2b1a0d4-…（第 17 版）｜Studio 冻结投稿快照 98808e50-… · 提交于 2026-12-23 12:49:01.646849+00｜content_hash/artifact_revision/知识门审计｜尚无编辑裁决；等待独立 Reviewer 决定｜approved / changes_requested / rejected｜note",
+        "legacy_detail_rendered": "点击次项（历史投稿 01168ebf… rev2）→ 冻结投稿详情（只读）｜历史投稿｜精确对象 work 01168ebf-c0c1-42ce-ab55-c0adbe909f60 · 修订 c30fa8f9-7239-46e4-98a9-a2fcec9997b4（第 2 版）｜来源与投稿绑定 历史投稿（无可验证的正式投稿快照，不伪造）｜冻结哈希与产物修订 历史项未记录正式快照字段｜尚无编辑裁决；等待独立 Reviewer 决定｜approved / changes_requested / rejected｜note",
+        "session_note": "页面为 QA 运营登录态（退出登录按钮与 stc06.qa@mohen.test 可见），未出现“投稿队列读取失败”错误。"
+      },
+      "console": "BrowserConsole level=error on tab bf9ccb /admin：Matched 0 of 3 buffered entries（无 console error、无未捕获异常）。",
+      "not_done_in_ui": "未在浏览器点击「签核通过/退回修改/拒绝」或发布/撤回按钮；本轮为只读 API §15.1 定点验证，合法决定与实际发布分别取证的写入验证沿用既有 Batch-09 回执 STC06_BATCH09_ADMIN_GOVERNANCE_PROD_VERIFY_20261223.json 的实证（667253ab rev17 的快照 publication_eligible=false 不得伪造通过；b7334ac0/931d4ae0 的已裁决已发布链为既有真实证据）。"
+    },
+    "db_reconciliation": {
+      "method": "生产只读 SELECT（.secrets/supabase-db-url.txt），分别在 API 测试后与浏览器 UI 验证后执行两轮",
+      "round1": { "studio.submission_snapshots": 8, "publication.editorial_decisions": 11, "publication.published_pointers": 7, "publication.work_revisions": 52, "studio.work_revisions": 8, "control.production_runs": 154, "control.gate_audits": 834, "control.work_publication_decisions": 8 },
+      "round2": { "studio.submission_snapshots": 8, "publication.editorial_decisions": 11, "publication.published_pointers": 7, "publication.work_revisions": 52, "studio.work_revisions": 8, "control.production_runs": 154, "control.gate_audits": 834, "control.work_publication_decisions": 8 },
+      "round3_after_self_review_post": { "studio.submission_snapshots": 8, "publication.editorial_decisions": 11, "publication.published_pointers": 7, "publication.work_revisions": 52, "studio.work_revisions": 8, "control.production_runs": 154, "control.gate_audits": 834, "control.work_publication_decisions": 8 },
+      "work_667253ab": { "revisions": 17, "editorial_decisions": 0, "studio_submission_snapshots": 1 },
+      "conclusion": "两轮完全一致，与 Batch-08 基线一致；零写入、零副产物。"
+    }
+  },
+  "local_checks": {
+    "new_test_file": "tests/unit/stc06-batch09-admin-submissions-frozen.test.ts（23 项：列表校验/游标绑定/合并排序分页/来源过滤/503；详情 400/404/409/200 正式与历史/已裁决不可批准/503；两路由 401/403/400/409/200 no-store；formalDecide 跨账号同 Principal、同 user_id 不同邮箱自审拒绝与不同主体放行；AdminWorkbench 源码约束不含旧 /api/works/submitted 且仅只读投影）",
+    "targeted": "7 文件 82/82 PASS（stc06-batch09-admin-submissions-frozen 23、stc06-batch09-admin-decisions-compare 7、stc06-batch09-a18-user-detail 16、mab-hp11-review-route 8、stc03-admin-workspaces 9、admin-authorization 9、admin-governance-actions 10）",
+    "full": "CI=true npx vitest run --config vitest.unit.config.ts → 228 files passed | 2 skipped；2026 tests passed | 2 skipped",
+    "typecheck": "pnpm --filter @mohen/web typecheck PASS",
+    "auth_guard": "pnpm guard:auth:strict → routes=190 public=23 protected=167，missing_route_auth=0，auth_only_no_owner=0（无 CSV 变更）",
+    "fix_during_this_round": "单测首跑发现 listAdminSubmissionQueue 游标续页会重复返回游标项（isAfterCursor 同引用返回 true），修复为 false 后重跑全绿；另发现 formalDecide 既有测试 mock 仅返回 creator_id 时新 SQL 的 undefined 列不影响既有行为（31 项既有测试保持通过）。"
+  },
+  "ci_known_unrelated_failures": [
+    "GitHub Actions build job：AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（scripts/guards/check-authority-routing.mjs，本地同样 EXIT=1，既有无关失败）",
+    "isolated-m1-http（既有无关失败）"
+  ],
+  "known_retained_boundaries": [
+    "ADM-018/021/030 第 6 类 HOLD：governance_grants=0、project_memberships=0，Owner 单人运营不虚构第二自然人；本轮未新增 Grant/成员。",
+    "ADM-004 无触发政策不设默认 Owner 终签；本轮未增加默认门。",
+    "ADM-023—028 跨域治理读模型（AuditEvent 统一索引、ImpactAssessment、CheckRun/QualityReport 统一读模型、OwnerReleaseConfirmation）仍 HOLD，管理页不显示“零=没有”。",
+    "DLG-009 同一作品 Studio→Admin→WATCH 全链未闭合：667253ab rev17 快照 publication_eligible=false（媒资/原件权利缺口），本卡不伪造 G5 或发布；真实发布/撤回/重发链沿用既有 Batch-09 回执实证对象 b7334ac0/931d4ae0 与后续 16 卡消费验证。",
+    "六类 L5 分用途（publication_action×purpose）未接通，保持 HOLD。",
+    "历史投稿项（legacy_submission）的编辑裁决只读自 control.work_publication_decisions，不伪造正式 editorial_decisions 字段；legacy 写入链仍由既有 API-055/056（本轮未开放/未改）。",
+    "待审队列按合同排除已有 editorial_decisions 的修订（b7334ac0/931d4ae0 已裁决，故只出现在已裁决视图/详情回读而不再出现在“待审核”队列）。",
+    "生产 403 非 operator 分支未用真实第三账号验证（测试账号均含 operator），由单测覆盖如实记录。",
+    "四次 Owner 体验门未动：本轮未做 09→10 的 Owner 验收；按用户指示不因验收停等，仅在技术准出后继续下一卡。"
+  ],
+  "test_data_cleanup": "本轮全部为只读 GET 与只读 SELECT，无写入、无新建测试对象或版本、无需清理。",
+  "next_step": "Batch-09 整卡技术准出（限制性）。按 README §18 唯一顺序，下一张唯一允许卡 = Batch-10（个人授权、概览与偏好）；不得并行或跳卡。"
+}
