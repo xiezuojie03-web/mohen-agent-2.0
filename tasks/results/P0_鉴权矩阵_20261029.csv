@@ -148,6 +148,7 @@
 /api/studio/research-read,protected,yes,n/a,OK
 /api/studio/research-tasks,protected,yes,n/a,OK
 /api/studio/research-tasks/[id]/events,protected,yes,yes,OK
+/api/studio/research-tasks/[id]/evidence-accept,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/materials,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/messages,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/pause,protected,yes,yes,OK
