@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProductionRelationSummary } from "../../lib/read-model-bridge";
 import type { AdminOverview } from "../../lib/admin-overview";
 import type { AdminUserDetail } from "../../lib/admin-user-detail";
+import type { AdminSubmissionDetail } from "../../lib/admin-submissions";
 import type { DecidedWork, SubmittedWork } from "../../lib/publication";
 import type { Beat } from "../../lib/studio-creation";
 import KnowledgeAssetInspector from "./KnowledgeAssetInspector";
@@ -180,6 +181,12 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
   // 审核队列（operator）
   const [submitted, setSubmitted] = useState<SubmittedWork[]>([]);
   const [submittedLoading, setSubmittedLoading] = useState(false);
+  const [submittedError, setSubmittedError] = useState<string | null>(null);
+  // API-010：按精确 Work / Revision / SubmissionSnapshot 读取冻结投稿详情（只读）
+  const [submissionDetailFor, setSubmissionDetailFor] = useState<string | null>(null);
+  const [submissionDetail, setSubmissionDetail] = useState<AdminSubmissionDetail | null>(null);
+  const [submissionDetailError, setSubmissionDetailError] = useState<string | null>(null);
+  const [submissionDetailLoading, setSubmissionDetailLoading] = useState(false);
 
   // 已有编辑裁决（operator）：待修改 / 已通过待发布 / 已拒绝
   const [decided, setDecided] = useState<DecidedWork[]>([]);
@@ -299,20 +306,68 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
 
   const refreshSubmitted = useCallback(async () => {
     setSubmittedLoading(true);
+    setSubmittedError(null);
     try {
-      const res = await apiFetch("/api/works/submitted");
-      if (res.ok) {
-        const json = (await res.json()) as { works?: SubmittedWork[] };
-        setSubmitted(json.works ?? []);
+      const res = await apiFetch("/api/admin/submissions?limit=50&source=all");
+      const json = (await res.json()) as {
+        ok?: boolean; items?: SubmittedWork[]; submissions?: SubmittedWork[]; reason?: string;
+      };
+      if (res.ok && json.ok === true) {
+        setSubmitted(json.items ?? json.submissions ?? []);
       } else {
         setSubmitted([]);
+        setSubmittedError(
+          json.reason === "cursor_reset_required"
+            ? "队列筛选或岗位已变化，请重新读取第一页。"
+            : `投稿队列读取失败（${json.reason ?? "unknown"}）`
+        );
       }
     } catch {
       setSubmitted([]);
+      setSubmittedError("投稿队列读取失败：网络或服务端错误");
     } finally {
       setSubmittedLoading(false);
     }
   }, []);
+
+  const submissionDetailKey = (workId: string, revisionId: string, submissionId?: string | null) =>
+    `${workId}:${revisionId}:${submissionId ?? ""}`;
+
+  async function openSubmissionDetail(workId: string, revisionId?: string, submissionId?: string | null) {
+    const key = submissionDetailKey(workId, revisionId ?? "", submissionId ?? null);
+    setSubmissionDetailFor(key);
+    setSubmissionDetail(null);
+    setSubmissionDetailError(null);
+    if (!revisionId) {
+      setSubmissionDetailError("缺少精确 revision_id，不能读取投稿详情。");
+      return;
+    }
+    setSubmissionDetailLoading(true);
+    try {
+      const qs = new URLSearchParams({ revision_id: revisionId });
+      if (submissionId) qs.set("submission_id", submissionId);
+      const res = await apiFetch(`/api/admin/submissions/${encodeURIComponent(workId)}?${qs.toString()}`);
+      const json = (await res.json()) as AdminSubmissionDetail & { ok?: boolean; reason?: string };
+      if (res.ok && json.ok === true) {
+        setSubmissionDetail(json);
+      } else {
+        const zh: Record<string, string> = {
+          not_found: "对象不可见或不存在（可能未提交或已不在队列中）。",
+          binding_mismatch: "稿件引用与冻结快照不匹配，请刷新队列后重新选择精确修订。",
+          ambiguous_submission_refs: "该作品存在多个投稿候选，请从列表带精确 revision_id / submission_id 进入。",
+          invalid_work_id: "作品标识无效。",
+          invalid_revision_id: "修订标识无效。",
+          invalid_submission_id: "投稿快照标识无效。",
+          submission_detail_unavailable: "投稿详情服务暂不可用，请稍后重试。",
+        };
+        setSubmissionDetailError(zh[json.reason ?? ""] ?? `投稿详情读取失败（${json.reason ?? "unknown"}）`);
+      }
+    } catch {
+      setSubmissionDetailError("投稿详情读取失败：网络或服务端错误");
+    } finally {
+      setSubmissionDetailLoading(false);
+    }
+  }
 
   const refreshDecided = useCallback(async () => {
     setDecidedLoading(true);
@@ -760,6 +815,68 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
       </div>
     </div>
   );
+
+  // API §15.1：从列表按精确 Work / Revision / SubmissionSnapshot 进入只读详情；
+  // 已裁决对象不再显示为可批准，缺失/错配以明确 reason 拒绝（不回退 latest、不 200/null）。
+  const submissionDetailBlock = (workId: string, revisionId: string, submissionId?: string | null) => {
+    const key = submissionDetailKey(workId, revisionId, submissionId ?? null);
+    if (submissionDetailFor !== key) return null;
+    return (
+      <div className="admin__task-detail">
+        <div className="admin__task-head">
+          <strong>冻结投稿详情（只读）</strong>
+          <span className="admin__badge">{submissionDetail?.source_type === "legacy_submission" ? "历史投稿" : "Studio 投稿快照"}</span>
+        </div>
+        {submissionDetailLoading ? (
+          <p className="admin__asset-meta">正在读取精确冻结对象…</p>
+        ) : submissionDetailError ? (
+          <p className="admin__asset-meta" role="alert">{submissionDetailError}</p>
+        ) : submissionDetail ? (
+          <>
+            <dl className="admin__task-grid">
+              <div>
+                <dt>精确对象</dt>
+                <dd>work {submissionDetail.work_id} · 修订 {submissionDetail.revision_id}（第 {submissionDetail.revision_no} 版）</dd>
+              </div>
+              <div>
+                <dt>来源与投稿绑定</dt>
+                <dd>
+                  {submissionDetail.submission
+                    ? `Studio 冻结投稿快照 ${submissionDetail.submission.snapshot_id} · 提交于 ${submissionDetail.submission.created_at}`
+                    : "历史投稿（无可验证的正式投稿快照，不伪造）"}
+                </dd>
+              </div>
+              <div>
+                <dt>冻结哈希与产物修订</dt>
+                <dd>
+                  {submissionDetail.submission
+                    ? `content_hash ${submissionDetail.submission.content_hash ?? "未记录"} · artifact_revision ${submissionDetail.submission.artifact_revision ?? "未记录"} · 知识门审计 ${submissionDetail.submission.knowledge_gate_audit_id ?? "未记录"}`
+                    : "历史项未记录正式快照字段"}
+                </dd>
+              </div>
+              <div>
+                <dt>编辑裁决现状</dt>
+                <dd>
+                  {submissionDetail.decision
+                    ? `${submissionDetail.decision.decision} · ${submissionDetail.decision.decision_id ?? "历史裁决"} · ${submissionDetail.decision.created_at ?? ""}${submissionDetail.decision.notes ? ` · 理由：${submissionDetail.decision.notes}` : ""}`
+                    : "尚无编辑裁决；等待独立 Reviewer 决定"}
+                </dd>
+              </div>
+              <div>
+                <dt>可执行动作</dt>
+                <dd>
+                  {submissionDetail.approvable
+                    ? submissionDetail.actions.join(" / ")
+                    : "已退回/已裁决，不再显示为可批准"}
+                </dd>
+              </div>
+            </dl>
+            <p className="admin__asset-meta">{submissionDetail.note}</p>
+          </>
+        ) : null}
+      </div>
+    );
+  };
 
   return (
     <div className="admin">
@@ -1395,6 +1512,9 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                                   <button className="admin__send" onClick={() => { setSelectedTaskId(selectedTaskId === w.work_id ? null : w.work_id); setDecisionReason(""); }}>
                                     {selectedTaskId === w.work_id ? "收起详情" : "查看任务详情"}
                                   </button>
+                                  <button className="admin__send" onClick={() => void openSubmissionDetail(w.work_id, w.revision_id)}>
+                                    读取冻结快照详情
+                                  </button>
                                   <button className="admin__send" onClick={() => void decide(w.work_id, w.revision_id, "approved")}>
                                     签核通过
                                   </button>
@@ -1408,6 +1528,7 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                               </div>
                               <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
                               {selectedTaskId === w.work_id && taskDetail(w)}
+                              {submissionDetailBlock(w.work_id, w.revision_id)}
                               {parseBeats(w.content).length > 0 && (
                                 <div className="admin__asset-beats">
                                   {parseBeats(w.content).map((b, i) => (
@@ -1558,6 +1679,8 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                     {reviewTab === 0 && (
                       submittedLoading ? (
                         <div className="admin__empty">加载中…</div>
+                      ) : submittedError ? (
+                        <div className="admin__empty" role="alert">{submittedError}</div>
                       ) : submitted.length === 0 ? (
                         <div className="admin__empty">
                           暂无投稿作品。
@@ -1567,13 +1690,30 @@ export default function AdminWorkbench({ summary }: { summary: ProductionRelatio
                       ) : (
                         <div className="admin__assets">
                           {submitted.map((w) => (
-                            <div className="admin__asset" key={w.work_id}>
+                            <div className="admin__asset" key={`${w.work_id}:${w.revision_id}:${w.submission_id ?? ""}`}>
                               <div className="admin__asset-head">
                                 <span className="admin__asset-title">{w.title}</span>
-                                <span className="admin__badge">待独立审核者签核</span>
+                                <span style={{ display: "flex", gap: 6 }}>
+                                  <span className="admin__badge">
+                                    {w.source_type === "studio_snapshot" ? "Studio 冻结投稿快照" : "历史投稿（无正式快照）"}
+                                  </span>
+                                  <span className="admin__badge">待独立审核者签核</span>
+                                  <button
+                                    className="admin__send"
+                                    onClick={() => void openSubmissionDetail(w.work_id, w.revision_id, w.submission_id ?? null)}
+                                  >
+                                    查看冻结投稿详情
+                                  </button>
+                                </span>
                               </div>
-                              <div className="admin__asset-meta">版本 {w.revision_no} · 提交于 {w.created_at}</div>
+                              <div className="admin__asset-meta">
+                                精确修订 {w.revision_id} · 版本 {w.revision_no} · 提交于 {w.created_at}
+                                {w.source_type === "studio_snapshot"
+                                  ? ` · 投稿快照 ${w.submission_id ?? "未记录"}`
+                                  : " · 无正式投稿快照（历史项，不伪造）"}
+                              </div>
                               <p className="admin__asset-text">独立审核者在“待治理工作”签核通过后，可到「已通过」子页发布。</p>
+                              {submissionDetailBlock(w.work_id, w.revision_id, w.submission_id ?? null)}
                               {parseBeats(w.content).length > 0 && (
                                 <div className="admin__asset-beats">
                                   {parseBeats(w.content).map((b, i) => (

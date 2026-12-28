@@ -184,6 +184,8 @@ export async function formalDecide(
   try {
     const latestRows = await queryRows(
       `select wr.creator_id as creator_id,
+              cr.uid::text as creator_uid, cr.principal_id::text as creator_principal,
+              opr.uid::text as operator_uid, opr.principal_id::text as operator_principal,
               d.decision_id::text as decision_id, d.decision as decision
          from studio.work_revisions wr
          left join lateral (
@@ -192,13 +194,37 @@ export async function formalDecide(
             where revision_id = wr.revision_id
             order by created_at desc limit 1
          ) d on true
+         left join lateral (
+           select u.user_id as uid, pa.principal_id
+             from public.users u
+             left join identity.principal_accounts pa
+               on pa.account_user_id = u.user_id and pa.link_status = 'VERIFIED' and pa.unlinked_at is null
+            where u.user_id::text = wr.creator_id or lower(u.email) = lower(wr.creator_id)
+            limit 1
+         ) cr on true
+         left join lateral (
+           select u.user_id as uid, pa.principal_id
+             from public.users u
+             left join identity.principal_accounts pa
+               on pa.account_user_id = u.user_id and pa.link_status = 'VERIFIED' and pa.unlinked_at is null
+            where u.user_id::text = :'op' or lower(u.email) = lower(:'op')
+            limit 1
+         ) opr on true
         where wr.revision_id = :'rid'::uuid`,
-      { rid: revisionId }
+      { rid: revisionId, op: operatorId.trim() }
     );
     const latest = latestRows[0];
     if (!latest) return { ok: false, reason: "revision_not_found" };
     // 即使同裁决幂等回放，作者自审也必须先被拒绝，不得绕过数据库 OPERATOR_CONFLICT 校验。
-    if (String(latest.creator_id ?? "") === operatorId) {
+    // A-03-finding-3：按真实主体归一（同账号/同 Principal 跨账号）判断，不只比较 creator 字符串。
+    const creatorText = String(latest.creator_id ?? "").trim().toLowerCase();
+    const operatorText = operatorId.trim().toLowerCase();
+    const sameActor =
+      (creatorText !== "" && creatorText === operatorText)
+      || Boolean(latest.creator_uid && latest.operator_uid && String(latest.creator_uid) === String(latest.operator_uid))
+      || Boolean(latest.creator_principal && latest.operator_principal
+        && String(latest.creator_principal) === String(latest.operator_principal));
+    if (sameActor) {
       return { ok: false, reason: "operator_conflict_self_review" };
     }
     if (latest.decision_id && String(latest.decision) === decision) {

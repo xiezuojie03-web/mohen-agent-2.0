@@ -37,6 +37,13 @@ export interface SubmittedWork {
   revision_no: string;
   created_at: string;
   content: string;
+  /** API §15.1：来源类型与真实冻结快照引用（历史项 submission_id 为 null，不伪造正式快照）。 */
+  source_type?: "studio_snapshot" | "legacy_submission";
+  formal?: boolean;
+  submission_id?: string | null;
+  submission_bound?: boolean;
+  submission_content_hash?: string | null;
+  revision_status?: string | null;
 }
 
 export type CreationResult =
