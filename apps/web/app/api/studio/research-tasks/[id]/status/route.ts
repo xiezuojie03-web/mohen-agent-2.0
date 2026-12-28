@@ -2,6 +2,7 @@ import {signDatabaseSessionToken} from "../../../../../../lib/auth";
 import { NextResponse } from "next/server";
 import { getTaskReceipts, getTaskStatus } from "../../../../../../lib/studio-research";
 import { computeResearchNextAllowedActions, readResearchUserState } from "../../../../../../lib/research-task-view";
+import { readEvidenceAcceptProjection } from "../../../../../../lib/studio-evidence-accept";
 import { canAccess } from "../../../../../../lib/ownership";
 import { getSession } from "../../../../../../lib/session";
 
@@ -31,11 +32,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const receipts = await getTaskReceipts(id, session.uid);
   const { status, checkpoint } = task as { status?: unknown; checkpoint?: unknown };
   const nextAllowedActions = computeResearchNextAllowedActions({ status, checkpoint }, receipts);
+  let checkpointObject: Record<string, unknown> = {};
+  try {
+    const parsed = typeof checkpoint === "string" ? JSON.parse(checkpoint) : checkpoint;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) checkpointObject = parsed as Record<string, unknown>;
+  } catch { checkpointObject = {}; }
   return privateJson({
     ok: true,
     task,
     receipts,
     next_allowed_actions: nextAllowedActions,
     user_state: readResearchUserState(checkpoint),
+    u1_evidence_accept: readEvidenceAcceptProjection(checkpointObject, id),
   });
 }

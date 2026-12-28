@@ -661,6 +661,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           ok?: boolean;
           user_state?: string | null;
           task?: { task_id?: string; prompt?: string; status?: string; checkpoint?: unknown };
+          u1_evidence_accept?: { decision?: { receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null } | null;
         };
         if (cancelled || !response.ok || body.ok !== true || body.task?.task_id !== taskId) return;
         const raw = body.task.checkpoint;
@@ -716,6 +717,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             ? { confirmedDraftKey: researchBriefFingerprint(restoredBrief) } : {}),
           gapProjection: restoredGapProjection,
         });
+        const u1 = body.u1_evidence_accept?.decision ?? null;
+        const validAccept = Boolean(u1 && u1.current_valid && u1.decision === "Accept");
+        setU1DecisionReceipt(u1 ?? null);
+        setEvidenceAccepted(validAccept);
         setResumeNotice("已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求。");
         if (!decision && boundProjectId) {
           const projectMaterials = await loadProjectMaterials(boundProjectId);
@@ -846,13 +851,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       let priorProduction:StudioProductionReadback|null=null;
       let priorD00Authorization:StudioD00AuthorizationReadback|null=null;
       let priorFailureNavigation:Dlg008FailureNavigation|null=null;
+      let restoredU1Decision:{receipt_id:string;decision:string;checkpoint_version:number;current_valid:boolean}|null=null;
       if (task) {
         const statusResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
         const statusBody=await statusResponse.json() as {ok?:boolean;user_state?:string|null;task?:{
           task_id?:string;prompt?:string;status?:string;checkpoint?:unknown
-        }};
+        };u1_evidence_accept?:{decision?:{receipt_id:string;decision:string;checkpoint_version:number;current_valid:boolean}|null}|null};
         if (!statusResponse.ok || !statusBody.ok || !statusBody.task || statusBody.task.task_id!==task.task_id)
           throw new Error("无法确认历史任务的当前资格和项目归属。");
+        restoredU1Decision=statusBody.u1_evidence_accept?.decision ?? null;
         const raw=statusBody.task.checkpoint;
         let checkpoint:Record<string,unknown>={};
         try {
@@ -997,6 +1004,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setStage(3);
       }
       if (restored) {
+        setU1DecisionReceipt(restoredU1Decision);
+        setEvidenceAccepted(Boolean(restoredU1Decision && restoredU1Decision.current_valid && restoredU1Decision.decision === "Accept"));
         lastTaskIdRef.current=restored.taskId;
         setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending,userState:restored.userState});
         const restoredReceipt = restored.u0Receipt && restored.u0Receipt.task_id === restored.taskId ? restored.u0Receipt : null;
@@ -1070,6 +1079,10 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [submitted, setSubmitted] = useState(false);
   // §11.5.11.3 B.7：U1 只由用户显式「接受当前证据边界并进入认识」确认；生成方案不再是 U1。
   const [evidenceAccepted, setEvidenceAccepted] = useState(false);
+  // 02-01 U1：真实服务端证据接受决定回执（刷新/重开由 status.u1_evidence_accept 回读）
+  const [u1DecisionReceipt, setU1DecisionReceipt] = useState<{ receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null>(null);
+  const [u1DecisionBusy, setU1DecisionBusy] = useState(false);
+  const [u1DecisionMsg, setU1DecisionMsg] = useState<string | null>(null);
   // §11.5.11.3 D.7：U3 只在创作阶段对精确修订确认并保存成功后成立，不等同于 U4 提交。
   const [versionConfirmed, setVersionConfirmed] = useState(false);
   const [versionConfirmBusy, setVersionConfirmBusy] = useState(false);
@@ -2143,6 +2156,64 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }
   }
 
+  /** 02-01 U1：真实决定经服务端当前快照摘要与版本校验后持久化到既有研究任务检查点与事件。 */
+  async function submitU1Decision(decision: "Accept" | "Reject" | "Defer" | "Continue") {
+    if (demo) {
+      if (decision === "Accept") {
+        setEvidenceAccepted(true);
+        setDemoStudioGateMarks({ evidenceAccepted: true });
+      }
+      return;
+    }
+    if (!currentResearch || u1DecisionBusy || busy || submitBusy || generating || directing) return;
+    const taskId = currentResearch.taskId;
+    setU1DecisionBusy(true);
+    setU1DecisionMsg(null);
+    try {
+      const path = `/api/studio/research-tasks/${encodeURIComponent(taskId)}/evidence-accept`;
+      const current = await apiFetch(path, { cache: "no-store" });
+      const currentBody = await current.json() as {
+        ok?: boolean; current_digest?: string; checkpoint_version?: number; reason?: string;
+      };
+      if (!current.ok || currentBody.ok !== true || !currentBody.current_digest ||
+          typeof currentBody.checkpoint_version !== "number") {
+        setU1DecisionMsg("当前证据快照无法核对，U1 决定未保存。");
+        return;
+      }
+      const response = await apiFetch(path, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          decision,
+          ...(projectId ? { project_id: projectId } : {}),
+          expected_checkpoint_version: currentBody.checkpoint_version,
+          snapshot_digest: currentBody.current_digest,
+          idempotency_key: crypto.randomUUID(),
+        }),
+      });
+      const result = await response.json() as {
+        ok?: boolean; reason?: string;
+        receipt?: { receipt_id: string; decision: string; checkpoint_version: number };
+        replayed?: boolean;
+      };
+      if (!response.ok || result.ok !== true || !result.receipt) {
+        setU1DecisionMsg(result.reason === "material_basis_required"
+          ? "当前材料尚未通过读取核验，U1 决定未保存。"
+          : result.reason === "snapshot_digest_mismatch" || result.reason === "checkpoint_version_conflict"
+            ? "证据快照或版本已变化，请刷新后重新核对再决定。"
+            : "U1 决定未保存，请刷新后核对任务状态。");
+        return;
+      }
+      setU1DecisionReceipt({ ...result.receipt, current_valid: true });
+      setEvidenceAccepted(result.receipt.decision === "Accept");
+      setU1DecisionMsg(`U1 决定已保存（${decision}${result.replayed ? "，幂等回放" : ""}，回执 ${result.receipt.receipt_id.slice(0, 8)}…）。`);
+    } catch {
+      setU1DecisionMsg("U1 决定结果未确认，请刷新后核对任务状态。");
+    } finally {
+      setU1DecisionBusy(false);
+    }
+  }
+
   // Poll only a run confirmed by the ST-04 POST. No synthetic progress or PASS.
   function pollProduction(taskId: string) {
     stopProductionPoll();
@@ -2683,6 +2754,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setSubmitted(false);
     setSavedWork(null);
     setEvidenceAccepted(false);
+    setU1DecisionReceipt(null);
+    setU1DecisionMsg(null);
     setVersionConfirmed(false);
     setSubmitAuthorized(false);
     setVersionMsg(null);
@@ -3366,15 +3439,34 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               <button
                 type="button"
                 className="studio__ghost-btn"
-                disabled={!canGeneratePlans || busy || submitBusy || generating || directing}
-                onClick={() => {
-                  setEvidenceAccepted(true);
-                  if (demo) setDemoStudioGateMarks({ evidenceAccepted: true });
-                  // 确认 U1 只记录用户判断，不锁定舞台：中心舞台继续跟随真实阶段派生，
-                  // 采纳方向后才应自然进入「创作」。锁定舞台会阻断后续阶段推进。
-                }}
+                disabled={!canGeneratePlans || u1DecisionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU1Decision("Accept")}
               >
                 {evidenceAccepted ? "证据边界已接受" : "接受当前证据边界，进入认识"}
+              </button>
+              <button
+                type="button"
+                className="studio__link-btn"
+                disabled={!canGeneratePlans || u1DecisionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU1Decision("Reject")}
+              >
+                拒绝当前证据边界
+              </button>
+              <button
+                type="button"
+                className="studio__link-btn"
+                disabled={!canGeneratePlans || u1DecisionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU1Decision("Defer")}
+              >
+                暂缓判断
+              </button>
+              <button
+                type="button"
+                className="studio__link-btn"
+                disabled={!canGeneratePlans || u1DecisionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU1Decision("Continue")}
+              >
+                继续补充研究
               </button>
               <button
                 type="button"
@@ -3386,6 +3478,14 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
             </div>
           </div>
 
+          {u1DecisionMsg && <p className="studio__drawer-note" role="status">{u1DecisionMsg}</p>}
+          {u1DecisionReceipt && !demo && (
+            <p className="studio__drawer-note">
+              U1 决定回执：{u1DecisionReceipt.decision} · 版本 {u1DecisionReceipt.checkpoint_version} ·
+              {u1DecisionReceipt.current_valid ? "与当前证据快照一致" : "证据快照已变化，旧决定仅保留历史"} ·
+              {u1DecisionReceipt.receipt_id.slice(0, 8)}…
+            </p>
+          )}
           {evidenceAccepted && (
             <p className="studio__drawer-note" role="status">
               本次接受的证据边界：{delegation?.materials?.length ?? 0} 条可回查引用、

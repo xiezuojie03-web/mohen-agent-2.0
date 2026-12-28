@@ -3700,3 +3700,38 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 
 
 - 2026-12-28 14:31｜Owner要求本地定点读取后直接执行，V1.1仅在既有SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md增加§0本地最短读取导航、01首卡动作及按卡编号定位表，保持18条处置、原顺序、准入、真实验收及WAITING_FOR_OWNER_REVIEW不变。基线 2987acdefb6b13b88627620622a056dd544226dc，未改代码/设计/原型/计划/当前施工断点，未启动施工或工程验收；提交消息 docs(stc06): 精简第二轮整改本地定点读取入口，实际SHA查该条所在提交。
+
+## STC06-TARGETED-REMEDIATION-20261228｜Batch-01 定点核差与隔离验证（第二轮整改首卡）
+
+- 起止 HEAD：`257e6f308619c68fe291250d7c2b915895a6891f` → `75a2225a4f9783ec3c6c5da4fe9404085ae6877a`（安全同步：本地工作区干净、无分支/PR；GitHub main 10 个增量提交逐对象重建并校验 tree/commit SHA 精确一致，`origin/main` 与 `main` 同为 `75a2225a`；增量仅文档与设计研究，见 compare 23 文件）。Owner 以 §0.2 短指令正式启动第二轮定点整改，不重开审计、不改 PLAN/准入。
+- 定点读取：`AGENTS.md` §2、`STC-06/README.md`、`SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md` §0 及 §2 01-04/02-05、§3 01行、§4 H1/H3/H8；`Batch-01.md` 速查与 WP-G1-01/G1-04/G7-02；`API_TOOL_CONTRACT.md` §13、`SECURITY_ACCESS_CONTRACT.md` §14.4/14.4.1；源码 `ownership.ts`、`guard.ts`、`publication.ts`、`studio-object-authorization.ts`、`api/studio/works/[id]/submissions/route.ts`、`api/works/[id]/submit/route.ts`；原回执 `STC06_BATCH01_PROD_VERIFY_20261222.json`、`STC06_BATCH01_RESUME_R2_PROD_VERIFY_20261222.json`、`STC06_BATCH01_A18_DELTA_PROD_VERIFY_20261227.json`。
+- 新旧投稿入口关系：严格入口 `POST /api/studio/works/:id/submissions` 经 `guardRoute(..., "publication.works", true)` + `submitOwnedWork` 逐请求绑定可信主体=作品 Owner、同 Owner ACTIVE 项目与精确修订；旧兼容 `POST /api/works/:id/submit` 仍走 `canAccess(..., isOperatorSession(session))` 且空体回退 latest（02-05 所指差额），该兼容路由的 Studio 限定修正、实际按钮、预检/选版本与 U3 业务绑定超出 01 原五入口范围，按 §0/§3 登记归 08 WP-G1-08，未在 01 偷改，也未改变其他非 Studio 作品接口或全局角色。
+- 隔离验证：`CI=true pnpm exec vitest run --config vitest.unit.config.ts` 定向 5 文件 **81/81 PASS**（`stc06-batch01-work-authorization` 20、`stc06-batch01-research-authorization` 19、`stc06-batch01-user-control-routes` 9、`stc06-batch01-dlg008-recovery` 16、`submission-routes` 17），覆盖精确修订/Owner+ACTIVE 项目绑定、无 Grant operator 标签拒绝、拒绝零写入、合法全序只追加一版、status/events/resume/pause/stop 对象级授权与 private,no-store、未知回执对账与失败责任导航。
+- 原生产证据继承：01 五入口（beat-order/submissions/status/events/resume，含 pause/stop/production GET）2026-12-22 与 2026-12-27 生产正反例和 10/10 续跑回执主体、对象与代码版本未变，直接继承，未重复造变更；WP-G7-02 六项第 6 类 HOLD、无真实对象级 Grant 正例、H1/H3/H8 均保持原边界。
+- 本卡结论：**Batch-01 第二轮定点核差完成，0 新代码/0 迁移/0 部署，沿用限制性整卡准出证据**；下一张唯一允许卡 = Batch-02（仅核本卡差额与直接依据）。
+
+### STC06-TARGETED-REMEDIATION-20261228｜Batch-02 核差继承
+
+- 读取范围：`SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md` §0 表 02/03 与 §2 02-07/02-04 前置、`Batch-02.md` 速查及 WP-G7-01/G7-03/G7-05 A18 现行定点依据、原回执 `STC06_BATCH02_A18_PROD_VERIFY_20261227.json`（21/21 PASS）。
+- 核差：`git diff --name-only 257e6f30 75a2225a` 23 文件全部位于 `tasks/`，`apps/`、`packages/`、`pipelines/`、`supabase/`、`specs/` 零变化；迁移账 65/本地 141 版本/匹配 34/账专有 31/仓专有 107、十文件 `UNRESOLVED_SOURCE`、S02-FINAL-06.a 生产闭合、`mohen_cloud_control` 8/4 列级写边界、五函数 ACL、Studio 五表 RLS、68 条陈旧 RUNNING 无 lease/heartbeat 均为 2026-12-27 已验且未受影响，直接继承，不重放迁移/不补账/不改权限/不接管旧 Run。
+- 结论：**Batch-02 第二轮核差完成，0 新代码/0 迁移/0 部署，限制性整卡准出证据继承**；第 6 类 HOLD（WP-G7-02 六项、RC-SHARED-06/H-10、RC-SHARED-10.a、RC-REVIEW-16/32.b、WP-G7-06-S6-01 独立服务版本与 2 条无字节原件）及 02-07 真实身份前置保持。下一张唯一允许卡 = Batch-03。
+
+### STC06-TARGETED-REMEDIATION-20261228｜Batch-03 核差继承
+
+- 读取范围：`SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md` §0 表 02/03 与 §2 02-04 字节/权利前置、`Batch-03.md` 速查、原回执 `STC06_BATCH03_A18_VERIFY_20261227.json` 与 `STC06_BATCH03_A18_STORAGE_INVENTORY_20261227.json`。
+- 核差：同步增量零源码/迁移/部署/存储变更；`private_originals` 101 条（STORED_VERIFIED 95、PENDING 6）、云端 12 对象全部 GET 200 且长度+SHA 一致、未登记候选 0、发布媒资引用 2 缺资产 0，当前部署源包 `DEPLOY_SOURCE_VERIFIED` 继承，KNO-001/KNO-019 `KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD` 保持；02-04 真实合法媒资选择及 MEDIA POST 503 仍按原准入归 08，不在 03 造材料或放宽 503。
+- 结论：**Batch-03 第二轮核差完成，0 新代码/0 恢复/0 部署，限制性整卡准出证据继承**；下一张唯一允许卡 = Batch-04。
+
+### STC06-TARGETED-REMEDIATION-20261228｜Batch-04 定点核差
+
+- 读取范围：`SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md` §0 表 04 与 §2 01-01～01-04、03-04、§3 04行、§5 V-04；`Batch-04.md` 速查 WP-G4-04/G4-05/G4-06 与 A18 定点依据；源码 `apps/web/app/lib/mohen/host-context.tsx`、`live-task.ts`、`live-task-store.ts`、`adapter-contract.ts`；原回执 `STC06_BATCH04_A18_PROD_VERIFY_20261227.json`（15/15 PASS）与 `STC06_BATCH20_INTEGRATION_ACCEPTANCE_MATRIX_20261227.json` C-06 行。
+- 核差：01-01 公共 Host 最小合法委托/Receipt 已具备（preview→显式确认、`liveDelegationBlockReason` 无本人 projectRef 拒绝且零写、普通输入不自动建研究任务、未知提交沿用幂等键、关闭面板≠暂停）；01-02 公共封套与返锚在 Live 仍不借用 URL 授权，真实跨面 Live Envelope 持久与六面合法项目接线归 18/19/各业务卡，不在04倒灌；01-03 独立会话/信号/提示持久为 H（MOH-002/007/015/016 A-only），仅真实任务摘要与确认作用域沿用既有正证；01-04 任务控制沿用 Batch-01/04 既有生产事件与 pause/stop/resume 正证；GL-013 Approver/等级政策 HOLD 保持。
+- 隔离验证：`CI=true pnpm exec vitest run --config vitest.unit.config.ts` 定向 7 文件 **82/82 PASS**（唯一 Host/适配器合同、Live 研究任务预览确认/断线重连/六面订阅、Demo 网络守卫与状态契约）。
+- 结论：**Batch-04 第二轮定点核差完成，0 新代码/0 迁移/0 部署，公共壳和合同自身沿用限制性整卡准出证据**；六面业务接线与各方向 Live Envelope 归原卡，GL-013/普通会话/主动提示 H 保持。下一张唯一允许卡 = Batch-05。
+
+### STC06-TARGETED-REMEDIATION-20261228｜Batch-05 定点整改（02-01 U1 证据接受持久）
+
+- 读取范围：`SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md` §0 表 05/06 与 §2 02-01/02-07、§3 05行、§5 V-01/V-03；`Batch-05.md` WP-G1-06 速查；`API_TOOL_CONTRACT.md` §13 `evidence_accept`；源码 `StudioWorkbench.tsx`、`studio-research.ts`、`studio/tool-ledger.ts`、`studio-object-authorization.ts`；原回执 `STC06_BATCH05_A18_PROD_VERIFY_20261227.json`（22/22 PASS）。
+- 确认差额：Live `StudioWorkbench` 仅 `setEvidenceAccepted(true)` 本地置位，无服务端决定/回执/历史持久化（02-01 P0 E）。
+- 准入内实施（零新物理表、零新 Schema/写权限）：新增 `apps/web/lib/studio-evidence-accept.ts` 与 `apps/web/app/api/studio/research-tasks/[id]/evidence-accept/route.ts`（GET 返回当前证据快照摘要/版本/决定历史，POST 记录 Accept/Reject/Defer/Continue），复用既有 `public.research_tasks.checkpoint`（CAS 全量对比）、`public.research_events`（stage=U1/event=evidence_accept）与 `public.study_asset_receipts`（kind=checkpoint/stage=U1）；逐请求 `guardRoute(..., "public.research_tasks", true)` + `ownedResearchTaskPredicate()` 绑定 Owner/ACTIVE 项目/精确 task；校验 `expected_checkpoint_version`、`snapshot_digest`、合法材料读取、UUID 幂等键，同键同摘要同决定回放原回执，异指纹/换版/无材料/异主零写入；`status` 路由新增 `u1_evidence_accept` 投影（最新决定+`current_valid`+历史）；`StudioWorkbench` 四类决定真实按钮、刷新/重开从服务端回读有效 Accept 决定，证据换版后旧决定标历史且不自动放行。
+- 隔离验证：新增 `tests/unit/stc06-batch05-u1-evidence-accept.test.ts` **7/7 PASS**；`guard:auth:strict` routes=188 missing_route_auth=0；web typecheck PASS、build PASS；全量 `CI=true pnpm test:unit` 1910 passed/2 skipped，2 失败为沙箱网络 `shl-materials.test.ts` 超时与 `wmic.exe` 黑名单（无沙箱 CI 覆盖，与基线一致）。
