@@ -1,0 +1,63 @@
+{
+  "schema": "mohen.stc06-batch05-02-01-prod-verify.v1",
+  "at": "2026-12-28T08:30:57.710Z",
+  "verdict": "PARTIAL_PASS_POSITIVE_WRITE_HOLD",
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "commit": "f9c570ec2b87d6a2b320390387660176c685e850",
+  "deployment": "dpl_FLsss3cyWXjwgL8tBPVdQVEPyXDd",
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404；不写 DEPLOY_SOURCE_VERIFIED。",
+  "network_path": "工作区 shell 代理对 github.com/api.vercel.com/*.vercel.app CONNECT 504；生产 HTTP 由 IDE 内置浏览器网络路径执行，GitHub main 与 Vercel 部署经对应 REST API 精确 SHA 校验完成。",
+  "qa_account": "stc06.qa@mohen.test",
+  "target_task": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
+  "target_digest": "4aa159fb580b7d26ffc59821065e4236367225732be34b5ebdd19fbebea2959c",
+  "checkpoint_version": 0,
+  "production_http": {
+    "total": 12,
+    "passed": 12,
+    "results": [
+      { "name": "匿名 GET 拒绝", "status": 401, "cache": "private, no-store, max-age=0", "reason": "login_required", "ok": true },
+      { "name": "匿名 POST 拒绝", "status": 401, "cache": "private, no-store, max-age=0", "reason": "login_required", "ok": true },
+      { "name": "异主 GET 403（operator 角色不旁路）", "status": 403, "cache": "private, no-store", "reason": "forbidden", "ok": true },
+      { "name": "异主 POST 403（operator 角色不旁路）", "status": 403, "cache": "private, no-store", "reason": "forbidden", "ok": true },
+      { "name": "QA GET 当前证据快照", "status": 200, "cache": "private, no-store", "ok": true },
+      { "name": "status 投影与 GET 摘要一致", "status": 200, "cache": "private, no-store", "ok": true },
+      { "name": "非法决定 400", "status": 400, "cache": "private, no-store", "reason": "invalid_decision", "ok": true },
+      { "name": "缺幂等键 400", "status": 400, "cache": "private, no-store", "reason": "idempotency_key_required", "ok": true },
+      { "name": "异指纹 409", "status": 409, "cache": "private, no-store", "reason": "snapshot_digest_mismatch", "ok": true },
+      { "name": "陈旧版本 409", "status": 409, "cache": "private, no-store", "reason": "checkpoint_version_conflict", "ok": true },
+      { "name": "合法摘要/版本但材料撤销 -> 失败关闭 409", "status": 409, "cache": "private, no-store", "reason": "material_basis_required", "ok": true },
+      { "name": "所有拒绝分支零写入", "status": 200, "cache": "private, no-store", "ok": true }
+    ]
+  },
+  "production_db_readonly_audit": {
+    "target_checkpoint_history_len": 0,
+    "target_u1_evidence_accept_events": 0,
+    "target_study_asset_receipts": 57,
+    "baseline_study_asset_receipts": 57,
+    "cleanup_leftover_verification_task": 0
+  },
+  "defect_found_and_fixed": {
+    "symptom": "首轮生产验证中 GET 返回 current_digest 后 POST 全部返回 snapshot_digest_mismatch。",
+    "root_cause": "GET 与 /status 使用 getTaskStatus（经 currentTaskCheckpoint 重新核验材料、剥离 researchLeads 并写入 materialRead），POST 却在原始保存的 checkpoint 上计算摘要与材料资格，两条读路径不一致且可能接受已撤销材料。",
+    "fix": "POST 复用 getTaskStatus 当前核验检查点计算摘要与材料资格，并要求 materialRead.state === 'CURRENT'；CAS 仍以原始保存 checkpoint 为基线与写入底本，避免回写动态材料明细。",
+    "commit": "f9c570ec2b87d6a2b320390387660176c685e850",
+    "unit_tests": "tests/unit/stc06-batch05-u1-evidence-accept.test.ts 8/8 PASS（新增原始/当前检查点分歧失败关闭用例）",
+    "typecheck": "PASS"
+  },
+  "positive_write_blocker": {
+    "status": "HOLD",
+    "reason": "02-07 HOLD（同源新项目真实创作交付旅程）依赖合法当前材料与独立资格。生产 QA 名下 6 个含材料的既有研究任务 currentTaskCheckpoint 均为 materialRead.state=HOLD / MATERIAL_REVOKED_OR_CHANGED；真实 API 新建研究任务 04e6662a-be0e-4d89-86ee-ba5c5ef3b817 亦因 PROJECT_L1_L4_CANDIDATES_ARE_NOT_INDEPENDENT_GATE_PASS 得到 decision.materials=[]、materialRead=HOLD/MATERIAL_BASIS_REQUIRED。无合法当前材料时接受 U1 决定必须失败关闭，不得伪造材料或绕过 Gate。",
+    "evidence_from_isolated_unit": "8/8 单测覆盖 Accept/Reject/Defer/Continue 四类决定持久读回、事件/回执、同键回放、异指纹/陈旧版本/非法决定/无合法材料零写入、换版旧决定仅历史、原始/当前检查点分歧失败关闭。",
+    "release_signal": "取得同源新项目真实创作与合法当前材料资格（02-07 解除）后，在同一真实任务上完成四类决定正向持久读回、真实 UI 触发与 event/receipt/版本核验。"
+  },
+  "test_data_cleanup": {
+    "verification_task": "04e6662a-be0e-4d89-86ee-ba5c5ef3b817",
+    "deleted": { "research_tasks": 1, "research_events": 8, "study_asset_receipts": 10 },
+    "retained_immutable": {
+      "studio.asset_revisions": "5c4aba27-9d02-4c50-9b0f-8e2206d01e1e",
+      "studio.asset_heads": "151a0621-03fa-56cf-b7e9-48bb7a42e5df",
+      "note": "studio.asset_revisions 存在 ASSET_REVISION_IMMUTABLE 触发器，删除被数据库拒绝；按追加式账本纪律保留该 QA 研究简报资产，不绕过触发器。"
+    }
+  }
+}
