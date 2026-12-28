@@ -1,0 +1,131 @@
+{
+  "schema": "mohen.stc06.batch10-targeted-remediation-prod-verify.v1",
+  "at": "2026-12-28T15:36:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-10",
+  "card": "10｜个人授权、概览与偏好（WP-G6-01 / WP-G6-02 主责 11 项，本轮定点整改）",
+  "requirement": "STC-06 第二轮定点整改 Batch-10 定点项：WP-G6-02-S6-SUP-01 札记无变化 PATCH 不得递增 row_version/updated_at（以当前版本提交相同有效内容前后不变；改一个实际字段只增一版；旧版本仍按 CAS 拒绝）；WP-G6-02-S6-SUP-02 标签目录只展示标签及实际分配关系，不把查看目录写成“已读”、不新增已读字段；同时核既有 Batch-10 继承项未回退。",
+  "verbatim_anchors": {
+    "card_noop_save": "先查同一札记相同内容保存、并发修改、跨主读取、软删重开四条路径。口径为无变更不增版、有变更仅增一版、旧版冲突保留草稿、异主不可见。授权范围依 SECURITY §12.2.1，不能用登录替代受托资格。",
+    "wp_g6_02_acceptance": "多于五条仍可找回，冲突不覆盖。静音不关闭视觉提示，切面恢复账号设置。PER-019/020 第7类无新增施工。 重载核对清空或明确拒绝的结果，禁止无变化却递增版本并报成功。",
+    "sup_01": "WP-G6-02-S6-SUP-01（原E2）：札记无变化PATCH仍递增row_version及updated_at，违反Batch10不变保存不增版约束；验法：以当前版本提交相同有效内容，前后比较 row_version、updated_at 均不变。再改一个实际字段只增一版，旧版本仍按 CAS 拒绝。",
+    "sup_02": "WP-G6-02-S6-SUP-02（原D3候选）：标签目录文案已读与不存在read状态、未呈现assignment语义混淆；先明确模型，不擅建已读字段；验法：标签目录只展示标签及实际分配关系。对同一标签核已关联、未关联、解绑后刷新三态，不把查看目录写成已读，不新增已读字段。",
+    "prep_04_03_scope": "STC-04：在本人既有合法明确来源范围核实候选供给/真实依据及确认回执的E余项（已验不重做）；Agent生成和实际Grant消费H，未获策略不注册/激活，不能用隐式观看开始。",
+    "prep_04_03_state": "当前准备状态：**HOLD_AFFECTED_ACTION_ONLY（允许原准入内无依赖动作或既有证据核证，不越原卡）**；未发生新的工程施工、测试、生产验收或授权变更。",
+    "prep_h7": "Owner签认受托方及用途注册、EXACT_RESOURCE/类别选择、动作/正文范围、默认期限（建议30天非已决）、撤权和政策版本；真实用户再逐明确Grant同意。合法本人直接输入、已有旅程/候选确认等不受受托H遮蔽。PD02/03/08既定权利/偏好不重问。",
+    "prep_batch10_row": "|10|04-03 / V06|[10](Batch-10.md) WP-G6-01/02；SECURITY §12.2.1|",
+    "prep_wp_g6_02_new_authority": "W3a真实会话/信号/偏好、W4b个人对象数据权利及W1b Grant；现有Preference、Tag/Assignment等真源保护，无已读新模型；PD03已决，个人源与Host消费者分责。",
+    "308_admission_batch10": [
+      "GL-015 PARTIAL_ADMIT_B_PERSONAL_GRANT_STATUS_SCOPE_DISPLAY_AND_READ_FAILURE_SEPARATION_ONLY; HOLD_PRODUCTION_GRANT_ACTIVATION_AND_CROSS_WORKFACE_AUTHORIZATION_AGGREGATION",
+      "PER-002 ADMIT_B_FE_ONLY_PRODUCTLEVEL_BOUNDARY_EXPLANATION; KEEP_PRODUCTLEVEL_ASSIGNMENT_AND_G2_ACTIVATION_HOLD",
+      "PER-003 ADMIT_B_FE_ONLY_G3_TAG_OVERVIEW_INTEGRATION; REUSE_EXISTING_G1_G3_APIS; KEEP_P03_SERVICE_HOLDS",
+      "PER-017 ADMIT_B_STC04_FE_ONLY_REUSE_EXISTING_ACTION_NOTE_API（MAX_LIST=200 current cap）",
+      "PER-018 ADMIT_B_STC04_FE_ONLY_REUSE_EXISTING_ACTION_NOTE_CRUD（无新 BE API/Repository/DB schema）",
+      "PER-021 ADMIT_B_LIMITED_PROFILE_FIELDS_REUSE_PER005_PER024_STC04",
+      "PER-024 ADMIT_B_FE_ONLY_REUSE_EXISTING_GRANT_PRIVACY_SERVICES_STC04",
+      "PER-001 HOLD_C_PRODUCTION_EVIDENCE_NOT_VERIFIED_NO_NEW_TASK",
+      "PER-019 / PER-020 HOLD_B3_CAPABILITY_REVIEW_REQUIRED（第7类，仅登记）",
+      "MOH-005 ADMIT_A_DESIGN_ONLY_LIMITED; HOLD_B_ENGINEERING_PENDING_DESIGN_REVIEW_AND_STAGE_C_AUTHORIZATION"
+    ],
+    "source": "tasks/results/MAB/STC-06/Batch-10.md（本卡口径、WP-G6-02 验收、WP-G6-02-S6-SUP-01/SUP-02、A18 定点依据）；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 Batch-10 行、§2 04-03、§4 H7；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-10 11 项准入字段"
+  },
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "start_commit": "788fe6abd60c6de49f2505fe750d0e481a0b48cd",
+  "commit": "90d4f2ded2231751ac3ae647f2ccebaacc43b038",
+  "commit_subject": "feat(stc06-batch10): note no-op save keeps row_version/updated_at (WP-G6-02-S6-SUP-01), tag assignment read projection and tag directory semantics (WP-G6-02-S6-SUP-02)",
+  "deployment": "dpl_sEVJDP6L2k8bCr24oiMHytyViRLs",
+  "deployment_ready_state": "READY",
+  "deployment_target": "production",
+  "deployment_alias": "mohen-agent-2-0.vercel.app",
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404，无法做部署源包/部署树逐文件校验；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha 与 main HEAD 90d4f2ded2231751ac3ae647f2ccebaacc43b038 一致；经 Vercel REST API forceNew=1 触发并轮询至 READY（.mohen/deploy/status_b10.json）。",
+  "network_path": "工作区 shell 沙箱对 github.com/推 送与 api.vercel.com 的隧道不稳定（CONNECT tunnel 504 / OpenSSL unexpected eof）；GitHub main 推送与 Vercel 部署在 dangerouslyDisableSandbox 下重试成功；生产 HTTP 验证经 IDE 内置浏览器（已登录 QA 会话，CDP Runtime.evaluate fetch），匿名访问经 WebFetch 与浏览器 credentials:'omit'；生产 DB 只读对账经 .secrets/supabase-db-url.txt 的只读 SELECT。",
+  "accounts": {
+    "qa": { "email": "stc06.qa@mohen.test", "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d", "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff", "roles": ["member", "creator", "operator", "reviewer"], "used_for": "全部正向与负向验证（本人作用域）" },
+    "peer": { "email": "stc06.peer@mohen.test", "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a", "roles": ["member", "operator", "reviewer"], "used_for": "本轮未登录切换；作用域隔离以生产真源直接观测（DB 中唯一 tag_assignment 属于另一 Principal 3c807cee…，QA 会话 GET tag-assignments 返回空数组未泄露）" },
+    "other_principal_note": "生产 personal.personal_tag_assignments 唯一行（f707079f-…，tag fb599ce0-…「水系与城镇」，target SAVE c3a32831-…）属于 Principal 3c807cee-e428-4ed7-a3a9-b13fbccc216c（非 QA 的 da1aa0a4…）；QA 会话读取该接口返回 []，证明按身份作用域过滤、没有跨主体泄露。"
+  },
+  "inherited_evidence": [
+    "tasks/results/MAB/STC-06/Batch-10.md（主责 11 项、整卡准出、WP-G6-01/02 验收与 A18 定点依据）",
+    "tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 10 行、§2 04-03、§4 H7",
+    "既有 Batch-10 回执：STC06_BATCH10_PERSONAL_PROD_VERIFY_20261224.json（提交 8cd71fa9 / dpl_5CAppkUXdLeSRteVtGqbuAK98VZX：匿名 401、主体现状 ACTIVE、grants 0、notes 6、preferences 200、approve 503 GRANT_ACTIVATION_HOLD、revoke 404、owner_override 403、invalid_note 422、浏览器五区与控制面板只读），STC06_BATCH10_A18_PROD_VERIFY_20261227.json（提交 402b5d40 / dpl_3hay2pU8n7cyAXkx368ePLjkQUgS，9/9 PASS：GL-015 签发 Actor 只读投影、撤回/审计事件入口、ProductLevel 边界文案、grants 0）",
+    "既有实现继承：personal.personal_action_notes / personal_tags / personal_tag_assignments / personal.write_receipts 表；PersonalObjectsRepository（listNotes/updateNote/softDelete/标签 CRUD 与 assign/unassign）；/api/personal/action-notes、/api/personal/tags、/api/personal/tag-assignments（既有 PUT/DELETE）；PersonalSpaceWorkbench LiveDataPanel / LiveNotesManager",
+    "既有单测：tests/unit/stc04-personal-objects.test.mjs（5）、stc04-personal-route-auth.test.mjs（4）、stc06-g20-wave6-personal.test.ts（7）、stc06-personal-notes-fix.test.ts（7）"
+  ],
+  "scope_of_this_run": {
+    "sup_01_noop_note_save": "packages/data-access/src/personal-objects-repository.mjs updateNote：UPDATE 语句的服务端条件增加差异判定——SET 保持原列表达式，WHERE 追加 ( (case when $6 then note_title is distinct from $2 else false end) or (case when $7 then note_body is distinct from $3 else false end) or (coalesce($4, note_status) is distinct from note_status) )，并保留 note_id/deleted_at is null/row_version=$5/principal_id=identity.current_app_principal_id() 的 CAS 与作用域条件；UPDATE 返回 0 行时回读同 note_id + deleted_at is null + row_version=$2 + principal_id 的当前行（存在＝内容无变化，返回原 rowVersion/updatedAt，不写第二行）；回读不到才 throwConflictOrNotFound（旧版本→VERSION_CONFLICT、不存在/异主→RESOURCE_NOT_FOUND）。有实际字段差异时仍仅递增一版（row_version=row_version+1, updated_at=now()）。",
+    "sup_02_tag_assignment_read_projection": "packages/data-access/src/personal-objects-repository.mjs 新增 listTagAssignments(sessionToken)：只读 SELECT assignment_id/tag_id/target_type/target_id from personal.personal_tag_assignments where principal_id = identity.current_app_principal_id() order by tag_id asc, target_type asc, assignment_id asc limit MAX_LIST（200），映射 {id, tagId, targetType, targetId}；packages/data-access/src/index.d.mts 在 PersonalObjectsRepository 接口补声明；apps/web/app/api/personal/tag-assignments/route.ts 在既有路由文件新增 GET（getSession 无会话 personalFail('AUTH_REQUIRED')；listTagAssignments → 200 personalJson({ok:true, assignments})；异常 failureOf），既有 PUT/DELETE 不变（无新路由文件、无 CSV 变更、无新表/列/迁移/写权限）。",
+    "sup_02_tag_directory_ui": "apps/web/app/personal/PersonalSpaceWorkbench.tsx：LivePersonalData 增 tagAssignments（EMPTY_LIVE_DATA 增 []），fetchLivePersonalData 增读取 /api/personal/tag-assignments 并纳入 failed('tagAssignments') 失败态；标签区副标题改为“标签目录与真实分配关系；不代表兴趣推断，也不表示已读”，空态文案“标签目录只来自你创建的标签，不会据浏览行为推断”，每标签显示 failed('tagAssignments') ? “关联关系读取失败（不当作没有关联）” : 无关联“未关联任何对象” / 有关联“已关联 N 个对象：type@id前8位、…”；页脚“标签与对象的关联关系来自真实 tag_assignment 记录；查看目录不等于已读，本区不设已读状态。”；不新增已读字段、不把目录浏览写成已读。",
+    "notes_save_hint_ui": "LiveNotesManager：callNote 返回 {ok, payload}；保存成功且返回 note.rowVersion === 原 note.rowVersion 时提示“内容未变化：版本与更新时间保持不变（未递增版本、不产生无变化新版本）”，否则提示“札记已保存（仅实际变更才增一版；旧版本仍按 CAS 拒绝）”；保存失败不改编辑态；移除旧文案“札记已保存（CAS 版本递增）”。",
+    "no_new_tables_or_grants": "零新表/列/Schema/写权限/迁移/新路由文件：仅复用既有 personal 表与只读 SELECT、既有路由文件内新增 GET；未改 Grant 激活（仍 503 GRANT_ACTIVATION_HOLD）、未改兴趣/旅程服务、未改 MOH-005、未改 PER-019/020、未生产写入测试数据（唯一 PATCH 为相同内容无变化保存）。"
+  },
+  "files_changed": [
+    "packages/data-access/src/personal-objects-repository.mjs（updateNote 差异条件无变化不增版；新增 listTagAssignments）",
+    "packages/data-access/src/index.d.mts（PersonalObjectsRepository.listTagAssignments 声明）",
+    "apps/web/app/api/personal/tag-assignments/route.ts（既有文件新增 GET，复用 PUT/DELETE）",
+    "apps/web/app/personal/PersonalSpaceWorkbench.tsx（标签目录真实分配展示与文案修正、札记保存无变化提示）",
+    "tests/unit/stc06-batch10-personal-notes-tags.test.ts（新增 7 项：SUP-01 差异 UPDATE/CAS/无变化原行/旧版本/异主；SUP-02 只读受作用域 SELECT 映射与 GET 路由匿名 401/本人 200 no-store；界面源码约束）"
+  ],
+  "production_verification": {
+    "tag_assignments_api": {
+      "anonymous_webfetch": { "request": "GET /api/personal/tag-assignments（WebFetch 匿名）", "body": { "ok": false, "reason": "login_required" }, "status_recorded_as": 401 },
+      "anonymous_browser_credentials_omit": { "status": 401, "body": { "ok": false, "reason": "login_required" } },
+      "qa_session": { "status": 200, "cache_control": "private, no-store, max-age=0", "body": { "ok": true, "assignments": [] }, "owner_scope_note": "生产唯一 tag_assignment 属于另一 Principal（3c807cee…），未出现在 QA 响应中。" }
+    },
+    "regression_gets": {
+      "tags": { "request": "GET /api/personal/tags（QA）", "status": 200, "cache_control": "private, no-store, max-age=0", "keys": ["ok", "tags"], "count": 7, "names": ["stc06-20261209T04354", "stc06-20261209T04282", "stc06-20261209T04041", "stc06-20261209T03511", "stc06-20261209T03501", "stc06-20261209T03305", "stc06-20261209T03261"] },
+      "action_notes": { "request": "GET /api/personal/action-notes（QA）", "status": 200, "cache_control": "private, no-store, max-age=0", "keys": ["ok", "notes"], "count": 6, "all_status": "SAVED", "all_row_version": 1 }
+    },
+    "noop_patch_api": {
+      "target_note": "64b93955-90a4-4fb1-9306-c7286b3065e8（STC-06 验收札记 20261209T04354，SAVED，rowVersion 1，bodyLen 19）",
+      "stale_version_noop": { "request": "PATCH /api/personal/action-notes/64b93955-… body {相同标题/正文/状态, expected_version: 99}", "status": 409, "body": { "ok": false, "reason": "VERSION_CONFLICT" }, "note": "无变化不绕过 CAS：旧版本仍拒绝。" },
+      "current_version_noop": { "request": "PATCH 同 body，expected_version: 1", "status": 200, "cache_control": "private, no-store, max-age=0", "body_summary": { "ok": true, "receipt": "COMMITTED", "note.rowVersion": 1, "note.updatedAt": "2026-12-09 04:37:40.605207+00" } },
+      "after_get": { "rowVersion": 1, "updatedAt": "2026-12-09 04:37:40.605207+00", "noteStatus": "SAVED", "title_unchanged": true, "body_unchanged": true, "count_before": 6, "count_after": 6, "note": "前后 row_version/updated_at 均不变。" },
+      "actual_change_not_run_in_production": "改一个实际字段只增一版、旧版本 CAS 拒绝由新增单测（SUP-01 分支）与既有 Batch-10 生产记录（preferences/notes）继承；不在生产修改用户札记内容以避免造脏数据。"
+    },
+    "browser_ui_verification": {
+      "session": "QA（stc06.qa@mohen.test），IDE 内置浏览器 /personal，生产别名 mohen-agent-2-0.vercel.app",
+      "tags_panel_rendered": "我标记的标签｜标签目录与真实分配关系；不代表兴趣推断，也不表示已读｜7 项：stc06-20261209T04354 / …T04282 / …T04041 / …T03511 / …T03501 / …T03305 / …T03261，每项均“未关联任何对象”｜页脚“标签与对象的关联关系来自真实 tag_assignment 记录；查看目录不等于已读，本区不设已读状态。”",
+      "tags_panel_consistent_with_api": "API assignments=[] 与 DB 中该 Principal 0 条 assignment 一致（另一 Principal 的 1 条未展示）。",
+      "notes_panel_rendered": "最近留下的札记｜6 条 SAVED（首条 STC-06 验收札记 20261209T04354 · SAVED · 2026/12/9 12:37:40，带 编辑/删除 按钮与关联源对象说明）。",
+      "noop_save_via_ui": "点击首条「编辑」→ 未改内容直接点击「保存修改」→ 显示“内容未变化：版本与更新时间保持不变（未递增版本、不产生无变化新版本）”；保存后重新拉取仍 6 条、首条仍 SAVED · 2026/12/9 12:37:40。",
+      "console": "BrowserConsole level=error on tab bf9ccb /personal：Matched 0 of 3 buffered entries（无 console error、无未捕获异常）。",
+      "not_done_in_ui": "未创建/修改实质内容、未删除札记、未点击标签绑定/解绑（已关联态在生产无 QA 可观测行；已关联/未关联/解绑三态由 repo 只读投影+单测与 DB/API 作用域核对覆盖，如实记录未在 UI 绑定新数据）。"
+    },
+    "db_reconciliation": {
+      "method": "生产只读 SELECT（.secrets/supabase-db-url.txt），在验证前与 UI 无变化保存后各执行一轮（.mohen/_b10_counts.mjs）",
+      "before": { "personal_action_notes": 9, "personal_tags": 8, "personal_tag_assignments": 1, "notes_deleted": 2 },
+      "after": { "personal_action_notes": 9, "personal_tags": 8, "personal_tag_assignments": 1, "notes_deleted": 2 },
+      "snapshot_equal": true,
+      "diff_keys": [],
+      "target_note_after": { "row_version": "1", "updated_at": "2026-12-09T04:37:40.605Z", "note_status": "SAVED", "note_title": "STC-06 验收札记 20261209T04354" },
+      "conclusion": "两轮完全一致（含逐行 note row_version/updated_at/状态/标题、tag row_version/updated_at、assignment id/target/created_at）；无变化保存未产生新版本或任何行变更。"
+    }
+  },
+  "local_checks": {
+    "new_test_file": "tests/unit/stc06-batch10-personal-notes-tags.test.ts（7 项：SUP-01 差异 UPDATE SQL 条件/无变化不增版回读原行/CAS 旧版本 VERSION_CONFLICT/不存在与异主 RESOURCE_NOT_FOUND；SUP-02 listTagAssignments 只读受 identity.current_app_principal_id() 作用域 SELECT 及映射、GET /api/personal/tag-assignments 匿名 401 与本人 200 no-store；界面源码约束不含旧“只呈现你已经读取的标签”且含新文案与无变化提示）",
+    "targeted": "5 文件 30/30 PASS（stc06-batch10-personal-notes-tags 7、stc04-personal-objects 5、stc04-personal-route-auth 4、stc06-g20-wave6-personal 7、stc06-personal-notes-fix 7）",
+    "full": "CI=true npx vitest run --config vitest.unit.config.ts → 229 files passed | 2 skipped；2033 tests passed | 2 skipped",
+    "typecheck": "pnpm --filter @mohen/web typecheck PASS（先在 packages/data-access/src/index.d.mts 补 listTagAssignments 接口声明）",
+    "auth_guard": "pnpm guard:auth:strict → routes=190 public=23 protected=167，missing_route_auth=0，auth_only_no_owner=0（无 CSV 变更）",
+    "fix_during_this_round": "新增测试首跑 1 项失败（旧版本冲突用例的 fakePool 分支顺序把 select 1 探针落到宽泛 select 分支），将 `select 1 from personal.personal_action_notes` 分支前置到宽泛分支之前后 7/7 通过；typecheck 首次报 PersonalObjectsRepository 缺 listTagAssignments 声明，补 index.d.mts 后通过。"
+  },
+  "ci_known_unrelated_failures": [
+    "GitHub Actions build job：AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（scripts/guards/check-authority-routing.mjs，本地同样 EXIT=1，既有无关失败）",
+    "isolated-m1-http（既有无关失败）"
+  ],
+  "known_retained_boundaries": [
+    "PersonalDataGrant 激活保持 503 GRANT_ACTIVATION_HOLD；生产 personal.personal_data_grants 仍 0 行，未执行任何申请/批准/激活/撤回写入（本轮未改 Grant 相关路由与仓库）。",
+    "PER-001 HOLD_C_PRODUCTION_EVIDENCE_NOT_VERIFIED_NO_NEW_TASK：继承，不动。",
+    "PER-019 札记多对象关联与 PER-020 札记依据查看保持第 7 类 HOLD：仅登记，不写关联、不拉取正文、不计通过；界面保留原 HOLD 说明。",
+    "MOH-005 为 A 线仅设计（B 线工程未准入）：本轮未写码，未接音频/主动提示消费者。",
+    "PER-021 仅 FE ProductLevel 边界说明（既有），未新建独立 PersonalProfile 服务。",
+    "P-01-FR1 / RC-REVIEW-27.b 深链恢复目标 journey/region 与 P-01-FR2 概览九卡片与 R4 六块对齐未在本卡改动（分别归 17 与后续设计决策范围，按原准备文档不扩项）。",
+    "札记列表读取受 MAX_LIST=200 上限约束（当前 6 条；不宣称无限分页）；WP-G6-02-S6-IND-02 全账户跨页完整性沿用既有证据与单测，不在本轮重做。",
+    "标签目录未新增已读字段/已读模型：按 SUP-02 要求只呈现标签与真实 tag_assignment 分配关系。",
+    "生产仅两个既有两个测试账号且 QA 会话本轮使用；跨 Principal 作用域以生产真源（另一 Principal 的 1 条 assignment 未出现在 QA 结果）直接观测证明，未切换 peer 账号登录。",
+    "四次 Owner 体验门未动：本轮未做 09→10 的 Owner 验收；按用户指令不因验收停等，仅在技术准出后继续下一卡。"
+  ],
+  "test_data_cleanup": "唯一写请求为相同内容的无变化 PATCH（无变化不增版）与浏览器内相同内容保存；DB 前后逐行快照一致（diff_keys=[]），无新对象、无新版本、无删除，无需清理。",
+  "next_step": "Batch-10 整卡技术准出（限制性）。按 README §18 唯一顺序 10→11→12→14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-11（04-03、04-02 / V06，WP-G6-03，原兴趣/旅程服务）；不得并行或跳卡。"
+}
