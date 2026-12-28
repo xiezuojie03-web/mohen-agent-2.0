@@ -119,7 +119,8 @@ export interface EvidenceAcceptInput {
 export async function recordEvidenceAcceptDecision(
   taskId: string,
   actorUserId: string,
-  input: EvidenceAcceptInput
+  input: EvidenceAcceptInput,
+  currentCheckpoint: Record<string, unknown>
 ): Promise<EvidenceAcceptResult> {
   const actor = canonicalActorId(actorUserId);
   if (!actor || !isUuid(taskId)) return { ok: false, reason: "task_not_accessible" };
@@ -147,7 +148,9 @@ export async function recordEvidenceAcceptDecision(
   catch { return { ok: false, reason: "task_checkpoint_invalid" }; }
   if (!saved) return { ok: false, reason: "task_checkpoint_invalid" };
 
-  const projection = readEvidenceAcceptProjection(saved, taskId);
+  // GET 与 POST 必须对同一份“当前核验后”检查点计算摘要与材料资格；
+  // 原始保存的检查点仅作为 CAS 基线与写入底本，避免把动态材料明细回写覆盖。
+  const projection = readEvidenceAcceptProjection(currentCheckpoint, taskId);
   const history = projection.history;
   if (input.expected_checkpoint_version !== history.length) {
     return { ok: false, reason: "checkpoint_version_conflict" };
@@ -162,14 +165,14 @@ export async function recordEvidenceAcceptDecision(
   if (projection.current_digest !== input.snapshot_digest) {
     return { ok: false, reason: "snapshot_digest_mismatch" };
   }
-  const materialRead = saved.materialRead as { state?: unknown } | undefined;
-  const decision = saved.decision as { materials?: unknown; mohenLine?: unknown } | undefined;
-  const legalMaterials = materialRead?.state !== "HOLD" &&
+  const materialRead = currentCheckpoint.materialRead as { state?: unknown } | undefined;
+  const decision = currentCheckpoint.decision as { materials?: unknown; mohenLine?: unknown } | undefined;
+  const legalMaterials = materialRead?.state === "CURRENT" &&
     Boolean(decision && Array.isArray(decision.materials) && decision.materials.length > 0 && decision.mohenLine);
   if (!legalMaterials) return { ok: false, reason: "material_basis_required" };
 
-  const studio = saved.studio && typeof saved.studio === "object" && !Array.isArray(saved.studio)
-    ? saved.studio as Record<string, unknown> : {};
+  const studio = currentCheckpoint.studio && typeof currentCheckpoint.studio === "object" && !Array.isArray(currentCheckpoint.studio)
+    ? currentCheckpoint.studio as Record<string, unknown> : {};
   if (input.project_id !== undefined && input.project_id !== studio.project_id) {
     return { ok: false, reason: "task_not_accessible" };
   }

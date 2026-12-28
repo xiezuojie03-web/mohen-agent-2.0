@@ -19,6 +19,19 @@ const deniedJson = (denied: NextResponse) => {
   return denied;
 };
 
+function currentCheckpointOf(task: Record<string, unknown>): Record<string, unknown> | null {
+  const raw = task.checkpoint;
+  let checkpoint: Record<string, unknown> = {};
+  try {
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) checkpoint = parsed as Record<string, unknown>;
+    else return null;
+  } catch {
+    return null;
+  }
+  return checkpoint;
+}
+
 // API §13 evidence_accept：只读取当前证据快照摘要/版本，或直接提交 U1 决定并持久化回执。
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const denied = await guardRoute(params, "public.research_tasks", true);
@@ -28,14 +41,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (!session) return privateJson({ ok: false, reason: "login_required" }, 401);
   const task = await getTaskStatus(id, signDatabaseSessionToken(session), session.uid);
   if (!task) return privateJson({ ok: false, reason: "task_not_found" }, 404);
-  const raw = task.checkpoint;
-  let checkpoint: Record<string, unknown> = {};
-  try {
-    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) checkpoint = parsed as Record<string, unknown>;
-  } catch {
-    return privateJson({ ok: false, reason: "task_checkpoint_invalid" }, 409);
-  }
+  const checkpoint = currentCheckpointOf(task);
+  if (!checkpoint) return privateJson({ ok: false, reason: "task_checkpoint_invalid" }, 409);
   const projection = readEvidenceAcceptProjection(checkpoint, id);
   return privateJson({ ok: true, ...projection });
 }
@@ -54,8 +61,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   } catch {
     return privateJson({ ok: false, reason: "bad_request" }, 400);
   }
+  const currentTask = await getTaskStatus(id, signDatabaseSessionToken(session), session.uid);
+  if (!currentTask) return privateJson({ ok: false, reason: "task_not_accessible" }, 403);
+  const currentCheckpoint = currentCheckpointOf(currentTask);
+  if (!currentCheckpoint) return privateJson({ ok: false, reason: "task_checkpoint_invalid" }, 409);
   try {
-    const result = await recordEvidenceAcceptDecision(id, session.uid, body);
+    const result = await recordEvidenceAcceptDecision(id, session.uid, body, currentCheckpoint);
     if (result.ok) {
       return privateJson({
         ok: true,

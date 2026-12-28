@@ -60,7 +60,7 @@ describe("02-01 U1 决定持久化", () => {
         idempotency_key: `55555555-5555-4555-8555-${String(i).padStart(12, "0")}`,
         project_id: PROJECT,
         root_task_id: TASK,
-      });
+      }, currentCheckpoint);
       expect(res.ok).toBe(true);
       if (res.ok) {
         expect(res.checkpoint_version).toBe(i + 1);
@@ -79,10 +79,10 @@ describe("02-01 U1 决定持久化", () => {
   it("同键同摘要同决定幂等回放不重复写入", async () => {
     const digest = computeEvidenceSnapshotDigest(checkpoint, TASK);
     const input = { decision: "Accept", expected_checkpoint_version: 0, snapshot_digest: digest, idempotency_key: KEY };
-    const first = await recordEvidenceAcceptDecision(TASK, ACTOR, input);
+    const first = await recordEvidenceAcceptDecision(TASK, ACTOR, input, currentCheckpoint);
     expect(first.ok).toBe(true);
     const updateCalls = db.queryRows.mock.calls.filter((c: unknown[]) => String(c[0]).includes("update public.research_tasks")).length;
-    const replay = await recordEvidenceAcceptDecision(TASK, ACTOR, { ...input, expected_checkpoint_version: 1 });
+    const replay = await recordEvidenceAcceptDecision(TASK, ACTOR, { ...input, expected_checkpoint_version: 1 }, currentCheckpoint);
     expect(replay.ok && first.ok && replay.receipt).toEqual(first.ok ? first.receipt : null);
     expect(replay.ok && replay.replayed).toBe(true);
     expect(db.queryRows.mock.calls.filter((c: unknown[]) => String(c[0]).includes("update public.research_tasks")).length).toBe(updateCalls);
@@ -93,10 +93,10 @@ describe("02-01 U1 决定持久化", () => {
     const digest = computeEvidenceSnapshotDigest(checkpoint, TASK);
     expect((await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Accept", expected_checkpoint_version: 0, snapshot_digest: digest, idempotency_key: KEY,
-    })).ok).toBe(true);
+    }, currentCheckpoint)).ok).toBe(true);
     const res = await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Accept", expected_checkpoint_version: 1, snapshot_digest: "different", idempotency_key: KEY,
-    });
+    }, currentCheckpoint);
     expect(res).toEqual({ ok: false, reason: "idempotency_key_reused" });
     expect(db.run).toHaveBeenCalledTimes(1);
   });
@@ -105,19 +105,19 @@ describe("02-01 U1 决定持久化", () => {
     const digest = computeEvidenceSnapshotDigest(checkpoint, TASK);
     expect(await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Accept", expected_checkpoint_version: 0, snapshot_digest: "stale", idempotency_key: KEY,
-    })).toEqual({ ok: false, reason: "snapshot_digest_mismatch" });
+    }, currentCheckpoint)).toEqual({ ok: false, reason: "snapshot_digest_mismatch" });
     expect(await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Accept", expected_checkpoint_version: 5, snapshot_digest: digest, idempotency_key: KEY,
-    })).toEqual({ ok: false, reason: "checkpoint_version_conflict" });
+    }, currentCheckpoint)).toEqual({ ok: false, reason: "checkpoint_version_conflict" });
     expect(await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Approve", expected_checkpoint_version: 0, snapshot_digest: digest, idempotency_key: KEY,
-    })).toEqual({ ok: false, reason: "invalid_decision" });
+    }, currentCheckpoint)).toEqual({ ok: false, reason: "invalid_decision" });
     const holdCheckpoint = { ...checkpoint, materialRead: { state: "HOLD" } };
     db.queryRows.mockResolvedValueOnce(row(holdCheckpoint));
     expect(await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Accept", expected_checkpoint_version: 0,
       snapshot_digest: computeEvidenceSnapshotDigest(holdCheckpoint, TASK), idempotency_key: KEY,
-    })).toEqual({ ok: false, reason: "material_basis_required" });
+    }, holdCheckpoint)).toEqual({ ok: false, reason: "material_basis_required" });
     expect(db.run).not.toHaveBeenCalled();
     expect(ledger.writeReceipt).not.toHaveBeenCalled();
   });
@@ -126,11 +126,30 @@ describe("02-01 U1 决定持久化", () => {
     const digest = computeEvidenceSnapshotDigest(checkpoint, TASK);
     await recordEvidenceAcceptDecision(TASK, ACTOR, {
       decision: "Accept", expected_checkpoint_version: 0, snapshot_digest: digest, idempotency_key: KEY,
-    });
+    }, currentCheckpoint);
     const changed = { ...currentCheckpoint, gapProjection: { gaps: [{ id: "g1" }, { id: "g2" }] } };
     const projection = readEvidenceAcceptProjection(changed, TASK);
     expect(projection.history).toHaveLength(1);
     expect(projection.decision?.current_valid).toBe(false);
+  });
+
+  it("原始保存检查点与当前核验检查点分歧时以当前核验为准，撤销材料不可接受", async () => {
+    const current = {
+      ...checkpoint,
+      decision: { verdict: "cannot_answer", mohenLine: "证据边界说明", materials: [], gaps: ["g1"] },
+      researchLeads: undefined,
+      materialRead: { state: "HOLD", reason: "MATERIAL_REVOKED_OR_CHANGED" },
+    };
+    expect(await recordEvidenceAcceptDecision(TASK, ACTOR, {
+      decision: "Accept", expected_checkpoint_version: 0,
+      snapshot_digest: computeEvidenceSnapshotDigest(checkpoint, TASK), idempotency_key: KEY,
+    }, current)).toEqual({ ok: false, reason: "snapshot_digest_mismatch" });
+    expect(await recordEvidenceAcceptDecision(TASK, ACTOR, {
+      decision: "Accept", expected_checkpoint_version: 0,
+      snapshot_digest: computeEvidenceSnapshotDigest(current, TASK), idempotency_key: KEY,
+    }, current)).toEqual({ ok: false, reason: "material_basis_required" });
+    expect(db.run).not.toHaveBeenCalled();
+    expect(ledger.writeReceipt).not.toHaveBeenCalled();
   });
 });
 
