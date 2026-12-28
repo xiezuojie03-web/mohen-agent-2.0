@@ -95,18 +95,36 @@ export async function workHasFormalRevision(workId: string): Promise<boolean> {
 }
 
 export type FormalSubmitResult =
-  | { ok: true; snapshotId: string; workId: string; revisionId: string; formal: true }
+  | {
+      ok: true;
+      snapshotId: string;
+      workId: string;
+      revisionId: string;
+      formal: true;
+      revisionNo?: number;
+      artifactRevision?: string | null;
+      knowledgeGateAuditId?: string | null;
+      publicationEligible?: boolean;
+      gaps?: unknown[];
+      idempotent?: boolean;
+    }
   | { ok: false; reason: string };
 
-/** ST-08: freeze an immutable submission snapshot bound to the formal revision. */
+/** ST-08: freeze an immutable submission snapshot bound to the formal revision.
+ *  `opts.snapshotId` lets the caller bind the snapshot identity to its own
+ *  idempotency key; the database still returns the already-frozen snapshot of
+ *  the exact revision instead of creating a second one. */
 export async function formalSubmit(
   revisionId: string,
   projectId: string,
-  submittedBy: string
+  submittedBy: string,
+  opts?: { snapshotId?: string }
 ): Promise<FormalSubmitResult> {
   const info = await getFormalRevision(revisionId);
   if (!info) return { ok: false, reason: "formal_envelope_required" };
-  const snapshotId = stableUuid(`snapshot:${revisionId}`);
+  const requestedSid = typeof opts?.snapshotId === "string" && /^[a-f0-9-]{36}$/i.test(opts.snapshotId)
+    ? opts.snapshotId.toLowerCase() : null;
+  const snapshotId = requestedSid ?? stableUuid(`snapshot:${revisionId}`);
   try {
     const rows = await queryRows(
       `select studio.persist_private_submission_snapshot(
@@ -121,6 +139,12 @@ export async function formalSubmit(
       workId: info.workId,
       revisionId,
       formal: true,
+      revisionNo: res.revision_no === undefined || res.revision_no === null ? undefined : Number(res.revision_no),
+      artifactRevision: typeof res.artifact_revision === "string" ? res.artifact_revision : null,
+      knowledgeGateAuditId: typeof res.knowledge_gate_audit_id === "string" ? res.knowledge_gate_audit_id : null,
+      publicationEligible: res.publication_eligible === true,
+      gaps: Array.isArray(res.gaps) ? res.gaps : [],
+      idempotent: res.idempotent === true,
     };
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);

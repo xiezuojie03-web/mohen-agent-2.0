@@ -136,7 +136,28 @@ type StudioPreflightItemView = {
 type StudioPreflightView = {
   ok:true;work_id:string;revision_id:string;revision_no:number;latest_revision_no:number;
   is_latest:boolean;explicit_revision:boolean;items:StudioPreflightItemView[];
-  blocking:string[];unverified:string[];submit_ready:boolean;note:string;
+  dependencies?:Record<string,string|null>;
+  blocking:string[];unverified:string[];submit_ready:boolean;
+  checked_at?:string;preflight_digest?:string;note:string;
+};
+// STC-06 Batch-08 / 02-05·02-06：受控投稿回执与编辑裁决只读投影（不代判资格、不代表发布）。
+type StudioSubmissionReceiptView = {
+  snapshot_id:string;work_id:string;revision_id:string;revision_no:number|null;created_at:string;
+  artifact_revision:string|null;knowledge_gate_audit_id:string|null;publication_eligible:boolean;
+  gaps:unknown[];submitted_by:string|null;
+};
+type StudioEditorialDecisionView = {
+  decision_id:string;decision:string;revision_id:string;revision_no:number|null;notes:string;
+  decision_at:string;is_current_revision:boolean;rights_gaps:string[];
+};
+type StudioSubmissionStateView = {
+  ok:true;work_id:string;project_id:string;
+  latest_revision:{revision_id:string;revision_no:number;title:string;status:string}|null;
+  latest_submission:StudioSubmissionReceiptView|null;
+  editorial_decision:StudioEditorialDecisionView|null;
+  editorial_decisions:StudioEditorialDecisionView[];
+  returned_revision:{revision_id:string;revision_no:number|null;notes:string}|null;
+  published_revision_id:string|null;note:string;
 };
 // The existing Runner writes only bounded terminal diagnostics. A D00
 // candidate or an empty status is never equivalent to an independent G0 PASS.
@@ -1795,6 +1816,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [editBeatTitle, setEditBeatTitle] = useState("");
   const [editBeatNarration, setEditBeatNarration] = useState("");
   const [editBeatVisual, setEditBeatVisual] = useState("");
+  // 02-03：局部改稿的独立用户决定（采纳保留 / 放弃并回退到上一精确版为新草稿）；每请求绑定精确修订/CAS/幂等键。
+  const [decisionBusy, setDecisionBusy] = useState(false);
+  const [decisionMsg, setDecisionMsg] = useState<string | null>(null);
+  const [decisionReceipt, setDecisionReceipt] = useState<{
+    decision: string; kept: boolean; revision_id: string; revision_no?: number;
+    source_revision_id?: string; rejected_revision_id?: string;
+  } | null>(null);
+  const currentRevisionIndex = revisionList && savedWork ? revisionList.findIndex((r) => r.revisionId === savedWork.revisionId) : -1;
+  const previousRevisionOption = revisionList && currentRevisionIndex > 0 ? revisionList[currentRevisionIndex - 1] : null;
 
   useEffect(() => {
     if (!savedWork) { setRevisionList(null); setRevisionError(null); setEditBody(""); setDiffBaseNo(null); setCompareView(null); setCompareError(null); return; }
@@ -1977,6 +2007,100 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setRestoreMsg(`已基于指定历史版本创建新修订 ${newRevisionNo}（不覆盖历史）；请在创作阶段重新确认此版本后再提交。`);
       await reloadRevisions(savedWork.workId);
     } catch { setRestoreMsg("恢复失败，原修订未受影响。"); }
+  }
+
+  // 02-03 / API-079：局部改稿的独立用户决定。采纳 = 保留精确当前修订；放弃 = 显式指定上一精确修订
+  // 为来源，按 CAS 与 operation_id 开新草稿（不可变历史不覆盖）。暂缓不执行保存（草稿仅在本页，不落提案表）。
+  async function decideRewrite(action: "accept" | "reject", sourceRevisionId?: string) {
+    if (!savedWork || decisionBusy) return;
+    setDecisionBusy(true);
+    setDecisionMsg(null);
+    setDecisionReceipt(null);
+    try {
+      const currentNo = savedWork.revisionNo ?? revisionList?.[revisionList.length - 1]?.revisionNo;
+      const body: Record<string, unknown> = {
+        action,
+        revision_id: savedWork.revisionId,
+        ...(typeof currentNo === "number" ? { expected_revision_no: currentNo } : {}),
+      };
+      if (action === "reject") {
+        if (!sourceRevisionId) { setDecisionMsg("放弃改动须指明回到哪个精确历史修订（上一版）；原修订保持不变。"); return; }
+        body.source_revision_id = sourceRevisionId;
+        body.operation_id = crypto.randomUUID();
+      }
+      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/rewrite-decisions`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const result = await res.json().catch(() => null) as {
+        ok?: boolean; reason?: string; revision_id?: string; revision_no?: number; kept?: boolean;
+        decision?: string; source_revision_id?: string; rejected_revision_id?: string;
+      } | null;
+      if (!res.ok || result?.ok !== true) {
+        const reason = result?.reason ?? "rewrite_decision_unavailable";
+        const text: Record<string, string> = {
+          version_conflict: `版本冲突：服务上已是第 ${result?.revision_no ?? "更新"} 版，未创建或覆盖任何修订；已刷新版本列表。`,
+          revision_not_current: "目标修订已不是当前最新修订；请在最新修订上重新决定，未创建或覆盖任何修订。",
+          source_revision_not_found: "指定的回退来源修订不属于该作品，未创建任何新修订。",
+          source_revision_id_required: "放弃改动须指明精确来源修订，未创建任何新修订。",
+          forbidden: "无权对该作品做改稿决定。",
+          revision_not_bound: "该修订不属于当前作品，未创建或覆盖任何修订。",
+          explicit_confirmation_required: "缺少显式决定参数，未创建或覆盖任何修订。",
+        };
+        setDecisionMsg(text[reason] ?? "改稿决定未受理；原修订保持不变，可刷新后重试。");
+        if (reason === "version_conflict" || reason === "revision_not_current") await reloadRevisions(savedWork.workId);
+        return;
+      }
+      setDecisionReceipt({
+        decision: String(result.decision ?? action),
+        kept: result.kept === true,
+        revision_id: String(result.revision_id ?? ""),
+        revision_no: typeof result.revision_no === "number" ? result.revision_no : undefined,
+        source_revision_id: result.source_revision_id,
+        rejected_revision_id: result.rejected_revision_id,
+      });
+      if (action === "accept") {
+        setDecisionMsg("已采纳并保留当前精确修订（kept，不新增版本）；历史修订保持不变。");
+        return;
+      }
+      const nextId = typeof result.revision_id === "string" ? result.revision_id : "";
+      const nextNo = typeof result.revision_no === "number" ? result.revision_no : undefined;
+      if (!nextId) { setDecisionMsg("放弃决定已受理但未返回新草稿修订，请刷新核对。"); return; }
+      const sourceRevision = revisionList?.find((item) => item.revisionId === sourceRevisionId);
+      const sourcePlan = sourceRevision?.plan && typeof sourceRevision.plan === "object" ? sourceRevision.plan as DirectorPlan : null;
+      const sourcePlanId = sourceRevision?.directorSource?.planId ?? null;
+      const sourceSelected = sourceRevision?.directorSource?.selected === "A" || sourceRevision?.directorSource?.selected === "B"
+        ? sourceRevision.directorSource?.selected as "A" | "B" : null;
+      const bound = sourceRevision?.directorSource?.projectId === projectId && Boolean(sourcePlanId) && Boolean(sourceSelected) && Boolean(sourcePlan);
+      const sourceBrief = typeof sourceRevision?.brief === "string" ? sourceRevision.brief : adoptedBrief;
+      const effectivePlot = bound && sourcePlan ? sourcePlan : adoptedDefinition;
+      if (bound && sourcePlanId && sourceSelected) {
+        setSelectedPlan(sourceSelected);
+        setAdoptedPlanId(sourcePlanId);
+      }
+      if (Array.isArray(sourceRevision?.beats)) {
+        const restoredBeats = sourceRevision.beats as Beat[];
+        const restoredTitle = (sourceRevision.title || workTitle).trim() || workTitle.trim();
+        setWorkTitle(restoredTitle);
+        setAdoptedDefinition(effectivePlot);
+        setAdoptedBrief(sourceBrief);
+        setBeats(restoredBeats);
+        setSavedWork((prev) => (prev ? {
+          ...prev,
+          revisionId: nextId,
+          revisionNo: nextNo,
+          snapshot: revisionSnapshotValue(restoredTitle, sourceBrief, effectivePlot, restoredBeats),
+        } : prev));
+      } else {
+        setSavedWork((prev) => (prev ? { ...prev, revisionId: nextId, revisionNo: nextNo } : prev));
+      }
+      setDecisionMsg(`已放弃被替换的修订并基于指定历史修订创建新草稿修订${typeof nextNo === "number" ? `（第 ${nextNo} 版）` : ""}；旧修订与旧历史均保留，请重新确认精确版本后再预检提交。`);
+      setRestoreMsg(null);
+      setVersionConfirmed(false);
+      await reloadRevisions(savedWork.workId);
+    } catch { setDecisionMsg("改稿决定请求失败，原修订保持不变。"); }
+    finally { setDecisionBusy(false); }
   }
 
   // STC-06 Batch-08 / STD-C12：服务端精确双修订多维比较（只读唯一真源，不新建版本历史）。
@@ -2810,6 +2934,32 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       setSubmitErr(true);
       return;
     }
+    // 02-05 / STD-D04：受控投稿只针对服务端预检投影就绪的精确当前修订；
+    // 摘要缺失、非最新、存在阻断或投影与已确认修订不一致时提交前即拒绝（零写入）。
+    if (!serverPreflight || !serverPreflight.preflight_digest) {
+      setSubmitMsg("尚未取得服务端交付预检摘要，暂不可授权提交；已确认的作品修订已保留，请待预检投影可用后重试。");
+      setSubmitErr(true);
+      setSubmitRecovery("preflight_unavailable");
+      return;
+    }
+    if (serverPreflight.work_id !== savedWork.workId || serverPreflight.revision_id !== savedWork.revisionId) {
+      setSubmitMsg("服务端预检投影与当前已确认修订不一致，暂不可授权提交；请重新读取预检后再确认。");
+      setSubmitErr(true);
+      setSubmitRecovery("preflight_stale");
+      return;
+    }
+    if (serverPreflight.blocking.length > 0 || !serverPreflight.submit_ready) {
+      setSubmitMsg(`服务端预检仍有阻断项（${serverPreflight.blocking.join("、") || "未就绪"}），未创建任何投稿快照；请按逐项恢复动作补齐后重新预检。`);
+      setSubmitErr(true);
+      setSubmitRecovery(serverPreflight.blocking[0] ?? "preflight_not_ready");
+      return;
+    }
+    if (!serverPreflight.is_latest || (typeof savedWork.revisionNo === "number" && serverPreflight.revision_no !== savedWork.revisionNo)) {
+      setSubmitMsg(`当前修订已不是最新版（最新第 ${serverPreflight.latest_revision_no} 版），未创建任何投稿快照；请回「创作」重新确认最新修订后再预检提交。`);
+      setSubmitErr(true);
+      setSubmitRecovery("revision_not_latest");
+      return;
+    }
 
     submitLock.current = true;
     setSubmitBusy(true);
@@ -2817,24 +2967,70 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     setSubmitErr(false);
     setSubmitRecovery(null);
     try {
-      const res = await apiFetch(`/api/works/${encodeURIComponent(savedWork.workId)}/submit`, {
+      const signature = `${savedWork.workId}:${savedWork.revisionId}:${serverPreflight.preflight_digest}`;
+      const idempotencyKey = submitIdempotencyKey(signature);
+      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(savedWork.workId)}/submissions`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ revision_id: savedWork.revisionId }),
+        body: JSON.stringify({
+          revision_id: savedWork.revisionId,
+          preflight_digest: serverPreflight.preflight_digest,
+          idempotency_key: idempotencyKey,
+          confirmed: true,
+        }),
       });
-      if (!res.ok) {
-        const failure = await res.json().catch(() => null) as { reason?: string; detail?: string } | null;
-        const detail = typeof failure?.detail === "string" && /^[a-z0-9_]{1,64}$/.test(failure.detail) ? failure.detail : "";
-        throw new Error(detail ? `qualification:${detail}` : "submission_unavailable");
+      const result = await res.json().catch(() => null) as {
+        ok?: boolean; reason?: string; detail?: string; work_id?: string; revision_id?: string;
+        status?: string; replayed?: boolean; blocking?: string[]; latest_revision_no?: number;
+        current_preflight_digest?: string; submission?: StudioSubmissionReceiptView;
+      } | null;
+      if (!res.ok || !result || result.ok !== true) {
+        const reason = typeof result?.reason === "string" ? result.reason : "submission_unavailable";
+        if (reason === "preflight_stale") {
+          submitIdemRef.current = null;
+          setSubmitRecovery("preflight_stale");
+          setSubmitMsg("服务端预检已变化（版本/依赖/资格状态更新），旧预检摘要失效，未创建任何投稿快照；请重新读取预检投影后再授权提交。");
+        } else if (reason === "preflight_not_ready") {
+          setSubmitRecovery("preflight_not_ready");
+          setSubmitMsg(`服务端预检仍有阻断项（${(result?.blocking ?? []).join("、") || "未就绪"}），未创建任何投稿快照。`);
+        } else if (reason === "revision_not_latest") {
+          setSubmitRecovery("revision_not_latest");
+          setSubmitMsg(`该修订已不是最新版（最新第 ${result?.latest_revision_no ?? "?"} 版），未创建任何投稿快照；请回「创作」重新确认新修订。`);
+        } else if (reason === "idempotency_key_reused") {
+          setSubmitRecovery("idempotency_key_reused");
+          setSubmitMsg("该幂等键已用于其他修订的投稿；请重新读取预检后再授权提交。");
+        } else if (reason === "not_latest_revision") {
+          setSubmitRecovery("revision_not_latest");
+          setSubmitMsg("服务端复核该修订已不是最新版（可能并发保存了新修订），未创建任何投稿快照；请重新确认最新修订后再授权提交。");
+        } else if (reason === "knowledge_not_qualified") {
+          setSubmitRecovery("knowledge_not_qualified");
+          setSubmitMsg("服务端复核知识资格（G5）未通过，未创建任何投稿快照；请前往研究阶段完成正式生产与独立门签发后再预检提交。");
+        } else if (reason === "rights_not_allowed") {
+          setSubmitRecovery("rights_not_allowed");
+          setSubmitMsg("服务端复核原件/媒资权利未通过，未创建任何投稿快照；请补齐合法权利后再预检提交。");
+        } else if (reason === "explicit_confirmation_required" || reason === "preflight_digest_required" || reason === "invalid_preflight_digest" || reason === "idempotency_key_required" || reason === "invalid_idempotency_key" || reason === "revision_id_required") {
+          setSubmitRecovery(reason);
+          setSubmitMsg("提交请求不完整或未显式确认授权，未创建任何投稿快照。");
+        } else {
+          const detail = typeof result?.detail === "string" && /^[a-z0-9_]{1,64}$/.test(result.detail) ? result.detail : "";
+          throw new Error(detail ? `qualification:${detail}` : reason);
+        }
+        setSubmitErr(true);
+        return;
       }
-      const result = await res.json() as { ok?: boolean; work_id?: string; revision_id?: string; status?: string };
-      if (result.ok !== true || result.work_id !== savedWork.workId ||
-          result.revision_id !== savedWork.revisionId || result.status !== "submitted") throw new Error("submission_not_acknowledged");
+      if (result.work_id !== savedWork.workId || result.revision_id !== savedWork.revisionId || result.status !== "submitted") {
+        throw new Error("submission_not_acknowledged");
+      }
+      setSubmissionReceipt(result.submission ?? null);
+      setSubmissionReplayed(result.replayed === true);
       setSubmitAuthorized(true);
-      setSubmitMsg("已授权提交，运营负责人会在后台处理。审核与发布是后续独立环节。");
+      setSubmitMsg(result.replayed === true
+        ? "该精确修订的投稿快照已存在（幂等回放，未重复创建）；投稿受理不等于审核通过或公开发布。"
+        : "已受理并冻结本次精确修订的投稿快照；审核与发布是后续独立环节，投稿受理不等于审核通过或公开发布。");
       setSubmitErr(false);
       setSubmitted(true);
       if (demo) setDemoStudioGateMarks({});
+      await refreshSubmissionState(savedWork.workId);
     } catch (error) {
       const code = error instanceof Error ? error.message : "";
       const detailKey = code.startsWith("qualification:") ? code.slice("qualification:".length) : "";
@@ -3108,6 +3304,37 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   // STC-06 Batch-08 / STD-D02：服务端交付预检投影（只读，不代判 Gate，不签发资格）。
   const [serverPreflight, setServerPreflight] = useState<StudioPreflightView | null>(null);
   const [serverPreflightError, setServerPreflightError] = useState<string | null>(null);
+  const [preflightNonce, setPreflightNonce] = useState(0);
+  // 02-05·02-06：投稿回执与编辑裁决只读投影（用于退修理由、被退修订与重提导航）。
+  const [submissionState, setSubmissionState] = useState<StudioSubmissionStateView | null>(null);
+  const [submissionStateError, setSubmissionStateError] = useState<string | null>(null);
+  const [submissionReceipt, setSubmissionReceipt] = useState<StudioSubmissionReceiptView | null>(null);
+  const [submissionReplayed, setSubmissionReplayed] = useState(false);
+  const submitIdemRef = useRef<{ signature: string; key: string } | null>(null);
+  const submitIdempotencyKey = (signature: string): string => {
+    if (submitIdemRef.current && submitIdemRef.current.signature === signature) return submitIdemRef.current.key;
+    const key = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `00000000-0000-4000-8000-${String(Date.now()).slice(-12).padStart(12, "0")}`;
+    submitIdemRef.current = { signature, key };
+    return key;
+  };
+  const refreshSubmissionState = async (workId: string): Promise<void> => {
+    try {
+      const res = await apiFetch(`/api/studio/works/${encodeURIComponent(workId)}/submissions`, { cache: "no-store" });
+      const body = await res.json().catch(() => null) as (Partial<StudioSubmissionStateView> & { ok?: boolean; reason?: string }) | null;
+      if (!res.ok || body?.ok !== true || !Array.isArray(body.editorial_decisions)) {
+        setSubmissionState(null);
+        setSubmissionStateError("投稿与裁决状态暂不可读取；未改变任何修订或资格。");
+        return;
+      }
+      setSubmissionState(body as StudioSubmissionStateView);
+      setSubmissionStateError(null);
+    } catch {
+      setSubmissionState(null);
+      setSubmissionStateError("投稿与裁决状态暂不可读取；未改变任何修订或资格。");
+    }
+  };
   useEffect(() => {
     if (demo || !savedWork) { setServerPreflight(null); setServerPreflightError(null); return; }
     const controller = new AbortController();
@@ -3133,7 +3360,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       }
     })();
     return () => controller.abort();
-  }, [savedWork?.workId, savedWork?.revisionId, demo, apiFetch]);
+  }, [savedWork?.workId, savedWork?.revisionId, preflightNonce, demo, apiFetch]);
 
   // B3 §11.5.2：同一时刻只有一个中心舞台。默认跟随真实状态派生的阶段；
   // 用户点过阶段入口后由用户决定看哪个阶段，阶段切换不清空 Project/Root/WorkRevision，
@@ -3149,6 +3376,12 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   useEffect(() => {
     if (!stagePinned) setStage(activeStage);
   }, [activeStage, stagePinned]);
+  // 02-06：进入交付阶段时只读回读本人投稿快照与编辑裁决（退修理由/被退修订/重提导航）。
+  useEffect(() => {
+    if (demo || stage !== 4 || !savedWork) { if (!savedWork) { setSubmissionState(null); setSubmissionStateError(null); } return; }
+    void refreshSubmissionState(savedWork.workId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, savedWork?.workId, demo]);
   // 02-02：进入认识阶段时按当前任务与方案只读加载认识投影（I01—I10）；切阶段/换方案会重新读取。
   useEffect(() => {
     if (demo) return;
@@ -4882,6 +5115,44 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                       </p>
                     </>
                   )}
+                  <div className="studio__rev-actions">
+                    <button
+                      type="button"
+                      className="studio__ghost-btn"
+                      disabled={decisionBusy || !savedWork}
+                      onClick={() => void decideRewrite("accept")}
+                    >
+                      {decisionBusy ? "提交改稿决定中…" : "采纳并保留当前修订（不增版）"}
+                    </button>
+                    <button
+                      type="button"
+                      className="studio__ghost-btn"
+                      disabled={decisionBusy || !savedWork || !previousRevisionOption}
+                      onClick={() => previousRevisionOption && void decideRewrite("reject", previousRevisionOption.revisionId)}
+                    >
+                      放弃改动并回退到上一版为新草稿
+                    </button>
+                  </div>
+                  <p className="studio__drawer-note">
+                    采纳 = 精确当前修订的用户确认（不新增版本）；放弃 = 以指定上一精确修订为来源、按 CAS 与幂等键创建新草稿，旧修订与历史保留。
+                    暂缓改稿 = 不执行保存，改动仅保留在本页输入框且不改动已保存修订；现有候选记录没有可承载 reason 与 defer/adjust 的独立提案真源（设计差缺已登记，不新建表）。
+                  </p>
+                  {previousRevisionOption && (
+                    <p className="studio__drawer-note">
+                      放弃改动的回退来源：第 {previousRevisionOption.revisionNo} 版（{previousRevisionOption.revisionId}）。
+                    </p>
+                  )}
+                  {decisionMsg && (
+                    <p className={decisionReceipt ? "studio__drawer-note" : "studio__gap"} role="status">{decisionMsg}</p>
+                  )}
+                  {decisionReceipt && (
+                    <p className="studio__drawer-note" role="status">
+                      改稿决定：decision={decisionReceipt.decision} · kept={String(decisionReceipt.kept)} · 修订 {decisionReceipt.revision_id}
+                      {typeof decisionReceipt.revision_no === "number" ? `（第 ${decisionReceipt.revision_no} 版）` : ""}
+                      {decisionReceipt.source_revision_id ? ` · 来源修订 ${decisionReceipt.source_revision_id}` : ""}
+                      {decisionReceipt.rejected_revision_id ? ` · 被放弃修订 ${decisionReceipt.rejected_revision_id}` : ""}。
+                    </p>
+                  )}
                 </div>
                 )}
                 {restoreMsg && <p className="studio__gap" role="status">{restoreMsg}</p>}
@@ -4980,11 +5251,84 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           <div className="studio__submit">
             <button
               className="studio__action studio__action--primary"
-              disabled={deliveryBlocked > 0 || submitBusy || busy || generating || directing || !versionConfirmed}
+              disabled={
+                deliveryBlocked > 0 || submitBusy || busy || generating || directing || !versionConfirmed
+                || !serverPreflight || !serverPreflight.preflight_digest || !serverPreflight.submit_ready
+                || !serverPreflight.is_latest || !savedWork
+                || serverPreflight.work_id !== savedWork.workId || serverPreflight.revision_id !== savedWork.revisionId
+              }
               onClick={() => void submitWork()}
             >
               {submitBusy ? "提交中…" : submitAuthorized ? "已授权提交" : "授权提交"}
             </button>
+          </div>
+          {serverPreflight && serverPreflight.blocking.length > 0 && (
+            <p className="studio__drawer-note" role="status">
+              服务端预检阻断（{serverPreflight.blocking.join("、")}）未解除前不可授权提交；请按上述逐项恢复动作补齐后重新读取预检。
+            </p>
+          )}
+          {serverPreflight && serverPreflight.is_latest === false && (
+            <p className="studio__drawer-note" role="status">
+              当前已确认修订不是最新版（最新第 {serverPreflight.latest_revision_no} 版），须先回「创作」重新确认最新修订再提交。
+            </p>
+          )}
+          {submissionReceipt && (
+            <p className="studio__drawer-note" role="status">
+              投稿快照回执：{submissionReceipt.snapshot_id} · 精确修订 {submissionReceipt.revision_id}（第 {submissionReceipt.revision_no ?? "?"} 版）
+              · 冻结于 {submissionReceipt.created_at || "—"}
+              {submissionReplayed ? "（幂等回放同一快照，未重复创建）" : ""}
+              ；publication_eligible={String(submissionReceipt.publication_eligible)}
+              {submissionReceipt.publication_eligible ? "" : "（当前未具备公开发布资格，须另行裁审与独立 Gate）"}。
+            </p>
+          )}
+          {/* 02-05·02-06：投稿与编辑裁决只读投影（退修理由、被退修订与重提导航；不代判、不发布）。 */}
+          <div className="studio__preflight" aria-label="投稿与编辑裁决只读投影">
+            <p className="studio__drawer-note">
+              投稿与编辑裁决（只读）：{submissionState?.note ?? "未加载时以下不视为已核验。"}
+            </p>
+            {submissionStateError && <p className="studio__gap" role="alert">{submissionStateError}</p>}
+            {submissionState && (
+              <>
+                {submissionState.latest_submission ? (
+                  <p className="studio__drawer-note">
+                    最近投稿：修订 {submissionState.latest_submission.revision_id}（第 {submissionState.latest_submission.revision_no ?? "?"} 版）
+                    · 快照 {submissionState.latest_submission.snapshot_id} · 冻结于 {submissionState.latest_submission.created_at || "—"}
+                    · publication_eligible={String(submissionState.latest_submission.publication_eligible)}。
+                  </p>
+                ) : (
+                  <p className="studio__drawer-note">尚无投稿快照。</p>
+                )}
+                {submissionState.editorial_decision ? (
+                  <p className="studio__drawer-note">
+                    最近编辑裁决：{submissionState.editorial_decision.decision}
+                    · 修订 {submissionState.editorial_decision.revision_id}（第 {submissionState.editorial_decision.revision_no ?? "?"} 版）
+                    · {submissionState.editorial_decision.decision_at || "—"}
+                    {submissionState.editorial_decision.notes ? `；说明：${submissionState.editorial_decision.notes}` : ""}
+                  </p>
+                ) : (
+                  <p className="studio__drawer-note">尚无编辑裁决记录；投稿受理不等于通过或发布。</p>
+                )}
+                {submissionState.returned_revision && (
+                  <div className="studio__gap" role="alert">
+                    退修：修订 {submissionState.returned_revision.revision_id}（第 {submissionState.returned_revision.revision_no ?? "?"} 版）被退回修改
+                    {submissionState.returned_revision.notes ? `，理由：${submissionState.returned_revision.notes}` : ""}。
+                    请回「创作」阶段在同一作品上补改并保存新修订 → 重新确认精确版本 → 重新读取预检 → 再次授权提交；被退修订与旧裁决保持不变。
+                    <button
+                      type="button"
+                      className="studio__ghost-btn"
+                      onClick={() => { setStagePinned(true); setStage(3); }}
+                    >
+                      前往创作阶段补改新修订
+                    </button>
+                  </div>
+                )}
+                {submissionState.published_revision_id && (
+                  <p className="studio__drawer-note">
+                    已发布指针当前指向修订 {submissionState.published_revision_id}（只读回显；本页不发布）。
+                  </p>
+                )}
+              </>
+            )}
           </div>
           {deliveryBlocked > 0 && (
             <p className="studio__drawer-note" role="status">
@@ -5000,7 +5344,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           {submitErr && submitRecovery && (
             <div className="studio__rev-actions" role="group" aria-label="投稿失败后的恢复入口">
               {["production_run_required", "g4_dependency_required", "qualified_projection_required",
-                "verified_original_required", "machine_signing_isolation_required"].includes(submitRecovery ?? "") && (
+                "verified_original_required", "machine_signing_isolation_required",
+                "knowledge_not_qualified", "rights_not_allowed"].includes(submitRecovery ?? "") && (
                 <button
                   type="button"
                   className="studio__ghost-btn"
@@ -5016,6 +5361,24 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
                   onClick={() => { setStagePinned(true); setStage(3); }}
                 >
                   前往创作阶段恢复已绑定方案的修订
+                </button>
+              )}
+              {["preflight_stale", "preflight_not_ready", "preflight_unavailable", "preflight_digest_required"].includes(submitRecovery ?? "") && (
+                <button
+                  type="button"
+                  className="studio__ghost-btn"
+                  onClick={() => setPreflightNonce((n) => n + 1)}
+                >
+                  重新读取服务端预检
+                </button>
+              )}
+              {["revision_not_latest", "revision_id_required"].includes(submitRecovery ?? "") && (
+                <button
+                  type="button"
+                  className="studio__ghost-btn"
+                  onClick={() => { setStagePinned(true); setStage(3); }}
+                >
+                  前往创作阶段重新确认修订
                 </button>
               )}
               <button

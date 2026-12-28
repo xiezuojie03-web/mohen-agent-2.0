@@ -150,7 +150,8 @@ export type SubmissionResult =
 export async function submitWork(
   workId: string,
   revisionId?: string,
-  submittedBy?: string
+  submittedBy?: string,
+  opts?: { snapshotId?: string }
 ): Promise<SubmissionResult> {
   const wid = workId.toLowerCase();
   const requested = revisionId === undefined
@@ -171,8 +172,12 @@ export async function submitWork(
   // authoritative body. Freeze an immutable ST-08 submission snapshot.
   const formal = await getFormalRevision(rid, wid);
   if (formal) {
-    const res = await formalSubmit(rid, formal.projectId, submittedBy ?? "system");
-    if (!res.ok) return { ok: false, reason: "submission_unavailable" };
+    const res = await formalSubmit(rid, formal.projectId, submittedBy ?? "system", opts);
+    if (!res.ok) {
+      const reason = res.reason === "knowledge_not_qualified" || res.reason === "rights_not_allowed"
+        || res.reason === "not_latest_revision" ? res.reason : "submission_unavailable";
+      return { ok: false, reason };
+    }
     return { ok: true, work_id: wid, revision_id: rid, status: "submitted", formal: true };
   }
 
@@ -203,7 +208,8 @@ export async function submitWork(
 export async function submitOwnedWork(
   workId: string,
   revisionId: string | undefined,
-  actorUserId: string
+  actorUserId: string,
+  opts?: { snapshotId?: string }
 ): Promise<SubmissionResult> {
   const wid = canonicalUuid(workId);
   if (!wid) return { ok: false, reason: "forbidden" };
@@ -236,7 +242,7 @@ export async function submitOwnedWork(
     const binding = await verifyStudioWorkActor(wid, actorUserId, rid);
     if (!binding.ok) return { ok: false, reason: binding.reason };
   }
-  return submitWork(wid, rid, actorUserId);
+  return submitWork(wid, rid, actorUserId, opts);
 }
 
 /**

@@ -15,6 +15,7 @@ const m = vi.hoisted(() => ({
   reorderBeats: vi.fn(),
   submitWork: vi.fn(),
   signDatabaseSessionToken: vi.fn(),
+  verifyStudioWorkActor: vi.fn(),
 }));
 vi.mock("../../apps/web/lib/session", () => ({
   getSession: m.getSession, isOperatorSession: m.isOperatorSession, hasRole: vi.fn(),
@@ -30,6 +31,10 @@ vi.mock("../../apps/web/lib/studio-research", () => ({
 }));
 vi.mock("../../apps/web/lib/studio-director", () => ({ reorderBeats: m.reorderBeats }));
 vi.mock("../../apps/web/lib/publication", () => ({ submitOwnedWork: m.submitWork, submitWork: m.submitWork }));
+vi.mock("../../apps/web/lib/studio-object-authorization", () => ({
+  verifyStudioWorkActor: m.verifyStudioWorkActor,
+  canonicalActorId: (v: unknown) => typeof v === "string" ? v.toLowerCase() : null,
+}));
 
 import { POST as beatOrder } from "../../apps/web/app/api/studio/works/[id]/beat-order/route";
 import { POST as submissions } from "../../apps/web/app/api/studio/works/[id]/submissions/route";
@@ -38,6 +43,8 @@ import { GET as events } from "../../apps/web/app/api/studio/research-tasks/[id]
 import { POST as resume } from "../../apps/web/app/api/studio/research-tasks/[id]/resume/route";
 
 const id = "123e4567-e89b-42d3-a456-426614174001";
+const revisionId = "123e4567-e89b-42d3-a456-426614174002";
+const idempotencyKey = "123e4567-e89b-42d3-a456-426614174003";
 const params = Promise.resolve({ id });
 const post = (body: unknown) => new Request("http://localhost/route", {
   method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
@@ -51,7 +58,7 @@ const realGuard = (await vi.importActual<typeof import("../../apps/web/lib/guard
 beforeEach(() => {
   for (const fn of [m.getSession, m.isOperatorSession, m.canAccess, m.isOwnedBy, m.guardRoute,
     m.getTaskEvents, m.getTaskStatus, m.getTaskReceipts, m.resumeResearchTask, m.reorderBeats, m.submitWork,
-    m.signDatabaseSessionToken]) fn.mockReset();
+    m.signDatabaseSessionToken, m.verifyStudioWorkActor]) fn.mockReset();
   m.getSession.mockResolvedValue({ uid: "owner", r: ["operator"] });
   m.isOperatorSession.mockReturnValue(true);
   m.guardRoute.mockResolvedValue(null);
@@ -64,6 +71,7 @@ beforeEach(() => {
   m.resumeResearchTask.mockResolvedValue({ status: "done" });
   m.reorderBeats.mockResolvedValue({ revisionId: "r", revisionNo: 2, conflict: false });
   m.submitWork.mockResolvedValue({ ok: true, work_id: id, revision_id: "r", status: "submitted" });
+  m.verifyStudioWorkActor.mockResolvedValue({ ok: true, workId: id, ownerUserId: "owner", projectId: "p" });
   m.getTaskEvents.mockResolvedValue([]);
 });
 
@@ -160,11 +168,30 @@ describe("STC-06 Batch-01 最小 Owner 边界", () => {
     expect(res.status).toBe(403);
   });
 
-  it("submissions 以可信主体调用 submitOwnedWork；forbidden 映射 403", async () => {
-    m.submitWork.mockResolvedValue({ ok: false, reason: "forbidden" });
-    const res = await submissions(post({ revision_id: "r" }), { params });
-    expect(m.submitWork).toHaveBeenCalledWith(id, "r", "owner");
+  it("submissions 以可信主体调用对象绑定；异主/Operator 绑定失败映射 403 且不进入提交", async () => {
+    m.verifyStudioWorkActor.mockResolvedValueOnce({ ok: false, reason: "forbidden" });
+    const res = await submissions(post({
+      revision_id: revisionId, preflight_digest: "a".repeat(64),
+      idempotency_key: idempotencyKey, confirmed: true,
+    }), { params });
+    expect(m.verifyStudioWorkActor).toHaveBeenCalledWith(id, "owner", revisionId);
     expect(res.status).toBe(403);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(m.submitWork).not.toHaveBeenCalled();
+    expect(m.canAccess).not.toHaveBeenCalled();
+  });
+
+  it("submissions 缺少预检摘要/显式确认在读取前拒绝", async () => {
+    const missing = await submissions(post({ revision_id: revisionId }), { params });
+    expect(missing.status).toBe(400);
+    expect(await missing.json()).toEqual({ ok: false, reason: "preflight_digest_required" });
+    const unconfirmed = await submissions(post({
+      revision_id: revisionId, preflight_digest: "a".repeat(64), idempotency_key: idempotencyKey,
+    }), { params });
+    expect(unconfirmed.status).toBe(400);
+    expect(await unconfirmed.json()).toEqual({ ok: false, reason: "explicit_confirmation_required" });
+    expect(m.verifyStudioWorkActor).not.toHaveBeenCalled();
+    expect(m.submitWork).not.toHaveBeenCalled();
   });
 
   it("resume 路由按可信主体范围读取任务并传给恢复服务", async () => {

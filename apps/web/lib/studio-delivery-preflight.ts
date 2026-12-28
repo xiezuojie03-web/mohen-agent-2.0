@@ -4,12 +4,27 @@
 // 精确修订、导演来源、项目绑定、正式生产/Gate 依赖、已核验原件、媒资权利与
 // 资格签发的当前状态、缺失证据和恢复动作。投影只读、不签发/解除任何 Gate，
 // 也不替代发布资格；未知或未接入层如实标注，不补为已通过。
+import { createHash } from "node:crypto";
 import { queryRows } from "@mohen/data-access";
 import { readJsonColumn } from "./db-json";
 import { verifyStudioWorkActor } from "./studio-object-authorization";
 
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const HEX64 = /^[a-f0-9]{64}$/i;
+
+export const PREFLIGHT_SCHEMA = "mohen.studio-delivery-preflight.v1";
+
+/** 预检归纳的当前依赖身份：提交时按同一投影重新计算摘要，任何依赖/资格/版本变化都会让旧摘要失效。 */
+export interface PreflightDependencies {
+  director_plan_id: string | null;
+  content_hash: string | null;
+  production_run_id: string | null;
+  g4_gate_audit_id: string | null;
+  g4_qualification_digest: string | null;
+  g5_gate_audit_id: string | null;
+  g5_qualification_digest: string | null;
+  verified_original_id: string | null;
+}
 
 export type PreflightState = "pass" | "hold" | "missing" | "not_connected" | "unavailable";
 export type PreflightResponsibility = "owner" | "project_member" | "independent_gate" | "studio_service" | "operator";
@@ -35,9 +50,12 @@ export type StudioDeliveryPreflightResult =
       is_latest: boolean;
       explicit_revision: boolean;
       items: PreflightItem[];
+      dependencies: PreflightDependencies;
       blocking: string[];
       unverified: string[];
       submit_ready: boolean;
+      checked_at: string;
+      preflight_digest: string;
       note: string;
     }
   | {
@@ -51,11 +69,43 @@ export type StudioDeliveryPreflightResult =
         | "preflight_unavailable";
     };
 
-type AuditDepRow = { gate_audit_id?: unknown };
+function textOf(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
 
-async function hasRow(sql: string, params: Record<string, string | number | null | undefined>): Promise<boolean> {
-  const rows = await queryRows(sql, params);
-  return rows.length > 0;
+/** 规范化 JSON：键排序，保证同一事实在两次读取中生成同一摘要。 */
+export function stableDigestJson(value: unknown): string {
+  if (value === null || value === undefined) return "null";
+  if (Array.isArray(value)) return `[${value.map(stableDigestJson).join(",")}]`;
+  if (typeof value === "object") {
+    const obj = value as Record<string, unknown>;
+    return `{${Object.keys(obj).sort().map((key) => `${JSON.stringify(key)}:${stableDigestJson(obj[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+/** 预检依赖摘要：绑定精确 Work/Revision/版本、内容指纹、实际资格/原件引用与逐项状态。 */
+export function computePreflightDigest(input: {
+  work_id: string;
+  revision_id: string;
+  revision_no: number;
+  latest_revision_no: number;
+  dependencies: PreflightDependencies;
+  items: Array<{ code: string; state: PreflightState }>;
+  blocking: string[];
+  unverified: string[];
+}): string {
+  return createHash("sha256").update(stableDigestJson({
+    schema: PREFLIGHT_SCHEMA,
+    work_id: input.work_id,
+    revision_id: input.revision_id,
+    revision_no: input.revision_no,
+    latest_revision_no: input.latest_revision_no,
+    dependencies: input.dependencies,
+    items: input.items.map((item) => ({ code: item.code, state: item.state })),
+    blocking: input.blocking,
+    unverified: input.unverified,
+  })).digest("hex");
 }
 
 /**
@@ -197,11 +247,13 @@ export async function studioDeliveryPreflight(input: {
       });
     }
 
-    const runExists = await hasRow(
-      `select 1 as ok from control.production_runs where (scope->>'project_id') = :'pid' limit 1`,
+    const runRows = await queryRows(
+      `select run_id::text as run_id from control.production_runs
+        where (scope->>'project_id') = :'pid' order by started_at desc limit 1`,
       { pid: projectId }
     );
-    items.push(runExists ? {
+    const runId = textOf(runRows[0]?.run_id);
+    items.push(runRows.length ? {
       code: "production_run",
       label: "正式生产运行（D00—D05）",
       layer: "production",
@@ -219,16 +271,19 @@ export async function studioDeliveryPreflight(input: {
       responsible: "owner",
     });
 
-    const g4Exists = await hasRow(
-      `select gate_audit_id::text as gate_audit_id from control.gate_audits
+    const g4Rows = await queryRows(
+      `select gate_audit_id::text as gate_audit_id, qualification_digest, artifact_revision
+         from control.gate_audits
         where gate_code = 'G4' and result = 'PASS' and current_valid
           and consumer = 'producer' and decision_origin = 'independent_gate'
           and artifact_revision is not null and qualification_digest is not null
           and allowed_scope->>'project_id' = :'pid'
-        limit 1`,
+        order by signed_at desc limit 1`,
       { pid: projectId }
     );
-    items.push(g4Exists ? {
+    const g4AuditId = textOf(g4Rows[0]?.gate_audit_id);
+    const g4QualificationDigest = textOf(g4Rows[0]?.qualification_digest);
+    items.push(g4Rows.length ? {
       code: "g4_dependency",
       label: "独立 G4 依赖",
       layer: "gate",
@@ -246,16 +301,19 @@ export async function studioDeliveryPreflight(input: {
       responsible: "independent_gate",
     });
 
-    const projectionExists = await hasRow(
-      `select gate_audit_id::text as gate_audit_id from control.gate_audits
+    const projectionRows = await queryRows(
+      `select gate_audit_id::text as gate_audit_id, qualification_digest, artifact_revision
+         from control.gate_audits
         where gate_code = 'G5' and object_type = 'world_projection' and result = 'PASS' and current_valid
           and artifact_revision is not null and qualification_digest is not null
           and consumer = 'producer' and decision_origin = 'independent_gate'
           and allowed_scope->>'project_id' = :'pid'
-        limit 1`,
+        order by signed_at desc limit 1`,
       { pid: projectId }
     );
-    items.push(projectionExists ? {
+    const g5AuditId = textOf(projectionRows[0]?.gate_audit_id);
+    const g5QualificationDigest = textOf(projectionRows[0]?.qualification_digest);
+    items.push(projectionRows.length ? {
       code: "qualified_projection",
       label: "合格投影（G5）",
       layer: "gate",
@@ -273,12 +331,14 @@ export async function studioDeliveryPreflight(input: {
       responsible: "independent_gate",
     });
 
-    const originalExists = await hasRow(
-      `select 1 as ok from studio.private_originals
-        where project_id = :'pid'::uuid and state = 'STORED_VERIFIED' and rights_declared limit 1`,
+    const originalRows = await queryRows(
+      `select original_id::text as original_id from studio.private_originals
+        where project_id = :'pid'::uuid and state = 'STORED_VERIFIED' and rights_declared
+        order by verified_at desc nulls last, created_at desc limit 1`,
       { pid: projectId }
     );
-    items.push(originalExists ? {
+    const verifiedOriginalId = textOf(originalRows[0]?.original_id);
+    items.push(originalRows.length ? {
       code: "verified_original",
       label: "已核验正式原件",
       layer: "original",
@@ -332,6 +392,27 @@ export async function studioDeliveryPreflight(input: {
 
     const blocking = items.filter((item) => item.state === "hold" || item.state === "missing" || item.state === "unavailable").map((item) => item.code);
     const unverified = items.filter((item) => item.state === "not_connected").map((item) => item.code);
+    const dependencies: PreflightDependencies = {
+      director_plan_id: planId,
+      content_hash: typeof contentHash === "string" && HEX64.test(contentHash) ? contentHash.toLowerCase() : null,
+      production_run_id: runId,
+      g4_gate_audit_id: g4AuditId,
+      g4_qualification_digest: g4QualificationDigest,
+      g5_gate_audit_id: g5AuditId,
+      g5_qualification_digest: g5QualificationDigest,
+      verified_original_id: verifiedOriginalId,
+    };
+    const checkedAt = new Date().toISOString();
+    const preflightDigest = computePreflightDigest({
+      work_id: binding.workId,
+      revision_id: revisionId,
+      revision_no: revisionNo,
+      latest_revision_no: latestRevisionNo,
+      dependencies,
+      items,
+      blocking,
+      unverified,
+    });
 
     return {
       ok: true,
@@ -342,9 +423,12 @@ export async function studioDeliveryPreflight(input: {
       is_latest: revisionNo === latestRevisionNo,
       explicit_revision: input.revisionId !== undefined,
       items,
+      dependencies,
       blocking,
       unverified,
       submit_ready: blocking.length === 0,
+      checked_at: checkedAt,
+      preflight_digest: preflightDigest,
       note: "服务端只读预检投影：逐层列出当前状态、缺失证据、恢复动作与责任边界；提交时仍由服务端重新核验，预检通过不替代发布资格，也不签发或解除任何 Gate。",
     };
   } catch {

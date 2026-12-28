@@ -149,10 +149,12 @@
 /api/studio/research-tasks,protected,yes,n/a,OK
 /api/studio/research-tasks/[id]/events,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/evidence-accept,protected,yes,yes,OK
+/api/studio/research-tasks/[id]/insight-direction,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/materials,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/messages,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/pause,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/production,protected,yes,yes,OK
+/api/studio/research-tasks/[id]/recognition,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/resume,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/source-acquisition,protected,yes,yes,OK
 /api/studio/research-tasks/[id]/source-selection,protected,yes,yes,OK
