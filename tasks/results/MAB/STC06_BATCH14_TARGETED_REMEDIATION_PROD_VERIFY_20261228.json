@@ -1,0 +1,125 @@
+{
+  "schema": "mohen.stc06.batch14-targeted-remediation-prod-verify.v1",
+  "at": "2026-12-28T16:45:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-14",
+  "card": "14｜EXP 证据、空间与失效（WP-G5-01 / WP-G5-03 / WP-G5-05 主责 20 项，本轮定点整改：0 新代码，准入核差 + 当前部署只读回归 + 既有 A18 增量继承）",
+  "requirement": "STC-06 第二轮定点整改 Batch-14 按准备文档 §0 表第 14 行（03-02 / V05；WP-G5-01/03/05；EXP §10、API §18）与 §2 03-02（当前准备状态 HOLD_AFFECTED_ACTION_ONLY：允许原准入内无依赖动作或既有证据核证，不越原卡）执行：按 308 准入逐项核差，2026-12-27 A18 轮已交付的 B 线准入 FE 只读视图增量（EXP-006/009/011/013/030/031）不重复施工，不在准入外的项（详情 423 开放、新增 GIS/关系真源、BE 跨对象比较服务、qualified relation projection、失效传播执行、独立 Gate Reviewer 撤销、Agent 生成、H12 持久化）不写码；在当前生产部署上做只读回归与 DB 计数比对。",
+  "verbatim_anchors": {
+    "card_scope": "STC-02／知识资格。沿用 04 底座。14 独占检索中的 topicKey、逐结果资格和空间投影。不得新建 GIS、关系真源或第二依赖图。",
+    "card_close": "EXP接墨痕对象与焦点，实测追问、原件、时间、空间、关系、比较、证据不足及单条失效。向15提供可恢复对象。无合格空间主张不绘制。只沿用既有资格及依赖机制，未触发的失效不计实测。",
+    "card_quick_ref": "动工边界　EXP-011 只用现有只读响应和获准投影，内存对照，口径冲突标 INCOMPARABLE。后端比较查询与 H-12 持久化仍受限。原保留、继承或补证范围 EXP-001 EXP-002 EXP-003 EXP-004 EXP-015 EXP-018 EXP-028 EXP-029 EXP-012 EXP-014 EXP-005 EXP-007 EXP-008 EXP-010。…比较和地图分验　按 API §18.1 测 API-019，保留无参兼容。两侧须有独立来源，不可比时展示原因。API-018 仅有文字位置或缺配准时不得落精确点；两条接口的空态均不能代替有证正例。",
+    "wp_g5_01_acceptance": "缺 topic 不回退全局，伪造范围拒绝，弱关系标未知。API-014 保留423，H-13/H-18/D-02 各自受限。",
+    "wp_g5_03_acceptance": "无实证不画 S5，不用坐标猜历史边界。H-18 缺真实数据保留 BLOCKED_REAL_DATA，不引入 PostGIS。",
+    "wp_g5_05_acceptance": "单条失效只降级受影响条目，关联修订缺失不得推断传播完成。重试无重复事件，不把 Gate 祖先检查当作全链通过。",
+    "a18_exp_030": "EXP-030 = PARTIAL_ADMIT_B_TARGETED_FE_BE_DATA_RELATION_EVIDENCE_REMEDIATION_REQUIREMENTS_ONLY; HOLD_LIVE_RELATION_DETAILS_UNTIL_QUALIFIED_PROJECTION_AND_AUTHORIZATION; KEEP_G229_G_HOLD; KEEP_LIVE_E2E_NOT_VERIFIED; KEEP_D02_DEFER",
+    "a18_exp_031": "EXP-031 = PARTIAL_ADMIT_B_FE_BE_DATA_RESULT_LEVEL_DEGRADATION_REMEDIATION_REQUIREMENTS; HOLD_INDEPENDENT_GATE_REVOCATION_AND_PRODUCTION_INVALIDATION_EXECUTION; KEEP_86_NOT_VERIFIED; KEEP_G229_G_HOLD; KEEP_EXP_E2E_NOT_VERIFIED",
+    "prep_batch14_row": "|14|03-02 / V05|[14](Batch-14.md) WP-G5-01/03/05；EXP §10、API §18|",
+    "prep_section_03_02": "03-02｜EXP对象、关系和证据探索：当前准备状态：HOLD_AFFECTED_ACTION_ONLY（允许原准入内无依赖动作或既有证据核证，不越原卡）；未发生新的工程施工、测试、生产验收或授权变更。剩余动作：先获具名合法投影及逐边源、空间/关系证据、可信配置；E仅既有只读字段适配、错误/资格逐项呈现；不可取消423或新增GIS/关系真源/伪历史；正式详情H确认后另依原权限施工。",
+    "308_admission_batch14": [
+      "EXP-001：HOLD_DEPENDENCY_AND_RUNTIME_AUTHORIZATION_REQUIRED",
+      "EXP-002：HOLD_LIVE_CONTEXTUAL_FOLLOWUP_PENDING_SESSION_AND_PURPOSE_BINDING",
+      "EXP-003：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD",
+      "EXP-004：HOLD_GENERIC_LIVE_DISCOVERY_ADAPTER_AND_SESSION_RUNTIME_REQUIRED",
+      "EXP-005：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED",
+      "EXP-006：PARTIAL_ADMIT_B_FE_BE_DATA_EXP_TIME_SPACE_READONLY_STAGE_INTEGRATION_ONLY; KEEP_H12_H13_H18_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_D03_DEFER; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-007：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-008：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-009：PARTIAL_ADMIT_B_FE_BE_DATA_EXP_TIMELINE_PRECISION_LIVE_INTEGRATION_ONLY; KEEP_H12_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-010：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-011：PARTIAL_ADMIT_B_FE_DATA_EXISTING_READONLY_COMPARE_UI_ONLY; HOLD_BE_CROSS_OBJECT_COMPARE_SERVICE; KEEP_H12_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-012：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED",
+      "EXP-013：PARTIAL_ADMIT_B_FE_DATA_G5_READONLY_DISCOVERY_EXPLANATION_INTEGRATION; HOLD_BE_RESEARCH_AGENT_QUERY_AND_SESSION_DEPENDENT_FLOW; KEEP_H12_G229_HOLD; KEEP_85_NOT_VERIFIED; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "EXP-014：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED",
+      "EXP-015：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD",
+      "EXP-018：KEEP_IMPLEMENTED_NO_NEW_TASK; KEEP_LIVE_E2E_NOT_VERIFIED; KEEP_G229_G_HOLD",
+      "EXP-028：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD",
+      "EXP-029：KEEP_IMPLEMENTED_NO_NEW_TASK; KEEP_LIVE_E2E_NOT_VERIFIED; KEEP_G229_G_HOLD; KEEP_H18_PARTIAL_BLOCKED_REAL_DATA"
+    ],
+    "source": "tasks/results/MAB/STC-06/Batch-14.md（主责 20 项、本卡口径、WP-G5-01/03/05 验收与 A18 定点依据）；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 14 行、§2 03-02；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-14 20 项准入字段"
+  },
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "start_commit": "4a086c2d",
+  "code_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+  "new_code_in_this_batch": false,
+  "new_code_note": "本批 0 新代码、0 迁移、0 路由变更、不重新部署：2026-12-27 A18 轮已按 308 准入交付 EXP-006/009/011/013/030/031 的 FE 只读视图增量（commit 68c2535f：`apps/web/lib/explore-live-views.ts` + `apps/web/app/explore/ExploreWorkbench.tsx`），本轮复核仍在当前 main 中（`git log 68c2535f..HEAD -- apps/web/lib/explore-live-views.ts apps/web/app/explore/` 仅见 Batch-15 A18 的 `ExplorePresentation.tsx` 改动，探索只读视图未被改动）；其余能力项按 308 为 HOLD/KEEP，无代码授权，故不重复施工、不越界整改。",
+  "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+  "deployment_ready_state": "READY",
+  "deployment_target": "production",
+  "deployment_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+  "deployment_note": "沿用当前生产 READY 部署（commit bdc12bb6 与 main 一致），本批 0 新代码不重新部署；Git 部署 /v6/deployments/{id}/files 404，不写 DEPLOY_SOURCE_VERIFIED。",
+  "inherited_evidence": [
+    "tasks/results/MAB/STC06_BATCH14_A18_PROD_VERIFY_20261227.json（只读 11/11 PASS：匿名 401、QA search degraded、spatial available false、compare 键集不变、详情 423、/explore 客户端包 17 条 A18 文案、计数前后一致）",
+    "tasks/results/MAB/STC06_BATCH14_A18_DEPLOY_SOURCE_VERIFY_20261227.json（DEPLOY_SOURCE_VERIFIED，commit 68c2535f）",
+    "tasks/results/MAB/STC06_BATCH14_EXP_EVIDENCE_SPACE_INVALIDATION_PROD_VERIFY_20261224.json（既有生产只读 HTTP+浏览器 20/20 verdict true）",
+    "progress.md 2026-12-24 Batch-14 段记录的既有探索隔离验证 87 项（无独立隔离回执文件，按 progress 记录继承）"
+  ],
+  "scope_of_this_run": {
+    "reconciliation_result": "按准备文档 §2 03-02（HOLD_AFFECTED_ACTION_ONLY）与 308 准入：EXP-006/009/011/013/030/031 的 B 线只读视图增量已于 2026-12-27 实现并核验（FE only：`explore-live-views.ts` 时间线索/关系边逐边证据状态/发现解释分组/逐条结果状态/并置对照有限适配，`ExploreWorkbench.tsx` LIVE 接线），本轮无新增代码差额；EXP-001/002/004 为 HOLD（运行上下文/运行时授权/AI 适配未准入），EXP-003/005/007/008/010/012/014/015/028 为 KEEP_UNVERIFIED_NO_NEW_TASK（第 7 类/仅要求），EXP-018/029 为 KEEP_IMPLEMENTED（Live E2E 未验/H-18 BLOCKED_REAL_DATA），均不写码。B 线未准入的后端服务（跨对象比较查询、qualified relation projection 详情、失效传播执行、独立 Gate Reviewer 撤销）保持 HOLD；未取消详情 423、未新增 GIS/关系真源/第二依赖图、未调用 Provider。",
+    "actions_executed": "仅只读：当前生产部署（别名）匿名与 QA 会话 GET 探索只读接口、/explore 页面与其客户端 chunk 文案扫描、DB 只读状态前后比对；未调用任何写接口、未建会话、未生成导出/删除、未改变任何数据。",
+    "no_new_tables_or_grants": "零新表/列/Schema/写入/权限/迁移/新路由；未改 ExploreWorkbench / explore-live-views / explore API 路由；未改 PersonalDataGrant / Grant 激活。"
+  },
+  "files_changed": [],
+  "production_verification": {
+    "deployment": {
+      "alias": "https://mohen-agent-2-0.vercel.app",
+      "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+      "commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+      "explore_chunk": "/_next/static/chunks/app/explore/page-54fe78ba1beb5c97.js"
+    },
+    "anonymous": {
+      "browser_credentials_omit": { "GET /api/explore/search?q=x": 401, "GET /api/explore/spatial?topic=home-water-city": 401, "GET /api/explore/spatial/compare": 401, "GET /api/explore/entities/<uuid>": 401, "GET /api/explore/relations/<uuid>": 401, "GET /api/explore/events/<uuid>": 401 },
+      "webfetch_search": { "body": { "ok": false, "reason": "login_required" } },
+      "webfetch_spatial": { "body": { "ok": false, "reason": "login_required" } }
+    },
+    "qa_session_readonly": {
+      "search": { "request": "GET /api/explore/search?q=万安桥（QA）", "status": 200, "cache_control": "no-store", "body": { "ok": true, "materials": [], "degraded": true } },
+      "search_fake_scope_params": { "request": "同 q 附伪造 consumer=agent&purpose=PL&scope=ALL", "status": 200, "same_body_as_plain": true, "note": "客户端伪造范围参数不参与授权，结果不变（服务端可信上下文缺失即 degraded）。" },
+      "search_missing_q": { "status": 400, "code": "query_required" },
+      "spatial": { "request": "GET /api/explore/spatial?topic=home-water-city（QA）", "status": 200, "cache_control": "private, no-store, max-age=0", "keys": ["ok", "available", "coverage", "entities", "timeline", "relations", "visuals", "spatialEvidence"], "available": false, "timeline": null, "relations": [], "visuals": [], "spatial_evidence_status": "NO_SPATIAL_CLAIMS", "claims": [] },
+      "spatial_unknown_topic": { "request": "GET /api/explore/spatial?topic=no-such-topic-xyz", "status": 200, "available": false, "note": "不存在主题诚实 unavailable，不回退全局。" },
+      "spatial_compare": { "request": "GET /api/explore/spatial/compare（QA）", "status": 200, "keys": ["available", "coverage", "ok", "timeline"], "available": false, "note": "无参兼容保留，响应键集不变（未新增跨对象比较服务）。" },
+      "details_hold": { "entities": { "status": 423, "code": "qualified_projection_required" }, "relations": { "status": 423, "code": "qualified_projection_required" }, "events": { "status": 423, "code": "qualified_projection_required" } }
+    },
+    "bundle": {
+      "page": "GET /explore?from=home&topic=home-water-city&question=万安桥（QA 会话）200；扫 12 个 script",
+      "chunk": "/_next/static/chunks/app/explore/page-54fe78ba1beb5c97.js",
+      "matched_strings": ["年代标签（无变化证据）", "当前响应没有时间投影（timeline 为空）：不补造年份、不推断年代变化。", "UNVERIFIED_STRING_EDGE", "解释尚待证实", "着录分歧", "缺证问题", "今日联系", "并置对照", "INCOMPARABLE", "时间投影只表达", "不暗示因果"],
+      "note": "11 条 A18 文案在部署当前 chunk 中命中（来源/关系边/时间精度/分组/并置对照边界）；第 12 条探测串“qualification 未提供”未命中属探测措辞与源码不同，非缺失证据。"
+    },
+    "db_reconciliation": {
+      "method": "生产只读（.mohen/_b14_db_state.mjs，pgbouncer 6543 + prod CA），只读探针前后各一轮（.mohen/b14_state_before.json / b14_state_after.json）",
+      "compare_keys": ["qc_by_consumer", "inv_events", "dep_edges", "space_claims", "explore_sessions", "world_projections", "migrations_n", "postgis", "gate_audits", "material_evidence", "entities"],
+      "equal": true,
+      "diff_keys": [],
+      "before_after": {
+        "explore_sessions": { "n": 3, "active": 1 },
+        "invalidation_events": [{ "disposition": "BLOCKED", "n": 22 }],
+        "dependency_edges": { "total": 964, "from_rev": 0, "to_rev": 0, "both_rev": 0 },
+        "historical_space_claims": { "claims": 0, "claim_evidence": 0 },
+        "world_projections": 1,
+        "schema_migrations": 65,
+        "postgis_extensions": 0,
+        "qualification_current_by_consumer": "producer 11/10/8/8/8/29（G0/G1/G2/G3/G4/G5）、agent 1（G2）+1（G5）、watch 2（G5）——按现状如实记录，无写操作"
+      },
+      "conclusion": "前后两轮完全一致，零写入；生产无 historical_space_claims（0）、无 PostGIS、依赖边全部未钉版（964 条 both_rev=0）、无效事件全部 BLOCKED（22），与只读接口 available:false / degraded:true 一致。"
+    }
+  },
+  "local_checks": {
+    "code_changes": "无（本批 0 新代码）。既有 Batch-14 A18 单测与验证按 2026-12-27 回执继承：定向 15 文件 128 项 PASS（含 stc06-batch14-a18-exp-live 14 项）；本轮未重跑（无代码变更，Batch-11 全量 230 文件 2046 passed / 2 skipped 覆盖当前 HEAD）。"
+  },
+  "ci_known_unrelated_failures": [
+    "GitHub Actions build job：AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（scripts/guards/check-authority-routing.mjs，本地 EXIT=1，既有无关失败）",
+    "isolated-m1-http（既有无关失败）"
+  ],
+  "known_retained_boundaries": [
+    "EXP-001（HOLD_DEPENDENCY_AND_RUNTIME_AUTHORIZATION_REQUIRED）、EXP-002（HOLD_LIVE_CONTEXTUAL_FOLLOWUP_PENDING_SESSION_AND_PURPOSE_BINDING）、EXP-004（HOLD_GENERIC_LIVE_DISCOVERY_ADAPTER_AND_SESSION_RUNTIME_REQUIRED）保持 HOLD，未写码；EXP-003/005/007/008/010/012/014/015/028 为 KEEP_UNVERIFIED_NO_NEW_TASK（第 7 类/仅要求），只登记；EXP-018/029 KEEP_IMPLEMENTED_NO_NEW_TASK（Live E2E 未验 / H-18 BLOCKED_REAL_DATA）。",
+    "EXP-006/009/011/013/030/031 的 B 线准入仅限既有只读字段适配与 FE 只读视图（2026-12-27 已实现）；HOLD 中：后端跨对象比较查询服务、qualified relation projection 详情（API-012/013/014 保持 423）、失效传播执行与独立 Gate Reviewer 撤销（API-048/053 保持 HOLD）、BE research agent query/session 依赖流。",
+    "生产无合格空间主张（historical_space_claims 0、claims 0）、无 timeline（null）、relations 0、visuals 0，且 G5 服务端可信公开检索上下文未配置（search degraded materials 0），因此时间线索/关系边/分组/并置对照的**正向渲染**只在纯函数单测与源码契约验证，本次仅证空态诚实留白与上线文案，不冒充正向 PASS。",
+    "H-12/H-13/H-18/D-02/D-03/85/86/G229 限制保持；未新增 GIS/关系真源/第二依赖图，未调用 Provider，未开启图见或 Agent 生成。",
+    "既有 964 条 world.dependency_edges 均未钉版（from_rev=0/to_rev=0），按 WP-G5-05-S6-IND-02 保留 LEGACY_UNPINNED，不按最新版倒填；INVALIDATION 事件 22 条仍 BLOCKED，未触发的失效不计实测。",
+    "四次 Owner 体验门未动：本轮未做 09→10 第一次 Owner 验收，不代签；按用户指令不停等验收、按 README 唯一顺序推进。"
+  ],
+  "test_data_cleanup": "本批全程只读，未写入任何数据、未创建夹具、未调用写接口；DB 前后状态一致（equal=true，diff_keys=[]）。",
+  "next_step": "Batch-14 整卡技术准出（限制性：0 新代码 + 准入核差 + 当前部署只读回归 + 既有 2026-12-24/2026-12-27 A18 证据继承）。按 README §18 唯一顺序 12→14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-15（EXP 私有会话与路径）；先核既有回执与 308 准入，仍有准入内差额才动工，不得并行或跳卡。"
+}
