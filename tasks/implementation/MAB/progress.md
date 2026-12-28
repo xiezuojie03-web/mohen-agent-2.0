@@ -3637,3 +3637,9 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 - Owner 认可 V0.1 方向，要求重点解决两边争夺注意力、按钮归属不明。执行方 ChatGPT。起始 main c2a7db5c4e3ca91cb652af858075e0dcc04899d5，前批五文件回读相符。复核六入口与设计来源 SHA 沿用立项及首轮记录，PLAN V6.31、CURRENT 工程断点未变。对照 tasks/results/Studio/Immersive/ 首轮 README、01-Experience §2—6、sample/index.html 02802c5366017d7ce57ff13cfb4ef6a273bbd361 和 sample/interaction.js e4d06dacbf0dd04130c7b3ba8f1aeb7938777e92。
 - 提交「design(studio): V0.2 让操作跟随对象，合并舞台与墨痕的重复决定入口」。更新专项入口、首轮旧样稿固定链接、AUTHORITY_INDEX §8 与本记录，新增 02-Focus，更新独立样稿两源文件。提交 SHA 由 Git 历史定位，按协议 §4 同批回读。
 - Edge 159 本地目录及单文件样稿各 6 种视口检查，路径和统计口径见 02-Focus §4。1440×900 试读候选时所计按钮 12 → 5，重复动作入口 5 → 0。未据此推断沉浸感通过。实际 Owner 试用结论待反馈，真实模型、工程审计、生产、交付与验收 NOT_RUN。原合同、当前施工与验收安排保持。
+
+## 2026-12-28｜STUDIO-UX-20261228 · 第三轮伴读试验
+
+- 起始 main 1da5fb975da01b50beff0a5808a2ec3061b022df，前次七文件回读一致。入口和设计基线按立项记录复核，AUTHORITY_INDEX 67fd05c00e722612556a6d012e315ff768be960b，PLAN V6.31 未变。读专项入口和 02-Focus §1—4、sample/interaction.js 2dde0abbdd97232020cc96a4614d7e6e9cd19330。
+- Owner 暂不评价 V0.2，授权继续。ChatGPT 执行「design(studio): 保留 V0.2 待评，增加从已有稿件出发的伴读与局部试改 V0.3」，更新专项 README、新增 03-Reading.md 与 reading/ 两文件，本条追加。提交见 Git 历史并按协议 §4 回读。
+- 两种样稿载体各六个视口本地交互验证见 03-Reading §4。两版结论待反馈。无正式合同和生产变更，真实模型、工程审计、线上运行和 Owner 验收 NOT_RUN。
