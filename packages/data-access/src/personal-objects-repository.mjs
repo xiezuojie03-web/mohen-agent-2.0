@@ -399,14 +399,21 @@ export function createPersonalObjectsRepository(pool) {
         // undefined = 不修改；null/空 = 显式写入（清空标题）。body 受表约束不得为空，由接口层拒绝。
         const hasTitle = input.noteTitle !== undefined;
         const hasBody = input.noteBody !== undefined;
+        // WP-G6-02-S6-SUP-01：无变化保存不得递增 row_version / updated_at。
+        // 仅当有效值与本行确有差异时才执行 UPDATE；无差异时回读当前行返回（版本保持不变）。
         const { rows } = await client.query(
           `update personal.personal_action_notes set ` +
           'note_title = case when $6::boolean then $2::text else note_title end, ' +
           'note_body = case when $7::boolean then $3::text else note_body end, ' +
-          'note_status = coalesce($4, note_status), ' +
+          'note_status = coalesce($4::text, note_status), ' +
           'row_version = row_version + 1, updated_at = now() ' +
           `where note_id = $1::uuid and deleted_at is null and row_version = $5::bigint ` +
-          'and principal_id = identity.current_app_principal_id() returning ' + NOTE_COLUMNS,
+          'and principal_id = identity.current_app_principal_id() ' +
+          'and ( ' +
+          '(case when $6::boolean then note_title is distinct from $2::text else false end) ' +
+          'or (case when $7::boolean then note_body is distinct from $3::text else false end) ' +
+          'or (coalesce($4::text, note_status) is distinct from note_status) ' +
+          ') returning ' + NOTE_COLUMNS,
           [
             noteId,
             hasTitle ? (input.noteTitle ?? null) : null,
@@ -417,8 +424,15 @@ export function createPersonalObjectsRepository(pool) {
             hasBody,
           ],
         );
-        if (!rows.length) await throwConflictOrNotFound(client, 'note', noteId);
-        return shape(rows[0], NOTE_MAP);
+        if (rows.length) return shape(rows[0], NOTE_MAP);
+        const current = await client.query(
+          `select ${NOTE_COLUMNS} from personal.personal_action_notes ` +
+          'where note_id = $1::uuid and deleted_at is null and row_version = $2::bigint ' +
+          'and principal_id = identity.current_app_principal_id()',
+          [noteId, input.expectedVersion],
+        );
+        if (current.rows.length) return shape(current.rows[0], NOTE_MAP);
+        await throwConflictOrNotFound(client, 'note', noteId);
       });
     },
 
@@ -541,6 +555,24 @@ export function createPersonalObjectsRepository(pool) {
         );
         if (!rows.length) throw new Error('RESOURCE_NOT_FOUND');
         return { id: rows[0].id, removed: true };
+      });
+    },
+
+    // WP-G6-02-S6-SUP-02：标签目录呈现真实分配关系（只读，Owner 作用域）。
+    async listTagAssignments(sessionToken) {
+      return guarded(sessionToken, async (client) => {
+        const { rows } = await client.query(
+          'select assignment_id::text as id, tag_id::text as tag_id, target_type, target_id::text as target_id ' +
+          'from personal.personal_tag_assignments ' +
+          'where principal_id = identity.current_app_principal_id() ' +
+          'order by tag_id asc, target_type asc, assignment_id asc limit ' + MAX_LIST,
+        );
+        return rows.map((row) => ({
+          id: row.id,
+          tagId: row.tag_id,
+          targetType: row.target_type,
+          targetId: row.target_id,
+        }));
       });
     },
   };

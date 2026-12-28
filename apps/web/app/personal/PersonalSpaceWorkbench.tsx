@@ -89,6 +89,18 @@ interface LiveTagRow {
   tagName: string;
   colorToken: string | null;
 }
+// WP-G6-02-S6-SUP-02：标签到对象的实际分配关系（只读）。
+interface LiveTagAssignmentRow {
+  id: string;
+  tagId: string;
+  targetType: string;
+  targetId: string;
+}
+interface NoteMutationPayload {
+  ok?: boolean;
+  reason?: string;
+  note?: { rowVersion?: number };
+}
 interface LiveGrantRow {
   grantId: string;
   granteeType: string;
@@ -153,6 +165,7 @@ interface LivePersonalData {
   collections: LiveCollectionRow[];
   notes: LiveNoteRow[];
   tags: LiveTagRow[];
+  tagAssignments: LiveTagAssignmentRow[];
   grants: LiveGrantRow[];
   works: LiveWorkOption[];
   preferences: LivePreferenceRow | null;
@@ -175,6 +188,7 @@ const EMPTY_LIVE_DATA: LivePersonalData = {
   collections: [],
   notes: [],
   tags: [],
+  tagAssignments: [],
   grants: [],
   works: [],
   preferences: null,
@@ -222,6 +236,8 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     () => read("/api/personal/collections", (b) => (b.collections ?? []) as LiveCollectionRow[], "collections"),
     () => read("/api/personal/action-notes", (b) => (b.notes ?? []) as LiveNoteRow[], "notes"),
     () => read("/api/personal/tags", (b) => (b.tags ?? []) as LiveTagRow[], "tags"),
+    // 标签实际分配关系（只读，本人作用域；不把查看目录写成已读）。
+    () => read("/api/personal/tag-assignments", (b) => (b.assignments ?? []) as LiveTagAssignmentRow[], "tagAssignments"),
     () => read("/api/personal/grants", (b) => (b.grants ?? []) as LiveGrantRow[], "grants"),
     // 免手填 UUID：读取本人作品与最新精确修订，供新建札记选择（与 Studio 列表同一真源）。
     () => read("/api/studio/works", (b) => (b.works ?? []) as LiveWorkOption[], "works"),
@@ -263,7 +279,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
   for (const task of tasks) results.push(await task());
 
   const [
-    principal, saves, copies, collections, notes, tags, grants, works, preferencesResult,
+    principal, saves, copies, collections, notes, tags, tagAssignments, grants, works, preferencesResult,
     interestsResult, resumeItems, watchSources, journeys,
   ] = results as unknown as [
     LivePrincipalRow | null,
@@ -272,6 +288,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     LiveCollectionRow[] | null,
     LiveNoteRow[] | null,
     LiveTagRow[] | null,
+    LiveTagAssignmentRow[] | null,
     LiveGrantRow[] | null,
     LiveWorkOption[] | null,
     { preferences: LivePreferenceRow | null; events: LivePreferenceEventRow[]; persisted: boolean } | null,
@@ -296,6 +313,7 @@ async function fetchLivePersonalData(): Promise<LivePersonalData> {
     collections: collections ?? [],
     notes: notes ?? [],
     tags: tags ?? [],
+    tagAssignments: tagAssignments ?? [],
     grants: grants ?? [],
     works: works ?? [],
     preferences: preferencesResult?.preferences ?? null,
@@ -784,21 +802,36 @@ function LiveOverview({
           <LiveDataPanel
             id="personal-live-tags"
             title="我标记的标签"
-            sub="只呈现你已经读取的标签，不代表兴趣推断"
+            sub="标签目录与真实分配关系；不代表兴趣推断，也不表示已读"
             failed={failed("tags")}
             count={live.tags.length}
           >
             {live.tags.length === 0 ? (
-              <p className="personal__empty-note">还没有标签。标签由你主动标记，不会据浏览行为推断。</p>
+              <p className="personal__empty-note">还没有标签。标签目录只来自你创建的标签，不会据浏览行为推断。</p>
             ) : (
-              <ul className="personal__tag-list">
-                {live.tags.map((tag) => (
-                  <li key={tag.id} className="personal__tag">
-                    <span className="personal__tag-name">{tag.tagName}</span>
-                    {tag.colorToken && <span className="personal__tag-color">{tag.colorToken}</span>}
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="personal__tag-list">
+                  {live.tags.map((tag) => {
+                    const assigned = live.tagAssignments.filter((item) => item.tagId === tag.id);
+                    return (
+                      <li key={tag.id} className="personal__tag">
+                        <span className="personal__tag-name">{tag.tagName}</span>
+                        {tag.colorToken && <span className="personal__tag-color">{tag.colorToken}</span>}
+                        <span className="personal__recent-meta">
+                          {failed("tagAssignments")
+                            ? "关联关系读取失败（不当作没有关联）"
+                            : assigned.length === 0
+                              ? "未关联任何对象"
+                              : `已关联 ${assigned.length} 个对象：${assigned.map((item) => `${item.targetType}@${item.targetId.slice(0, 8)}`).join("、")}`}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="personal__empty-note">
+                  标签与对象的关联关系来自真实 tag_assignment 记录；查看目录不等于已读，本区不设已读状态。
+                </p>
+              </>
             )}
           </LiveDataPanel>
 
@@ -1005,6 +1038,7 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
     setBusy(true);
     setNotice(null);
     setError(null);
+    const failedResult = { ok: false as const, payload: {} as NoteMutationPayload };
     try {
       const res = await fetch(path, {
         method,
@@ -1013,15 +1047,15 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body),
       });
-      const payload = (await res.json().catch(() => ({}))) as { ok?: boolean; reason?: string };
+      const payload = (await res.json().catch(() => ({}))) as NoteMutationPayload;
       if (!res.ok || payload.ok !== true) {
         setError(`操作未完成（${payload.reason ?? `HTTP ${res.status}`}）`);
-        return false;
+        return failedResult;
       }
-      return true;
+      return { ok: true as const, payload };
     } catch {
       setError("操作未完成（网络错误）");
-      return false;
+      return failedResult;
     } finally {
       setBusy(false);
     }
@@ -1047,15 +1081,20 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
       setError("札记正文不能为空；如需移除整条札记请使用删除。");
       return;
     }
-    const ok = await callNote(`/api/personal/action-notes/${note.id}`, "PATCH", {
+    const result = await callNote(`/api/personal/action-notes/${note.id}`, "PATCH", {
       note_title: editTitle.trim() || null,
       note_body: bodyText,
       note_status: editStatus,
       expected_version: note.rowVersion,
     });
-    if (ok) {
+    if (result.ok) {
       setEditingId(null);
-      setNotice("札记已保存（CAS 版本递增）");
+      const returnedVersion = result.payload.note?.rowVersion;
+      setNotice(
+        returnedVersion === note.rowVersion
+          ? "内容未变化：版本与更新时间保持不变（未递增版本、不产生无变化新版本）"
+          : "札记已保存（仅实际变更才增一版；旧版本仍按 CAS 拒绝）",
+      );
       onChanged();
     }
   }
@@ -1065,10 +1104,10 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
       setError("缺少版本号，无法校验 CAS，已停止删除");
       return;
     }
-    const ok = await callNote(`/api/personal/action-notes/${note.id}`, "DELETE", {
+    const result = await callNote(`/api/personal/action-notes/${note.id}`, "DELETE", {
       expected_version: note.rowVersion,
     });
-    if (ok) {
+    if (result.ok) {
       if (editingId === note.id) setEditingId(null);
       setNotice("札记已删除（单条软删除，不删除源对象）");
       onChanged();
@@ -1086,7 +1125,7 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
       setError("新建札记需要填写正文（正文不可为空）");
       return;
     }
-    const ok = await callNote("/api/personal/action-notes", "POST", {
+    const result = await callNote("/api/personal/action-notes", "POST", {
       target_ref: {
         source_type: "work_revision",
         source_id: sourceId,
@@ -1099,7 +1138,7 @@ function LiveNotesManager({ live, onChanged }: { live: LivePersonalData; onChang
         ? crypto.randomUUID()
         : undefined,
     });
-    if (ok) {
+    if (result.ok) {
       setCreating(false);
       setNewSourceKey("");
       setNewTitle("");

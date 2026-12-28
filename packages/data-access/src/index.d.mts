@@ -468,6 +468,7 @@ export interface PersonalObjectsRepository {
   unassignTag(sessionToken: string, input: {
     tagId: string; targetType: string; targetId: string;
   }): Promise<Record<string, unknown>>;
+  listTagAssignments(sessionToken: string): Promise<Record<string, unknown>[]>;
 }
 export declare function createPersonalObjectsRepository(pool: {connect: Function}): PersonalObjectsRepository;
 export declare const PERSONAL_OBJECT_REASONS: string[];

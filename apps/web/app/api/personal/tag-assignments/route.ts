@@ -11,6 +11,19 @@ export const dynamic = "force-dynamic";
 // G3 标签关联（B3 V1.15 §11.7.4.6）：Tag 与目标对象必须同属一个 Principal；target_type 白名单。
 const TARGET_TYPES = new Set(["SAVE", "COLLECTION", "ACTION_NOTE"]);
 
+// 标签目录的真实分配关系（只读，本人作用域；WP-G6-02-S6-SUP-02 呈现 assignment，不新增已读字段）。
+export async function GET() {
+  const session = await getSession();
+  if (!session) return personalFail("AUTH_REQUIRED");
+  const token = personalTokenOf(session);
+  try {
+    const repository = createPersonalObjectsRepository(getNodePgPool());
+    return personalJson({ ok: true, assignments: await repository.listTagAssignments(token) });
+  } catch (error) {
+    return failureOf(error);
+  }
+}
+
 export async function PUT(req: Request) {
   const session = await getSession();
   if (!session) return personalFail("AUTH_REQUIRED");
