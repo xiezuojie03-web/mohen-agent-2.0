@@ -3697,3 +3697,6 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 - Owner 2026-12-28 14:13授权只读核实、施工准备和正式文档提交，禁止工程施工；最终 WAITING_FOR_OWNER_REVIEW。启动 main `90ab07d4603695e86a48cfb11c0ddeffc1ed84d7`，核验原冻结 `257e6f308619c68fe291250d7c2b915895a6891f` 后8个独立Studio设计研究提交（无业务代码、原卡、专业合同或回执变更）。原报告144行完整恢复；六入口Blob、策略表、B3及原卡证据见本次正式报告§1；原18号逐项处置见§2。
 - 18号主处置8E（限原准入）、8H、2V、0确认D、0纯POS；复合另列，既有正证继承。V02投稿实际入口优先安全核查、V01 U1/U2、同源交付/发现/留存/Host六包真实行为验收编排。遵循PLAN原唯一顺序，无跨Batch并行；第一受影响原卡01核差，08/09不提前开。H和Owner集中待决、D候选、验收与一次性交接见报告§3—6。
 - 本次正式写入 `tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md`、`tasks/implementation/MAB/AUTHORITY_INDEX.md`仅追加新专项权威导航、`tasks/implementation/MAB/progress.md`本条。提交消息 `docs(stc06): 第二轮定点整改施工准备及Owner审核`，实际SHA查该条所在Git提交。保持原PLAN/CURRENT、CAPABILITY_STATUS、策略表及现有设计/原型/工程不变；未运行工程测试、CI、生产写入、部署或实际体验。准备报告自检与最终main回读为交付所需；Owner审核/另行本地启动前不得施工，不解除H/DEFER或专业门。
+
+
+- 2026-12-28 14:31｜Owner要求本地定点读取后直接执行，V1.1仅在既有SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md增加§0本地最短读取导航、01首卡动作及按卡编号定位表，保持18条处置、原顺序、准入、真实验收及WAITING_FOR_OWNER_REVIEW不变。基线 2987acdefb6b13b88627620622a056dd544226dc，未改代码/设计/原型/计划/当前施工断点，未启动施工或工程验收；提交消息 docs(stc06): 精简第二轮整改本地定点读取入口，实际SHA查该条所在提交。
