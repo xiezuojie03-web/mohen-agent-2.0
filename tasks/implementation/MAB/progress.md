@@ -3631,3 +3631,9 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 - 执行方 ChatGPT，提交「design(studio): 用一扇门推演共同观察、原处试写和安静通读，附独立交互样稿 V0.1」。在 tasks/results/Studio/Immersive/ 增补 README 链接、01-Experience.md 与 sample/index.html、sample/interaction.js。此处为隔离交互样稿，不接生产，不改变现行体验合同、STC 或任何实际工作面。
 - Edge 159，目录样稿与单文件体验版均在 1440×900、1280×720、1920×1080、390×844、320×700 执行预设路径。滚动与近景画面边界复核后，修正近景遮住翻幕控件问题。两版复测均完成指认、对照、字号、札记、试改、撤销、未定稿回查、返回、通读、刷新及清除，未检出页头/舞台/讨论区横向溢出或页面异常。范围见 01-Experience §6。提交和回读按 §4 以本条对应 Git 提交为准。
 - Owner 实际体验待反馈；工程审计、生产、真实模型、真实研究和交付测试 NOT_RUN。下次按首轮反馈改样稿，再用长文异读和已有草稿反证，不以样稿代签。
+
+## 2026-12-28｜STUDIO-UX-20261228-02 · 双组件操作与注意力
+
+- Owner 认可 V0.1 方向，要求重点解决两边争夺注意力、按钮归属不明。执行方 ChatGPT。起始 main c2a7db5c4e3ca91cb652af858075e0dcc04899d5，前批五文件回读相符。复核六入口与设计来源 SHA 沿用立项及首轮记录，PLAN V6.31、CURRENT 工程断点未变。对照 tasks/results/Studio/Immersive/ 首轮 README、01-Experience §2—6、sample/index.html 02802c5366017d7ce57ff13cfb4ef6a273bbd361 和 sample/interaction.js e4d06dacbf0dd04130c7b3ba8f1aeb7938777e92。
+- 提交「design(studio): V0.2 让操作跟随对象，合并舞台与墨痕的重复决定入口」。更新专项入口、首轮旧样稿固定链接、AUTHORITY_INDEX §8 与本记录，新增 02-Focus，更新独立样稿两源文件。提交 SHA 由 Git 历史定位，按协议 §4 同批回读。
+- Edge 159 本地目录及单文件样稿各 6 种视口检查，路径和统计口径见 02-Focus §4。1440×900 试读候选时所计按钮 12 → 5，重复动作入口 5 → 0。未据此推断沉浸感通过。实际 Owner 试用结论待反馈，真实模型、工程审计、生产、交付与验收 NOT_RUN。原合同、当前施工与验收安排保持。

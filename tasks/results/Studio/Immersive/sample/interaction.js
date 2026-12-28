@@ -39,11 +39,18 @@ function view(street,frame=0){
  '<path d="M960 33h-25v57h25z" fill="#a64b35"/><text x="947" y="56" text-anchor="middle" font-size="17" fill="#fff6dd" font-family="KaiTi,serif">水<tspan x="947" dy="21">岸</tspan></text></svg>';
 }
 
-const key='mohen.door.studio.try.v1',initial=()=>({screen:'look',focus:'',street:false,check:false,under:false,scene:0,words:['一扇门，开向水边。','从门槛到水面，只隔了几级石阶。','如果中间多了一条街，出门时，又会遇见谁？'],candidate:null,history:[[],[],[]],editor:null,memo:'',w:58,large:false,deep:false,back:false,seen:false});
+const key='mohen.door.studio.try.v2';
+function initial(){return {
+ screen:'look',focus:'',street:false,question:'',scene:0,
+ words:['一扇门，开向水边。','从门槛到水面，只隔了几级石阶。','如果中间多了一条街，出门时，又会遇见谁？'],
+ candidate:null,history:[[],[],[]],editor:null,memo:'',w:58,large:false,declined:[false,false,false],opened:false,sel:null
+}}
 let s=initial(),memory=false;
-try{let saved=localStorage.getItem(key);if(saved)s={...s,...JSON.parse(saved)}}catch{memory=true}
-let mode=narrow.matches?'art':'split',quiet=false,lastMode=mode,timer;
-const isStory=()=>s.screen==='draft',what=()=>isStory()?['门内','石阶','沿河的街'][s.scene]:s.check?(s.street?'乙图 · 沿街':'甲图 · 临水'):s.focus==='steps'?'水边的石阶':s.focus==='door'?'门槛':'临水的门';
+try{const saved=localStorage.getItem(key);if(saved)s={...s,...JSON.parse(saved)}}catch{memory=true}
+let mode=narrow.matches?'art':'split',quiet=false,lastMode=mode,timer,readingScene=0;
+const isStory=()=>s.screen==='draft',pending=()=>s.editor!==null||s.candidate!==null;
+const scenes=['门内','石阶','沿河的街'],nums=['一','二','三'],num=()=> '第'+nums[s.scene]+'幕';
+const positions={look:0,draft:0};
 function remember(){try{localStorage.setItem(key,JSON.stringify(s));memory=false}catch{memory=true}}
 function say(t){$('#msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',3200)}
 function width(n){const limit=Math.min(80,100-36000/innerWidth),min=Math.max(28,36000/innerWidth);let v=Math.max(min,Math.min(n,limit));document.documentElement.style.setProperty('--w',v+'%');grip.setAttribute('aria-valuenow',Math.round(v));grip.setAttribute('aria-valuemin',Math.round(min));grip.setAttribute('aria-valuemax',Math.round(limit))}
@@ -53,95 +60,192 @@ function layout(){
  for(let m of ['art','split','read']){let on=m===mode;$('#'+m).classList.toggle('active',on);$('#'+m).setAttribute('aria-pressed',on)}
  width(s.w);
 }
-const pin=(name,y,num,txt)=>btn(name,num,'pin '+(s.focus===name?'sel':''),'style="left:42%;top:'+y+'%" aria-label="指向'+txt+'" title="'+txt+'"');
-const place=(n)=>'<div class="counter">'+btn('prev','←','','aria-label="上一幕" '+(n===0?'disabled':''))+'<span>0'+(n+1)+' / 03</span>'+btn('next','→','','aria-label="下一幕" '+(n===2?'disabled':''))+'</div>';
-const note=()=>btn('note',s.memo?'我的札记':'记一笔','text');
-function artwork(){
- if(!isStory())return '<div class="bar end"><span class="lab">'+(s.check?'同一扇门 · 假设对照':'观察 · 空间示意')+'</span><div class="row">'+note()+btn(s.back?'return':'write',s.back?'回到刚才那一幕':'试写开头','edge')+'</div></div>'+
- '<div class="stage"><h1>'+(s.check?'多一条街，会有什么不同？':'推开门，走几步到水边？')+'</h1>'+
- '<div class="painting">'+view(s.street)+(!s.check?pin('door',49,'1','门槛')+pin('steps',70,'2','石阶'):'')+'</div>'+
- (s.check?'<div class="path">门槛<i></i>'+(s.street?'<b>沿河的街</b><i></i>':'')+'石阶<i></i>水面</div><div class="caption">'+btn('a','甲 · 直接下水',!s.street?'active edge':'edge')+btn('b','乙 · 先过街',s.street?'active edge':'edge')+'</div>':'<div class="caption">'+btn('door','<span class="count">1</span> 门槛',s.focus==='door'?'active':'')+btn('steps','<span class="count">2</span> 石阶',s.focus==='steps'?'active':'')+'</div>')+
- '</div><div class="bottom end"><button data-act="limits" class="mini">虚构示意 · 查看边界</button><div class="row">'+btn(s.check?'plain':'compare',s.check?'回到原图':'换一种走法','edge')+btn('read','和墨痕谈谈 →','ink','id="talkGo"')+'</div></div>';
- let frame=s.scene,n=quiet?s.words[frame]:s.candidate||s.words[frame];
- return '<div class="bar end"><span class="lab">'+(quiet?'水边的一扇门':'试稿 · '+what())+'</span><div class="row">'+(quiet?btn('exit',(s.tryBefore!=null||s.editBefore!=null)?'回到修改处':'回到这一幕','edge'):btn('source','回看图示','text')+btn('play','安静通读','edge'))+'</div></div>'+
- '<div class="stage story"><figure class="painting">'+view(frame===2,frame===0?1:frame===1?2:0)+'</figure>'+
- (s.editor!==null&&!quiet?'<div class="editing"><textarea aria-label="这一幕的文字" placeholder="写下你自己的句子" maxlength="420">'+esc(s.editor)+'</textarea><div class="row">'+btn('apply','采用我的文字','ink')+btn('discard','取消编辑','edge')+'</div></div>':(s.candidate&&!quiet?'<div class="change">试读候选 · 原句保留</div>':'')+'<div class="narr">'+esc(n)+'</div>')+
- '</div><div class="bottom end"><span class="mini">虚构示意'+(quiet?'':' · '+(memory?'仅本次打开有效':'本机试稿'))+'</span>'+
- (s.editor!==null&&!quiet?'<span class="muted">只改这一幕</span>':(s.candidate&&!quiet?'<div class="row">'+btn('adopt','用这句','ink')+btn('reject','保留原句','edge')+'</div>':place(frame)))+
- (!quiet&&s.editor===null?'<div class="row">'+btn('edit','自己改','edge')+btn('read','听听墨痕','text','id="talkGo"')+'</div>':'')+'</div>';
+
+function refocus(el,scroll=false){
+ if(!el||!el.getClientRects().length)return;
+ if(!el.matches('button,textarea'))el.tabIndex=-1;
+ el.focus({preventScroll:true});if(scroll)el.scrollIntoView({block:'nearest'});
+}
+function pick(name,y,txt){
+ const chosen=s.focus===name;
+ return btn(name,'<span>'+txt+'</span>','pick','style="top:'+y+'%" aria-pressed="'+chosen+'" aria-label="看'+txt+'"');
+}
+function marker(name,txt){
+ return btn(name,txt,'','aria-pressed="'+(s.street===(name==='b'))+'"');
+}
+function where(){
+ if(s.focus==='door')return s.street?'跨过门槛，先踏上沿河的街。':'站在门槛上，正对着下水的石阶。';
+ if(s.focus==='steps')return s.street?'石阶上方，是一条沿河的街。':'顺着石阶往上看，就是那扇门。';
+ return s.street?'门外多了一段横向的路。':'门槛和石阶之间，没有横穿的街道。';
+}
+function look(){
+ return '<div class="bar end"><span class="lab">观察</span>'+btn('limits','虚构图示 ⓘ','discreet')+'</div>'+
+ '<div class="stage"><h1>推开门，走几步到水边？</h1>'+
+ '<div class="painting">'+view(s.street)+pick('door',49,'门槛')+pick('steps',s.street?73:70,'石阶')+'</div>'+
+ '<p class="caption" role="status">'+where()+'</p>'+
+ '<div class="variant" role="group" aria-label="对照门外的两种走法">'+marker('a','出门即是石阶')+marker('b','中间添一条街')+'</div></div><div class="bottom end"></div>';
+}
+function pages(i){
+ return '<div class="counter">'+btn('prev','←','','aria-label="上一幕" '+(i===0?'disabled':''))+'<span>0'+(i+1)+' / 03</span>'+btn('next','→','','aria-label="下一幕" '+(i===2?'disabled':''))+'</div>';
+}
+function passage(i){
+ const sentence='<div class="narr">'+esc(s.words[i])+'</div>';
+ if(quiet)return sentence;
+ if(s.editor!==null){
+   return '<div class="editing"><textarea aria-label="修改第'+nums[i]+'幕" maxlength="420">'+esc(s.editor)+'</textarea>'+
+   '<div class="actrow">'+btn('apply','写入这一幕','ink')+btn('discard','取消','edge')+'</div></div>';
+ }
+ if(s.candidate!==null){
+   return '<div class="narr original"><em>原句　</em>'+esc(s.words[i])+'</div>'+
+   '<span class="stamp-label">墨痕的试写 · 尚未采用</span><div class="narr preview">'+esc(s.candidate)+'</div>'+
+   '<div class="actrow">'+btn('adopt','用这句','ink')+btn('reject','保留原句','edge')+btn('edit','接着改','text')+'</div>';
+ }
+ return sentence+'<div class="actrow">'+btn('edit','改这句','edge')+(s.history[i].length?btn('undo','撤销上次修改','text'):'')+'</div>';
+}
+function story(){
+ const i=quiet?readingScene:s.scene;
+ const tag=quiet?'水边的一扇门':num()+' · '+scenes[i];
+ return '<div class="bar end"><span class="lab">'+tag+'</span>'+
+ (quiet?btn('exit','回到这一幕','edge'):pending()?'<span class="mini">只改这一幕</span>':btn('play','安静通读','edge'))+'</div>'+
+ '<div class="stage story '+(pending()?'amending':'')+'"><figure class="painting">'+view(i===2,i===0?1:i===1?2:0)+'</figure>'+
+ passage(i)+'</div><div class="bottom end">'+(pending()?'':pages(i))+'<span class="mini">虚构示意'+(memory&&!quiet?' · 仅本页暂存':'')+'</span></div>';
+}
+function ask(id,text){return btn(id,text,'ask-more')}
+function dialogue(){
+ const subject=(s.street?'隔街临水':'出门即是石阶')+(s.focus?'　·　'+(s.focus==='door'?'门槛':'石阶'):'');
+ let out='<div class="object">'+subject+'</div>';
+ if(s.question==='use')return out+'<p class="answer">这些石阶只给门里的人用吗？</p>'+
+ '<h2>先看一看，谁还能走到这里。</h2>'+
+ '<p>门正对着石阶，我们很容易把两者想成一家。可如果隔壁的人也能沿岸走过来呢？一扇门和一段路的位置，说明不了谁有权使用它。</p>'+
+ '<p>有街的那幅图里，两条路线交叉了。撤掉街，石阶显得更像是自家门前的一部分。可这两种画法，都没有告诉我们谁可以靠船。</p>'+
+ '<p>若要把这个想法写成某个地方的历史，就要再找一层依据。涉及权属，可以查当时的契约或约定。想知道人平日怎样使用，还得找记下这些活动的材料，看看彼此能否印证。</p>'+
+ '<div class="prompt">'+ask('walk','下次去古镇，我可以留意什么？')+'</div>';
+ if(s.question==='walk')return out+'<p class="answer">下次去古镇，我可以留意什么？</p>'+
+ '<h2>把目光从河面转向身后。</h2><p>站在一段能公开通行的岸边，想想自己刚刚是从哪儿走来的。顺河走，还是从巷子里拐出来？</p>'+
+ '<p>再找一段石阶。从它的上沿往回看，视线先落在谁家的门上，还是刚才那条街上？同一扇门，从船上看很近，走到岸上却可能要绕一圈。</p>'+
+ '<p>如果愿意，给下一次散步留一句札记。今天走得通的路，只能先记作今天的观察。</p><div class="prompt">'+ask('back','回到眼前的观察')+'</div>';
+ if(!s.focus&&!s.street){
+   out+='<p>看着这几级石阶，我忽然想，住在门里的人和坐船来的人，眼里会是同一个地方吗？</p><p class="muted-note">点图上的门槛或石阶，我们可以从两头看。</p>';
+ }else if(s.focus==='steps'){
+   out+='<h2>'+(s.street?'脚步在这里相交。':'脚步尽头就是水。')+'</h2><p>'+(s.street?'一个人要下到水边，另一个人正沿河走。两条路线在石阶边碰到了一起。':'我们可以想象有人从这里上船，也可以想象他只是坐在最后一级石阶上。图里看得见位置，看不见他的日常。')+'</p>';
+ }else if(s.street){
+   out+='<h2>门外多了一种相遇。</h2><p>下水之前，先要横过一条街。它让我们想到从左边、右边经过的人。试着跟其中一个人走一段，故事也许就从这里开始。</p>';
+ }else{
+   out+='<h2>门外是台阶，再往下就是水。</h2><p>这几步路短得像是家的一部分。我倒想知道，邻居家的小船靠岸时，能不能也从这里上来？</p>';
+ }
+ if(s.focus||s.street)out+='<div class="prompt">'+ask('use','这些石阶只给门里的人用吗？')+'</div>';
+ return out;
+}
+const alternatives=['推开门。先别看远处，低头看脚下。','再往下走几步，鞋尖就要碰到水了。','下一次走过这样的街，你会在谁的门前停一停？'];
+function partner(){
+ const i=s.scene,context='<div class="object">'+num()+'　·　'+scenes[i]+'</div>';
+ if(s.editor!==null)return context+'<p class="muted-note">原句留在这里，方便你对照。</p><div class="hint old">'+esc(s.words[i])+'</div>';
+ if(s.candidate!==null)return context+'<p class="muted-note">'+['我把河留到下一幕，让读者先低下头。','用鞋尖到水面的距离，把脚步带进画面。','最后把问题交给今天走过这里的人。'][i]+'</p><p class="fine">原句仍在，随时可以保留。</p>';
+ if(s.declined[i])return context+'<p class="muted-note">保留你的句子。</p><div class="prompt">'+btn('again','重新看看提议','text')+'</div>';
+ let body=context+'<h2>'+['让读者先看见什么？','河水离脚尖有多远？','把疑问带回今天。'][i]+'</h2>'+
+ '<p>'+['第一句可以直接说出河，也可以留一点悬念，等石阶露出来才让读者发现水。','如果跟着一个人走下台阶，在他快要碰到水时停住，读者会自己感觉到这几步路有多短。','最后一幅是假设图。写到这里，可以留下一个问题，让读者下次经过水边时多看一眼。'][i]+'</p>';
+ if(s.words[i]!==alternatives[i])body+='<div class="prompt">'+ask('try',['试读一个先不提河的开头','用脚步写这一幕，放到图里试读','试试以今天的一次散步收尾'][i])+'</div>';
+ else body+='<p class="fine">这一幕已采用试写。还可以在原句上继续改。</p>';
+ return body;
 }
 function answer(){
- const at='<div class="end"><div class="mark">墨痕</div>'+'<div class="row">'+btn('font',s.large?'标准字':'大字','text','aria-label="切换讨论字号"')+btn('goto',what()+' ↗','locator')+'</div></div>';
- const quote=t=>'<p class="ask"><span>示例提问</span>'+t+'</p>';
- const actions=(...x)=>'<div class="choices">'+x.join('')+'</div>';
- const check=btn('compare','换一种走法','ink'),write=btn(s.back?'return':'write',s.back?'回到刚才那一幕':'试写一段','edge');
- let body='';
- if(isStory()){
- let n=s.scene;body='<h2>'+['把第一眼留给门槛','让观众自己走下去','把疑问留给下一次散步'][n]+'</h2>';
- if(s.editor!==null)body+='<p>你在改第'+(n+1)+'幕。我先把原来的句子放在这里，方便你随时对照。</p><div class="hint old">'+esc(s.words[n])+'</div>'+actions(btn('goto','回去接着写','ink'));
- else if(s.candidate)body+='<div class="mini">原句</div><div class="hint old">'+esc(s.words[n])+'</div><div class="mini">试读候选</div><div class="hint old">'+esc(s.candidate)+'</div><p>只试了这一句。前后两幕保持原样。</p>'+actions(btn('adopt','用这句','ink'),btn('reject','保留原句','edge'),btn('goto','在画面里看','text'));
- else body+='<div class="hint old">'+esc(s.words[n])+'</div><p>'+['我们可以先不告诉读者门外是什么。等下一幕露出石阶，读者会自己找到那条河。','这几步能说明门和水的距离。石阶归谁、谁常来用，还需要别的材料。试试用脚步带出距离？','最后这幅是假设图。留一个“如果”，读者就能分清想象和实景。也可以把问题带回今天。'][n]+'</p>'+actions(btn('try',n===0?'先不提河':n===1?'跟着脚步写':'问问今天的路人','ink'),btn('edit','我自己写','edge'))+
- (s.history[n].length?btn('undo','撤销这一幕上次修改','text'):'');
- body+='<hr class="rule"><div class="row">'+btn('source','回看两种走法','text')+note()+btn('play','通读已采用的文字','text')+'</div>';
- }else{
- body+=quote(s.check?'这条路只属于门里的人吗？':'我在古镇看到，有些人家一推门就是河。住在这里，一天会怎么过？');
- if(s.check)body+='<h2>路看得见，谁能走还不知道。</h2><p>把门和河留在原位，中间添一条街。走向水的人，可能会遇见沿河走来的人。两条路线，在门外相交了。</p><p>这让我们多了一个问题。这几级石阶，有谁会来用？</p>'+
- (s.deep?'<p>甲图里，门正对石阶，很容易让人联想到一家人在这里取水。可相邻的住户也可能从旁边走过来。即使看见有人站在石阶上，也只能说明他在那一刻出现过。</p><p>如果要追问谁有权使用，我们得回到一个具体地方，找同一时期能辨明权属或约定的材料。想知道人们平常怎样用，还得找到对活动本身的记载，看看彼此能否印证。</p><p>下次散步，试试先不拍整条街。站在门外，分别朝左右看一看。哪些人可以从你身边经过？这是一个能亲自观察的新问题。</p>':'')+
- actions(btn('deep',s.deep?'收起解释':'展开读一读','edge'),btn('flip',s.street?'再看甲图':'再看乙图','edge'))+
- '<hr class="rule"><h3>接下来，你更想做什么？</h3>'+actions(btn('note','先把问题留下','edge'),write);
- else if(s.focus)body+='<h2>'+(s.focus==='door'?'停在门槛上，往下看。':'脚步尽头，就是水。')+'</h2><p>'+(s.focus==='door'?'从这道门出来，视线一路顺着石阶落到水面。门前没有画出一条横向的街。':'图里的石阶一直伸到水面。有人也许在这里上船，也可能只是坐一坐。这两种生活，我们都还没看见。')+'</p><p>如果门和河的位置都不动，只在中间添一条沿河的街呢？</p>'+actions(check,write)+'<hr class="rule">'+btn('limits','这幅图能说明什么？','text');
- else body+='<h2>先站到这扇门里。</h2><p>想象你刚推开门。先别看远处的桥，低头看看，从脚下到水边，要经过什么？</p><p>你可以指一指图中的门槛或石阶。我们从你在意的那一处聊起。</p>'+actions(btn('door','从门槛看起','ink'),btn('steps','我在看石阶','edge'))+
- '<hr class="rule"><p class="plain">已经有了自己的念头？</p>'+actions(write,note());
- }
- return at+body+'<div class="end" style="margin-top:2em"><span class="mini">交互样稿 · 预设对白</span>'+btn('about',memory?'本页临时保留':'本机记录','text')+'</div>';
+ return '<div class="end"><div class="mark">墨痕</div>'+btn('font',s.large?'标准字':'大字','discreet','aria-label="切换阅读字号"')+'</div>'+
+ (isStory()?partner():dialogue())+'<div class="divider"></div><div class="fine">离线样稿　·　预设对白</div>';
 }
 
-function render(scroll=true){
- remember();layout();sheet.innerHTML=artwork();$('#content').innerHTML=answer();
- if($('#talkGo'))$('#talkGo').hidden=mode==='split';
- if(scroll){sheet.scrollTop=0;talk.scrollTop=0}
+function render(reset=true){
+ remember();layout();
+ $('#swap').textContent=isStory()?'回看图示':s.opened?'回到'+num():'试写开头';
+ $('#memoButton').textContent=s.memo?'我的札记':'札记';
+ sheet.innerHTML=isStory()?story():look();
+ if(!quiet)$('#content').innerHTML=answer();
+ if(reset){sheet.scrollTop=0;talk.scrollTop=0}
 }
-function move(m){mode=m;layout();if($('#talkGo'))$('#talkGo').hidden=mode==='split'}
+function move(m){mode=m;layout()}
+function capture(){
+ const t=$('.editing textarea');
+ if(t)s.sel=[t.selectionStart,t.selectionEnd];
+}
+function restore(){
+ const t=$('.editing textarea');
+ if(t&&mode!=='read'){t.focus({preventScroll:true});if(s.sel)t.setSelectionRange(...s.sel);t.scrollIntoView({block:'nearest'})}
+}
 function show(title,html){
  if(panel.open)panel.close();
  panel.innerHTML='<div class="end"><h2>'+title+'</h2>'+btn('close','关闭','text')+'</div>'+html;panel.showModal();
 }
-
 function act(a){
- if(['read','art','split'].includes(a)){move(a);return}
- if(a==='font'){s.large=!s.large;let h=talk.scrollTop;remember();layout();$('#content').innerHTML=answer();talk.scrollTop=h;return}
- if(a==='goto'){move(narrow.matches?'art':'split');return}
- if(a==='about')return show('关于这次体验','<p>这是墨痕 Studio 的离线交互小样。图是为了比较而绘制的虚构示意，墨痕的对话和建议都是预先写好的。没有连接模型，也不执行真实研究、保存正式版本或投稿。</p><p>请试着指向门槛，换一种走法，或直接写开头。可拖动分界，或用键盘方向键改变宽度。安静通读时，方向键翻幕，Esc 返回。</p><p>札记和试稿只尝试保留在这个浏览器里。浏览器限制、清理缓存或移动文件都可能丢失记录。请勿输入敏感资料。</p>'+btn('reset','清除本机小样记录','edge'));
- if(a==='reset')return show('重新开始？','<p>只清除本小样的札记和试稿，无法撤销。</p>'+btn('clear','清除并重新开始','ink')+btn('close','取消'));
- if(a==='clear'){panel.close();s=initial();mode=narrow.matches?'art':'split';quiet=false;render();return}
+ if(['read','art','split'].includes(a)){capture();move(a);if(a!=='read')restore();return}
+ if(a==='font'){s.large=!s.large;remember();layout();$('#content').innerHTML=answer();return}
+ if(a==='about')return show('关于这次体验','<p>这是墨痕 Studio 的离线交互小样。图是为了比较而绘制的虚构示意，墨痕的对话和建议都是预先写好的。没有连接模型，也不执行真实研究、保存正式版本或投稿。</p><p>V0.2 · 指一处图景，或从顶部进入试稿。舞台呈现作品，墨痕一起思考。可拖动分界或使用方向键改变宽度，双击分界还原。安静通读时，方向键翻幕，Esc 返回。</p><p>札记和试稿只尝试保留在这个浏览器里。浏览器限制、清理缓存或移动文件都可能丢失记录。请勿输入敏感资料。</p>'+btn('reset','清除本机小样记录','edge'));
+ if(a==='reset')return show('重新开始？','<p>只清除本小样的札记和试稿，无法撤销。</p>'+btn('clear','清除并重新开始','ink'));
+ if(a==='clear'){panel.close();s=initial();mode=narrow.matches?'art':'split';quiet=false;positions.look=positions.draft=0;render();return}
  if(a==='close'){panel.close();return}
- if(a==='limits')return show('能从图里知道什么？','<p>这两幅图都是为体验绘制的空间示意，未对应真实地点和年代。甲图从门到水只经过石阶，乙图还要穿过一条沿河的街。</p><p>对照可以帮助我们提出问题，不能用来断定谁有权使用石阶、谁每天在此生活，也不能说明前后发生过什么变迁。</p>'+btn('close','回到原处','ink'));
- if(a==='note'){show('留给下一次散步','<p class="muted">你可以只带走一个问题。'+(s.memo?'':'下面是一句可修改的提示。')+'</p><textarea id="memo" aria-label="我的札记" maxlength="1500">'+esc(s.memo||'下次沿河走，看看从门槛到水边要经过哪里。谁会在这几步路上相遇？')+'</textarea><div class="choices">'+btn('saveNote','留下这条札记','ink')+btn('close','先不记','edge')+'</div><div class="mini">仅保留在这个浏览器。重要内容请自行复制留存。</div>');return}
- if(a==='saveNote'){s.memo=$('#memo').value.trim();panel.close();render(false);say(memory?'仅暂存于本次打开，离开前请复制':s.memo?'札记已留在本机，可随时回看':'本机札记已清空');return}
- if(a==='play'){lastMode=mode;quiet=true;s.sceneBefore=s.scene;s.tryBefore=s.candidate;s.editBefore=s.editor;s.candidate=null;s.editor=null;s.scene=0;render();return}
- if(a==='exit'){quiet=false;mode=lastMode;let prior=s.sceneBefore;if((s.tryBefore!==null||s.editBefore!==null)&&prior!==s.scene){s.scene=prior;say('已回到有未完成修改的那一幕')}s.candidate=s.tryBefore??null;s.editor=s.editBefore??null;delete s.tryBefore;delete s.editBefore;delete s.sceneBefore;render();return}
- if(a==='prev'||a==='next'){if(s.editor!==null||s.candidate)return;s.scene=Math.max(0,Math.min(2,s.scene+(a==='next'?1:-1)));render();return}
- if(a==='write'||a==='return'){s.screen='draft';s.back=false;mode=narrow.matches?'art':a==='return'?(s.draftMode||'split'):mode==='read'?'split':mode}
- if(a==='door'||a==='steps'){s.focus=a;mode=narrow.matches?'read':'split'}
- if(a==='compare'||a==='source'){if(a==='source'){s.draftMode=mode;const t=$('.editing textarea');if(t){s.sel=[t.selectionStart,t.selectionEnd]}}s.check=true;s.street=true;s.back=a==='source'||s.back;s.screen='look';mode=narrow.matches?'art':'split'}
- if(a==='plain'){s.check=false;s.street=false}
- if(['a','b','flip'].includes(a)){s.street=a==='flip'?!s.street:a==='b';if(mode==='read')mode=narrow.matches?'art':'split';let old=talk.scrollTop;render(false);talk.scrollTop=old;return}
- if(a==='deep'){s.deep=!s.deep;render(false);return}
- if(a==='try'){s.candidate=['推开门。先别看远处，低头看脚下。','再往下走几步，鞋尖就要碰到水了。','下一次走过这样的街，你会在谁的门前停一停？'][s.scene];if(mode==='read')mode=narrow.matches?'art':'split'}
- if(a==='reject')s.candidate=null;
- if(a==='edit'){s.editor=s.candidate||s.words[s.scene];if(mode==='read')mode=narrow.matches?'art':'split'}
- if(a==='discard')s.editor=null;
- if(a==='adopt'||a==='apply'){
- let v=(a==='apply'?s.editor:s.candidate)?.trim();
- if(!v){say('先写下一句话，或者取消编辑');return}
- if(v!==s.words[s.scene]){s.history[s.scene].push(s.words[s.scene]);s.words[s.scene]=v}
- s.editor=null;s.candidate=null;say('只改了第'+(s.scene+1)+'幕，可在墨痕里撤销');
+ if(a==='limits')return show('能从图里知道什么？','<p>两种走法都是为了比较而绘制的空间示意，未对应真实地点和年代。一种从门到水只经过石阶，另一种还要穿过沿河的街。</p><p>对照可以帮助我们提出问题，不能用来断定谁有权使用石阶、谁每天在此生活，也不能说明前后发生过什么变迁。</p>');
+ if(a==='note'){show('留给下一次散步','<p class="muted">你可以只带走一个问题。'+(s.memo?'':'下面是一句可修改的提示。')+'</p><textarea id="memo" aria-label="我的札记" maxlength="1500">'+esc(s.memo||'下次沿河走，看看从门槛到水边要经过哪里。谁会在这几步路上相遇？')+'</textarea><div class="choices">'+btn('saveNote','留下这条札记','ink')+'</div><div class="mini">仅保留在这个浏览器。重要内容请自行复制留存。</div>');return}
+ if(a==='saveNote'){s.memo=$('#memo').value.trim();panel.close();$('#memoButton').textContent=s.memo?'我的札记':'札记';remember();say(memory?'仅暂存于本次打开，离开前请复制':s.memo?'札记已留在本机，可随时回看':'本机札记已清空');return}
+
+ if(a==='switch'){
+   capture();positions[s.screen]=talk.scrollTop;
+   s.screen=isStory()?'look':'draft';
+   if(isStory())s.opened=true;
+   if(mode==='read')mode=narrow.matches?'art':'split';
+   render();talk.scrollTop=positions[s.screen];restore();return;
  }
- if(a==='undo'&&s.history[s.scene].length){s.words[s.scene]=s.history[s.scene].pop();say('已恢复上一句')}
- render();if(a==='edit')$('.editing textarea').focus();
- if(a==='return'&&s.sel&&$('.editing textarea')&&mode!=='read'){let t=$('.editing textarea');t.focus();t.setSelectionRange(...s.sel)}
+ if(['door','steps','a','b'].includes(a)){
+   const y=talk.scrollTop;
+   if(a==='door'||a==='steps'){s.focus=s.focus===a?'':a;s.question=''}
+   else s.street=a==='b';
+   render(false);talk.scrollTop=s.question?y:0;return;
+ }
+ if(a==='use'||a==='walk'||a==='back'){
+   s.question=a==='back'?'':a;remember();$('#content').innerHTML=answer();talk.scrollTop=0;
+   refocus($('#content'));return;
+ }
+ if(a==='play'&&!pending()){lastMode=mode;quiet=true;readingScene=0;render();return}
+ if(a==='exit'){quiet=false;mode=lastMode;s.scene=readingScene;render();return}
+ if(a==='prev'||a==='next'){
+   if(pending())return;
+   const i=Math.max(0,Math.min(2,(quiet?readingScene:s.scene)+(a==='next'?1:-1)));
+   if(quiet)readingScene=i;else s.scene=i;
+   render();return;
+ }
+ if(a==='try'&&!pending()){
+   s.candidate=alternatives[s.scene];
+   if(mode==='read')mode=narrow.matches?'art':'split';
+   render();
+   refocus($('.preview'),true);
+   $('.actrow').scrollIntoView({block:'nearest'});return;
+ }
+ if(a==='again'){s.declined[s.scene]=false;remember();$('#content').innerHTML=answer();refocus($('#content'));return}
+ if(a==='reject'){s.candidate=null;s.declined[s.scene]=true}
+
+ if(a==='edit'){s.editor=s.candidate||s.words[s.scene];s.sel=null}
+ if(a==='discard'){s.editor=null;s.sel=null}
+ if(a==='adopt'||a==='apply'){
+   const v=(a==='apply'?s.editor:s.candidate)?.trim();
+   if(!v){say('写下一句话，或者取消这次修改');return}
+   if(v!==s.words[s.scene]){s.history[s.scene].push(s.words[s.scene]);s.words[s.scene]=v}
+   s.editor=null;s.candidate=null;s.sel=null;s.declined[s.scene]=false;
+ }
+ if(a==='undo'&&s.history[s.scene].length){s.words[s.scene]=s.history[s.scene].pop();s.declined[s.scene]=false}
+ render();
+ if(a==='edit')restore();
+ else if(a==='adopt'||a==='apply'||a==='undo'||a==='reject'){
+    const sentence=$('.narr');
+    sentence.scrollIntoView({block:'nearest'});
+    if(a!=='reject')say(a==='undo'?'已恢复上一句':memory?'仅本次打开有效':num()+'已更新 · 仅本机试稿');
+ }
 }
-document.addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(b&&!b.disabled){let kb=e.detail===0,area=talk.contains(b)?talk:sheet;act(b.dataset.act);if(kb&&!panel.open&&document.activeElement===document.body){let target=area.clientWidth?area:(talk.clientWidth?talk:sheet);target.tabIndex=-1;target.focus({preventScroll:true})}}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act,kb=e.detail===0;
+ act(a);
+ if(kb&&!panel.open&&document.activeElement===document.body){
+    let next=document.querySelector('[data-act="'+a+'"]:not(:disabled)');
+    refocus(next&&next.getClientRects().length?next:(!sheet.clientWidth?talk:sheet));
+ }
+});
 sheet.addEventListener('input',e=>{if(e.target.matches('textarea')){s.editor=e.target.value;remember()}});
 grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);document.body.style.userSelect='none'};
 grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId)){s.w=Math.max(27,Math.min(80,e.clientX/innerWidth*100));width(s.w)}};
@@ -152,6 +256,5 @@ document.addEventListener('keydown',e=>{if(panel.open)return;
  if(quiet){if(e.key==='Escape')act('exit');if(e.key==='ArrowLeft')act('prev');if(e.key==='ArrowRight')act('next')}
 });
 addEventListener('resize',()=>{width(s.w)});
-narrow.addEventListener('change',()=>{if(mode==='split'&&narrow.matches)move('art');else if(!narrow.matches)move('split')});
-if(s.sceneBefore!==undefined){s.scene=s.sceneBefore;s.editor=s.editBefore??null;s.candidate=s.tryBefore??null;delete s.tryBefore;delete s.editBefore;delete s.sceneBefore}
+narrow.addEventListener('change',()=>{if(mode==='split'&&narrow.matches)move('art');else if(!narrow.matches&&mode==='art')move('split')});
 render();

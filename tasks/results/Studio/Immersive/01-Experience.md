@@ -118,7 +118,7 @@
 
 ## 6. 交互样稿 V0.1 · 水边的一扇门
 
-**这轮只试一段关键体验。** 从一幅图出发，中途可以停在研究，也能随时试写。可以一开始就自己写，不要求按以下次序操作。使用离线单文件版，或在本地将 [index.html](sample/index.html) 与 [interaction.js](sample/interaction.js) 保持在同一目录，打开 index.html。GitHub 的文件详情页只展示源文件。无需插件、网络或账号。
+**这轮只试一段关键体验。** 从一幅图出发，中途可以停在研究，也能随时试写。可以一开始就自己写，不要求按以下次序操作。使用离线单文件版，或在本地将 [index.html](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/c2a7db5c4e3ca91cb652af858075e0dcc04899d5/tasks/results/Studio/Immersive/sample/index.html) 与 [interaction.js](https://github.com/xiezuojie03-web/mohen-agent-2.0/blob/c2a7db5c4e3ca91cb652af858075e0dcc04899d5/tasks/results/Studio/Immersive/sample/interaction.js) 保持在同一目录，打开 index.html。GitHub 的文件详情页只展示源文件。无需插件、网络或账号。
 
 | 可以试的事 | 入口及预期 | 样稿的限制 |
 | --- | --- | --- |
