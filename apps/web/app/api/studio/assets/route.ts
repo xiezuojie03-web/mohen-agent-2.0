@@ -92,10 +92,11 @@ export async function POST(request: Request) {
       originTaskId=verified.task.task_id;
       originTaskSnapshot=verified.task.snapshot;
     }
+    const sessionToken=signDatabaseSessionToken(session);
     const asset=await studioAssetStore().saveRevision({projectId:body.project_id as string,assetId:body.asset_id as string,
       kind:body.asset_kind as string,expectedRevisionId:body.expected_revision_id as string|null,
       idempotencyKey:body.idempotency_key as string,payload:body.payload,sourceRefs:body.source_refs as unknown[]|undefined,
-      dependencyRefs:body.dependency_refs as unknown[]|undefined,originTaskId,originTaskSnapshot},signDatabaseSessionToken(session));
+      dependencyRefs:body.dependency_refs as unknown[]|undefined,originTaskId,originTaskSnapshot},sessionToken);
     let supplement:unknown=null;
     if (verifiedOrigin&&asset&&typeof asset.asset_id==='string'&&typeof asset.revision_id==='string') {
       const sourceRefs=Array.isArray(body.source_refs)?body.source_refs as Array<{type?:unknown;id?:unknown}>:[];
@@ -106,7 +107,7 @@ export async function POST(request: Request) {
         asset:{asset_id:asset.asset_id,revision_id:asset.revision_id,
           revision_no:typeof asset.revision_no==='number'?asset.revision_no:null,
           content_hash:typeof asset.content_hash==='string'?asset.content_hash:null},
-        assetKind:String(body.asset_kind??''),originalIds,
+        assetKind:String(body.asset_kind??''),originalIds,sessionToken,
       });
       supplement=recorded.ok
         ?{recorded:true,replayed:recorded.replayed,supplement_id:recorded.supplement.supplement_id,evidence_snapshot:recorded.evidence_snapshot}

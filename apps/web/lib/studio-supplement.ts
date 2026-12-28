@@ -91,7 +91,7 @@ export type SupplementSnapshot = {
 };
 
 export type SupplementWriteBack =
-  | { ok: true; supplement: SupplementEntry; replayed: boolean; evidence_snapshot: SupplementSnapshot }
+  | { ok: true; supplement: SupplementEntry; replayed: boolean; evidence_snapshot: SupplementSnapshot | null }
   | { ok: false; reason: "task_not_accessible" | "task_checkpoint_invalid" | "checkpoint_conflict" };
 
 function asSupplements(value: unknown): SupplementEntry[] {
@@ -109,6 +109,8 @@ export async function recordSupplementOnOriginTask(input: {
   taskId: string; projectId: string; actorUserId: string;
   asset: { asset_id: string; revision_id: string; revision_no?: number | null; content_hash?: string | null };
   assetKind: string; originalIds?: string[];
+  /** 用于与 evidence-accept GET/POST 同一“当前核验后”检查点口径重算证据快照摘要。 */
+  sessionToken?: string;
 }): Promise<SupplementWriteBack> {
   const actor = canonicalActorId(input.actorUserId);
   if (!actor || !isUuid(input.taskId) || !isUuid(input.projectId) ||
@@ -143,7 +145,8 @@ export async function recordSupplementOnOriginTask(input: {
     // 同一资产的同一修订只记一次补证：请求重放/重复提交不得重复登记或重复写事件。
     const existing = asSupplements(saved.supplements)
       .find((item) => item.asset_id === entry.asset_id && item.revision_id === entry.revision_id);
-    if (existing) return { ok: true, supplement: existing, replayed: true, evidence_snapshot: snapshotOf(saved, entry.task_id) };
+    if (existing) return { ok: true, supplement: existing, replayed: true,
+      evidence_snapshot: await evidenceSnapshotOf(entry.task_id, actor, input.sessionToken) };
     const next = { ...saved, supplements: [...asSupplements(saved.supplements), entry] };
     const written = await queryRows(
       `update public.research_tasks t
@@ -159,7 +162,7 @@ export async function recordSupplementOnOriginTask(input: {
       taskId: entry.task_id, kind: "checkpoint", stage: "U1", status: "settled",
       outputLocator: entry.supplement_id, payload: entry,
     });
-    const evidence_snapshot = snapshotOf(next, entry.task_id);
+    const evidence_snapshot = await evidenceSnapshotOf(entry.task_id, actor, input.sessionToken);
     await queryRows(
       "insert into public.research_events (task_id, stage, event, payload) values (:'id'::uuid, :'stage', :'event', :'payload'::jsonb)",
       {
@@ -169,15 +172,31 @@ export async function recordSupplementOnOriginTask(input: {
           supplement_id: entry.supplement_id,
           asset_id: entry.asset_id, revision_id: entry.revision_id,
           content_hash: entry.content_hash,
-          evidence_snapshot_digest: evidence_snapshot.current_digest,
-          u1_decision_receipt_id: evidence_snapshot.decision?.receipt_id ?? null,
-          u1_decision_current_valid: evidence_snapshot.decision?.current_valid ?? null,
+          evidence_snapshot_digest: evidence_snapshot?.current_digest ?? null,
+          u1_decision_receipt_id: evidence_snapshot?.decision?.receipt_id ?? null,
+          u1_decision_current_valid: evidence_snapshot?.decision?.current_valid ?? null,
         }),
       }
     ).catch(() => undefined);
     return { ok: true, supplement: entry, replayed: false, evidence_snapshot };
   }
   return { ok: false, reason: "checkpoint_conflict" };
+}
+
+/** 与 evidence-accept GET/POST 同口径：经 getTaskStatus 的“当前核验后”检查点投影，
+ *  避免回写响应与随后读回出现两套摘要/两套可选性。 */
+async function evidenceSnapshotOf(
+  taskId: string, actor: string, sessionToken?: string,
+): Promise<SupplementSnapshot | null> {
+  if (!sessionToken) return null;
+  try {
+    const { getTaskStatus } = await import("./studio-research");
+    const task = await getTaskStatus(taskId, sessionToken, actor);
+    if (!task) return null;
+    return snapshotOf(readCheckpoint(task.checkpoint), taskId);
+  } catch {
+    return null;
+  }
 }
 
 function snapshotOf(checkpoint: Record<string, unknown>, taskId: string): SupplementSnapshot {

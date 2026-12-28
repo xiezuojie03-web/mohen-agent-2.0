@@ -152,7 +152,7 @@ describe("Batch-06 观察编辑与成果归档写入契约", () => {
       "server-signed",
     );
     expect(m.recordSupplement).toHaveBeenCalledWith(expect.objectContaining({
-      taskId, projectId, assetKind: "reading_note",
+      taskId, projectId, assetKind: "reading_note", sessionToken: "server-signed",
       asset: { asset_id: assetId, revision_id: "123e4567-e89b-42d3-a456-426614174006", revision_no: 2, content_hash: sha256 },
       originalIds: [originalId],
     }));

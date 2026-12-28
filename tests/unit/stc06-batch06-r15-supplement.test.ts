@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // STC-06 Batch-06 / WP-G1-07 STD-R15：补证回写与证据快照重评的隔离单测。
 // 不连接生产、不写数据库、不调用 Provider。
 const db = vi.hoisted(() => ({ queryRows: vi.fn(), run: vi.fn() }));
+const getTaskStatusMock = vi.hoisted(() => vi.fn());
 vi.mock("@mohen/data-access", () => db);
 vi.mock("../../apps/web/lib/studio/tool-ledger", () => ({
   writeReceipt: vi.fn().mockResolvedValue(undefined),
@@ -21,6 +22,10 @@ vi.mock("../../apps/web/lib/studio-assets", () => ({ studioAssetStore: () => ({ 
 vi.mock("../../apps/web/lib/mohen-agent/research-prerequisites", () => ({
   ResearchPrerequisiteHold: class extends Error {},
 }));
+vi.mock("../../apps/web/lib/studio-research", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../../apps/web/lib/studio-research")>();
+  return { ...actual, getTaskStatus: getTaskStatusMock };
+});
 
 import {
   computeEvidenceSnapshotDigest, readEvidenceAcceptProjection,
@@ -50,7 +55,6 @@ const baseCheckpoint = () => ({
 beforeEach(() => {
   vi.clearAllMocks();
 });
-
 describe("R15 补证回写与 U1 快照重评", () => {
   it("补证加入证据快照摘要：新增修订即改变摘要，旧决定的 snapshot_digest 不再匹配", () => {
     const saved = baseCheckpoint();
@@ -116,10 +120,18 @@ describe("R15 补证回写与 U1 快照重评", () => {
       .mockResolvedValueOnce([{ checkpoint: JSON.stringify(stored) }])
       .mockResolvedValueOnce([{ task_id: TASK }])
       .mockResolvedValueOnce([]);
+    getTaskStatusMock.mockResolvedValueOnce({
+      task_id: TASK,
+      checkpoint: JSON.stringify({
+        ...stored,
+        supplements: [{ supplement_id: "sup-new", asset_id: ASSET, revision_id: REV, content_hash: HASH }],
+      }),
+    });
     const result = await recordSupplementOnOriginTask({
       taskId: TASK, projectId: PROJECT, actorUserId: OWNER, assetKind: "reading_note",
       asset: { asset_id: ASSET, revision_id: REV, revision_no: 2, content_hash: HASH },
       originalIds: ["123e4567-e89b-42d3-a456-426614174007"],
+      sessionToken: "server-signed",
     });
     expect(result.ok).toBe(true);
     if (result.ok) {
