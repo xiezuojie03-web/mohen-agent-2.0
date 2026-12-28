@@ -204,3 +204,40 @@ describe("STD-C02/C03 Studio 界面同维比较", () => {
     expect(source).not.toContain("p.directorDecisions as string[]");
   });
 });
+
+describe("02-02 U2 两项决定与认识投影界面", () => {
+  const ui = () => readFileSync("apps/web/app/studio/StudioWorkbench.tsx", "utf8");
+
+  it("U2 认识方向独立回执经 insight-direction 持久化，与导演方案采纳分开", () => {
+    const source = ui();
+    expect(source).toContain("/insight-direction");
+    expect(source).toContain("submitU2Direction");
+    expect(source).toContain("U2 · 认识方向确认（I09）");
+    expect(source).toContain("采纳当前认识方向");
+    expect(source).toContain("退回研究补证");
+    expect(source).toContain("方案采纳决定已保存，但分镜生成失败");
+    expect(source).toContain("u2_direction_required");
+    expect(source).toContain("u2_insight_direction");
+  });
+
+  it("认识阶段读取只读认识投影（I01—I10）并移除旧 NOT_CONNECTED 声明", () => {
+    const source = ui();
+    expect(source).toContain("/recognition");
+    expect(source).toContain("认识投影（I01—I10）：事实、假设、解释与回证");
+    expect(source).toContain("事实与解释分层（I02）");
+    expect(source).toContain("关系与变化（I03）");
+    expect(source).toContain("时空（I04）");
+    expect(source).toContain("多种解释比较（I05）");
+    expect(source).toContain("五母题线索（I06）");
+    expect(source).toContain("当下生活联系（I07）");
+    expect(source).toContain("未决问题与不确定性（I08）");
+    expect(source).toContain("认识→证据回查链（I10）");
+    expect(source).not.toContain("主张—证据关系图与持久化 Claim 读取链在当前工作面尚未接通（NOT_CONNECTED）");
+  });
+
+  it("U2 门禁：认识方向与方案采纳共同构成 U2，不再只凭 adoptedPlanId", () => {
+    const source = ui();
+    expect(source).toContain("const u2DirectionAdopted = demo || Boolean(");
+    expect(source).toContain("directionAdopted: u2DirectionAdopted && adoptedPlanId !== null,");
+  });
+});

@@ -27,8 +27,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ ok: false, reason: "which_required" }, { status: 400 });
   }
   let auth: unknown;
+  const session = await getSession();
   if (typeof delegationId === "string" && delegationId) {
-    const session = await getSession();
     if (!session) return NextResponse.json({ ok: false, reason: "login_required" }, { status: 401 });
     const row = await getDirectorPlan(id);
     if (!row || typeof row.project_id !== "string")
@@ -47,9 +47,23 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         { status: 409, headers: { "Cache-Control": "no-store" } });
     auth = outcome.grant;
   }
-  const result = await selectDirectorPlan(id, which, auth);
+  const result = await selectDirectorPlan(id, which, auth, session?.uid ?? undefined);
   if (!result) {
     return NextResponse.json({ ok: false, reason: "plan_not_found_or_llm" });
+  }
+  // U2 两项决定（02-02）：认识方向未确认/已退回、采纳被替换、或 H3 失败时失败关闭；
+  // 采纳回执在生成节拍之前已持久化，失败时仍如实带回回执标识供读回，不吞决定。
+  if (result.ok === false) {
+    return NextResponse.json(
+      {
+        ok: false,
+        state: "HOLD",
+        reason: result.reason,
+        adoption_receipt: result.adoption_receipt ?? null,
+        direction_receipt_id: result.direction_receipt_id ?? null,
+      },
+      { status: 409, headers: { "Cache-Control": "no-store" } }
+    );
   }
   // STC-06 Wave-1 REV-G1-02-READBACK：选择后读回核对——比较完整规范化内容、研究快照和版本绑定，
   // 不再只比选项/条数/哈希格式。等长异内容、快照变化、并发竞争均失败关闭（409 明确拒绝），
@@ -70,5 +84,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     project_id: persisted.project_id ?? null,
     delegation_id: persisted.delegation_id ?? null,
     root_task_ref: persisted.root_task_ref ?? null,
+    u2: result.u2 ?? null,
   }, { headers: { "Cache-Control": "no-store" } });
 }

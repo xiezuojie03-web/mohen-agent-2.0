@@ -226,7 +226,8 @@ function briefRef(studio:unknown):CreatedTask['briefAssetRef'] {
 
 /** 证据账本键（U1 决定 / 历史 / 补证）：checkpoint 整份重写时不得静默丢失，
  *  否则旧决定连历史都读不回，也无法区分“快照变化后失效”与“从未有决定”。 */
-const EVIDENCE_LEDGER_KEYS = ["u1Decision", "u1DecisionHistory", "supplements"] as const;
+const EVIDENCE_LEDGER_KEYS = ["u1Decision", "u1DecisionHistory", "supplements",
+  "insightDirection", "insightDirectionHistory", "u2PlanDecision", "u2PlanDecisionHistory"] as const;
 function evidenceLedgerOf(saved: Record<string, unknown> | undefined | null): Record<string, unknown> {
   const ledger: Record<string, unknown> = {};
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) return ledger;

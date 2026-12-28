@@ -4,9 +4,35 @@ const llm = vi.hoisted(() => ({ generateDirectorPlans: vi.fn(), generateBeats: v
 vi.mock("../../packages/data-access/src/index.mjs", () => db);
 vi.mock("../../apps/web/lib/studio-creation", () => llm);
 import { selectDirectorPlan, getWorkPanels, commitWorkRevision, reviseBeat, reorderBeats } from "../../apps/web/lib/studio-director";
+import { computeEvidenceSnapshotDigest } from "../../apps/web/lib/studio-evidence-accept";
 import { checkPublishEligibility } from "../../apps/web/lib/publication";
 
 const revision = "4790013f-43ed-422e-b047-d3f8ddbf22c3";
+const selectTaskId = "123e4567-e89b-42d3-a456-4266141740d1";
+const selectOwner = "123e4567-e89b-42d3-a456-4266141740a2";
+const selectPlanId = "123e4567-e89b-42d3-a456-4266141740e1";
+const selectProjectId = "123e4567-e89b-42d3-a456-4266141740f1";
+const selectSnapshot = "c".repeat(64);
+
+function selectCheckpoint(): Record<string, unknown> {
+  const base: Record<string, unknown> = {
+    studio: { project_id: selectProjectId, root_task_id: selectTaskId },
+    decision: { verdict: "answerable", mohenLine: "证据边界", materials: [{ id: "m1" }] },
+    materialRead: { state: "CURRENT" },
+  };
+  const digest = computeEvidenceSnapshotDigest(base, selectTaskId);
+  return {
+    ...base,
+    u1DecisionHistory: [{
+      schema: "mohen.studio-u1-evidence-accept.v1", receipt_id: "u1-receipt-1", task_id: selectTaskId,
+      decision: "Accept", snapshot_digest: digest,
+    }],
+    insightDirectionHistory: [{
+      schema: "mohen.studio-u2-insight-direction.v1", receipt_id: "u2-direction-1", task_id: selectTaskId,
+      decision: "Accept", u2_outcome: "U2_DIRECTION_ADOPTED", snapshot_digest: digest,
+    }],
+  };
+}
 const plan = { angle: "从记录理解变化", points: ["先观察材料"], cover: "原件", motif: "M5", directorDecisions: ["保留观察顺序"] };
 const beat = { title: "第一章", narration: "已有材料中的陈述", visual: "原件画面", directorTimecodeMs: 0, provenanceRefs: ["record-1"] };
 const otherBeat = { ...beat, title: "第二章", narration: "第二份记录", directorTimecodeMs: 8000, provenanceRefs: ["record-2"] };
@@ -29,14 +55,36 @@ for (const encoding of ["native", "psql"] as const) {
   const row = () => ({ plan_a: encode(plan), plan_b: encode(plan), facts: encode(["有来源的陈述"]), finding: encode(finding), beats: encode([beat]), selected: "A" });
 
   it(`${encoding} JSON columns can be adopted into beats`, async () => {
-    db.queryRows.mockResolvedValueOnce([row()]);
-    // STC-06 Wave-1 Batch-07：selectDirectorPlan 现在同时返回完整规范化读回 expected，
-    // 供 select 路由做内容/研究快照/版本一致性校验（verifySelectionReadback）。
-    const result = await selectDirectorPlan("plan", "A");
+    let currentCheckpoint = selectCheckpoint();
+    const selectRow = (): Record<string, unknown> => ({
+      ...row(),
+      plan_id: selectPlanId, owner_user_id: selectOwner,
+      root_task_ref: `studio-research:${selectTaskId}`,
+      project_id: selectProjectId, delegation_id: "123e4567-e89b-42d3-a456-426614174011",
+      research_snapshot_hash: selectSnapshot, research_source_refs: ["source-1"],
+    });
+    db.queryRows.mockImplementation(async (sql: string, params?: Record<string, unknown>) => {
+      if (sql.includes("from public.director_plans")) return [selectRow()];
+      if (sql.includes("select t.status, t.checkpoint")) return [{ status: "done", checkpoint: currentCheckpoint }];
+      if (sql.includes("select t.checkpoint")) return [{ checkpoint: currentCheckpoint }];
+      if (sql.includes("update public.research_tasks")) {
+        currentCheckpoint = JSON.parse(String(params?.next));
+        return [{ task_id: selectTaskId }];
+      }
+      return [];
+    });
+    // STC-06 Batch-07：selectDirectorPlan 现在同时返回完整规范化读回 expected，
+    // 供 select 路由做内容/研究快照/版本一致性校验（verifySelectionReadback）；
+    // 且 U2 认识方向（I09）必须先有效，方案采纳回执先持久化再生成 H3 节拍。
+    const result = await selectDirectorPlan(selectPlanId, "A");
     expect(result).not.toBeNull();
-    expect(result!.beats).toEqual([{ ...beat, title: "从记录理解变化", narration: "有来源的陈述" }]);
-    expect(result!.expected).toMatchObject({ selected: "A", planId: "plan" });
-    expect(result!.expected.beats).toEqual(result!.beats);
+    expect(result!.ok).toBe(true);
+    if (!result || result.ok !== true) return;
+    expect(result.beats).toEqual([{ ...beat, title: "从记录理解变化", narration: "有来源的陈述" }]);
+    expect(result.expected).toMatchObject({ selected: "A", planId: selectPlanId });
+    expect(result.expected.beats).toEqual(result.beats);
+    expect(result.u2.direction_receipt_id).toBe("u2-direction-1");
+    expect(result.u2.adoption_receipt.plan_id).toBe(selectPlanId);
   });
   it(`${encoding} JSON columns restore full work panels`, async () => {
     db.queryRows.mockResolvedValueOnce([row()]);

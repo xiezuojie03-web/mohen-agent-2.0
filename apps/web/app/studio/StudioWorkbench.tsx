@@ -685,6 +685,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           user_state?: string | null;
           task?: { task_id?: string; prompt?: string; status?: string; checkpoint?: unknown };
           u1_evidence_accept?: { decision?: { receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null } | null;
+          u2_insight_direction?: { decision?: { receipt_id: string; decision: string; u2_outcome: string; checkpoint_version: number; current_valid: boolean } | null } | null;
         };
         if (cancelled || !response.ok || body.ok !== true || body.task?.task_id !== taskId) return;
         const raw = body.task.checkpoint;
@@ -744,6 +745,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         const validAccept = Boolean(u1 && u1.current_valid && u1.decision === "Accept");
         setU1DecisionReceipt(u1 ?? null);
         setEvidenceAccepted(validAccept);
+        setU2DirectionReceipt(body.u2_insight_direction?.decision ?? null);
         setResumeNotice("已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求。");
         if (!decision && boundProjectId) {
           const projectMaterials = await loadProjectMaterials(boundProjectId);
@@ -875,14 +877,17 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       let priorD00Authorization:StudioD00AuthorizationReadback|null=null;
       let priorFailureNavigation:Dlg008FailureNavigation|null=null;
       let restoredU1Decision:{receipt_id:string;decision:string;checkpoint_version:number;current_valid:boolean}|null=null;
+      let restoredU2Direction:{receipt_id:string;decision:string;u2_outcome:string;checkpoint_version:number;current_valid:boolean}|null=null;
       if (task) {
         const statusResponse=await apiFetch(`/api/studio/research-tasks/${encodeURIComponent(task.task_id)}/status`,{cache:"no-store"});
         const statusBody=await statusResponse.json() as {ok?:boolean;user_state?:string|null;task?:{
           task_id?:string;prompt?:string;status?:string;checkpoint?:unknown
-        };u1_evidence_accept?:{decision?:{receipt_id:string;decision:string;checkpoint_version:number;current_valid:boolean}|null}|null};
+        };u1_evidence_accept?:{decision?:{receipt_id:string;decision:string;checkpoint_version:number;current_valid:boolean}|null}|null;
+        u2_insight_direction?:{decision?:{receipt_id:string;decision:string;u2_outcome:string;checkpoint_version:number;current_valid:boolean}|null}|null};
         if (!statusResponse.ok || !statusBody.ok || !statusBody.task || statusBody.task.task_id!==task.task_id)
           throw new Error("无法确认历史任务的当前资格和项目归属。");
         restoredU1Decision=statusBody.u1_evidence_accept?.decision ?? null;
+        restoredU2Direction=statusBody.u2_insight_direction?.decision ?? null;
         const raw=statusBody.task.checkpoint;
         let checkpoint:Record<string,unknown>={};
         try {
@@ -1029,6 +1034,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
       if (restored) {
         setU1DecisionReceipt(restoredU1Decision);
         setEvidenceAccepted(Boolean(restoredU1Decision && restoredU1Decision.current_valid && restoredU1Decision.decision === "Accept"));
+        setU2DirectionReceipt(restoredU2Direction);
+        setU2PlanReceipt(null);
         lastTaskIdRef.current=restored.taskId;
         setCurrentResearch({taskId:restored.taskId,status:restored.status,materialsPending:restored.materialsPending,userState:restored.userState});
         const restoredReceipt = restored.u0Receipt && restored.u0Receipt.task_id === restored.taskId ? restored.u0Receipt : null;
@@ -1106,6 +1113,57 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   const [u1DecisionReceipt, setU1DecisionReceipt] = useState<{ receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null>(null);
   const [u1DecisionBusy, setU1DecisionBusy] = useState(false);
   const [u1DecisionMsg, setU1DecisionMsg] = useState<string | null>(null);
+  // 02-02 U2：认识方向（I09）独立决定回执，与导演方案采纳（AST-009）分开记录；刷新经 status/recognition 回读。
+  type U2DirectionReceiptView = {
+    receipt_id: string; decision: string; u2_outcome: string; checkpoint_version: number; current_valid: boolean;
+  };
+  type U2PlanReceiptView = {
+    receipt_id: string; plan_id: string; option: string; action: string; plan_digest?: string; decided_at?: string;
+  };
+  type RecognitionProjectionView = {
+    schema?: string;
+    scope?: Record<string, unknown>;
+    decisions?: {
+      u1?: Record<string, unknown> | null;
+      u2_direction?: Record<string, unknown> | null;
+      u2_plan_adoption?: {
+        decision?: (Record<string, unknown> & { current_valid?: boolean }) | null;
+        history?: unknown[];
+        beats_state?: string;
+      } | null;
+    };
+    boundaries?: Record<string, unknown>;
+    overview?: { counts?: Record<string, unknown>; items?: Array<Record<string, unknown>>; gaps?: string[]; materials?: number };
+    fact_and_interpretation?: {
+      note?: string;
+      categories?: Array<{ key: string; label: string; items: Array<Record<string, unknown>> }>;
+      unknowns?: string[];
+    };
+    relations?: {
+      items?: Array<Record<string, unknown>>; changes?: unknown[]; changes_note?: string;
+      unknowns?: string[]; note?: string;
+    };
+    spacetime?: { items?: Array<Record<string, unknown>>; unknowns?: string[]; note?: string };
+    interpretations?: { items?: Array<Record<string, unknown>>; unknowns?: string[]; note?: string };
+    motifs?: {
+      items?: Array<Record<string, unknown>>; all_motifs?: Array<Record<string, unknown>>;
+      unknowns?: string[]; note?: string;
+    };
+    present_connections?: { items?: Array<Record<string, unknown>>; unknowns?: string[]; note?: string };
+    open_questions?: {
+      system_hold?: Record<string, unknown>; material_read?: Record<string, unknown>;
+      gaps?: Array<Record<string, unknown>>; unknowns?: string[]; note?: string;
+    };
+    evidence_lookup?: Array<Record<string, unknown>>;
+    not_connected?: string[];
+  };
+  const [u2DirectionReceipt, setU2DirectionReceipt] = useState<U2DirectionReceiptView | null>(null);
+  const [u2PlanReceipt, setU2PlanReceipt] = useState<U2PlanReceiptView | null>(null);
+  const [u2DirectionBusy, setU2DirectionBusy] = useState(false);
+  const [u2DirectionMsg, setU2DirectionMsg] = useState<string | null>(null);
+  const [recognition, setRecognition] = useState<RecognitionProjectionView | null>(null);
+  const [recognitionLoading, setRecognitionLoading] = useState(false);
+  const [recognitionError, setRecognitionError] = useState<string | null>(null);
   // §11.5.11.3 D.7：U3 只在创作阶段对精确修订确认并保存成功后成立，不等同于 U4 提交。
   const [versionConfirmed, setVersionConfirmed] = useState(false);
   const [versionConfirmBusy, setVersionConfirmBusy] = useState(false);
@@ -2241,6 +2299,107 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     }
   }
 
+  /** 02-02 认识投影（I01—I10）只读加载：逐请求服务端校验 Task→Project→Owner，不写库、不调用 Provider。 */
+  async function loadRecognition(taskId: string, planId?: string | null) {
+    if (demo) return;
+    setRecognitionLoading(true);
+    setRecognitionError(null);
+    try {
+      const query = planId ? `?plan_id=${encodeURIComponent(planId)}` : "";
+      const response = await apiFetch(
+        `/api/studio/research-tasks/${encodeURIComponent(taskId)}/recognition${query}`,
+        { cache: "no-store" }
+      );
+      const body = await response.json() as { ok?: boolean; recognition?: RecognitionProjectionView; reason?: string };
+      if (!response.ok || body.ok !== true || !body.recognition) {
+        setRecognition(null);
+        setRecognitionError("认识投影暂时无法读取；不显示为“没有主张/没有缺口”。");
+        return;
+      }
+      setRecognition(body.recognition);
+      const planDecision = body.recognition.decisions?.u2_plan_adoption?.decision ?? null;
+      if (planDecision && typeof planDecision.receipt_id === "string") {
+        setU2PlanReceipt({
+          receipt_id: planDecision.receipt_id,
+          plan_id: typeof planDecision.plan_id === "string" ? planDecision.plan_id : "",
+          option: typeof planDecision.option === "string" ? planDecision.option : "",
+          action: typeof planDecision.action === "string" ? planDecision.action : "",
+          plan_digest: typeof planDecision.plan_digest === "string" ? planDecision.plan_digest : undefined,
+        });
+      }
+    } catch {
+      setRecognition(null);
+      setRecognitionError("认识投影暂时无法读取；不显示为“没有主张/没有缺口”。");
+    } finally {
+      setRecognitionLoading(false);
+    }
+  }
+
+  /** 02-02 U2：认识方向决定（Accept/Reject/Defer/Continue）独立持久化；不生成节拍、不改导演方案。 */
+  async function submitU2Direction(decision: "Accept" | "Reject" | "Defer" | "Continue") {
+    if (demo) {
+      const outcome = decision === "Accept" ? "U2_DIRECTION_ADOPTED"
+        : decision === "Reject" ? "U2_RETURNED" : decision === "Defer" ? "U2_DEFERRED" : "U2_CONTINUED";
+      setU2DirectionReceipt({
+        receipt_id: "demo-u2-direction", decision, u2_outcome: outcome, checkpoint_version: 1, current_valid: true,
+      });
+      if (decision === "Reject") setDirectionReturned(true);
+      setU2DirectionMsg(`U2 认识方向已记录（${decision}，演示会话）。`);
+      return;
+    }
+    if (!currentResearch || u2DirectionBusy || busy || submitBusy || generating || directing) return;
+    const taskId = currentResearch.taskId;
+    setU2DirectionBusy(true);
+    setU2DirectionMsg(null);
+    try {
+      const path = `/api/studio/research-tasks/${encodeURIComponent(taskId)}/insight-direction`;
+      const current = await apiFetch(path, { cache: "no-store" });
+      const currentBody = await current.json() as {
+        ok?: boolean; current_digest?: string; checkpoint_version?: number;
+      };
+      if (!current.ok || currentBody.ok !== true || !currentBody.current_digest ||
+          typeof currentBody.checkpoint_version !== "number") {
+        setU2DirectionMsg("当前证据快照无法核对，U2 认识方向未保存。");
+        return;
+      }
+      const response = await apiFetch(path, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          decision,
+          ...(projectId ? { project_id: projectId } : {}),
+          expected_checkpoint_version: currentBody.checkpoint_version,
+          snapshot_digest: currentBody.current_digest,
+          idempotency_key: crypto.randomUUID(),
+        }),
+      });
+      const result = await response.json() as {
+        ok?: boolean; reason?: string;
+        receipt?: { receipt_id: string; decision: string; u2_outcome: string; checkpoint_version: number };
+        replayed?: boolean;
+      };
+      if (!response.ok || result.ok !== true || !result.receipt) {
+        setU2DirectionMsg(result.reason === "u1_evidence_accept_required"
+          ? "需要先接受当前证据边界（U1），再确认认识方向。"
+          : result.reason === "material_basis_required"
+            ? "当前材料尚未通过读取核验，U2 认识方向未保存。"
+            : result.reason === "snapshot_digest_mismatch" || result.reason === "checkpoint_version_conflict"
+              ? "证据快照或版本已变化，请刷新后重新核对再决定。"
+              : "U2 认识方向未保存，请刷新后核对任务状态。");
+        return;
+      }
+      setU2DirectionReceipt({ ...result.receipt, current_valid: true });
+      if (result.receipt.decision === "Reject") setDirectionReturned(true);
+      if (result.receipt.decision === "Accept") setDirectionReturned(false);
+      setU2DirectionMsg(`U2 认识方向已保存（${result.receipt.decision}${result.replayed ? "，幂等回放" : ""}，回执 ${result.receipt.receipt_id.slice(0, 8)}…）。`);
+      void loadRecognition(taskId, plans?.planId ?? null);
+    } catch {
+      setU2DirectionMsg("U2 认识方向结果未确认，请刷新后核对任务状态。");
+    } finally {
+      setU2DirectionBusy(false);
+    }
+  }
+
   // Poll only a run confirmed by the ST-04 POST. No synthetic progress or PASS.
   function pollProduction(taskId: string) {
     stopProductionPoll();
@@ -2487,7 +2646,14 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ which, ...(delegationId ? { delegation_id: delegationId } : {}) }),
       });
-      const json = (await res.json()) as { ok?: boolean; beats?: Beat[] };
+      const json = (await res.json()) as {
+        ok?: boolean; beats?: Beat[]; reason?: string;
+        u2?: { direction_receipt_id?: string; adoption_receipt?: U2PlanReceiptView } | null;
+        adoption_receipt?: U2PlanReceiptView | null;
+      };
+      // 02-02：方案采纳决定先于节拍持久化；即使 H3 失败也如实读回采纳回执。
+      if (json.u2?.adoption_receipt) setU2PlanReceipt(json.u2.adoption_receipt);
+      else if (json.adoption_receipt) setU2PlanReceipt(json.adoption_receipt);
       if (res.ok && json.ok && Array.isArray(json.beats) && json.beats.length) {
         setSelectedPlan(which);
         setSubmitted(false);
@@ -2501,6 +2667,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
         setMediaCandidates(null);
         setActiveTab(0);
         setPanelsLoading(true);
+        if (currentResearch?.taskId) void loadRecognition(currentResearch.taskId, plans.planId);
         try {
           const pres = await apiFetch(`/api/studio/director-plans/${encodeURIComponent(plans.planId)}/panels`, {
             method: "POST",
@@ -2515,7 +2682,15 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           setPanelsLoading(false);
         }
       } else {
-        setPlansError("采纳失败，原作品已保留，可以重试。");
+        const reasons: Record<string, string> = {
+          u2_direction_required: "请先在「U2 · 认识方向确认」中采纳当前认识方向，再采纳导演方案；未确认、拒绝或退回研究时不会生成节拍。",
+          beats_generation_failed: "方案采纳决定已保存，但分镜生成失败（模型或授权不足）；两项决定保留，可稍后重试。",
+          u2_adoption_superseded: "采纳期间方案已被重新选择替换：本次节拍未写入当前指针，请刷新后按当前选择重试。",
+          u2_task_binding_missing: "这份方案未绑定当前账户与项目的有效研究任务，未生成节拍。",
+          u2_adoption_rejected: "方案采纳决定未保存（版本冲突或参数无效），请刷新后重试。",
+          selection_readback_mismatch: "选择后读回不一致，已按失败关闭，未修改当前指针。",
+        };
+        setPlansError(reasons[json.reason ?? ""] ?? "采纳失败，原作品已保留，可以重试。");
       }
     } catch {
       setPlansError("采纳失败，原作品已保留，可以重试。");
@@ -2826,6 +3001,33 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     return `用户确认：${String(constraint.value)}`;
   };
   const researchHold = currentResearch?.status === "hold";
+  // 02-02 U2 两项独立决定的读回视图：优先本地最新回执，其次认知投影/状态回读；不凭空伪造。
+  const u2DirectionView: U2DirectionReceiptView | null = u2DirectionReceipt ?? (() => {
+    const raw = recognition?.decisions?.u2_direction;
+    if (!raw || typeof raw !== "object") return null;
+    return {
+      receipt_id: String(raw.receipt_id ?? ""),
+      decision: String(raw.decision ?? ""),
+      u2_outcome: String(raw.u2_outcome ?? ""),
+      checkpoint_version: Number(raw.checkpoint_version ?? 0),
+      current_valid: raw.current_valid === true,
+    };
+  })();
+  const u2PlanView: U2PlanReceiptView | null = u2PlanReceipt ?? (() => {
+    const raw = recognition?.decisions?.u2_plan_adoption?.decision;
+    if (!raw || typeof raw !== "object") return null;
+    return {
+      receipt_id: String(raw.receipt_id ?? ""),
+      plan_id: String(raw.plan_id ?? ""),
+      option: String(raw.option ?? ""),
+      action: String(raw.action ?? ""),
+      plan_digest: typeof raw.plan_digest === "string" ? raw.plan_digest : undefined,
+    };
+  })();
+  // 认识方向已有效采纳（I09）是导演方案采纳（AST-009）的前置；演示会话沿用本地演示状态。
+  const u2DirectionAdopted = demo || Boolean(
+    u2DirectionView && u2DirectionView.current_valid && u2DirectionView.decision === "Accept"
+  );
   // §11.5.11.3 B.7／D.7／E.7：U1、U3、U4 三个关口互不代替。
   // evidenceAccepted 只由「接受当前证据边界」写入；versionConfirmed 只由创作阶段保存精确修订写入；
   // submitted 只由交付阶段授权提交并被服务端受理写入。生成方案、创建作品、切换阶段都不确认任何关口。
@@ -2833,7 +3035,7 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
     userSentDelegation,
     researchHold,
     evidenceAccepted,
-    directionAdopted: adoptedPlanId !== null,
+    directionAdopted: u2DirectionAdopted && adoptedPlanId !== null,
     directionReturned,
     versionSaved: versionConfirmed,
     submitted,
@@ -2947,6 +3149,14 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
   useEffect(() => {
     if (!stagePinned) setStage(activeStage);
   }, [activeStage, stagePinned]);
+  // 02-02：进入认识阶段时按当前任务与方案只读加载认识投影（I01—I10）；切阶段/换方案会重新读取。
+  useEffect(() => {
+    if (demo) return;
+    const taskId = currentResearch?.taskId;
+    if (stage !== 2 || !taskId) return;
+    void loadRecognition(taskId, plans?.planId ?? null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, currentResearch?.taskId, plans?.planId, demo]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<DrawerTab>("sources");
   const drawerTitleRef = useRef<HTMLHeadingElement | null>(null);
@@ -3855,8 +4065,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
           <div className="studio__gate-strip" role="group" aria-label="认识阶段决策">
             <div className="studio__gate-strip-main">
               <small>U2 · 认识与方向确认（{gates[2].statusLabel}）</small>
-              <strong>{adoptedPlanId ? "方向已采纳，可进入创作" : "比较两种方向，采纳其中一种"}</strong>
-              <span>选择方向不等于事实被证明；未采纳的方案保留，不被删除。</span>
+              <strong>{u2DirectionAdopted && adoptedPlanId ? "方向已采纳，可进入创作" : u2DirectionAdopted ? "认识方向已确认，可比较并采纳一种方案" : "先确认认识方向，再比较并采纳方案"}</strong>
+              <span>认识方向（I09）与导演方案采纳是两项独立决定；选择不等于事实被证明，未采纳的方案保留，不被删除。</span>
             </div>
             <div className="studio__gate-strip-actions">
               <button type="button" className="studio__ghost-btn" onClick={() => { setStagePinned(true); setStage(1); }}>
@@ -3906,8 +4116,8 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               </div>
             )}
             <p className="studio__drawer-note">
-              主张—证据关系图与持久化 Claim 读取链在当前工作面尚未接通（NOT_CONNECTED）；
-              本区只呈现研究回执已携带的材料，不据此宣称存在完整 Claim 图。
+              世界主张（world.claim_revisions）的通用读取未在本工作面放开，不扩大 Claim 读取权；
+              本区只呈现研究回执已携带的材料与下方同一 U1 快照的认识投影，不据此宣称存在完整 Claim 图。
             </p>
           </StageBlock>
 
@@ -3920,8 +4130,218 @@ export default function StudioWorkbench({ d00TaskId, demo = false }: { d00TaskId
               <div><dt>项目</dt><dd>{projectId || <span className="is-unknown">未绑定</span>}</dd></div>
               <div><dt>研究任务</dt><dd>{currentResearch?.taskId || delegation?.taskRef || <span className="is-unknown">未记录</span>}</dd></div>
               <div><dt>证据边界</dt><dd>{evidenceAccepted ? "已由用户接受" : "尚未接受"}</dd></div>
+              <div><dt>认识方向回执</dt><dd>{u2DirectionView?.receipt_id ? `${u2DirectionView.receipt_id.slice(0, 8)}…（${u2DirectionView.current_valid ? "当前有效" : "已过期"}）` : <span className="is-unknown">尚未确认</span>}</dd></div>
               <div><dt>已采纳方向</dt><dd>{adoptedPlanId || <span className="is-unknown">尚未采纳</span>}</dd></div>
             </dl>
+          </StageBlock>
+
+          {/* 02-02 / I09：U2 认识方向与导演方案采纳分开记录；未确认/拒绝/退研究不生成节拍。 */}
+          <StageBlock
+            title="U2 · 认识方向确认（I09）"
+            state={u2DirectionView ? (u2DirectionView.current_valid ? undefined : "HOLD") : "WAITING_USER"}
+            note="认识方向与导演方案采纳是两项独立决定：先确认当前认识方向，再采纳导演方案；未确认、拒绝或退回研究时不生成节拍；证据快照变化后旧决定只保留历史并需重新确认。"
+          >
+            <dl className="studio__facts">
+              <div><dt>当前认识方向</dt><dd>{u2DirectionView
+                ? `${u2DirectionView.decision}（${u2DirectionView.u2_outcome}）`
+                : <span className="is-unknown">尚未确认</span>}</dd></div>
+              <div><dt>快照一致性</dt><dd>{u2DirectionView
+                ? (u2DirectionView.current_valid ? "与当前证据快照一致" : "证据快照已变化，旧决定仅供历史参考")
+                : "—"}</dd></div>
+              <div><dt>方向回执</dt><dd>{u2DirectionView?.receipt_id
+                ? `${u2DirectionView.receipt_id.slice(0, 8)}… · 版本 ${u2DirectionView.checkpoint_version}`
+                : <span className="is-unknown">无</span>}</dd></div>
+              <div><dt>方案采纳回执</dt><dd>{u2PlanView
+                ? `${u2PlanView.action} · 方案 ${u2PlanView.option} · ${u2PlanView.receipt_id.slice(0, 8)}…`
+                : <span className="is-unknown">尚未采纳导演方案</span>}</dd></div>
+            </dl>
+            <div className="studio__gate-strip-actions" role="group" aria-label="U2 认识方向决定">
+              <button type="button" className="studio__action"
+                disabled={!evidenceAccepted || u2DirectionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU2Direction("Accept")}>采纳当前认识方向</button>
+              <button type="button" className="studio__ghost-btn"
+                disabled={!evidenceAccepted || u2DirectionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU2Direction("Reject")}>退回研究补证</button>
+              <button type="button" className="studio__ghost-btn"
+                disabled={!evidenceAccepted || u2DirectionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU2Direction("Defer")}>暂缓</button>
+              <button type="button" className="studio__ghost-btn"
+                disabled={!evidenceAccepted || u2DirectionBusy || busy || submitBusy || generating || directing}
+                onClick={() => void submitU2Direction("Continue")}>继续比较</button>
+            </div>
+            {u2DirectionMsg && <p role="status" className="studio__drawer-note">{u2DirectionMsg}</p>}
+          </StageBlock>
+
+          {/* WP-G1-09 / STD-I01—I10：同一 U1 快照的认识只读投影。缺证 UNKNOWN，候选不升格为史实。 */}
+          <StageBlock
+            title="认识投影（I01—I10）：事实、假设、解释与回证"
+            state={demo ? "NOT_CONNECTED" : recognitionError ? "ERROR" : recognition ? undefined : recognitionLoading ? undefined : "EMPTY"}
+            note={demo
+              ? "演示会话不读取真实认识投影；真实项目进入本阶段时按同一快照只读加载。"
+              : recognitionError
+                ? recognitionError
+                : "只读投影：复用同一研究任务快照与既有资产/原件真源，不新建知识存储、不写库、不调用 Provider；候选资产不升格为史实，缺证保持 UNKNOWN。"}
+          >
+            {recognitionLoading && !recognition && <p className="studio__drawer-note">正在读取认识投影…</p>}
+            {recognition && (
+              <>
+                <dl className="studio__facts">
+                  <div><dt>投影 schema</dt><dd>{recognition.schema ?? <span className="is-unknown">UNKNOWN</span>}</dd></div>
+                  <div><dt>原件 / 阅读单元 / 证据链接 / 候选资产</dt><dd>
+                    {String(recognition.overview?.counts?.originals ?? "?")} / {String(recognition.overview?.counts?.read_units ?? "?")} / {String(recognition.overview?.counts?.evidence_links ?? "?")} / {String(recognition.overview?.counts?.assets ?? "?")}
+                  </dd></div>
+                  <div><dt>研究快照哈希</dt><dd>{String(recognition.scope?.research_snapshot_hash ?? "—")}</dd></div>
+                  <div><dt>证据快照摘要</dt><dd>{String(recognition.scope?.evidence_snapshot_digest ?? "—")}</dd></div>
+                  <div><dt>候选资格</dt><dd>UNASSESSED_CANDIDATE（未代签独立 Gate 资格）</dd></div>
+                </dl>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>事实与解释分层（I02）</h3><StateTag state="UNKNOWN" /></div>
+                  <p className="studio__drawer-note">{recognition.fact_and_interpretation?.note ?? "候选不等于史实。"}</p>
+                  {(recognition.fact_and_interpretation?.categories ?? []).map((category) => (
+                    <div key={category.key} className="studio__block" style={{ marginTop: 6 }}>
+                      <div className="studio__block-head"><h3>{category.label}</h3>{category.items.length ? null : <StateTag state="EMPTY" />}</div>
+                      {category.items.length ? (
+                        <ul className="studio__drawer-list">
+                          {category.items.map((item) => (
+                            <li key={String(item.ref)}>
+                              {String(item.title ?? "未命名资产")}：{String(item.statement || "（无陈述文本）")}
+                              {" · "}{String(item.epistemic_class ?? "UNKNOWN")}{" · "}{String(item.qualification ?? "UNASSESSED_CANDIDATE")}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : <p className="studio__drawer-note">当前无此类候选（UNKNOWN，不是“不存在”）。</p>}
+                    </div>
+                  ))}
+                  {(recognition.fact_and_interpretation?.unknowns ?? []).map((note, i) => (
+                    <p key={i} className="studio__drawer-note">UNKNOWN：{note}</p>
+                  ))}
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>关系与变化（I03）</h3>{(recognition.relations?.items ?? []).length ? null : <StateTag state="UNKNOWN" />}</div>
+                  <ul className="studio__drawer-list">
+                    {(recognition.relations?.items ?? []).map((item) => (
+                      <li key={String(item.ref)}>
+                        {String(item.subject ?? "UNKNOWN")} — {String(item.predicate ?? "UNKNOWN")} → {String(item.object ?? "UNKNOWN")}
+                        {" · "}{String(item.evidence_state ?? "UNKNOWN")}
+                        {(item.missing_fields as string[] | undefined)?.length ? `（缺少 ${(item.missing_fields as string[]).join("/")}）` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="studio__drawer-note">{recognition.relations?.changes_note ?? "变化对象暂未形成。"}</p>
+                  {(recognition.relations?.unknowns ?? []).map((note, i) => <p key={i} className="studio__drawer-note">UNKNOWN：{note}</p>)}
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>时空（I04）</h3>{(recognition.spacetime?.items ?? []).length ? null : <StateTag state="UNKNOWN" />}</div>
+                  <ul className="studio__drawer-list">
+                    {(recognition.spacetime?.items ?? []).map((item) => (
+                      <li key={String(item.ref)}>
+                        {String(item.title ?? "未命名")}：时间 {String(item.period_original ?? "UNKNOWN")} · 地点 {String(item.place_original ?? "UNKNOWN")}
+                        {" · 精度 "}{String(item.precision ?? "UNKNOWN")}{" · "}{String(item.geometry ?? "NOT_RENDERED_NO_GEOMETRY_CLAIM")}
+                      </li>
+                    ))}
+                  </ul>
+                  {(recognition.spacetime?.unknowns ?? []).map((note, i) => <p key={i} className="studio__drawer-note">UNKNOWN：{note}</p>)}
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>多种解释比较（I05）</h3>{(recognition.interpretations?.items ?? []).length ? null : <StateTag state="UNKNOWN" />}</div>
+                  <ul className="studio__drawer-list">
+                    {(recognition.interpretations?.items ?? []).map((item) => (
+                      <li key={String(item.ref)}>
+                        {String(item.title ?? "未命名")}：{String(item.statement || "（无陈述文本）")}
+                        {" · 依据 "}{String(item.comparison_basis ?? "UNKNOWN")}
+                        {" · 竞争解释 "}{(item.competing_explanations as string[] | undefined)?.length
+                          ? (item.competing_explanations as string[]).join("；")
+                          : "UNKNOWN"}
+                        {" · "}{String(item.evidence_state ?? "UNKNOWN")}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="studio__drawer-note">{recognition.interpretations?.note ?? "解释候选并列呈现，不代裁决。"}</p>
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>五母题线索（I06）</h3>{(recognition.motifs?.items ?? []).length ? null : <StateTag state="UNKNOWN" />}</div>
+                  <ul className="studio__drawer-list">
+                    {(recognition.motifs?.items ?? []).map((item) => (
+                      <li key={String(item.code)}>
+                        {String(item.code)} · {String(item.name ?? "")}：{String(item.question ?? "")}
+                        {" · 历史问题 "}{String(item.historical_question ?? "UNKNOWN")}
+                        {" · 认识增量 "}{String(item.understanding_delta ?? "UNKNOWN")}
+                        {" · 支持范围 "}{String(item.support_scope ?? "UNKNOWN")}
+                        {" · 限制 "}{(item.limitations as string[] | undefined)?.length
+                          ? (item.limitations as string[]).join("；")
+                          : "未提供（UNKNOWN）"}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="studio__drawer-note">
+                    {(recognition.motifs?.all_motifs ?? []).map((m) => `${String(m.code)} ${String(m.name ?? "")}：${String(m.applicable ?? "UNKNOWN")}`).join(" ｜ ")}
+                  </p>
+                  <p className="studio__drawer-note">{recognition.motifs?.note ?? "母题是追问方向，不是答案。"}</p>
+                  {(recognition.motifs?.unknowns ?? []).map((note, i) => <p key={i} className="studio__drawer-note">UNKNOWN：{note}</p>)}
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>当下生活联系（I07）</h3>{(recognition.present_connections?.items ?? []).length ? null : <StateTag state="UNKNOWN" />}</div>
+                  <ul className="studio__drawer-list">
+                    {(recognition.present_connections?.items ?? []).map((item) => (
+                      <li key={String(item.ref)}>
+                        {String(item.title ?? "未命名")}：{String(item.present_connection ?? "UNKNOWN")}
+                        {" · "}{String(item.evidence_state ?? "UNKNOWN")}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="studio__drawer-note">{recognition.present_connections?.note ?? "当代观察不自动升格为历史事实。"}</p>
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>未决问题与不确定性（I08）</h3><StateTag state="HOLD" /></div>
+                  <dl className="studio__facts">
+                    <div><dt>材料核验状态</dt><dd>{String(recognition.open_questions?.material_read?.state ?? "UNKNOWN")}</dd></div>
+                    <div><dt>系统 HOLD 原因</dt><dd>{String(recognition.open_questions?.system_hold?.task_status_hold_reason ?? "无")}</dd></div>
+                    <div><dt>用户状态</dt><dd>{String(recognition.open_questions?.system_hold?.user_state ?? "未记录")}</dd></div>
+                  </dl>
+                  <ul className="studio__drawer-list">
+                    {(recognition.open_questions?.gaps ?? []).map((gap) => (
+                      <li key={String(gap.gap_id)}>
+                        {String(gap.statement ?? "")}（{String(gap.status ?? "UNKNOWN")}{gap.blocking ? "，阻断" : ""}）
+                        {" · 下一步 "}{String(gap.next_action ?? "UNKNOWN")}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="studio__drawer-note">{recognition.open_questions?.note ?? "未决问题来自结构化缺口投影。"}</p>
+                  {(recognition.open_questions?.unknowns ?? []).map((note, i) => <p key={i} className="studio__drawer-note">UNKNOWN：{note}</p>)}
+                </div>
+
+                <div className="studio__block">
+                  <div className="studio__block-head"><h3>认识→证据回查链（I10）</h3>{(recognition.evidence_lookup ?? []).length ? null : <StateTag state="EMPTY" />}</div>
+                  <ul className="studio__drawer-list">
+                    {(recognition.evidence_lookup ?? []).map((entry) => (
+                      <li key={String(entry.recognition_ref)}>
+                        {String(entry.title ?? "未命名")} · 回查 {String(entry.lookup_status ?? "UNKNOWN")}
+                        {" · 原件 "}{(entry.originals as Array<Record<string, unknown>> | undefined)?.length
+                          ? (entry.originals as Array<Record<string, unknown>>).map((o) => String(o.original_id ?? "")).join("、")
+                          : "无"}
+                        {" · 阅读单元/证据 "}{(entry.read_units as Array<Record<string, unknown>> | undefined)?.length
+                          ? (entry.read_units as Array<Record<string, unknown>>).map((u) => String(u.read_unit_id ?? u.evidence_id ?? "")).join("、")
+                          : "无"}
+                        {(entry.unresolved as Array<Record<string, unknown>> | undefined)?.length
+                          ? ` · 不可回查原因：${(entry.unresolved as Array<Record<string, unknown>>).map((u) => String(u.reason ?? "")).join("；")}`
+                          : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {(recognition.not_connected ?? []).map((note, i) => (
+                  <p key={i} className="studio__drawer-note">{note}</p>
+                ))}
+              </>
+            )}
           </StageBlock>
 
           <div className="studio__panel">

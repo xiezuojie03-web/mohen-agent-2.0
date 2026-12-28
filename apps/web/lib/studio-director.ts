@@ -4,8 +4,14 @@
 import crypto from "node:crypto";
 import { readStudioResearchProject } from "./studio-research-read";
 import { readJsonColumn } from "./db-json";
-import { verifyStudioWorkActor } from "./studio-object-authorization";
+import { canonicalActorId, ownedResearchTaskPredicate, verifyStudioWorkActor } from "./studio-object-authorization";
 import { queryRows, queryValue, run } from "@mohen/data-access";
+import {
+  readInsightDirectionProjection,
+  readU2PlanProjection,
+  recordU2PlanAdoptionDecision,
+  type U2PlanAdoptionReceipt,
+} from "./studio-u2-decision";
 import {
   generateDirectorPlans,
   generateDirectorPlansFromFacts,
@@ -140,6 +146,7 @@ export async function getDirectorPlan(planId: string) {
             to_jsonb(d)->>'delegation_id' as delegation_id, root_task_ref,
             research_snapshot_hash, research_source_refs,
             brief, topic, plan_a, plan_b, facts, finding, source_ids, selected, beats,
+            owner_user_id::text as owner_user_id,
             created_at::text as created_at
        from public.director_plans d where plan_id = :'id'`,
     { id: planId }
@@ -199,14 +206,90 @@ export function verifySelectionReadback(
   return { ok: true, snapshotHash };
 }
 
-/** 选定方案 A/B，生成节拍，更新持久化 */
+const RESEARCH_ROOT_REF_RE = /^studio-research:([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i;
+
+/** 从导演方案根任务引用解析出研究任务（仅接受 studio-research:<uuid> 精确绑定）。 */
+export function researchTaskIdOfRootRef(ref: unknown): string | null {
+  if (typeof ref !== "string") return null;
+  const matched = RESEARCH_ROOT_REF_RE.exec(ref.trim());
+  return matched ? matched[1].toLowerCase() : null;
+}
+
+function readCheckpointObject(value: unknown): Record<string, unknown> | null {
+  if (value === null || value === undefined) return {};
+  if (typeof value === "object" && !Array.isArray(value)) return value as Record<string, unknown>;
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? parsed as Record<string, unknown> : null;
+    } catch { return null; }
+  }
+  return null;
+}
+
+export type SelectDirectorRefusalReason =
+  | "u2_task_binding_missing"
+  | "u2_direction_required"
+  | "u2_adoption_rejected"
+  | "u2_adoption_superseded"
+  | "beats_generation_failed";
+
+export type SelectDirectorPlanOutcome =
+  | {
+      ok: true;
+      beats: Beat[];
+      expected: SelectionReadbackExpected;
+      u2: {
+        direction_receipt_id: string;
+        adoption_receipt: U2PlanAdoptionReceipt;
+      };
+    }
+  | {
+      ok: false;
+      reason: SelectDirectorRefusalReason;
+      adoption_receipt?: U2PlanAdoptionReceipt | null;
+      direction_receipt_id?: string | null;
+    };
+
+/**
+ * U2 导演方案采纳（02-02 / I09 / AST-009 / STD-C04）：
+ * 1) 当前认识方向（I09）必须有仍有效的 Accept 决定——不由 selected 反推；
+ * 2) 先把方案采纳决定作为独立回执持久化（research_tasks.checkpoint + U2 回执/事件）；
+ * 3) 之后才运行 H3 生成节拍；H3 失败时两决定仍可读回，不回滚、不吞决定；
+ * 4) 生成期间若发生重新选择（采纳回执已被替换），旧版本节拍不得覆盖 selected；
+ * 5) selected 只是当前指针，历史决定保留在会计历史中。
+ */
 export async function selectDirectorPlan(
   planId: string,
   which: "A" | "B",
-  auth?: unknown
-): Promise<{ beats: Beat[]; expected: SelectionReadbackExpected } | null> {
+  auth?: unknown,
+  actorUserId?: string
+): Promise<SelectDirectorPlanOutcome | null> {
   const row = await getDirectorPlan(planId);
   if (!row) return null;
+  const actor = canonicalActorId(
+    actorUserId ?? (typeof row.owner_user_id === "string" ? row.owner_user_id : null)
+  );
+  const taskId = researchTaskIdOfRootRef(row.root_task_ref);
+  if (!actor || !taskId) return { ok: false, reason: "u2_task_binding_missing" };
+
+  const taskRows = await queryRows(
+    `select t.checkpoint
+       from public.research_tasks t
+      where t.task_id = :'id' and t.owner_user_id = :'owner'
+        and ${ownedResearchTaskPredicate()}`,
+    { id: taskId, owner: actor }
+  );
+  if (taskRows.length !== 1) return { ok: false, reason: "u2_task_binding_missing" };
+  const checkpoint = readCheckpointObject(taskRows[0].checkpoint);
+  if (!checkpoint) return { ok: false, reason: "u2_task_binding_missing" };
+
+  const direction = readInsightDirectionProjection(checkpoint, taskId);
+  if (!direction.can_adopt_direction || !direction.decision) {
+    return { ok: false, reason: "u2_direction_required" };
+  }
+
   const plan = which === "A" ? readJsonColumn<DirectorPlan>(row.plan_a, {} as DirectorPlan) : readJsonColumn<DirectorPlan>(row.plan_b, {} as DirectorPlan);
   const facts = readJsonColumn<string[]>(row.facts, []);
   // 同一行、同一快照的 H1 限制随 H2 取舍一起传给 H3（缺限制按空列表如实传递，不猜补）。
@@ -214,21 +297,92 @@ export async function selectDirectorPlan(
   const limitations = Array.isArray(finding.limitations)
     ? finding.limitations.filter((item): item is string => typeof item === "string" && item.trim().length > 0).map((item) => item.trim())
     : [];
-  const beats = await generateBeats(plan, facts, auth, { limitations });
-  if (!beats) return null;
+
+  // U2 先持久化：方案采纳回执写入 checkpoint / 回执表 / 事件，之后才生成 H3。
+  const adoption = await recordU2PlanAdoptionDecision({
+    taskId,
+    actorUserId: actor,
+    plan: {
+      plan_id: planId,
+      project_id: typeof row.project_id === "string" ? row.project_id : null,
+      delegation_id: typeof row.delegation_id === "string" ? row.delegation_id : null,
+      root_task_ref: typeof row.root_task_ref === "string" ? row.root_task_ref : null,
+      research_snapshot_hash: typeof row.research_snapshot_hash === "string" ? row.research_snapshot_hash : null,
+      research_source_refs: row.research_source_refs ?? null,
+      facts,
+      finding,
+      planBody: plan,
+      selected: typeof row.selected === "string" ? row.selected : null,
+    },
+    option: which,
+    currentCheckpoint: checkpoint,
+  });
+  if (!adoption.ok) {
+    if (adoption.reason === "u2_direction_required") return { ok: false, reason: "u2_direction_required" };
+    if (adoption.reason === "task_not_accessible") return { ok: false, reason: "u2_task_binding_missing" };
+    return { ok: false, reason: "u2_adoption_rejected" };
+  }
+
+  let generatedBeats: Beat[] | null = null;
+  try {
+    const beats = await generateBeats(plan, facts, auth, { limitations });
+    generatedBeats = beats;
+  } catch {
+    generatedBeats = null;
+  }
+  if (!generatedBeats) {
+    // H3 失败不等于决定失败：采纳回执已持久化，读回仍可看到两项决定。
+    return {
+      ok: false,
+      reason: "beats_generation_failed",
+      adoption_receipt: adoption.receipt,
+      direction_receipt_id: direction.decision.receipt_id,
+    };
+  }
+
+  // 生成期间若被重新选择/快照变化，本次节拍不得覆盖当前指针。
+  const afterRows = await queryRows(
+    `select t.checkpoint
+       from public.research_tasks t
+      where t.task_id = :'id' and t.owner_user_id = :'owner'
+        and ${ownedResearchTaskPredicate()}`,
+    { id: taskId, owner: actor }
+  );
+  const afterCheckpoint = afterRows.length === 1 ? readCheckpointObject(afterRows[0].checkpoint) : null;
+  const current = afterCheckpoint
+    ? readU2PlanProjection(afterCheckpoint, taskId, { plan_id: planId, selected: which, beats: generatedBeats }).decision
+    : null;
+  if (!current || !current.current_valid || current.receipt_id !== adoption.receipt.receipt_id
+      || current.plan_id !== planId || current.option !== which) {
+    return {
+      ok: false,
+      reason: "u2_adoption_superseded",
+      adoption_receipt: adoption.receipt,
+      direction_receipt_id: direction.decision.receipt_id,
+    };
+  }
+
   await run(
     `update public.director_plans
      set selected = :'which', beats = :'beats'::jsonb, updated_at = now()
      where plan_id = :'id'`,
-    { which, beats: JSON.stringify(beats), id: planId }
+    { which, beats: JSON.stringify(generatedBeats), id: planId }
   );
   // 预期值来自选择前读取的同一行：研究快照、根任务、项目/委托绑定原样带回，供读回核对。
   const expected: SelectionReadbackExpected = {
-    planId, selected: which, beats,
+    planId, selected: which, beats: generatedBeats,
     researchSnapshotHash: typeof row.research_snapshot_hash === "string" ? row.research_snapshot_hash : null,
     rootTaskRef: row.root_task_ref, projectId: row.project_id, delegationId: row.delegation_id,
   };
-  return { beats, expected };
+  return {
+    ok: true,
+    beats: generatedBeats,
+    expected,
+    u2: {
+      direction_receipt_id: direction.decision.receipt_id,
+      adoption_receipt: adoption.receipt,
+    },
+  };
 }
 
 /** 生成作品四面板（API-X01）：需先选定方案并生成分镜。 */

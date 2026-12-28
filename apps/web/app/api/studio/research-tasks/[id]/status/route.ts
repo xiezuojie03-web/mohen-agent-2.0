@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getTaskReceipts, getTaskStatus } from "../../../../../../lib/studio-research";
 import { computeResearchNextAllowedActions, readResearchUserState } from "../../../../../../lib/research-task-view";
 import { readEvidenceAcceptProjection } from "../../../../../../lib/studio-evidence-accept";
+import { readInsightDirectionProjection } from "../../../../../../lib/studio-u2-decision";
 import { canAccess } from "../../../../../../lib/ownership";
 import { getSession } from "../../../../../../lib/session";
 
@@ -44,5 +45,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     next_allowed_actions: nextAllowedActions,
     user_state: readResearchUserState(checkpoint),
     u1_evidence_accept: readEvidenceAcceptProjection(checkpointObject, id),
+    // U2 认识方向（I09）独立决定回读；与导演方案采纳（director_plans.selected / u2_plan_adoption）分开。
+    u2_insight_direction: readInsightDirectionProjection(checkpointObject, id),
   });
 }
