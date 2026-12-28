@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   PERSONAL_CANDIDATE_DECISIONS,
   PERSONAL_INTEREST_SOURCE_DESCRIPTORS,
@@ -44,6 +44,15 @@ function newKey(): string {
   });
 }
 
+class P03RequestError extends Error {
+  status: number;
+  constructor(code: string, status: number) {
+    super(code);
+    this.name = "P03RequestError";
+    this.status = status;
+  }
+}
+
 async function p03Request<T = Record<string, unknown>>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, { cache: "no-store", credentials: "same-origin", ...init });
   const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
@@ -51,9 +60,19 @@ async function p03Request<T = Record<string, unknown>>(path: string, init?: Requ
     const code = typeof body.reason_code === "string"
       ? body.reason_code
       : typeof body.reason === "string" ? body.reason : `HTTP_${res.status}`;
-    throw new Error(code);
+    throw new P03RequestError(code, res.status);
   }
   return body as T;
+}
+
+/** 稳定序列化：用于判定「同一意图」（对象、payload、expected_version 完全相同才复用幂等键）。 */
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(record[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
 }
 
 function errorText(error: unknown): string {
@@ -1068,6 +1087,27 @@ export function LiveResumePanel({ data }: { data: LiveP03Data }) {
 }
 
 // ---------- 我的旅程 ----------
+interface PendingJourneyCommand {
+  key: string;
+  journeyId: string;
+  command: string;
+  payload: Record<string, unknown>;
+  expectedVersion: number;
+  fingerprint: string;
+}
+
+function reuseIntent(
+  store: Record<string, { key: string; fingerprint: string }>,
+  scope: string,
+  fingerprint: string,
+): { key: string; reused: boolean } {
+  const previous = store[scope];
+  if (previous && previous.fingerprint === fingerprint) return { key: previous.key, reused: true };
+  const key = newKey();
+  store[scope] = { key, fingerprint };
+  return { key, reused: false };
+}
+
 export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
   const [title, setTitle] = useState("");
   const [goal, setGoal] = useState("");
@@ -1076,13 +1116,18 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [nodeTitles, setNodeTitles] = useState<Record<string, string>>({});
   const [nodeStages, setNodeStages] = useState<Record<string, string>>({});
-  const [nodeCheckpoints, setNodeCheckpoints] = useState<Record<string, string>>({});
+  const [nodeCheckpointUse, setNodeCheckpointUse] = useState<Record<string, boolean>>({});
   const [branchNames, setBranchNames] = useState<Record<string, string>>({});
+  const [branchFroms, setBranchFroms] = useState<Record<string, string>>({});
   const [stageInputs, setStageInputs] = useState<Record<string, string>>({});
   const [stageNodes, setStageNodes] = useState<Record<string, string>>({});
   const [edgeFrom, setEdgeFrom] = useState<Record<string, string>>({});
   const [edgeTo, setEdgeTo] = useState<Record<string, string>>({});
   const [edgeTypes, setEdgeTypes] = useState<Record<string, string>>({});
+  const [pendingCommands, setPendingCommands] = useState<Record<string, PendingJourneyCommand>>({});
+  const pendingCommandRef = useRef<Record<string, PendingJourneyCommand>>({});
+  const pendingCreateRef = useRef<{ key: string; fingerprint: string } | null>(null);
+  const pendingMetaRef = useRef<Record<string, { key: string; fingerprint: string }>>({});
 
   const failed = data.failedKeys.includes("journeys");
 
@@ -1102,31 +1147,102 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
   function submitCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void run(async () => {
-      const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/journeys", {
-        method: "POST",
-        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
-        body: JSON.stringify({
-          title: title.trim(),
-          ...(goal.trim() ? { goal: goal.trim() } : {}),
-        }),
-      });
-      setTitle("");
-      setGoal("");
-      setNotice(result.replayed ? "已按幂等键回放同一旅程。" : `已创建旅程（版本 ${result.row_version ?? 1} · 草稿）。`);
-      data.onChanged();
+      const trimmedTitle = title.trim();
+      const trimmedGoal = goal.trim();
+      const fingerprint = canonicalJson({ title: trimmedTitle, goal: trimmedGoal });
+      const previous = pendingCreateRef.current;
+      const key = previous && previous.fingerprint === fingerprint ? previous.key : newKey();
+      pendingCreateRef.current = { key, fingerprint };
+      try {
+        const result = await p03Request<{ replayed?: boolean; row_version?: number }>("/api/personal/journeys", {
+          method: "POST",
+          headers: { "content-type": "application/json", "Idempotency-Key": key },
+          body: JSON.stringify({
+            title: trimmedTitle,
+            ...(trimmedGoal ? { goal: trimmedGoal } : {}),
+          }),
+        });
+        pendingCreateRef.current = null;
+        setTitle("");
+        setGoal("");
+        setNotice(result.replayed
+          ? "已按同一幂等键对账并回放同一旅程（未重复创建）。"
+          : `已创建旅程（版本 ${result.row_version ?? 1} · 草稿）。`);
+        data.onChanged();
+      } catch (err) {
+        if (err instanceof P03RequestError) {
+          pendingCreateRef.current = null;
+          throw err;
+        }
+        setTitle(trimmedTitle);
+        setGoal(trimmedGoal);
+        throw new Error(`RECEIPT_UNKNOWN：创建结果未知（${errorText(err)}）。已保留同一 Idempotency-Key；再次点击「创建旅程」会以同一键对账并重放，不会重复创建；改动标题或目标才视为新意图。`);
+      }
     });
   }
 
-  function command(journey: PersonalJourneyView, name: string, payload: Record<string, unknown>) {
-    void run(async () => {
-      await p03Request(`/api/personal/journeys/${journey.id}/commands`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
-        body: JSON.stringify({ command: name, payload, expected_version: journey.rowVersion }),
+  async function sendCommandIntent(scope: string, intent: PendingJourneyCommand) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const result = await p03Request<{ replayed?: boolean; row_version?: number; receipt_id?: string | null }>(
+        `/api/personal/journeys/${intent.journeyId}/commands`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json", "Idempotency-Key": intent.key },
+          body: JSON.stringify({ command: intent.command, payload: intent.payload, expected_version: intent.expectedVersion }),
+        },
+      );
+      delete pendingCommandRef.current[scope];
+      setPendingCommands((prev) => {
+        if (!(scope in prev)) return prev;
+        const next = { ...prev };
+        delete next[scope];
+        return next;
       });
-      setNotice(`已执行命令：${JOURNEY_COMMAND_LABEL[name] ?? name}。`);
+      const label = JOURNEY_COMMAND_LABEL[intent.command] ?? intent.command;
+      setNotice(result.replayed
+        ? `已按同一幂等键对账并回放：${label}（仅一次版本推进，当前版本 ${result.row_version ?? "—"}）。`
+        : `已执行命令：${label}。`);
       data.onChanged();
-    });
+    } catch (err) {
+      if (err instanceof P03RequestError) {
+        delete pendingCommandRef.current[scope];
+        setPendingCommands((prev) => {
+          if (!(scope in prev)) return prev;
+          const next = { ...prev };
+          delete next[scope];
+          return next;
+        });
+        setError(err.message);
+      } else {
+        setPendingCommands((prev) => ({ ...prev, [scope]: intent }));
+        setError(`RECEIPT_UNKNOWN：结果未知（${errorText(err)}）。已保留同一 Idempotency-Key、payload 与 expected_version；请点击「对账并重试同一操作」确认服务端是否已生效，不会重复修改。`);
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function command(journey: PersonalJourneyView, name: string, payload: Record<string, unknown>) {
+    const scope = `journey:${journey.id}`;
+    const fingerprint = canonicalJson({ journeyId: journey.id, command: name, payload, expectedVersion: journey.rowVersion });
+    const previous = pendingCommandRef.current[scope];
+    const key = previous && previous.fingerprint === fingerprint ? previous.key : newKey();
+    const intent: PendingJourneyCommand = {
+      key, journeyId: journey.id, command: name, payload, expectedVersion: journey.rowVersion, fingerprint,
+    };
+    pendingCommandRef.current[scope] = intent;
+    if (!previous || previous.fingerprint !== fingerprint) {
+      setPendingCommands((prev) => {
+        if (!(scope in prev)) return prev;
+        const next = { ...prev };
+        delete next[scope];
+        return next;
+      });
+    }
+    void sendCommandIntent(scope, intent);
   }
 
   function rename(journey: PersonalJourneyView) {
@@ -1139,25 +1255,49 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
       return;
     }
     void run(async () => {
-      await p03Request(`/api/personal/journeys/${journey.id}`, {
-        method: "PATCH",
-        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
-        body: JSON.stringify({ title: trimmed, expected_version: journey.rowVersion }),
-      });
-      setNotice("已更新旅程标题。");
-      data.onChanged();
+      const scope = `rename:${journey.id}`;
+      const fingerprint = canonicalJson({ title: trimmed, expectedVersion: journey.rowVersion });
+      const { key } = reuseIntent(pendingMetaRef.current, scope, fingerprint);
+      try {
+        await p03Request(`/api/personal/journeys/${journey.id}`, {
+          method: "PATCH",
+          headers: { "content-type": "application/json", "Idempotency-Key": key },
+          body: JSON.stringify({ title: trimmed, expected_version: journey.rowVersion }),
+        });
+        delete pendingMetaRef.current[scope];
+        setNotice("已更新旅程标题。");
+        data.onChanged();
+      } catch (err) {
+        if (err instanceof P03RequestError) {
+          delete pendingMetaRef.current[scope];
+          throw err;
+        }
+        throw new Error(`RECEIPT_UNKNOWN：重命名结果未知（${errorText(err)}）。已保留同一 Idempotency-Key；以相同标题重试会按同一键对账并重放。`);
+      }
     });
   }
 
   function removeJourney(journey: PersonalJourneyView) {
     void run(async () => {
-      await p03Request(`/api/personal/journeys/${journey.id}`, {
-        method: "DELETE",
-        headers: { "content-type": "application/json", "Idempotency-Key": newKey() },
-        body: JSON.stringify({ expected_version: journey.rowVersion }),
-      });
-      setNotice("已归档并移除该旅程（软删除，不删除任何源对象）。");
-      data.onChanged();
+      const scope = `delete:${journey.id}`;
+      const fingerprint = canonicalJson({ expectedVersion: journey.rowVersion });
+      const { key } = reuseIntent(pendingMetaRef.current, scope, fingerprint);
+      try {
+        await p03Request(`/api/personal/journeys/${journey.id}`, {
+          method: "DELETE",
+          headers: { "content-type": "application/json", "Idempotency-Key": key },
+          body: JSON.stringify({ expected_version: journey.rowVersion }),
+        });
+        delete pendingMetaRef.current[scope];
+        setNotice("已归档并移除该旅程（软删除，不删除任何源对象）。");
+        data.onChanged();
+      } catch (err) {
+        if (err instanceof P03RequestError) {
+          delete pendingMetaRef.current[scope];
+          throw err;
+        }
+        throw new Error(`RECEIPT_UNKNOWN：删除结果未知（${errorText(err)}）。已保留同一 Idempotency-Key；再次点击删除会按同一键对账并重放。`);
+      }
     });
   }
 
@@ -1251,6 +1391,7 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
         data.journeys.map((journey) => {
           const state = journey.journeyState;
           const statusLabel = JOURNEY_STATUS_LABEL[journey.journeyStatus] ?? journey.journeyStatus;
+          const pendingIntent = pendingCommands[`journey:${journey.id}`];
           return (
             <section key={journey.id} className="personal__panel-card" aria-labelledby={`journey-${journey.id}`}>
               <div className="personal__panel-head">
@@ -1264,9 +1405,11 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                   </p>
                 </div>
                 <span className="personal__recent-meta">
-                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => rename(journey)}>
-                    重命名
-                  </button>
+                  {journey.journeyStatus !== "ARCHIVED" && (
+                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => rename(journey)}>
+                      重命名
+                    </button>
+                  )}
                   {journey.journeyStatus !== "ARCHIVED" && (
                     <>
                       <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "PAUSE", {})}>
@@ -1274,6 +1417,9 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                       </button>
                       <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "ARCHIVE", {})}>
                         归档
+                      </button>
+                      <button type="button" className="personal__link-btn" disabled={busy} onClick={() => removeJourney(journey)}>
+                        删除
                       </button>
                     </>
                   )}
@@ -1283,13 +1429,13 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                     </button>
                   )}
                   {journey.journeyStatus === "ARCHIVED" && (
-                    <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "REOPEN", {})}>
-                      重开
-                    </button>
+                    <>
+                      <span className="personal__empty-detail">已归档：禁止非状态编辑，保留历史；需先重开再修改或删除</span>
+                      <button type="button" className="personal__link-btn" disabled={busy} onClick={() => command(journey, "REOPEN", {})}>
+                        重开
+                      </button>
+                    </>
                   )}
-                  <button type="button" className="personal__link-btn" disabled={busy} onClick={() => removeJourney(journey)}>
-                    删除
-                  </button>
                 </span>
               </div>
 
@@ -1298,6 +1444,26 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                 关系边 {state.edges.length} · 分支 {state.branches.length} · 阶段 {state.stages.length} ·
                 未解决的问题 {state.unresolved_questions.length}
               </p>
+
+              {pendingIntent && (
+                <p className="personal__empty-note" role="status">
+                  <span className="personal__status">回执未确认</span>
+                  {`上次操作「${JOURNEY_COMMAND_LABEL[pendingIntent.command] ?? pendingIntent.command}」结果未知；已保留同一幂等键、原始 payload 与 expected_version（${pendingIntent.expectedVersion}），不会换新键重复提交。`}
+                  {" "}
+                  <button
+                    type="button"
+                    className="personal__link-btn"
+                    disabled={busy}
+                    onClick={() => {
+                      const scope = `journey:${journey.id}`;
+                      const intent = pendingIntent;
+                      void sendCommandIntent(scope, intent);
+                    }}
+                  >
+                    对账并重试同一操作（同一幂等键）
+                  </button>
+                </p>
+              )}
 
               {state.confirmed_nodes.length > 0 && (
                 <ul className="personal__save-list">
@@ -1431,7 +1597,7 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                         <span className="personal__save-revision">
                           {typeof branch.from_node_id === "string" && branch.from_node_id
                             ? `起点节点 ${nodeTitle(journey, branch.from_node_id)} · 保留原线，不覆盖`
-                            : "分支起点：主线（不覆盖原线）"}
+                            : "起点未记录（历史分支数据，不推断起点）"}
                         </span>
                         <span className="personal__recent-meta">
                           {!active && (
@@ -1452,14 +1618,19 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
               )}
 
               {state.unresolved_questions.length > 0 && (
-                <ul className="personal__empty-list">
-                  {state.unresolved_questions.map((question, index) => (
-                    <li key={`${journey.id}-q-${index}`}>
-                      <strong>未解决</strong>
-                      {question}
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <ul className="personal__empty-list">
+                    {state.unresolved_questions.map((question, index) => (
+                      <li key={`${journey.id}-q-${index}`}>
+                        <strong>未解决</strong>
+                        {question}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="personal__empty-detail">
+                    未解决问题的编辑/解决命令是 API §17.1 的设计目标，未获独立命令级准入：当前仅展示，不提供新增、修改或解决操作，也不把未解决推断为已解决。
+                  </p>
+                </>
               )}
 
               {journey.journeyStatus !== "ARCHIVED" && (
@@ -1485,14 +1656,15 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                     />
                   </label>
                   <label className="personal__field">
-                    <span>节点 Checkpoint 引用（可选，JSON 对象）</span>
+                    <span>节点 Checkpoint 引用（可选，仅本旅程精确版本）</span>
                     <input
-                      type="text"
-                      value={nodeCheckpoints[journey.id] ?? ""}
-                      maxLength={1024}
-                      placeholder='例如：{"note":"人工确认节点"}——只保存引用，不复制源内容'
-                      onChange={(event) => setNodeCheckpoints((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                      type="checkbox"
+                      checked={Boolean(nodeCheckpointUse[journey.id])}
+                      onChange={(event) => setNodeCheckpointUse((prev) => ({ ...prev, [journey.id]: event.target.checked }))}
                     />
+                    <span className="personal__empty-detail">
+                      {`记录本旅程当前版本（版本 ${journey.rowVersion}）的精确 Checkpoint 引用 {journey_id, journey_revision}；只保存引用，不复制源内容。不接受任意 JSON、EXP/Studio 未就绪来源或合成引用。`}
+                    </span>
                   </label>
                   <button
                     type="button"
@@ -1505,30 +1677,18 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                         return;
                       }
                       const stage = (nodeStages[journey.id] ?? "").trim();
-                      const rawCheckpoint = (nodeCheckpoints[journey.id] ?? "").trim();
-                      let checkpoint: Record<string, unknown> | null = null;
-                      if (rawCheckpoint) {
-                        try {
-                          const parsed: unknown = JSON.parse(rawCheckpoint);
-                          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-                            setError("CHECKPOINT_INVALID");
-                            return;
-                          }
-                          checkpoint = parsed as Record<string, unknown>;
-                        } catch {
-                          setError("CHECKPOINT_INVALID");
-                          return;
-                        }
-                      }
+                      const useCheckpoint = Boolean(nodeCheckpointUse[journey.id]);
                       const payload: Record<string, unknown> = {
                         title: value,
                         ...(stage ? { stage } : {}),
-                        ...(checkpoint ? { checkpoint_ref: checkpoint } : {}),
+                        ...(useCheckpoint
+                          ? { checkpoint_ref: { journey_id: journey.id, journey_revision: journey.rowVersion } }
+                          : {}),
                       };
                       command(journey, "ADD_NODE", payload);
                       setNodeTitles((prev) => ({ ...prev, [journey.id]: "" }));
                       setNodeStages((prev) => ({ ...prev, [journey.id]: "" }));
-                      setNodeCheckpoints((prev) => ({ ...prev, [journey.id]: "" }));
+                      setNodeCheckpointUse((prev) => ({ ...prev, [journey.id]: false }));
                     }}
                   >
                     添加节点
@@ -1543,18 +1703,34 @@ export function LiveJourneyPanel({ data }: { data: LiveP03Data }) {
                       onChange={(event) => setBranchNames((prev) => ({ ...prev, [journey.id]: event.target.value }))}
                     />
                   </label>
+                  <label className="personal__field">
+                    <span>分支起点（必须是已确认节点）</span>
+                    <select
+                      value={branchFroms[journey.id] ?? ""}
+                      onChange={(event) => setBranchFroms((prev) => ({ ...prev, [journey.id]: event.target.value }))}
+                    >
+                      <option value="">选择分支起点节点</option>
+                      {state.confirmed_nodes.map((node) => (
+                        <option key={`branch-from-${journey.id}-${node.node_id}`} value={node.node_id}>
+                          {node.title}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                   <button
                     type="button"
                     className="personal__primary-btn"
-                    disabled={busy}
+                    disabled={busy || state.confirmed_nodes.length === 0}
                     onClick={() => {
                       const value = (branchNames[journey.id] ?? "").trim();
-                      if (!value) {
+                      const fromNode = branchFroms[journey.id] ?? "";
+                      if (!value || !fromNode) {
                         setError("TYPED_REF_INVALID");
                         return;
                       }
-                      command(journey, "CREATE_BRANCH", { name: value });
+                      command(journey, "CREATE_BRANCH", { name: value, from_node_id: fromNode });
                       setBranchNames((prev) => ({ ...prev, [journey.id]: "" }));
+                      setBranchFroms((prev) => ({ ...prev, [journey.id]: "" }));
                     }}
                   >
                     创建分支

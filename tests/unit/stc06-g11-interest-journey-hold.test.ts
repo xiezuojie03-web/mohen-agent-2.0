@@ -87,7 +87,7 @@ describe("STC-06 Batch-11 WP-G6-05 旅程（P-03 本地交付 + 残余 HOLD）",
     const code = src("apps/web/app/personal/components/LiveRegionPanels.tsx");
     expect(code).toContain("设置阶段");
     expect(code).toContain("新增关系边");
-    expect(code).toContain("节点 Checkpoint 引用（可选，JSON 对象）");
+    expect(code).toContain("节点 Checkpoint 引用（可选，仅本旅程精确版本）");
     expect(code).toContain("Checkpoint 引用");
     expect(code).toContain("阶段与 Checkpoint 引用（只保存引用，不复制源业务状态）");
     expect(code).toContain("保留原线，不覆盖");

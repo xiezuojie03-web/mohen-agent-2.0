@@ -941,6 +941,8 @@ export interface PersonalExperienceRepository {
   commandJourney(sessionToken: string, journeyId: string, input: {
     command: string; payload: Record<string, unknown>;
     expectedVersion: number; idempotencyKey?: string | null;
+    verifyExternalCheckpoint?: (checkpoint: unknown) =>
+      Promise<{ ok: boolean; reasonCode?: string; markInvalid?: boolean }>;
   }): Promise<{ item: PersonalJourney; rowVersion: number; receiptId?: string | null; replayed: boolean }>;
   listDomainEvents(sessionToken: string, aggregateType?: string | null, aggregateId?: string | null):
     Promise<PersonalDomainEvent[]>;

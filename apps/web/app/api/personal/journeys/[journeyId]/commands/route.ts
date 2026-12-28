@@ -1,6 +1,7 @@
 import { createPersonalExperienceRepository, getNodePgPool } from "@mohen/data-access";
 import { getSession } from "../../../../../../lib/session";
 import { UUID_RE, personalTokenOf } from "../../../../../../lib/personal-api";
+import { createWatchResumeVerifier } from "../../../../../../lib/watch-resume-source";
 import {
   experienceFail, experienceFailureOf, experienceJson,
   parseIdempotencyKey, parseJourneyCommand, readExperienceBody, rejectOwnerOverride,
@@ -28,11 +29,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ journey
   if (!parsed.ok) return experienceFail(parsed.reason);
   try {
     const repository = createPersonalExperienceRepository(getNodePgPool());
+    // P-03-FR2.a：节点 Checkpoint 只接受已验证来源（JOURNEY 由仓储在事务内重查；WATCH 经正式 Checkpoint 服务重核）。
+    const watchVerifier = createWatchResumeVerifier({ token });
     const result = await repository.commandJourney(token, journeyId, {
       command: parsed.value.command,
       payload: parsed.value.payload,
       expectedVersion: parsed.value.expectedVersion,
       idempotencyKey: idempotency.value,
+      verifyExternalCheckpoint: (checkpoint: unknown) => watchVerifier({ surface: "WATCH", checkpoint }),
     });
     return experienceJson({
       ok: true,

@@ -1348,12 +1348,22 @@ export function createPersonalExperienceRepository(pool) {
         if (!item) throw new Error('RESOURCE_NOT_FOUND');
         return { item, rowVersion: item.rowVersion, receiptId: replay.receiptId, replayed: true };
       }
+      // P-03-FR2.b：已归档旅程保持历史，禁止经 PATCH 做非状态编辑；恢复只能经 REOPEN 命令。
+      const { rows: statusRows } = await client.query(
+        'select journey_status from personal.journeys where journey_id = $1::uuid ' +
+        'and deleted_at is null and principal_id = identity.current_app_principal_id() for update',
+        [journeyId],
+      );
+      if (statusRows.length && statusRows[0].journey_status === 'ARCHIVED') {
+        throw new Error('JOURNEY_INVALID_TRANSITION');
+      }
       const { rows } = await client.query(
         `update personal.journeys set title = coalesce($2, title), ` +
         'goal = case when $3::boolean then $4 else goal end, ' +
         'description = case when $5::boolean then $6 else description end, ' +
         'row_version = row_version + 1, updated_at = now() ' +
         'where journey_id = $1::uuid and deleted_at is null and row_version = $7::bigint ' +
+        `and journey_status <> 'ARCHIVED' ` +
         `and principal_id = identity.current_app_principal_id() returning ${JOURNEY_COLUMNS}`,
         [journeyId, meta.title ?? null, meta.goal.provided, meta.goal.value ?? null,
           meta.description.provided, meta.description.value ?? null, input.expectedVersion],
@@ -1387,6 +1397,15 @@ export function createPersonalExperienceRepository(pool) {
         const item = shapeJourney(rows[0]);
         if (!item) throw new Error('RESOURCE_NOT_FOUND');
         return { item, rowVersion: item.rowVersion, receiptId: replay.receiptId, replayed: true };
+      }
+      // PER-016：已归档旅程保持历史，不能直接软删除；需先按合同 REOPEN 恢复后再删除。
+      const { rows: statusRows } = await client.query(
+        'select journey_status from personal.journeys where journey_id = $1::uuid ' +
+        'and deleted_at is null and principal_id = identity.current_app_principal_id() for update',
+        [journeyId],
+      );
+      if (statusRows.length && statusRows[0].journey_status === 'ARCHIVED') {
+        throw new Error('JOURNEY_INVALID_TRANSITION');
       }
       const { rows } = await client.query(
         `update personal.journeys set deleted_at = now(), journey_status = 'ARCHIVED', ` +
@@ -1584,8 +1603,10 @@ export function createPersonalExperienceRepository(pool) {
       case 'CREATE_BRANCH': {
         const name = boundedText(payload.name, 1, 80);
         if (!name) throw new Error('TYPED_REF_INVALID');
-        let fromNodeId = null;
-        if (payload.from_node_id !== undefined) fromNodeId = confirmNodeId(payload.from_node_id, 'node');
+        // P-03-FR2.c：分支必须从本人当前旅程的已确认节点（主线头/分支头）发起；
+        // 缺锚点或错来源一律拒绝零写入，不再生成 from_node_id=null 的分支。
+        if (payload.from_node_id === undefined) throw new Error('TYPED_REF_INVALID');
+        const fromNodeId = confirmNodeId(payload.from_node_id, 'node');
         const branch = { branch_id: randomUUID(), name, from_node_id: fromNodeId, status: 'ACTIVE' };
         state.branches.push(branch);
         if (!state.current_branch_id) state.current_branch_id = branch.branch_id;
@@ -1654,6 +1675,42 @@ export function createPersonalExperienceRepository(pool) {
     }
   }
 
+  // P-03-FR2.a：旅程节点 Checkpoint 只引用已启用来源（JOURNEY / WATCH）的精确 Checkpoint；
+  // 拒绝任意 JSON envelope、合成引用与未就绪来源（EXP/STUDIO）。校验失败在 UPDATE 之前抛出，
+  // 整条命令零写入；来源端始终拥有其 Checkpoint，本表只保存引用、不复制源业务状态。
+  async function verifyNodeCheckpoint(client, principalId, checkpoint, verifyExternalCheckpoint) {
+    if (!isPlainObject(checkpoint) || jsonSize(checkpoint) > 2048) throw new Error('CHECKPOINT_INVALID');
+    const keys = Object.keys(checkpoint);
+    const isJourneyShape = keys.every((key) => key === 'journey_id' || key === 'journey_revision');
+    if (isJourneyShape) {
+      const parsed = isValidJourneyCheckpoint('JOURNEY', checkpoint, null);
+      if (!parsed) throw new Error('CHECKPOINT_INVALID');
+      const { rows } = await client.query(
+        'select row_version::text as row_version from personal.journeys ' +
+        'where journey_id = $1::uuid and principal_id = $2::uuid and deleted_at is null limit 1',
+        [parsed.journeyId, principalId],
+      );
+      if (!rows.length) throw new Error('CHECKPOINT_INVALID');
+      if (Number(rows[0].row_version) !== parsed.journeyRevision) throw new Error('SOURCE_REVISION_INVALID');
+      return { journey_id: parsed.journeyId, journey_revision: parsed.journeyRevision };
+    }
+    const watchShape = resolveWatchResumeCheckpoint(checkpoint, null);
+    if (watchShape.ok) {
+      if (typeof verifyExternalCheckpoint !== 'function') throw new Error('SOURCE_NOT_READY');
+      const verdict = await verifyExternalCheckpoint(checkpoint);
+      if (!verdict || verdict.ok !== true) {
+        throw new Error(verdict && verdict.reasonCode ? verdict.reasonCode : 'CHECKPOINT_INVALID');
+      }
+      return {
+        work_id: watchShape.checkpoint.workId,
+        revision_id: watchShape.checkpoint.revisionId,
+        device_scope: watchShape.checkpoint.deviceScope,
+        watch_session_version: watchShape.checkpoint.watchSessionVersion,
+      };
+    }
+    throw new Error('CHECKPOINT_INVALID');
+  }
+
   async function commandJourney(sessionToken, journeyId, input) {
     if (!UUID_RE.test(String(journeyId))) throw new Error('RESOURCE_NOT_FOUND');
     if (!PERSONAL_JOURNEY_COMMANDS.includes(input.command)) throw new Error('TYPED_REF_INVALID');
@@ -1679,7 +1736,21 @@ export function createPersonalExperienceRepository(pool) {
       const current = shapeJourney(currentRows[0]);
       if (!current) throw new Error('RESOURCE_NOT_FOUND');
       if (current.rowVersion !== input.expectedVersion) throw new Error('VERSION_CONFLICT');
-      const applied = applyJourneyCommand(current, input.command, input.payload);
+      const verifiedPayload = { ...input.payload };
+      if (input.command === 'ADD_NODE' && verifiedPayload.checkpoint_ref !== undefined) {
+        verifiedPayload.checkpoint_ref = await verifyNodeCheckpoint(
+          client, principalId, verifiedPayload.checkpoint_ref, input.verifyExternalCheckpoint,
+        );
+      }
+      if (input.command === 'ACCEPT_CANDIDATE') {
+        const candidate = (current.journeyState.candidate_nodes ?? []).find(
+          (node) => node && node.node_id === String(verifiedPayload.candidate_node_id ?? ''),
+        );
+        if (candidate && candidate.checkpoint_ref !== undefined && candidate.checkpoint_ref !== null) {
+          await verifyNodeCheckpoint(client, principalId, candidate.checkpoint_ref, input.verifyExternalCheckpoint);
+        }
+      }
+      const applied = applyJourneyCommand(current, input.command, verifiedPayload);
       const { rows } = await client.query(
         'update personal.journeys set journey_status = $2, journey_state = $3::jsonb, ' +
         'row_version = row_version + 1, updated_at = now() ' +
