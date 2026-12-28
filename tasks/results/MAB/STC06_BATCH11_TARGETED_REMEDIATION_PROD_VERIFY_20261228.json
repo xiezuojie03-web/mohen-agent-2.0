@@ -1,0 +1,178 @@
+{
+  "schema": "mohen.stc06.batch11-targeted-remediation-prod-verify.v1",
+  "at": "2026-12-28T16:15:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-11",
+  "card": "11｜兴趣证据与旅程（WP-G6-03 / WP-G6-05 主责 10 项，本轮定点整改）",
+  "requirement": "STC-06 第二轮定点整改 Batch-11 定点项：P-03-FR2.a ADD_NODE/候选节点 Checkpoint 必须为已启用来源（JOURNEY 精确版本 / WATCH 经正式 Checkpoint 服务）的精确 Checkpoint，非法来源拒绝零写入；P-03-FR2.b 已归档 Journey 禁止非状态编辑（PATCH/DELETE 拒绝），保持历史、仅经显式 REOPEN 恢复；P-03-FR2.c CREATE_BRANCH 必须携带本人当前旅程已确认节点作 from 锚点，缺锚点/错来源拒绝，保存可回读；WP-G6-05-S6-SUP-01 Journey 客户端同意图复用同一 Idempotency-Key，未知回执保留原键/对象/payload/expected_version 供对账重放，仅显式改变意图才换新键；WP-G6-05-S6-SUP-02 8 个 JOURNEY 事件聚合与当前 Journey 只读比对（3 个孤立聚合/51 事件/48 回执原因 UNKNOWN，保留不补造不删除）；WP-G6-05-S6-SUP-03 独立问题命令按 API §17.1 未获命令级准入仅登记不实现；KNO-008 保持 HOLD 不写码。",
+  "verbatim_anchors": {
+    "card_scope": "STC-04。10 提供主体，02 约束持久化。先核已有 P-03 合同，只复用一套行为服务。本源生成旅程检查点，17消费各源检查点并组织跨面恢复。",
+    "card_close": "核候选兴趣的确认与拒绝、参与记录边界、分支、暂停、归档与重放。以本人正向写入、刷新、冲突及异主拒绝证明，新增数据范围交12。不得以停留或观看自动确认兴趣。",
+    "card_quick_ref": "动工边界　PER-012 先验基础旅程及既有 ADD_NODE 携带问题的路径。独立问题命令是 §17.1 的设计目标，逐命令核准入，未获准不改 API 或数据约束。原保留、继承或补证范围 KNO-008。／真实入口　LiveJourneyPanel → POST /api/personal/journeys/{journeyId}/commands → parseJourneyCommand → commandJourney。按 API §17.1 对齐请求白名单、版本保护与事件。JourneyPanel 是 Demo。归档后禁编辑；明确重开后再取当前版本。未知回执不改键。",
+    "a18_p03_fr2_a": "P-03-FR2.a（原E2）：Journey ADD_NODE接受普通JSON未严格检查Checkpoint来源；验法：准确支持的来源对象、权限/版本、非法来源拒绝零写入。",
+    "a18_p03_fr2_b": "P-03-FR2.b（原E2）：已归档Journey仍可非状态编辑；验法：ARCHIVED禁止非许可编辑，保持历史，可恢复仅按合同。",
+    "a18_p03_fr2_c": "P-03-FR2.c（原E2）：CREATE_BRANCH仅名称，缺确切from锚点，样本from=null；验法：以合法精确Checkpoint发起分支，错来源/缺锚点拒绝、保存可回读。",
+    "a18_sup_01": "WP-G6-05-S6-SUP-01（原E2）：Journey客户端每次尝试生成新幂等键，未知回执重复创建或错误CAS冲突，服务端同键正证不覆盖；验法：在 LiveJourneyPanel 模拟服务端成功后丢响应。保持同一 Idempotency-Key、对象、payload 与 expected_version 对账并重放，仅一项变更和一次版本推进。明确改变意图才生成新键。",
+    "a18_sup_02": "WP-G6-05-S6-SUP-02（原E4）：8个JOURNEY事件aggregate仅5个当前Journey，三个事件及receipt ID孤立；78事件/74回执不能关联对账，原因UNKNOWN；验法：按当前本人范围只读比对 aggregate、Journey、事件、回执的对象 ID 和版本，区分归档、软删、缺关联。逐条保留原因未知项，不按历史总数补造或删除，不用数量相等代替关联。",
+    "a18_sup_03": "WP-G6-05-S6-SUP-03（原E2）：Journey unresolved_question只有字段及ADD_NODE payload无添加/编辑/解决交互和resolve命令；验法：独立命令获准后按 API §17.1 用两个同名问题验证定点修改和解决。重开核剩余项、旧版本冲突及重复请求。LiveJourneyPanel 为真实入口，JourneyPanel 仅 Demo。",
+    "api_17_1": "个人旅程未解决问题（Batch-11 / WP-G6-05）：定义 ADD_QUESTION(text) / EDIT_QUESTION(index, original_text, text) / RESOLVE_QUESTION(index, original_text) 与事件 JOURNEY_QUESTION_ADDED/EDITED/RESOLVED；原准入若仅覆盖基础增改，不据此扩大命令或数据库权限。只有实际有效工程授权明确涵盖相应操作才实施；否则记录缺少的命令级范围，保留未验。",
+    "prep_batch11_row": "|11|04-03、04-02 / V06|[11](Batch-11.md) WP-G6-03；原兴趣/旅程服务|",
+    "prep_04_02": "04-02｜个人Resume来源范围与真实条目证据：当前准备状态 VERIFICATION_REQUIRED（不预判未实现）；WATCH/JOURNEY已有来源；对两受阻来源（EXP/STUDIO）记录独立解除信号，不拼元数据。",
+    "prep_04_03_scope": "STC-04：在本人既有合法明确来源范围核实候选供给/真实依据及确认回执的E余项（已验不重做）；Agent生成和实际Grant消费H，未获策略不注册/激活，不能用隐式观看开始。",
+    "prep_h7": "H7 PersonalDataGrant及Agent兴趣：Owner签认受托方及用途注册、EXACT_RESOURCE/类别选择、动作/正文范围、默认期限（建议30天非已决）、撤权和政策版本；真实用户再逐明确Grant同意。合法本人直接输入、已有旅程/候选确认等不受受托H遮蔽。",
+    "308_admission_batch11": [
+      "KNO-008：B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY; HOLD_B_IMPLEMENTATION_PENDING_DEPENDENCY_VERIFICATION; KEEP_G229_G_HOLD; KEEP_E2E_NOT_VERIFIED（不写码）",
+      "PER-004：ADMIT_B_STC04_LOCAL_IMPLEMENTATION_ONLY",
+      "PER-005：ADMIT_B_DEPENDENT_ON_PER004_STC04",
+      "PER-006：ADMIT_B_DEPENDENT_ON_PER004_STC04",
+      "PER-007：ADMIT_B_DEPENDENT_ON_PER004_PER006_STC04",
+      "PER-012：ADMIT_B_DEPENDENT_ON_PER004_STC04",
+      "PER-013：ADMIT_B_DEPENDENT_ON_PER012_AND_VERIFIED_SOURCE_CHECKPOINTS_STC04",
+      "PER-014：ADMIT_B_DEPENDENT_ON_PER012_STC04",
+      "PER-015：ADMIT_B_DEPENDENT_ON_PER012_STC04",
+      "PER-016：ADMIT_B_DEPENDENT_ON_PER012_STC04"
+    ],
+    "source": "tasks/results/MAB/STC-06/Batch-11.md（本卡口径、WP-G6-03/05 验收、A18 定点依据 P-03-FR2.a/b/c、WP-G6-05-S6-SUP-01/02/03）；specs/API_TOOL_CONTRACT.md §17.1；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 11 行、§2 04-02/04-03、§4 H7；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-11 10 项准入字段"
+  },
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "start_commit": "c05a32fd818d795f82083b1fe48fe66221ba9d1f",
+  "commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+  "commit_subject": "feat(stc06-batch11): journey checkpoint source verification (P-03-FR2.a), archived journey edit/delete lock (P-03-FR2.b), branch fork anchor required (P-03-FR2.c), same-intent idempotency key reuse with receipt reconciliation (WP-G6-05-S6-SUP-01)",
+  "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+  "deployment_ready_state": "READY",
+  "deployment_target": "production",
+  "deployment_url": "mohen-agent-2-0-rfzwpgu7n-napoles1.vercel.app",
+  "deployment_alias": ["mohen-agent-2-0.vercel.app", "mohen-agent-2-0-napoles1.vercel.app"],
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404，无法做部署源包/部署树逐文件校验；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha=bdc12bb62add508b145a1bbf7fa21c737c265937 与 main HEAD 一致；生产别名客户端包已切换为新 chunk app/personal/page-8fd43f232c176ef6.js 且包含本卡新增文案（见 production_verification.bundle）。",
+  "network_path": "本轮工作区 shell 沙箱代理对 api.vercel.com 与 *.vercel.app 的 CONNECT 隧道持续返回 504（多次重试与沙箱外均失败），但 vercel.com（含 vercel.com/api 镜像）与 github.com 可通；部署改用 https://vercel.com/api/v13/deployments 同参数 forceNew=1 触发并轮询至 READY（.mohen/deploy/status_b11.json）。生产 HTTP 验证经 IDE 内置浏览器（已登录 QA 会话 bf9ccb，CDP Runtime.evaluate 同源 fetch）；匿名访问经 WebFetch 与浏览器 credentials:'omit'；生产 DB 只读对账经 .secrets/supabase-db-url.txt 的只读 SELECT（.mohen/_b11_recon.mjs）。",
+  "accounts": {
+    "qa": { "email": "stc06.qa@mohen.test", "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d", "principal_id": "da1aa0a4-6b2a-4022-94ea-7e0b79e943ff", "roles": ["member", "creator", "operator", "reviewer"], "used_for": "全部正向与负向验证（本人作用域，含 2 条测试旅程夹具，已经接口软删除）" },
+    "peer": { "email": "stc06.peer@mohen.test", "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a", "used_for": "本轮未切换登录；异主拒绝由既有 Batch-11 2026-12-24 生产回执（peer_patch/peer_delete/peer_candidate 304 等 404）与既有单测继承" }
+  },
+  "inherited_evidence": [
+    "tasks/results/MAB/STC06_BATCH11_INTEREST_JOURNEY_PROD_VERIFY_20261224.json（提交 9e3def0b / dpl_FShrwV5LzW73fXo2c3wnN7npZPqc：生产 HTTP+浏览器 39/39 verdict true，兴趣主题/关系/候选确认与拒绝/旅程生命周期正向与异主拒绝）",
+    "tasks/results/MAB/STC06_BATCH11_P03_PROD_VERIFY_20261227.json（提交 56c5ee31 / dpl_9Nkuw6XXqgo5MeVKN5w9SiYoW7eL：全程只读 8/8 PASS，匿名 401、QA GET interests/journeys 200、候选 2/主题 0、部署包含候选依据回读与门关闭文案）",
+    "tasks/results/MAB/STC06_PERSONAL_EXPERIENCE_P03_ISOLATED_VERIFY_20261222.json（隔离库 P-03 兴趣/旅程/继续体验验证）",
+    "A16 独立终核差额清单（progress L2908/L2917/L2920）：P-03-FR2.a/b/c、WP-G6-05-S6-SUP-01/02/03、PER-007 候选决定浏览器回执未验"
+  ],
+  "scope_of_this_run": {
+    "p03_fr2_a_checkpoint_source": "packages/data-access/src/personal-experience-repository.mjs 新增 verifyNodeCheckpoint(client, principalId, checkpoint, verifyExternalCheckpoint)：非对象或 JSON >2048 字节 → CHECKPOINT_INVALID；键 ⊆ {journey_id, journey_revision} 走 isValidJourneyCheckpoint('JOURNEY', checkpoint, null)，查本人 personal.journeys 当前 row_version（无行 → CHECKPOINT_INVALID，版本不等 → SOURCE_REVISION_INVALID），返回归一化 {journey_id, journey_revision}；WATCH 形状经 resolveWatchResumeCheckpoint(checkpoint, null) 后要求注入 verifyExternalCheckpoint（缺失 → SOURCE_NOT_READY，拒绝按 verdict.reasonCode / CHECKPOINT_INVALID），返回归一化 {work_id, revision_id, device_scope, watch_session_version}；其余（任意 JSON envelope、合成引用）→ CHECKPOINT_INVALID。commandJourney 在 VERSION_CONFLICT 之后、applyJourneyCommand 之前对 ADD_NODE 的 checkpoint_ref 与 ACCEPT_CANDIDATE 候选节点携带的 checkpoint_ref 调用校验；校验失败在 UPDATE 之前抛出，整条命令零写入；幂等 digest 仍按原 payload 计算。",
+    "p03_fr2_a_route_injection": "apps/web/app/api/personal/journeys/[journeyId]/commands/route.ts 在 POST 中构造 createWatchResumeVerifier({ token }) 并向 repository.commandJourney 传入 verifyExternalCheckpoint: (checkpoint) => watchVerifier({ surface: 'WATCH', checkpoint })（WATCH 来源只给已启用来源的正式 Checkpoint 服务重核，不复制源业务状态；EXP/STUDIO 维持 SOURCE_NOT_READY）；packages/data-access/src/index.d.mts 的 commandJourney 输入类型补可选 verifyExternalCheckpoint 声明。",
+    "p03_fr2_b_archived_lock": "updateJourney 与 deleteJourney 在幂等回放检查之后、UPDATE 之前以 for update 查本人未软删行的 journey_status，ARCHIVED → 抛 JOURNEY_INVALID_TRANSITION（409）；updateJourney 的 UPDATE WHERE 追加 journey_status <> 'ARCHIVED'。恢复只能经显式 REOPEN 命令（既有状态机）。LiveJourneyPanel 对 ARCHIVED 卡片隐藏 重命名/暂停/归档/删除 按钮，改为显示“已归档：禁止非状态编辑，保留历史；需先重开再修改或删除”与 重开 按钮。",
+    "p03_fr2_c_branch_anchor": "applyJourneyCommand CREATE_BRANCH：payload.from_node_id 缺失 → TYPED_REF_INVALID；已存在时由 confirmNodeId(payload.from_node_id, 'node') 校验必须为本人当前旅程已确认节点，否则 TYPED_REF_INVALID 零写入；不再生成 from_node_id=null 的分支。LiveJourneyPanel 新增“分支起点（必须是已确认节点）”下拉（选项来自当前旅程 confirmed_nodes，无确认节点时禁用创建分支按钮），提交 { name, from_node_id }；历史分支无 from_node_id 显示“起点未记录（历史分支数据，不推断起点）”。",
+    "sup_01_idempotency_key_reuse": "apps/web/app/personal/components/LiveRegionPanels.tsx LiveJourneyPanel：新增 P03RequestError（区分已送达的确定性 4xx/5xx 与网络/未知错误）、canonicalJson 稳定键序指纹、PendingJourneyCommand 与 reuseIntent；创建旅程按 {title, goal} 指纹复用同一 Idempotency-Key，重放时提示“已按同一幂等键对账并回放同一旅程（未重复创建）。”；命令按 {journeyId, command, payload, expectedVersion} 指纹复用同一键，未知回执（非 P03RequestError）保留 pending（state+ref），卡片显示“回执未确认｜上次操作「…」结果未知；已保留同一幂等键、原始 payload 与 expected_version（N），不会换新键重复提交”与按钮“对账并重试同一操作（同一幂等键）”，重放提示“已按同一幂等键对账并回放：{命令}（仅一次版本推进，当前版本 N）。”；重命名/删除按 {title, expectedVersion} / {expectedVersion} 指纹复用同一键，未知回执抛 RECEIPT_UNKNOWN 并保留键，提示“已保留同一 Idempotency-Key；再次点击删除会按同一键对账并重放。”；明确改变意图（内容/版本变化）才生成新键；P03RequestError 时清除 pending 键。",
+    "sup_03_question_command_boundary": "按 API §17.1“原准入若仅覆盖基础增改，不据此扩大命令或数据库权限；只有实际有效工程授权明确涵盖相应操作才实施；否则记录缺少的命令级范围，保留未验”，本轮 308 准入无 ADD_QUESTION/EDIT_QUESTION/RESOLVE_QUESTION 命令级授权：不新增命令、不改 PERSONAL_JOURNEY_COMMANDS 白名单与数据库约束，不实现新增/编辑/解决交互；LiveJourneyPanel 未解决问题区追加边界说明“未解决问题的编辑/解决命令是 API §17.1 的设计目标，未获独立命令级准入：当前仅展示，不提供新增、修改或解决操作，也不把未解决推断为已解决。”",
+    "no_new_tables_or_grants": "零新表/列/Schema/写权限/迁移/新路由文件：仅复用既有 personal 表与既有路由文件（commands route 增 import 与参数传递）；未改兴趣/候选决定/继续体验服务、未改 Grant（仍 503 HOLD）、未改 KNO-008（保持 HOLD 不写码）、Agent 候选生成门仍关闭。"
+  },
+  "files_changed": [
+    "packages/data-access/src/personal-experience-repository.mjs（verifyNodeCheckpoint；commandJourney 对 ADD_NODE/ACCEPT_CANDIDATE 校验；updateJourney/deleteJourney 拒绝 ARCHIVED 且 UPDATE 追加 journey_status <> 'ARCHIVED'；CREATE_BRANCH 强制 from_node_id 已确认节点）",
+    "packages/data-access/src/index.d.mts（commandJourney 输入类型增可选 verifyExternalCheckpoint）",
+    "apps/web/app/api/personal/journeys/[journeyId]/commands/route.ts（注入 createWatchResumeVerifier 的 verifyExternalCheckpoint）",
+    "apps/web/app/personal/components/LiveRegionPanels.tsx（P03RequestError、canonicalJson、PendingJourneyCommand/reuseIntent、同意图幂等键复用与未知回执对账重试、归档卡片隐藏编辑/删除并显示锁说明、Checkpoint 复选框只提交本旅程精确引用、分支起点下拉与禁用、历史分支不推断起点、未解决问题命令边界说明）",
+    "tests/unit/stc06-g11-interest-journey-hold.test.ts（界面 Checkpoint 标签断言由“节点 Checkpoint 引用（可选，JSON 对象）”更新为“节点 Checkpoint 引用（可选，仅本旅程精确版本）”）",
+    "tests/unit/stc06-batch11-interest-journey-remediation.test.ts（新增 13 项：仓储行为 7 项 + 源码约束 6 项）"
+  ],
+  "production_verification": {
+    "anonymous": {
+      "webfetch_journeys": { "request": "GET /api/personal/journeys（WebFetch 匿名）", "body": { "ok": false, "reason": "login_required" } },
+      "webfetch_interests": { "request": "GET /api/personal/interests（WebFetch 匿名）", "body": { "ok": false, "reason": "login_required" } },
+      "browser_credentials_omit": { "journeys": { "status": 401, "body": { "ok": false, "reason": "login_required" }, "cache_control": "private, no-store, max-age=0" }, "interests": { "status": 401, "body": { "ok": false, "reason": "login_required" }, "cache_control": "private, no-store, max-age=0" } }
+    },
+    "regression_gets": {
+      "journeys": { "request": "GET /api/personal/journeys（QA）", "status": 200, "cache_control": "private, no-store, max-age=0", "body": { "ok": true, "items": [], "nextCursor": null }, "note": "生产既有 5 个旅程均为 ARCHIVED 且已软删除，列表不返回。" },
+      "interests": { "request": "GET /api/personal/interests（QA）", "status": 200, "cache_control": "private, no-store, max-age=0", "keys": ["ok", "items", "relations", "candidates", "nextCursor", "candidate_generation_closed"], "items": 0, "relations": 0, "candidates": 2, "candidates_status": ["REJECTED", "ACCEPTED"], "note": "候选仍为既有 QA 夹具（非 Agent 生成）；候选生成门关闭。" }
+    },
+    "bundle": {
+      "page_chunk": "/_next/static/chunks/app/personal/page-8fd43f232c176ef6.js",
+      "contains": ["仅本旅程精确版本", "分支起点（必须是已确认节点）", "对账并重试同一操作", "RECEIPT_UNKNOWN", "已归档：禁止非状态编辑", "未获独立命令级准入"],
+      "note": "部署前旧 chunk page-c0b4c206f982edcf.js 含 Batch-10 文案不含本卡文案；部署后 chunk 已切换并含全部本卡新增文案，证明新部署已生效。"
+    },
+    "api_lifecycle_fixture": {
+      "fixture": "STC06-B11-R2-20261228 旅程（QA Principal da1aa0a4…，经生产 API 同源 fetch 创建）",
+      "journey_id": "ad0c01c9-ec05-4930-a49c-f9c957d8ee68",
+      "steps": {
+        "create": { "status": 201, "ok": true, "journeyStatus": "DRAFT", "row_version": 1, "replayed": false },
+        "create_same_key_replay": { "status": 201, "ok": true, "row_version": 1, "replayed": true, "same_id": true, "note": "同幂等键重放返回同一旅程与版本，未重复创建。" },
+        "add_question_command": { "status": 422, "code": "TYPED_REF_INVALID", "note": "SUP-03：ADD_QUESTION 不在命令白名单，未获命令级准入，未实现；零写入。" },
+        "add_node_synthetic_checkpoint": { "status": 422, "code": "CHECKPOINT_INVALID", "note": "P-03-FR2.a 负向：checkpoint_ref {note:'QA-B11-R2 synthetic'} 被拒。" },
+        "after_synthetic_get": { "status": 200, "journeyStatus": "DRAFT", "row_version": 1, "nodes": 0, "note": "拒绝零写入：版本与节点数不变。" },
+        "add_node_exact_journey_checkpoint": { "status": 200, "ok": true, "row_version": 2, "replayed": false, "checkpoint_ref_saved": { "journey_id": "ad0c01c9-ec05-4930-a49c-f9c957d8ee68", "journey_revision": 1 }, "node_id": "c1eeb976-ecdc-4f71-9cf1-fed276dcae40", "note": "P-03-FR2.a 正向：仅保存归一化精确引用，不复制源内容。" },
+        "create_branch_without_anchor": { "status": 422, "code": "TYPED_REF_INVALID", "note": "P-03-FR2.c 负向：缺 from 锚点被拒。" },
+        "after_no_anchor_get": { "status": 200, "row_version": 2, "branches": 0, "note": "拒绝零写入。" },
+        "create_branch_with_anchor": { "status": 200, "ok": true, "row_version": 3, "replayed": false, "branch": { "name": "支线一", "from_node_id": "c1eeb976-ecdc-4f71-9cf1-fed276dcae40", "anchored": true }, "note": "P-03-FR2.c 正向：from 锚点为已确认节点并可回读。" },
+        "create_branch_same_key_replay": { "status": 200, "row_version": 3, "replayed": true, "branches": 1, "note": "同键重放不产生第二条分支、不二次推进版本。" },
+        "archive": { "status": 200, "row_version": 4, "journeyStatus": "ARCHIVED" },
+        "patch_archived": { "status": 409, "code": "JOURNEY_INVALID_TRANSITION", "note": "P-03-FR2.b：归档后 PATCH 标题被拒。" },
+        "delete_archived": { "status": 409, "code": "JOURNEY_INVALID_TRANSITION", "note": "P-03-FR2.b：归档后直接 DELETE 被拒，需先 REOPEN。" },
+        "after_archived_lock_get": { "status": 200, "row_version": 4, "journeyStatus": "ARCHIVED", "title": "STC06-B11-R2-20261228 旅程", "deletedAt": null, "note": "标题未被改写、行未被软删，历史保持。" },
+        "reopen": { "status": 200, "row_version": 5, "journeyStatus": "IN_PROGRESS", "note": "显式 REOPEN 按合同恢复。" },
+        "delete_after_reopen": { "status": 200, "row_version": 6, "journeyStatus": "ARCHIVED", "note": "重开后软删除（接口软删保留行，不删源对象）。" },
+        "get_after_delete": { "status": 404, "code": "RESOURCE_NOT_FOUND" },
+        "list_after_delete": { "count": 0 }
+      }
+    },
+    "ui_verification": {
+      "session": "QA（stc06.qa@mohen.test），IDE 内置浏览器 /personal → 「我的旅程」tab，生产别名 mohen-agent-2-0.vercel.app",
+      "fixture": "STC06-B11-R2-20261228 界面旅程（通过页面表单「创建旅程」真实提交，幂等键由客户端生成）",
+      "journey_id": "46e038fd-5caf-4615-9c10-c22bb9ab11bd",
+      "create": "评审：表单填写标题/目标后点击创建 → notice“已创建旅程（版本 1 · 草稿）。”，列表出现卡片“STC06-B11-R2-20261228 界面旅程 草稿 · 版本 1”（更新 2026/12/29 00:05:44）。",
+      "new_controls_rendered": "卡片渲染“节点 Checkpoint 引用（可选，仅本旅程精确版本）”及说明“记录本旅程当前版本（版本 1）的精确 Checkpoint 引用 {journey_id, journey_revision}；只保存引用，不复制源内容。不接受任意 JSON、EXP/Studio 未就绪来源或合成引用。”；“分支起点（必须是已确认节点）”下拉（选项占位“选择分支起点节点”，确认节点 0 条）与“创建分支”按钮；卡片头部按钮 重命名/暂停/归档/删除。",
+      "archive_via_ui": "点击卡片「归档」→ 卡片变“归档 · 版本 2”，显示“已归档：禁止非状态编辑，保留历史；需先重开再修改或删除”与「重开」按钮；重命名/暂停/归档/删除按钮不再渲染（DOM 按钮文本核对：重命名/暂停/删除 均不存在）。",
+      "reopen_via_ui": "点击「重开」→ 卡片变“进行中 · 版本 3”，重命名/暂停/归档/删除 按钮恢复。",
+      "delete_unknown_receipt_sup01": "点击「删除」→ 浏览器网络层该请求 ERR_TIMED_OUT（console error 1 条 net::ERR_TIMED_OUT，见 console），页面显示错误“删除结果未知（Failed to fetch）。已保留同一 Idempotency-Key；再次点击删除会按同一键对账并重放。”（RECEIPT_UNKNOWN 路径，保留原键与 expected_version 3）；再次点击「删除」（同一意图同一幂等键）→ 成功，显示 notice“已归档并移除该旅程（软删除，不删除任何源对象）。”，错误消失，GET /api/personal/journeys items 0。DB 核对该旅程仅 1 条 DELETE 回执、恰好一次版本推进（row_version 4）、共 4 条事件（CREATED/ARCHIVED/REOPENED/ARCHIVED），未见重复删除或重复版本推进。",
+      "console": "BrowserConsole level=error：Matched 1 of 4 buffered entries——唯一 1 条为上述 `/api/personal/journeys/46e038fd-… [network] Failed to load resource: net::ERR_TIMED_OUT`（未知回执测试的预期网络失败）；无 JS 运行时异常/未捕获错误。"
+    },
+    "db_reconciliation": {
+      "method": "生产只读 SELECT（.secrets/supabase-db-url.txt），验证前 .mohen/b11_recon_pre_write.json、API 夹具后 .mohen/b11_recon_after.json、UI 夹具后 .mohen/b11_recon_final.json（.mohen/_b11_recon.mjs）",
+      "before": { "journeys": 5, "journeys_deleted": 5, "journeys_archived": 5, "domain_events": 199, "journey_events": 78, "write_receipts": 178, "journey_receipts": 74, "qa_journeys": 5, "topics": 4, "candidates": 2, "relations": 2 },
+      "after": { "journeys": 7, "journeys_deleted": 7, "journeys_archived": 7, "domain_events": 209, "journey_events": 88, "write_receipts": 188, "journey_receipts": 84, "qa_journeys": 7, "topics": 4, "candidates": 2, "relations": 2 },
+      "delta": "仅 +2 条 QA 测试旅程夹具（均软删除、ARCHIVED 保留行）+10 事件（JOURNEY_CREATED +2、JOURNEY_NODE_ADDED +1、JOURNEY_BRANCH_CREATED +1、JOURNEY_ARCHIVED +4、JOURNEY_REOPENED +2）+10 回执（POST /api/personal/journeys +2、命令回执 +6、DELETE +2）；topics/candidates/relations 未变；consented_feedback 与其他域未触碰。",
+      "fixture_aggregates": {
+        "ad0c01c9-ec05-4930-a49c-f9c957d8ee68": { "journey_rows": 1, "journey_status": "ARCHIVED", "deleted_at": "2026-12-28 16:04:38.464348+00", "events": 6, "receipts": 6 },
+        "46e038fd-5caf-4615-9c10-c22bb9ab11bd": { "journey_rows": 1, "journey_status": "ARCHIVED", "deleted_at": "2026-12-28 16:09:54.118392+00", "events": 4, "receipts": 4 }
+      },
+      "negative_attempts_no_write": "负向请求（ADD_QUESTION 422、合成 Checkpoint 422、缺锚点分支 422、归档 PATCH 409、归档 DELETE 409）均未产生事件/回执或版本推进（见 steps 与 DB 增量逐项吻合）。",
+      "sup_02_readonly_recon": {
+        "aggregates_scanned": 10,
+        "journey_rows_aggregates": 7,
+        "all_archived_and_soft_deleted": true,
+        "orphan_aggregates": [
+          { "aggregate_id": "57839dff-c07a-4d7d-bcea-0396fe4f18d8", "events": 17, "receipts": 16 },
+          { "aggregate_id": "cc6b36c3-5df0-42c9-bb1a-b0177cce3446", "events": 17, "receipts": 16 },
+          { "aggregate_id": "76559958-5977-4ab7-8fc9-1fa7186eb663", "events": 17, "receipts": 16 }
+        ],
+        "orphan_events_total": 51,
+        "orphan_receipts_total": 48,
+        "reason": "UNKNOWN（无对应 journeys 行，原因不推断；未补造、未删除，逐条保留；本轮新增 2 个夹具聚合均有对应 Journey 行并正确关联，未产生新孤儿）",
+        "detail_receipt": ".mohen/b11_recon_detail.json（.mohen/_b11_recon_detail.mjs）"
+      }
+    }
+  },
+  "local_checks": {
+    "new_test_file": "tests/unit/stc06-batch11-interest-journey-remediation.test.ts（13 项：ADD_NODE 合成 JSON envelope → CHECKPOINT_INVALID 零写入；JOURNEY 精确引用版本不一致 → SOURCE_REVISION_INVALID；合法精确引用归一化保存；WATCH 携带 verifyExternalCheckpoint 拒绝 SOURCE_REVISION_INVALID 零写入与接受归一化保存；无外部校验器 SOURCE_NOT_READY；CREATE_BRANCH 缺锚点/错来源 TYPED_REF_INVALID 零写入与合法保存 from_node_id；ACCEPT_CANDIDATE 带合成 checkpoint → CHECKPOINT_INVALID；ARCHIVED 下 updateJourney/deleteJourney → JOURNEY_INVALID_TRANSITION 且无 UPDATE 语句；源码约束：路由含 createWatchResumeVerifier/verifyExternalCheckpoint/watchVerifier({surface:'WATCH'})，面板含 P03RequestError/canonicalJson/Idempotency-Key: intent.key/RECEIPT_UNKNOWN/对账并重试同一操作（同一幂等键）/同键重放提示/pendingCommandRef 指纹复用，Checkpoint 新标签与 checkpoint_ref: { journey_id: journey.id, journey_revision: journey.rowVersion }、不含旧标签与示例合成 JSON，归档锁/分支起点/未解决问题边界文案，不含 ADD_QUESTION/EDIT_QUESTION/RESOLVE_QUESTION，无新表）",
+    "targeted": "4 文件 53/53 PASS（stc06-batch11-interest-journey-remediation 13、stc06-batch11-a18-interest-journey 5、stc06-batch11-p03 24、stc06-g11-interest-journey-hold 11）",
+    "full": "CI=true npx vitest run --config vitest.unit.config.ts → 230 files passed | 2 skipped (232)；2046 tests passed | 2 skipped (2048)（全绿；第二次完整执行结果，日志 .mohen/full_unit_b11.log）",
+    "typecheck": "pnpm --filter @mohen/web typecheck PASS（先在 packages/data-access/src/index.d.mts 为 commandJourney 输入类型补可选 verifyExternalCheckpoint）",
+    "auth_guard": "pnpm guard:auth:strict → routes=190 public=23 protected=167，missing_route_auth=0，auth_only_no_owner=0（无 CSV 变更）",
+    "transient_parallel_failure_note": "首次全量单测在并发执行下出现 2 文件 3 项超时失败（含 tests/unit/mab-m5-formal-chain-wiring.test.ts 15000ms 超时），单文件重跑 4/4 PASS、随后完整全量重跑 230 文件全绿，判定为隔离库并行资源争用导致而非本卡改动；本卡改动仅 personal-experience-repository.mjs / index.d.mts / commands route / LiveRegionPanels / 两个旅程单测。",
+    "fix_during_this_round": "新增测试首跑 2 项失败后修正测试夹具（JOURNEY Checkpoint 用例 fakePool 的 row_version 由 1 改 2 才触发版本不一致；Idempotency-Key 断言改为匹配源码带引号键名）；typecheck 首报 verifyExternalCheckpoint 不在 commandJourney 类型中，补 index.d.mts 后通过。"
+  },
+  "ci_known_unrelated_failures": [
+    "GitHub Actions build job：AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（scripts/guards/check-authority-routing.mjs，本地同样 EXIT=1，既有无关失败）",
+    "isolated-m1-http（既有无关失败）"
+  ],
+  "known_retained_boundaries": [
+    "KNO-008：308 准入 B_REMEDIATION_REQUIREMENT_SPECIFIED_ONLY / HOLD_B_IMPLEMENTATION_PENDING_DEPENDENCY_VERIFICATION / KEEP_G229_G_HOLD / KEEP_E2E_NOT_VERIFIED，本轮不写码：未建立公共社区、自动参与记录、知识事实或 D 链；点击/观看/停留仍不产生参与记录或正式兴趣。",
+    "WP-G6-05-S6-SUP-03：ADD_QUESTION/EDIT_QUESTION/RESOLVE_QUESTION 未获命令级工程授权（API §17.1 要求逐命令核准入），仅登记缺少的命令级范围、保留未验；PERSONAL_JOURNEY_COMMANDS 白名单与 unresolved_question 字段不变，界面只展示已有未解决问题（ADD_NODE payload），不新增编辑/解决交互。",
+    "WP-G6-05-S6-SUP-02：3 个孤立聚合（51 事件/48 回执，无对应 journeys 行，原因 UNKNOWN）仅只读登记保留，不补造、不删除、不按总数对齐；既有 5 个 Journey 聚合全部 ARCHIVED 且软删，事件/回执与聚合可对账。",
+    "PER-007 / WP-G6-03 候选决定真实浏览器回执：既有 Batch-11 2026-12-24 生产回执已覆盖 QA 两条候选的确认/拒绝与刷新；本轮未新增候选（candidates 2 未变），未在生产再点选已决定候选。",
+    "Agent 候选生成始终关闭（G2 消费链未通过）；PersonalDataGrant 激活保持 503 GRANT_ACTIVATION_HOLD（未做任何 Grant 写入）。",
+    "PER-013 外源 Checkpoint：WATCH 来源经 createWatchResumeVerifier 正式服务重核（生产无 QA WATCH 样本，由单测与既有 Batch-17/WATCH 回执继承）；EXP/STUDIO 来源保持 SOURCE_NOT_READY，不接受。",
+    "P-03 跨来源继续体验条目（Continue/Resume）的 EXP/STUDIO 来源仍按 04-02 H 保持不可恢复，未新建 Resume 真源。",
+    "测试数据：本轮在生产创建 2 条 QA 测试旅程夹具（ad0c01c9…、46e038fd…），均经接口软删除（deleted_at 非空、journey_status=ARCHIVED 保留行），+10 事件/+10 回执按只追加保留；未硬删任何历史行。",
+    "四次 Owner 体验门未动：09→10、16、19→20、20 均未执行 Owner 验收，不代签；按用户指令不以验收节点停等，仅在技术准出后按唯一顺序继续下一卡。"
+  ],
+  "test_data_cleanup": "2 条 QA 测试旅程已通过生产 API 软删除（行保留 deleted_at 非空），事件与回执按 personal 域只追加账保留；topics/candidates/relations 未变；未创建其他业务对象；DB 只读对账增量逐项与验证动作对应且无负向请求写入。",
+  "next_step": "Batch-11 整卡技术准出（限制性）。按 README §18 唯一顺序 10→11→12→14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-12（04-02、04-03 / V06，WP-G6-04，个人保存、导出与删除等；先核既有 2026-12-24/12-27 回执与 308 准入，仍有差额才动工）；不得并行或跳卡。"
+}
