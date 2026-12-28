@@ -3653,3 +3653,18 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 
 - 执行方 ChatGPT，基线 main f4750870874cbcc57fc4e721e09c3794fb87e76b，前批六文件回读相符。沿用既有入口 SHA，AUTHORITY_INDEX ba08026ca8db0da8917d796f73d268fb985eeed5，PLAN V6.31。复核 04-Discovery §1—4 与 lake/lake.js eec2e80bf7739ccf39003928b75ce4b62d3079c6。
 - 提交「design(studio): V0.5 同一容器内对照两种读法，分开保留来路和作者留存」。更新专项 README、索引和本记录，新增 05-Continuity.md 与 continuity/ 两源文件。提交由 Git 历史定位。两种载体六视口复测范围见 §5。真实检索、工程审计、生产验证 NOT_RUN。未代签。
+
+## 2026-12-28｜STUDIO-UX-20261228-06 · 研究回顾与组稿
+
+- Owner 认可两个设计方向，ChatGPT 执行。main 基线 2c6981df85c061dfc523e530ac34cb29658dc171，PLAN V6.31，CURRENT 记录工程核验 4504369e。入口及输入 Blob 如下。
+  - AGENTS.md 43d33e3f6ca9666cc19afaddc1a8eafb64583e45
+  - CAPABILITY_STATUS.md be7dd4a1372a3736e9e0285d29424f71c90ab36e
+  - tasks/implementation/MAB/PLAN.md ed8974e43b14d13d65b1f60c8bee0c2aca017cdc
+  - tasks/implementation/MAB/AUTHORITY_INDEX.md c6783d9dea78ba263f597996ff60b788948d3055
+  - tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md 5d3c8f6f444489d812fe7f7aa6c3b7657f58383c
+  - CURRENT.md 86ca0d82e8096325f85f3bbb5f69b19618d469a1
+  - tasks/results/Studio/Immersive/README.md 433b5c2eb74bd3b2e994ae431c42ebbf188093fc
+  - tasks/results/Studio/Immersive/05-Continuity.md a18fa7ce50719de061040dca6a5775ef7292e650
+  - tasks/results/Studio/Immersive/continuity/index.html 1b8f84c9d1d2891aa0424fae293b9ad43ac9795c
+  - tasks/results/Studio/Immersive/continuity/lake.js 63935bf7087394cf70998880763dd7425693ec93
+- 提交「design(studio): V0.6 从两次研究回顾到可逐段回查的西湖试稿」。更新 AUTHORITY_INDEX §8、专项 README、本条与 06-Synthesis.md、synthesis/ 两源文件。提交 SHA 见 Git 历史，按协议 §4 回读。六尺寸双载体结果见 06-Synthesis §4。真实模型、生产、工程和本人验收 NOT_RUN。不改变正式施工与验收。
