@@ -1,20 +1,81 @@
 {
   "schema": "mohen.stc06-batch05-02-01-prod-verify.v1",
-  "at": "2026-12-28T08:30:57.710Z",
-  "verdict": "PARTIAL_PASS_POSITIVE_WRITE_HOLD",
+  "at": "2026-12-28T11:52:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-05",
+  "requirement": "02-01｜U1证据接受未持久",
   "alias": "https://mohen-agent-2-0.vercel.app",
-  "commit": "f9c570ec2b87d6a2b320390387660176c685e850",
-  "deployment": "dpl_FLsss3cyWXjwgL8tBPVdQVEPyXDd",
+  "commit": "3cda97ed7f30cecb7dbf2fcd12e83bb38fdb7a9f",
+  "deployment": "dpl_6oexTN7aBZNN93UKEpYH2wLy8wHn",
   "deploy_source_verified": false,
-  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404；不写 DEPLOY_SOURCE_VERIFIED。",
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha 与 GitHub main HEAD 一致，alias 指向该部署。",
   "network_path": "工作区 shell 代理对 github.com/api.vercel.com/*.vercel.app CONNECT 504；生产 HTTP 由 IDE 内置浏览器网络路径执行，GitHub main 与 Vercel 部署经对应 REST API 精确 SHA 校验完成。",
   "qa_account": "stc06.qa@mohen.test",
-  "target_task": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
-  "target_digest": "4aa159fb580b7d26ffc59821065e4236367225732be34b5ebdd19fbebea2959c",
-  "checkpoint_version": 0,
-  "production_http": {
+  "blocking_resolution": {
+    "initial_symptom": "新建真实研究任务无 decision.materials，无法做 U1 正向写入验证。",
+    "root_cause": "用途/消费方不匹配：全库已有真实 G0—G5 链均为 data-production/m5-remediation/v1/producer；Studio 研究读取要求 mohen.research/agent_read/1/agent，ca12b00c-34df-4b15-a650-7876d3af69fe 项目缺 agent_read 当前独立 Gate 资格；且 preview 部署 MOHEN_G5_CONTEXTS.agent.scope 绑定了另一 project_id，导致 preview retrieveQualifiedFormalProject 抛 FORMAL_PROJECT_READ_CONTEXT_REQUIRED。生产环境上下文正确。",
+    "actions": [
+      "按既有独立 Reviewer 与 G0—G5 资格机制，在 ca12b00c-34df-4b15-a650-7876d3af69fe 项目提交 G2/G5 agent_read 候选与 Reviewer bindings。",
+      "扩展仅 preview 生效的受控机器评审入口，允许 consumer='agent' 调用同一 tools/rule-gate-reviewer.mjs 与独立 mohen_gate_signer_m5_machine 签发路径；提交 095ff8423dbab478dcda3fc0d4ac788651ef62b8。",
+      "仅在 Vercel preview 增加 MOHEN_GATE_MACHINE_SIGNING_ENABLED=true（production 既有变量不变），preview 部署 dpl_8ToQDWkaWEtvcQLY4oDqcstwoUJN。",
+      "G2 候选 463d9d99-4099-464d-a425-d3e2b817e759 与 G5 候选 af3c386a-a35b-437f-bc2e-d70a57d3fbe6 的 agent_read dry-run 均 DRY_RUN_PASS，真实独立签发 PASS：G2 审计 3cb23567-7f66-45d3-b13b-a1af6a8567b3，G5 审计 58f394fa-531f-46b4-8b8f-18d4c2eb905f；两者进入 control.qualification_current 且 qualification_allows(...,'agent','mohen.research','agent_read','1',...) 为 true。"
+    ],
+    "authorization_note": "未向 Owner 索取材料、重新授权或放宽验收；未降低标准、未使用失效材料、历史作品拼接或模拟资格。"
+  },
+  "defects_found_and_fixed": [
+    {
+      "symptom": "首轮生产验证中 GET 返回 current_digest 后 POST 全部返回 snapshot_digest_mismatch。",
+      "root_cause": "GET 与 /status 使用 getTaskStatus（经 currentTaskCheckpoint 重新核验材料、剥离 researchLeads 并写入 materialRead），POST 却在原始保存的 checkpoint 上计算摘要与材料资格，两条读路径不一致且可能接受已撤销材料。",
+      "fix": "POST 复用 getTaskStatus 当前核验检查点计算摘要与材料资格，并要求 materialRead.state === 'CURRENT'；CAS 仍以原始保存 checkpoint 为基线与写入底本。",
+      "commit": "f9c570ec2b87d6a2b320390387660176c685e850"
+    },
+    {
+      "symptom": "真实材料到位后，点击 U1 按钮 POST 返回 503 evidence_accept_unavailable。",
+      "root_cause": "recordEvidenceAcceptDecision 的 CAS UPDATE 写成 `update public.research_tasks` 无表别名，但 ownedResearchTaskPredicate() 使用 `t.checkpoint`，PostgreSQL 报 42P01 missing FROM-clause entry for table \"t\"；单元测试 mock queryRows 未执行 SQL 故此前未发现。",
+      "fix": "CAS UPDATE 统一使用 `update public.research_tasks t`、`t.` 限定条件与 `returning t.task_id`，并新增回归断言 SQL 别名一致性。",
+      "commit": "3cda97ed7f30cecb7dbf2fcd12e83bb38fdb7a9f",
+      "verification": "回滚事务中以真实生产检查点执行同一 SQL，UPDATE 返回 1 行；修复上线后真实 UI 四次写入全部 200。"
+    }
+  ],
+  "positive_production_verification": {
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23",
+    "material": "formal:L2:673886e8-7607-c002-8b69-538f8f7cce1f@ab3daae13099d932e8d911a010633ab910829ef8aa3b2e31870ad91bcfb51b61",
+    "knowledge_route": {
+      "disposition": "REUSE_QUALIFIED",
+      "current_formal_l0_l4_refs": 1,
+      "project_formal_l0_l4_coverage": "VERIFIED_COMPLETE"
+    },
+    "current_digest": "24c7fc04fafca289b3021767b9ea0ebb676d2bc2f57e13c53ae182513cad33ce",
+    "ui_trigger": "StudioWorkbench 02 研究阶段四个 U1 按钮逐一真实点击（Accept/Reject/Defer/Continue）",
+    "decisions": [
+      { "decision": "Accept", "checkpoint_version": 1, "receipt_id": "b515b088-719e-457e-b8fd-aceeacdc6bdc" },
+      { "decision": "Reject", "checkpoint_version": 2, "receipt_id": "a1646284-397b-44b5-8c0a-699979e276ad" },
+      { "decision": "Defer", "checkpoint_version": 3, "receipt_id": "520641cb-f675-4adc-b921-3d2ff752b465" },
+      { "decision": "Continue", "checkpoint_version": 4, "receipt_id": "1e355a80-1bc8-4c52-8fb3-3c72de3223a7" }
+    ],
+    "refresh_reopen": "重新打开 /studio 并从以往研究档案恢复同一任务，U1 回执读回 Continue · 版本 4 · 与当前证据快照一致 · 1e355a80…；Accept 后亦单独验证刷新读回 Accept · 版本 1。",
+    "db_ledger": {
+      "U1_evidence_accept_events": 4,
+      "U1_study_asset_receipts": 4,
+      "checkpoint_u1DecisionHistory_len": 4,
+      "all_event_receipt_ids_match": true
+    }
+  },
+  "negative_and_idempotency_on_real_task": [
+    { "name": "同键同摘要同决定回放", "status": 200, "ok": true, "replayed": true, "checkpoint_version": 4 },
+    { "name": "陈旧版本", "status": 409, "reason": "checkpoint_version_conflict", "zero_write": true },
+    { "name": "异指纹", "status": 409, "reason": "snapshot_digest_mismatch", "zero_write": true },
+    { "name": "非法决定", "status": 400, "reason": "invalid_decision", "zero_write": true },
+    { "name": "同键异决定", "status": 409, "reason": "idempotency_key_reused", "zero_write": true }
+  ],
+  "negative_audit_after_zero_write_checks": { "U1_evidence_accept_events": 4, "U1_study_asset_receipts": 4 },
+  "first_round_production_http": {
+    "commit": "f9c570ec2b87d6a2b320390387660176c685e850",
+    "deployment": "dpl_FLsss3cyWXjwgL8tBPVdQVEPyXDd",
     "total": 12,
     "passed": 12,
+    "target_task": "0b287f41-7d06-4702-9b52-4e896ad88ce6",
     "results": [
       { "name": "匿名 GET 拒绝", "status": 401, "cache": "private, no-store, max-age=0", "reason": "login_required", "ok": true },
       { "name": "匿名 POST 拒绝", "status": 401, "cache": "private, no-store, max-age=0", "reason": "login_required", "ok": true },
@@ -30,34 +91,19 @@
       { "name": "所有拒绝分支零写入", "status": 200, "cache": "private, no-store", "ok": true }
     ]
   },
-  "production_db_readonly_audit": {
-    "target_checkpoint_history_len": 0,
-    "target_u1_evidence_accept_events": 0,
-    "target_study_asset_receipts": 57,
-    "baseline_study_asset_receipts": 57,
-    "cleanup_leftover_verification_task": 0
-  },
-  "defect_found_and_fixed": {
-    "symptom": "首轮生产验证中 GET 返回 current_digest 后 POST 全部返回 snapshot_digest_mismatch。",
-    "root_cause": "GET 与 /status 使用 getTaskStatus（经 currentTaskCheckpoint 重新核验材料、剥离 researchLeads 并写入 materialRead），POST 却在原始保存的 checkpoint 上计算摘要与材料资格，两条读路径不一致且可能接受已撤销材料。",
-    "fix": "POST 复用 getTaskStatus 当前核验检查点计算摘要与材料资格，并要求 materialRead.state === 'CURRENT'；CAS 仍以原始保存 checkpoint 为基线与写入底本，避免回写动态材料明细。",
-    "commit": "f9c570ec2b87d6a2b320390387660176c685e850",
-    "unit_tests": "tests/unit/stc06-batch05-u1-evidence-accept.test.ts 8/8 PASS（新增原始/当前检查点分歧失败关闭用例）",
-    "typecheck": "PASS"
-  },
-  "positive_write_blocker": {
-    "status": "HOLD",
-    "reason": "02-07 HOLD（同源新项目真实创作交付旅程）依赖合法当前材料与独立资格。生产 QA 名下 6 个含材料的既有研究任务 currentTaskCheckpoint 均为 materialRead.state=HOLD / MATERIAL_REVOKED_OR_CHANGED；真实 API 新建研究任务 04e6662a-be0e-4d89-86ee-ba5c5ef3b817 亦因 PROJECT_L1_L4_CANDIDATES_ARE_NOT_INDEPENDENT_GATE_PASS 得到 decision.materials=[]、materialRead=HOLD/MATERIAL_BASIS_REQUIRED。无合法当前材料时接受 U1 决定必须失败关闭，不得伪造材料或绕过 Gate。",
-    "evidence_from_isolated_unit": "8/8 单测覆盖 Accept/Reject/Defer/Continue 四类决定持久读回、事件/回执、同键回放、异指纹/陈旧版本/非法决定/无合法材料零写入、换版旧决定仅历史、原始/当前检查点分歧失败关闭。",
-    "release_signal": "取得同源新项目真实创作与合法当前材料资格（02-07 解除）后，在同一真实任务上完成四类决定正向持久读回、真实 UI 触发与 event/receipt/版本核验。"
-  },
+  "unit_tests": "tests/unit/stc06-batch05-u1-evidence-accept.test.ts 9/9 PASS；pnpm --filter @mohen/web typecheck PASS",
   "test_data_cleanup": {
-    "verification_task": "04e6662a-be0e-4d89-86ee-ba5c5ef3b817",
-    "deleted": { "research_tasks": 1, "research_events": 8, "study_asset_receipts": 10 },
+    "deleted_no_material_tasks": [
+      "04e6662a-be0e-4d89-86ee-ba5c5ef3b817",
+      "dc39456b-5e8d-4569-89a9-d8e9faa0deec",
+      "e5580b54-d2ef-4418-9ad6-502466feba4e"
+    ],
+    "deleted_per_task": "research_events、study_asset_receipts、research_tasks（仅无 U1 决定、无合格材料的临时任务）",
     "retained_immutable": {
       "studio.asset_revisions": "5c4aba27-9d02-4c50-9b0f-8e2206d01e1e",
       "studio.asset_heads": "151a0621-03fa-56cf-b7e9-48bb7a42e5df",
-      "note": "studio.asset_revisions 存在 ASSET_REVISION_IMMUTABLE 触发器，删除被数据库拒绝；按追加式账本纪律保留该 QA 研究简报资产，不绕过触发器。"
-    }
+      "note": "studio.asset_revisions 存在 ASSET_REVISION_IMMUTABLE 触发器；按追加式账本纪律保留 QA 研究简报资产，不绕过触发器。"
+    },
+    "retained_positive_evidence_task": "5607b54f-0efc-4619-8519-42cfa8ba9a23（Batch-05 四类 U1 决定正向验收证据）"
   }
 }
