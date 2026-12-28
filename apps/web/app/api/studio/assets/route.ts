@@ -109,7 +109,7 @@ export async function POST(request: Request) {
         assetKind:String(body.asset_kind??''),originalIds,
       });
       supplement=recorded.ok
-        ?{recorded:true,supplement_id:recorded.supplement.supplement_id,evidence_snapshot:recorded.evidence_snapshot}
+        ?{recorded:true,replayed:recorded.replayed,supplement_id:recorded.supplement.supplement_id,evidence_snapshot:recorded.evidence_snapshot}
         :{recorded:false,reason:recorded.reason};
     }
     return privateJson({ok:true,asset,...(verifiedOrigin?{supplement}:{})});

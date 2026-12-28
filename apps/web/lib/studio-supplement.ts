@@ -85,11 +85,13 @@ export type SupplementEntry = {
   recorded_at: string;
 };
 
+export type SupplementSnapshot = {
+  current_digest: string; checkpoint_version: number;
+  decision: { receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null;
+};
+
 export type SupplementWriteBack =
-  | { ok: true; supplement: SupplementEntry; evidence_snapshot: {
-      current_digest: string; checkpoint_version: number;
-      decision: { receipt_id: string; decision: string; checkpoint_version: number; current_valid: boolean } | null;
-    } }
+  | { ok: true; supplement: SupplementEntry; replayed: boolean; evidence_snapshot: SupplementSnapshot }
   | { ok: false; reason: "task_not_accessible" | "task_checkpoint_invalid" | "checkpoint_conflict" };
 
 function asSupplements(value: unknown): SupplementEntry[] {
@@ -138,6 +140,10 @@ export async function recordSupplementOnOriginTask(input: {
     let saved: Record<string, unknown>;
     try { saved = readCheckpoint(rows[0].checkpoint); }
     catch { return { ok: false, reason: "task_checkpoint_invalid" }; }
+    // 同一资产的同一修订只记一次补证：请求重放/重复提交不得重复登记或重复写事件。
+    const existing = asSupplements(saved.supplements)
+      .find((item) => item.asset_id === entry.asset_id && item.revision_id === entry.revision_id);
+    if (existing) return { ok: true, supplement: existing, replayed: true, evidence_snapshot: snapshotOf(saved, entry.task_id) };
     const next = { ...saved, supplements: [...asSupplements(saved.supplements), entry] };
     const written = await queryRows(
       `update public.research_tasks t
@@ -153,7 +159,7 @@ export async function recordSupplementOnOriginTask(input: {
       taskId: entry.task_id, kind: "checkpoint", stage: "U1", status: "settled",
       outputLocator: entry.supplement_id, payload: entry,
     });
-    const projection = readEvidenceAcceptProjection(next, entry.task_id);
+    const evidence_snapshot = snapshotOf(next, entry.task_id);
     await queryRows(
       "insert into public.research_events (task_id, stage, event, payload) values (:'id'::uuid, :'stage', :'event', :'payload'::jsonb)",
       {
@@ -163,29 +169,31 @@ export async function recordSupplementOnOriginTask(input: {
           supplement_id: entry.supplement_id,
           asset_id: entry.asset_id, revision_id: entry.revision_id,
           content_hash: entry.content_hash,
-          evidence_snapshot_digest: projection.current_digest,
-          u1_decision_receipt_id: projection.decision?.receipt_id ?? null,
-          u1_decision_current_valid: projection.decision?.current_valid ?? null,
+          evidence_snapshot_digest: evidence_snapshot.current_digest,
+          u1_decision_receipt_id: evidence_snapshot.decision?.receipt_id ?? null,
+          u1_decision_current_valid: evidence_snapshot.decision?.current_valid ?? null,
         }),
       }
     ).catch(() => undefined);
-    return {
-      ok: true, supplement: entry,
-      evidence_snapshot: {
-        current_digest: projection.current_digest,
-        checkpoint_version: projection.checkpoint_version,
-        decision: projection.decision
-          ? {
-              receipt_id: projection.decision.receipt_id,
-              decision: projection.decision.decision,
-              checkpoint_version: projection.decision.checkpoint_version,
-              current_valid: projection.decision.current_valid,
-            }
-          : null,
-      },
-    };
+    return { ok: true, supplement: entry, replayed: false, evidence_snapshot };
   }
   return { ok: false, reason: "checkpoint_conflict" };
+}
+
+function snapshotOf(checkpoint: Record<string, unknown>, taskId: string): SupplementSnapshot {
+  const projection = readEvidenceAcceptProjection(checkpoint, taskId);
+  return {
+    current_digest: projection.current_digest,
+    checkpoint_version: projection.checkpoint_version,
+    decision: projection.decision
+      ? {
+          receipt_id: projection.decision.receipt_id,
+          decision: projection.decision.decision,
+          checkpoint_version: projection.decision.checkpoint_version,
+          current_valid: projection.decision.current_valid,
+        }
+      : null,
+  };
 }
 
 function readCheckpoint(value: unknown): Record<string, unknown> {

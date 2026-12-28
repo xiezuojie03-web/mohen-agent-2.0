@@ -137,6 +137,20 @@ describe("R15 补证回写与 U1 快照重评", () => {
     expect((event[1] as { stage: string; event: string }).event).toBe("supplement_archived");
   });
 
+  it("同一资产同一修订重放不重复登记补证、不再写事件或回执", async () => {
+    const saved = {
+      ...baseCheckpoint(),
+      supplements: [{ supplement_id: "s1", asset_id: ASSET, revision_id: REV, content_hash: HASH }],
+    };
+    db.queryRows.mockResolvedValueOnce([{ checkpoint: JSON.stringify(saved) }]);
+    const result = await recordSupplementOnOriginTask({
+      taskId: TASK, projectId: PROJECT, actorUserId: OWNER, assetKind: "reading_note",
+      asset: { asset_id: ASSET, revision_id: REV, revision_no: 2, content_hash: HASH },
+    });
+    expect(result).toMatchObject({ ok: true, replayed: true });
+    expect(db.queryRows).toHaveBeenCalledTimes(1);
+  });
+
   it("并发冲突重试仍失败时返回 checkpoint_conflict，不伪造成功", async () => {
     db.queryRows
       .mockResolvedValueOnce([{ checkpoint: JSON.stringify(baseCheckpoint()) }])
