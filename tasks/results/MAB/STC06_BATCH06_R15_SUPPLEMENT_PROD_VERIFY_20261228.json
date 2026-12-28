@@ -1,0 +1,225 @@
+{
+  "schema": "mohen.stc06-batch06-r15-supplement-prod-verify.v1",
+  "at": "2026-12-28T13:00:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-06",
+  "requirement": "WP-G1-07 · REV-G1-07-01 / STD-R15-S6-01（补证透传 Task 快照、回同 Task 合法补证重评、局部重算；保存后刷新仍可追原件、观察与补证任务；旧版本写入冲突不覆盖，拒绝越项目引用，重复归档不重复建资产）",
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "commit": "3b5bc59e41923ec6ae7f78eedf2464d41c231b75",
+  "deployment": "dpl_EStsxrkXiYA81CsJMPDBMcdJUfph",
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha 与 GitHub main HEAD（3b5bc59e）一致，别名 mohen-agent-2-0.vercel.app 指向该部署。",
+  "deployment_chain": [
+    { "commit": "2d813547", "deployment": "dpl_5QyD6iMo6Bpa3PQ1huKjZ1dcKKdu", "readyState": "READY" },
+    { "commit": "ddc7d44c", "deployment": "dpl_HEjSSmCorXA8e4YjtkZb3gwqPgF4", "readyState": "READY" },
+    { "commit": "3fc37f4f", "deployment": "dpl_6Jtwn61UshjwwQqxU5nk7QswrCE2", "readyState": "READY" },
+    { "commit": "3b5bc59e41923ec6ae7f78eedf2464d41c231b75", "deployment": "dpl_EStsxrkXiYA81CsJMPDBMcdJUfph", "readyState": "READY" }
+  ],
+  "network_path": "工作区 shell 对 api.vercel.com/*.vercel.app 连接失败；生产 HTTP 由 IDE 内置浏览器网络路径执行（真实 QA 会话），GitHub main 经 REST API 精确重建并校验 tree/commit SHA，Vercel 生产部署经 REST API 触发。",
+  "qa_account": "stc06.qa@mohen.test",
+  "inherited_evidence": {
+    "note": "本卡 2026-12-23 与 2026-12-27 已记录并整卡准出的 WP-G1-05/WP-G1-07 实现与证据继续有效；本轮只补真实差额。",
+    "files": [
+      "tasks/results/MAB/STC06_BATCH06_A18_DEPLOY_SOURCE_VERIFY_20261227.json",
+      "tasks/results/MAB/STC06_BATCH06_A18_PROD_VERIFY_20261227.json",
+      "tasks/results/MAB/STC06_BATCH06_BROWSER_PROD_SUMMARY_20261223.json",
+      "tasks/results/MAB/STC06_BATCH06_DYNAMIC_D00_G2_PROD_VERIFY_20261223.json",
+      "tasks/results/MAB/STC06_BATCH06_PROD_VERIFY_20261223.json",
+      "tasks/results/MAB/STC06_BATCH06_TRACING_VERIFY_20261223.json",
+      "tasks/results/MAB/STC06_BATCH06_LOCAL_VERIFY_20261223.json"
+    ]
+  },
+  "defects_found_and_fixed": [
+    {
+      "symptom": "补证（观察/成果归档）保存只写资产修订，不回写原 ResearchTask；同 Task 无补证记录、无事件、无重评；快照变化后旧 U1 决定无法被识别为失效。",
+      "root_cause": "assets POST 仅把客户端传入的 4 字段 origin_task_snapshot 原样落库，不服务端核验、不回写任务 checkpoint，也不产生 ResearchEvent/回执。",
+      "fix": "新增 apps/web/lib/studio-supplement.ts：服务端按 Owner/ACTIVE 项目/精确 Task 核验来源任务（拒绝不可访问、越项目、未结算、客户端自相矛盾快照；状态与快照以服务端真值为准），以 checkpoint CAS 将补证条目写入原任务 checkpoint.supplements（同 asset_id+revision_id 幂等重放不重写），写 study_asset_receipts（kind=checkpoint, stage=U1）与 research_events（stage=U1, event=supplement_archived，含新摘要与 U1 决定 current_valid），并返回与 /status 同口径的证据快照重评；assets 路由 POST 仅在提供 origin_task_id 时附带 supplement 结果，保持无补证请求的既有响应契约。",
+      "commit": "2d813547"
+    },
+    {
+      "symptom": "public.research_tasks.checkpoint 整份重写的写路径会覆盖丢失 u1Decision/u1DecisionHistory/supplements，旧 U1 决定账本可能被研究过程静默清除。",
+      "root_cause": "research 写入以整份 checkpoint 替换，无账本键保留包装。",
+      "fix": "apps/web/lib/studio-research.ts 新增 evidenceLedgerOf/withEvidenceLedger，并在 resume/anchor 成功、understanding_recovery、holdResearchPrerequisites、holdUncertainTool、BudgetHold 与通用失败回写等 checkpoint 写入点保留 u1Decision/u1DecisionHistory/supplements 三键。",
+      "commit": "2d813547"
+    },
+    {
+      "symptom": "证据快照摘要新增 supplements 字段会改变既有任务摘要，使从未使用补证的既有任务 U1 决定误判失效。",
+      "root_cause": "computeEvidenceSnapshotDigest 直接纳入 supplements 字段。",
+      "fix": "仅在 supplements 非空时把补证摘要纳入快照口径；无补证任务摘要与 Batch-05 完全一致（真实任务 5607b54f 的 Continue v4 仍 current_valid=true，摘要 24c7fc04… 不变）。",
+      "commit": "ddc7d44c"
+    },
+    {
+      "symptom": "同一补证修订重复保存时会在 checkpoint.supplements 重复追加条目并重复写事件/回执。",
+      "root_cause": "回写未按 asset_id+revision_id 去重。",
+      "fix": "recordSupplementOnOriginTask 命中既有同修订条目直接返回 replayed=true，不再重写 checkpoint、不重复写事件与回执。",
+      "commit": "3fc37f4f"
+    },
+    {
+      "symptom": "补证回写响应中的 evidence_snapshot 摘要与随后 GET /status、POST /evidence-accept 使用的摘要不一致（旧实现基于未经 currentTaskCheckpoint 重核的保存检查点）。",
+      "root_cause": "回写响应自行计算摘要，未复用 getTaskStatus 的当前核验投影。",
+      "fix": "回写响应经同一 getTaskStatus 同口径重算（经 signDatabaseSessionToken 服务端会话），与 evidence-accept GET/POST 摘要一致；StudioWorkbench 在保存观察/成果归档回执中据 current_valid 显示「仍一致」或「快照已变化，旧 U1 决定仅保留历史，需按新快照重新确认」，并刷新 U1 回执。",
+      "commit": "3b5bc59e41923ec6ae7f78eedf2464d41c231b75"
+    }
+  ],
+  "positive_production_verification": {
+    "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+    "task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23",
+    "bound_original": {
+      "original_id": "84f942a5-202c-49db-ac0b-b56678eef0ed",
+      "source_version_id": "e322afad-0c61-4174-bb1a-ee8347ab34e5",
+      "sha256": "b6f030537b165b5da0973f87b7ebf031e47628419f13c715bb9ace2bf08b10cb",
+      "registration_state": "BOUND"
+    },
+    "baseline_before": {
+      "u1_decision": "Continue",
+      "checkpoint_version": 4,
+      "receipt_id": "1e355a80-1bc8-4c52-8fb3-3c72de3223a7",
+      "snapshot_digest": "24c7fc04fafca289b3021767b9ea0ebb676d2bc2f57e13c53ae182513cad33ce",
+      "current_valid": true
+    },
+    "supplement_1_evidence_note": {
+      "asset_id": "bbbbbbbb-2222-4222-8222-222222222221",
+      "asset_kind": "evidence_note",
+      "idempotency_key": "stc06-b06-r15:p1",
+      "revision_id": "7d5e97be-629a-4ee1-8027-41ed2b0d127e",
+      "revision_no": 1,
+      "content_hash": "6ae3a762458199ed1ae92381362eb769a34675a65fd189b089a4383b48234861",
+      "origin_task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23",
+      "origin_task_snapshot_persisted": {
+        "schema": "mohen.studio-task-snapshot.v1",
+        "status": "done",
+        "task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23",
+        "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe"
+      },
+      "post_status": 200,
+      "supplement": {
+        "recorded": true,
+        "replayed": false,
+        "supplement_id": "af16a867-940e-4487-8877-d6dd9f719891",
+        "evidence_snapshot": {
+          "current_digest": "bb4930f9…",
+          "checkpoint_version": 4,
+          "decision": { "receipt_id": "1e355a80-1bc8-4c52-8fb3-3c72de3223a7", "decision": "Continue", "checkpoint_version": 4, "current_valid": false }
+        }
+      },
+      "replay_same_request": { "status": 200, "replayed": true, "same_supplement_id": true, "revision_no": 1 },
+      "status_after": { "current_valid": false, "checkpoint_version": 4, "history_len": 4, "snapshot_digest_still_old": "24c7fc04…" }
+    },
+    "supplement_2_research_collection": {
+      "asset_id": "cccccccc-3333-4333-8333-333333333331",
+      "asset_kind": "research_collection",
+      "idempotency_key": "stc06-b06-r15:c1",
+      "revision_id": "b7208f64-46c7-43df-aa3f-8b7521b1ab5d",
+      "revision_no": 1,
+      "content_hash": "7133365893f69937a208742aca6b58279b3fd848471be2bf5ca2f5a000b36240",
+      "origin_task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23",
+      "post_status": 200,
+      "supplement": {
+        "recorded": true,
+        "replayed": false,
+        "supplement_id": "80545e64-5021-49c3-a465-d031701d92b4",
+        "evidence_snapshot": { "current_digest": "0af977d2…", "checkpoint_version": 4, "decision_current_valid": false }
+      },
+      "replay_same_request": { "status": 200, "replayed": true, "same_supplement_id": true },
+      "status_after": { "current_valid": false, "snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef", "checkpoint_version": 4 }
+    },
+    "reconfirm_after_supplement": {
+      "stale_digest_accept": { "status": 409, "reason": "snapshot_digest_mismatch" },
+      "accept_v5": {
+        "status": 200,
+        "decision": "Accept",
+        "checkpoint_version": 5,
+        "receipt_id": "f163376d-2a33-4ea9-b042-b7573d578577",
+        "idempotency_key": "27e6377d-a877-4675-a02d-41d8adebe3f6",
+        "reason": "Batch-06 R15: 补证回写后按新证据快照重新确认",
+        "snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef"
+      },
+      "replay_same_key": { "status": 200, "replayed": true, "same_receipt_id": true },
+      "stale_version_new_key": { "status": 409, "reason": "checkpoint_version_conflict" },
+      "old_digest_new_key": { "status": 409, "reason": "snapshot_digest_mismatch" },
+      "same_key_different_decision": { "status": 409, "reason": "idempotency_key_reused" },
+      "final_status": {
+        "current_valid": true,
+        "checkpoint_version": 5,
+        "snapshot_digest": "0af977d21ff6a5931336ab8ab06e080292b70d7b1dc1032fdef720f157a7cdef",
+        "history": ["Accept@1", "Reject@2", "Defer@3", "Continue@4", "Accept@5"]
+      }
+    },
+    "assets_history_and_use_events": {
+      "history_1": { "status": 200, "revision_id": "7d5e97be-629a-4ee1-8027-41ed2b0d127e", "origin_task_id": "5607b54f-0efc-4619-8519-42cfa8ba9a23", "origin_task_snapshot_fields": ["schema", "status", "task_id", "project_id"], "cache": "no-store" },
+      "use_events": { "status": 200, "events_count": 0, "cache": "no-store" }
+    },
+    "db_ledger": {
+      "checkpoint_keys": ["topic", "prompt", "studio", "ceiling", "decision", "degraded", "reserved", "u1Decision", "budgetSpent", "supplements", "gapProjection", "researchLeads", "knowledgeRoute", "u1DecisionHistory"],
+      "supplements_count": 2,
+      "supplements": [
+        { "supplement_id": "af16a867-940e-4487-8877-d6dd9f719891", "asset_kind": "evidence_note", "asset_id": "bbbbbbbb-2222-4222-8222-222222222221", "revision_id": "7d5e97be-629a-4ee1-8027-41ed2b0d127e", "revision_no": 1, "original_ids": ["84f942a5-202c-49db-ac0b-b56678eef0ed"], "actor_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d", "recorded_at": "2026-12-28T12:41:17.606Z" },
+        { "supplement_id": "80545e64-5021-49c3-a465-d031701d92b4", "asset_kind": "research_collection", "asset_id": "cccccccc-3333-4333-8333-333333333331", "revision_id": "b7208f64-46c7-43df-aa3f-8b7521b1ab5d", "revision_no": 1, "original_ids": ["84f942a5-202c-49db-ac0b-b56678eef0ed"], "actor_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d", "recorded_at": "2026-12-28T12:45:58.587Z" }
+      ],
+      "u1Decision": { "decision": "Accept", "checkpoint_version": 5, "receipt_id": "f163376d-2a33-4ea9-b042-b7573d578577", "reason": "Batch-06 R15: 补证回写后按新证据快照重新确认" },
+      "u1DecisionHistory_len": 5,
+      "research_events": { "task_created": 1, "brief_asset_saved": 1, "u0_confirmed": 1, "research_started": 1, "retrieved": 1, "research_done": 1, "evidence_accept": 5, "supplement_archived": 2 },
+      "supplement_archived_payloads": [
+        { "supplement_id": "af16a867-940e-4487-8877-d6dd9f719891", "evidence_snapshot_digest": "bb4930f9…", "u1_decision_receipt_id": "1e355a80-1bc8-4c52-8fb3-3c72de3223a7", "u1_decision_current_valid": false },
+        { "supplement_id": "80545e64-5021-49c3-a465-d031701d92b4", "evidence_snapshot_digest": "0af977d2…", "u1_decision_receipt_id": "1e355a80-1bc8-4c52-8fb3-3c72de3223a7", "u1_decision_current_valid": false }
+      ],
+      "study_asset_receipts_stage_U1": { "count": 7, "kinds": ["checkpoint"], "breakdown": "4 条 U1 决定（b515b088/a1646284/520641cb/1e355a80）+ 2 条补证回执（output_locator=af16a867/80545e64）+ 1 条 Accept@5（f163376d）" }
+    }
+  },
+  "negative_production_verification": [
+    { "name": "来源任务不存在/无权", "status": 409, "reason": "origin_task_not_accessible", "zero_write": true },
+    { "name": "跨项目引用原任务", "status": 409, "reason": "origin_task_project_mismatch", "zero_write": true },
+    { "name": "伪造客户端快照", "status": 409, "reason": "origin_task_snapshot_mismatch", "zero_write": true },
+    { "name": "引用未登记原件", "status": 409, "reason": "STUDIO_REFERENCE_UNRESOLVED:private_original:NOT_FOUND", "zero_write": true },
+    { "name": "陈旧摘要提交 Accept", "status": 409, "reason": "snapshot_digest_mismatch", "zero_write": true },
+    { "name": "陈旧版本新键", "status": 409, "reason": "checkpoint_version_conflict", "zero_write": true },
+    { "name": "旧摘要新键", "status": 409, "reason": "snapshot_digest_mismatch", "zero_write": true },
+    { "name": "同键异决定", "status": 409, "reason": "idempotency_key_reused", "zero_write": true }
+  ],
+  "negative_zero_write_db_check": "负例 asset_id（aaaaaaaa-…-1111/1112/1113/1114）在 studio.asset_heads / asset_revisions 中零行；负例前后 U1 事件与回执数不变（最终 5 条 evidence_accept、2 条 supplement_archived、7 条 U1 回执）。",
+  "browser_ui_verification": {
+    "path": "IDE 内置浏览器，QA 已登录会话，https://mohen-agent-2-0.vercel.app/studio",
+    "steps": [
+      "打开 /studio，由全局墨痕回读载入同一研究任务 5607b54f（提示「已从全局墨痕回读同一研究任务与回执；未重复创建任务或发起新请求」）。",
+      "切到 02 研究阶段：页面显示「U1 决定回执：Accept · 版本 5 · 与当前证据快照一致 · f163376d…」。",
+      "研究事件轨迹（真实 ResearchEvent）含 2 条 [U1] supplement_archived 与 5 条 [U1] evidence_accept，末条带原因「Batch-06 R15: 补证回写后按新证据快照重新确认」。",
+      "打开「项目资料与知识资产」抽屉 → 13 类知识资产 → 检索资产：列表出现 research_collection「Batch-06 R15 成果归档（真实）· rev 1」与 evidence_note「Batch-06 R15 补证观察（真实）· rev 1」。",
+      "同一抽屉「来源登记、定位与权利回执（WP-G1-05）」显示 BOUND 原件 shl-dmz-b6f030537b16.json.txt、来源身份 上海地名志·金泽（shanghai-library, gazetteer/text_record）、来源版本 e322afad…、定位 locator、登记回执（1015 字节、绑定一致 true）与九动作权利（access_view/machine_read/retain/quote/external_processing allowed；download/display/adapt/redistribute unknown 不可消费）。"
+    ],
+    "limitations": "补证回写后在 UI 回执内新增的「补证提示」分支（supplementNoteOf）未在浏览器通过重新提交新观察/归档再次触发（避免在真实账本追加冗余资产）；该分支由单元测试（stc06-batch06-r15-supplement、stc06-batch06-observation-archive、stc06-g6-asset-rights）与真实 API 响应字段（supplement.recorded/evidence_snapshot.decision.current_valid）覆盖；页面读回已显示补证后的 Accept v5 与两条补证资产。"
+  },
+  "a18_final_deploy_readonly_recheck": {
+    "note": "本卡 2026-12-27 的 A18 25 项只读验证（commit 907e2dd0，dpl_FsPvvSZBEVMHWZGC5Q9VMrWosiKw）继续有效；本轮最终部署 3b5bc59e 上对受影响读面复跑只读核验，全程零写入。",
+    "checks": [
+      { "name": "attachments 清单匿名 → 401", "result": 401 },
+      { "name": "attachments 清单 QA → 200、no-store、1 个 BOUND 原件、无 storage_ref/storage_key/signed_url 泄露", "result": true },
+      { "name": "BOUND 原件附来源身份/定位/登记回执/九动作权利", "result": true },
+      { "name": "预览元数据 preview=1 → 200、BOUND、read_unit_written=false、九动作权利、no-store", "result": true },
+      { "name": "预览字节 bytes=1 → 200、text/plain、1015 字节、no-store、nosniff、sandbox CSP、inline", "result": true },
+      { "name": "knowledge-read POST → 200、ok、project_formal.truncated 为布尔、read_only.persisted=false", "result": true },
+      { "name": "assets browse → 200、no-store、返回 5 条", "result": true },
+      { "name": "assets history=1 → 200、no-store、含当前修订", "result": true },
+      { "name": "assets use_events=1 → 200、no-store、events 为数组（0 条）", "result": true },
+      { "name": "全程只读：DB 计数前后一致（asset_revisions 178、use_events 455、production_runs 154、research_events 622）", "result": true }
+    ]
+  },
+  "local_checks": {
+    "targeted_unit_tests": "tests/unit/stc06-batch06-r15-supplement.test.ts 6 + stc06-batch06-observation-archive.test.ts 7 + stc06-g6-asset-rights.test.ts 12 + studio-asset-routes.test.ts 12 + stc06-batch05-u1-evidence-accept.test.ts 9 + stc06-batch06-a18-contract.test.ts 12 → 58/58 PASS",
+    "full_unit_suite": "CI=true npx vitest run --config vitest.unit.config.ts → 225 files passed / 2 skipped；1923 tests passed / 2 skipped（本轮无失败；历史上 commons-materials 依赖外部网络，本轮通过）",
+    "typecheck": "pnpm --filter @mohen/web typecheck PASS"
+  },
+  "test_data_cleanup": {
+    "retained_immutable": [
+      { "table": "studio.asset_revisions", "asset_id": "bbbbbbbb-2222-4222-8222-222222222221", "revision_id": "7d5e97be-629a-4ee1-8027-41ed2b0d127e", "asset_kind": "evidence_note", "note": "Batch-06 R15 补证正向证据；ASSET_REVISION_IMMUTABLE 触发器，按追加式账本纪律保留" },
+      { "table": "studio.asset_revisions", "asset_id": "cccccccc-3333-4333-8333-333333333331", "revision_id": "b7208f64-46c7-43df-aa3f-8b7521b1ab5d", "asset_kind": "research_collection", "note": "Batch-06 R15 补证正向证据；同上保留" }
+    ],
+    "retained_positive_evidence_task": "5607b54f-0efc-4619-8519-42cfa8ba9a23（Batch-05 四类 U1 决定 + Batch-06 两条补证回写与 Accept v5 重评正向证据）",
+    "deleted": "无（本轮负例均零写入，未创建临时任务或资产）"
+  },
+  "known_unrelated_issues": [
+    "CI 的 build job 在近期提交均为既有 MHKA engineering authority routing guard 失败（HANDOFF_NO_MHKA_DECISION），与本轮代码无关。",
+    "GitHub push webhook 未自动触发 Vercel 生产部署，本轮经 Vercel REST API 手动触发（forceNew=1）并轮询到 READY。",
+    "本机 shell 无法直连 *.vercel.app/api.vercel.com，生产 HTTP 经 IDE 内置浏览器执行。"
+  ],
+  "scope_notes": "本轮闭合 Batch-06 WP-G1-07 的 R15 补证回写与局部重算差额（STD-R15-S6-01 / REV-G1-07-01）。Batch-06 其余 2026-12-23/27 已整卡准出的实现与证据继承；原卡保留项（run 7ce6a081 的 D03—D05/G3—G5 归 Batch-07/08；未重做「获准不同输入第二项目」正向链；A18 中按原准入保留/HOLD 的 KNO-009 L8、AST-008、无真实对象级 Grant 正例等）继续按原边界保留，不在本轮扩张。"
+}
