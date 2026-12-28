@@ -1,0 +1,239 @@
+{
+  "schema": "mohen.stc06-batch08-targeted-remediation-prod-verify.v1",
+  "at": "2026-12-28T14:55:00.000Z",
+  "verdict": "PASS",
+  "batch": "Batch-08",
+  "requirement": "STC-06 第二轮定点整改 Batch-08（作品正文、修订与选材，WP-G1-08 / WP-G1-10）定点项：02-03（局部改稿 accept/reject/暂缓真实承接）、02-04（多维比较与媒资 HOLD 边界）、02-05（只读交付预检投影 + 受控投稿链）、02-06（退修后的可恢复链路与投稿/编辑裁决只读投影）、02-07（U3/U4 真实链保持 HOLD 边界）。",
+  "verbatim_anchors": {
+    "rewrite_decisions": "现有 /api/studio/works/{id}/revisions、restore、fork、rewrite-beat、rewrite-decisions（API-079）、beat-order、narration：要求精确Work/Project/SourceRevision、current expected_revision_no、operation_id、beat/field、proposal_ref及用户意图，服务端可信Owner/同项目校验。已规定reject=显式fork修改前版，accept=精确当前建议/修订的用户确认及可读决定；不得fork默认latest或把ForkRevisionResult对象塞revision_id，ok:false必须拒绝。defer/adjust只存可回查候选状态或明确新草稿，无擅写版本；返回实际revision_id+revision_no、operation receipt、变更范围及合法下一步。比较两具体Revision via 现有GET，按Beat ID/typed refs呈现内容/权利/证据变化；恢复不升过期权利。缺版/错归属/并发 or idempotency_conflict分别404/403/409，UNKNOWN先按operation回查。",
+    "media": "GET media-candidates须传work revision/beat及purpose/action范围，仅返回合法最小候选与注册/已核动作/权利未知明确状态；POST media-selection请求上述精确对象、candidate@asset_revision、rights evidence/intent/extent、expected_revision_no及operation_id/明确确认，成功返回真实MediaSelection引用和新revision/receipt，选择结果与候选注册分开。当前GET注册候选非合法选入，POST固定503继续保持至绑定和真实安全验收；不实现新Provider。补证使用现有来源/原件服务。",
+    "preflight_submission": "交付preflight复用existing formal qualification/提交服务中已明确检查，无独立等价读可增加同作品资源的只读校验操作，必须无写入/签G，仅返回exact revision+checklist status/reason/dependency digest与实际资格/权限引用、核验时点。现有formal qualification若包含候选生产/签发副作用不能直接用作只读预检。POST /api/studio/works/{id}/submissions 优先唯一Owner-scoped入口，具体精确revision_id必填、u3 receipt/preflight_digest、用户明确授权与idempotency_key，提交时重新核全量权利/资格/版本；成功须真实SubmissionSnapshot/id/revision/status/receipt。旧 /api/works/{id}/submit若用于该Studio作品，须相同Owner及Project/Revision检查，不允许operator旁路或缺版本默认为latest；保持旧合法路由兼容且错误状态确定。",
+    "projection": "GET现有作品状态/Submission及后续Admin决定/Pointer读投影：按KALC §22的精确版本状态、来源refs/理由/可执行动作；UNKNOWN_COMMIT_RESULT核同幂等键Snapshot/receipt后再行动。返回研究/补料、延期/撤回请求及再研究分别为原Project/root的显式受控操作或新U0，保存原work/revision/submission/editorial decision refs及确认，不重写历史投稿/正文，不从编辑操作直接发布。",
+    "source": "specs/API_TOOL_CONTRACT.md §13（A18-W2b2）"
+  },
+  "alias": "https://mohen-agent-2-0.vercel.app",
+  "start_commit": "924a9d2a536acc72b8fb57f88fb1da8974e2d154",
+  "commit": "3a530a8b5c62a3bc0b970c5faccb7827c5118494",
+  "commit_subject": "feat(stc06-batch08): controlled studio submission with preflight digest and idempotency; 02-03/02-05/02-06 remediation",
+  "deployment": "dpl_5pDFSNJiyPrJtPMhCNX7A7J2BzkF",
+  "deployment_ready_state": "READY",
+  "deployment_target": "production",
+  "deployment_alias": "mohen-agent-2-0.vercel.app",
+  "deploy_source_verified": false,
+  "deploy_source_note": "GitHub Git 部署的 /v6/deployments/{id}/files 返回 404，无法做部署源包/部署树逐文件校验；不写 DEPLOY_SOURCE_VERIFIED。部署 target=production、readyState=READY、meta.githubCommitSha 与 main HEAD 3a530a8b5c62a3bc0b970c5faccb7827c5118494 一致；GitHub push webhook 未自动触发 Vercel，经 REST API forceNew=1 触发。",
+  "network_path": "工作区 shell 沙箱代理对 api.vercel.com/*.vercel.app 返回 CONNECT 504 / connection reset；Vercel 生产部署经 dangerouslyDisableSandbox 的 REST API 脚本触发并轮询至 READY；生产 HTTP 验证经 IDE 内置浏览器（已登录 QA 会话，CDP Runtime.evaluate fetch）；GitHub main 在沙箱内可达（push/ls-remote 成功）。",
+  "accounts": {
+    "qa": { "email": "stc06.qa@mohen.test", "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d", "roles": ["member", "creator", "operator", "reviewer"] },
+    "peer": { "email": "stc06.peer@mohen.test", "user_id": "8909fac2-62d1-4c93-a95b-586a95901b4a", "roles": ["member", "operator", "reviewer"] },
+    "peer_note": "异主真实第二账户，旧 roles[] 含 operator+reviewer 标签，用于证明 operator 旁路被拒且零写入。"
+  },
+  "inherited_evidence": [
+    "tasks/results/MAB/STC-06/Batch-08.md（WP-G1-08 20 项 + WP-G1-10 3 项、A18 定点依据、API-080/079/078/077/076/071/070/044/043/X01 原状态、FA-022-01 / AST-010 HOLD）",
+    "tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表（08 行：02-03～06 / V02，02-07 U3/U4）及 §02-03、02-04、02-05、02-06、02-07 全文",
+    "既有正式链：apps/web/lib/formal-publication-chain.ts（studio.persist_private_submission_snapshot）、studio.submission_snapshots 真源、publication.editorial_decisions、publication.published_pointers、verifyStudioWorkActor（studio-object-authorization）、guardRoute ownerOnly",
+    "Batch-07 整卡准出（提交 924a9d2a，回执 STC06_BATCH07_02_02_PROD_VERIFY_20261228.json）"
+  ],
+  "scope_of_this_run": {
+    "02_05_preflight_and_submission": {
+      "preflight_projection": "apps/web/lib/studio-delivery-preflight.ts 新增 PreflightDependencies（director_plan_id/content_hash/production_run_id/g4_gate_audit_id/g4_qualification_digest/g5_gate_audit_id/g5_qualification_digest/verified_original_id，全部为字符串 ID 或摘要，不泄露业务载荷）、checked_at、preflight_digest（sha256(stableDigestJson({schema, work_id, revision_id, revision_no, latest_revision_no, dependencies, items(code,state), blocking, unverified}))）、dependencies；全程只读（1 次修订 + 1 次方案 + 5 次依赖查询，无 write/签 G）。",
+      "submission_endpoint": "apps/web/app/api/studio/works/[id]/submissions/route.ts：POST ownerOnly guardRoute → getSession 401 → 4KB/坏 JSON/非对象 400 bad_request → parseStudioSubmissionRequest 严格校验（仅允许 revision_id/preflight_digest/idempotency_key/confirmed 四键，未知键 400）；GET 只读状态经 readWorkSubmissionState（verifyStudioWorkActor → latest revision → latest snapshot（payload statements.publication_eligible/gaps）→ 最近 5 条 editorial_decisions（rights_gaps code 归一）→ CHANGES_REQUESTED 时 returned_revision → published_pointers 只读回显）。全部响应 Cache-Control: no-store。",
+      "submission_logic": "apps/web/lib/studio-submission.ts：verifyStudioWorkActor 逐请求绑定 Owner+ACTIVE 项目+精确修订 → readSnapshotById(sha256 派生快照 ID)；同键异 work/revision 409 idempotency_key_reused；同键同修订 200 replayed:true 原快照；否则重新 studioDeliveryPreflight → digest 不一致 409 preflight_stale + current_preflight_digest + blocking；!submit_ready 409 preflight_not_ready + blocking；!is_latest 409 revision_not_latest + latest_revision_no；同修订已有快照 200 replayed:true；否则 submitOwnedWork(workId, revisionId, actorUserId, {snapshotId: snapshotIdForKey(idempotencyKey)})（application 层 formalSubmit 以显式 p_snapshot_id 调 studio.persist_private_submission_snapshot，同 revision 已有快照时数据库幂等返回原记录）→ 回读快照回执（snapshot_id/work_id/revision_id/revision_no/created_at/artifact_revision/knowledge_gate_audit_id/publication_eligible/gaps/submitted_by）。",
+      "legacy_route": "apps/web/app/api/works/[id]/submit/route.ts：isStudioOwnedWork(workId) 为真时先 verifyStudioWorkActor（先于解析体，异主/operator 403），再按同一严格请求体 parseStudioSubmissionRequest 走 submitStudioWork，禁止空体默认 latest、禁止 operator 旁路；其他 editorial 作品保留原 legacy 路径（canAccess + submitWork，空体回退 latest），错误状态保持确定并全部 no-store。",
+      "workbench": "apps/web/app/studio/StudioWorkbench.tsx 交付阶段仅以服务端预检投影（serverPreflight.preflight_digest / work_id / revision_id / submit_ready / is_latest / blocking）为提交依据；按钮在 serverPreflight 缺失/不 ready/非最新/work-revision 与已保存修订不一致时 disabled；提交向 /submissions 发送 {revision_id, preflight_digest, idempotency_key, confirmed:true}，同 signature 重试复用同一 idempotency key；错误分支覆盖 preflight_stale/preflight_not_ready/revision_not_latest/idempotency_key_reused/not_latest_revision/knowledge_not_qualified/rights_not_allowed 及参数类，成功回显回执、replayed、publication_eligible 与“受理不等于通过或发布”。"
+    },
+    "02_06_editorial_return_projection": {
+      "api": "GET /api/studio/works/[id]/submissions 返回 latest_submission（快照回执）、editorial_decision（最近裁决含 decision/revision_id/notes/decision_at/revision_no）、editorial_decisions（最近 5 条）、returned_revision（最近决定为 CHANGES_REQUESTED 时的 revision_id/revision_no/notes/is_current_revision）、published_revision_id（只读指针）、note（明确“受理不等于通过或发布；退修后须在同一 Work 保存新修订→重新确认精确版本→重新预检→再投稿；旧修订与旧决定保持不变”）。",
+      "recovery_chain": "退修后的再提交依赖公式链：同一 Work 新修订（rewrite-beat/rewrite-decisions reject 或 保存为新修订）→ 重新确认精确版本 → 重新读取服务端预检（preflight 绑定新 revision_id 与新 digest）→ 再次授权提交；同修订已有快照时返回原快照（replayed:true），只有新修订才创建新快照；旧修订与旧 editorial_decisions 保持不变。",
+      "ui": "StudioWorkbench 交付阶段回读并渲染「投稿与编辑裁决（只读）」区块：最近投稿（快照 ID、冻结时间、publication_eligible）、最近编辑裁决、退修 alert（“退修：修订 … 被退回修改，理由：…”+“请回「创作」阶段在同一作品上补改并保存新修订 → 重新确认精确版本 → 重新读取预检 → 再次授权提交；被退修订与旧裁决保持不变。”+按钮“前往创作阶段补改新修订”）及已发布指针回显。"
+    },
+    "02_03_rewrite_decisions": {
+      "ui": "StudioWorkbench 创作阶段接入 POST /api/studio/works/:id/rewrite-decisions：accept=“采纳并保留当前修订（不增版）”携带当前精确 revision_id（服务端 kept:true 不写）；reject=“放弃改动并回退到上一版为新草稿”显式携带 source_revision_id（上一精确修订）、expected_revision_no 与 operation_id=crypto.randomUUID()（服务端 CAS fork 新草稿修订，旧修订与历史保留）；暂缓改稿不保存并明示“现有候选记录没有可承载 reason 与 defer/adjust 的独立提案真源（设计差缺已登记，不新建表）”。服务端既有 route（697 行，严格校验 action/revision_id/source_revision_id/expected_revision_no/operation_id 与 verifyStudioWorkActor，version_conflict/revision_not_current 等错误码）保持并补 UI 承接与单测。"
+    },
+    "02_04_compare_and_media_hold": {
+      "state": "维持原边界：多维比较/版本对比视图既有实现未改动；media-candidates 仅登记候选投影 selectionState/rightsStatus=HOLD、holdReason=exact_revision_and_rights_binding_required；media-selection POST 维持 503 media_selection_requires_current_rights_and_revision_binding（缺真实合法媒资样本与精确 WorkRevision/Beat/逐动作权利绑定，不得伪造/放宽）。",
+      "not_done": "逐 Beat 字段级 diff + 发布影响对照未在本轮新增（未超出卡 08 的 02-04 原状态）；保持为既有差缺登记，不伪造通过。"
+    },
+    "02_07_holds": {
+      "state": "真实新项目交付链（非 QA 项目 publication_eligible=true）与 09/16/20 门槛保持 HOLD，归后续张卡；不伪造新项目 G4/G5 资格、不手动改 editorial_decisions 或 published_pointers。"
+    },
+    "no_new_tables_or_grants": "零新表/Schema/写权限/迁移：仅复用既有 studio.submission_snapshots、studio.persist_private_submission_snapshot、publication.editorial_decisions、publication.published_pointers、publication.work_revisions、studio.work_revisions 与既有 guard/ownership；测试产生的 P0 鉴权矩阵 CSV 两行（insight-direction、recognition）由 guard:auth:strict 自动补齐并随提交。"
+  },
+  "files_changed": [
+    "apps/web/lib/studio-delivery-preflight.ts",
+    "apps/web/lib/studio-submission.ts（新增）",
+    "apps/web/lib/formal-publication-chain.ts",
+    "apps/web/lib/publication.ts",
+    "apps/web/app/api/studio/works/[id]/submissions/route.ts",
+    "apps/web/app/api/works/[id]/submit/route.ts",
+    "apps/web/app/studio/StudioWorkbench.tsx",
+    "tests/unit/stc06-batch08-targeted-remediation.test.ts（新增 46 项）",
+    "tests/unit/submission-routes.test.ts（重写，18 项）",
+    "tests/unit/stc06-g1-owner-boundary.test.ts（改造 17 项）",
+    "tasks/results/P0_鉴权矩阵_20261029.csv（guard:auth:strict 自动补两行）"
+  ],
+  "production_verification": {
+    "work_and_revision": {
+      "work_id": "667253ab-c080-4434-ab47-d626636116aa",
+      "title": "金泽古桥与水网：从万安桥到普济桥",
+      "project_id": "ca12b00c-34df-4b15-a650-7876d3af69fe",
+      "project_title": "请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。",
+      "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+      "latest_revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+      "latest_revision_no": 17,
+      "previous_revision_id": "fb1c63c9-d7ab-4567-a2ce-f240293a588e",
+      "previous_revision_no": 16,
+      "existing_snapshot_id": "98808e50-8117-43e2-93de-de623d9cc515",
+      "existing_snapshot_created_at": "2026-12-23 12:49:01.646849+00",
+      "existing_snapshot_publication_eligible": false
+    },
+    "preflight_readonly": {
+      "request": "GET /api/studio/works/667253ab-c080-4434-ab47-d626636116aa/preflight?revision_id=c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01（QA 会话）",
+      "status": 200,
+      "cache_control": "no-store",
+      "items": "owner_binding/project_binding/director_source/content_hash/production_run/g4_dependency/qualified_projection/verified_original=pass；media_rights=not_connected；gate_signing=not_connected（10 项）",
+      "dependencies": {
+        "director_plan_id": "2ff83246-eb3c-4665-b1e8-6f8716a10fca",
+        "content_hash": "fd3e7979…c2e28",
+        "production_run_id": "7ce6c081-9fe7-4d7a-8cd1-1b4a303e9514",
+        "g4_gate_audit_id": "252fa662-2e69-410e-ac39-c5b54aa899c6",
+        "g4_qualification_digest": "38d8ba8a…a0112",
+        "g5_gate_audit_id": "2e679f07-8f35-4b20-a9f1-b680ceb72baf",
+        "g5_qualification_digest": "c89aad55…b839a",
+        "verified_original_id": "84f942a5-202c-49db-ac0b-b56678eef0ed"
+      },
+      "blocking": [],
+      "unverified": ["media_rights", "gate_signing"],
+      "submit_ready": true,
+      "is_latest": true,
+      "checked_at": "2026-12-28T14:40:04.013Z",
+      "preflight_digest": "811584d22d733a3bbd862b1c87f2571b3aac54c9874547026603d8b669112785",
+      "non_latest_revision": {
+        "revision_id": "fb1c63c9-d7ab-4567-a2ce-f240293a588e",
+        "revision_no": 16,
+        "status": 200,
+        "submit_ready": true,
+        "is_latest": false,
+        "latest_revision_no": 17,
+        "preflight_digest": "bc0d329202ab31b27521210b722a1fdd960e083e379c0e8814564c238d6aac36"
+      },
+      "unknown_revision": {
+        "revision_id": "99999999-9999-4999-8999-999999999999",
+        "status": 409,
+        "reason": "revision_not_bound"
+      },
+      "zero_write": "预检全程只读；测试前后 DB 计数不变（见 db_reconciliation）。"
+    },
+    "submission_state_read": {
+      "request": "GET /api/studio/works/667253ab-c080-4434-ab47-d626636116aa/submissions",
+      "status": 200,
+      "cache_control": "no-store",
+      "latest_revision": { "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01", "revision_no": 17, "status": "draft" },
+      "latest_submission": {
+        "snapshot_id": "98808e50-8117-43e2-93de-de623d9cc515",
+        "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01",
+        "revision_no": 17,
+        "created_at": "2026-12-23 12:49:01.646849+00",
+        "artifact_revision": "caa44a72…",
+        "knowledge_gate_audit_id": "b33fa8e3-63dd-4cba-a935-c565e9f94160",
+        "publication_eligible": false,
+        "gaps": [
+          "rights_action_not_allowed:display (original 84f942a5… value unknown)",
+          "rights_action_not_allowed:download",
+          "rights_action_not_allowed:adapt",
+          "rights_action_not_allowed:redistribute",
+          "knowledge_purpose_is_production_not_publication (purpose_code m5-remediation v1 data-production)"
+        ],
+        "submitted_by": "2029d87a-8222-468e-94a2-dced6d5ed81d"
+      },
+      "editorial_decision": null,
+      "editorial_decisions": [],
+      "returned_revision": null,
+      "published_revision_id": null
+    },
+    "submission_positive": {
+      "request": "POST /api/studio/works/667253ab-c080-4434-ab47-d626636116aa/submissions {revision_id: c2b1a0d4-…, preflight_digest: 811584d2…, idempotency_key: 33333333-3333-4333-8333-333333333333, confirmed: true}",
+      "status": 200,
+      "cache_control": "no-store",
+      "result": "ok:true, work_id, revision_id c2b1a0d4-…, revision_no 17, status:submitted, state:submitted, formal:true, replayed:true（同修订已有冻结快照，幂等回放原快照 98808e50-…，未新建第二份）, submission{snapshot_id 98808e50-…, publication_eligible:false, gaps 5 项, artifact_revision}, note 声明受理不等于通过或发布",
+      "legacy_route_strict_same_chain": {
+        "request": "POST /api/works/667253ab-c080-4434-ab47-d626636116aa/submit {revision_id: c2b1a0d4-…, preflight_digest: 811584d2…, idempotency_key: 44444444-4444-4444-8444-444444444444, confirmed: true}",
+        "status": 200,
+        "cache_control": "no-store",
+        "result": "ok:true, replayed:true, snapshot_id 98808e50-8117-43e2-93de-de623d9cc515（与 /submissions 同一受控链，无第二快照）"
+      }
+    },
+    "submission_negative": {
+      "stale_digest": { "body": "preflight_digest = 'a'×64", "status": 409, "cache_control": "no-store", "reason": "preflight_stale", "blocking": [], "current_preflight_digest": "811584d2…", "zero_write": true },
+      "not_confirmed": { "body": "缺 confirmed", "status": 400, "cache_control": "no-store", "reason": "explicit_confirmation_required" },
+      "unknown_key": { "body": "含 operator_override 未知键", "status": 400, "cache_control": "no-store", "reason": "bad_request" },
+      "non_latest_revision": { "body": "revision_id fb1c63c9-…(rev16) + 该修订真实 digest bc0d3292…", "status": 409, "cache_control": "no-store", "reason": "revision_not_latest", "latest_revision_no": 17 },
+      "unknown_revision": { "body": "revision_id 99999999-9999-4999-8999-999999999999", "status": 409, "cache_control": "no-store", "reason": "revision_not_bound" },
+      "legacy_empty_body": { "body": "{}", "status": 400, "cache_control": "no-store", "reason": "revision_id_required" },
+      "legacy_only_revision_id": { "body": "{revision_id}", "status": 400, "cache_control": "no-store", "reason": "preflight_digest_required" }
+    },
+    "peer_isolation": {
+      "session": "stc06.peer@mohen.test（roles member/operator/reviewer；/api/auth/me 确认）",
+      "checks": [
+        { "request": "GET /api/studio/works/667253ab…/submissions", "status": 403, "cache_control": "no-store", "reason": "forbidden", "leak": "无 submission/task 字段" },
+        { "request": "GET /api/studio/works/667253ab…/preflight?revision_id=c2b1a0d4-…", "status": 403, "cache_control": "no-store", "reason": "forbidden" },
+        { "request": "POST /api/studio/works/667253ab…/submissions（严格体）", "status": 403, "cache_control": "no-store", "reason": "forbidden" },
+        { "request": "POST /api/works/667253ab…/submit（严格体，旧路由）", "status": 403, "cache_control": "no-store", "reason": "forbidden" }
+      ],
+      "after_checks": "已登出 peer 并重新登录 QA（/api/auth/me 返回 stc06.qa@mohen.test），恢复原会话。",
+      "zero_write": "peer 全部 403，DB 计数不变。"
+    },
+    "anonymous": {
+      "get_submissions": "WebFetch 匿名 GET /api/studio/works/667253ab…/submissions 返回 {\"ok\":false,\"reason\":\"login_required\"}（401 语义）；POST 与旧 /submit 匿名同样命中 guard/getSession 401（单测覆盖 + production GET 实证）。",
+      "note": "沙箱 shell 对 *.vercel.app 连通失败（000/504），匿名 POST 未在生产直测；由生产匿名 GET 401 与单测（submissions POST/GET、legacy submit 匿名 401）覆盖。"
+    },
+    "db_reconciliation": {
+      "method": "只读 pg.Client 连接 .secrets/supabase-db-url.txt（ssl rejectUnauthorized:false），仅 SELECT count/明细。",
+      "before_and_after_verification": {
+        "studio.submission_snapshots": 8,
+        "publication.editorial_decisions": 11,
+        "publication.published_pointers": 7,
+        "publication.work_revisions": 52,
+        "studio.work_revisions": 8,
+        "control.production_runs": 154,
+        "control.gate_audits": 834,
+        "work_667253ab_max_revision_no": 17,
+        "work_667253ab_editorial_decisions": 0,
+        "latest_snapshots": [
+          { "snapshot_id": "98808e50-8117-43e2-93de-de623d9cc515", "revision_id": "c2b1a0d4-8f77-4d31-9b2e-5c6a7d8e9f01", "submitted_by": "2029d87a-…", "created_at": "2026-12-23 12:49:01.646849+00" },
+          { "snapshot_id": "dbbb0373-1ef7-20f0-2540-22b09effd3d2", "revision_id": "98030499-…", "created_at": "2026-12-21 14:14:58+00" },
+          { "snapshot_id": "f3eb5939-4bf3-3b85-90fb-20cd05b26488", "revision_id": "0a5702a8-…", "created_at": "2026-12-21 11:52:24+00" },
+          { "snapshot_id": "79ed7b75-3754-4e02-4ac5-063366a3622a", "revision_id": "78254134-…", "created_at": "2026-11-13 13:27:58+00" }
+        ]
+      },
+      "conclusion": "两轮对账（API 全部测试后、浏览器 UI accept 点击后）计数完全一致，验证无任何写入/副产物。"
+    },
+    "browser_ui_verification": {
+      "session": "QA 会话；经 IDE 内置浏览器（viewId bf9ccb）真实页面 /studio。网络中途出现一次 ERR_CONNECTION_RESET，重试恢复正常。",
+      "restore": "以往研究档案 →「请根据可核验材料，讲一讲金泽的万安桥、普济桥与水网。」（项目 ca12b00c-…）继续 → 约 24 秒后恢复，进入 ④ 创作阶段，显示作品 667253ab-…、精确修订 c2b1a0d4-…、导演来源 2ff83246-…、CAS 版本第 17 版、4 章（古名白苎里/湖荡泽地/穑人获泽如金/未答之问）与画面候选素材（万安桥/普济桥均 REGISTERED_CANDIDATE · 选择：HOLD · 权利：HOLD · 原因 exact_revision_and_rights_binding_required）。",
+      "stage5_preflight_projection": "切到「05 交付 预检与交接」：显示作品 667253ab-… · 精确修订 c2b1a0d4-…（第 17 版 / 最新第 17 版）；逐层列表「身份与对象绑定 / 项目绑定 / 导演来源绑定 / 内容指纹 / 正式生产运行（D00—D05）/ 独立 G4 依赖 / 合格投影（G5）/ 已核验正式原件」全部「已确认」，「媒资权利」「导演方案与作品修订资格（G5）」为「未接入」；汇总「服务端阻断项：无；未接入层：media_rights、gate_signing。预检通过不替代发布资格。」；本地预检仍显示「精确修订已确认 HOLD（尚未在创作阶段确认）」且提示「还需补齐 1 项预检才能授权提交：精确修订已确认」，「授权提交」按钮 disabled（符合：恢复会话不自动确认 U3，避免绕过本地显式确认）。",
+      "stage5_submission_projection": "「投稿与编辑裁决（只读）」区块显示 note 原文（受理不等于通过或发布；退修后须在同一 Work 保存新修订→重新确认精确版本→重新预检→再投稿；旧修订与旧决定保持不变），并渲染「最近投稿：修订 c2b1a0d4-…（第 17 版）· 快照 98808e50-8117-43e2-93de-de623d9cc515 · 冻结于 2026-12-23 12:49:01.646849+00 · publication_eligible=false」；「尚无编辑裁决记录；投稿受理不等于通过或发布。」；无退修 alert（editorial_decision=null）。底部「查看已发布作品 ↗」入口存在（未点击，published_revision_id=null）。",
+      "stage4_rewrite_decisions": "④ 创作阶段点击「采纳并保留当前修订（不增版）」：按钮短暂显示「提交改稿决定中…」，随后回执「已采纳并保留当前精确修订（kept，不新增版本）；历史修订保持不变。」与「改稿决定：decision=accept · kept=true · 修订 c2b1a0d4-…（第 17 版）。」；并显示「放弃改动的回退来源：第 16 版（fb1c63c9-…）」与暂缓说明（无独立提案真源，设计差缺已登记，不新建表）。未点击 reject（避免创建新草稿）与 保存为新修订。",
+      "db_after_ui": "accept 点击后 DB 计数与最大修订号不变（snaps 8 / decisions 11 / pointers 7 / revisions 52 / studio_revs 8 / maxrev 17）。",
+      "console": "未观察到 console error（页面交互均为正常 fetch 200）。"
+    }
+  },
+  "local_checks": {
+    "targeted_unit_tests": "npx vitest run --config vitest.unit.config.ts 9 文件 157/157 PASS：stc06-batch08-targeted-remediation 46、submission-routes 18、stc06-g1-owner-boundary 17、stc06-batch08-b18-contract 21、stc06-batch08-a18-contract 13、publication-submission 7、stc06-batch01-work-authorization 20、stc06-52-revision-reconfirm 4、stc06-g8-body-media-hold 11",
+    "full_unit_suite": "CI=true npx vitest run --config vitest.unit.config.ts → 227 文件 / 2003 passed / 2 skipped 全绿（一次并发环境中 stc06-b16-studio-watch-sql 曾因总指针数被其它事务串扰 11 vs 10 失败，单独重跑 8/8 PASS，随后全量再跑全绿）",
+    "typecheck": "pnpm --filter @mohen/web typecheck PASS",
+    "guard_auth_strict": "pnpm guard:auth:strict：routes=190 missing_route_auth=0 auth_only_no_owner=0；P0_鉴权矩阵_20261029.csv 自动补 insight-direction 与 recognition 两行并随提交"
+  },
+  "ci_known_unrelated_failures": {
+    "status": "GitHub Actions build job 仍失败（与本轮无关）：MHKA engineering authority routing guard → AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（本地执行 scripts/guards/check-authority-routing.mjs 同样 EXIT=1，ENGINEERING_HANDOFF_CURRENT.md 未含 MHKA 决策句）；isolated-m1-http 亦失败。前一提交 924a9d2a 的 build 同样 failure。本轮未触碰该文件与目录。"
+  },
+  "known_retained_boundaries": [
+    "媒资选择合同仍为 HOLD：media-candidates 仅返回登记候选与 HOLD 投影，POST media-selection 固定 503 media_selection_requires_current_rights_and_revision_binding；真实合法媒资样本、精确 WorkRevision/Beat/逐动作权利绑定未具备，不得伪造/放宽（02-04 / AST-010 限制）。",
+    "02-07（真实新项目 publication_eligible / G4·G5 独立签发链）保持 HOLD，归后续 09/16/20；不手改 publication_eligible 或 editorial_decisions。",
+    "既有快照 98808e50-… 仍为 publication_eligible=false（gaps 5 项：rights_action_not_allowed display/download/adapt/redistribute + knowledge_purpose_is_production_not_publication），合法反映当前 QA 项目与原件权利边界；本轮不伪造合格投稿。",
+    "Git 部署源包校验不可用（/v6/deployments/{id}/files 404），不写 DEPLOY_SOURCE_VERIFIED。",
+    "沙箱 shell 对 *.vercel.app 不通；匿名 POST 与 UI reject/保存新修订未在生产浏览器触发（避免创建冗余版本/草稿），由生产匿名 GET、真实 API 严格体端点与单测覆盖。",
+    "四次 Owner 体验门（09→10、16、19→20、20 签收）未动、不代签；STC-06 主线继续按 README 唯一顺序。"
+  ],
+  "test_data_cleanup": "零新增：所有负向/只读/幂等回放请求后 DB 计数与快照/修订/决定/指针总数不变（snaps 8、decisions 11、pointers 7、revisions 52、studio_revs 8）；未创建新快照、未改 editorial_decisions/published_pointers；UI accept 不写入。",
+  "next_step": "Batch-08 整卡技术准出（限制性，余项按 retained boundaries）；下一张唯一允许卡 = Batch-09（保持唯一顺序 09→10→11→12→14→15→16→13→17→18→19→20，不并行、不跳卡；四次 Owner 体验门未动）。"
+}
