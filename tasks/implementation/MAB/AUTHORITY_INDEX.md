@@ -177,3 +177,5 @@
 - **STUDIO-UX-20261228-05**｜[同一容器与留存 §1—3](../../results/Studio/Immersive/05-Continuity.md)。Owner 认可继续探索，不预定容器归属，不改变正式体验合同或验收。
 
 - **STUDIO-UX-20261228-06**｜[研究回顾与跨次组稿 §1—3](../../results/Studio/Immersive/06-Synthesis.md)。Owner 认可两项探索方向，供本专项继续试验，非工程变更或产品验收。
+
+- **STUDIO-UX-20261228-07**｜[在原处改稿](../../results/Studio/Immersive/07-Author.md) · 独立设计试验，非施工依据，未验收。

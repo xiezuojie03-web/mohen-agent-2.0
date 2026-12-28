@@ -3668,3 +3668,25 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
   - tasks/results/Studio/Immersive/continuity/index.html 1b8f84c9d1d2891aa0424fae293b9ad43ac9795c
   - tasks/results/Studio/Immersive/continuity/lake.js 63935bf7087394cf70998880763dd7425693ec93
 - 提交「design(studio): V0.6 从两次研究回顾到可逐段回查的西湖试稿」。更新 AUTHORITY_INDEX §8、专项 README、本条与 06-Synthesis.md、synthesis/ 两源文件。提交 SHA 见 Git 历史，按协议 §4 回读。六尺寸双载体结果见 06-Synthesis §4。真实模型、生产、工程和本人验收 NOT_RUN。不改变正式施工与验收。
+
+
+### 2026-12-28 · STUDIO-UX-20261228-07 · 独立体验专项
+
+- Owner 同意深化连续改稿，简单、自然、沉浸尚未达到。基线 main 383eff5e984ad284002f08f0d551ecc3045de724，PLAN V6.31，CURRENT 工程锚点 4504369e 不变。
+- 读取路径与 blob
+  - AGENTS.md 43d33e3f6ca9666cc19afaddc1a8eafb64583e45
+  - CAPABILITY_STATUS.md be7dd4a1372a3736e9e0285d29424f71c90ab36e
+  - tasks/implementation/MAB/PLAN.md ed8974e43b14d13d65b1f60c8bee0c2aca017cdc
+  - tasks/implementation/MAB/AUTHORITY_INDEX.md 97bfeabc189b73aeb0f8eebd6e197d2294a2405c
+  - tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md 5d3c8f6f444489d812fe7f7aa6c3b7657f58383c
+  - CURRENT.md 86ca0d82e8096325f85f3bbb5f69b19618d469a1
+  - tasks/results/Studio/Immersive/README.md 34b72b5ad3e77c472335018b5bd72978971943ef
+  - tasks/results/Studio/Immersive/06-Synthesis.md 586fecde2fecd736e3f5882d8f9a26fb2fe468e9
+  - tasks/results/Studio/Immersive/synthesis/index.html 35b5299388f50f63d27201191a7be25118846cc5
+  - tasks/results/Studio/Immersive/synthesis/lake.js 33f3e2a34842f2c3d13eca9f158fe4a10cad6c1b
+  - tasks/implementation/MAB/progress.md c6e5622ea166fa95f47a507b031a43f9feef582a
+  - governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md 277c2a1746f5e62bd973d3281f2189049f6fa3dc
+  - specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md e621e53c9bfe6b2c773f896e52d335625ac83791
+- 本次写入 tasks/results/Studio/Immersive/README.md、tasks/implementation/MAB/AUTHORITY_INDEX.md、tasks/results/Studio/Immersive/author/index.html、tasks/results/Studio/Immersive/author/lake.js、tasks/results/Studio/Immersive/07-Author.md、tasks/implementation/MAB/progress.md。提交 design(studio): V0.7 在原处连续改稿，保留作者决定权，SHA 见该条所在提交。
+- Edge 本地样稿及单文件六宽度回放通过，改稿、拒绝与撤回、刷新、手写、回查和重新组稿。限预置语料和本地规则。下一步观察用户从研究转入创作、局部取舍及继续阅读时的停顿。
+- 不推进施工或工程审计，不改 PLAN、CURRENT、生产代码及验收状态。未作 Owner 裁决。
