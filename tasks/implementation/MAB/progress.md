@@ -3648,3 +3648,8 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
 
 - 执行方 ChatGPT，起始 main ae8cdafc2d2075131708c14ccbb0ba89e40398b1，上批五文件已回读。沿用立项与上批六入口 SHA，PLAN V6.31。复核专项 README、03-Reading 和其样稿，读取维基文库两篇张岱小品，出处见 04-Discovery §4。
 - 提交「design(studio): 从自然语言到材料发现，试验同一舞台内的墨痕协作 V0.4」。更新专项入口、AUTHORITY_INDEX §8 和本条，新增 04-Discovery.md、lake/ 两源文件。提交 SHA 见 Git 历史。六视口目录和单文件交互检查范围见 §4。未定正式布局，真实检索、AI、工程与生产验证 NOT_RUN，验收保留。
+
+## 2026-12-28｜STUDIO-UX-20261228-05 · 同一容器与留存
+
+- 执行方 ChatGPT，基线 main f4750870874cbcc57fc4e721e09c3794fb87e76b，前批六文件回读相符。沿用既有入口 SHA，AUTHORITY_INDEX ba08026ca8db0da8917d796f73d268fb985eeed5，PLAN V6.31。复核 04-Discovery §1—4 与 lake/lake.js eec2e80bf7739ccf39003928b75ce4b62d3079c6。
+- 提交「design(studio): V0.5 同一容器内对照两种读法，分开保留来路和作者留存」。更新专项 README、索引和本记录，新增 05-Continuity.md 与 continuity/ 两源文件。提交由 Git 历史定位。两种载体六视口复测范围见 §5。真实检索、工程审计、生产验证 NOT_RUN。未代签。

@@ -173,3 +173,5 @@
 - **STUDIO-UX-20261228-02**｜[第二轮样稿与 Owner 反馈 §1—2](../../results/Studio/Immersive/02-Focus.md)。Owner 认可 V0.1 方向，继续研究舞台、墨痕及操作入口的注意力分配。适用本专项后续提案与试用，未签收 V0.2 或更改正式体验合同。
 
 - **STUDIO-UX-20261228-04**｜[自然语言起步与嵌入式协作试验 §1—3](../../results/Studio/Immersive/04-Discovery.md)。适用后续 Studio 体验研究。Owner 提出假设，未裁定嵌入方式或签收样稿。
+
+- **STUDIO-UX-20261228-05**｜[同一容器与留存 §1—3](../../results/Studio/Immersive/05-Continuity.md)。Owner 认可继续探索，不预定容器归属，不改变正式体验合同或验收。
