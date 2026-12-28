@@ -179,3 +179,8 @@
 - **STUDIO-UX-20261228-06**｜[研究回顾与跨次组稿 §1—3](../../results/Studio/Immersive/06-Synthesis.md)。Owner 认可两项探索方向，供本专项继续试验，非工程变更或产品验收。
 
 - **STUDIO-UX-20261228-07**｜[在原处改稿](../../results/Studio/Immersive/07-Author.md) · 独立设计试验，非施工依据，未验收。
+
+
+## 9. 第二轮定点整改施工准备入口
+
+- **STC06-TARGETED-REMEDIATION-PREP-20261228**｜[《第二轮定点整改启动审查与施工任务编排报告》](../../results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md)（V1.0，WAITING_FOR_OWNER_REVIEW）。适用2026-12-28第二轮18条差额的Owner集中审核及后续获明确授权的本地接收；按PLAN §3.4、STC-06原卡及原准入执行。不是新施工计划、工程授权、产品设计修订或验收。未审核及另行启动前不施工；原CURRENT施工断点不变，独立Studio研究不受影响。
