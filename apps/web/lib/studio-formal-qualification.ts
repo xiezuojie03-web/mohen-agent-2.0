@@ -26,7 +26,7 @@ type AuditDep = {
 // MOHEN_GATE_MACHINE_SIGNING_ENABLED=true 显式开启（Owner 2026-12-08 授权）。
 // 无论哪种范围，签发都走独立 pg 会话 + mohen_gate_signer_m5_machine 角色 + 机器令牌，
 // 申请方（应用）与签发方（机器）始终分离，不是自签。
-function machineSigningAllowed(): boolean {
+export function machineSigningAllowed(): boolean {
   if (process.env.MOHEN_GATE_MACHINE_SIGNING_ENABLED === "true") return true;
   const url = process.env.DATABASE_URL;
   if (typeof url !== "string" || !url.trim()) return false;
@@ -55,7 +55,7 @@ function machineSignerAuthority() {
   return signerAuthority;
 }
 
-async function machineDecide(d: {
+export async function machineDecide(d: {
   candidateId: string; requestId: string; result: string; ruleVersion: string;
   validUntil: string; receipt: Record<string, unknown>; expectedAuditId: string | null;
 }): Promise<string> {

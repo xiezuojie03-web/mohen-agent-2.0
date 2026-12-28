@@ -41,8 +41,29 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, reason: "gate_review_invalid_input" }, { status: 400 });
   if (process.env.MOHEN_GATE_MACHINE_DATABASE_URL === undefined)
     return NextResponse.json({ ok: false, reason: "machine_signer_connection_required" }, { status: 503 });
+  const consumer = body.consumer === undefined ? "producer" : String(body.consumer);
+  if (consumer !== "producer" && consumer !== "agent")
+    return NextResponse.json({ ok: false, reason: "gate_review_invalid_input" }, { status: 400 });
+  if (consumer === "agent" && (candidateId === null || !UUID.test(candidateId)))
+    return NextResponse.json({ ok: false, reason: "gate_review_invalid_input" }, { status: 400 });
 
   try {
+    if (consumer === "agent") {
+      const { createRuleGateReviewer } = await import("../../../../../../tools/rule-gate-reviewer.mjs");
+      const { machineDecide, machineSigningAllowed } = await import("../../../../lib/studio-formal-qualification");
+      const { queryRows } = await import("@mohen/data-access");
+      if (!machineSigningAllowed())
+        return NextResponse.json({ ok: false, reason: "machine_signing_isolation_required" }, { status: 503 });
+      const reviewer = createRuleGateReviewer({
+        query: queryRows as unknown as (sql: string, params?: Record<string, unknown>) => Promise<unknown[]>,
+        decide: machineDecide,
+        projectId,
+        consumer: "agent",
+        log: () => {},
+      });
+      const outcome = await reviewer.review({ gate, dryRun, candidateId });
+      return NextResponse.json({ ok: outcome.status !== "FAIL", ...outcome }, { headers: { "cache-control": "no-store" } });
+    }
     const { runGateReview } = await import("../../../../../../tools/rule-gate-reviewer.mjs");
     const outcome = await runGateReview({ gate, projectId, candidateId, attestStageBinding: true, dryRun });
     return NextResponse.json({ ok: outcome.status !== "FAIL", ...outcome }, { headers: { "cache-control": "no-store" } });
