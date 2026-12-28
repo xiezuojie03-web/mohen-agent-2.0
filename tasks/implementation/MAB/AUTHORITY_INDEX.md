@@ -166,3 +166,7 @@
 - **持久化约束：** `specs/data-production/PERSISTENCE_BINDING_CONTRACT.md` §6.1、§6.5，约束Preference真源、个人数据生命周期、临时导出副本、删除关系与备份/审计状态；不预设新表或Migration。
 - **原始决策追溯：** `tasks/results/MAB/MAB_Owner专项产品决策与岗位权责账户治理机制裁决_20261216_V0.1.md`（MAB-OWNER-PD-20261216-01 §PD-02/03/08）。该报告仅为历史来源/追溯证据，不是后续执行必须反复读取的日常规则入口。
 - **继承执行规则：** PLAN V6.31 §1.1第7项及§4.3；TASK_EXECUTION_PROTOCOL V1.5 §10。若旧报告、旧CURRENT或旧工作包仍保留待决文字，先修正状态镜像；不得重复要求Owner确认。
+
+## 8. 独立产品体验研究入口
+
+- **STUDIO-UX-20261228**｜[《Studio 沉浸式研究与创作体验重新构思》](../../results/Studio/Immersive/README.md) §1—3 为 Owner 反馈、授权和设计起点，§4—7 为待验证假设、取舍及成果导航。适用本次 Studio 体验研究与后续经确认的设计修订。专项独立于 STC-06 施工和验收，不修改 R4 现行适用范围，不作为工程变更指令。正式体验修订按 MHKA-02 §16 回到原权威文件。

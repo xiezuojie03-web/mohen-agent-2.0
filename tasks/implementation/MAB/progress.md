@@ -3605,3 +3605,22 @@ fc219364… → 158e907da9116b804dae698a2627473b7619d81f → 实际HEAD 158e907d
   4. **其他连接与 Live 前置 HOLD（阻断对应必验连接）**：C-01、C-03 反向、C-04 同源新链、C-07、C-08；H-10 `explore_sessions` 库层 RLS 0 policy/grants、H-11、H-12、H-13。责任与解除信号逐项见矩阵 `connections_8` / `mapping_40`。
   5. **R-12 / R-05 / R-08 / R-11 局部未验**：真实读屏与真机触屏 NOT_VERIFIED（本机无真实读屏/真机环境）；Membership/Grant 第 6 类正向 0 行（按 Owner 单人兼任原则不虚构第二自然人）；WAT-020 正向媒资字节 200 未触发；生产正向导出/删除按零副作用边界只在隔离库验证。
 - 判定：**Batch-20 未整卡准出、不提交 Owner 最终签收（不代签）**；阶段状态保持 `STC06_IMPLEMENTATION_IN_PROGRESS / STC06_INTEGRATION_ACCEPTANCE_NOT_READY`，阶段 C 未关闭（仅 Owner 本人正式签收才关闭）。**施工主线（README 唯一原序 Batch-00—20）至此已全部执行**：20 张卡均按 A18 现行依据核差、准入内定点施工/部署/生产只读核验并逐卡回执；Batch-20 的必验阻断项已逐项列明责任方、解除信号与复验入口，待 Owner 决定是否正式签收、授权解除阻断项或指示后续复验。Owner 2026-12-27 指示「完成全部 Batch 施工主线」已执行完毕；Owner 最终验收结论与签收保留。
+
+## 2026-12-28｜STUDIO-UX-20261228 · 独立研究立项
+
+- Owner 认可 Studio 反思并正式授权体验优先、UI 可调整、适配才复用。执行方 ChatGPT。首次反思 8f47ad3b，立项基线 main 257e6f308619c68fe291250d7c2b915895a6891f，PLAN V6.31，CURRENT 记录工程核验 4504369e。六入口 blob 如下。
+  - AGENTS.md 43d33e3f6ca9666cc19afaddc1a8eafb64583e45
+  - CAPABILITY_STATUS.md be7dd4a1372a3736e9e0285d29424f71c90ab36e
+  - tasks/implementation/MAB/PLAN.md ed8974e43b14d13d65b1f60c8bee0c2aca017cdc
+  - tasks/implementation/MAB/AUTHORITY_INDEX.md 0abec337dbcb79026e8cf2ac0c9585485d26b251
+  - tasks/implementation/MAB/TASK_EXECUTION_PROTOCOL.md 5d3c8f6f444489d812fe7f7aa6c3b7657f58383c
+  - CURRENT.md 86ca0d82e8096325f85f3bbb5f69b19618d469a1
+- 设计依据（同一 HEAD）：
+  - governance/mhka/MHKA-01_Value_and_Strategy.md §1/5/7 aa537b7860d783a084385830233778b731e6315d
+  - governance/mhka/MHKA-02_Humanistic_Product_and_Experience.md §3/7/15.3/16 277c2a1746f5e62bd973d3281f2189049f6fa3dc
+  - specs/experience-ui/MOHEN_PRODUCT_EXPERIENCE_CONTRACT.md §2/5 e621e53c9bfe6b2c773f896e52d335625ac83791
+  - tasks/implementation/PDW/唯一设计初稿交付包/墨痕_PDW-06_R4_全平台整合交互原型_V0.1.html p2RenderStage、p2Visual*、p2GatePanel、agentDockWidth 0102249b419409ee6696347db81ce9527b0e9435
+  - tasks/implementation/PDW/唯一设计初稿交付包/技术规范/全局底座/全局体验底座与墨痕行为技术规范_V1.1.md 并列协作及窄屏降级 2669309cb75e7a2d1ca766552d22662a9129c23a
+  - tasks/implementation/MAB/OWNER_WORKING_AGREEMENT.md §1—3 ed6f44e49b4774b5396eb5af7d73bf57cc2162b8
+  - governance/mhka/MHKA-04_Agent_and_Professional_Capabilities.md §4—6 5f16a42079d097eff07b5c42574ce05093e278f0
+- 提交「docs(studio): 成立《Studio 沉浸式研究与创作体验重新构思》独立专项，保存 Owner 认可的设计起点」。新增 tasks/results/Studio/Immersive/README.md，更新 AUTHORITY_INDEX §8 和本记录。核对 R4 入口和宽度 320—520、默认 400、五阶段含回退、验收保留与设计假设分界。提交 SHA 见本条 Git 历史，提交后按同一提交回读。没有施工变更、能力状态变化或代签。工程测试、生产及用户验证 NOT_RUN。
