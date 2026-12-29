@@ -1,0 +1,111 @@
+{
+  "protocol": "STC06-TARGETED-REMEDIATION-20261228",
+  "batch": "19",
+  "title": "WATCH 双向交接与个人行为（0 新代码：308 准入核差 + 当前部署只读回归 + 既有证据继承）",
+  "verdict": "PASS_LIMITED",
+  "batch_close": "整卡技术准出（限制性）",
+  "verified_at": "2026-12-29 (UTC+8)",
+  "baseline": {
+    "head": "4c6d51e8ce64d4e0e9b8a90054c2a3aae1f1def4",
+    "origin_main": "4c6d51e8ce64d4e0e9b8a90054c2a3aae1f1def4",
+    "worktree_clean": true,
+    "current_deployment": {
+      "id": "dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP",
+      "commit": "dcb1abd6",
+      "alias": "mohen-agent-2-0.vercel.app",
+      "source": "inherited from Batch-13 targeted remediation deployment receipt"
+    }
+  },
+  "reading_scope": [
+    "tasks/results/MAB/STC-06/Batch-19.md（主责 8 项：WAT-012/013/014/015/016/018、XWK-008/009；WP-G3-04/G3-05 验收、施工速查、C-05 判定与 A18 定点依据）",
+    "tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 19 行（04-01、03-04 / V06/V05）、§2 04-01",
+    "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv 中 a18_current_wp_batch='*/ 19' 的 8 行 step1_4_* 与 a18_* 字段",
+    "既有回执：STC06_BATCH19_PROD_VERIFY_20261224.json（16/16）、STC06_BATCH19_DEPLOY_SOURCE_VERIFY_20261224.json、STC06_BATCH19_A18_PROD_VERIFY_20261227.json（10/10）、progress.md 2026-12-24/27 Batch-19 段",
+    "直接源码：apps/web/lib/watch-explore-handoff.ts、apps/web/app/watch/WatchGallery.tsx、apps/web/app/explore/ExploreWorkbench.tsx、apps/web/app/api/explore/sessions/[id]/return/route.ts"
+  ],
+  "admission_reconciliation": {
+    "count": 8,
+    "new_code_admitted": 0,
+    "conclusion": "8 项均无本轮可执行新代码授权；WAT-012/XWK-008 窄 C-03 WATCH→EXP→原 WATCH 已由 2026-12-24 提交 dca9f2bb 落地并经生产 16/16 + 2026-12-27 A18 10/10 核验，当前 HEAD/部署源码均保留；WAT-013 第 7 类、WAT-014/015/016/018 C-05 DEFER/HOLD、XWK-009 仅适配器要求均不放开。本批 0 新代码、0 迁移、0 路由、不重新部署。",
+    "rows": {
+      "WAT-012": "PARTIAL_ADMIT_B_WATCH_EXP_HANDOFF_AND_RETURN_RESTORE（窄 WATCH→EXP→原章节往返已证；反向 EXP→WATCH Live 源端未证）",
+      "XWK-008": "BLINE_ADMIT_WATCH_TO_EXP_HANDOFF_REQUIREMENTS_ONLY（与 WAT-012 同一方向，仅要求）",
+      "WAT-013": "KEEP_UNVERIFIED_EVIDENCE_GAP_NO_NEW_TASK（第 7 类，origin_snapshot 非普遍起源谱系证据）",
+      "WAT-014": "HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION（收藏按钮禁用、零写）",
+      "WAT-015": "HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION（稍后继续禁用；与 Batch-17 Resume 窄正证分离）",
+      "WAT-016": "HOLD_C05_DEPENDENCY_DEFER_NO_B_ADMISSION（个人札记禁用、零写）",
+      "WAT-018": "HOLD_C05_DEPENDENCIES_NOT_READY_NO_TASK_ADMITTED（WATCH→Personal 明确入口未接）",
+      "XWK-009": "BLINE_ADMIT_WATCH_TO_PERSONAL_ADAPTER_REQUIREMENTS_ONLY（仅要求；watchEndpoint NOT_CONNECTED、PersonalDataGrant 默认拒绝）"
+    }
+  },
+  "inherited_evidence": [
+    "STC06_BATCH19_PROD_VERIFY_20261224.json：16/16 PASS（C-03 窄往返、C-05 禁用零写与负例）",
+    "STC06_BATCH19_A18_PROD_VERIFY_20261227.json：10/10 PASS（401/403 Owner-only 隔离、origin_verification、C-03/C-05 文案、DB 只读计数）",
+    "dca9f2bb：apps/web/lib/watch-explore-handoff.ts、POST/GET explore sessions 白名单与 origin_verification、POST return 精确重核、WatchGallery/ExploreWorkbench 双向文案与锚点"
+  ],
+  "code_diff_check": {
+    "new_files": 0,
+    "modified_files": 0,
+    "migrations": 0,
+    "routes": 0,
+    "redeploy": false,
+    "note": "50748803..HEAD 中 Batch-19 路径改动仅 dca9f2bb（2026-12-24 已交付）与 Batch-14 A18 EXP 只读视图增量 68c2535f，均属既有继承"
+  },
+  "production_readonly_regression": {
+    "mode": "IDE 浏览器宿主网络只读 fetch（不执行客户端 JS，避免 C-05 页面加载自动 POST SAVE_POSITION）；全程 GET，0 写方法",
+    "api": [
+      {"path": "/api/explore/sessions/<uuid>", "cred": "omit", "status": 401, "reason": "login_required", "cache": "private, no-store, max-age=0"},
+      {"path": "/api/personal/saves", "cred": "omit", "status": 401, "reason": "login_required", "cache": "private, no-store, max-age=0"},
+      {"path": "/api/explore/sessions/<nonexistent uuid>", "cred": "QA", "status": 403, "reason": "forbidden"},
+      {"path": "/api/explore/sessions/c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd", "cred": "QA", "status": 200, "cache": "private, no-store", "keys": ["ok", "session", "origin_verification"], "session_keys": ["session_id", "intent", "title", "archived", "origin_snapshot", "created_at"], "archived": true, "note": "session 不含 owner_user_id；origin_verification 为合法只读核验结果（归档态非可恢复正例）"},
+      {"path": "/api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c", "cred": "QA", "status": 403, "reason": "forbidden", "note": "异主会话不暴露存在性"},
+      {"path": "/api/personal/saves", "cred": "QA", "status": 200, "cache": "private, no-store, max-age=0", "keys": ["ok", "saves"], "active_saves": 1, "note": "只读，未新增保存"},
+      {"path": "/api/works/published", "cred": "omit", "status": 200, "cache": "no-store", "keys": ["works"], "count": 1}
+    ],
+    "ui": {
+      "explore_from_watch": "/explore?from=watch&topic=home-water-city&object=…&revision=…&chapter=2&session_id=9c14d94e-…&return=/watch?work=…&revision=…&chapter=2 200（13,072B，12 chunk 零失败）：命中 exp-return-watch-session 2、exp-watch-origin-check 1、「返回原作品（重核会话与资格）」1、「正在重核返回资格…」1、「不静默切换到其他修订或其他作品，也不恢复旧缓存权限。」1、「来源资格重核未通过」1、「WATCH 来源会话核验」1、「前往 WATCH 浏览当前合格作品」1",
+      "watch": "/watch 200（12,004B，13 chunk 零失败）：命中 watch-start-explore-handoff 1、「在 EXP 中继续探索」1、「正在核验并交接…」1、「不传递观看进度，也不写个人空间」1、watch-personal-gap 8、「收藏、札记与继续体验尚未接入」1、「观看与停留不会自动形成兴趣或收藏」2（C-05 三按钮安全禁用）"
+    },
+    "db_readonly": {
+      "before": ".mohen/_b19_state_before.json",
+      "after": ".mohen/_b19_state_after.json",
+      "equal": true,
+      "diff_keys": [],
+      "counts": {
+        "public.explore_sessions": 3,
+        "public.watch_sessions": 13,
+        "personal.personal_saves": 15,
+        "personal.personal_collections": 8,
+        "personal.personal_action_notes": 9,
+        "personal.personal_copies": 0,
+        "personal.write_receipts": 188,
+        "personal.personal_data_grants": 0,
+        "personal.resume_items_active": 0,
+        "publication.works": 22,
+        "publication.published_pointers": 7,
+        "read_model.world_projections": 21,
+        "control.qualification_current_visual_stage": 0,
+        "public.research_tasks": 79,
+        "studio.projects": 45,
+        "supabase_migrations.schema_migrations": 65
+      }
+    }
+  },
+  "local_verification": {
+    "targeted_unit": "3 文件 29/29 PASS（stc06-b19-watch-handoff-personal-gates 19、stc06-g19-watch-bidirectional-hold 7、stc06-batch08-b19-media-candidate-projection 3）",
+    "typecheck": "NOT_RUN（0 代码变更）",
+    "full_suite": "继承 Batch-13 同代码 HEAD 231 文件 2049 passed / 2 skipped"
+  },
+  "third_owner_acceptance": {
+    "gate": "PLAN §3.4 第三次强制验收（19→20 前，HOME、EXP、WATCH、个人空间与六面伙伴真实入口逐项收藏/札记/续接/返回）",
+    "status": "NOT_TRIGGERED_BY_THIS_RECEIPT",
+    "reason": "C-05 收藏/札记/稍后继续/进入 Personal Space 仍 DEFER/NOT_CONNECTED（未获准入与前置 H-09/H-10/H-14/H-15 未闭合）；依据 Owner 2026-12-27 指示 STC06-OWNER-20261227-02（验收暂不给结论，继续完成全部 Batch 主线），不代签、不宣称第三次验收通过，按 README 唯一原序继续 Batch-20，并将 C-05 DEFER 列为最终签收影响项。"
+  },
+  "retention_boundaries": [
+    "WAT-012/XWK-008 反向 EXP→WATCH Live 源端未证（XWK-005 HOLD、EXP 详情 423）；H-12 完整 Live EXP Session/Focus/Trail/Branch/Checkpoint 持久化与 H-10 数据库层 RLS/GRANT 未闭合",
+    "WAT-013 第 7 类不增项；C-05（WAT-014/015/016/018）与 XWK-009 保持 DEFER/NOT_CONNECTED（禁用与零写入），不由 Batch-17 Resume 窄证据推定开通",
+    "旧 Batch-19 Chromium 端到端与 POST 创建/归档/越界负例写入探针（16/16）作为同源既有证据继承，本批 0 代码变更不重跑",
+    "四次 Owner 验收（含第三次）未触发，不代签"
+  ],
+  "conclusion": "Batch-19 整卡技术准出（限制性：0 新代码 + 308 准入核差 + 当前部署只读回归 + 既有 2026-12-24/27 证据继承）；下一张唯一允许卡 = Batch-20（集成与真实回归；README 唯一顺序 14→15→16→13→17→18→19→20）。"
+}
