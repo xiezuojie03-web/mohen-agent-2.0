@@ -1,0 +1,108 @@
+{
+  "protocol": "STC06-TARGETED-REMEDIATION-20261228",
+  "batch": "18",
+  "title": "HOME、EXP 到目标工作面（0 新代码：308 准入核差 + 当前部署只读回归 + 既有证据继承）",
+  "verdict": "PASS_LIMITED",
+  "batch_close": "整卡技术准出（限制性）",
+  "verified_at": "2026-12-29 (UTC+8)",
+  "baseline": {
+    "head": "23fb6b02321cd5cd79dfd745533dcff63d3ae498",
+    "origin_main": "23fb6b02321cd5cd79dfd745533dcff63d3ae498",
+    "worktree_clean": true,
+    "current_deployment": {
+      "id": "dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP",
+      "commit": "dcb1abd6",
+      "alias": "mohen-agent-2-0.vercel.app",
+      "source": "inherited from Batch-13 targeted remediation deployment receipt"
+    }
+  },
+  "reading_scope": [
+    "tasks/results/MAB/STC-06/Batch-18.md（主责 15 项：EXP-025/026/027、HOM-011—015、STD-010、XWK-001—005、XWK-013；WP-G4-03/WP-G5-04 验收、施工速查与 A18 定点依据）",
+    "tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 18 行（03-04、01-02 / V05/V04）、§2 03-04、§2 01-02",
+    "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv 中 a18_current_wp_batch='*/ 18' 的 15 行 step1_4_* 与 a18_* 字段",
+    "既有回执：STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json（15/15）、STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json、STC06_BATCH18_A18_PROD_VERIFY_20261227.json（9/9）、progress.md 2026-12-24/27 Batch-18 段",
+    "直接源码与差异：apps/web/app/components/HomeDiscoveryStage.tsx、apps/web/lib/explore-entry.ts、apps/web/lib/watch-entry.ts、apps/web/app/explore/ExploreWorkbench.tsx、apps/web/app/explore/page.tsx"
+  ],
+  "admission_reconciliation": {
+    "count": 15,
+    "new_code_admitted": 0,
+    "conclusion": "15 项主核能力均无本轮可执行新代码授权；HOM-011/HOM-012/HOM-015/EXP-027 目标端/源端有限适配已由 2026-12-24 提交 02282f49/5dc0654e 落地并经生产 15/15 核验，2026-12-27 A18 只读回归 9/9 继承。4504369e..HEAD 中 HomeDiscoveryStage.tsx 差异仅为 Batch-13 HOM-002 空态加载守卫与显式演示入口（dcb1abd6），不涉及 exploreHref/watchHref/publishedWorkWatchHref；explore-entry.ts、watch-entry.ts、explore/page.tsx、ExploreWorkbench.tsx 零变更。故本批 0 新代码、0 迁移、0 路由、不重新部署。",
+    "rows": {
+      "HOM-011": "PARTIAL_ADMIT_B_EXP_LIVE_ORIGIN_CONTEXT_AND_RETURN_ADAPTER_ONLY; HOLD_HOME_LIVE_CARD_SOURCE_PENDING_HOM003; HOLD_QUALIFIED_OBJECT_FOCUS_AND_LIVE_E2E（Live 知识卡正向链受 G5 visual_stage=0 与详情 API 423 限制）",
+      "HOM-012": "PARTIAL_ADMIT_B_HOME_WATCH_WORKREF_SOURCE_ADAPTER_ONLY; HOLD_C02_WATCH_TARGET_ACCEPTANCE_STC05; HOLD_G229_AND_85_PRODUCTION_RELEASE（精确 WorkRef 源端适配继承）",
+      "HOM-015": "INHERIT_HOM012_SHARED_WORKREF_ADAPTER_NO_DUPLICATE_TASK; HOLD_C02_STC05_LIVE_E2E; KEEP_G229_AND_85_HOLD（不新增独立任务）",
+      "EXP-027": "PARTIAL_ADMIT_B_FE_DATA_RETURN_ANCHOR_ONLY; HOLD_H12_FULL_LIVE_EXPLORE_RESUME_STATE; KEEP_G229_G_HOLD; KEEP_H13_RELATION_EVIDENCE_BOUNDARY; KEEP_TIME_BOUNDARY; KEEP_EXP_E2E_NOT_VERIFIED",
+      "HOM-013": "HOLD_PRODUCTLEVEL_AUTHORITY_SOURCE_REQUIRED_NO_NEW_CREATOR_ROLE; KEEP_G229_AND_85_HOLD; KEEP_FORMAL_REVIEWER_PENDING（C-07 GL-013 权威源 HOLD）",
+      "XWK-003": "A_LINE_ADMIT_PD05_HOME_STUDIO_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY（A 线设计补充）",
+      "XWK-004": "A_LINE_ADMIT_EXP_STUDIO_DESIGN_SUPPLEMENT_REQUIREMENTS_ONLY（A 线设计补充）",
+      "XWK-005": "HOLD_DIRECT_CODE_PATH_LOCATION_REQUIRED（直接路径定位已具，B 线释放前置未满足）",
+      "XWK-001": "BLINE_ADMIT_C01_HANDOFF_ADAPTER_REQUIREMENTS_ONLY_HOLD_H11_H12_G02（仅要求）",
+      "XWK-002": "BLINE_ADMIT_C02_HOME_WATCH_ADAPTER_REQUIREMENTS_ONLY_HOLD_G02_D02（仅要求）",
+      "HOM-014": "KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_B3_CAPABILITY_CLAUSE_AND_MAPPING_E00（第 7 类）",
+      "EXP-025": "KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING（第 7 类）",
+      "EXP-026": "KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING（第 7 类）",
+      "STD-010": "HOLD_C_CAPABILITY_LEVEL_B3_MAPPING_AND_TRIGGER_EVIDENCE_NO_NEW_TASK（C 线证据复核）",
+      "XWK-013": "KEEP_UNVERIFIED_NO_NEW_TASK_NO_A_B_C_ADMISSION（第 7 类）"
+    }
+  },
+  "inherited_evidence": [
+    "STC06_BATCH18_CROSS_SURFACE_PROD_VERIFY_20261224.json：15/15 PASS，含 Chromium 端到端与 02282f49/5dc0654e 适配证据",
+    "STC06_BATCH18_DEPLOY_SOURCE_VERIFY_20261224.json",
+    "STC06_BATCH18_A18_PROD_VERIFY_20261227.json：9/9 PASS（401/423 失败关闭、Live C-01 origin-refs 诚实降级、C-02 目标重核注记、HOM-015 撤回失败关闭、DB 只读计数）",
+    "apps/web/lib/explore-entry.ts（safeExploreReturnAnchor 限定 /、/watch、/explore；buildHomeReturnHref；resolveExploreReturnHref；buildExploreSelfHref ≤512）、apps/web/lib/watch-entry.ts（safeReturnAnchor/parseWatchEntry/buildWatchHref）"
+  ],
+  "code_diff_check": {
+    "new_files": 0,
+    "modified_files": 0,
+    "migrations": 0,
+    "routes": 0,
+    "redeploy": false,
+    "checked_diff_4504369e_to_HEAD": "HomeDiscoveryStage.tsx 仅 Batch-13 HOM-002 空态加载与演示入口；explore-entry.ts/watch-entry.ts/explore/page.tsx/ExploreWorkbench.tsx 零变更"
+  },
+  "production_readonly_regression": {
+    "mode": "IDE 浏览器宿主网络；fetch 只读（不执行目标页客户端 JS，避免自动 Server Action/POST）；全程 GET，0 写方法",
+    "checks": [
+      {"name": "EXP 详情失败关闭（匿名）", "paths": ["/api/explore/entities/<uuid>", "/api/explore/relations/<uuid>", "/api/explore/events/<uuid>"], "status": 401, "reason": "login_required", "cache": "private, no-store, max-age=0"},
+      {"name": "EXP 详情失败关闭（QA）", "paths": ["/api/explore/entities/<uuid>", "/api/explore/relations/<uuid>", "/api/explore/events/<uuid>"], "status": 423, "reason": "qualified_projection_required", "cache": "public, max-age=0, must-revalidate"},
+      {"name": "HOM-010/HOM-012 精确 WorkRef 输入源", "path": "/api/works/published", "status": 200, "cache": "no-store", "keys": ["works"], "count": 1, "exact": [["b7334ac0-aa67-46f3-ad09-763bfc17ed66", "98030499-0a89-4176-b0a2-091b815543a8"]]},
+      {"name": "C-01 Live 入口交入引用与失败关闭", "path": "/explore?from=home&return=water-city&topic=home-water-city&card=test-card&focus=test-focus&object=11111111-1111-4111-8111-111111111111&objectType=entity&revision=22222222-2222-4222-8222-222222222222&question=万安桥&phase=0.4200", "status": 200, "htmlLen": 12840, "chunks": 12, "chunkErr": 0, "hits": {"explore__origin-refs": 1, "data-object-mode": 1, "入口交入引用（LIVE": 1, "未作为已核验焦点）": 1, "返回来处": 2, "起点：交入对象不可用": 1, "交入对象不可用，未静默替换为其他对象": 1, "对象引用：": 1}},
+      {"name": "HOM-012/C-02 HOME 源端观看入口", "path": "/", "status": 200, "htmlLen": 13150, "chunks": 11, "chunkErr": 0, "hits": {"进入观看": 4, "进入观看后由观看页重新核验当前发布与观看资格": 1}},
+      {"name": "HOM-015 共享链目标端撤回/换版失败关闭", "path": "/watch", "status": 200, "htmlLen": 12004, "chunks": 13, "chunkErr": 0, "hits": {"返回锚点": 3, "作品已撤回或发布修订已推进，交接已取消": 1}}
+    ],
+    "network": "Batch-18 回归窗口累计 115 个请求全部 GET（含 1 次瞬时 GET /watch net::ERR_TIMED_OUT，同次调用重试 200 成功），0 POST/PATCH/PUT/DELETE；未执行客户端 JS 故无不必要写请求",
+    "db_readonly": {
+      "before": ".mohen/_b18_state_before.json",
+      "after": ".mohen/_b18_state_after.json",
+      "equal": true,
+      "diff_keys": [],
+      "counts": {
+        "public.explore_sessions": 3,
+        "public.research_tasks": 79,
+        "studio.projects": 45,
+        "read_model.world_projections": 21,
+        "control.qualification_current_visual_stage": 0,
+        "publication.works": 22,
+        "publication.published_pointers": 7,
+        "public.watch_sessions": 13,
+        "public.watch_session_mutation_receipts": 45,
+        "personal.resume_items": 17,
+        "personal.write_receipts": 188,
+        "supabase_migrations.schema_migrations": 65
+      },
+      "note": "research_tasks=79（较 2026-12-27 的 78 多 1 条为期间其他已授权批次的既存数据，本窗口前后完全一致，未创建任何 Project/ResearchTask/Session）"
+    }
+  },
+  "local_verification": {
+    "targeted_unit": "7 文件 75/75 PASS（stc06-b18-cross-surface-entry 15、stc06-g18-cross-workface-hold 7、stc05-watch-entry 8、stc06-demo-cross-surface 7、stc06-batch08-b18-contract 21、stc02-home-perspectives 7、stc02-spatial-evidence-view 10）",
+    "typecheck": "NOT_RUN（0 代码变更）",
+    "full_suite": "继承 Batch-13 同代码 HEAD 231 文件 2049 passed / 2 skipped"
+  },
+  "retention_boundaries": [
+    "HOM-011/XWK-001 完整 Live C-01 知识卡正向链 NOT_VERIFIED（G5 visual_stage=0、HOME Live 知识卡空态、EXP 详情 423）；XWK-001 BE/DATA 服务端 ContextEnvelope 校验与 Session 绑定受 H-11/H-12/G-02 限制未实施",
+    "HOM-013/XWK-003 C-07 受 GL-013 ProductLevel 权威源限制继续 HOLD；XWK-004 C-08 仅 A 线设计；XWK-005 Live EXP→WATCH 源端未释放",
+    "EXP-027 H-12 完整 Live Session 恢复 HOLD（origin_snapshot 只读不等同完整恢复）；HOM-012/XWK-002 C-02 完整 Envelope 交接与 G-02/D-02 未闭合；HOM-015 完整 Live E2E 归 STC-05",
+    "EXP-025/EXP-026/HOM-014/STD-010/XWK-013 第 7 类不增项，未标 PASS/CAPABILITY_COMPLETE",
+    "四次 Owner 验收（PLAN §3.4）未触发，不代签"
+  ],
+  "conclusion": "Batch-18 整卡技术准出（限制性：0 新代码 + 308 准入核差 + 当前部署只读回归 + 既有 2026-12-24/27 证据继承）；下一张唯一允许卡 = Batch-19（WATCH 双向交接与个人行为；README 唯一顺序 14→15→16→13→17→18→19→20）。"
+}
