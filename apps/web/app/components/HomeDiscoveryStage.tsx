@@ -500,6 +500,8 @@ export default function HomeDiscoveryStage({
   }, []);
 
   const isDemo = dataMode === "DEMO";
+  // HOM-002 H01-FINAL-07.b：首请求未落定前不把等待呈现为确认空态（加载与 EMPTY/HOLD/ERROR 分立）。
+  const trackAwaitingFeed = dataMode === "loading" || (dataMode === "LIVE" && !liveFeedSettled);
   const focusedWork =
     dataMode === "LIVE" && focusedCardId
       ? livePublishedWorks.find((c) => c.cardId === focusedCardId) ?? null
@@ -618,19 +620,35 @@ export default function HomeDiscoveryStage({
       >
         <div className="r4-track mo-discovery__track">
           {cards.length === 0 ? (
-            <div className="r4-track-empty mo-discovery__empty" role="status">
-              <span className="mo-empty__mark">—</span>
-              <p>
+            <div
+              className="r4-track-empty mo-discovery__empty"
+              data-testid="home-track-empty"
+              data-track-state={isDemo ? "demo" : trackAwaitingFeed ? "loading" : liveStatus}
+            >
+              <span className="mo-empty__mark" aria-hidden="true">—</span>
+              <p role="status">
                 {isDemo
                   ? "当前视角暂无演示内容。"
-                  : liveStatus === "error"
-                    ? "读取真实发现内容失败。不会用设计样例或未验证内容充数。"
-                    : liveStatus === "hold"
-                      ? "部分专题的资格或权利尚未证实，暂不展示候选；其余已完成读取。不会用设计样例或未验证内容充数。"
-                      : liveStatus === "sparse" || liveStatus === "ready"
-                        ? "部分专题已有合格内容，但当前尚无逐卡可核验的已发布修订引用；按资格门禁不填充卡片。不会用设计样例充数。"
-                        : "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"}
+                  : trackAwaitingFeed
+                    ? "正在读取真实发现内容…"
+                    : liveStatus === "error"
+                      ? "读取真实发现内容失败。不会用设计样例或未验证内容充数。"
+                      : liveStatus === "hold"
+                        ? "部分专题的资格或权利尚未证实，暂不展示候选；其余已完成读取。不会用设计样例或未验证内容充数。"
+                        : liveStatus === "sparse" || liveStatus === "ready"
+                          ? "部分专题已有合格内容，但当前尚无逐卡可核验的已发布修订引用；按资格门禁不填充卡片。不会用设计样例充数。"
+                          : "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"}
               </p>
+              {/* HOM-002 H01-FINAL-07.a：Live 无合格内容时显式提供进入演示体验（复用 /demo 与 DemoSession，不自动切换）。 */}
+              {dataMode === "LIVE" && !trackAwaitingFeed && (
+                <Link
+                  className="mo-discovery__demo-link"
+                  href="/demo"
+                  data-testid="home-demo-entry"
+                >
+                  进入演示体验
+                </Link>
+              )}
             </div>
           ) : (
             <>

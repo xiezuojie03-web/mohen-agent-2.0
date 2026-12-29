@@ -2535,3 +2535,23 @@ body[data-mohen-docked="true"] .mo-shell-main {
   line-height: 1.6;
   color: #5b6f68;
 }
+
+/* HOM-002 H01-FINAL-07.a：Live 空态显式「进入演示体验」入口（复用 /demo 独立路由与 DemoSession，不自动切换） */
+.r4-curated .r4-track-empty:has(.mo-discovery__demo-link) {
+  flex-wrap: wrap;
+}
+.mo-discovery__demo-link {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  border: 1px solid var(--mo-line);
+  border-radius: 8px;
+  background: var(--mo-surface);
+  color: var(--mo-teal-700);
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mo-discovery__demo-link:hover {
+  background: var(--mo-teal-100);
+}
