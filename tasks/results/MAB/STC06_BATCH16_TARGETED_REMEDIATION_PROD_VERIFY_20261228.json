@@ -1,0 +1,495 @@
+{
+ "schema": "mohen.stc06.batch16-targeted-remediation-prod-verify.v1",
+ "at": "2026-12-29T00:45:41Z",
+ "verdict": "PASS",
+ "batch": "Batch-16",
+ "card": "16｜WATCH 正式消费与私有媒资（WP-G3-01/WP-G3-03 主责 14 项 WAT-001—009/011/020/021、XWK-006/017；本轮定点整改：0 新代码，准入核差 + 当前部署只读回归 + 既有证据继承）",
+ "requirement": "STC-06 第二轮定点整改 Batch-16 按准备文档 §0 表第 16 行（02-07 / V03；04-01/02来源版；原WATCH消费；WATCH §9–10；第二Owner验收）、§2 02-07（HOLD_AFFECTED_ACTION_ONLY）/04-01（HOLD_AFFECTED_ACTION_ONLY）/04-02（VERIFICATION_REQUIRED）与 §4 V-03 执行：按 308 准入逐项核差，既有已交付的 WATCH 消费/媒资实现与 2026-12-24/2026-12-27 证据按对象未变继承，不重复施工；在当前生产部署上做匿名只读回归（目录/详情/节目单/资格/相关/分享/撤回与无资格 404、媒体代理 fail-closed、/watch 页面与 chunk 文案）与 DB 状态前后比对；无新 C-05/公开范围/权利授权，不启用个人动作、不发布/撤回/改指针、不代签资格。",
+ "verbatim_anchors": {
+  "card_scope": "STC-05。依赖 09 合法发布、08 正文、03 字节。只改消费及代理，禁止代签资格或放宽权利。",
+  "card_reuse": "继承旧修订公开消费、匿名出处修复及撤回拒绝。媒资为空未触发真实字节、错哈希及越权路径，先找合法样本再验代理。",
+  "card_close": "WATCH接墨痕精确作品与章节。核目录、详情、播控、时码与历史时间、出处、Studio发布后可读、撤回拒读、合法媒体哈希和权限。17接进度，19接交互。 缺真实合法媒资只挂媒资。旧作回归不能替代主作品，禁止泄露内部出处。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。",
+  "card_quick_ref": "动工边界　WAT-009/011 原准入只补设计。按已获准的实际章节、目录及消费动作取证，未发布的能力不得因本卡列出验法就扩建。原 A 线设计范围 WAT-002 WAT-009 WAT-011 WAT-020。原保留、继承或补证范围 WAT-007 WAT-008 WAT-004 WAT-021 WAT-003 WAT-005 WAT-006。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。",
+  "card_revoke_negative": "同一公开修订保留一项合格来源，只撤另一资产的展示权。旧链接、缓存重取及登录后重试均不得返回受限字节，合法部分仍可读。作品整体撤回另验。缺合法样本时登记资产、用途和缺少的许可，不代签。",
+  "wp_g3_01_acceptance": "仅来源权利变化而作品未撤回时也须及时限制受影响展示，其他合格作品仍可读。查匿名及登录响应、缓存与页面，覆盖过期、撤回、错版、无资格、真实私有媒体撤权。不能以无媒体样本或六条历史指针放行。WAT-021按原范围补证，复杂媒介 D-01 DEFER。",
+  "wp_g3_03_acceptance": "缺对象、错误哈希、越权、撤回后的新请求拒绝，无私有键或直链泄漏。媒资失败不伪造展示，真实 HTTP 未证保留限制。",
+  "prep_batch16_row": "|16|02-07 / V03；04-01/02来源版|[16](Batch-16.md) 原WATCH消费；WATCH §9–10；第二Owner验收|",
+  "prep_02_07_status": "02-07｜同源新项目真实创作交付旅程：当前准备状态 HOLD_AFFECTED_ACTION_ONLY；审计事实：旧合格 b7334ac0…/98030499… 审核、发布、WATCH、撤回、重发成立；新 7ce6a081…/667253ab… publication_eligible=false、媒资 display/download/adapt/redistribute unknown、用途 m5-remediation，不能发布；同源质量未验。剩余动作：先满足原件用途权利、真实 Gate 与演员职责，再编排同一专用普通 Creator/Project/Root；完成至 09 先报验，16 读同一已发布版，20 集成而非先开；无合法数据明确 H，不拼旧项目。",
+  "prep_04_01_status": "04-01｜WATCH收藏、札记、稍后继续：当前准备状态 HOLD_AFFECTED_ACTION_ONLY；审计事实：WATCH 三按钮 disabled、个人 watchEndpointConnected=false；19 只验禁用零写；已有本人 saves/notes 服务、观看进度不代表跨面行为。原准入：WAT014/015/016/018 无 B；XWK009 仅适配要求。剩余动作：目前保持禁用、合法进度/本人关系独立保留；正式解冻后调用 STC04 既有服务，WATCH 不得直写私人表。Owner 待决：集中批准 C05/W05 逐动作准入。",
+  "prep_04_02_status": "04-02｜个人Resume来源范围与真实条目证据：当前准备状态 VERIFICATION_REQUIRED；审计事实：WATCH/JOURNEY 适配及进度/结束有正证；17 已静态修正非 READY 标签并禁用，EXP/STUDIO SOURCE_NOT_READY；QA read items 0，无有效写样本。剩余动作：先在合法普通本人旅程最小真实创建 WATCH/JOURNEY 条目、重开精确恢复；EXP/STUDIO 源未 READY H 维持禁止，原源端 15、05–08 负责交合法检查点。若复验确认问题再回 17 E。",
+  "prep_v03_row": "V-03 同源新创作交付（02-07）05—09/16/20｜合法真实原件媒资、用途和专业Gate/Independent Editorial职责，同一普通Creator/Project/Root，不借旧合格作品｜从一句委托U0、同源研究/U1、认识和导演/U2、自然语言改稿/U3、精确U4投稿；Admin审查/合法发布同Snapshot，WATCH同WorkRevision可读、撤回/合法重发｜权利缺或专业资格不符或作者自审即H；拒绝不改指针；撤回后再次消费拒绝；不得拼不同项目。09先验交付在16补观看，不开20提前凑证。",
+  "308_admission_batch16": [
+   "WAT-001：ADMIT_B_LINE_WATCH_WORLD_AND_PERSONAL_ACTION_INTEGRATION; KEEP_86_NOT_VERIFIED; KEEP_79_RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD（自身 HOLD：未接通并验证前不得启用个人动作）",
+   "WAT-002：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "WAT-003：KEEP_UNVERIFIED_NO_A_B_C_ADMISSION",
+   "WAT-004：ADMIT_INHERIT_EXISTING_EXACT_PUBLISHED_ENTRY_NO_NEW_TASK; KEEP_86_NOT_VERIFIED; KEEP_79_RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD",
+   "WAT-005：HOLD_D01_SCOPE_CONFLICT_NO_B_ADMISSION",
+   "WAT-006：PRODUCTION_EVIDENCE_PATH_DEFINED_KEEP_HOLD",
+   "WAT-007：KEEP_INHERIT_NO_NEW_TASK_PRESERVE_ENGINEERING_PRODUCTION_HOLD",
+   "WAT-008：ADMIT_INHERIT_EXISTING_IMPLEMENTATION_NO_NEW_A_B_C_TASK; KEEP_E2E_NOT_VERIFIED; KEEP_79_SCOPE_ONLY_RELATION_HOLD",
+   "WAT-009：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "WAT-011：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "WAT-020：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "WAT-021：HOLD_PRODUCTION_EVIDENCE_NOT_READY_NO_RETEST",
+   "XWK-006：BLINE_ADMIT_FE_BE_DATA_TARGETED_REMEDIATION_REQUIREMENTS_ONLY",
+   "XWK-017：BLINE_ADMIT_PUBLISHED_POINTER_G5_EXACT_REVISION_BINDING_REQUIREMENTS_ONLY"
+  ],
+  "source": "tasks/results/MAB/STC-06/Batch-16.md（主责 14 项 WAT-001—009/011/020/021、XWK-006/017；整卡准出、WP-G3-01/G3-03 验收与 A18 定点依据）；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 16 行、§2 02-07/04-01/04-02、§4 V-03；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-16 14 项准入字段"
+ },
+ "alias": "https://mohen-agent-2-0.vercel.app",
+ "start_commit": "a34f5effa444a962fcd122953afa600b174e8a07",
+ "code_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+ "new_code_in_this_batch": false,
+ "new_code_note": "本批 0 新代码、0 迁移、0 路由变更、不重新部署：WATCH 消费与媒资代理实现为 2026-12-24 已交付（`apps/web/lib/publication-watch-sql.mjs`、`apps/web/lib/publication.ts`、`apps/web/app/api/works/published/route.ts`、`apps/web/app/api/works/media/[assetId]/route.ts`、`apps/web/app/api/public/works/*`、`apps/web/app/watch/WatchGallery.tsx`，commit 9f2048e9）；2026-12-27 A18 轮只读核验 8/8 已覆盖同一部署对象。逐项 308 准入：WAT-002/009/011/020 仅 A 线设计（未准入 FE/BE/DATA 代码）；WAT-004/007/008 继承既有实现无新任务；WAT-003 第 7 类；WAT-005 复杂音视频 D-01 DEFER 无 B 准入；WAT-006/021 仅生产证据路径 HOLD；XWK-006/017 仅定点整改要求不授权实施；WAT-001 虽 B 线准入但自身 HOLD「未接通并验证前不得启用个人动作」与 C-05 DEFER 一致，不越过启用个人动作。故本轮不写码。",
+ "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+ "deployment_ready_state": "READY（沿用 2026-12-28 Batch-14/15 记录；本轮 api.vercel.com 状态查询因 shell 出站网络阻断 NOT_RUN，以别名应用响应与 explore/watch chunk 哈希延续作为旁证继承）",
+ "deployment_target": "production",
+ "deployment_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+ "deployment_note": "沿用当前生产 READY 部署（commit bdc12bb6）；本轮 deploy 源包/状态查询 NOT_RUN（环境网络阻断），不写 DEPLOY_SOURCE_VERIFIED。",
+ "environment_notes": [
+  "shell 出站网络在本窗口部分阻断：git HTTPS push 与 shell 直连生产别名不可用；GitHub 同步仍走既有 GitHub REST git data API 逐对象校验；生产探测经 IDE 内置浏览器（宿主网络）与 WebFetch 完成；DB 只读经 Supabase pooler（pg）完成；api.vercel.com 状态查询 NOT_RUN。",
+  "已登录浏览器直接加载 /watch 时，页面自动调用 POST /api/watch/sessions（SAVE_POSITION，WP-G3-02/Batch-17 功能），对 QA 本人 device_scope=default 的 WATCH 会话做一次进度保存（见 production_verification.incidental_write）。该行为非本卡修改，此后全部探测改为匿名 fetch(credentials:'omit')，未再触发任何写请求。"
+ ],
+ "inherited_evidence": [
+  "tasks/results/MAB/STC06_BATCH16_WATCH_MEDIA_PROD_VERIFY_20261224.json（2026-12-24 生产 HTTP+浏览器 34/34 PASS：目录/详情/节目单/资格/相关/分享、6 条 legacy 指针不在目录且详情/分享 404、媒体代理拒绝、浏览器 chapter=2 定位第 3 章、导演时码与历史时间分离、来自管理发布入口、来源權利收紧非撤回实测）",
+  "tasks/results/MAB/STC06_BATCH16_WATCH_CONSUMER_VERIFY_20261227.json（2026-12-27 只读核验 8/8 PASS：已发布 1 部 b7334ac0/98030499 与未撤回指针一致、撤回指针零泄露、媒体随机 uuid 404、WATCH chunk C-05 DEFER 文案、计数前后一致）",
+  "tasks/results/MAB/STC06_BATCH16_DEPLOY_SOURCE_VERIFY_20261224.json（DEPLOY_SOURCE_VERIFIED，commit 9f2048e9）",
+  "progress.md 2026-12-24 Batch-16 段与 2026-12-27 Batch-16 段（含限制：缺合法私有媒资字节正例、WAT-020/011/002/009 A 线设计、WAT-006/021 生产证据、WAT-003 第 7 类、WAT-005 D-01 DEFER）"
+ ],
+ "scope_of_this_run": {
+  "reconciliation_result": "按 308 准入与准备文档 §2 02-07/04-01/04-02 及 §4 V-03：14 项中无一存在本轮可实施但未实施的新代码差额——WAT-002/009/011/020 仅 A 线设计（2026-12-27 A18 已补齐设计，不产生代码授权），WAT-004/007/008 继承既有实现，WAT-003 第 7 类只登记，WAT-005 D-01 DEFER，WAT-006/021 生产证据路径 HOLD（WAT-021 缺合法私有媒资样本），XWK-006/017 仅要求不授权实施，WAT-001 的 B 线接线受其自身 HOLD 与 C-05 DEFER 约束不启用。04-01 三按钮仍 disabled（C-05 DEFER），04-02 保持 VERIFICATION_REQUIRED（WATCH/JOURNEY 来源正证继承，EXP/STUDIO SOURCE_NOT_READY 维持；本轮未做写样本，不代签），02-07/V-03 保持 H（新项目 667253ab 无发布指针，publication_eligible=false 权利/用途缺口未解除，需 Owner 对原件 display 权利与用途的政策决定）。故本轮 0 新代码、0 迁移、0 路由变更、不重新部署。",
+  "actions_executed": "只读：匿名（浏览器 fetch credentials:'omit' 与 WebFetch）GET /api/works/published、/api/public/works 系列（列表/详情/节目单/资格/相关/分享，正向与撤回路）、/api/works/media/* 多个负例、/api/watch/sessions 匿名 401；/watch 页面与 chunk 文案扫描；浏览器打开 /watch?work=…&revision=… 检查 DOM（期间已登录页面自动发出 1 次 POST /api/watch/sessions SAVE_POSITION，见 incidental_write）；DB 前后只读状态比对。除该 1 次自动保存外未调用任何写接口、未创建会话、未改发布指针/权利/资产。",
+  "no_new_tables_or_grants": "零新表/列/Schema/写入/权限/迁移/新路由；未改 WatchGallery 与公开/媒体路由；未启用 C-05 个人动作；未新发布/撤回/重发。"
+ },
+ "files_changed": [],
+ "production_verification": {
+  "deployment": {
+   "alias": "https://mohen-agent-2-0.vercel.app",
+   "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+   "commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+   "watch_chunk": "/_next/static/chunks/app/watch/page-6f32cd4cd360a0b5.js"
+  },
+  "anonymous_readonly": {
+   "GET /api/works/published": {
+    "status": 200,
+    "cache_control": "no-store",
+    "count": 1,
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "source_schema": "studio",
+    "top_level_keys": [
+     "works"
+    ],
+    "work_keys": [
+     "work_id",
+     "revision_id",
+     "title",
+     "description",
+     "revision_no",
+     "published_at",
+     "content",
+     "source_schema",
+     "studio_beats"
+    ],
+    "content_keys_incl_media": [
+     "beats"
+    ],
+    "leaked_fields": []
+   },
+   "GET /api/public/works": {
+    "status": 200,
+    "cache_control": "no-store",
+    "ok": true,
+    "works_count": 1
+   },
+   "GET /api/public/works/<eligible>": {
+    "status": 200,
+    "ok": true
+   },
+   "GET /api/public/works/<eligible>/program": {
+    "status": 200,
+    "ok": true,
+    "beats": 4
+   },
+   "GET /api/public/works/<eligible>/eligibility": {
+    "status": 200,
+    "ok": true,
+    "eligible": true,
+    "reason": "qualified_for_watch"
+   },
+   "GET /api/public/works/<eligible>/related": {
+    "status": 200,
+    "ok": true,
+    "related": []
+   },
+   "GET /api/public/works/<eligible>/share": {
+    "status": 200,
+    "ok": true,
+    "shareable": true,
+    "share_url": "/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8",
+    "revision_no": "2"
+   },
+   "withdrawn_work": {
+    "GET /api/public/works/931d4ae0-ce89-4509-8cb8-d2d484cba730": {
+     "status": 404,
+     "body": {
+      "ok": false,
+      "reason": "not_found"
+     }
+    },
+    "GET /api/public/works/931d4ae0-ce89-4509-8cb8-d2d484cba730/share": {
+     "status": 404,
+     "body": {
+      "ok": false,
+      "shareable": false,
+      "reason": "not_published"
+     }
+    }
+   },
+   "legacy_pointer_without_watch_qualification": {
+    "GET /api/public/works/cdc6212b-1410-4c4b-b08e-db32da4edffa": {
+     "status": 404,
+     "body": {
+      "ok": false,
+      "reason": "not_found"
+     }
+    },
+    "GET /api/public/works/cdc6212b-1410-4c4b-b08e-db32da4edffa/share": {
+     "status": 404,
+     "body": {
+      "ok": false,
+      "shareable": false,
+      "reason": "not_published"
+     }
+    }
+   },
+   "random_work": {
+    "GET /api/public/works/00000000-0000-4000-8000-000000000000": {
+     "status": 404,
+     "body": {
+      "ok": false,
+      "reason": "not_found"
+     }
+    }
+   },
+   "media_proxy_fail_closed": {
+    "GET /api/works/media/<random uuid>": {
+     "status": 404,
+     "cache_control": "no-store",
+     "len": 0
+    },
+    "GET /api/works/media/not-a-uuid": {
+     "status": 404,
+     "cache_control": "no-store",
+     "len": 0
+    },
+    "GET /api/works/media/dd0ffa3b-db10-4673-9fa8-eed17e7e3246": {
+     "status": 404,
+     "cache_control": "no-store",
+     "len": 0,
+     "note": "该资产 display=allowed(scan_page) 但未被任何 watch 合格作品引用，按代理规则 404 无字节"
+    },
+    "GET /api/works/media/0d6e4447-1f0e-4adc-9365-049e65196628": {
+     "status": 404,
+     "cache_control": "no-store",
+     "len": 0,
+     "note": "photo 资产 rights_by_action={} 无 display 许可，404"
+    }
+   },
+   "watch_sessions_anon": {
+    "GET /api/watch/sessions?work_id=…&revision_id=…&device_scope=default": {
+     "status": 401,
+     "cache_control": "private, no-store, max-age=0",
+     "body": {
+      "ok": false,
+      "reason": "login_required"
+     }
+    }
+   },
+   "webfetch": {
+    "GET /api/works/published": {
+     "body_keys": [
+      "works"
+     ],
+     "contains_storage_key": false,
+     "contains_private_originals": false,
+     "contains_signed_url": false,
+     "contains_content_hash": false
+    },
+    "GET /api/public/works/931d4ae0-ce89-4509-8cb8-d2d484cba730": {
+     "body": {
+      "ok": false,
+      "reason": "not_found"
+     }
+    }
+   }
+  },
+  "ui_verification": {
+   "url": "https://mohen-agent-2-0.vercel.app/watch?work=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision=98030499-0a89-4176-b0a2-091b815543a8",
+   "page_status": 200,
+   "dom_facts": {
+    "title_shown": true,
+    "chapter_01_of_04": "01 / 04",
+    "first_chapter_title": "先把四条钉牢",
+    "director_timecode_labels": "每章显示「导演时码」00:00 / 00:11 / 00:23 / 00:36（与历史时间分离标签）",
+    "no_media_honest_state": "图文阅读 · 暂无可播放媒体",
+    "c05_buttons_disabled": [
+     "收藏",
+     "札记",
+     "继续体验"
+    ],
+    "c05_defer_note": "收藏、札记与继续体验尚未接入（C-05 DEFER：个人数据服务 H-09/H-10/H-14/H-15 未关闭）。",
+    "no_auto_behavior_note": "观看与停留不会自动形成兴趣或收藏；后续只记录你的明确动作。",
+    "disabled_buttons_all": [
+     {
+      "name": "上一章",
+      "disabled": true
+     },
+     {
+      "name": "依据",
+      "disabled": true
+     },
+     {
+      "name": "参考资料",
+      "disabled": true
+     },
+     {
+      "name": "收藏",
+      "disabled": true
+     },
+     {
+      "name": "札记",
+      "disabled": true
+     },
+     {
+      "name": "继续体验",
+      "disabled": true
+     }
+    ],
+    "no_scan_hint": "本作暂未绑定可展示的原件扫描页。",
+    "no_source_hint": "本章未提供可读出处。",
+    "mohen_host_count": 1
+   },
+   "chunk_text_scan": {
+    "chunk": "/_next/static/chunks/app/watch/page-6f32cd4cd360a0b5.js",
+    "status": 200,
+    "len": 43128,
+    "hits": {
+     "收藏、札记与继续体验尚未接入": 1,
+     "观看与停留不会自动形成兴趣或收藏": 2,
+     "个人收藏与继续": 2,
+     "导演时码": 3,
+     "C-05 DEFER": 1
+    }
+   },
+   "network_trace": {
+    "total": 26,
+    "get": 25,
+    "post": 1,
+    "post_note": "见 incidental_write；其余为页面/脚本/服务端组件预取与请求 GET"
+   }
+  },
+  "incidental_write": {
+   "what": "已登录（QA）浏览器加载 /watch?work=b7334ac0…&revision=98030499… 时，页面自动发出 POST /api/watch/sessions（SAVE_POSITION，WP-G3-02/Batch-17 的观看进度保存，非本卡改动）",
+   "request": {
+    "method": "POST",
+    "path": "/api/watch/sessions",
+    "status": 200,
+    "cache_control": "private, no-store, max-age=0"
+   },
+   "response": {
+    "ok": true,
+    "action": "SAVE_POSITION",
+    "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+    "revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+    "playhead": 2,
+    "chapter_ref": "2",
+    "playhead_unit": "CHAPTER_INDEX",
+    "device_scope": "default",
+    "row_version": 5,
+    "session_state": "ACTIVE",
+    "completion_state": "NOT_MARKED",
+    "replayed": false
+   },
+   "db_effect": {
+    "watch_session_id": "2cd26593-f832-4626-aa1a-fc5a07ef469e",
+    "owner_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+    "before_row_version": 4,
+    "after_row_version": 5,
+    "updated_at": "2026-12-29T00:43:22.962Z",
+    "new_receipt_id": "081a3ced-25db-4c80-9d16-3c2181b098ef",
+    "watch_session_mutation_receipts_count_after": 45,
+    "watch_sessions_count_after": 13
+   },
+   "impact": "仅 QA 本人 device_scope=default 的 WATCH 进度行新增一版（更新而非新建，行数不变），属 QA 测试账号数据；发布指针/撤回/作品/修订/资产/原件/studio 提交与个人写入回执/领域事件计数全部不变（前后比对 equal=true）。未撤销该行（不追加更多写入），如实登记。"
+  },
+  "db_state": {
+   "before_after_equal": true,
+   "diff_keys": [],
+   "counts": {
+    "pointers": 7,
+    "withdrawals": 6,
+    "works": 22,
+    "pub_revisions": 52,
+    "assets": 7,
+    "private_originals": 101,
+    "studio_asset_revisions": 179,
+    "studio_submissions": 8,
+    "write_receipts": 188,
+    "domain_events": 209
+   },
+   "pointers": [
+    {
+     "work_id": "cdc6212b-1410-4c4b-b08e-db32da4edffa",
+     "revision_id": "2baa5211-a21d-498f-a87d-c7627359e15d",
+     "source_schema": "publication",
+     "published_at": "2026-10-28 13:26:55.824739+00"
+    },
+    {
+     "work_id": "7818d595-feee-4860-ad0a-25052df1c763",
+     "revision_id": "34c95ef1-5af4-4f78-9873-8c35dd351f3f",
+     "source_schema": "publication",
+     "published_at": "2026-10-28 13:53:40.083281+00"
+    },
+    {
+     "work_id": "20f1f373-81fb-490c-ba7c-ac72cc2537ba",
+     "revision_id": "23c76f13-f69c-49fb-b147-ab1d426fa59c",
+     "source_schema": "publication",
+     "published_at": "2026-10-28 16:52:11.761458+00"
+    },
+    {
+     "work_id": "4e519b72-0473-4d3e-b637-8097e24f0db0",
+     "revision_id": "a9fd72bc-e757-4c3b-bde7-7de0df48c2ab",
+     "source_schema": "publication",
+     "published_at": "2026-10-28 16:52:45.713921+00"
+    },
+    {
+     "work_id": "5b42577e-a4d6-4024-b1f9-99d0d788c9ec",
+     "revision_id": "825a56c9-ccb8-45fa-a0ba-c55df6b67f04",
+     "source_schema": "publication",
+     "published_at": "2026-11-10 08:23:58.554+00"
+    },
+    {
+     "work_id": "01168ebf-c0c1-42ce-ab55-c0adbe909f60",
+     "revision_id": "71a73d24-7515-437c-87d8-12efe8ac528e",
+     "source_schema": "publication",
+     "published_at": "2026-11-12 14:02:40.071+00"
+    },
+    {
+     "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+     "studio_revision_id": "98030499-0a89-4176-b0a2-091b815543a8",
+     "publication_id": "b84d08d2-8097-47ad-b900-e9b5f40b50aa",
+     "source_schema": "studio",
+     "published_at": "2026-12-23 13:46:20.825747+00",
+     "withdrawals_same_publication": 0
+    }
+   ],
+   "withdrawals": {
+    "total": 6,
+    "distinct_works": [
+     "32217c75-5e4b-f86c-4c65-10af6366e12b",
+     "931d4ae0-ce89-4509-8cb8-d2d484cba730",
+     "b7334ac0-aa67-46f3-ad09-763bfc17ed66（均为旧 publication_id，当前指针 publication_id b84d08d2 无撤回）"
+    ]
+   },
+   "assets": {
+    "count": 7,
+    "items": [
+     {
+      "asset_id": "0d6e4447-1f0e-4adc-9365-049e65196628",
+      "title": "万安桥",
+      "kind": "photo",
+      "status": "verified",
+      "rights_by_action": "{}"
+     },
+     {
+      "asset_id": "93695f9a-e677-43ef-ab33-7a62c65f18e2",
+      "title": "普济桥",
+      "kind": "photo",
+      "status": "verified",
+      "rights_by_action": "{}"
+     },
+     {
+      "asset_id": "730ff3cb-f9dd-4973-aef2-3600d67aae3e",
+      "title": "迎祥桥",
+      "kind": "photo",
+      "status": "verified",
+      "rights_by_action": "{}"
+     },
+     {
+      "asset_id": "645483b8-928b-4959-a72b-96670198a73d",
+      "title": "颐浩寺遗址",
+      "kind": "photo",
+      "status": "verified",
+      "rights_by_action": "{}"
+     },
+     {
+      "asset_id": "cb1b641f-02f3-4a8f-b34c-111fe213c0a6",
+      "title": "杨浦滨江绿化带夜景",
+      "kind": "photo",
+      "status": "verified",
+      "rights_by_action": "{}"
+     },
+     {
+      "asset_id": "36c0a39a-4cdf-4161-9b0e-199a6d78306c",
+      "title": "Time Shipper 雕塑",
+      "kind": "photo",
+      "status": "verified",
+      "rights_by_action": "{}"
+     },
+     {
+      "asset_id": "dd0ffa3b-db10-4673-9fa8-eed17e7e3246",
+      "title": "松江府志7 · 第35页",
+      "kind": "scan_page",
+      "status": "verified",
+      "rights_by_action": "{\"display\": \"allowed\"}"
+     }
+    ]
+   },
+   "private_originals": {
+    "total": 101,
+    "by_state": [
+     {
+      "state": "PENDING",
+      "storage_bucket": "mohen-private-originals",
+      "n": 6
+     },
+     {
+      "state": "STORED_VERIFIED",
+      "storage_bucket": "mohen-private-originals",
+      "n": 95
+     }
+    ]
+   },
+   "note": "`.mohen/_b16_state2.mjs` 前后各一轮（`.mohen/_b16_state_before.json` / `_b16_state_after.json`），10 个比对键完全一致（equal=true, diff_keys=[]），所有 WATCH 对象未被本批复核改写。"
+  }
+ },
+ "local_checks": {
+  "code_changes": "无（本批 0 新代码）。",
+  "targeted": {
+   "command": "CI=true npx vitest run --config vitest.unit.config.ts <8 files>",
+   "files": 8,
+   "passed": 63,
+   "detail": "stc06-g16-watch-consumption-hold 7、stc05-watch-entry 8、watch-studio-content 4、stc06-watch-public-projection 9、stc06-watch-sessions-api081 14、stc05-watch-view-model 5、stc06-17-watch-resume-source 8、stc06-b16-studio-watch-sql 8"
+  },
+  "full_suite": {
+   "command": "CI=true npx vitest run --config vitest.unit.config.ts（本窗口 Batch-15 同 HEAD 运行）",
+   "result": "首轮 229 passed/1 failed（stc04-personal-route-auth 并发 5000ms 超时）/2 skipped；单文件重跑 4/4 PASS；合并有效 230 文件 2046 passed / 2 skipped"
+  },
+  "typecheck": "未运行（无代码变更，沿用既有基线）"
+ },
+ "ci_known_unrelated_failures": [
+  "GitHub Actions build job：MHKA engineering authority routing guard（AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION，既有无关失败；Batch-15 提交 a34f5eff CI 已确认为此步骤失败）",
+  "isolated-m1-http（既有无关失败）"
+ ],
+ "known_retained_boundaries": [
+  "缺真实合法媒资只挂媒资：当前唯一 watch 合格作品 b7334ac0/98030499 content 仅含 beats（无 media 字段），无被合格作品引用的 display=allowed 且 Bucket 有对象、SHA 校验通过的私有媒资；7 个资产中 6 个 photo rights_by_action={}、1 个 scan_page display=allowed 但未被合格作品引用。真实 WATCH 正向字节 200 与生产撤权正例未验，WAT-020/RC-REVIEW-21.b 保持 HOLD；媒体代理仅证 fail-closed（随机/非法/无引用/无权利均 404 no-store 零字节零泄露）。",
+  "WAT-002/009/011/020 仅 A 线设计（2026-12-27 A18 已补），无 FE/BE/DATA 代码准入；复杂媒介 D-01 DEFER、WAT-005 无 B 准入；WAT-003 第 7 类证据不足只登记；WAT-006 播控/位置回执生产证据归 Batch-17；WAT-021 生产证据路径 HOLD（不得以旧回执冒充撤权正例）；XWK-006/017 仅要求不授权实施。",
+  "WAT-001 的个人动作接线未启用：/watch 的收藏/札记/继续体验三按钮 disabled 且注明 C-05 DEFER；个人 watchEndpointConnected=false；观看页面仅做 WP-G3-02 观看进度自动保存（QA 已登录会话中自动触发一次 SAVE_POSITION，属 Batch-17 既有功能，非本卡新增写入路径）。",
+  "02-07 / V-03 第二 Owner 验收（同源新创作交付）保持 HOLD_AFFECTED_ACTION_ONLY：新项目 667253ab/7ce6a081 无发布指针（7 条指针无此项目）、publication_eligible=false、媒资 display/download/adapt/redistribute unknown、用途 m5-remediation；需 Owner 对原件用途/权利政策决定及真实同源 U0—U4 证据，不能拼旧合格作品；09 先验交付在 16 补观看，20 不提前凑证。",
+  "04-01 保持 HOLD_AFFECTED_ACTION_ONLY（WATCH 三按钮禁用零写）；04-02 保持 VERIFICATION_REQUIRED（WATCH/JOURNEY 来源正证继承，EXP/STUDIO SOURCE_NOT_READY 维持；本轮未造写样本、不代签 Resume 正向）。",
+  "H-09/H-10/H-12/H-13/H-14/H-15、C-05 DEFER、WAT-009/011 设计与 D-01 复杂媒介限制保持；四次 Owner 验收未做，不代签。"
+ ],
+ "test_data_cleanup": "复核本身为只读；唯一数据库变更为已登录浏览器加载 /watch 触发的自动 SAVE_POSITION，作用于 QA 本人 device_scope=default 的既有 WATCH 会话行 2cd26593-f832-4626-aa1a-fc5a07ef469e（row_version 4→5，playhead/chapter_ref=2，updated_at 2026-12-29T00:43:22.962Z），新增回执 081a3ced-25db-4c80-9d16-3c2181b098ef（watch_session_mutation_receipts 45）；watch_sessions 行数仍 13。所有 WATCH 发布/撤回/作品/修订/资产/原件/Studio 提交与 personal.write_receipts/domain_events 计数前后一致（equal=true）；未撤销该行（避免追加写写入），如实登记为 QA 测试账号进度数据。",
+ "next_step": "Batch-16 整卡技术准出（限制性：0 新代码 + 准入核差 + 当前部署只读回归 + 既有 2026-12-24/2026-12-27 证据继承）。按 README §18 唯一顺序 14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-13（HOME 发现、视图与附近；先核既有回执与 308 准入，仍有准入内差额才动工，不得并行或跳卡）。"
+}
