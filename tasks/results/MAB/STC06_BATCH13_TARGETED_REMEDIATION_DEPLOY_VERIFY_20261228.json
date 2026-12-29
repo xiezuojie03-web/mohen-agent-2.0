@@ -1,0 +1,35 @@
+{
+ "schema": "mohen.deploy-verification.v1",
+ "verified_at": "2026-12-29T01:00:02Z",
+ "batch": "Batch-13-STC06-TARGETED-REMEDIATION-20261228",
+ "project_id": "prj_nzfi9XWLJKuIMxWGKmYUrNpcyLtV",
+ "team_id": "team_hUpVPUMnytgHi0OOs5YVc4NF",
+ "deployment_id": "dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP",
+ "deployment_url": "mohen-agent-2-0-ky5f2kmo7-napoles1.vercel.app",
+ "ready_state": "READY",
+ "source": "vercel-api-gitSource (POST https://vercel.com/api/v13/deployments?forceNew=1 with gitSource github repoId=1397238749 ref=sha)",
+ "deployment_commit_meta": {
+  "githubCommitSha": "dcb1abd6ca57f6952f4f8483de3d10a20a77dfe9",
+  "githubCommitRef": "main"
+ },
+ "aliases": {
+  "bound": [
+   "mohen-agent-2-0.vercel.app",
+   "mohen-agent-2-0-napoles1.vercel.app"
+  ],
+  "alias = production domain": true
+ },
+ "checks": {
+  "ready": true,
+  "commit_matches_origin_main_at_deploy": true,
+  "alias_bound_to_new_deployment": true
+ },
+ "manifest_note": "本轮为 gitSource 触发（Vercel 从 GitHub 拉取 dcb1abd6 源），未走 CLI staging 源包上传；逐文件源包 manifest（staging digest / 文件清单）NOT_RUN，故不写 CLI 源包型 DEPLOY_SOURCE_VERIFIED；以 READY + meta.githubCommitSha 一致 + 别名切到该部署 + 新页面 chunk 哈希变化与文案命中为部署生效实证。",
+ "verdict": "DEPLOY_READY_COMMIT_ALIAS_VERIFIED",
+ "deployment_aliases": [
+  "mohen-agent-2-0.vercel.app",
+  "mohen-agent-2-0-napoles1.vercel.app",
+  "mohen-agent-2-0-git-dcb1abd6ca57f6952f4f8483de3-c50445-napoles1.vercel.app"
+ ],
+ "created": null
+}

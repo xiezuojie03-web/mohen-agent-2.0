@@ -1,0 +1,265 @@
+{
+ "schema": "mohen.stc06.batch13-targeted-remediation-prod-verify.v1",
+ "at": "2026-12-29T01:00:57Z",
+ "verdict": "PASS",
+ "batch": "Batch-13",
+ "card": "13｜HOME 发现、视图与附近（WP-G4-01/G4-02 主责 11 项 HOM-001—010、HOM-016；本轮定点整改：HOM-002 H01-FINAL-07.a/b 前端定点修复 + 308 准入核差 + 当前部署只读回归 + 既有证据继承）",
+ "requirement": "STC-06 第二轮定点整改 Batch-13 按准备文档 §0 表第 13 行（03-01 / V05）、§2 03-01（P0/H；HOM-003/004 条件性 B 现有 read_model 完整逐卡；HOM-009 仅现有只读适配；HOM-016 状态适配；HOM-005—008 A-only，D02 DEFER；禁止新 API/Schema/数据生产写入）与 308 策略表 11 项准入执行：先核既有 2026-12-24/2026-12-27 回执与当前代码差额；对 HOM-002 两项已确认工程遗漏（H01-FINAL-07.a/b）在 Owner 2026-12-29 明确授权的本卡定点范围内做最小前端修复（知识轨道首请求落定前独立加载态；Live 空态显式「进入演示体验」链接到既有 /demo，不自动切换、不混 Demo fixture），随后部署并在当前生产做只读回归与 DB 前后比对。",
+ "verbatim_anchors": {
+  "card_scope": "STC-02。沿用 04 全局壳。公开作品卡依赖 16，个性化依赖 10、11，历史空间依赖 14。仅限制对应卡片或视图。",
+  "card_close": "HOME向墨痕交合格焦点。核真实来源、逐卡权利与修订、视角与尺度、推荐和附近适用边界。分别验真实合格卡、混合失效、空态、错误和已有返回锚点。18验真实目标往返，13不提前施工18。 按原延期范围处理。缺合法内容仅停对应卡，空态、示例或固定零结果不证明可发现。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。",
+  "card_quick_ref": "动工边界　HOM-005/006 原为设计补齐。三视图及多父路径先核现有实现，未见对应工程放行时只记差额，不因有设计就新建视图。原 A 线设计范围 HOM-005 HOM-006 HOM-007 HOM-008。原保留、继承或补证范围 HOM-001 HOM-002。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。",
+  "card_per_topic": "逐主题分流　上游没有精确目标资格时记录缺失输入与来源责任；已有合格输入而页面不出卡才排查投影与渲染。混合有效和失效卡逐项判，不能用一个空页面证明发现能力。多父路径按进入时的边和焦点返回。",
+  "wp_g4_01_acceptance": "逐主题验证 READY/SPARSE/EMPTY/ERROR 和 roam-all，缺资格不出卡，主题不串。单卡失效保留其他合法卡片，HOM-001/002 补线上逐卡与点击回返实证。",
+  "wp_g4_02_acceptance": "切换保持对象与焦点，多父路径可退回。拒绝定位仍可看策展线索，无授权不得个性化。D-02 DEFER，H-18 缺证不绘制。",
+  "wp_g4_01_delta_unit_07a": "H01-FINAL-07.a（原E1）：HOM-002空HOME缺明确Demo入口；验法：空态按现行明确入口规则进入/demo，Live不混fixture。",
+  "wp_g4_01_delta_unit_07b": "H01-FINAL-07.b（原E2）：首请求未结算即呈现空态；验法：加载与EMPTY/HOLD/ERROR分立，延迟请求不得显示虚假空态。",
+  "b3_l520": "没有合格Live内容时，保留完整舞台和诚实空态，并显式提供“进入演示体验”；不得自动把Demo数据混入Live。",
+  "prep_row13": "|13|03-01 / V05|[13](Batch-13.md) WP-G4-01/02；HOME §9–10、API §18|",
+  "prep_03_01_status": "03-01｜HOME真实知识卡：P0 / H / E/H/POS；审计事实：成功Live响应也setLiveCards([])，G5 visual_stage=0，21投影5含present_connections但缺G4-PL；公开Work卡和正确空态保留；原准入与范围：003/004条件性B现有read_model完整逐卡typedRef/revision/source/evidence/qualification/rights/updatedAt及topic隔离；009仅现有只读适配、渲染H；016状态适配；005—008 A-only，D02 DEFER；禁止新API/Schema/数据生产写入；剩余动作：STC-02合法G5/G4-PL逐卡数据生产由原知识/资格责任方先证（H）；不靠删除空态判断或fake数据；当输入完整，13 E消费适配及合法焦点、跨题隔离，同合法卡与权益状态；006等设计-only保持。",
+  "308_admission_batch13": [
+   "HOM-001：HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION; KEEP_B3_DESIGN_REVIEW_UNASSESSED; KEEP_TRIGGER_UNVERIFIED",
+   "HOM-002：HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION; KEEP_B3_DESIGN_REVIEW_UNASSESSED; KEEP_TRIGGER_UNVERIFIED（a18：H01-FINAL-07.a E1 / H01-FINAL-07.b E2 独立工程遗漏；a18_engineering_execution_basis_and_admission 明示“原准入字段…与限制/Owner门保持有效，设计依据已补不解除HOLD或产生新代码授权”）",
+   "HOM-003：PARTIAL_ADMIT_B_G5_LIVE_TYPED_CARD_PROJECTION_ONLY; HOLD_REAL_CARD_DATA_AND_CROSS_TOPIC_RELATIONSHIP_PROOF",
+   "HOM-004：PARTIAL_ADMIT_B_HOME_CARD_VIEWMODEL_FOCUS_AND_C01_HANDOFF_ONLY; HOLD_LIVE_CARD_INPUT_AND_WATCH_C02",
+   "HOM-005：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "HOM-006：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "HOM-007：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "HOM-008：ADMIT_A_DESIGN_ONLY_LIMITED",
+   "HOM-009：PARTIAL_ADMIT_B_HOME_PRESENT_CONNECTIONS_PROJECTION_ADAPTER_ONLY; HOLD_CARD_RENDERING_AND_LIVE_CONTENT_PENDING_HOM003_G4_PL",
+   "HOM-010：PARTIAL_ADMIT_B_HOME_PUBLIC_WORK_METADATA_CARDS_ONLY; HOLD_HOME_TO_WATCH_C02_HANDOFF_STC05",
+   "HOM-016：PARTIAL_ADMIT_B_HOME_TOPIC_G5_AVAILABILITY_STATE_ADAPTER_ONLY; HOLD_LIVE_CARD_CONTENT_PENDING_HOM003; HOLD_ROAM_ALL_AGGREGATE_AND_PRODUCTION_DENSITY_UNVERIFIED"
+  ],
+  "owner_authorization_20261229": "2026-12-29 本卡只读核差后向 Owner 报告：HOM-002 的两项已确认工程遗漏（H01-FINAL-07.a 空态缺显式「进入演示体验」入口—B3 L520；H01-FINAL-07.b 知识轨道首请求未落定即呈现空态）在生产仍真实存在，而 HOM-002 原准入注明“不产生新代码授权”。Owner 答复：授权本卡定点修复（限定 HomeDiscoveryStage + five-ui.css + 新测试，不新建 Demo 系统、不改 API/Schema/DATA、不越权扩项）。",
+  "source": "tasks/results/MAB/STC-06/Batch-13.md（主责 11 项 HOM-001—010、HOM-016；整卡准出、施工速查、WP-G4-01/G4-02 逐项验法与 A18 定点依据）；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 13 行、§2 03-01；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-13 11 项 step1_4_* 与 a18_* 字段；tasks/results/MAB/attachments/MAB-B3_全平台工程施工图册_V1.0.md L520；tasks/results/MAB/A16_STAGE2_ROOT_CAUSE_EVIDENCE/capability-root-cause-HOM-002-20261226.json"
+ },
+ "alias": "https://mohen-agent-2-0.vercel.app",
+ "start_commit": "cba7abd2c322024f23c6f4eef3f3724b0f98b21e",
+ "code_commit": "dcb1abd6ca57f6952f4f8483de3d10a20a77dfe9",
+ "new_code_in_this_batch": true,
+ "new_code_note": "仅在 Owner 授权的 HOM-002 两项工程遗漏范围内新增最小前端代码，零新 API、零 Schema/Migration/RLS/GRANT/Storage、零数据生产写入、未新建 Demo 系统、未改公开作品/WATCH 链路：① `apps/web/app/components/HomeDiscoveryStage.tsx` 新增 `trackAwaitingFeed = dataMode === \"loading\" || (dataMode === \"LIVE\" && !liveFeedSettled)`，知识轨道 `cards.length === 0` 分支在未落定前显示独立加载文案「正在读取真实发现内容…」与 `data-testid=\"home-track-empty\" data-track-state={demo|loading|<liveStatus>}`，加载先于 EMPTY/HOLD/ERROR 判定（修复 H01-FINAL-07.b）；② 同分支新增仅 `dataMode === \"LIVE\" && !trackAwaitingFeed` 时出现的 `<Link href=\"/demo\" data-testid=\"home-demo-entry\">进入演示体验</Link>`，复用既有 /demo 独立路由与 DemoSession（不 import/调用 enterDemoSession 等，不自动切换，Live 仍不混入 27 项 Demo fixture）（修复 H01-FINAL-07.a）；③ 空态状态文案 `<p role=\"status\">` 与 mark 保持（role=status 从容器移到文案段，避免 live region 内含可交互链接）；④ `apps/web/app/five-ui.css` 仅追加 `.mo-discovery__demo-link` 与 `.r4-curated .r4-track-empty:has(.mo-discovery__demo-link){flex-wrap:wrap}`（320px 可换行不溢出）；⑤ 新增 `tests/unit/stc06-batch13-home-loading-demo-entry.test.ts` 3 项。其余 10 项按 308 准入核对无本轮准入内新差额：HOM-009 仅只读投影适配（2026-12-27 A18 已交付，当前 main 未改）、HOM-003/004 条件性 B 现有 read_model 缺逐卡字段继续空态、HOM-016 逐专题状态继承、HOM-010 公开作品独立卡继承、HOM-005—008 仅 A 线设计、HOM-001/002 生产证据 HOLD。",
+ "deployment": "dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP",
+ "deployment_ready_state": "READY",
+ "deployment_target": "production",
+ "deployment_commit": "dcb1abd6ca57f6952f4f8483de3d10a20a77dfe9",
+ "deployment_note": "通过 Vercel API gitSource（POST https://vercel.com/api/v13/deployments?forceNew=1，github repoId=1397238749 ref/sha=dcb1abd6，shell 到 api.vercel.com 不可达改用 vercel.com/api）创建并轮询至 READY；别名 mohen-agent-2-0.vercel.app 已切到新部署；逐文件 staging manifest NOT_RUN（gitSource 非 CLI 源包上传），故不写 CLI 源包型 DEPLOY_SOURCE_VERIFIED，部署生效以 READY + meta.githubCommitSha + 别名 + 新页面 chunk 哈希/文案变化为证（证据见下一文件）。",
+ "deployment_evidence_file": "tasks/results/MAB/STC06_BATCH13_TARGETED_REMEDIATION_DEPLOY_VERIFY_20261228.json",
+ "environment_notes": [
+  "shell 出站网络在本窗口部分阻断：api.vercel.com fetch failed；vercel.com/api 可达（部署创建/轮询成功）；GitHub 同步经 GitHub REST git data API 逐对象校验推送（代码提交 dcb1abd6 与文档提交）；生产页面/接口探测走 IDE 内置浏览器（浏览器内 fetch(credentials:'omit') 匿名只读）与页面加载；DB 只读经 Supabase pooler（pg 6543）。",
+  "生产回归页面加载为已登录 QA 浏览器标签页；日志/接口核验使用页面内 fetch(credentials:'omit') 匿名请求；页面加载自身触发的唯一 POST 为 Next Server Action（本卡只读 readHomeDiscoveryFeedAction），DB 前后比对 equal=true，无任何数据改动。"
+ ],
+ "inherited_evidence": [
+  "tasks/results/MAB/STC06_BATCH13_HOME_PROD_VERIFY_20261224.json（2026-12-24 生产 26/26 PASS verdict true：真实合格公开作品卡 1 部与 /api/works/published 一致、混合失效差集 6 件不出卡、来源 display 权利可逆收紧→空态/WATCH 拒看→恢复后卡自动回来、错误态 role=alert + 恢复、六视角切换、320px 窄屏、墨痕焦点精确 WorkRef 与返回锚点、Demo 隔离 27 卡且 0 Server Action）",
+  "tasks/results/MAB/STC06_BATCH13_DEPLOY_SOURCE_VERIFY_20261224.json（DEPLOY_SOURCE_VERIFIED，commit 50748803，部署 dpl_CaVft8Gbnf9fqknu8AEAGEMhzmk5，staging digest 7206a10b…）",
+  "tasks/results/MAB/STC06_BATCH13_A18_PROD_VERIFY_20261227.json（2026-12-27 A18 增量 5/5 PASS：HOM-009 present_connections 只读投影适配、pending-g4-pl 注记、匿名 /api/works/published 1 部、DB 计数前后一致）与 STC06_BATCH13_A18_DEPLOY_SOURCE_VERIFY_20261227.json（DEPLOY_SOURCE_VERIFIED，commit 175b4d38，部署 dpl_wGHFvhcAqtbspbcCem8d8sKDjc64）",
+  "progress.md 2026-12-24 Batch-13 段、2026-12-27 Batch-13 A18 段（含限制：G5 visual_stage=0、HOM-003/004/009 生产正向未验、HOM-005—008 A 线设计、HOM-001/002 生产证据 HOLD、C-02 完整交接归 Batch-18）"
+ ],
+ "scope_of_this_run": {
+  "reconciliation_result": "按 308 准入逐项核当前真实差额：① HOM-002（a18 主责 WP-G4-01/13；H01-FINAL-07.a E1 / H01-FINAL-07.b E2）在生产与当前源码中确认两项未闭合工程遗漏——Live 空态无显式「进入演示体验」入口（仅 /about 页有 /demo 链接；B3 L520 要求空态显式提供），且知识轨道 `liveStatus` 初值 \"empty\"、卡片空分支无等待态守卫，首请求未落定即显示「暂无通过资格的内容…」；该两项原准入字段 HOLD_PRODUCTION_EVIDENCE_ONLY_NO_PRODUCTION_ACTION 注明不产生新代码授权，经 2026-12-29 向 Owner 报告并取得「授权本卡定点修复（限定 HomeDiscoveryStage + five-ui.css + 新测试）」后实施。② HOM-003/004：生产 control.qualification_current consumer='visual_stage' = 0，read-model-bridge 仅摘要无逐卡 typed ref@revision/source/evidence/rights/updatedAt → 按 hold_or_limit「现有 read_model 无法提供必需字段则继续空态/待补证」，不改空态保护、不新增 Schema/API。③ HOM-009：2026-12-27 A18 已交付只读投影适配（home-present-connections.ts + bridge + card + Stage pending note），本轮核 `git diff 175b4d38..HEAD -- apps/web/lib/home-present-connections.ts apps/web/app/actions/home-feed.ts apps/web/lib/read-model-bridge.ts apps/web/lib/home-card.ts apps/web/lib/home-perspectives.ts` 为空（仅本次 HomeDiscoveryStage 授权编辑），生产 5 条 present_connections 投影仍因缺 G5/G4-PL 不渲染。④ HOM-016/HOM-010 既有实现继承（6 专题 EMPTY+NO_G5_SUMMARY；公开作品 1 部正向）。⑤ HOM-005—008 仅 A 线设计，不写 B 线代码。⑥ HOM-001/002 生产证据路径 HOLD，本批页面访问不计为 85/79 原历史触发窗口证据。",
+  "actions_executed": "只读核差 + Owner 授权的最小前端修复 + 部署复验：修复前在当前部署（dpl_4EiJ…/commit bdc12bb6、chunk app/page-aba098897a12b54c.js）记录差额现场（匿名 GET / 200 13,110B；/api/works/published 200 no-store 1 部 b7334ac0/98030499；/api/public/works 200；浏览器 HOME DOM 空态文本 + 0 个 /demo 链接 + 1 公开作品卡 + host=1；Server Action 响应 status=EMPTY、6 topics EMPTY/NO_G5_SUMMARY、publishedWorks 1 条最小字段、无 content/studio_beats）；修改代码并提交 dcb1abd6、推送 origin/main、经 Vercel API gitSource 部署 dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP READY 后复验：新初始 HTML 含加载文案且不含旧空态文案、新 chunk app/page-f632eb6f0409535a.js 含全部新文案/链接、落定后 DOM data-track-state=empty + 进入演示体验链接（href=/demo）+ 空态 role=status 文案 + 公开作品卡 1 张 + pending-g4-pl 注记 + host=1、点击链接进入 /demo 页（h1 演示体验）且未写 DemoSession、匿名 /demo 200、浏览器 console 0 error、DB 前后一致。",
+  "authorization_note": "唯一超出“只读回归”的动作是 Owner 2026-12-29 明确授权的 HOM-002 H01-FINAL-07.a/b 两项前端定点修复及其部署；不新增 API/Schema/Migration/RLS/GRANT/Storage、不写生产数据、不发布/撤回/改指针、不启用 C-05 个人动作。"
+ },
+ "files_changed": [
+  "apps/web/app/components/HomeDiscoveryStage.tsx",
+  "apps/web/app/five-ui.css",
+  "tests/unit/stc06-batch13-home-loading-demo-entry.test.ts"
+ ],
+ "code_incident_before_fix": {
+  "observed_on": "https://mohen-agent-2-0.vercel.app （修复前部署 dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWJj / commit bdc12bb6）",
+  "initial_html": {
+   "GET /": {
+    "status": 200,
+    "len": 13110,
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+   }
+  },
+  "dom_after_settle": {
+   "knowledge_track_empty_text": "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。",
+   "demo_links_on_home": [],
+   "home_buttons": [
+    "搜索",
+    "通知",
+    "S",
+    "暂停漫游",
+    "←",
+    "→",
+    "漫游全部",
+    "江河与城市",
+    "器物与生活",
+    "文明与遗迹",
+    "文字与思想",
+    "艺术与人物",
+    "交流与远行",
+    "详情",
+    "墨"
+   ],
+   "published_work_cards": 1,
+   "mohen_host": 1
+  },
+  "source_fact": "HomeDiscoveryStage.tsx 卡空分支只有 liveStatus 五态分支（liveStatus 初值 \"empty\"），无 dataMode/liveFeedSettled 等待守卫（H01-FINAL-07.b）；空态块无 /demo 入口，全仓 /demo 仅见于 apps/web/app/about/page.tsx（H01-FINAL-07.a；A16 capability-root-cause-HOM-002-20261226.json 确认 HOM002-E-01）。",
+  "server_action_response": {
+   "status": "EMPTY",
+   "available": false,
+   "topics": "6×{status:EMPTY, summaryAvailable:false, qualifiedCardCount:0, emptyReason:NO_G5_SUMMARY}",
+   "summaries": "7×{entities:[],relations:[],storyCount:0,available:false,presentConnections:[]}",
+   "publishedWorks": [
+    {
+     "cardId": "published-work:b7334ac0-aa67-46f3-ad09-763bfc17ed66@98030499-0a89-4176-b0a2-091b815543a8",
+     "kind": "published_work",
+     "workRef": {
+      "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66",
+      "revision_id": "98030499-0a89-4176-b0a2-091b815543a8"
+     },
+     "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。",
+     "description": "",
+     "revision_no": "2",
+     "published_at": "2026-12-23 13:46:20.825747+00",
+     "source_schema": "studio"
+    }
+   ],
+   "publishedWorksStatus": "ready",
+   "leaked_content_or_studio_beats": false
+  }
+ },
+ "production_verification": {
+  "deployment": {
+   "alias": "https://mohen-agent-2-0.vercel.app",
+   "deployment": "dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP",
+   "commit": "dcb1abd6ca57f6952f4f8483de3d10a20a77dfe9",
+   "home_page_chunk": "/_next/static/chunks/app/page-f632eb6f0409535a.js"
+  },
+  "anonymous_readonly_after_fix": {
+   "GET /": {
+    "status": 200,
+    "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "len": 13150,
+    "initial_html_has_loading_text_正在读取真实发现内容": true,
+    "initial_html_has_old_empty_text_暂无通过资格的内容": false,
+    "initial_html_has_data_track_state": true
+   },
+   "GET /_next/static/chunks/app/page-f632eb6f0409535a.js": {
+    "status": 200,
+    "len": 20532,
+    "hits": {
+     "正在读取真实发现内容": true,
+     "进入演示体验": true,
+     "href_slash_demo": true,
+     "data-track-state": true,
+     "pending-g4-pl": true
+    }
+   },
+   "GET /demo": {
+    "status": 200,
+    "len": 13119,
+    "has_演示体验": true
+   },
+   "GET /api/works/published": {
+    "status": 200,
+    "cache_control": "no-store",
+    "len": 1839,
+    "count": 1
+   },
+   "GET /api/public/works": {
+    "status": 200,
+    "cache_control": "no-store"
+   }
+  },
+  "dom_after_settle_after_fix": {
+   "track_empty_element": {
+    "data_testid": "home-track-empty",
+    "data_track_state": "empty",
+    "role_status_text": "暂无通过资格的内容：没有绑定真实来源、修订与公开展示资格的数据。不会用设计样例或未验证内容充数。"
+   },
+   "home_demo_entry": {
+    "testid": "home-demo-entry",
+    "href": "/demo",
+    "text": "进入演示体验"
+   },
+   "before_settle_observed_during_this_run": "页面刚加载时（新部署）轨道元素 data-track-state=\"loading\"、文案为「正在读取真实发现内容…」、无 demo 链接（该状态在 Server Action 返回前出现，随后落定变为 empty + 链接）",
+   "published_work_cards": 1,
+   "present_connections_note": [
+    "pending-g4-pl"
+   ],
+   "mohen_host": 1,
+   "demo_banner_present": false,
+   "viewport": {
+    "scrollWidth": 584,
+    "clientWidth": 584
+   }
+  },
+  "demo_entry_click": {
+   "navigated_path": "/demo",
+   "h1": "演示体验",
+   "has_演示体验": true,
+   "demo_session_stored_after_click": false
+  },
+  "browser_console": {
+   "filter": "error",
+   "matched": 0,
+   "buffered_entries": 3
+  },
+  "network_trace": {
+   "total": 23,
+   "post": 1,
+   "post_note": "唯一 POST 为 `/` 的 Next Server Action（readHomeDiscoveryFeedAction，只读，响应 cache-control no-cache,no-store）；其余为页面/静态资源/`/api/session/me`/`/api/personal/preferences`/RSC 预取 GET；无写路由调用。"
+  },
+  "db_state": {
+   "before_after_equal": true,
+   "diff_keys": [],
+   "counts": {
+    "published_pointers": 7,
+    "withdrawals": 6,
+    "publication_works": 22,
+    "world_projections": 21,
+    "present_connections_nonempty_projections": 5,
+    "g5_qualification_current_visual_stage": 0,
+    "qualification_current_by_consumer": {
+     "agent": 2,
+     "producer": 74,
+     "watch": 2
+    },
+    "assets": 7,
+    "private_originals": 101,
+    "explore_sessions": 3,
+    "watch_sessions": 13,
+    "watch_session_mutation_receipts": 45,
+    "write_receipts": 188,
+    "domain_events": 209,
+    "schema_migrations": 65
+   },
+   "note": "`.mohen/_b13_state.mjs` 校验 `.mohen/_b13_state_before.json` / `_b13_state_after.json`：全部比对键一致（equal=true）；present_connections 非空投影 5 条由 `.mohen/_b13_pc.mjs` 核对结构（各项键 basis_text/entities/observed_state/open_questions/type）。"
+  }
+ },
+ "local_checks": {
+  "code_changes": "apps/web/app/components/HomeDiscoveryStage.tsx（+32/-10）、apps/web/app/five-ui.css（+20）、tests/unit/stc06-batch13-home-loading-demo-entry.test.ts（新增 3 项）",
+  "targeted": {
+   "command": "CI=true npx vitest run --config vitest.unit.config.ts <8 files>",
+   "files": 8,
+   "passed": 67,
+   "detail": "stc06-batch13-home-loading-demo-entry 3（新增）、stc02-home-perspectives 7、stc06-b13-home-public-work-cards 10、stc06-batch13-a18-home-present-connections 6、stc06-g13-home-feed-state 10、stc02-demo-exp-fixture 9、stc06-b18-cross-surface-entry 15、stc06-g18-cross-workface-hold 7"
+  },
+  "typecheck": "pnpm --filter @mohen/web typecheck PASS",
+  "full_suite": {
+   "command": "CI=true npx vitest run --config vitest.unit.config.ts",
+   "first_run": "230 passed / 1 failed（mab-m5-formal-chain-wiring 2 项超时 5000ms/15000ms，隔离库并发）/ 2 skipped；2047 passed / 2 failed / 2 skipped",
+   "single_file_rerun": "mab-m5-formal-chain-wiring.test.ts 4/4 PASS（12.5s）",
+   "effective": "231 文件通过 / 2 skipped（233）；2049 passed / 2 skipped（2051）"
+  }
+ },
+ "ci_known_unrelated_failures": [
+  "GitHub Actions run 52420864420 job build（check-run 162156174643）失败步骤 = `MHKA engineering authority routing guard`（既有无关失败；与 Batch-14/15/16 提交相同的失败步骤，非本批代码引入）"
+ ],
+ "known_retained_boundaries": [
+  "HOM-003/HOM-004 Live 知识对象卡保持诚实空态：生产 control.qualification_current consumer='visual_stage' = 0，read-model-bridge 仅返回聚合摘要（无逐卡 TypedRef@artifact_revision/source/evidence/rights/updatedAt），按 308 hold_or_limit「若现有 read_model 无法提供必需字段则继续空态/待补证，不新增 Schema 或生产数据」保持 setLiveCards([]) 与 countQualifiedCards 恒 0；责任在原知识/资格方数据生产（G5/G4-PL），本批未删除空态保护。",
+  "HOM-009 present_connections：生产 5 条投影 payload 带 present_connections 但无当前 G5 visual_stage 资格且缺逐条 L4 FindingRevision/G4-PL，仅显示 pending-g4-pl 待核验注记，不呈现内容（继承 2026-12-27 A18 限制）。",
+  "HOM-016 逐专题 READY/SPARSE/EMPTY/ERROR/HOLD 与 roam-all 聚合：本轮生产实测 6 专题均 EMPTY + NO_G5_SUMMARY（无 G5 摘要），状态合同由单测与既有 2026-12-24/27 证据继承；真实 HOLD/SPARSE 生产正例缺合格数据。",
+  "HOM-010 公开作品独立卡：生产 1 部合格作品（b7334ac0/98030499）正向展示，最小公开元数据（无 content/studio_beats）；6 条 legacy 发布指针（无 watch 资格）不出卡；公开作品 0→1 期间凭据/资格链不变。",
+  "HOM-005/006/007/008 仅 A 线设计（ADMIT_A_DESIGN_ONLY_LIMITED）：未新增三视图/语义层级/推荐/附近代码，D-02 语义推荐保持 DEFER，未读取设备位置，H-18 保持 BLOCKED_REAL_DATA。",
+  "HOM-001/002 生产证据 HOLD：85 触发 NOT_VERIFIED/TRIGGER_UNDETERMINED、79 RELATION_CONFIRMED_PRODUCTION_EVIDENCE_HOLD 保持；本批页面访问/浏览器核验不作为 85/79 原历史触发窗口证据。HOM-002 的两项 FE 工程遗漏已在本卡修复（H01-FINAL-07.a/b），其余历史触发条件不变。",
+  "C-02 完整交接（ContextEnvelopeV1 持久信封、目标端完整接收与失败返回）仍归 Batch-18；本卡仅维持既有 HOME→WATCH 精确 WorkRef 链接与 URL 返回锚点（2026-12-24 证据）。",
+  "四次 Owner 验收门（PLAN §3.4）未触发/未签收，不代签；Batch-13 本批为技术准出，不等于产品验收。"
+ ],
+ "owner_decision": "2026-12-29 Owner 授权本卡定点修复 H01-FINAL-07.a/b（范围限定 HomeDiscoveryStage + five-ui.css + 新测试；不新建 Demo 系统、不改 API/Schema/DATA）。",
+ "test_data_cleanup": "核差与回归全程只读（匿名 fetch credentials:'omit' + 页面加载只触发只读 Server Action）；修复前后 DB 比对 equal=true（pointers 7 / withdrawals 6 / works 22 / world_projections 21 / present_connections 非空 5 / G5 visual_stage 0 / assets 7 / private_originals 101 / explore_sessions 3 / watch_sessions 13 / watch_receipts 45 / write_receipts 188 / domain_events 209 / migrations 65）；未创建会话、未改指针/权利/资产、未进入 DemoSession（点击演示入口后 sessionStorage/localStorage 无 demo-session 存储）。",
+ "next_step": "Batch-13 整卡技术准出（限制性：Owner 授权内 2 项 FE 定点修复 + 308 准入核差 + 当前部署只读回归 + 既有证据继承）。按 README §18 唯一顺序 14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-17（WATCH 进度与个人继续体验）；其后 18→19→20。"
+}
