@@ -1,0 +1,306 @@
+{
+ "schema": "mohen.stc06.batch15-targeted-remediation-prod-verify.v1",
+ "at": "2026-12-29T00:30:18Z",
+ "verdict": "PASS",
+ "batch": "Batch-15",
+ "card": "15｜EXP 私有会话与路径（WP-G5-02 主责 9 项 EXP-016/017/019/020/021/022/023/024/032；本轮定点整改：0 新代码，准入核差 + 当前部署只读回归 + 既有证据继承）",
+ "requirement": "STC-06 第二轮定点整改 Batch-15 按准备文档 §0 表第 15 行（03-03 / V05；WP-G5-02；EXP §10、H12）与 §2 03-03（当前准备状态 HOLD_AFFECTED_ACTION_ONLY：允许原准入内无依赖动作或既有证据核证，不越原卡）执行：按 308 准入逐项核差，EXP-016（仅本地叙事面板态）/EXP-017（既有布局验证）/EXP-019（SPA 偏好继承）/EXP-032（会话元数据入口）按既有已交付实现与回执继承，不重复施工；EXP-020/021/022 受 H-12 限制、EXP-023 仅 A 线设计、EXP-024 第 7 类均不写码；在当前生产部署上做只读回归（匿名 401、本人元数据 200、异主 403、叙事面板四级临时状态与真实会话元数据 UI）与 DB 状态前后比对。",
+ "verbatim_anchors": {
+  "card_scope": "STC-02。只在 14 有效结果范围内展示，身份依赖 01、02。可独立核现有只读入口。",
+  "card_close": "核双组件、偏好、轨迹、分支、发现写入、回退、异主隔离与刷新。向17提供本人检查点，18处理跨面返回。 内存分支、URL或Demo存储不能证明Live持久恢复。资格失效须降级。 按[统一准出](README.md#card-close)核对本卡每项适用证据，未通过列余项。",
+  "card_quick_ref": "动工边界　EXP-020/021/022 的 Live 轨迹、回退和持久分支受 H-12 限制。核已有会话元数据与隔离，不把后续目标写成当前必做的持久化任务。原 A 线设计范围 EXP-023。原保留、继承或补证范围 EXP-020 EXP-021 EXP-022 EXP-024。[按本卡筛准入](Sources.md#scope-filter)，后续明确授权仅覆盖对应动作；未列项也须核原限制。",
+  "wp_g5_02_acceptance": "异主和无权 Operator 不得读取。无 Checkpoint 不显示可续，Demo 分支不可进入 Live。H-10 数据隔离、H-12 Trail/Branch 持久化保持 HOLD。",
+  "prep_batch15_row": "|15|03-03 / V05|[15](Batch-15.md) WP-G5-02；EXP §10、H12|",
+  "prep_section_03_03": "03-03｜EXP轨迹分支与重开：P0 / H / H/V/POS；当前准备状态：HOLD_AFFECTED_ACTION_ONLY（允许原准入内无依赖动作或既有证据核证，不越原卡）；未发生新的工程施工、测试、生产验收或授权变更。审计事实及当前状态：ExploreWorkbench仅会话元数据，内存叙事面板；无Live Trail/Branch/Checkpoint写入，已有会话API及本地布局须继承。剩余动作：STC-02：只完成/核证原准入的界面状态、本人元数据读取及来源返回（如有实际适用偏差回原15）；正式Trail/Branch/Checkpoint依H12、源资格、准入解除，明确事件与点击区别，仍禁用。整改交付与可验证结束条件：目前可验合法元数据+真实origin、异主/无checkpoint诚实阻断；解除后同源focus/Trail/分支/返回开始/重开、错版撤权降级及检查点回执；无解除不报完整轨迹通过。Owner待决：需正式批准H12持久化及023 B范围；不以体验试稿定结构。",
+  "308_admission_batch15": [
+   "EXP-016：PARTIAL_ADMIT_B_FE_ONLY_NARRATIVE_PANEL_TRANSIENT_STATE; HOLD_H12_SESSION_PERSISTENCE_AND_CROSS_REFRESH_RESTORE",
+   "EXP-017：PARTIAL_ADMIT_B_FE_EXISTING_DOCKED_OVERLAY_LAYOUT_VALIDATION_ONLY; HOLD_UI_PREFERENCE_PERSISTENCE_AND_RESTORE",
+   "EXP-019：PARTIAL_ADMIT_B_EXISTING_ROOT_HOST_PREFERENCE_RETENTION_ONLY; HOLD_CROSS_REFRESH_USER_UI_PREFERENCE_PERSISTENCE",
+   "EXP-020：HOLD_LIVE_TRAIL_BRANCH_PERSISTENCE_AND_SESSION_OWNER_CONTEXT_H12; KEEP_DEMO_ONLY_PATH",
+   "EXP-021：HOLD_LIVE_PATH_BACK_FORWARD_AND_RETURN_START_PERSISTENCE_H12; KEEP_DEMO_ONLY_CONTROLS",
+   "EXP-022：HOLD_LIVE_BRANCH_CREATE_SWITCH_AND_PERSISTENCE_H12; KEEP_DEMO_BRANCH_MODEL_ONLY",
+   "EXP-023：ADMIT_A_DESIGN_ONLY_LIMITED; HOLD_B_ENGINEERING_PENDING_DESIGN_REVIEW_AND_STAGE_C_AUTHORIZATION; KEEP_G229_G_HOLD",
+   "EXP-024：KEEP_UNVERIFIED_NO_NEW_TASK; HOLD_CAPABILITY_LEVEL_B3_CLAUSE_AND_MAPPING; KEEP_G229_G_HOLD",
+   "EXP-032：PARTIAL_ADMIT_B_FE_SESSION_ID_ENTRY_AND_EXISTING_OWNER_METADATA_READ_ADAPTER_ONLY; HOLD_FULL_SESSION_STATE_PERSISTENCE_AND_EVENT_MODEL_PENDING_H12_AND_SPECIALIZED_OWNER_AUTHORIZATION; KEEP_D03_DEFER; KEEP_G229_G_HOLD; KEEP_LIVE_RESTORE_E2E_NOT_VERIFIED"
+  ],
+  "source": "tasks/results/MAB/STC-06/Batch-15.md（主责 9 项、本卡口径、WP-G5-02 验收与 A18 定点依据）；tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 15 行、§2 03-03；tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv Batch-15 9 项准入字段"
+ },
+ "alias": "https://mohen-agent-2-0.vercel.app",
+ "start_commit": "5bbc8b133c59f91b86715d90ad6de22b8e601970",
+ "code_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+ "new_code_in_this_batch": false,
+ "new_code_note": "本批 0 新代码、0 迁移、0 路由变更、不重新部署：2026-12-24 已按 308 准入交付 EXP-032 会话元数据入口与 EXP-016/017/019 既有实现（commit 88d4eeeb）；2026-12-27 A18 轮已交付 EXP-016 叙事面板四级临时状态（commit ed37009c：`apps/web/app/explore/ExplorePresentation.tsx` + `tests/unit/stc06-batch15-a18-narrative-panel-stage.test.ts`）。复核当前 main：`git log ed37009c..HEAD -- apps/web/app/explore apps/web/app/api/explore apps/web/lib/exploration-model.ts apps/web/lib/explore-live-views.ts` 零变更；其余项为 HOLD（EXP-020/021/022 H12、EXP-023 A-only/工程 B HOLD）或 KEEP_UNVERIFIED_NO_NEW_TASK（EXP-024 第7类），无代码授权。",
+ "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+ "deployment_ready_state": "READY（沿用 2026-12-28 Batch-14 记录；本轮 api.vercel.com 状态查询因 shell 出站网络阻断 NOT_RUN，以别名应用响应与同一 explore chunk 哈希作为旁证继承）",
+ "deployment_target": "production",
+ "deployment_commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+ "deployment_note": "沿用当前生产 READY 部署（commit bdc12bb6，与 b14 记录一致）；本轮 deploy 源包/状态查询 NOT_RUN（环境网络阻断），不写 DEPLOY_SOURCE_VERIFIED。",
+ "environment_notes": [
+  "shell 出站网络在本窗口部分阻断：git HTTPS push（github.com）与 shell 直接访问 mohen-agent-2-0.vercel.app 超时/504；GitHub 同步改经既有 GitHub REST git data API（api.github.com）逐对象重建并校验 blob/tree/commit 一致后 PATCH refs/heads/main；生产只读探测经 IDE 内置浏览器（宿主网络、QA 会话）与 WebFetch 完成；DB 只读经 Supabase pooler（pg）完成；api.vercel.com 状态查询未通，标 NOT_RUN 并继承 b14 部署身份。"
+ ],
+ "inherited_evidence": [
+  "tasks/results/MAB/STC06_BATCH15_EXP_SESSION_METADATA_PROD_VERIFY_20261224.json（2026-12-24 生产验证：session 元数据入口、异主隔离、DEMO/Live 分离）",
+  "tasks/results/MAB/STC06_BATCH15_A18_PROD_VERIFY_20261227.json（2026-12-27 A18 叙事面板只读生产验证：部署 READY commit ed37009c、匿名 401、QA 读取本人会话元数据、/explore chunk 文案）",
+  "tasks/results/MAB/STC06_BATCH15_DEPLOY_SOURCE_VERIFY_20261224.json 与 STC06_BATCH15_A18_DEPLOY_SOURCE_VERIFY_20261227.json（DEPLOY_SOURCE_VERIFIED 各自 commit）",
+  "progress.md 2026-12-24 Batch-15 段：EXP-032 会话元数据入口与相关隔离单测记录"
+ ],
+ "scope_of_this_run": {
+  "reconciliation_result": "按准备文档 §2 03-03（HOLD_AFFECTED_ACTION_ONLY）与 308 准入：EXP-016 仅准入本地叙事面板临态（2026-12-27 A18 已交付，本轮生产实测四态与 Escape）；EXP-017 仅既有 docked overlay 布局验证、EXP-019 仅既有根 Host SPA 偏好继承（无新持久化、无新 Host）；EXP-032 仅 session_id 元数据入口适配（2026-12-24 已交付，本轮生产实测正向 200 与异主/未传参诚实阻断）；EXP-020/021/022 为 H12 HOLD（仅 Demo/内存路径，无 Live Trail/Branch/Checkpoint 写入）；EXP-023 仅 A 线设计、工程 B 等待设计复核与阶段 C 授权（保持 HOLD，未预创表）；EXP-024 第 7 类 KEEP_UNVERIFIED_NO_NEW_TASK。结论：本轮无新增准入内代码差额，故不写码、不迁移、不改路由、不重新部署。",
+  "actions_executed": "只读：当前生产别名（QA 会话，经 IDE 浏览器/WebFetch）GET /api/auth/me、GET /api/explore/sessions/<own|other|random>（含 credentials omit 匿名对照）、/explore 页面与 explore chunk 文案扫描、UI 点击叙事面板四级临时态（closed→hint→summary→expanded→Escape→closed，纯本地状态）、DB 只读状态前后比对；未调用任何 POST/PATCH/DELETE、未创建会话、未写任何表。",
+  "no_new_tables_or_grants": "零新表/列/Schema/写入/权限/迁移/新路由；未改 ExploreWorkbench / ExplorePresentation / explore API 路由；未开启 Live Trail/Branch/Checkpoint 持久化。"
+ },
+ "files_changed": [],
+ "production_verification": {
+  "deployment": {
+   "alias": "https://mohen-agent-2-0.vercel.app",
+   "deployment": "dpl_4EiJrxtgZQPsq6WW8sLbGGHmKWjJ",
+   "commit": "bdc12bb62add508b145a1bbf7fa21c737c265937",
+   "explore_chunk": "/_next/static/chunks/app/explore/page-54fe78ba1beb5c97.js"
+  },
+  "anonymous": {
+   "webfetch_random_session": {
+    "body": {
+     "ok": false,
+     "reason": "login_required"
+    },
+    "note": "GET /api/explore/sessions/00000000-0000-4000-8000-000000000000（匿名 WebFetch）"
+   },
+   "browser_credentials_omit": {
+    "GET /api/explore/sessions/<QA own archived session>": {
+     "status": 401,
+     "cache_control": "private, no-store, max-age=0",
+     "body": {
+      "ok": false,
+      "reason": "login_required"
+     }
+    },
+    "GET /api/explore/sessions/<other owner session>": {
+     "status": 401,
+     "cache_control": "private, no-store, max-age=0",
+     "body": {
+      "ok": false,
+      "reason": "login_required"
+     }
+    }
+   }
+  },
+  "qa_session_readonly": {
+   "auth_me": {
+    "status": 200,
+    "user": {
+     "user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "email": "stc06.qa@mohen.test",
+     "account_status": "active",
+     "roles": [
+      "member",
+      "creator",
+      "operator",
+      "reviewer"
+     ]
+    }
+   },
+   "own_session_get": {
+    "request": "GET /api/explore/sessions/9c14d94e-1046-4dad-bd56-e8cdd0ed7935（QA 本人已归档会话）",
+    "status": 200,
+    "cache_control": "private, no-store",
+    "body": {
+     "ok": true,
+     "session": {
+      "session_id": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+      "intent": "STC-06 Batch-15 探索会话元数据入口核验（测试对象 my0ys4f4）",
+      "title": "STC-06 Batch-15 测试会话（已归档）",
+      "archived": true,
+      "origin_snapshot": {
+       "note": "stc06-batch15-metadata-probe"
+      },
+      "created_at": "2026-12-24 02:50:51.241644+00"
+     }
+    },
+    "owner_user_id_present": false,
+    "origin_verification": {
+     "checked": true,
+     "sourceSurface": "WATCH",
+     "sessionId": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+     "eligible": false,
+     "origin_available": false,
+     "status": "SESSION_ARCHIVED",
+     "reason": "探索会话已归档，不再作为可返回恢复的活跃交接会话。",
+     "receipt": {
+      "kind": "C03_ORIGIN_CHECK",
+      "status": "REJECTED"
+     }
+    }
+   },
+   "other_owner_session_get": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "reason": "forbidden"
+    },
+    "note": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c（owner 270bcecf…，异主）"
+   },
+   "random_uuid_get": {
+    "status": 403,
+    "body": {
+     "ok": false,
+     "reason": "forbidden"
+    },
+    "note": "不存在会话与异主同响应，不暴露存在性"
+   },
+   "browser_network_detail": {
+    "url": "/api/explore/sessions/9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+    "method": "GET",
+    "status": 200,
+    "cache_control": "private, no-store",
+    "body_len": 754,
+    "note": "IDE 浏览器网络记录（cookie 已被 IDE 遮蔽）"
+   }
+  },
+  "ui_verification": {
+   "url_own_archived_session": "https://mohen-agent-2-0.vercel.app/explore?from=watch&session_id=9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+   "page_status": 200,
+   "watch_source_verification": {
+    "status_shown": "SESSION_ARCHIVED",
+    "text": "WATCH 来源当前不可恢复（SESSION_ARCHIVED） 探索会话已归档，不再作为可返回恢复的活跃交接会话。 不静默切换到其他修订或其他作品，也不恢复旧缓存权限。"
+   },
+   "narrative_panel_stages": {
+    "initial": {
+     "stage": null,
+     "note": "toggle aria-label=探索路径"
+    },
+    "hint": {
+     "stage": "hint",
+     "toggle_label": "探索路径轻提示",
+     "buttons": [
+      "展开探索路径摘要",
+      "关闭探索路径轻提示"
+     ],
+     "note_shown": "轻提示只是中间态：摘要与全文都沿用页面已有叙述，不在这里生成新内容。探索路径面板状态只在本页临时保持：不写服务端、不持久化，也不跨刷新恢复（H-12 保持）。"
+    },
+    "summary": {
+     "stage": "summary",
+     "aria_label": "探索路径摘要",
+     "metadata_block_shown": "会话元数据 · GET /api/explore/sessions/9c14d94e-1046-4dad-bd56-e8cdd0ed7935；会话 9c14d94e…；意图/标题/归档 已归档/创建时间/来源快照键 note；注记「仅展示已有会话元数据：不恢复焦点、轨迹、分支或检查点（H-12 未开放，完整状态恢复未获授权）；session_id 不是读取授权，目标对象仍须目标工作面重新核验。」"
+    },
+    "expanded": {
+     "stage": "expanded",
+     "aria_label": "探索路径明细",
+     "close_button": "收起路径明细"
+    },
+    "escape": {
+     "after_key": "Escape",
+     "stage": null,
+     "metadata_hidden": true,
+     "toggle_back_to": "探索路径"
+    },
+    "persistence": "纯本页 React 内存状态；未写服务端、未产生 cookie/本地持久化、刷新即回 closed（与源码一致，不跨刷新恢复）。"
+   },
+   "foreign_session_url": {
+    "url": "/explore?from=watch&session_id=c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+    "summary_stage_text": "会话元数据 · GET /api/explore/sessions/c2d5c9b5-fb97-45d1-8b05-1ccf2264010c 当前账号无权读取该探索会话（403）；不降级展示，也不以演示数据替代。",
+    "owner_id_disclosed": false
+   },
+   "no_session_id_url": {
+    "url": "/explore?from=home&topic=home-water-city",
+    "summary_stage_text": "会话元数据 · GET /api/explore/sessions（未传入 session_id） 未传入 session_id：本页不读取任何真实探索会话元数据，也不提供会话列表。"
+   },
+   "network_trace": {
+    "page_requests": 22,
+    "methods": [
+     "GET"
+    ],
+    "write_methods": 0,
+    "api_calls": [
+     "GET /api/session/me → 200",
+     "GET /api/personal/preferences → 200",
+     "GET /api/explore/spatial?topic=home-water-city → 200",
+     "GET /api/explore/sessions/9c14d94e-… → 200"
+    ]
+   },
+   "chunk_text_scan": {
+    "chunk": "/_next/static/chunks/app/explore/page-54fe78ba1beb5c97.js",
+    "status": 200,
+    "len": 78483,
+    "hits": {
+     "探索路径轻提示": 4,
+     "探索路径摘要": 6,
+     "探索路径明细": 1,
+     "收起为摘要": 1,
+     "展开摘要": 1,
+     "只在本页临时保持": 1,
+     "不写服务端、不持久化": 1,
+     "未传入 session_id": 2,
+     "会话元数据": 10,
+     "origin_snapshot": 1,
+     "不在这里生成新内容": 1
+    }
+   }
+  },
+  "db_state": {
+   "before_after_equal": true,
+   "diff_keys": [],
+   "counts": {
+    "explore_sessions": 3,
+    "explore_sessions_active": 1,
+    "invalidation_events": 22,
+    "dependency_edges": 964,
+    "world_projections": 21,
+    "migrations": 65,
+    "write_receipts": 188,
+    "domain_events": 209
+   },
+   "sessions": [
+    {
+     "id": "c2d5c9b5-fb97-45d1-8b05-1ccf2264010c",
+     "owner": "270bcecf-9bfb-4865-9432-a0ac9db8df75",
+     "archived": false,
+     "title": null
+    },
+    {
+     "id": "9c14d94e-1046-4dad-bd56-e8cdd0ed7935",
+     "owner": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "archived": true,
+     "title": "STC-06 Batch-15 测试会话（已归档）"
+    },
+    {
+     "id": "c76bf7e0-35f3-46dd-9d2d-6bd54f53a6cd",
+     "owner": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+     "archived": true,
+     "title": "STC-06 Batch-15 测试会话（已归档）"
+    }
+   ],
+   "note": "只读前后各一轮（.mohen/_b15_state_before.json / _b15_state_after.json），8 个计数与 3 条会话、回执/事件分组均一致；零写入。"
+  }
+ },
+ "local_checks": {
+  "code_changes": "无（本批 0 新代码）。",
+  "targeted": {
+   "command": "CI=true npx vitest run --config vitest.unit.config.ts <6 files>",
+   "files": 6,
+   "passed": 53,
+   "detail": "stc06-batch15-a18-narrative-panel-stage 9、stc06-g15-exp-session-hold 5、stc06-g15-exp-metadata-entry 5、stc02-exploration-model 17、stc02-demo-exp-fixture 9、stc02-exp-session-owner-only 8"
+  },
+  "full_suite": {
+   "command": "CI=true npx vitest run --config vitest.unit.config.ts",
+   "first_pass": "1 failed | 229 passed | 2 skipped (232 files)；2045 passed/1 failed/2 skipped (2048 tests)；唯一失败为 stc04-personal-route-auth.test.mjs「Auth Coverage 严格门在本仓库通过」Test timed out in 5000ms（并发负载超时）",
+   "rerun_single_file": "tests/unit/stc04-personal-route-auth.test.mjs 单文件 4/4 PASS（232ms）",
+   "effective": "230 files 2046 passed / 2 skipped（与 Batch-11 同口径）"
+  },
+  "typecheck": "未运行（无代码变更，沿用既有基线）"
+ },
+ "ci_known_unrelated_failures": [
+  "GitHub Actions build job：AUTHORITY_ROUTE_ERROR HANDOFF_NO_MHKA_DECISION（scripts/guards/check-authority-routing.mjs，既有无关失败）",
+  "isolated-m1-http（既有无关失败）"
+ ],
+ "known_retained_boundaries": [
+  "EXP-016 仅本地叙事面板临时态（closed/hint/summary/expanded + Escape/关闭）已实测；H-12 会话持久化与跨刷新恢复保持 HOLD，未新增持久化。",
+  "EXP-017 仅既有 docked overlay 布局验证（未新建 Host/布局）、EXP-019 仅既有根 Host SPA 偏好继承（无跨刷新持久化、无偏好真源）；原限制保持。",
+  "EXP-020/021/022 为 H12 HOLD：仅 Demo/内存路径（成功分支、路径返回、分支模型）可继承；Live Trail/Branch/Checkpoint 写入与回退持久化未准入、未实现、未冒充。",
+  "EXP-023 A-Line 设计补充已完成（2026-12-27 A18），工程 B 线待设计复核与阶段 C 授权保持 HOLD，未预创表/未开写入；WP-G5-02-S6-IND-03 保持只核设计边界。",
+  "EXP-024 第 7 类 KEEP_UNVERIFIED_NO_NEW_TASK 仅登记追溯，不派新任务。",
+  "EXP-032 仅 session_id 元数据入口适配（不列会话、不恢复 Focus/Trail/Checkpoint、不返回 owner_user_id）；生产本人会话为已归档测试会话，故 origin_verification= SESSION_ARCHIVED / REJECTED（合法元数据读但非可恢复活跃交接），不作为恢复正例。",
+  "H-10/H-12/H-13/D-03/G229 保持；未调用 Provider；四次 Owner 体验门未动，不代签。"
+ ],
+ "test_data_cleanup": "本批全程只读，未创建/修改任何数据；DB 前后状态一致（equal=true, diff_keys=[]），零写入。",
+ "next_step": "Batch-15 整卡技术准出（限制性：0 新代码 + 准入核差 + 当前部署只读回归 + 既有 2026-12-24/2026-12-27 证据继承）。按 README §18 唯一顺序 14→15→16→13→17→18→19→20，下一张唯一允许卡 = Batch-16（16｜WATCH 正式消费与私有媒资；先核既有回执与 308 准入，仍有准入内差额才动工，不得并行或跳卡）。"
+}
