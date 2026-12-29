@@ -1,0 +1,126 @@
+{
+  "protocol": "STC06-TARGETED-REMEDIATION-20261228",
+  "batch": "17",
+  "title": "WATCH 进度与个人继续体验（0 新代码：308 准入核差 + 当前部署只读回归 + 既有证据继承）",
+  "verdict": "PASS_LIMITED",
+  "batch_close": "整卡技术准出（限制性）",
+  "verified_at": "2026-12-29 (UTC+8)",
+  "baseline": {
+    "head": "598e45d10c66fe2eb6919249485352b3aa506094",
+    "origin_main": "598e45d10c66fe2eb6919249485352b3aa506094",
+    "worktree_clean": true,
+    "current_deployment": {
+      "id": "dpl_2iyxzeai5tw7tkXgT6xS9w6vm6oP",
+      "commit": "dcb1abd6",
+      "alias": "mohen-agent-2-0.vercel.app",
+      "source": "inherited from Batch-13 targeted remediation deployment receipt"
+    }
+  },
+  "reading_scope": [
+    "tasks/results/MAB/STC-06/Batch-17.md（主责 10 项：PER-008/009/010/011/025、WAT-010/017/019、XWK-010/015；WP-G3-02/WP-G6-04 验收、施工速查与 A18 定点依据）",
+    "tasks/results/MAB/STC-06/SECOND_TARGETED_REMEDIATION_PREPARATION_20261228.md §0 表 17 行（04-02、01-04 / V06/V04）、§2 04-02、§2 01-04",
+    "tasks/results/MAB/MAB_308项能力最终处置策略总表_20261216_V0.2.csv 中 a18_current_wp_batch='*/ 17' 的 10 行 step1_4_* 与 a18_* 字段",
+    "既有回执：STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json（39/39）、STC06_17_PERSONAL_RESUME_WATCH_PROD_VERIFY_20261222.json、STC06_17_WATCH_SESSION_END_PROD_VERIFY_20261222.json、STC06_WATCH_PROGRESS_PROD_POSITIVE_VERIFY_20261222.json、STC06_12_WAT010_P03_PROD_VERIFY_20261222.json",
+    "直接源码：apps/web/app/api/watch/sessions/route.ts、apps/web/app/api/personal/resume/route.ts、apps/web/app/api/personal/resume/watch-sources/route.ts、apps/web/lib/watch-progress.ts、apps/web/app/personal/components/LiveRegionPanels.tsx"
+  ],
+  "admission_reconciliation": {
+    "count": 10,
+    "new_code_admitted": 0,
+    "conclusion": "10 项主核能力 step1_4_admission_status 均无本轮可执行新代码授权；卡内 P-03-FR3.a（4504369e）已于 2026-12-27 A18 轮交付并保留至当前 HEAD 与当前部署，复核 4504369e..HEAD 中其余改动为 Batch-11 bdc12bb6 对 LiveRegionPanels.tsx/personal-experience-repository.mjs 的独立整改，不构成本卡准入内新差额；WATCH/JOURNEY 来源与结束幂等实现沿用已验证据。故本批 0 新代码、0 迁移、0 路由变更、不重新部署。",
+    "rows": {
+      "WAT-019": "ADMIT_A_DESIGN_ONLY_LIMITED（仅 A 线设计补充；END_SESSION/CAS/幂等既有正证继承，不扩 B 线代码）",
+      "WAT-017": "HOLD_W02_W03_H03_H04_H05_PHYSICAL_SCHEMA_RLS_AND_RUNTIME_AUTHORIZATION; NO_A_B_C_ADMISSION（既有保存/CAS/刷新正证继承；真实多设备物理 scope 未全验）",
+      "WAT-010": "PRODUCTION_EVIDENCE_PATH_DEFINED_KEEP_HOLD（第 6 类生产证据路径 HOLD 保留；迟到恢复不覆盖手动切章、切版等既有正证继承）",
+      "PER-008": "ADMIT_B_DEPENDENT_ON_INTEREST_AND_JOURNEY_STC04（Resume 索引总览与 JOURNEY/WATCH 已验适配继承，不新建真源）",
+      "PER-009": "ADMIT_B_DEPENDENT_ON_INTEREST_JOURNEY_AND_EXP_CHECKPOINT_STC04（EXP 正式 Checkpoint 前置未具备，保持 SOURCE_NOT_READY）",
+      "PER-010": "HOLD_WATCH_SOURCE_CHECKPOINT_NOT_READY_API081（WATCH 经正式 Checkpoint 服务重核的已授权实现继承；真实点回同章未证）",
+      "PER-011": "ADMIT_B_DEPENDENT_ON_STUDIO_CHECKPOINT_OWNER_AND_REVISION_STC04（Studio 正式 Checkpoint/TaskReceipt 前置未具备，保持 SOURCE_NOT_READY）",
+      "PER-025": "HOLD_C_CAPABILITY_LEVEL_B3_AND_MAPPING_UNVERIFIED（第 7 类只追溯，无独立实现）",
+      "XWK-010": "BLINE_ADMIT_PERSONAL_RESUME_SERVICE_AND_CHECKPOINT_ADAPTER_REQUIREMENTS_ONLY（仅要求，不授权新施工）",
+      "XWK-015": "BLINE_ADMIT_WATCH_SESSION_OWNER_REVISION_ISOLATION_REQUIREMENTS_ONLY（仅要求，既有隔离迁移/RLS/WRITE 证据继承）"
+    }
+  },
+  "inherited_evidence": [
+    "STC06_BATCH17_RESUME_WATCH_PROD_VERIFY_20261224.json：生产 39/39 PASS（CAS 并发、END_SESSION 原子/幂等/ENDED 不复活、显式继续新建 ACTIVE、切版拒绝、Owner 覆盖 403、延迟 3.5s 恢复不覆盖手动切章、JOURNEY/WATCH Resume 正向与撤权/版本失效、EXP/STUDIO SOURCE_NOT_READY、PER-025 拒绝 origin_snapshot 注入）",
+    "STC06_17_PERSONAL_RESUME_WATCH_PROD_VERIFY_20261222.json：WATCH Resume 来源创建/恢复/返回锚点、版本不符与撤权拒绝",
+    "STC06_17_WATCH_SESSION_END_PROD_VERIFY_20261222.json：迁移 20261222180000 结束状态与 append-only 回执隔离 10/10、生产 verdict true",
+    "STC06_WATCH_PROGRESS_PROD_POSITIVE_VERIFY_20261222.json：QA 同人同版切章保存/刷新恢复第 3 章",
+    "STC06_12_WAT010_P03_PROD_VERIFY_20261222.json：WAT-010 慢恢复竞态修复",
+    "4504369e + tests/unit/stc06-batch17-a18-resume-source-readiness.test.ts：P-03-FR3.a 非就绪来源显示 SOURCE_NOT_READY 并禁用恢复按钮（HEAD 与当前部署均保留）"
+  ],
+  "code_diff_check": {
+    "new_files": 0,
+    "modified_files": 0,
+    "migrations": 0,
+    "routes": 0,
+    "redeploy": false,
+    "git_log_since_50748803_on_batch17_paths": [
+      "bdc12bb6 Batch-11 旅程 Checkpoint 来源/归档锁/分支锚点与同意图幂等键（LiveRegionPanels.tsx、personal-experience-repository.mjs）",
+      "4504369e Batch-17 P-03-FR3.a 非就绪来源标签与禁用恢复按钮（LiveRegionPanels.tsx）",
+      "dca9f2bb Batch-19 WATCH→EXP 显式交接（WatchGallery.tsx，不属本卡主责）"
+    ]
+  },
+  "production_readonly_regression": {
+    "mode": "IDE 内置浏览器宿主网络；全程只读 GET / fetch(credentials:'omit') 与 QA 已登录态 GET；/watch 仅匿名 HTML+chunk 抓取不执行客户端 JS（避免 WP-G3-02 既有页面加载自动 POST SAVE_POSITION）；0 写请求",
+    "anonymous": [
+      {"path": "/api/watch/sessions?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision_id=98030499-0a89-4176-b0a2-091b815543a8", "status": 401, "cache": "private, no-store, max-age=0", "body": {"ok": false, "reason": "login_required"}},
+      {"path": "/api/personal/resume", "status": 401, "cache": "private, no-store, max-age=0", "body": {"ok": false, "reason": "login_required"}},
+      {"path": "/api/personal/resume/watch-sources", "status": 401, "cache": "private, no-store, max-age=0", "body": {"ok": false, "reason": "login_required"}},
+      {"path": "/api/personal/resume/11111111-1111-4111-8111-111111111111", "status": 401, "cache": "private, no-store, max-age=0", "body": {"ok": false, "reason": "login_required"}},
+      {"path": "/api/session/me", "status": 200, "body": {"authenticated": false, "user": null, "roles": []}},
+      {"path": "/api/works/published", "status": 200, "cache": "no-store", "works_count": 1}
+    ],
+    "qa_session": {
+      "session_user_id": "2029d87a-8222-468e-94a2-dced6d5ed81d",
+      "session_account_status": "active",
+      "requests": [
+        {"path": "/api/watch/sessions?work_id=b7334ac0-aa67-46f3-ad09-763bfc17ed66&revision_id=98030499-0a89-4176-b0a2-091b815543a8", "status": 200, "cache": "private, no-store, max-age=0", "body": {"ok": true, "work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66", "revision_id": "98030499-0a89-4176-b0a2-091b815543a8", "playhead": 2, "chapter_ref": "2", "playhead_unit": "CHAPTER_INDEX", "device_scope": "default", "row_version": 5, "session_state": "ACTIVE", "ended_at": null, "completion_state": "NOT_MARKED", "exit_reason": null, "updated_at": "2026-12-29 00:43:22.962876+00"}},
+        {"path": "/api/watch/sessions?...&device_scope=probe_unknown", "status": 200, "cache": "private, no-store, max-age=0", "note": "无该设备作用域进度，playhead/chapter_ref/row_version/session_state 均 null，不串用其他设备"},
+        {"path": "/api/watch/sessions?work_id=931d4ae0-ce89-4509-8cb8-d2d484cba730&revision_id=0a5702a8-8f52-4e50-b6dd-4069f8270996", "status": 404, "cache": "private, no-store, max-age=0", "body": {"ok": false, "reason": "not_published"}},
+        {"path": "/api/personal/resume", "status": 200, "cache": "private, no-store, max-age=0", "body": {"ok": true, "items": [], "nextCursor": null}},
+        {"path": "/api/personal/resume/watch-sources", "status": 200, "cache": "private, no-store, max-age=0", "body": {"ok": true, "sources": [{"work_id": "b7334ac0-aa67-46f3-ad09-763bfc17ed66", "revision_id": "98030499-0a89-4176-b0a2-091b815543a8", "device_scope": "default", "watch_session_version": 5, "chapter_ref": "2", "updated_at": "2026-12-29 00:43:22.962876+00", "title": "先立一份可证实清单：把位置、面积、人口、古名四条钉牢，再明确划出'古桥与水网'只能作为待查方向的边界。"}]}, "note": "仅经正式 WATCH Checkpoint 服务列来源，不含 playhead；仅 ACTIVE 行入列"},
+        {"path": "/api/personal/resume/11111111-1111-4111-8111-111111111111", "status": 404, "cache": "private, no-store, max-age=0", "body": {"ok": false, "reason": "RESOURCE_NOT_FOUND", "reason_code": "RESOURCE_NOT_FOUND", "retryable": false}}
+      ]
+    },
+    "ui": {
+      "personal_page": "/personal 200，chunk app/personal/page-8fd43f232c176ef6.js；点击「继续体验」标签为只读 UI 切换；来源适配器状态区逐条呈现「个人旅程 · 已启用」「探索 EXP · 来源暂不可恢复（探索正式 Session/Checkpoint 服务未通过）」「观看 WATCH · 已启用（恢复前经 WATCH 正式 Checkpoint 服务重核本人、精确作品修订、设备作用域与当前发布资格；不直连 watch_sessions）」「创作 Studio · 来源暂不可恢复（M5 Checkpoint/TaskReceipt 尚不可授权解析）」；筛选按钮「探索 EXP · 未就绪」「创作 Studio · 未就绪」；加载 watch-sources 后「建立 Resume 索引」来源类型仅含「个人旅程（JOURNEY）」「观看 WATCH（本人观看进度）」，无 EXP/STUDIO；我的继续体验（0）显示「当前筛选下没有可恢复的体验。这里不按浏览痕迹推断或补齐恢复项。」；.mohen-host=1；未点击任何写按钮；console error 0",
+      "watch_page": "匿名抓取 /watch?work=…&revision=… 200（12,291B）与 chunk app/watch/page-6f32cd4cd360a0b5.js（43,128B）：命中「收藏、札记与继续体验尚未接入」1、「观看与停留不会自动形成兴趣或收藏」2、「个人收藏与继续」2、「结束本次体验」7、「继续观看」10、「导演时码」3；与 Batch-16 C-05 DEFER/END_SESSION 证据一致；未执行客户端 JS 故无自动 SAVE_POSITION 写入",
+      "network": "/personal 页面加载与标签切换累计 43 个请求全部 GET，0 POST/PATCH/PUT/DELETE；0 写接口调用"
+    },
+    "db_readonly": {
+      "before": ".mohen/_b17_state_before_detail.json",
+      "after": ".mohen/_b17_state_after_detail.json",
+      "equal": true,
+      "diff_keys": [],
+      "counts": {
+        "public.watch_sessions": 13,
+        "public.watch_sessions_legacy_unattributed": 2,
+        "public.watch_session_mutation_receipts": 45,
+        "personal.resume_items": 17,
+        "personal.resume_items_active": 0,
+        "personal.journeys": 7,
+        "personal.domain_events": 209,
+        "personal.write_receipts": 188,
+        "publication.published_pointers": 7,
+        "publication.withdrawals": 6,
+        "supabase_migrations.schema_migrations": 65,
+        "control.qualification_current_consumer_watch": 2
+      },
+      "note": "QA default 作用域 ACTIVE 行 row_version=5/playhead=2/chapter_ref='2'/CHAPTER_INDEX、ENDED 历史与 end_probe 探针行均未变动"
+    }
+  },
+  "local_verification": {
+    "targeted_unit": "8 文件 62/62 PASS（stc06-17-wat010-restore-race 5、stc06-17-watch-resume-source 8、stc06-17-watch-session-end 9、stc06-b17-resume-recovery-runtime 7、stc06-batch17-a18-resume-source-readiness 5、stc06-g17-watch-progress-resume-hold 7、stc06-watch-sessions-api081 14、stc06-g19-watch-bidirectional-hold 7）",
+    "typecheck": "NOT_RUN（0 代码变更）",
+    "full_suite": "继承同 HEAD 231 文件 2049 passed / 2 skipped（Batch-13 记录）"
+  },
+  "retention_boundaries": [
+    "PER-009（EXP）与 PER-011（Studio）因正式 Session/Checkpoint 前置未满足，按策略表保持 SOURCE_NOT_READY；不拼元数据、不新建 Resume 真源",
+    "PER-025 第 7 类无独立施工；WAT-010 第 6 类触发窗口沿用既有判定，本轮只读回归不作新触发证据",
+    "WAT-017/WAT-019/XWK-015 的 A 线设计与既有实现/正证继承；MARK_COMPLETE 未授权；真实多设备物理 device scope 未全验",
+    "C-05 主动收藏/札记/稍后继续及 WAT-014/015/016/018 保持 DEFER 安全禁用；XWK-009 NOT_CONNECTED",
+    "04-02 保持 VERIFICATION_REQUIRED：未造 QA Resume 正向写样本（生产 active resume_items=0），既有 2026-12-24 39/39 证明链路能力但未形成普通用户真实持续条目",
+    "01-04 跨源 Checkpoint 恢复未闭；四次 Owner 验收（PLAN §3.4）未触发，不代签"
+  ],
+  "conclusion": "Batch-17 整卡技术准出（限制性：0 新代码 + 308 准入核差 + 当前部署只读回归 + 既有 2026-12-22/24/27 证据继承）；下一张唯一允许卡 = Batch-18（HOME、EXP 到目标工作面；README 唯一顺序 14→15→16→13→17→18→19→20）。"
+}
